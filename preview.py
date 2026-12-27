@@ -249,7 +249,7 @@ def render(pandoc, output):
                '<a href="#shelf">目录与检索</a><a href="#study-guide">专题</a>'
                '<a href="#reader-sources">来源</a>'
                '<button hidden type="button" id="proof-switch" aria-pressed="false">只看陈述</button></nav>')
-    toolbar = toolbar.replace('</nav>',CONTROL+'</nav>')
+    toolbar = toolbar.replace('</nav>','<a href="pdf/book.pdf">PDF</a>'+CONTROL+'</nav>')
     html = html.replace('<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN" xml:lang="zh-CN">','<html lang="en">')
     html = html.replace('<body>', '<body>'+toolbar+NOTICE)
     html = html.replace('</head>', '<style>'+(ASSETS/'docs/language.css').read_text()+'</style></head>')

@@ -1,10 +1,52 @@
-\documentclass[UTF8,fontset=fandol]{ctexrep}
+\documentclass[UTF8,fontset=fandol,oneside,zihao=5]{ctexrep}
+\usepackage[a4paper,inner=21mm,outer=21mm,top=22mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{xcolor,adjustbox,etoolbox,fancyhdr}
+\definecolor{ink}{HTML}{183749}
+\definecolor{teal}{HTML}{09655D}
 \input{common}
-\usepackage{etoolbox}
-\newcommand{\priorentry}[1]{\ \hyperref[#1]{\texttt{#1}}}
-\newcommand{\uses}[1]{\par\noindent{\small 直接前项：\forcsvlist{\priorentry}{#1}}\par}
+\xeCJKsetup{AutoFallBack=true}
+\setCJKfallbackfamilyfont{\CJKrmdefault}{Droid Sans Fallback}
+\DeclareFontFamily{U}{rrgrsfs}{}
+\DeclareFontShape{U}{rrgrsfs}{m}{n}{<-6>rsfs5<6-9>rsfs7<9->rsfs10}{}
+\DeclareMathAlphabet{\mathscr}{U}{rrgrsfs}{m}{n}
+\hypersetup{unicode,colorlinks=true,linkcolor=teal,urlcolor=teal,
+  pdftitle={Real Reductive Groups},pdfauthor={Real Reductive Groups Project},
+  bookmarksnumbered=true,bookmarksopen=true,bookmarksopenlevel=0}
+\newcommand{\webroot}{https://jiajunma.github.io/realreductivegroupstacks/}
+\newcommand{\tagpage}[1]{\href{\webroot tag/#1.html}{\texttt{#1}}}
+\newcommand{\priorentry}[1]{\ \hyperref[#1]{\texttt{#1}}\allowbreak}
+\newcommand{\uses}[1]{\leavevmode\par\nobreak{\raggedright\noindent\footnotesize\normalfont\color{ink}Uses\enspace\forcsvlist{\priorentry}{#1}\par}\nobreak}
+\renewcommand{\record}[3]{\par\smallskip\noindent{\raggedright\normalfont\footnotesize\color{ink}%
+  Tag\enspace\tagpage{#1}\prooflink{#1}\quad Source\enspace{}\detokenize{#2}%
+  \par\noindent Proposed name\enspace\nolinkurl{#3}\par}}
+\renewcommand{\evidence}[1]{\noindent{\normalfont\footnotesize Evidence\enspace\texttt{#1}}\par}
+\renewcommand{\audit}[1]{\noindent{\normalfont\small\color{ink}Scope\enspace #1}\par}
+\renewcommand{\[}{\par\smallskip\noindent\makebox[0pt][l]{}\hfill\begin{adjustbox}{max width=.99\linewidth}$\displaystyle}
+\renewcommand{\]}{$\end{adjustbox}\hfill\null\par\smallskip}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}\href{\webroot}{Real Reductive Groups}}
+\fancyhead[R]{\small\color{ink}\nouppercase{\leftmark}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\chaptermark}[1]{\markboth{\thechapter\quad #1}{}}
+\ctexset{chapter={format=\Large\bfseries\color{ink},beforeskip=0pt,afterskip=14pt},
+  section={format=\large\bfseries\color{teal}}}
+\setcounter{tocdepth}{1}
+\emergencystretch=3em
+\raggedbottom
 \begin{document}
-\maketitle
+\thispagestyle{empty}
+\vspace*{35mm}
+\noindent{\sffamily\color{teal}\large MATHEMATICS\quad /\quad REFERENCE LIBRARY}\par
+\medskip\noindent{\color{teal}\rule{\linewidth}{1pt}}\par
+\bigskip\noindent{\sffamily\bfseries\color{ink}\fontsize{32}{40}\selectfont Real Reductive Groups}\par
+\bigskip\noindent{\Large 实约化群的结构、特征标与表示}\par
+\vfill
+\noindent\textbf{Research manuscript}\par
+\noindent Original Chinese text. Proof labels describe the written arguments.\\
+Use the tags to open the corresponding entries online.\\[8pt]
+\href{\webroot}{\texttt{jiajunma.github.io/realreductivegroupstacks/}}
+\clearpage
 \tableofcontents
 \input{content}
 \end{document}

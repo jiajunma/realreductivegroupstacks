@@ -2,6 +2,7 @@
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 import json
+import hashlib
 from lxml import html
 from preview import source_digest, SRC
 from tex_source import snippets
@@ -13,6 +14,12 @@ assert source_digest(SRC) == manifest['tex_sha256']
 tags = manifest['tags']
 tex = snippets()
 assert tags.keys() == tex.keys()
+pdf = json.loads((root/'pdf/pages.json').read_text())
+assert pdf['tex_sha256'] == manifest['tex_sha256']
+assert set(pdf['tags']) == set(tags)
+for filename, checksum in pdf['files'].items():
+    data = (root/'pdf'/filename).read_bytes()
+    assert data.startswith(b'%PDF-') and hashlib.sha256(data).hexdigest() == checksum
 anchors = {}
 links = []
 content = {}
@@ -38,6 +45,10 @@ for path in sorted(root.rglob('*.html')):
         assert doc.xpath('//div[@class="lean"]/a/@href') == [
             f'{LEAN}{file}#L{line}' for file,line,_ in LEAN_MAP.get(path.stem,[])]
         assert doc.xpath('string(//details[not(@id)]/pre/code)') == tex[path.stem], path
+        name, local = pdf['tags'][path.stem]
+        first,last = pdf['chapters'][name]
+        assert 1 <= local <= last-first+1
+        assert doc.xpath('//div[@class="tools"]/a[@class="pdf"]/@href') == [f'../pdf/{name}.pdf#page={local}']
         assert doc.xpath('//article/@id') == [path.stem]
         assert doc.xpath('//aside/@id') == (['proof:'+path.stem] if tags[path.stem]['proof'] else [])
     for node in doc.xpath('//article | //aside'):
@@ -49,8 +60,16 @@ for path in sorted(root.rglob('*.html')):
         math = node.xpath('.//math//annotation/text()')
         content.setdefault(key,[]).append((text,math))
 for path,dest,fragment in links:
+    if dest.suffix == '.pdf' and dest.name in pdf['files']:
+        if fragment:
+            start,end = pdf['chapters'][dest.stem]
+            assert fragment.startswith('page=') and 1 <= int(fragment[5:]) <= end-start+1
+        continue
     if not dest.is_file() or (fragment and fragment not in anchors.get(dest,set())):
         raise ValueError((path,dest,fragment))
 for key, copies in content.items():
     assert len(copies)==2 and copies[0]==copies[1], key
 print(len(anchors),'pages,',len(links),'links,',len(content),'matched statements and proofs')
+
+from verify_pdf import verify_pdfs
+verify_pdfs()

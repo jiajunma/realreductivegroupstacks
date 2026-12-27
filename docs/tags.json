@@ -1,8 +1,9 @@
 {
   "tex_sha256": "b158b5f242dee113ca586662997100524f248353ba088f0c460b413616e13abf",
-  "reader_sha256": "2a3c93a69160e71d801d349667b2d17c6137d306411e013e704f28d3e4299a7c",
+  "reader_sha256": "6a263dc45d48ff0c08cd8f589520ac20cf0d0cd8a411e010466b1526c4d83f9b",
   "tags": {
     "G-lie": {
+      "pdf": "pdf/01-scope.pdf#page=1",
       "lean": [],
       "title": "群和复化",
       "chapter": "01　实群、实形式与覆盖",
@@ -32,6 +33,7 @@
       "mentions": []
     },
     "G-class": {
+      "pdf": "pdf/01-scope.pdf#page=1",
       "lean": [
         {
           "name": "RealGL",
@@ -61,6 +63,7 @@
       "mentions": []
     },
     "G-cover": {
+      "pdf": "pdf/01-scope.pdf#page=1",
       "lean": [
         {
           "name": "AlgebraicDoubleCover",
@@ -110,6 +113,7 @@
       "mentions": []
     },
     "G-diff": {
+      "pdf": "pdf/01-scope.pdf#page=1",
       "lean": [],
       "title": "局部结构的传递",
       "chapter": "01　实群、实形式与覆盖",
@@ -129,6 +133,7 @@
       "mentions": []
     },
     "G-finite": {
+      "pdf": "pdf/01-scope.pdf#page=2",
       "lean": [
         {
           "name": "preimage",
@@ -159,6 +164,7 @@
       "mentions": []
     },
     "G-test": {
+      "pdf": "pdf/01-scope.pdf#page=2",
       "lean": [],
       "title": "不同定义的边界",
       "chapter": "01　实群、实形式与覆盖",
@@ -175,6 +181,7 @@
       "mentions": []
     },
     "G-wallach": {
+      "pdf": "pdf/01-scope.pdf#page=2",
       "lean": [],
       "title": "Wallach 的矩阵实点与有限覆盖数据",
       "chapter": "01　实群、实形式与覆盖",
@@ -198,6 +205,7 @@
       ]
     },
     "G-kv": {
+      "pdf": "pdf/01-scope.pdf#page=3",
       "lean": [],
       "title": "Knapp–Vogan 的四元组",
       "chapter": "01　实群、实形式与覆盖",
@@ -218,6 +226,7 @@
       "mentions": []
     },
     "G-adjointModel": {
+      "pdf": "pdf/01-scope.pdf#page=3",
       "lean": [],
       "title": "半单有限中心群的矩阵底群",
       "chapter": "01　实群、实形式与覆盖",
@@ -237,6 +246,7 @@
       "mentions": []
     },
     "G-componentAction": {
+      "pdf": "pdf/01-scope.pdf#page=3",
       "lean": [],
       "title": "离散核与共轭的分支作用",
       "chapter": "01　实群、实形式与覆盖",
@@ -254,6 +264,7 @@
       "mentions": []
     },
     "G-monodromy": {
+      "pdf": "pdf/01-scope.pdf#page=4",
       "lean": [],
       "title": "由基本群分类连通覆盖群",
       "chapter": "01　实群、实形式与覆盖",
@@ -274,6 +285,7 @@
       "mentions": []
     },
     "G-components": {
+      "pdf": "pdf/01-scope.pdf#page=4",
       "lean": [],
       "title": "原像的单位分支与分支正合列",
       "chapter": "01　实群、实形式与覆盖",
@@ -293,6 +305,7 @@
       "mentions": []
     },
     "G-centerPreimage": {
+      "pdf": "pdf/01-scope.pdf#page=4",
       "lean": [],
       "title": "连通基群中心的全逆像",
       "chapter": "01　实群、实形式与覆盖",
@@ -311,6 +324,7 @@
       "mentions": []
     },
     "G-periodDescent": {
+      "pdf": "pdf/01-scope.pdf#page=5",
       "lean": [
         {
           "name": "IsGenuine",
@@ -340,6 +354,7 @@
       "mentions": []
     },
     "G-coverCriterion": {
+      "pdf": "pdf/01-scope.pdf#page=5",
       "lean": [],
       "title": "用光滑满同态识别覆盖",
       "chapter": "01　实群、实形式与覆盖",
@@ -358,6 +373,7 @@
       "mentions": []
     },
     "G-finiteIndexLinear": {
+      "pdf": "pdf/01-scope.pdf#page=6",
       "lean": [],
       "title": "有限指数下的线性性判据",
       "chapter": "01　实群、实形式与覆盖",
@@ -372,6 +388,7 @@
       "mentions": []
     },
     "G-polarPullback": {
+      "pdf": "pdf/01-scope.pdf#page=6",
       "lean": [],
       "title": "有限覆盖下拉回极分解",
       "chapter": "01　实群、实形式与覆盖",
@@ -387,6 +404,7 @@
       "mentions": []
     },
     "G-kvPair": {
+      "pdf": "pdf/01-scope.pdf#page=6",
       "lean": [],
       "title": "带实结构的约化对",
       "chapter": "01　实群、实形式与覆盖",
@@ -403,6 +421,7 @@
       "mentions": []
     },
     "G-kvReconstruct": {
+      "pdf": "pdf/01-scope.pdf#page=6",
       "lean": [],
       "title": "从约化对恢复实际群",
       "chapter": "01　实群、实形式与覆盖",
@@ -420,6 +439,7 @@
       "mentions": []
     },
     "G-kvInvolution": {
+      "pdf": "pdf/01-scope.pdf#page=7",
       "lean": [],
       "title": "将 Cartan 对合延拓到所有分支",
       "chapter": "01　实群、实形式与覆盖",
@@ -435,6 +455,7 @@
       "mentions": []
     },
     "G-centralPeriodMap": {
+      "pdf": "pdf/01-scope.pdf#page=7",
       "lean": [],
       "title": "紧底群上核周期的实延拓",
       "chapter": "01　实群、实形式与覆盖",
@@ -452,6 +473,7 @@
       "mentions": []
     },
     "G-compactDefect": {
+      "pdf": "pdf/01-scope.pdf#page=8",
       "lean": [],
       "title": "最大紧子群和环面商",
       "chapter": "01　实群、实形式与覆盖",
@@ -468,6 +490,7 @@
       "mentions": []
     },
     "G-invertingDeck": {
+      "pdf": "pdf/01-scope.pdf#page=8",
       "lean": [],
       "title": "反演分支破坏最大紧子群",
       "chapter": "01　实群、实形式与覆盖",
@@ -483,6 +506,7 @@
       "mentions": []
     },
     "G-periodTwist": {
+      "pdf": "pdf/01-scope.pdf#page=9",
       "lean": [],
       "title": "固定核型后的紧型分解",
       "chapter": "01　实群、实形式与覆盖",
@@ -499,6 +523,7 @@
       "mentions": []
     },
     "S-theta": {
+      "pdf": "pdf/02-structure.pdf#page=1",
       "lean": [],
       "title": "对合与正定型",
       "chapter": "02　从 Cartan 对合到抛物子群",
@@ -521,6 +546,7 @@
       "mentions": []
     },
     "S-split": {
+      "pdf": "pdf/02-structure.pdf#page=1",
       "lean": [],
       "title": "对合分次",
       "chapter": "02　从 Cartan 对合到抛物子群",
@@ -539,6 +565,7 @@
       "mentions": []
     },
     "S-global": {
+      "pdf": "pdf/02-structure.pdf#page=1",
       "lean": [],
       "title": "整体极分解与极大紧性",
       "chapter": "02　从 Cartan 对合到抛物子群",
@@ -563,6 +590,7 @@
       "mentions": []
     },
     "S-root": {
+      "pdf": "pdf/02-structure.pdf#page=2",
       "lean": [],
       "title": "两种 Cartan 与根",
       "chapter": "02　从 Cartan 对合到抛物子群",
@@ -580,6 +608,7 @@
       "mentions": []
     },
     "S-weight": {
+      "pdf": "pdf/02-structure.pdf#page=2",
       "lean": [],
       "title": "限制权空间的直和",
       "chapter": "02　从 Cartan 对合到抛物子群",
@@ -606,6 +635,7 @@
       "mentions": []
     },
     "S-reflect": {
+      "pdf": "pdf/02-structure.pdf#page=2",
       "lean": [],
       "title": "从一个根向量构造反射代表",
       "chapter": "02　从 Cartan 对合到抛物子群",
@@ -624,6 +654,7 @@
       "mentions": []
     },
     "S-regularCentralizer": {
+      "pdf": "pdf/02-structure.pdf#page=3",
       "lean": [],
       "title": "正则元的切向中心化子",
       "chapter": "02　从 Cartan 对合到抛物子群",
@@ -642,6 +673,7 @@
       "mentions": []
     },
     "S-maxFlat": {
+      "pdf": "pdf/02-structure.pdf#page=3",
       "lean": [],
       "title": "极大裂方向的共轭",
       "chapter": "02　从 Cartan 对合到抛物子群",
@@ -664,6 +696,7 @@
       "mentions": []
     },
     "S-torusConnected": {
+      "pdf": "pdf/02-structure.pdf#page=4",
       "lean": [],
       "title": "子环面在紧连通群中的中心化子",
       "chapter": "02　从 Cartan 对合到抛物子群",
@@ -680,6 +713,7 @@
       "mentions": []
     },
     "S-chamberKernel": {
+      "pdf": "pdf/02-structure.pdf#page=4",
       "lean": [],
       "title": "正室稳定子的核",
       "chapter": "02　从 Cartan 对合到抛物子群",
@@ -699,6 +733,7 @@
       "mentions": []
     },
     "S-rootInteger": {
+      "pdf": "pdf/02-structure.pdf#page=5",
       "lean": [],
       "title": "限制根的整性与可倍性",
       "chapter": "02　从 Cartan 对合到抛物子群",
@@ -716,6 +751,7 @@
       "mentions": []
     },
     "S-weyl": {
+      "pdf": "pdf/02-structure.pdf#page=5",
       "lean": [],
       "title": "限制 Weyl 群的生成",
       "chapter": "02　从 Cartan 对合到抛物子群",
@@ -737,6 +773,7 @@
       "mentions": []
     },
     "S-compactInner": {
+      "pdf": "pdf/02-structure.pdf#page=5",
       "lean": [],
       "title": "全紧群的伴随像落在连通紧内群",
       "chapter": "02　从 Cartan 对合到抛物子群",
@@ -755,6 +792,7 @@
       "mentions": []
     },
     "S-componentWeyl": {
+      "pdf": "pdf/02-structure.pdf#page=6",
       "lean": [],
       "title": "内性与非连通群的限制 Weyl 群",
       "chapter": "02　从 Cartan 对合到抛物子群",
@@ -777,6 +815,7 @@
       ]
     },
     "S-maxSplitCartan": {
+      "pdf": "pdf/02-structure.pdf#page=6",
       "lean": [],
       "title": "极大裂 Cartan 与两类根的限制",
       "chapter": "02　从 Cartan 对合到抛物子群",
@@ -793,6 +832,7 @@
       "mentions": []
     },
     "S-cartan": {
+      "pdf": "pdf/02-structure.pdf#page=7",
       "lean": [],
       "title": "一般 Cartan 的选择",
       "chapter": "02　从 Cartan 对合到抛物子群",
@@ -818,6 +858,7 @@
       "mentions": []
     },
     "S-cartanFinite": {
+      "pdf": "pdf/02-structure.pdf#page=7",
       "lean": [],
       "title": "实 Cartan 共轭类为何有限",
       "chapter": "02　从 Cartan 对合到抛物子群",
@@ -834,6 +875,7 @@
       "mentions": []
     },
     "S-nilBCH": {
+      "pdf": "pdf/02-structure.pdf#page=8",
       "lean": [],
       "title": "正权括号与幂零指数坐标",
       "chapter": "02　从 Cartan 对合到抛物子群",
@@ -850,6 +892,7 @@
       "mentions": []
     },
     "S-closedAN": {
+      "pdf": "pdf/02-structure.pdf#page=8",
       "lean": [],
       "title": "三角坐标确定闭的可解子群",
       "chapter": "02　从 Cartan 对合到抛物子群",
@@ -869,6 +912,7 @@
       "mentions": []
     },
     "S-openClosedAN": {
+      "pdf": "pdf/02-structure.pdf#page=9",
       "lean": [],
       "title": "可解子群在对称空间上的单传递",
       "chapter": "02　从 Cartan 对合到抛物子群",
@@ -888,6 +932,7 @@
       "mentions": []
     },
     "S-kan": {
+      "pdf": "pdf/02-structure.pdf#page=9",
       "lean": [],
       "title": "Iwasawa 坐标",
       "chapter": "02　从 Cartan 对合到抛物子群",
@@ -913,6 +958,7 @@
       "mentions": []
     },
     "S-cartanProjection": {
+      "pdf": "pdf/02-structure.pdf#page=10",
       "lean": [],
       "title": "双紧陪集与闭正室",
       "chapter": "02　从 Cartan 对合到抛物子群",
@@ -935,6 +981,7 @@
       ]
     },
     "S-nilOrbit": {
+      "pdf": "pdf/02-structure.pdf#page=10",
       "lean": [],
       "title": "幂零坐标中的正规化方程",
       "chapter": "02　从 Cartan 对合到抛物子群",
@@ -952,6 +999,7 @@
       "mentions": []
     },
     "S-bruhat": {
+      "pdf": "pdf/02-structure.pdf#page=11",
       "lean": [],
       "title": "Bruhat 胞腔",
       "chapter": "02　从 Cartan 对合到抛物子群",
@@ -974,6 +1022,7 @@
       "mentions": []
     },
     "S-nonreducedCell": {
+      "pdf": "pdf/02-structure.pdf#page=11",
       "lean": [],
       "title": "非约化秩一的胞腔维数",
       "chapter": "02　从 Cartan 对合到抛物子群",
@@ -993,6 +1042,7 @@
       ]
     },
     "S-faceGrading": {
+      "pdf": "pdf/02-structure.pdf#page=11",
       "lean": [],
       "title": "由一个面元读出实抛物子代数",
       "chapter": "02　从 Cartan 对合到抛物子群",
@@ -1014,6 +1064,7 @@
       "mentions": []
     },
     "S-standardRootSets": {
+      "pdf": "pdf/02-structure.pdf#page=12",
       "lean": [],
       "title": "标准抛物代数的完整根空间与根集",
       "chapter": "02　从 Cartan 对合到抛物子群",
@@ -1032,6 +1083,7 @@
       "mentions": []
     },
     "S-leviProjection": {
+      "pdf": "pdf/02-structure.pdf#page=12",
       "lean": [],
       "title": "裂中心的实字符坐标与 Levi 分支",
       "chapter": "02　从 Cartan 对合到抛物子群",
@@ -1052,6 +1104,7 @@
       "mentions": []
     },
     "S-fullIwasawa": {
+      "pdf": "pdf/02-structure.pdf#page=13",
       "lean": [],
       "title": "带裂中心及分支的 Iwasawa 坐标",
       "chapter": "02　从 Cartan 对合到抛物子群",
@@ -1072,6 +1125,7 @@
       "mentions": []
     },
     "S-faceCompact": {
+      "pdf": "pdf/02-structure.pdf#page=13",
       "lean": [],
       "title": "稳定面分次的紧群逐点固定裂中心",
       "chapter": "02　从 Cartan 对合到抛物子群",
@@ -1091,6 +1145,7 @@
       "mentions": []
     },
     "S-man": {
+      "pdf": "pdf/02-structure.pdf#page=14",
       "lean": [],
       "title": "标准抛物的 Langlands 分解",
       "chapter": "02　从 Cartan 对合到抛物子群",
@@ -1119,6 +1174,7 @@
       "mentions": []
     },
     "S-lift": {
+      "pdf": "pdf/02-structure.pdf#page=15",
       "lean": [],
       "title": "提升整体坐标",
       "chapter": "02　从 Cartan 对合到抛物子群",
@@ -1143,6 +1199,7 @@
       ]
     },
     "S-coverFlag": {
+      "pdf": "pdf/02-structure.pdf#page=15",
       "lean": [],
       "title": "覆盖下的 Weyl 商与旗商",
       "chapter": "02　从 Cartan 对合到抛物子群",
@@ -1158,6 +1215,7 @@
       "mentions": []
     },
     "S-kakRootBlock": {
+      "pdf": "pdf/02-structure.pdf#page=16",
       "lean": [],
       "title": "正则双紧坐标上的微分块",
       "chapter": "02　从 Cartan 对合到抛物子群",
@@ -1176,6 +1234,7 @@
       "mentions": []
     },
     "S-kakHaar": {
+      "pdf": "pdf/02-structure.pdf#page=16",
       "lean": [],
       "title": "双紧积分与 Haar 倍数",
       "chapter": "02　从 Cartan 对合到抛物子群",
@@ -1201,6 +1260,7 @@
       ]
     },
     "S-su21RadialVolume": {
+      "pdf": "pdf/02-structure.pdf#page=17",
       "lean": [],
       "title": "倍根对径向球体积的贡献",
       "chapter": "02　从 Cartan 对合到抛物子群",
@@ -1216,6 +1276,7 @@
       "mentions": []
     },
     "S-coverKakHaar": {
+      "pdf": "pdf/02-structure.pdf#page=17",
       "lean": [],
       "title": "有限覆盖的积分常数与无限覆盖的商空间",
       "chapter": "02　从 Cartan 对合到抛物子群",
@@ -1232,6 +1293,7 @@
       "mentions": []
     },
     "S-innerKakHaar": {
+      "pdf": "pdf/02-structure.pdf#page=17",
       "lean": [],
       "title": "内型群的全分支双紧积分",
       "chapter": "02　从 Cartan 对合到抛物子群",
@@ -1249,6 +1311,7 @@
       "mentions": []
     },
     "R-section": {
+      "pdf": "pdf/03-rank-one.pdf#page=1",
       "lean": [
         {
           "name": "RealSL",
@@ -1270,6 +1333,7 @@
       "mentions": []
     },
     "R-product": {
+      "pdf": "pdf/03-rank-one.pdf#page=1",
       "lean": [],
       "title": "唯一的光滑分解",
       "chapter": "03　秩一的全局坐标与覆盖 Cartan",
@@ -1288,6 +1352,7 @@
       "mentions": []
     },
     "R-cover": {
+      "pdf": "pdf/03-rank-one.pdf#page=1",
       "lean": [],
       "title": "秩一覆盖的紧方向",
       "chapter": "03　秩一的全局坐标与覆盖 Cartan",
@@ -1308,6 +1373,7 @@
       "mentions": []
     },
     "R-cartans": {
+      "pdf": "pdf/03-rank-one.pdf#page=2",
       "lean": [],
       "title": "两种 Cartan 与实 Weyl 群",
       "chapter": "03　秩一的全局坐标与覆盖 Cartan",
@@ -1327,6 +1393,7 @@
       "mentions": []
     },
     "R-cartansLift": {
+      "pdf": "pdf/03-rank-one.pdf#page=2",
       "lean": [],
       "title": "分裂 Cartan 的全逆像与覆盖中心",
       "chapter": "03　秩一的全局坐标与覆盖 Cartan",
@@ -1351,6 +1418,7 @@
       "mentions": []
     },
     "R-weights": {
+      "pdf": "pdf/03-rank-one.pdf#page=2",
       "lean": [
         {
           "name": "IsGenuine",
@@ -1376,6 +1444,7 @@
       "mentions": []
     },
     "R-longTest": {
+      "pdf": "pdf/03-rank-one.pdf#page=3",
       "lean": [],
       "title": "长根秩一子群检测连通覆盖",
       "chapter": "03　秩一的全局坐标与覆盖 Cartan",
@@ -1393,6 +1462,7 @@
       "mentions": []
     },
     "R-pairing": {
+      "pdf": "pdf/03-rank-one.pdf#page=3",
       "lean": [
         {
           "name": "IsGenuine",
@@ -1415,6 +1485,7 @@
       "mentions": []
     },
     "R-components": {
+      "pdf": "pdf/03-rank-one.pdf#page=4",
       "lean": [],
       "title": "交换配对经分支群分解",
       "chapter": "03　秩一的全局坐标与覆盖 Cartan",
@@ -1433,6 +1504,7 @@
       "mentions": []
     },
     "R-trace": {
+      "pdf": "pdf/03-rank-one.pdf#page=4",
       "lean": [],
       "title": "中心外的迹消失",
       "chapter": "03　秩一的全局坐标与覆盖 Cartan",
@@ -1449,6 +1521,7 @@
       "mentions": []
     },
     "R-central": {
+      "pdf": "pdf/03-rank-one.pdf#page=4",
       "lean": [],
       "title": "由真正中心特征重建",
       "chapter": "03　秩一的全局坐标与覆盖 Cartan",
@@ -1475,6 +1548,7 @@
       ]
     },
     "R-quaternionCartan": {
+      "pdf": "pdf/03-rank-one.pdf#page=5",
       "lean": [],
       "title": "两条符号方向的非交换例",
       "chapter": "03　秩一的全局坐标与覆盖 Cartan",
@@ -1497,6 +1571,7 @@
       ]
     },
     "R-weylLift": {
+      "pdf": "pdf/03-rank-one.pdf#page=5",
       "lean": [],
       "title": "群内 Weyl 代表的平方",
       "chapter": "03　秩一的全局坐标与覆盖 Cartan",
@@ -1512,6 +1587,7 @@
       "mentions": []
     },
     "R-linearResidual": {
+      "pdf": "pdf/03-rank-one.pdf#page=6",
       "lean": [],
       "title": "秩一覆盖的最大有限维可见商",
       "chapter": "03　秩一的全局坐标与覆盖 Cartan",
@@ -1529,6 +1605,7 @@
       "mentions": []
     },
     "R-centralIntegrability": {
+      "pdf": "pdf/03-rank-one.pdf#page=6",
       "lean": [],
       "title": "非紧中心对群上平方可积性的障碍",
       "chapter": "03　秩一的全局坐标与覆盖 Cartan",
@@ -1545,6 +1622,7 @@
       "mentions": []
     },
     "R-principalLattice": {
+      "pdf": "pdf/03-rank-one.pdf#page=6",
       "lean": [],
       "title": "实秩一归一化诱导与紧型格",
       "chapter": "03　秩一的全局坐标与覆盖 Cartan",
@@ -1566,6 +1644,7 @@
       "mentions": []
     },
     "R-principalLadder": {
+      "pdf": "pdf/03-rank-one.pdf#page=7",
       "lean": [],
       "title": "主系列的升降系数",
       "chapter": "03　秩一的全局坐标与覆盖 Cartan",
@@ -1590,6 +1669,7 @@
       ]
     },
     "R-signatureRatio": {
+      "pdf": "pdf/03-rank-one.pdf#page=7",
       "lean": [],
       "title": "Hermitian 型的相邻权比",
       "chapter": "03　秩一的全局坐标与覆盖 Cartan",
@@ -1611,6 +1691,7 @@
       "mentions": []
     },
     "R-complementaryInterval": {
+      "pdf": "pdf/03-rank-one.pdf#page=7",
       "lean": [],
       "title": "实参数开区间与酉完备化",
       "chapter": "03　秩一的全局坐标与覆盖 Cartan",
@@ -1629,6 +1710,7 @@
       "mentions": []
     },
     "R-complementaryWall": {
+      "pdf": "pdf/03-rank-one.pdf#page=8",
       "lean": [],
       "title": "第一个壁上的子模、商与半正定型",
       "chapter": "03　秩一的全局坐标与覆盖 Cartan",
@@ -1648,6 +1730,7 @@
       "mentions": []
     },
     "R-metaplecticComplement": {
+      "pdf": "pdf/03-rank-one.pdf#page=8",
       "lean": [],
       "title": "球面、奇权及 genuine 双覆盖的区别",
       "chapter": "03　秩一的全局坐标与覆盖 Cartan",
@@ -1664,6 +1747,7 @@
       "mentions": []
     },
     "R-genuineSignatureWall": {
+      "pdf": "pdf/03-rank-one.pdf#page=9",
       "lean": [],
       "title": "双覆盖第一壁的签名分次",
       "chapter": "03　秩一的全局坐标与覆盖 Cartan",
@@ -1681,6 +1765,7 @@
       ]
     },
     "R-su21BlattnerFan": {
+      "pdf": "pdf/03-rank-one.pdf#page=9",
       "lean": [],
       "title": "两个离散参数的全部紧型",
       "chapter": "03　秩一的全局坐标与覆盖 Cartan",
@@ -1699,6 +1784,7 @@
       "mentions": []
     },
     "R-su21AsymptoticK": {
+      "pdf": "pdf/03-rank-one.pdf#page=10",
       "lean": [],
       "title": "紧最高权的渐近方向",
       "chapter": "03　秩一的全局坐标与覆盖 Cartan",
@@ -1713,6 +1799,7 @@
       "mentions": []
     },
     "R-sphericalC": {
+      "pdf": "pdf/03-rank-one.pdf#page=10",
       "lean": [],
       "title": "反幂零积分的球标量",
       "chapter": "03　秩一的全局坐标与覆盖 Cartan",
@@ -1734,6 +1821,7 @@
       ]
     },
     "R-sphericalAsymptotic": {
+      "pdf": "pdf/03-rank-one.pdf#page=10",
       "lean": [],
       "title": "球函数的 Harish–Chandra 首项",
       "chapter": "03　秩一的全局坐标与覆盖 Cartan",
@@ -1750,6 +1838,7 @@
       "mentions": []
     },
     "R-sphericalNormalizedIntertwiner": {
+      "pdf": "pdf/03-rank-one.pdf#page=11",
       "lean": [],
       "title": "紧有限球族上的归一化 Weyl 交织",
       "chapter": "03　秩一的全局坐标与覆盖 Cartan",
@@ -1767,6 +1856,7 @@
       "mentions": []
     },
     "R-radialMetric": {
+      "pdf": "pdf/03-rank-one.pdf#page=11",
       "lean": [],
       "title": "正 Weyl 室中的不变 Laplace 算子",
       "chapter": "03　秩一的全局坐标与覆盖 Cartan",
@@ -1785,6 +1875,7 @@
       "mentions": []
     },
     "R-radialOrigin": {
+      "pdf": "pdf/03-rank-one.pdf#page=12",
       "lean": [],
       "title": "秩一光滑球解在原点的归一化",
       "chapter": "03　秩一的全局坐标与覆盖 Cartan",
@@ -1799,6 +1890,7 @@
       "mentions": []
     },
     "R-xiCritical": {
+      "pdf": "pdf/03-rank-one.pdf#page=12",
       "lean": [],
       "title": "零参数球函数的临界衰减与可积指数",
       "chapter": "03　秩一的全局坐标与覆盖 Cartan",
@@ -1814,6 +1906,7 @@
       "mentions": []
     },
     "U-action": {
+      "pdf": "pdf/04-unitary.pdf#page=1",
       "lean": [],
       "title": "连续表示与等价",
       "chapter": "04　连续表示与酉对偶",
@@ -1836,6 +1929,7 @@
       "mentions": []
     },
     "U-strong": {
+      "pdf": "pdf/04-unitary.pdf#page=1",
       "lean": [],
       "title": "酉作用的连续性",
       "chapter": "04　连续表示与酉对偶",
@@ -1855,6 +1949,7 @@
       "mentions": []
     },
     "U-schur": {
+      "pdf": "pdf/04-unitary.pdf#page=1",
       "lean": [],
       "title": "闭不变子空间与交换子",
       "chapter": "04　连续表示与酉对偶",
@@ -1883,6 +1978,7 @@
       "mentions": []
     },
     "U-gns": {
+      "pdf": "pdf/04-unitary.pdf#page=1",
       "lean": [],
       "title": "群的循环 GNS",
       "chapter": "04　连续表示与酉对偶",
@@ -1901,6 +1997,7 @@
       "mentions": []
     },
     "U-groupAlgebra": {
+      "pdf": "pdf/04-unitary.pdf#page=2",
       "lean": [],
       "title": "两个群代数",
       "chapter": "04　连续表示与酉对偶",
@@ -1917,6 +2014,7 @@
       "mentions": []
     },
     "U-integrated": {
+      "pdf": "pdf/04-unitary.pdf#page=2",
       "lean": [],
       "title": "积分表示及恢复群作用",
       "chapter": "04　连续表示与酉对偶",
@@ -1946,6 +2044,7 @@
       "mentions": []
     },
     "U-fell": {
+      "pdf": "pdf/04-unitary.pdf#page=2",
       "lean": [],
       "title": "弱包含与 Fell 拓扑",
       "chapter": "04　连续表示与酉对偶",
@@ -1968,6 +2067,7 @@
       "mentions": []
     },
     "U-kernel": {
+      "pdf": "pdf/04-unitary.pdf#page=3",
       "lean": [],
       "title": "弱包含的理想判据",
       "chapter": "04　连续表示与酉对偶",
@@ -1988,6 +2088,7 @@
       "mentions": []
     },
     "U-reduced": {
+      "pdf": "pdf/04-unitary.pdf#page=3",
       "lean": [],
       "title": "约化酉对偶",
       "chapter": "04　连续表示与酉对偶",
@@ -2005,6 +2106,7 @@
       "mentions": []
     },
     "U-centralSectors": {
+      "pdf": "pdf/04-unitary.pdf#page=3",
       "lean": [],
       "title": "有限中心核的谱投影",
       "chapter": "04　连续表示与酉对偶",
@@ -2023,6 +2125,7 @@
       "mentions": []
     },
     "U-sectorTopology": {
+      "pdf": "pdf/04-unitary.pdf#page=4",
       "lean": [],
       "title": "中心字符扇区的拓扑",
       "chapter": "04　连续表示与酉对偶",
@@ -2039,6 +2142,7 @@
       "mentions": []
     },
     "U-field": {
+      "pdf": "pdf/04-unitary.pdf#page=4",
       "lean": [],
       "title": "可测表示场与重数",
       "chapter": "04　连续表示与酉对偶",
@@ -2059,6 +2163,7 @@
       "mentions": []
     },
     "U-disintegrate": {
+      "pdf": "pdf/04-unitary.pdf#page=4",
       "lean": [],
       "title": "不可约分解的存在",
       "chapter": "04　连续表示与酉对偶",
@@ -2077,6 +2182,7 @@
       "mentions": []
     },
     "U-essentialNorm": {
+      "pdf": "pdf/04-unitary.pdf#page=5",
       "lean": [],
       "title": "直积分算子的本质上确界",
       "chapter": "04　连续表示与酉对偶",
@@ -2094,6 +2200,7 @@
       "mentions": []
     },
     "U-openIdeal": {
+      "pdf": "pdf/04-unitary.pdf#page=5",
       "lean": [],
       "title": "闭理想的开集与分解测度",
       "chapter": "04　连续表示与酉对偶",
@@ -2111,6 +2218,7 @@
       "mentions": []
     },
     "U-factor": {
+      "pdf": "pdf/04-unitary.pdf#page=6",
       "lean": [],
       "title": "因子表示与 type I",
       "chapter": "04　连续表示与酉对偶",
@@ -2135,6 +2243,7 @@
       ]
     },
     "U-primaryAmplification": {
+      "pdf": "pdf/04-unitary.pdf#page=6",
       "lean": [],
       "title": "单个 I 型因子表示的放大",
       "chapter": "04　连续表示与酉对偶",
@@ -2157,6 +2266,7 @@
       ]
     },
     "U-centerDecomp": {
+      "pdf": "pdf/04-unitary.pdf#page=6",
       "lean": [],
       "title": "中心分解与因子纤维",
       "chapter": "04　连续表示与酉对偶",
@@ -2176,6 +2286,7 @@
       "mentions": []
     },
     "U-kirillovMeasure": {
+      "pdf": "pdf/04-unitary.pdf#page=7",
       "lean": [],
       "title": "I 型群在拓扑对偶上的测度类与重数",
       "chapter": "04　连续表示与酉对偶",
@@ -2198,6 +2309,7 @@
       ]
     },
     "U-integral": {
+      "pdf": "pdf/04-unitary.pdf#page=7",
       "lean": [],
       "title": "直积分与唯一性",
       "chapter": "04　连续表示与酉对偶",
@@ -2218,6 +2330,7 @@
       ]
     },
     "U-admissible": {
+      "pdf": "pdf/04-unitary.pdf#page=8",
       "lean": [],
       "title": "不可约酉表示的紧型有限性",
       "chapter": "04　连续表示与酉对偶",
@@ -2238,6 +2351,7 @@
       ]
     },
     "U-ccr": {
+      "pdf": "pdf/04-unitary.pdf#page=8",
       "lean": [],
       "title": "容许性推出群代数的 CCR 性",
       "chapter": "04　连续表示与酉对偶",
@@ -2260,6 +2374,7 @@
       ]
     },
     "U-ccrDecomposition": {
+      "pdf": "pdf/04-unitary.pdf#page=9",
       "lean": [],
       "title": "CCR 群的分解及测度类唯一性",
       "chapter": "04　连续表示与酉对偶",
@@ -2283,6 +2398,7 @@
       ]
     },
     "U-coverMultiplier": {
+      "pdf": "pdf/04-unitary.pdf#page=9",
       "lean": [],
       "title": "给定覆盖与中心型的射影乘子",
       "chapter": "04　连续表示与酉对偶",
@@ -2299,6 +2415,7 @@
       "mentions": []
     },
     "U-diracPair": {
+      "pdf": "pdf/04-unitary.pdf#page=10",
       "lean": [],
       "title": "对称对的代数 Dirac 算子",
       "chapter": "04　连续表示与酉对偶",
@@ -2316,6 +2433,7 @@
       "mentions": []
     },
     "U-diracSquare": {
+      "pdf": "pdf/04-unitary.pdf#page=10",
       "lean": [],
       "title": "对称对的 Dirac 平方恒等式",
       "chapter": "04　连续表示与酉对偶",
@@ -2332,6 +2450,7 @@
       "mentions": []
     },
     "U-diracBound": {
+      "pdf": "pdf/04-unitary.pdf#page=10",
       "lean": [],
       "title": "Parthasarathy 不等式",
       "chapter": "04　连续表示与酉对偶",
@@ -2349,6 +2468,7 @@
       "mentions": []
     },
     "U-diracRankOne": {
+      "pdf": "pdf/04-unitary.pdf#page=11",
       "lean": [],
       "title": "旋转覆盖上的 Dirac 第一壁",
       "chapter": "04　连续表示与酉对偶",
@@ -2366,6 +2486,7 @@
       "mentions": []
     },
     "U-idealCode": {
+      "pdf": "pdf/04-unitary.pdf#page=11",
       "lean": [],
       "title": "可分群代数的可测理想坐标",
       "chapter": "04　连续表示与酉对偶",
@@ -2383,6 +2504,7 @@
       "mentions": []
     },
     "U-minimalCornerSelector": {
+      "pdf": "pdf/04-unitary.pdf#page=12",
       "lean": [],
       "title": "用最小角投影选取不可约代表",
       "chapter": "04　连续表示与酉对偶",
@@ -2404,6 +2526,7 @@
       ]
     },
     "U-postliminalBorel": {
+      "pdf": "pdf/04-unitary.pdf#page=12",
       "lean": [],
       "title": "含紧算子的不可约层之 Mackey 商",
       "chapter": "04　连续表示与酉对偶",
@@ -2428,6 +2551,7 @@
       ]
     },
     "U-hcSemisimpleFactor": {
+      "pdf": "pdf/04-unitary.pdf#page=13",
       "lean": [],
       "title": "连通半单 Lie 群的酉因子表示",
       "chapter": "04　连续表示与酉对偶",
@@ -2445,6 +2569,7 @@
       "mentions": []
     },
     "U-connectedReductiveCCR": {
+      "pdf": "pdf/04-unitary.pdf#page=13",
       "lean": [],
       "title": "连通约化 Lie 代数的实际群为 I 型且为 CCR",
       "chapter": "04　连续表示与酉对偶",
@@ -2467,6 +2592,7 @@
       ]
     },
     "U-connectedDualMultiplicity": {
+      "pdf": "pdf/04-unitary.pdf#page=14",
       "lean": [],
       "title": "连通约化群的 Mackey 商上重数",
       "chapter": "04　连续表示与酉对偶",
@@ -2484,6 +2610,7 @@
       "mentions": []
     },
     "U-finiteOrbitCommutant": {
+      "pdf": "pdf/04-unitary.pdf#page=14",
       "lean": [],
       "title": "限制到有限指标正规子群的不可约分量",
       "chapter": "04　连续表示与酉对偶",
@@ -2502,6 +2629,7 @@
       "mentions": []
     },
     "U-finiteIndexCCR": {
+      "pdf": "pdf/04-unitary.pdf#page=15",
       "lean": [],
       "title": "开正规有限扩张保 CCR",
       "chapter": "04　连续表示与酉对偶",
@@ -2521,6 +2649,7 @@
       "mentions": []
     },
     "U-centralCoverCCR": {
+      "pdf": "pdf/04-unitary.pdf#page=15",
       "lean": [],
       "title": "有限分支基群的全部离散中心覆盖",
       "chapter": "04　连续表示与酉对偶",
@@ -2541,6 +2670,7 @@
       "mentions": []
     },
     "U-infiniteComponentFactor": {
+      "pdf": "pdf/04-unitary.pdf#page=15",
       "lean": [],
       "title": "无限分支时约化 Lie 代数不足以给 I 型",
       "chapter": "04　连续表示与酉对偶",
@@ -2556,6 +2686,7 @@
       "mentions": []
     },
     "H-smooth": {
+      "pdf": "pdf/05-modules.pdf#page=1",
       "lean": [],
       "title": "光滑化与微分",
       "chapter": "05　光滑向量与 Harish--Chandra 模",
@@ -2580,6 +2711,7 @@
       "mentions": []
     },
     "H-density": {
+      "pdf": "pdf/05-modules.pdf#page=1",
       "lean": [],
       "title": "平滑卷积的稠密性",
       "chapter": "05　光滑向量与 Harish--Chandra 模",
@@ -2602,6 +2734,7 @@
       "mentions": []
     },
     "H-pair": {
+      "pdf": "pdf/05-modules.pdf#page=1",
       "lean": [],
       "title": "相容对与模",
       "chapter": "05　光滑向量与 Harish--Chandra 模",
@@ -2648,6 +2781,7 @@
       "mentions": []
     },
     "H-isotype": {
+      "pdf": "pdf/05-modules.pdf#page=1",
       "lean": [],
       "title": "紧型投影与光滑性",
       "chapter": "05　光滑向量与 Harish--Chandra 模",
@@ -2679,6 +2813,7 @@
       ]
     },
     "H-exactTypes": {
+      "pdf": "pdf/05-modules.pdf#page=2",
       "lean": [],
       "title": "紧有限部分保持短正合",
       "chapter": "05　光滑向量与 Harish--Chandra 模",
@@ -2705,6 +2840,7 @@
       "mentions": []
     },
     "H-smoothBoundary": {
+      "pdf": "pdf/05-modules.pdf#page=2",
       "lean": [],
       "title": "缺少紧型重数条件的反例",
       "chapter": "05　光滑向量与 Harish--Chandra 模",
@@ -2720,6 +2856,7 @@
       "mentions": []
     },
     "H-finite": {
+      "pdf": "pdf/05-modules.pdf#page=3",
       "lean": [],
       "title": "从群作用到相容模",
       "chapter": "05　光滑向量与 Harish--Chandra 模",
@@ -2741,6 +2878,7 @@
       "mentions": []
     },
     "H-noetherianTensor": {
+      "pdf": "pdf/05-modules.pdf#page=3",
       "lean": [],
       "title": "子模与有限维张量保持有限性",
       "chapter": "05　光滑向量与 Harish--Chandra 模",
@@ -2759,6 +2897,7 @@
       "mentions": []
     },
     "H-integrateMap": {
+      "pdf": "pdf/05-modules.pdf#page=3",
       "lean": [],
       "title": "微分交织与群分支",
       "chapter": "05　光滑向量与 Harish--Chandra 模",
@@ -2776,6 +2915,7 @@
       "mentions": []
     },
     "H-center": {
+      "pdf": "pdf/05-modules.pdf#page=4",
       "lean": [],
       "title": "两种无穷小特征",
       "chapter": "05　光滑向量与 Harish--Chandra 模",
@@ -2805,6 +2945,7 @@
       "mentions": []
     },
     "H-centerOrbit": {
+      "pdf": "pdf/05-modules.pdf#page=4",
       "lean": [],
       "title": "分支互换两个中心特征的简单模",
       "chapter": "05　光滑向量与 Harish--Chandra 模",
@@ -2822,6 +2963,7 @@
       "mentions": []
     },
     "H-pbwCharacter": {
+      "pdf": "pdf/05-modules.pdf#page=4",
       "lean": [],
       "title": "三角投影给出最高权上的中心作用",
       "chapter": "05　光滑向量与 Harish--Chandra 模",
@@ -2842,6 +2984,7 @@
       "mentions": []
     },
     "H-reflectionShift": {
+      "pdf": "pdf/05-modules.pdf#page=5",
       "lean": [],
       "title": "秩一奇异向量与半和移位",
       "chapter": "05　光滑向量与 Harish--Chandra 模",
@@ -2858,6 +3001,7 @@
       "mentions": []
     },
     "H-weightTraceInput": {
+      "pdf": "pdf/05-modules.pdf#page=5",
       "lean": [],
       "title": "迹幂所需的有限维最高权输入",
       "chapter": "05　光滑向量与 Harish--Chandra 模",
@@ -2872,6 +3016,7 @@
       "mentions": []
     },
     "H-chevalleyRestriction": {
+      "pdf": "pdf/05-modules.pdf#page=6",
       "lean": [],
       "title": "用迹幂实现 Chevalley 限制",
       "chapter": "05　光滑向量与 Harish--Chandra 模",
@@ -2888,6 +3033,7 @@
       "mentions": []
     },
     "H-centralSymbol": {
+      "pdf": "pdf/05-modules.pdf#page=6",
       "lean": [],
       "title": "对称化提升与中心的最高次项",
       "chapter": "05　光滑向量与 Harish--Chandra 模",
@@ -2904,6 +3050,7 @@
       "mentions": []
     },
     "H-hciso": {
+      "pdf": "pdf/05-modules.pdf#page=6",
       "lean": [],
       "title": "中心的 Harish–Chandra 同构",
       "chapter": "05　光滑向量与 Harish--Chandra 模",
@@ -2935,6 +3082,7 @@
       "mentions": []
     },
     "H-centralFiber": {
+      "pdf": "pdf/05-modules.pdf#page=7",
       "lean": [],
       "title": "固定中心特征的简单模有限性",
       "chapter": "05　光滑向量与 Harish--Chandra 模",
@@ -2952,6 +3100,7 @@
       "mentions": []
     },
     "H-osborneFactor": {
+      "pdf": "pdf/05-modules.pdf#page=7",
       "lean": [],
       "title": "包络代数的 Osborne 有限分解",
       "chapter": "05　光滑向量与 Harish--Chandra 模",
@@ -2969,6 +3118,7 @@
       "mentions": []
     },
     "H-finiteness": {
+      "pdf": "pdf/05-modules.pdf#page=8",
       "lean": [],
       "title": "有限生成与中心有限性",
       "chapter": "05　光滑向量与 Harish--Chandra 模",
@@ -2989,6 +3139,7 @@
       "mentions": []
     },
     "H-length": {
+      "pdf": "pdf/05-modules.pdf#page=8",
       "lean": [],
       "title": "有限长度",
       "chapter": "05　光滑向量与 Harish--Chandra 模",
@@ -3015,6 +3166,7 @@
       "mentions": []
     },
     "H-continuousDual": {
+      "pdf": "pdf/05-modules.pdf#page=9",
       "lean": [],
       "title": "Banach 对偶的连续部分",
       "chapter": "05　光滑向量与 Harish--Chandra 模",
@@ -3030,6 +3182,7 @@
       "mentions": []
     },
     "H-contragredient": {
+      "pdf": "pdf/05-modules.pdf#page=9",
       "lean": [],
       "title": "Harish–Chandra 逆否模",
       "chapter": "05　光滑向量与 Harish--Chandra 模",
@@ -3053,6 +3206,7 @@
       "mentions": []
     },
     "H-matrixAnalytic": {
+      "pdf": "pdf/05-modules.pdf#page=10",
       "lean": [],
       "title": "紧有限矩阵系数的解析性",
       "chapter": "05　光滑向量与 Harish--Chandra 模",
@@ -3077,6 +3231,7 @@
       ]
     },
     "H-compactDetect": {
+      "pdf": "pdf/05-modules.pdf#page=10",
       "lean": [],
       "title": "用紧型检测闭子空间",
       "chapter": "05　光滑向量与 Harish--Chandra 模",
@@ -3095,6 +3250,7 @@
       "mentions": []
     },
     "H-invariantClosure": {
+      "pdf": "pdf/05-modules.pdf#page=10",
       "lean": [],
       "title": "从 Banach 整体化的代数子模到闭群子表示",
       "chapter": "05　光滑向量与 Harish--Chandra 模",
@@ -3120,6 +3276,7 @@
       ]
     },
     "H-embedding": {
+      "pdf": "pdf/05-modules.pdf#page=11",
       "lean": [],
       "title": "极小主系列嵌入",
       "chapter": "05　光滑向量与 Harish--Chandra 模",
@@ -3141,6 +3298,7 @@
       "mentions": []
     },
     "H-compactCasimir": {
+      "pdf": "pdf/05-modules.pdf#page=11",
       "lean": [],
       "title": "紧 Casimir 与最高权的二次界",
       "chapter": "05　光滑向量与 Harish--Chandra 模",
@@ -3157,6 +3315,7 @@
       "mentions": []
     },
     "H-localEnergyCount": {
+      "pdf": "pdf/05-modules.pdf#page=12",
       "lean": [],
       "title": "紧齐性丛的低能量维数上界",
       "chapter": "05　光滑向量与 Harish--Chandra 模",
@@ -3171,6 +3330,7 @@
       "mentions": []
     },
     "H-typeGrowth": {
+      "pdf": "pdf/05-modules.pdf#page=12",
       "lean": [],
       "title": "紧等型空间的增长界",
       "chapter": "05　光滑向量与 Harish--Chandra 模",
@@ -3189,6 +3349,7 @@
       ]
     },
     "H-scale": {
+      "pdf": "pdf/05-modules.pdf#page=13",
       "lean": [],
       "title": "群尺度与缓增光滑范畴",
       "chapter": "05　光滑向量与 Harish--Chandra 模",
@@ -3208,6 +3369,7 @@
       "mentions": []
     },
     "H-seminormQuotient": {
+      "pdf": "pdf/05-modules.pdf#page=13",
       "lean": [],
       "title": "缓增 Fréchet 整体化的 Banach 半范商",
       "chapter": "05　光滑向量与 Harish--Chandra 模",
@@ -3226,6 +3388,7 @@
       "mentions": []
     },
     "H-frechetClosure": {
+      "pdf": "pdf/05-modules.pdf#page=13",
       "lean": [],
       "title": "光滑缓增整体化内的子模闭包",
       "chapter": "05　光滑向量与 Harish--Chandra 模",
@@ -3247,6 +3410,7 @@
       "mentions": []
     },
     "H-factorization": {
+      "pdf": "pdf/05-modules.pdf#page=14",
       "lean": [],
       "title": "光滑作用的卷积分解",
       "chapter": "05　光滑向量与 Harish--Chandra 模",
@@ -3264,6 +3428,7 @@
       "mentions": []
     },
     "H-schwartzAction": {
+      "pdf": "pdf/05-modules.pdf#page=14",
       "lean": [],
       "title": "Schwartz 作用重建光滑表示",
       "chapter": "05　光滑向量与 Harish--Chandra 模",
@@ -3281,6 +3446,7 @@
       "mentions": []
     },
     "H-minimal": {
+      "pdf": "pdf/05-modules.pdf#page=15",
       "lean": [],
       "title": "Schwartz 代数给出的极小整体化",
       "chapter": "05　光滑向量与 Harish--Chandra 模",
@@ -3304,6 +3470,7 @@
       "mentions": []
     },
     "H-minimalCriterion": {
+      "pdf": "pdf/05-modules.pdf#page=15",
       "lean": [],
       "title": "由 Schwartz 生成性辨认极小整体化",
       "chapter": "05　光滑向量与 Harish--Chandra 模",
@@ -3322,6 +3489,7 @@
       "mentions": []
     },
     "H-minimalQuotient": {
+      "pdf": "pdf/05-modules.pdf#page=15",
       "lean": [],
       "title": "极小整体化保商",
       "chapter": "05　光滑向量与 Harish--Chandra 模",
@@ -3339,6 +3507,7 @@
       "mentions": []
     },
     "H-goodExtension": {
+      "pdf": "pdf/05-modules.pdf#page=16",
       "lean": [],
       "title": "唯一整体化对扩张封闭",
       "chapter": "05　光滑向量与 Harish--Chandra 模",
@@ -3359,6 +3528,7 @@
       "mentions": []
     },
     "H-goodInduce": {
+      "pdf": "pdf/05-modules.pdf#page=16",
       "lean": [],
       "title": "抛物诱导传递唯一整体化",
       "chapter": "05　光滑向量与 Harish--Chandra 模",
@@ -3377,6 +3547,7 @@
       "mentions": []
     },
     "H-goodDeform": {
+      "pdf": "pdf/05-modules.pdf#page=16",
       "lean": [],
       "title": "可变形交织的像传递唯一整体化",
       "chapter": "05　光滑向量与 Harish--Chandra 模",
@@ -3394,6 +3565,7 @@
       "mentions": []
     },
     "H-global": {
+      "pdf": "pdf/05-modules.pdf#page=17",
       "lean": [],
       "title": "缓增光滑整体化",
       "chapter": "05　光滑向量与 Harish--Chandra 模",
@@ -3416,6 +3588,7 @@
       "mentions": []
     },
     "H-sobolev": {
+      "pdf": "pdf/05-modules.pdf#page=17",
       "lean": [],
       "title": "整体化范数的 Sobolev 比较",
       "chapter": "05　光滑向量与 Harish--Chandra 模",
@@ -3431,6 +3604,7 @@
       "mentions": []
     },
     "H-strictExact": {
+      "pdf": "pdf/05-modules.pdf#page=18",
       "lean": [],
       "title": "交织延拓与闭像",
       "chapter": "05　光滑向量与 Harish--Chandra 模",
@@ -3449,6 +3623,7 @@
       "mentions": []
     },
     "H-centralTwistBridge": {
+      "pdf": "pdf/05-modules.pdf#page=18",
       "lean": [],
       "title": "紧方向的字符扭转何时与代数作用相容",
       "chapter": "05　光滑向量与 Harish--Chandra 模",
@@ -3464,6 +3639,7 @@
       "mentions": []
     },
     "H-poissonClass": {
+      "pdf": "pdf/05-modules.pdf#page=18",
       "lean": [],
       "title": "共用一个增长指数的右紧有限函数",
       "chapter": "05　光滑向量与 Harish--Chandra 模",
@@ -3481,6 +3657,7 @@
       "mentions": []
     },
     "H-poissonRealization": {
+      "pdf": "pdf/05-modules.pdf#page=19",
       "lean": [],
       "title": "以诱导表示的连续泛函实现缓增函数",
       "chapter": "05　光滑向量与 Harish--Chandra 模",
@@ -3498,6 +3675,7 @@
       "mentions": []
     },
     "H-poissonKernel": {
+      "pdf": "pdf/05-modules.pdf#page=19",
       "lean": [],
       "title": "固定系数向量时边界数据的不唯一性",
       "chapter": "05　光滑向量与 Harish--Chandra 模",
@@ -3512,6 +3690,7 @@
       "mentions": []
     },
     "H-componentData": {
+      "pdf": "pdf/05-modules.pdf#page=20",
       "lean": [],
       "title": "分支代表作用与乘法因子",
       "chapter": "05　光滑向量与 Harish--Chandra 模",
@@ -3529,6 +3708,7 @@
       "mentions": []
     },
     "H-componentCategory": {
+      "pdf": "pdf/05-modules.pdf#page=20",
       "lean": [],
       "title": "相容模的下降与有限长度",
       "chapter": "05　光滑向量与 Harish--Chandra 模",
@@ -3548,6 +3728,7 @@
       "mentions": []
     },
     "H-componentGlobal": {
+      "pdf": "pdf/05-modules.pdf#page=20",
       "lean": [],
       "title": "Casselman–Wallach 等价的有限分支下降",
       "chapter": "05　光滑向量与 Harish--Chandra 模",
@@ -3568,6 +3749,7 @@
       ]
     },
     "H-componentClifford": {
+      "pdf": "pdf/05-modules.pdf#page=21",
       "lean": [],
       "title": "有限分支的不可约参数与射影重数",
       "chapter": "05　光滑向量与 Harish--Chandra 模",
@@ -3588,6 +3770,7 @@
       ]
     },
     "L-induce": {
+      "pdf": "pdf/06-induction.pdf#page=1",
       "lean": [],
       "title": "归一化诱导",
       "chapter": "06　从抛物诱导到容许对偶",
@@ -3622,6 +3805,7 @@
       "mentions": []
     },
     "L-compactTypes": {
+      "pdf": "pdf/06-induction.pdf#page=1",
       "lean": [],
       "title": "紧图像的重数与容许性",
       "chapter": "06　从抛物诱导到容许对偶",
@@ -3651,6 +3835,7 @@
       "mentions": []
     },
     "L-stageModulus": {
+      "pdf": "pdf/06-induction.pdf#page=1",
       "lean": [],
       "title": "嵌套抛物的模字符因子",
       "chapter": "06　从抛物诱导到容许对偶",
@@ -3669,6 +3854,7 @@
       "mentions": []
     },
     "L-stageInduction": {
+      "pdf": "pdf/06-induction.pdf#page=2",
       "lean": [],
       "title": "归一化抛物诱导分步",
       "chapter": "06　从抛物诱导到容许对偶",
@@ -3686,6 +3872,7 @@
       "mentions": []
     },
     "L-exact": {
+      "pdf": "pdf/06-induction.pdf#page=2",
       "lean": [],
       "title": "在紧有限模上抛物诱导的正合性",
       "chapter": "06　从抛物诱导到容许对偶",
@@ -3700,6 +3887,7 @@
       "mentions": []
     },
     "L-quotientHalfDensity": {
+      "pdf": "pdf/06-induction.pdf#page=3",
       "lean": [],
       "title": "商切空间与归一化半密度",
       "chapter": "06　从抛物诱导到容许对偶",
@@ -3720,6 +3908,7 @@
       "mentions": []
     },
     "L-unitary": {
+      "pdf": "pdf/06-induction.pdf#page=3",
       "lean": [],
       "title": "紧图像与酉诱导",
       "chapter": "06　从抛物诱导到容许对偶",
@@ -3748,6 +3937,7 @@
       "mentions": []
     },
     "L-stageUnitary": {
+      "pdf": "pdf/06-induction.pdf#page=3",
       "lean": [],
       "title": "酉诱导的分步范数",
       "chapter": "06　从抛物诱导到容许对偶",
@@ -3763,6 +3953,7 @@
       "mentions": []
     },
     "L-coverCompactNorm": {
+      "pdf": "pdf/06-induction.pdf#page=4",
       "lean": [],
       "title": "无限覆盖上的紧商内积",
       "chapter": "06　从抛物诱导到容许对偶",
@@ -3781,6 +3972,7 @@
       ]
     },
     "L-iwasawaHaar": {
+      "pdf": "pdf/06-induction.pdf#page=4",
       "lean": [],
       "title": "两种 Iwasawa 次序的 Haar 密度",
       "chapter": "06　从抛物诱导到容许对偶",
@@ -3798,6 +3990,7 @@
       "mentions": []
     },
     "L-parabolicHaar": {
+      "pdf": "pdf/06-induction.pdf#page=5",
       "lean": [],
       "title": "一般抛物的左 Haar 与紧商",
       "chapter": "06　从抛物诱导到容许对偶",
@@ -3817,6 +4010,7 @@
       "mentions": []
     },
     "L-openCellDensity": {
+      "pdf": "pdf/06-induction.pdf#page=5",
       "lean": [],
       "title": "从开胞腔读取紧商概率密度",
       "chapter": "06　从抛物诱导到容许对偶",
@@ -3836,6 +4030,7 @@
       "mentions": []
     },
     "L-rankOneCellDensity": {
+      "pdf": "pdf/06-induction.pdf#page=5",
       "lean": [],
       "title": "秩一中密度可积与交织积分临界点",
       "chapter": "06　从抛物诱导到容许对偶",
@@ -3852,6 +4047,7 @@
       "mentions": []
     },
     "L-tempered": {
+      "pdf": "pdf/06-induction.pdf#page=6",
       "lean": [],
       "title": "缓增与离散模中心",
       "chapter": "06　从抛物诱导到容许对偶",
@@ -3872,6 +4068,7 @@
       "mentions": []
     },
     "L-coinvariants": {
+      "pdf": "pdf/06-induction.pdf#page=6",
       "lean": [],
       "title": "抛物余不变量与指数",
       "chapter": "06　从抛物诱导到容许对偶",
@@ -3892,6 +4089,7 @@
       "mentions": []
     },
     "L-exponentSpectrum": {
+      "pdf": "pdf/06-induction.pdf#page=6",
       "lean": [],
       "title": "余不变量的有限指数谱",
       "chapter": "06　从抛物诱导到容许对偶",
@@ -3911,6 +4109,7 @@
       "mentions": []
     },
     "L-stageCoinvariants": {
+      "pdf": "pdf/06-induction.pdf#page=7",
       "lean": [],
       "title": "分步取余不变量",
       "chapter": "06　从抛物诱导到容许对偶",
@@ -3929,6 +4128,7 @@
       "mentions": []
     },
     "L-evaluateJet": {
+      "pdf": "pdf/06-induction.pdf#page=7",
       "lean": [],
       "title": "由抛物有限阶商计算诱导 Hom",
       "chapter": "06　从抛物诱导到容许对偶",
@@ -3947,6 +4147,7 @@
       "mentions": []
     },
     "L-separatedJets": {
+      "pdf": "pdf/06-induction.pdf#page=7",
       "lean": [],
       "title": "有限阶余不变量分离向量",
       "chapter": "06　从抛物诱导到容许对偶",
@@ -3964,6 +4165,7 @@
       "mentions": []
     },
     "L-subrepresentation": {
+      "pdf": "pdf/06-induction.pdf#page=8",
       "lean": [],
       "title": "主系列嵌入",
       "chapter": "06　从抛物诱导到容许对偶",
@@ -3983,6 +4185,7 @@
       "mentions": []
     },
     "L-growth": {
+      "pdf": "pdf/06-induction.pdf#page=8",
       "lean": [],
       "title": "闭正室的增长估计",
       "chapter": "06　从抛物诱导到容许对偶",
@@ -4002,6 +4205,7 @@
       "mentions": []
     },
     "L-temperedRealize": {
+      "pdf": "pdf/06-induction.pdf#page=9",
       "lean": [],
       "title": "代数 tempered 模的酉实现",
       "chapter": "06　从抛物诱导到容许对偶",
@@ -4020,6 +4224,7 @@
       "mentions": []
     },
     "L-intertwine": {
+      "pdf": "pdf/06-induction.pdf#page=9",
       "lean": [],
       "title": "标准交织族",
       "chapter": "06　从抛物诱导到容许对偶",
@@ -4042,6 +4247,7 @@
       "mentions": []
     },
     "L-strictIntegral": {
+      "pdf": "pdf/06-induction.pdf#page=9",
       "lean": [],
       "title": "严格正室中的弱交织积分",
       "chapter": "06　从抛物诱导到容许对偶",
@@ -4062,6 +4268,7 @@
       "mentions": []
     },
     "L-openCellDetector": {
+      "pdf": "pdf/06-induction.pdf#page=10",
       "lean": [],
       "title": "开胞腔检出非零交织值",
       "chapter": "06　从抛物诱导到容许对偶",
@@ -4079,6 +4286,7 @@
       "mentions": []
     },
     "L-oppositeJacquetValue": {
+      "pdf": "pdf/06-induction.pdf#page=10",
       "lean": [],
       "title": "取值积分的相反抛物特征",
       "chapter": "06　从抛物诱导到容许对偶",
@@ -4097,6 +4305,7 @@
       "mentions": []
     },
     "L-rayDetection": {
+      "pdf": "pdf/06-induction.pdf#page=11",
       "lean": [],
       "title": "严格内射线上的矩阵系数首项",
       "chapter": "06　从抛物诱导到容许对偶",
@@ -4117,6 +4326,7 @@
       ]
     },
     "L-cyclicImage": {
+      "pdf": "pdf/06-induction.pdf#page=11",
       "lean": [],
       "title": "反向交织的循环生成元",
       "chapter": "06　从抛物诱导到容许对偶",
@@ -4139,6 +4349,7 @@
       "mentions": []
     },
     "L-quotient": {
+      "pdf": "pdf/06-induction.pdf#page=12",
       "lean": [],
       "title": "唯一不可约商",
       "chapter": "06　从抛物诱导到容许对偶",
@@ -4158,6 +4369,7 @@
       "mentions": []
     },
     "L-oppositeSocle": {
+      "pdf": "pdf/06-induction.pdf#page=12",
       "lean": [],
       "title": "相反标准模的唯一简单子模",
       "chapter": "06　从抛物诱导到容许对偶",
@@ -4182,6 +4394,7 @@
       ]
     },
     "L-dualStandardArrow": {
+      "pdf": "pdf/06-induction.pdf#page=12",
       "lean": [],
       "title": "反向交织转置的核与正规参数",
       "chapter": "06　从抛物诱导到容许对偶",
@@ -4203,6 +4416,7 @@
       ]
     },
     "L-extremal": {
+      "pdf": "pdf/06-induction.pdf#page=13",
       "lean": [],
       "title": "极端指数与相反抛物嵌入",
       "chapter": "06　从抛物诱导到容许对偶",
@@ -4222,6 +4436,7 @@
       "mentions": []
     },
     "L-disjoint": {
+      "pdf": "pdf/06-induction.pdf#page=13",
       "lean": [],
       "title": "由首项分离标准数据",
       "chapter": "06　从抛物诱导到容许对偶",
@@ -4242,6 +4457,7 @@
       ]
     },
     "L-planeLineDual": {
+      "pdf": "pdf/06-induction.pdf#page=14",
       "lean": [],
       "title": "非紧 Levi 的标准商为何换到另一标准抛物",
       "chapter": "06　从抛物诱导到容许对偶",
@@ -4260,6 +4476,7 @@
       "mentions": []
     },
     "L-classify": {
+      "pdf": "pdf/06-induction.pdf#page=14",
       "lean": [],
       "title": "穷尽与参数唯一",
       "chapter": "06　从抛物诱导到容许对偶",
@@ -4286,6 +4503,7 @@
       ]
     },
     "L-parameterOrder": {
+      "pdf": "pdf/06-induction.pdf#page=15",
       "lean": [],
       "title": "标准模其他组成因子的参数下降",
       "chapter": "06　从抛物诱导到容许对偶",
@@ -4301,6 +4519,7 @@
       "mentions": []
     },
     "L-oddWallSplit": {
+      "pdf": "pdf/06-induction.pdf#page=15",
       "lean": [],
       "title": "奇主系列零参数上的两个缓增直和因子",
       "chapter": "06　从抛物诱导到容许对偶",
@@ -4327,6 +4546,7 @@
       ]
     },
     "L-wallInvolution": {
+      "pdf": "pdf/06-induction.pdf#page=16",
       "lean": [],
       "title": "以最低正奇权归一化的 Weyl 交织",
       "chapter": "06　从抛物诱导到容许对偶",
@@ -4344,6 +4564,7 @@
       "mentions": []
     },
     "L-wallRGroup": {
+      "pdf": "pdf/06-induction.pdf#page=16",
       "lean": [],
       "title": "墙上 R 群的字符与严格正室的标准商",
       "chapter": "06　从抛物诱导到容许对偶",
@@ -4363,6 +4584,7 @@
       "mentions": []
     },
     "L-evenWallScalar": {
+      "pdf": "pdf/06-induction.pdf#page=17",
       "lean": [],
       "title": "同一 Weyl 稳定子下的偶权对照",
       "chapter": "06　从抛物诱导到容许对偶",
@@ -4383,6 +4605,7 @@
       ]
     },
     "L-cohomological": {
+      "pdf": "pdf/06-induction.pdf#page=17",
       "lean": [],
       "title": "上同调诱导的函子",
       "chapter": "06　从抛物诱导到容许对偶",
@@ -4403,6 +4626,7 @@
       "mentions": []
     },
     "L-goodrange": {
+      "pdf": "pdf/06-induction.pdf#page=17",
       "lean": [],
       "title": "好范围集中与酉性",
       "chapter": "06　从抛物诱导到容许对偶",
@@ -4421,6 +4645,7 @@
       "mentions": []
     },
     "L-componentClassification": {
+      "pdf": "pdf/06-induction.pdf#page=18",
       "lean": [],
       "title": "由连通 Langlands 参数到全群简单对象",
       "chapter": "06　从抛物诱导到容许对偶",
@@ -4438,6 +4663,7 @@
       "mentions": []
     },
     "X-flag": {
+      "pdf": "pdf/07-geometry.pdf#page=1",
       "lean": [],
       "title": "轨道和系数",
       "chapter": "07　旗簇、局部化与标准对象",
@@ -4476,6 +4702,7 @@
       "mentions": []
     },
     "X-matsuki": {
+      "pdf": "pdf/07-geometry.pdf#page=1",
       "lean": [],
       "title": "两种轨道分层",
       "chapter": "07　旗簇、局部化与标准对象",
@@ -4493,6 +4720,7 @@
       "mentions": []
     },
     "X-adjunction": {
+      "pdf": "pdf/07-geometry.pdf#page=1",
       "lean": [],
       "title": "定位与截面的伴随",
       "chapter": "07　旗簇、局部化与标准对象",
@@ -4515,6 +4743,7 @@
       "mentions": []
     },
     "X-localize": {
+      "pdf": "pdf/07-geometry.pdf#page=1",
       "lean": [],
       "title": "局部化与截面",
       "chapter": "07　旗簇、局部化与标准对象",
@@ -4545,6 +4774,7 @@
       ]
     },
     "X-singularQuotient": {
+      "pdf": "pdf/07-geometry.pdf#page=2",
       "lean": [],
       "title": "反占优参数的截面商",
       "chapter": "07　旗簇、局部化与标准对象",
@@ -4562,6 +4792,7 @@
       "mentions": []
     },
     "X-intermediateImage": {
+      "pdf": "pdf/07-geometry.pdf#page=2",
       "lean": [],
       "title": "中间延拓的像",
       "chapter": "07　旗簇、局部化与标准对象",
@@ -4589,6 +4820,7 @@
       "mentions": []
     },
     "X-simple": {
+      "pdf": "pdf/07-geometry.pdf#page=2",
       "lean": [],
       "title": "单对象及标准延拓",
       "chapter": "07　旗簇、局部化与标准对象",
@@ -4620,6 +4852,7 @@
       "mentions": []
     },
     "X-closedStandard": {
+      "pdf": "pdf/07-geometry.pdf#page=3",
       "lean": [],
       "title": "闭轨道上的标准层",
       "chapter": "07　旗簇、局部化与标准对象",
@@ -4639,6 +4872,7 @@
       "mentions": []
     },
     "X-rankOneObstruction": {
+      "pdf": "pdf/07-geometry.pdf#page=3",
       "lean": [],
       "title": "复单根的秩一可约障碍",
       "chapter": "07　旗簇、局部化与标准对象",
@@ -4654,6 +4888,7 @@
       "mentions": []
     },
     "X-orbitInvariant": {
+      "pdf": "pdf/07-geometry.pdf#page=4",
       "lean": [],
       "title": "轨道的实分量和奇异根系",
       "chapter": "07　旗簇、局部化与标准对象",
@@ -4673,6 +4908,7 @@
       "mentions": []
     },
     "X-survival": {
+      "pdf": "pdf/07-geometry.pdf#page=4",
       "lean": [],
       "title": "简单层截面非零的根判据",
       "chapter": "07　旗簇、局部化与标准对象",
@@ -4692,6 +4928,7 @@
       ]
     },
     "X-temperedStandard": {
+      "pdf": "pdf/07-geometry.pdf#page=4",
       "lean": [],
       "title": "缓增情形的标准层比较",
       "chapter": "07　旗簇、局部化与标准对象",
@@ -4708,6 +4945,7 @@
       "mentions": []
     },
     "X-vanishingExample": {
+      "pdf": "pdf/07-geometry.pdf#page=5",
       "lean": [],
       "title": "奇异扭曲的零截面实例",
       "chapter": "07　旗簇、局部化与标准对象",
@@ -4724,6 +4962,7 @@
       "mentions": []
     },
     "X-signOrbit": {
+      "pdf": "pdf/07-geometry.pdf#page=5",
       "lean": [],
       "title": "实秩一的开轨道与两种系数",
       "chapter": "07　旗簇、局部化与标准对象",
@@ -4743,6 +4982,7 @@
       "mentions": []
     },
     "X-oddComparison": {
+      "pdf": "pdf/07-geometry.pdf#page=5",
       "lean": [],
       "title": "奇权开轨道截面与正室标准商",
       "chapter": "07　旗簇、局部化与标准对象",
@@ -4761,6 +5001,7 @@
       "mentions": []
     },
     "X-pointSections": {
+      "pdf": "pdf/07-geometry.pdf#page=6",
       "lean": [],
       "title": "两个闭点的微分模截面",
       "chapter": "07　旗簇、局部化与标准对象",
@@ -4782,6 +5023,7 @@
       "mentions": []
     },
     "X-rankOneFibre": {
+      "pdf": "pdf/07-geometry.pdf#page=6",
       "lean": [],
       "title": "一个完整的正则整几何参数纤维",
       "chapter": "07　旗簇、局部化与标准对象",
@@ -4803,6 +5045,7 @@
       "mentions": []
     },
     "X-affineOrbit": {
+      "pdf": "pdf/07-geometry.pdf#page=7",
       "lean": [],
       "title": "对称轨道的仿射嵌入",
       "chapter": "07　旗簇、局部化与标准对象",
@@ -4821,6 +5064,7 @@
       "mentions": []
     },
     "X-dualityBridge": {
+      "pdf": "pdf/07-geometry.pdf#page=7",
       "lean": [],
       "title": "标准直像的上同调诱导对偶",
       "chapter": "07　旗簇、局部化与标准对象",
@@ -4842,6 +5086,7 @@
       "mentions": []
     },
     "X-weightModel": {
+      "pdf": "pdf/07-geometry.pdf#page=8",
       "lean": [],
       "title": "扭曲开轨道的齐次函数权模型",
       "chapter": "07　旗簇、局部化与标准对象",
@@ -4871,6 +5116,7 @@
       ]
     },
     "X-openSimpleFamily": {
+      "pdf": "pdf/07-geometry.pdf#page=8",
       "lean": [],
       "title": "非零指数的开轨道简单商",
       "chapter": "07　旗簇、局部化与标准对象",
@@ -4888,6 +5134,7 @@
       "mentions": []
     },
     "X-polynomialQuotient": {
+      "pdf": "pdf/07-geometry.pdf#page=9",
       "lean": [],
       "title": "整扭曲下的有限维商",
       "chapter": "07　旗簇、局部化与标准对象",
@@ -4906,6 +5153,7 @@
       "mentions": []
     },
     "X-voganSubstandard": {
+      "pdf": "pdf/07-geometry.pdf#page=9",
       "lean": [],
       "title": "Vogan 的整特征标准子模比较",
       "chapter": "07　旗簇、局部化与标准对象",
@@ -4923,6 +5171,7 @@
       "mentions": []
     },
     "X-positiveFibre": {
+      "pdf": "pdf/07-geometry.pdf#page=10",
       "lean": [],
       "title": "秩一正室的几何与解析参数纤维",
       "chapter": "07　旗簇、局部化与标准对象",
@@ -4943,6 +5192,7 @@
       "mentions": []
     },
     "X-coverEquivalence": {
+      "pdf": "pdf/07-geometry.pdf#page=10",
       "lean": [],
       "title": "沿代数紧群覆盖提升局部化等价",
       "chapter": "07　旗簇、局部化与标准对象",
@@ -4965,6 +5215,7 @@
       ]
     },
     "X-metaplecticOpen": {
+      "pdf": "pdf/07-geometry.pdf#page=11",
       "lean": [],
       "title": "旋转双覆盖的两个真正开轨道系数",
       "chapter": "07　旗簇、局部化与标准对象",
@@ -4984,6 +5235,7 @@
       "mentions": []
     },
     "X-compare": {
+      "pdf": "pdf/07-geometry.pdf#page=11",
       "lean": [],
       "title": "两种标准参数的比较",
       "chapter": "07　旗簇、局部化与标准对象",
@@ -5015,6 +5267,7 @@
       ]
     },
     "X-geometricClassification": {
+      "pdf": "pdf/07-geometry.pdf#page=12",
       "lean": [],
       "title": "以几何为起点的分类证明",
       "chapter": "07　旗簇、局部化与标准对象",
@@ -5040,6 +5293,7 @@
       ]
     },
     "X-sectorOnOrbit": {
+      "pdf": "pdf/07-geometry.pdf#page=12",
       "lean": [],
       "title": "轨道容许哪些覆盖核字符",
       "chapter": "07　旗簇、局部化与标准对象",
@@ -5064,6 +5318,7 @@
       ]
     },
     "X-orbitConormal": {
+      "pdf": "pdf/07-geometry.pdf#page=13",
       "lean": [],
       "title": "有限轨道上的余法丛界",
       "chapter": "07　旗簇、局部化与标准对象",
@@ -5083,6 +5338,7 @@
       ]
     },
     "X-orbitRegular": {
+      "pdf": "pdf/07-geometry.pdf#page=13",
       "lean": [],
       "title": "轨道等变联络与正则性",
       "chapter": "07　旗簇、局部化与标准对象",
@@ -5104,6 +5360,7 @@
       ]
     },
     "X-weakOrbitTest": {
+      "pdf": "pdf/07-geometry.pdf#page=13",
       "lean": [],
       "title": "检验弱等变与解析单值化的两个例子",
       "chapter": "07　旗簇、局部化与标准对象",
@@ -5119,6 +5376,7 @@
       "mentions": []
     },
     "X-twistedStabilizer": {
+      "pdf": "pdf/07-geometry.pdf#page=14",
       "lean": [],
       "title": "稳定子单位分支角色与核型",
       "chapter": "07　旗簇、局部化与标准对象",
@@ -5133,6 +5391,7 @@
       "mentions": []
     },
     "X-untwistedSectorList": {
+      "pdf": "pdf/07-geometry.pdf#page=14",
       "lean": [],
       "title": "未扭曲覆盖扇区的几何参数表",
       "chapter": "07　旗簇、局部化与标准对象",
@@ -5153,6 +5412,7 @@
       ]
     },
     "X-allRotationSectors": {
+      "pdf": "pdf/07-geometry.pdf#page=14",
       "lean": [],
       "title": "旋转圈任意有限覆盖的非平凡扇区",
       "chapter": "07　旗簇、局部化与标准对象",
@@ -5173,6 +5433,7 @@
       ]
     },
     "X-resonantBoundary": {
+      "pdf": "pdf/07-geometry.pdf#page=15",
       "lean": [],
       "title": "共振系数在两个闭点的子商",
       "chapter": "07　旗簇、局部化与标准对象",
@@ -5192,6 +5453,7 @@
       "mentions": []
     },
     "X-wallSections": {
+      "pdf": "pdf/07-geometry.pdf#page=15",
       "lean": [],
       "title": "零参数上的自然映射在截面中消失",
       "chapter": "07　旗簇、局部化与标准对象",
@@ -5215,6 +5477,7 @@
       ]
     },
     "X-singularRotationFibre": {
+      "pdf": "pdf/07-geometry.pdf#page=16",
       "lean": [],
       "title": "所有有限旋转覆盖的奇异精确中心纤维",
       "chapter": "07　旗簇、局部化与标准对象",
@@ -5237,6 +5500,7 @@
       ]
     },
     "X-nonintegralStrings": {
+      "pdf": "pdf/07-geometry.pdf#page=16",
       "lean": [],
       "title": "按断边列尽非整精确中心纤维",
       "chapter": "07　旗簇、局部化与标准对象",
@@ -5257,6 +5521,7 @@
       ]
     },
     "X-nonintegralArrows": {
+      "pdf": "pdf/07-geometry.pdf#page=17",
       "lean": [],
       "title": "相反参数在断边的两个交织映射",
       "chapter": "07　旗簇、局部化与标准对象",
@@ -5277,6 +5542,7 @@
       ]
     },
     "X-coverPositiveFibre": {
+      "pdf": "pdf/07-geometry.pdf#page=17",
       "lean": [],
       "title": "非整参数开轨道的标准层与正室商",
       "chapter": "07　旗簇、局部化与标准对象",
@@ -5299,6 +5565,7 @@
       ]
     },
     "X-secondGenuineWall": {
+      "pdf": "pdf/07-geometry.pdf#page=18",
       "lean": [],
       "title": "双覆盖第二个半整壁的两个正室商",
       "chapter": "07　旗簇、局部化与标准对象",
@@ -5315,6 +5582,7 @@
       "mentions": []
     },
     "X-transverseExponents": {
+      "pdf": "pdf/07-geometry.pdf#page=18",
       "lean": [],
       "title": "由横截的 Bruhat 相对位置检测截面指数",
       "chapter": "07　旗簇、局部化与标准对象",
@@ -5332,6 +5600,7 @@
       "mentions": []
     },
     "X-closedDiscreteFibre": {
+      "pdf": "pdf/07-geometry.pdf#page=19",
       "lean": [],
       "title": "从闭旗及稳定子字符枚举离散系列",
       "chapter": "07　旗簇、局部化与标准对象",
@@ -5354,6 +5623,7 @@
       ]
     },
     "X-spFourClosedFlags": {
+      "pdf": "pdf/07-geometry.pdf#page=19",
       "lean": [],
       "title": "实辛群四个闭轨道与同一精确特征",
       "chapter": "07　旗簇、局部化与标准对象",
@@ -5374,6 +5644,7 @@
       ]
     },
     "X-spFourScalarParameters": {
+      "pdf": "pdf/07-geometry.pdf#page=20",
       "lean": [],
       "title": "从两个标量旗读出辛群的缓增标准数据",
       "chapter": "07　旗簇、局部化与标准对象",
@@ -5396,6 +5667,7 @@
       ]
     },
     "X-spFourMixedKTypes": {
+      "pdf": "pdf/07-geometry.pdf#page=20",
       "lean": [],
       "title": "两个混合闭旗的全部紧型与最低紧型",
       "chapter": "07　旗簇、局部化与标准对象",
@@ -5415,6 +5687,7 @@
       ]
     },
     "X-spFourDiscreteLabels": {
+      "pdf": "pdf/07-geometry.pdf#page=21",
       "lean": [],
       "title": "四个闭旗的离散 Harish–Chandra 参数",
       "chapter": "07　旗簇、局部化与标准对象",
@@ -5438,6 +5711,7 @@
       ]
     },
     "C-linearProduct": {
+      "pdf": "pdf/08-characters.pdf#page=1",
       "lean": [],
       "title": "中心乘法与参数的下降",
       "chapter": "08　从迹到特征标公式",
@@ -5458,6 +5732,7 @@
       "mentions": []
     },
     "C-traceConventions": {
+      "pdf": "pdf/08-characters.pdf#page=1",
       "lean": [],
       "title": "特征标的三种写法",
       "chapter": "08　从迹到特征标公式",
@@ -5479,6 +5754,7 @@
       "mentions": []
     },
     "C-gradedTypeBound": {
+      "pdf": "pdf/08-characters.pdf#page=2",
       "lean": [],
       "title": "有限生成与有限重数给出多项式界",
       "chapter": "08　从迹到特征标公式",
@@ -5496,6 +5772,7 @@
       "mentions": []
     },
     "C-traceEstimate": {
+      "pdf": "pdf/08-characters.pdf#page=2",
       "lean": [],
       "title": "用紧型增长判定卷积迹类",
       "chapter": "08　从迹到特征标公式",
@@ -5516,6 +5793,7 @@
       ]
     },
     "C-finiteCoverTrace": {
+      "pdf": "pdf/08-characters.pdf#page=3",
       "lean": [],
       "title": "不经主系列嵌入的迹类判据",
       "chapter": "08　从迹到特征标公式",
@@ -5538,6 +5816,7 @@
       "mentions": []
     },
     "C-trace": {
+      "pdf": "pdf/08-characters.pdf#page=3",
       "lean": [],
       "title": "从卷积到不变分布",
       "chapter": "08　从迹到特征标公式",
@@ -5566,6 +5845,7 @@
       "mentions": []
     },
     "C-eigen": {
+      "pdf": "pdf/08-characters.pdf#page=4",
       "lean": [],
       "title": "中心的微分方程",
       "chapter": "08　从迹到特征标公式",
@@ -5583,6 +5863,7 @@
       "mentions": []
     },
     "C-descent": {
+      "pdf": "pdf/08-characters.pdf#page=4",
       "lean": [],
       "title": "半单点附近的下降",
       "chapter": "08　从迹到特征标公式",
@@ -5601,6 +5882,7 @@
       "mentions": []
     },
     "C-sliceTests": {
+      "pdf": "pdf/08-characters.pdf#page=5",
       "lean": [],
       "title": "由测试密度刻画下降",
       "chapter": "08　从迹到特征标公式",
@@ -5620,6 +5902,7 @@
       "mentions": []
     },
     "C-radial": {
+      "pdf": "pdf/08-characters.pdf#page=5",
       "lean": [],
       "title": "Cartan 上的径向部分",
       "chapter": "08　从迹到特征标公式",
@@ -5646,6 +5929,7 @@
       ]
     },
     "C-finiteDistribution": {
+      "pdf": "pdf/08-characters.pdf#page=6",
       "lean": [],
       "title": "完全不变开集和中心有限的分布",
       "chapter": "08　从迹到特征标公式",
@@ -5665,6 +5949,7 @@
       "mentions": []
     },
     "C-radialKernel": {
+      "pdf": "pdf/08-characters.pdf#page=6",
       "lean": [],
       "title": "零径向部分消灭不变分布",
       "chapter": "08　从迹到特征标公式",
@@ -5682,6 +5967,7 @@
       "mentions": []
     },
     "C-regularity": {
+      "pdf": "pdf/08-characters.pdf#page=6",
       "lean": [],
       "title": "正则性与局部可积性",
       "chapter": "08　从迹到特征标公式",
@@ -5710,6 +5996,7 @@
       "mentions": []
     },
     "C-unique": {
+      "pdf": "pdf/08-characters.pdf#page=7",
       "lean": [],
       "title": "正则限制的单射性",
       "chapter": "08　从迹到特征标公式",
@@ -5726,6 +6013,7 @@
       "mentions": []
     },
     "C-independent": {
+      "pdf": "pdf/08-characters.pdf#page=7",
       "lean": [],
       "title": "线性无关及唯一性",
       "chapter": "08　从迹到特征标公式",
@@ -5746,6 +6034,7 @@
       "mentions": []
     },
     "C-regularDiscriminant": {
+      "pdf": "pdf/08-characters.pdf#page=8",
       "lean": [],
       "title": "伴随判别式在每个分支选出余零测开集",
       "chapter": "08　从迹到特征标公式",
@@ -5766,6 +6055,7 @@
       "mentions": []
     },
     "C-cartanConjugationDegree": {
+      "pdf": "pdf/08-characters.pdf#page=8",
       "lean": [],
       "title": "正则共轭映射的次数与 Jacobian",
       "chapter": "08　从迹到特征标公式",
@@ -5784,6 +6074,7 @@
       ]
     },
     "C-WeylIntegral": {
+      "pdf": "pdf/08-characters.pdf#page=9",
       "lean": [],
       "title": "群上的 Weyl 积分公式",
       "chapter": "08　从迹到特征标公式",
@@ -5802,6 +6093,7 @@
       "mentions": []
     },
     "C-WeylSLtwo": {
+      "pdf": "pdf/08-characters.pdf#page=9",
       "lean": [],
       "title": "实秩一中两类 Cartan 的积分权重",
       "chapter": "08　从迹到特征标公式",
@@ -5817,6 +6109,7 @@
       "mentions": []
     },
     "C-linearTrace": {
+      "pdf": "pdf/08-characters.pdf#page=9",
       "lean": [],
       "title": "实际模的迹与中心本征方程",
       "chapter": "08　从迹到特征标公式",
@@ -5843,6 +6136,7 @@
       ]
     },
     "C-linearRegularity": {
+      "pdf": "pdf/08-characters.pdf#page=10",
       "lean": [],
       "title": "约化群上的中心有限分布正则性",
       "chapter": "08　从迹到特征标公式",
@@ -5863,6 +6157,7 @@
       "mentions": []
     },
     "C-linearDictionary": {
+      "pdf": "pdf/08-characters.pdf#page=10",
       "lean": [],
       "title": "由各类 Cartan 的值恢复合成重数",
       "chapter": "08　从迹到特征标公式",
@@ -5887,6 +6182,7 @@
       ]
     },
     "C-discrete": {
+      "pdf": "pdf/08-characters.pdf#page=11",
       "lean": [],
       "title": "离散系列判据",
       "chapter": "08　从迹到特征标公式",
@@ -5909,6 +6205,7 @@
       "mentions": []
     },
     "C-compactFormula": {
+      "pdf": "pdf/08-characters.pdf#page=12",
       "lean": [],
       "title": "紧 Cartan 分母与离散系列的符号",
       "chapter": "08　从迹到特征标公式",
@@ -5934,6 +6231,7 @@
       ]
     },
     "C-induced": {
+      "pdf": "pdf/08-characters.pdf#page=12",
       "lean": [],
       "title": "诱导特征标的支撑",
       "chapter": "08　从迹到特征标公式",
@@ -5957,6 +6255,7 @@
       "mentions": []
     },
     "C-rankSlices": {
+      "pdf": "pdf/08-characters.pdf#page=13",
       "lean": [],
       "title": "两条实秩一切片及有向分子",
       "chapter": "08　从迹到特征标公式",
@@ -5976,6 +6275,7 @@
       "mentions": []
     },
     "C-rankPrincipal": {
+      "pdf": "pdf/08-characters.pdf#page=13",
       "lean": [],
       "title": "主系列和有限维字符的两侧值",
       "chapter": "08　从迹到特征标公式",
@@ -5995,6 +6295,7 @@
       "mentions": []
     },
     "C-rankFactors": {
+      "pdf": "pdf/08-characters.pdf#page=14",
       "lean": [],
       "title": "可约主系列的三个因子",
       "chapter": "08　从迹到特征标公式",
@@ -6016,6 +6317,7 @@
       "mentions": []
     },
     "C-rankMatching": {
+      "pdf": "pdf/08-characters.pdf#page=14",
       "lean": [],
       "title": "离散系列的两侧导数匹配",
       "chapter": "08　从迹到特征标公式",
@@ -6037,6 +6339,7 @@
       "mentions": []
     },
     "C-ellipticCoefficient": {
+      "pdf": "pdf/08-characters.pdf#page=15",
       "lean": [],
       "title": "从一个紧 Cartan 恢复离散系列的虚重数",
       "chapter": "08　从迹到特征标公式",
@@ -6053,6 +6356,7 @@
       "mentions": []
     },
     "C-discreteModelTest": {
+      "pdf": "pdf/08-characters.pdf#page=15",
       "lean": [],
       "title": "比较两个离散系列实现的有限检验",
       "chapter": "08　从迹到特征标公式",
@@ -6072,6 +6376,7 @@
       "mentions": []
     },
     "C-singularAlternant": {
+      "pdf": "pdf/08-characters.pdf#page=16",
       "lean": [],
       "title": "紧根墙上的椭圆分子",
       "chapter": "08　从迹到特征标公式",
@@ -6086,6 +6391,7 @@
       "mentions": []
     },
     "C-rankOneAbelBoundary": {
+      "pdf": "pdf/08-characters.pdf#page=16",
       "lean": [],
       "title": "两支极限离散系列的紧型迹边值",
       "chapter": "08　从迹到特征标公式",
@@ -6101,6 +6407,7 @@
       "mentions": []
     },
     "C-rootWalls": {
+      "pdf": "pdf/08-characters.pdf#page=16",
       "lean": [],
       "title": "根字符、实根墙与有向分母",
       "chapter": "08　从迹到特征标公式",
@@ -6117,6 +6424,7 @@
       "mentions": []
     },
     "C-wallAnalytic": {
+      "pdf": "pdf/08-characters.pdf#page=17",
       "lean": [],
       "title": "除去实根墙后的解析延拓",
       "chapter": "08　从迹到特征标公式",
@@ -6135,6 +6443,7 @@
       "mentions": []
     },
     "C-wallDerivative": {
+      "pdf": "pdf/08-characters.pdf#page=17",
       "lean": [],
       "title": "反不变导数的连续边值",
       "chapter": "08　从迹到特征标公式",
@@ -6153,6 +6462,7 @@
       "mentions": []
     },
     "C-cartanMatching": {
+      "pdf": "pdf/08-characters.pdf#page=17",
       "lean": [],
       "title": "相交 Cartan 上的必要匹配",
       "chapter": "08　从迹到特征标公式",
@@ -6176,6 +6486,7 @@
       "mentions": []
     },
     "C-boundaryTerms": {
+      "pdf": "pdf/08-characters.pdf#page=18",
       "lean": [],
       "title": "一维拼接的点支撑余项",
       "chapter": "08　从迹到特征标公式",
@@ -6190,6 +6501,7 @@
       "mentions": []
     },
     "C-hiraiData": {
+      "pdf": "pdf/08-characters.pdf#page=18",
       "lean": [],
       "title": "带实根符号的径向检验数据",
       "chapter": "08　从迹到特征标公式",
@@ -6214,6 +6526,7 @@
       ]
     },
     "C-hirai": {
+      "pdf": "pdf/08-characters.pdf#page=18",
       "lean": [],
       "title": "不变本征分布的室间充要判据",
       "chapter": "08　从迹到特征标公式",
@@ -6239,6 +6552,7 @@
       ]
     },
     "C-rankNormalization": {
+      "pdf": "pdf/08-characters.pdf#page=19",
       "lean": [],
       "title": "一般判据在本书秩一坐标中的形式",
       "chapter": "08　从迹到特征标公式",
@@ -6257,6 +6571,7 @@
       "mentions": []
     },
     "C-schmidCayleyInput": {
+      "pdf": "pdf/08-characters.pdf#page=19",
       "lean": [],
       "title": "沿非紧简单根的相干诱导项",
       "chapter": "08　从迹到特征标公式",
@@ -6274,6 +6589,7 @@
       "mentions": []
     },
     "C-schmidTwoIdentities": {
+      "pdf": "pdf/08-characters.pdf#page=20",
       "lean": [],
       "title": "变动正系的两个分布恒等式",
       "chapter": "08　从迹到特征标公式",
@@ -6288,6 +6604,7 @@
       "mentions": []
     },
     "C-oneRootDerivative": {
+      "pdf": "pdf/08-characters.pdf#page=20",
       "lean": [],
       "title": "单实根墙上的同侧算子比较",
       "chapter": "08　从迹到特征标公式",
@@ -6310,6 +6627,7 @@
       ]
     },
     "C-rankOneCentralWalls": {
+      "pdf": "pdf/08-characters.pdf#page=20",
       "lean": [],
       "title": "两个秩一中心元的墙匹配",
       "chapter": "08　从迹到特征标公式",
@@ -6330,6 +6648,7 @@
       "mentions": []
     },
     "C-homology": {
+      "pdf": "pdf/08-characters.pdf#page=21",
       "lean": [],
       "title": "幂零同调在 Levi 上的有限性",
       "chapter": "08　从迹到特征标公式",
@@ -6349,6 +6668,7 @@
       "mentions": []
     },
     "C-leading": {
+      "pdf": "pdf/08-characters.pdf#page=21",
       "lean": [],
       "title": "首同调指数没有高次抵消",
       "chapter": "08　从迹到特征标公式",
@@ -6367,6 +6687,7 @@
       ]
     },
     "C-osborneDomain": {
+      "pdf": "pdf/08-characters.pdf#page=22",
       "lean": [],
       "title": "Osborne 公式的开域",
       "chapter": "08　从迹到特征标公式",
@@ -6384,6 +6705,7 @@
       "mentions": []
     },
     "C-osborne": {
+      "pdf": "pdf/08-characters.pdf#page=22",
       "lean": [],
       "title": "一般抛物的同调特征标公式",
       "chapter": "08　从迹到特征标公式",
@@ -6402,6 +6724,7 @@
       "mentions": []
     },
     "C-exponents": {
+      "pdf": "pdf/08-characters.pdf#page=22",
       "lean": [],
       "title": "矩阵系数的渐近指数",
       "chapter": "08　从迹到特征标公式",
@@ -6419,6 +6742,7 @@
       "mentions": []
     },
     "C-germ": {
+      "pdf": "pdf/08-characters.pdf#page=23",
       "lean": [],
       "title": "单位元处首项",
       "chapter": "08　从迹到特征标公式",
@@ -6435,6 +6759,7 @@
       "mentions": []
     },
     "C-chamberPolynomial": {
+      "pdf": "pdf/08-characters.pdf#page=23",
       "lean": [],
       "title": "奇异特征与广义特征的指数多项式",
       "chapter": "08　从迹到特征标公式",
@@ -6451,6 +6776,7 @@
       "mentions": []
     },
     "C-slTwoAllEigen": {
+      "pdf": "pdf/08-characters.pdf#page=24",
       "lean": [],
       "title": "实特殊线性二阶群的全部精确本征分布",
       "chapter": "08　从迹到特征标公式",
@@ -6474,6 +6800,7 @@
       ]
     },
     "C-slTwoCharacterBasis": {
+      "pdf": "pdf/08-characters.pdf#page=24",
       "lean": [],
       "title": "按实际表示取基及读出重数",
       "chapter": "08　从迹到特征标公式",
@@ -6497,6 +6824,7 @@
       ]
     },
     "C-osborneRecovery": {
+      "pdf": "pdf/08-characters.pdf#page=25",
       "lean": [],
       "title": "由负室特征标恢复最低同调指数",
       "chapter": "08　从迹到特征标公式",
@@ -6515,6 +6843,7 @@
       "mentions": []
     },
     "C-A2WallOperators": {
+      "pdf": "pdf/08-characters.pdf#page=25",
       "lean": [],
       "title": "三阶算子在一段实根墙上的分解",
       "chapter": "08　从迹到特征标公式",
@@ -6535,6 +6864,7 @@
       "mentions": []
     },
     "C-A2WallCancellation": {
+      "pdf": "pdf/08-characters.pdf#page=26",
       "lean": [],
       "title": "正则无穷小特征时可消去切向算子",
       "chapter": "08　从迹到特征标公式",
@@ -6554,6 +6884,7 @@
       "mentions": []
     },
     "C-A2WallCounterexample": {
+      "pdf": "pdf/08-characters.pdf#page=26",
       "lean": [],
       "title": "奇异中心特征的一阶缺陷",
       "chapter": "08　从迹到特征标公式",
@@ -6572,6 +6903,7 @@
       "mentions": []
     },
     "C-aTwoGlobalWallData": {
+      "pdf": "pdf/08-characters.pdf#page=27",
       "lean": [],
       "title": "奇异中心特征的全正则集室数据",
       "chapter": "08　从迹到特征标公式",
@@ -6590,6 +6922,7 @@
       "mentions": []
     },
     "C-regularChamberModes": {
+      "pdf": "pdf/08-characters.pdf#page=27",
       "lean": [],
       "title": "正则精确中心特征的有限室频率",
       "chapter": "08　从迹到特征标公式",
@@ -6610,6 +6943,7 @@
       ]
     },
     "C-WeylTangentialFactor": {
+      "pdf": "pdf/08-characters.pdf#page=28",
       "lean": [],
       "title": "消去完整根积中的切向因子",
       "chapter": "08　从迹到特征标公式",
@@ -6627,6 +6961,7 @@
       "mentions": []
     },
     "C-regularCayleyCancellation": {
+      "pdf": "pdf/08-characters.pdf#page=28",
       "lean": [],
       "title": "相位和算子均已对齐的单实根墙",
       "chapter": "08　从迹到特征标公式",
@@ -6649,6 +6984,7 @@
       ]
     },
     "C-splitAWallCancellation": {
+      "pdf": "pdf/08-characters.pdf#page=29",
       "lean": [],
       "title": "SLn(ℝ) 的每个单实根墙片",
       "chapter": "08　从迹到特征标公式",
@@ -6666,6 +7002,7 @@
       "mentions": []
     },
     "C-twistedComponent": {
+      "pdf": "pdf/08-characters.pdf#page=29",
       "lean": [],
       "title": "逐分支的扭曲迹",
       "chapter": "08　从迹到特征标公式",
@@ -6686,6 +7023,7 @@
       ]
     },
     "C-fixedSummandTrace": {
+      "pdf": "pdf/08-characters.pdf#page=30",
       "lean": [],
       "title": "只有被固定的同型块贡献扭曲迹",
       "chapter": "08　从迹到特征标公式",
@@ -6702,6 +7040,7 @@
       "mentions": []
     },
     "C-componentSeparation": {
+      "pdf": "pdf/08-characters.pdf#page=30",
       "lean": [],
       "title": "非连通时在整个紧群上分离特征标",
       "chapter": "08　从迹到特征标公式",
@@ -6721,6 +7060,7 @@
       "mentions": []
     },
     "C-crossedIndependence": {
+      "pdf": "pdf/08-characters.pdf#page=31",
       "lean": [],
       "title": "非连通线性群上保留全部紧群作用的独立性",
       "chapter": "08　从迹到特征标公式",
@@ -6739,6 +7079,7 @@
       "mentions": []
     },
     "C-componentSign": {
+      "pdf": "pdf/08-characters.pdf#page=31",
       "lean": [],
       "title": "单位分支不能检测扭转",
       "chapter": "08　从迹到特征标公式",
@@ -6754,6 +7095,7 @@
       "mentions": []
     },
     "C-centralLine": {
+      "pdf": "pdf/08-characters.pdf#page=31",
       "lean": [],
       "title": "离散中心字符的平坦线丛",
       "chapter": "08　从迹到特征标公式",
@@ -6770,6 +7112,7 @@
       "mentions": []
     },
     "C-coverDistribution": {
+      "pdf": "pdf/08-characters.pdf#page=32",
       "lean": [],
       "title": "核等变分布与线丛分布的对应",
       "chapter": "08　从迹到特征标公式",
@@ -6789,6 +7132,7 @@
       "mentions": []
     },
     "C-coverConjugation": {
+      "pdf": "pdf/08-characters.pdf#page=32",
       "lean": [],
       "title": "共轭与中心化子在纤维上的作用",
       "chapter": "08　从迹到特征标公式",
@@ -6806,6 +7150,7 @@
       "mentions": []
     },
     "C-periodEigen": {
+      "pdf": "pdf/08-characters.pdf#page=32",
       "lean": [],
       "title": "一维无限覆盖的特征限制",
       "chapter": "08　从迹到特征标公式",
@@ -6820,6 +7165,7 @@
       "mentions": []
     },
     "C-quaternionZeros": {
+      "pdf": "pdf/08-characters.pdf#page=33",
       "lean": [],
       "title": "实特殊线性群双覆盖上的强制零点",
       "chapter": "08　从迹到特征标公式",
@@ -6835,6 +7181,7 @@
       "mentions": []
     },
     "C-coverCoefficients": {
+      "pdf": "pdf/08-characters.pdf#page=33",
       "lean": [],
       "title": "中心覆盖上的局部特征标系数",
       "chapter": "08　从迹到特征标公式",
@@ -6851,6 +7198,7 @@
       "mentions": []
     },
     "C-coverWallTransport": {
+      "pdf": "pdf/08-characters.pdf#page=34",
       "lean": [],
       "title": "径向方程与墙条件在一张覆盖图中的换算",
       "chapter": "08　从迹到特征标公式",
@@ -6869,6 +7217,7 @@
       "mentions": []
     },
     "C-jump": {
+      "pdf": "pdf/08-characters.pdf#page=34",
       "lean": [],
       "title": "跨秩一墙的匹配",
       "chapter": "08　从迹到特征标公式",
@@ -6897,6 +7246,7 @@
       "mentions": []
     },
     "A-variety": {
+      "pdf": "pdf/09-cycles.pdf#page=1",
       "lean": [],
       "title": "好滤过与关联簇",
       "chapter": "09　七种轨道不变量与比较映射",
@@ -6923,6 +7273,7 @@
       "mentions": []
     },
     "A-radicalInvariant": {
+      "pdf": "pdf/09-cycles.pdf#page=1",
       "lean": [],
       "title": "比较好滤过的符号零点集",
       "chapter": "09　七种轨道不变量与比较映射",
@@ -6941,6 +7292,7 @@
       "mentions": []
     },
     "A-cycle": {
+      "pdf": "pdf/09-cycles.pdf#page=1",
       "lean": [],
       "title": "关联循环的重数",
       "chapter": "09　七种轨道不变量与比较映射",
@@ -6962,6 +7314,7 @@
       "mentions": []
     },
     "A-fiber": {
+      "pdf": "pdf/09-cycles.pdf#page=2",
       "lean": [],
       "title": "关联特征的轨道系数",
       "chapter": "09　七种轨道不变量与比较映射",
@@ -6980,6 +7333,7 @@
       "mentions": []
     },
     "A-annihilator": {
+      "pdf": "pdf/09-cycles.pdf#page=2",
       "lean": [],
       "title": "零化理想与复轨道",
       "chapter": "09　七种轨道不变量与比较映射",
@@ -6998,6 +7352,7 @@
       "mentions": []
     },
     "A-wave": {
+      "pdf": "pdf/09-cycles.pdf#page=2",
       "lean": [],
       "title": "波前方向与波前循环",
       "chapter": "09　七种轨道不变量与比较映射",
@@ -7015,6 +7370,7 @@
       "mentions": []
     },
     "A-characteristic": {
+      "pdf": "pdf/09-cycles.pdf#page=3",
       "lean": [],
       "title": "旗簇上的特征循环",
       "chapter": "09　七种轨道不变量与比较映射",
@@ -7035,6 +7391,7 @@
       "mentions": []
     },
     "A-moment": {
+      "pdf": "pdf/09-cycles.pdf#page=3",
       "lean": [],
       "title": "矩映射比较",
       "chapter": "09　七种轨道不变量与比较映射",
@@ -7058,6 +7415,7 @@
       "mentions": []
     },
     "A-sekiguchi": {
+      "pdf": "pdf/09-cycles.pdf#page=3",
       "lean": [],
       "title": "实轨道与对称幂零轨道",
       "chapter": "09　七种轨道不变量与比较映射",
@@ -7079,6 +7437,7 @@
       "mentions": []
     },
     "A-sv": {
+      "pdf": "pdf/09-cycles.pdf#page=4",
       "lean": [],
       "title": "波前循环与关联循环",
       "chapter": "09　七种轨道不变量与比较映射",
@@ -7102,6 +7461,7 @@
       "mentions": []
     },
     "A-asymptotic": {
+      "pdf": "pdf/09-cycles.pdf#page=4",
       "lean": [],
       "title": "渐近支撑",
       "chapter": "09　七种轨道不变量与比较映射",
@@ -7118,6 +7478,7 @@
       "mentions": []
     },
     "A-schmid": {
+      "pdf": "pdf/09-cycles.pdf#page=4",
       "lean": [],
       "title": "离散系列的几何实现",
       "chapter": "09　七种轨道不变量与比较映射",
@@ -7133,6 +7494,7 @@
       "mentions": []
     },
     "A-geometric": {
+      "pdf": "pdf/09-cycles.pdf#page=5",
       "lean": [],
       "title": "几何特征标与 Hodge 精化",
       "chapter": "09　七种轨道不变量与比较映射",
@@ -7153,6 +7515,7 @@
       "mentions": []
     },
     "A-gradedCharacter": {
+      "pdf": "pdf/09-cycles.pdf#page=5",
       "lean": [],
       "title": "整个分次模的等变类",
       "chapter": "09　七种轨道不变量与比较映射",
@@ -7170,6 +7533,7 @@
       "mentions": []
     },
     "A-sheafMatsuki": {
+      "pdf": "pdf/09-cycles.pdf#page=5",
       "lean": [],
       "title": "两种等变层的整体化相容",
       "chapter": "09　七种轨道不变量与比较映射",
@@ -7190,6 +7554,7 @@
       "mentions": []
     },
     "A-microMatsuki": {
+      "pdf": "pdf/09-cycles.pdf#page=6",
       "lean": [],
       "title": "Matsuki 函子对特征循环的作用",
       "chapter": "09　七种轨道不变量与比较映射",
@@ -7208,6 +7573,7 @@
       "mentions": []
     },
     "A-orbitTransport": {
+      "pdf": "pdf/09-cycles.pdf#page=6",
       "lean": [],
       "title": "循环变形在幂零锥上的作用",
       "chapter": "09　七种轨道不变量与比较映射",
@@ -7229,6 +7595,7 @@
       "mentions": []
     },
     "A-genericLength": {
+      "pdf": "pdf/09-cycles.pdf#page=6",
       "lean": [],
       "title": "轨道纤维与泛点长度",
       "chapter": "09　七种轨道不变量与比较映射",
@@ -7248,6 +7615,7 @@
       "mentions": []
     },
     "A-kernelFiber": {
+      "pdf": "pdf/09-cycles.pdf#page=7",
       "lean": [],
       "title": "覆盖核在等变系数中的传递",
       "chapter": "09　七种轨道不变量与比较映射",
@@ -7266,6 +7634,7 @@
       "mentions": []
     },
     "A-filtrationClass": {
+      "pdf": "pdf/09-cycles.pdf#page=7",
       "lean": [],
       "title": "遗忘次数后的滤过独立性",
       "chapter": "09　七种轨道不变量与比较映射",
@@ -7285,6 +7654,7 @@
       "mentions": []
     },
     "A-exactCycle": {
+      "pdf": "pdf/09-cycles.pdf#page=8",
       "lean": [],
       "title": "正合列的轨道系数加法",
       "chapter": "09　七种轨道不变量与比较映射",
@@ -7302,6 +7672,7 @@
       "mentions": []
     },
     "A-compactCharacter": {
+      "pdf": "pdf/09-cycles.pdf#page=8",
       "lean": [],
       "title": "紧型重数与分次的比较",
       "chapter": "09　七种轨道不变量与比较映射",
@@ -7317,6 +7688,7 @@
       "mentions": []
     },
     "A-characterIntegral": {
+      "pdf": "pdf/09-cycles.pdf#page=9",
       "lean": [],
       "title": "Lie 代数特征标的循环积分",
       "chapter": "09　七种轨道不变量与比较映射",
@@ -7335,6 +7707,7 @@
       "mentions": []
     },
     "A-weightedPush": {
+      "pdf": "pdf/09-cycles.pdf#page=9",
       "lean": [],
       "title": "矩映射的带权分层推前",
       "chapter": "09　七种轨道不变量与比较映射",
@@ -7354,6 +7727,7 @@
       "mentions": []
     },
     "A-chang": {
+      "pdf": "pdf/09-cycles.pdf#page=10",
       "lean": [],
       "title": "代数侧矩映射的重数公式",
       "chapter": "09　七种轨道不变量与比较映射",
@@ -7372,6 +7746,7 @@
       "mentions": []
     },
     "A-analyticPush": {
+      "pdf": "pdf/09-cycles.pdf#page=10",
       "lean": [],
       "title": "解析侧带权循环的两种可能",
       "chapter": "09　七种轨道不变量与比较映射",
@@ -7390,6 +7765,7 @@
       "mentions": []
     },
     "A-zeroSectionTest": {
+      "pdf": "pdf/09-cycles.pdf#page=10",
       "lean": [],
       "title": "旗簇零截面检验",
       "chapter": "09　七种轨道不变量与比较映射",
@@ -7407,6 +7783,7 @@
       "mentions": []
     },
     "A-transverseTest": {
+      "pdf": "pdf/09-cycles.pdf#page=11",
       "lean": [],
       "title": "约化纤维维数会随好滤过改变",
       "chapter": "09　七种轨道不变量与比较映射",
@@ -7422,6 +7799,7 @@
       "mentions": []
     },
     "A-equalRankTest": {
+      "pdf": "pdf/09-cycles.pdf#page=11",
       "lean": [],
       "title": "同一 genuine 扇区内的等维纤维",
       "chapter": "09　七种轨道不变量与比较映射",
@@ -7437,6 +7815,7 @@
       "mentions": []
     },
     "A-fixedLocal": {
+      "pdf": "pdf/09-cycles.pdf#page=12",
       "lean": [],
       "title": "正则元的定点系数",
       "chapter": "09　七种轨道不变量与比较映射",
@@ -7456,6 +7835,7 @@
       "mentions": []
     },
     "A-lieFixed": {
+      "pdf": "pdf/09-cycles.pdf#page=12",
       "lean": [],
       "title": "Lie 代数正则室上的局部 Euler 系数",
       "chapter": "09　七种轨道不变量与比较映射",
@@ -7472,6 +7852,7 @@
       "mentions": []
     },
     "A-compactFlagTest": {
+      "pdf": "pdf/09-cycles.pdf#page=12",
       "lean": [],
       "title": "紧秩一旗簇的两定点检验",
       "chapter": "09　七种轨道不变量与比较映射",
@@ -7488,6 +7869,7 @@
       "mentions": []
     },
     "A-compactRestriction": {
+      "pdf": "pdf/09-cycles.pdf#page=13",
       "lean": [],
       "title": "渐近紧型支撑给限制容许性的充分条件",
       "chapter": "09　七种轨道不变量与比较映射",
@@ -7502,6 +7884,7 @@
       "mentions": []
     },
     "A-projectedNilpotence": {
+      "pdf": "pdf/09-cycles.pdf#page=13",
       "lean": [],
       "title": "代数离散分解的投影障碍",
       "chapter": "09　七种轨道不变量与比较映射",
@@ -7517,6 +7900,7 @@
       "mentions": []
     },
     "A-rankOnePBW": {
+      "pdf": "pdf/09-cycles.pdf#page=14",
       "lean": [],
       "title": "由紧有限向量计算秩一好分次",
       "chapter": "09　七种轨道不变量与比较映射",
@@ -7537,6 +7921,7 @@
       "mentions": []
     },
     "A-rankOneOrbitData": {
+      "pdf": "pdf/09-cycles.pdf#page=14",
       "lean": [],
       "title": "同一零化理想簇的两条关联线",
       "chapter": "09　七种轨道不变量与比较映射",
@@ -7555,6 +7940,7 @@
       "mentions": []
     },
     "A-rankOneWave": {
+      "pdf": "pdf/09-cycles.pdf#page=15",
       "lean": [],
       "title": "两条实波前轨道的符号校准",
       "chapter": "09　七种轨道不变量与比较映射",
@@ -7571,6 +7957,7 @@
       "mentions": []
     },
     "A-rankOneCoverData": {
+      "pdf": "pdf/09-cycles.pdf#page=15",
       "lean": [],
       "title": "有限覆盖时的秩一轨道纤维",
       "chapter": "09　七种轨道不变量与比较映射",
@@ -7587,6 +7974,7 @@
       "mentions": []
     },
     "A-discBergman": {
+      "pdf": "pdf/09-cycles.pdf#page=16",
       "lean": [],
       "title": "加权圆盘的零次调和空间",
       "chapter": "09　七种轨道不变量与比较映射",
@@ -7607,6 +7995,7 @@
       ]
     },
     "A-discHarmonicDegree": {
+      "pdf": "pdf/09-cycles.pdf#page=16",
       "lean": [],
       "title": "余闭与次数交换",
       "chapter": "09　七种轨道不变量与比较映射",
@@ -7627,6 +8016,7 @@
       ]
     },
     "A-discFormalDegree": {
+      "pdf": "pdf/09-cycles.pdf#page=17",
       "lean": [],
       "title": "圆盘模型的离散性与形式度数",
       "chapter": "09　七种轨道不变量与比较映射",
@@ -7642,6 +8032,7 @@
       "mentions": []
     },
     "A-discSheafComparison": {
+      "pdf": "pdf/09-cycles.pdf#page=17",
       "lean": [],
       "title": "圆盘的普通与平方可积同调",
       "chapter": "09　七种轨道不变量与比较映射",
@@ -7659,6 +8050,7 @@
       ]
     },
     "A-orbitCoreSlice": {
+      "pdf": "pdf/09-cycles.pdf#page=17",
       "lean": [],
       "title": "临界点的定向法切片",
       "chapter": "09　七种轨道不变量与比较映射",
@@ -7678,6 +8070,7 @@
       ]
     },
     "A-sliceBoundary": {
+      "pdf": "pdf/09-cycles.pdf#page=18",
       "lean": [],
       "title": "活动切片的边界不能趋近零参数",
       "chapter": "09　七种轨道不变量与比较映射",
@@ -7696,6 +8089,7 @@
       ]
     },
     "A-componentOrbitClass": {
+      "pdf": "pdf/09-cycles.pdf#page=18",
       "lean": [],
       "title": "有分支时的基本类求和",
       "chapter": "09　七种轨道不变量与比较映射",
@@ -7714,6 +8108,7 @@
       ]
     },
     "A-mixedDegreeTest": {
+      "pdf": "pdf/09-cycles.pdf#page=18",
       "lean": [],
       "title": "在不同维数层取最高项的非加法性",
       "chapter": "09　七种轨道不变量与比较映射",
@@ -7731,6 +8126,7 @@
       ]
     },
     "A-realFlagSigns": {
+      "pdf": "pdf/09-cycles.pdf#page=19",
       "lean": [],
       "title": "全实根方向上局部迹的取向",
       "chapter": "09　七种轨道不变量与比较映射",
@@ -7747,6 +8143,7 @@
       "mentions": []
     },
     "A-splitFlagInduction": {
+      "pdf": "pdf/09-cycles.pdf#page=19",
       "lean": [],
       "title": "实分裂型 A 的每个固定旗贡献",
       "chapter": "09　七种轨道不变量与比较映射",
@@ -7768,6 +8165,7 @@
       ]
     },
     "A-splitFlagTest": {
+      "pdf": "pdf/09-cycles.pdf#page=20",
       "lean": [],
       "title": "分裂 Cartan 的两个局部迹与一个异号室",
       "chapter": "09　七种轨道不变量与比较映射",
@@ -7784,6 +8182,7 @@
       "mentions": []
     },
     "T-heisenberg": {
+      "pdf": "pdf/10-howe.pdf#page=1",
       "lean": [],
       "title": "Heisenberg 群",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -7800,6 +8199,7 @@
       "mentions": []
     },
     "T-stone": {
+      "pdf": "pdf/10-howe.pdf#page=1",
       "lean": [],
       "title": "Stone–von Neumann 唯一性",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -7821,6 +8221,7 @@
       "mentions": []
     },
     "T-oscillator": {
+      "pdf": "pdf/10-howe.pdf#page=2",
       "lean": [],
       "title": "振子表示及 Fock 模型",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -7844,6 +8245,7 @@
       "mentions": []
     },
     "T-pair": {
+      "pdf": "pdf/10-howe.pdf#page=2",
       "lean": [],
       "title": "对偶对及拉回",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -7865,6 +8267,7 @@
       "mentions": []
     },
     "T-crossCommutator": {
+      "pdf": "pdf/10-howe.pdf#page=2",
       "lean": [],
       "title": "两交换子群的提升障碍",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -7881,6 +8284,7 @@
       "mentions": []
     },
     "T-symplecticPiOne": {
+      "pdf": "pdf/10-howe.pdf#page=3",
       "lean": [],
       "title": "实辛群的通用覆盖核无挠",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -7897,6 +8301,7 @@
       "mentions": []
     },
     "T-commutingSymplecticLifts": {
+      "pdf": "pdf/10-howe.pdf#page=3",
       "lean": [],
       "title": "实辛群中交换元在任一连通覆盖内的提升",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -7914,6 +8319,7 @@
       "mentions": []
     },
     "T-coverCommute": {
+      "pdf": "pdf/10-howe.pdf#page=4",
       "lean": [],
       "title": "两个拉回覆盖在振子模型上的作用",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -7931,6 +8337,7 @@
       "mentions": []
     },
     "T-polarizedGLCommute": {
+      "pdf": "pdf/10-howe.pdf#page=4",
       "lean": [],
       "title": "II 型对的共同极化及不劈裂的秩一例",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -7947,6 +8354,7 @@
       "mentions": []
     },
     "T-compatibleCartan": {
+      "pdf": "pdf/10-howe.pdf#page=5",
       "lean": [],
       "title": "相容 Cartan 对合与多项式模型的选择",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -7966,6 +8374,7 @@
       "mentions": []
     },
     "T-diamond": {
+      "pdf": "pdf/10-howe.pdf#page=5",
       "lean": [],
       "title": "紧成员的较大对偶对",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -7983,6 +8392,7 @@
       "mentions": []
     },
     "T-graded": {
+      "pdf": "pdf/10-howe.pdf#page=6",
       "lean": [],
       "title": "次数分量恢复生成元",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -7999,6 +8409,7 @@
       "mentions": []
     },
     "T-harmonics": {
+      "pdf": "pdf/10-howe.pdf#page=6",
       "lean": [],
       "title": "联合调和中的紧型",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -8018,6 +8429,7 @@
       "mentions": []
     },
     "T-degree": {
+      "pdf": "pdf/10-howe.pdf#page=6",
       "lean": [],
       "title": "最低型生成商",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -8035,6 +8447,7 @@
       "mentions": []
     },
     "T-cyclicType": {
+      "pdf": "pdf/10-howe.pdf#page=7",
       "lean": [],
       "title": "重数一生成紧型给出唯一简单商",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -8050,6 +8463,7 @@
       "mentions": []
     },
     "T-graph": {
+      "pdf": "pdf/10-howe.pdf#page=7",
       "lean": [],
       "title": "代数 Howe 商与图性质",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -8082,6 +8496,7 @@
       ]
     },
     "T-sourceConvention": {
+      "pdf": "pdf/10-howe.pdf#page=8",
       "lean": [],
       "title": "源端的逆否与余不变量",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -8100,6 +8515,7 @@
       "mentions": []
     },
     "T-restrict": {
+      "pdf": "pdf/10-howe.pdf#page=8",
       "lean": [],
       "title": "从连续 Hom 到代数 Hom 的单射",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -8135,6 +8551,7 @@
       "mentions": []
     },
     "T-smooth": {
+      "pdf": "pdf/10-howe.pdf#page=8",
       "lean": [],
       "title": "光滑商与重数一",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -8167,6 +8584,7 @@
       ]
     },
     "T-auto": {
+      "pdf": "pdf/10-howe.pdf#page=9",
       "lean": [],
       "title": "自动连续的适用边界",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -8183,6 +8601,7 @@
       "mentions": []
     },
     "T-enhancedTower": {
+      "pdf": "pdf/10-howe.pdf#page=10",
       "lean": [],
       "title": "带振子数据的 Witt 塔",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -8201,6 +8620,7 @@
       "mentions": []
     },
     "T-persistence": {
+      "pdf": "pdf/10-howe.pdf#page=10",
       "lean": [],
       "title": "沿同一双曲塔的保持性",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -8226,6 +8646,7 @@
       "mentions": []
     },
     "T-stableBound": {
+      "pdf": "pdf/10-howe.pdf#page=10",
       "lean": [],
       "title": "稳定范围与整塔的发生集",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -8249,6 +8670,7 @@
       "mentions": []
     },
     "T-parityBound": {
+      "pdf": "pdf/10-howe.pdf#page=11",
       "lean": [],
       "title": "复辛及四元数 Hermitian 源端的奇偶界",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -8266,6 +8688,7 @@
       "mentions": []
     },
     "T-cosetConservation": {
+      "pdf": "pdf/10-howe.pdf#page=11",
       "lean": [],
       "title": "辛、酉与四元数斜 Hermitian 源端的陪集守恒",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -8286,6 +8709,7 @@
       "mentions": []
     },
     "T-orthogonalOccurrence": {
+      "pdf": "pdf/10-howe.pdf#page=11",
       "lean": [],
       "title": "实正交群的首现守恒",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -8305,6 +8729,7 @@
       "mentions": []
     },
     "T-detExtreme": {
+      "pdf": "pdf/10-howe.pdf#page=12",
       "lean": [],
       "title": "平凡表示与行列式的相反首现",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -8320,6 +8745,7 @@
       "mentions": []
     },
     "T-typeII": {
+      "pdf": "pdf/10-howe.pdf#page=12",
       "lean": [],
       "title": "II 型的全发生性与自动连续",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -8339,6 +8765,7 @@
       "mentions": []
     },
     "T-quaternionicRange": {
+      "pdf": "pdf/10-howe.pdf#page=13",
       "lean": [],
       "title": "四元数 I 型已知的等号范围",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -8359,6 +8786,7 @@
       "mentions": []
     },
     "T-orthogonalComparison": {
+      "pdf": "pdf/10-howe.pdf#page=13",
       "lean": [],
       "title": "行列式扭转与代数首现",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -8379,6 +8807,7 @@
       "mentions": []
     },
     "T-unitaryTowers": {
+      "pdf": "pdf/10-howe.pdf#page=14",
       "lean": [],
       "title": "酉群两塔间的首现界",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -8399,6 +8828,7 @@
       "mentions": []
     },
     "T-quaternionicPrincipalFirst": {
+      "pdf": "pdf/10-howe.pdf#page=14",
       "lean": [],
       "title": "四元数秩二源端的可算代数首现",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -8421,6 +8851,7 @@
       ]
     },
     "T-range": {
+      "pdf": "pdf/10-howe.pdf#page=15",
       "lean": [],
       "title": "首现与非零范围",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -8453,6 +8884,7 @@
       "mentions": []
     },
     "T-compactOccurrence": {
+      "pdf": "pdf/10-howe.pdf#page=15",
       "lean": [],
       "title": "紧端的连续发生判据",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -8471,6 +8903,7 @@
       "mentions": []
     },
     "T-compactGraph": {
+      "pdf": "pdf/10-howe.pdf#page=15",
       "lean": [],
       "title": "一端紧时两张 Howe 图相等",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -8497,6 +8930,7 @@
       ]
     },
     "T-oneSidedFunctional": {
+      "pdf": "pdf/10-howe.pdf#page=16",
       "lean": [],
       "title": "已发生的紧型上仍有不连续的单端商映射",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -8513,6 +8947,7 @@
       "mentions": []
     },
     "T-quaternionicSelfDualTowers": {
+      "pdf": "pdf/10-howe.pdf#page=16",
       "lean": [],
       "title": "自对偶源指定了实现守恒等号的塔",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -8532,6 +8967,7 @@
       "mentions": []
     },
     "T-quaternionicNeighborFirst": {
+      "pdf": "pdf/10-howe.pdf#page=17",
       "lean": [],
       "title": "秩二源的零塔与签差一塔首现",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -8549,6 +8985,7 @@
       "mentions": []
     },
     "T-baoNeighborSmooth": {
+      "pdf": "pdf/10-howe.pdf#page=17",
       "lean": [],
       "title": "秩二主系列在签差一外区的连续伙伴",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -8572,6 +9009,7 @@
       ]
     },
     "T-quaternionicTwoLevels": {
+      "pdf": "pdf/10-howe.pdf#page=17",
       "lean": [],
       "title": "秩二固定塔只余一个边界层",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -8594,6 +9032,7 @@
       "mentions": []
     },
     "T-skewPlaneModel": {
+      "pdf": "pdf/10-howe.pdf#page=18",
       "lean": [],
       "title": "四元数斜双曲平面的抛物作用",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -8613,6 +9052,7 @@
       "mentions": []
     },
     "T-nullRayMellin": {
+      "pdf": "pdf/10-howe.pdf#page=18",
       "lean": [],
       "title": "沿四元数零线实现归一化诱导的边值",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -8634,6 +9074,7 @@
       ]
     },
     "T-baoNullRayFirst": {
+      "pdf": "pdf/10-howe.pdf#page=19",
       "lean": [],
       "title": "Bao 秩二主系列在每座固定塔的光滑首现",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -8660,6 +9101,7 @@
       ]
     },
     "T-nullRayRegularized": {
+      "pdf": "pdf/10-howe.pdf#page=19",
       "lean": [],
       "title": "按角型消去零线 Mellin 泛函的极点",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -8677,6 +9119,7 @@
       "mentions": []
     },
     "T-finiteCompactTest": {
+      "pdf": "pdf/10-howe.pdf#page=20",
       "lean": [],
       "title": "用谐多项式检测有限维商",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -8695,6 +9138,7 @@
       "mentions": []
     },
     "T-baoFiniteFirst": {
+      "pdf": "pdf/10-howe.pdf#page=20",
       "lean": [],
       "title": "秩二有限维源的光滑与代数首现",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -8719,6 +9163,7 @@
       ]
     },
     "T-indefiniteWingTest": {
+      "pdf": "pdf/10-howe.pdf#page=21",
       "lean": [],
       "title": "在可约诱导的两个无穷维商中检测圆权",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -8738,6 +9183,7 @@
       ]
     },
     "T-oStarFourGraph": {
+      "pdf": "pdf/10-howe.pdf#page=22",
       "lean": [],
       "title": "四元数斜端维数二时的两张完整发生图",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -8763,6 +9209,7 @@
       ]
     },
     "T-fixedSignature": {
+      "pdf": "pdf/10-howe.pdf#page=22",
       "lean": [],
       "title": "同一签差的两种首现",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -8788,6 +9235,7 @@
       "mentions": []
     },
     "T-quaternionicLengths": {
+      "pdf": "pdf/10-howe.pdf#page=22",
       "lean": [],
       "title": "真空移位及两个长度检验",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -8810,6 +9258,7 @@
       "mentions": []
     },
     "T-distantSignature": {
+      "pdf": "pdf/10-howe.pdf#page=23",
       "lean": [],
       "title": "稳定范围的首层何时恰好必要",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -8830,6 +9279,7 @@
       "mentions": []
     },
     "T-quaternionicContraction": {
+      "pdf": "pdf/10-howe.pdf#page=23",
       "lean": [],
       "title": "两个代数商收缩到签差之差",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -8851,6 +9301,7 @@
       "mentions": []
     },
     "T-quaternionicEqualityPair": {
+      "pdf": "pdf/10-howe.pdf#page=24",
       "lean": [],
       "title": "取等的两塔逐层比较",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -8874,6 +9325,7 @@
       "mentions": []
     },
     "T-quaternionicSmallTower": {
+      "pdf": "pdf/10-howe.pdf#page=24",
       "lean": [],
       "title": "一般源的唯一小维数塔和相邻检验",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -8898,6 +9350,7 @@
       ]
     },
     "T-selfDualWindow": {
+      "pdf": "pdf/10-howe.pdf#page=25",
       "lean": [],
       "title": "自对偶源的待比较层数",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -8917,6 +9370,7 @@
       "mentions": []
     },
     "T-oStarSixSelfDual": {
+      "pdf": "pdf/10-howe.pdf#page=25",
       "lean": [],
       "title": "斜维数三的非平凡自对偶源",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -8936,6 +9390,7 @@
       ]
     },
     "T-quaternionicJets": {
+      "pdf": "pdf/10-howe.pdf#page=25",
       "lean": [],
       "title": "双曲模型的原点 Taylor 商",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -8954,6 +9409,7 @@
       "mentions": []
     },
     "T-balancedPartition": {
+      "pdf": "pdf/10-howe.pdf#page=26",
       "lean": [],
       "title": "有限维张量最高权的平衡首现",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -8974,6 +9430,7 @@
       "mentions": []
     },
     "T-columnFirst": {
+      "pdf": "pdf/10-howe.pdf#page=26",
       "lean": [],
       "title": "单列权在全部签差的两种首现",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -8994,6 +9451,7 @@
       "mentions": []
     },
     "T-quaternionicInfinitesimal": {
+      "pdf": "pdf/10-howe.pdf#page=27",
       "lean": [],
       "title": "已发生的伙伴的无穷小特征",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -9012,6 +9470,7 @@
       "mentions": []
     },
     "T-oStarSixStandard": {
+      "pdf": "pdf/10-howe.pdf#page=27",
       "lean": [],
       "title": "六维定义表示的首现、伙伴紧型与中心",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -9033,6 +9492,7 @@
       ]
     },
     "T-quaternionicAsymmetric": {
+      "pdf": "pdf/10-howe.pdf#page=28",
       "lean": [],
       "title": "用小维数签名分别控制正负方向",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -9055,6 +9515,7 @@
       "mentions": []
     },
     "T-oStarSixWindows": {
+      "pdf": "pdf/10-howe.pdf#page=28",
       "lean": [],
       "title": "斜维数三的小签名与两侧候选层",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -9078,6 +9539,7 @@
       ]
     },
     "T-compactVacuumNeighbor": {
+      "pdf": "pdf/10-howe.pdf#page=29",
       "lean": [],
       "title": "紧端平凡型产生的非自对偶源",
       "chapter": "10　实局部 Howe 对偶的证明链",
@@ -9101,6 +9563,7 @@
       ]
     },
     "V-block": {
+      "pdf": "pdf/11-vogan.pdf#page=1",
       "lean": [],
       "title": "块与两个基",
       "chapter": "11　Vogan 的四篇特征标论文",
@@ -9124,6 +9587,7 @@
       "mentions": []
     },
     "V-translate": {
+      "pdf": "pdf/11-vogan.pdf#page=1",
       "lean": [],
       "title": "平移与穿墙",
       "chapter": "11　Vogan 的四篇特征标论文",
@@ -9145,6 +9609,7 @@
       "mentions": []
     },
     "V-coherent": {
+      "pdf": "pdf/11-vogan.pdf#page=1",
       "lean": [],
       "title": "相干延拓控制特征标",
       "chapter": "11　Vogan 的四篇特征标论文",
@@ -9163,6 +9628,7 @@
       "mentions": []
     },
     "V-icDegrees": {
+      "pdf": "pdf/11-vogan.pdf#page=1",
       "lean": [],
       "title": "局部系统的 IC 次数约定",
       "chapter": "11　Vogan 的四篇特征标论文",
@@ -9183,6 +9649,7 @@
       "mentions": []
     },
     "V-stalkEven": {
+      "pdf": "pdf/11-vogan.pdf#page=2",
       "lean": [],
       "title": "轨道限制的偶次性与系数",
       "chapter": "11　Vogan 的四篇特征标论文",
@@ -9201,6 +9668,7 @@
       "mentions": []
     },
     "V-rankOneSystems": {
+      "pdf": "pdf/11-vogan.pdf#page=2",
       "lean": [],
       "title": "同一开轨道上的两种一维系数",
       "chapter": "11　Vogan 的四篇特征标论文",
@@ -9217,6 +9685,7 @@
       "mentions": []
     },
     "V-rankOneColumns": {
+      "pdf": "pdf/11-vogan.pdf#page=3",
       "lean": [],
       "title": "秩一开轨道的两列 IC 系数",
       "chapter": "11　Vogan 的四篇特征标论文",
@@ -9233,6 +9702,7 @@
       "mentions": []
     },
     "V-parity": {
+      "pdf": "pdf/11-vogan.pdf#page=3",
       "lean": [],
       "title": "上同调重数与奇偶消失",
       "chapter": "11　Vogan 的四篇特征标论文",
@@ -9251,6 +9721,7 @@
       "mentions": []
     },
     "V-ic": {
+      "pdf": "pdf/11-vogan.pdf#page=3",
       "lean": [],
       "title": "整情形的 KLV 解释",
       "chapter": "11　Vogan 的四篇特征标论文",
@@ -9272,6 +9743,7 @@
       "mentions": []
     },
     "V-borelMultiplicity": {
+      "pdf": "pdf/11-vogan.pdf#page=4",
       "lean": [],
       "title": "Borel 同调的整特征分次重数",
       "chapter": "11　Vogan 的四篇特征标论文",
@@ -9293,6 +9765,7 @@
       "mentions": []
     },
     "V-borelTopDegree": {
+      "pdf": "pdf/11-vogan.pdf#page=4",
       "lean": [],
       "title": "余维次数识别简单参数",
       "chapter": "11　Vogan 的四篇特征标论文",
@@ -9308,6 +9781,7 @@
       "mentions": []
     },
     "V-inverse": {
+      "pdf": "pdf/11-vogan.pdf#page=5",
       "lean": [],
       "title": "合成重数与特征标重数",
       "chapter": "11　Vogan 的四篇特征标论文",
@@ -9327,6 +9801,7 @@
       "mentions": []
     },
     "V-weakRealForm": {
+      "pdf": "pdf/11-vogan.pdf#page=5",
       "lean": [],
       "title": "IV 的群类与整根",
       "chapter": "11　Vogan 的四篇特征标论文",
@@ -9346,6 +9821,7 @@
       "mentions": []
     },
     "V-dualParameters": {
+      "pdf": "pdf/11-vogan.pdf#page=5",
       "lean": [],
       "title": "构造配对的第二个块",
       "chapter": "11　Vogan 的四篇特征标论文",
@@ -9366,6 +9842,7 @@
       "mentions": []
     },
     "V-barUniqueness": {
+      "pdf": "pdf/11-vogan.pdf#page=6",
       "lean": [],
       "title": "三角对偶规范的唯一性",
       "chapter": "11　Vogan 的四篇特征标论文",
@@ -9383,6 +9860,7 @@
       "mentions": []
     },
     "V-triangularCorrection": {
+      "pdf": "pdf/11-vogan.pdf#page=6",
       "lean": [],
       "title": "整系数三角校正的存在和终止",
       "chapter": "11　Vogan 的四篇特征标论文",
@@ -9399,6 +9877,7 @@
       "mentions": []
     },
     "V-canonicalPolynomial": {
+      "pdf": "pdf/11-vogan.pdf#page=7",
       "lean": [],
       "title": "三角规范确定块多项式",
       "chapter": "11　Vogan 的四篇特征标论文",
@@ -9420,6 +9899,7 @@
       "mentions": []
     },
     "V-rationalSpan": {
+      "pdf": "pdf/11-vogan.pdf#page=7",
       "lean": [],
       "title": "有理张成条件下的特征标系数",
       "chapter": "11　Vogan 的四篇特征标论文",
@@ -9439,6 +9919,7 @@
       "mentions": []
     },
     "V-dualHecke": {
+      "pdf": "pdf/11-vogan.pdf#page=7",
       "lean": [],
       "title": "对偶块的多项式逆转置",
       "chapter": "11　Vogan 的四篇特征标论文",
@@ -9459,6 +9940,7 @@
       "mentions": []
     },
     "V-oneSidedDuality": {
+      "pdf": "pdf/11-vogan.pdf#page=8",
       "lean": [],
       "title": "单侧整性的转置判据",
       "chapter": "11　Vogan 的四篇特征标论文",
@@ -9476,6 +9958,7 @@
       "mentions": []
     },
     "V-dual": {
+      "pdf": "pdf/11-vogan.pdf#page=8",
       "lean": [],
       "title": "特征标与重数的块对偶",
       "chapter": "11　Vogan 的四篇特征标论文",
@@ -9495,6 +9978,7 @@
       "mentions": []
     },
     "V-wallComplex": {
+      "pdf": "pdf/11-vogan.pdf#page=9",
       "lean": [],
       "title": "到壁的平移与中间子商",
       "chapter": "11　Vogan 的四篇特征标论文",
@@ -9514,6 +9998,7 @@
       "mentions": []
     },
     "V-wallInput": {
+      "pdf": "pdf/11-vogan.pdf#page=9",
       "lean": [],
       "title": "秩一平移的两项输入",
       "chapter": "11　Vogan 的四篇特征标论文",
@@ -9530,6 +10015,7 @@
       "mentions": []
     },
     "V-headSocle": {
+      "pdf": "pdf/11-vogan.pdf#page=9",
       "lean": [],
       "title": "穿墙对象的头和底",
       "chapter": "11　Vogan 的四篇特征标论文",
@@ -9553,6 +10039,7 @@
       "mentions": []
     },
     "V-wallExt": {
+      "pdf": "pdf/11-vogan.pdf#page=10",
       "lean": [],
       "title": "穿墙子商检测一阶扩张",
       "chapter": "11　Vogan 的四篇特征标论文",
@@ -9570,6 +10057,7 @@
       "mentions": []
     },
     "V-wallReflection": {
+      "pdf": "pdf/11-vogan.pdf#page=10",
       "lean": [],
       "title": "简单反射的两种作用",
       "chapter": "11　Vogan 的四篇特征标论文",
@@ -9585,6 +10073,7 @@
       "mentions": []
     },
     "V-extParity": {
+      "pdf": "pdf/11-vogan.pdf#page=11",
       "lean": [],
       "title": "穿墙半单性蕴含扩张奇偶约束",
       "chapter": "11　Vogan 的四篇特征标论文",
@@ -9599,6 +10088,7 @@
       "mentions": []
     },
     "V-eulerLevi": {
+      "pdf": "pdf/11-vogan.pdf#page=11",
       "lean": [],
       "title": "稳定抛物的上同调特征标公式",
       "chapter": "11　Vogan 的四篇特征标论文",
@@ -9614,6 +10104,7 @@
       "mentions": []
     },
     "V-geometricModule": {
+      "pdf": "pdf/11-vogan.pdf#page=11",
       "lean": [],
       "title": "几何推拉的分次 Grothendieck 模",
       "chapter": "11　Vogan 的四篇特征标论文",
@@ -9629,6 +10120,7 @@
       "mentions": []
     },
     "V-wallAdjunction": {
+      "pdf": "pdf/11-vogan.pdf#page=12",
       "lean": [],
       "title": "墙上伴随的平移",
       "chapter": "11　Vogan 的四篇特征标论文",
@@ -9647,6 +10139,7 @@
       "mentions": []
     },
     "V-splittingTest": {
+      "pdf": "pdf/11-vogan.pdf#page=12",
       "lean": [],
       "title": "用一次扩张检验中间子商是否半单",
       "chapter": "11　Vogan 的四篇特征标论文",
@@ -9661,6 +10154,7 @@
       "mentions": []
     },
     "V-leviCohomology": {
+      "pdf": "pdf/11-vogan.pdf#page=13",
       "lean": [],
       "title": "条件的 Levi 上同调半单性",
       "chapter": "11　Vogan 的四篇特征标论文",
@@ -9675,6 +10169,7 @@
       "mentions": []
     },
     "V-wallTransport": {
+      "pdf": "pdf/11-vogan.pdf#page=13",
       "lean": [],
       "title": "把墙上的分裂搬回表示范畴",
       "chapter": "11　Vogan 的四篇特征标论文",
@@ -9689,6 +10184,7 @@
       "mentions": []
     },
     "V-wallSemisimplicity": {
+      "pdf": "pdf/11-vogan.pdf#page=14",
       "lean": [],
       "title": "整无穷小特征的墙中层完全可约",
       "chapter": "11　Vogan 的四篇特征标论文",
@@ -9706,6 +10202,7 @@
       "mentions": []
     },
     "V-nestedHomology": {
+      "pdf": "pdf/11-vogan.pdf#page=14",
       "lean": [],
       "title": "抛物根基的分次比较",
       "chapter": "11　Vogan 的四篇特征标论文",
@@ -9725,6 +10222,7 @@
       "mentions": []
     },
     "V-parabolicDualDegree": {
+      "pdf": "pdf/11-vogan.pdf#page=14",
       "lean": [],
       "title": "同调改作上同调的行列式字符",
       "chapter": "11　Vogan 的四篇特征标论文",
@@ -9742,6 +10240,7 @@
       "mentions": []
     },
     "V-twoColumnHomology": {
+      "pdf": "pdf/11-vogan.pdf#page=15",
       "lean": [],
       "title": "秩一 Levi 的两个边项",
       "chapter": "11　Vogan 的四篇特征标论文",
@@ -9760,6 +10259,7 @@
       "mentions": []
     },
     "V-rankOneLeviParity": {
+      "pdf": "pdf/11-vogan.pdf#page=15",
       "lean": [],
       "title": "秩一 Levi 的 KLV 边项公式",
       "chapter": "11　Vogan 的四篇特征标论文",
@@ -9777,6 +10277,7 @@
       "mentions": []
     },
     "V-suThreeBorelTest": {
+      "pdf": "pdf/11-vogan.pdf#page=16",
       "lean": [],
       "title": "紧型 A2 的两列计算",
       "chapter": "11　Vogan 的四篇特征标论文",
@@ -9791,6 +10292,7 @@
       "mentions": []
     },
     "V-dualGenerator": {
+      "pdf": "pdf/11-vogan.pdf#page=16",
       "lean": [],
       "title": "简单 Hecke 算子的带符号转置",
       "chapter": "11　Vogan 的四篇特征标论文",
@@ -9808,6 +10310,7 @@
       "mentions": []
     },
     "V-coherentDualPairing": {
+      "pdf": "pdf/11-vogan.pdf#page=16",
       "lean": [],
       "title": "标准到简单基的配对与群元逆序",
       "chapter": "11　Vogan 的四篇特征标论文",
@@ -9826,6 +10329,7 @@
       "mentions": []
     },
     "V-cellOpposition": {
+      "pdf": "pdf/11-vogan.pdf#page=17",
       "lean": [],
       "title": "双胞腔的逆序与逆否表示",
       "chapter": "11　Vogan 的四篇特征标论文",
@@ -9840,6 +10344,7 @@
       "mentions": []
     },
     "V-antidominantKostant": {
+      "pdf": "pdf/11-vogan.pdf#page=17",
       "lean": [],
       "title": "有限维 Levi 模的 Borel 同调权",
       "chapter": "11　Vogan 的四篇特征标论文",
@@ -9856,6 +10361,7 @@
       "mentions": []
     },
     "V-antidominantEdge": {
+      "pdf": "pdf/11-vogan.pdf#page=18",
       "lean": [],
       "title": "单个权上的谱序列退化",
       "chapter": "11　Vogan 的四篇特征标论文",
@@ -9874,6 +10380,7 @@
       "mentions": []
     },
     "V-antidominantLeviKlv": {
+      "pdf": "pdf/11-vogan.pdf#page=18",
       "lean": [],
       "title": "由 III 的测试型抽取一个 Levi 上同调重数",
       "chapter": "11　Vogan 的四篇特征标论文",
@@ -9893,6 +10400,7 @@
       "mentions": []
     },
     "V-suFourLeviTest": {
+      "pdf": "pdf/11-vogan.pdf#page=18",
       "lean": [],
       "title": "紧群 SU(4) 中一个 KLV 测试型的边界",
       "chapter": "11　Vogan 的四篇特征标论文",
@@ -9908,6 +10416,7 @@
       "mentions": []
     },
     "B-real": {
+      "pdf": "pdf/12-abv.pdf#page=1",
       "lean": [],
       "title": "内类的拟分裂代表",
       "chapter": "12　对偶群上的几何参数与包",
@@ -9929,6 +10438,7 @@
       "mentions": []
     },
     "B-centralNorm": {
+      "pdf": "pdf/12-abv.pdf#page=1",
       "lean": [],
       "title": "中心范数商与强实形式的穷尽",
       "chapter": "12　对偶群上的几何参数与包",
@@ -9945,6 +10455,7 @@
       "mentions": []
     },
     "B-weakExtensions": {
+      "pdf": "pdf/12-abv.pdf#page=2",
       "lean": [],
       "title": "弱扩张的两个不变量",
       "chapter": "12　对偶群上的几何参数与包",
@@ -9959,6 +10470,7 @@
       "mentions": []
     },
     "B-extended": {
+      "pdf": "pdf/12-abv.pdf#page=2",
       "lean": [],
       "title": "Whittaker 规范与对偶端",
       "chapter": "12　对偶群上的几何参数与包",
@@ -9977,6 +10489,7 @@
       "mentions": []
     },
     "B-disjoint": {
+      "pdf": "pdf/12-abv.pdf#page=2",
       "lean": [],
       "title": "强实形式上的表示不交并",
       "chapter": "12　对偶群上的几何参数与包",
@@ -9993,6 +10506,7 @@
       "mentions": []
     },
     "B-weilPair": {
+      "pdf": "pdf/12-abv.pdf#page=3",
       "lean": [],
       "title": "Weil 同态的有限维坐标",
       "chapter": "12　对偶群上的几何参数与包",
@@ -10009,6 +10523,7 @@
       "mentions": []
     },
     "B-orbit": {
+      "pdf": "pdf/12-abv.pdf#page=3",
       "lean": [],
       "title": "从 Weil 参数到代数簇",
       "chapter": "12　对偶群上的几何参数与包",
@@ -10029,6 +10544,7 @@
       "mentions": []
     },
     "B-unipotentFibre": {
+      "pdf": "pdf/12-abv.pdf#page=3",
       "lean": [],
       "title": "幺幂纤维与稳定子的 Levi",
       "chapter": "12　对偶群上的几何参数与包",
@@ -10046,6 +10562,7 @@
       "mentions": []
     },
     "B-complete": {
+      "pdf": "pdf/12-abv.pdf#page=4",
       "lean": [],
       "title": "完整几何参数",
       "chapter": "12　对偶群上的几何参数与包",
@@ -10065,6 +10582,7 @@
       "mentions": []
     },
     "B-perverse": {
+      "pdf": "pdf/12-abv.pdf#page=4",
       "lean": [],
       "title": "轨道对参数化简单层",
       "chapter": "12　对偶群上的几何参数与包",
@@ -10087,6 +10605,7 @@
       "mentions": []
     },
     "B-torus": {
+      "pdf": "pdf/12-abv.pdf#page=4",
       "lean": [],
       "title": "环面分类的基础情形",
       "chapter": "12　对偶群上的几何参数与包",
@@ -10105,6 +10624,7 @@
       "mentions": []
     },
     "B-projective": {
+      "pdf": "pdf/12-abv.pdf#page=4",
       "lean": [],
       "title": "规范覆盖上的射影表示",
       "chapter": "12　对偶群上的几何参数与包",
@@ -10123,6 +10643,7 @@
       "mentions": []
     },
     "B-cartan": {
+      "pdf": "pdf/12-abv.pdf#page=5",
       "lean": [],
       "title": "极限特征与 Cartan 参数",
       "chapter": "12　对偶群上的几何参数与包",
@@ -10140,6 +10661,7 @@
       "mentions": []
     },
     "B-based": {
+      "pdf": "pdf/12-abv.pdf#page=5",
       "lean": [],
       "title": "有基 Cartan 的唯一提升",
       "chapter": "12　对偶群上的几何参数与包",
@@ -10158,6 +10680,7 @@
       "mentions": []
     },
     "B-classify": {
+      "pdf": "pdf/12-abv.pdf#page=5",
       "lean": [],
       "title": "强实形式上的完备分类",
       "chapter": "12　对偶群上的几何参数与包",
@@ -10179,6 +10702,7 @@
       "mentions": []
     },
     "B-pair": {
+      "pdf": "pdf/12-abv.pdf#page=6",
       "lean": [],
       "title": "表示与层的整配对",
       "chapter": "12　对偶群上的几何参数与包",
@@ -10200,6 +10724,7 @@
       "mentions": []
     },
     "B-matrices": {
+      "pdf": "pdf/12-abv.pdf#page=6",
       "lean": [],
       "title": "两个重数矩阵的符号逆转置",
       "chapter": "12　对偶群上的几何参数与包",
@@ -10217,6 +10742,7 @@
       "mentions": []
     },
     "B-stable": {
+      "pdf": "pdf/12-abv.pdf#page=7",
       "lean": [],
       "title": "稳定性判据",
       "chapter": "12　对偶群上的几何参数与包",
@@ -10235,6 +10761,7 @@
       "mentions": []
     },
     "B-kashiwara": {
+      "pdf": "pdf/12-abv.pdf#page=7",
       "lean": [],
       "title": "局部与微局部泛函的整三角变换",
       "chapter": "12　对偶群上的几何参数与包",
@@ -10254,6 +10781,7 @@
       "mentions": []
     },
     "B-micro": {
+      "pdf": "pdf/12-abv.pdf#page=7",
       "lean": [],
       "title": "微包与 L 包",
       "chapter": "12　对偶群上的几何参数与包",
@@ -10274,6 +10802,7 @@
       "mentions": []
     },
     "B-richardson": {
+      "pdf": "pdf/12-abv.pdf#page=8",
       "lean": [],
       "title": "部分旗簇到对偶 HC 模",
       "chapter": "12　对偶群上的几何参数与包",
@@ -10292,6 +10821,7 @@
       "mentions": []
     },
     "B-arthur": {
+      "pdf": "pdf/12-abv.pdf#page=8",
       "lean": [],
       "title": "Arthur 参数与局部系数",
       "chapter": "12　对偶群上的几何参数与包",
@@ -10310,6 +10840,7 @@
       "mentions": []
     },
     "B-fixedStrata": {
+      "pdf": "pdf/12-abv.pdf#page=8",
       "lean": [],
       "title": "固定轨道与横向余切空间",
       "chapter": "12　对偶群上的几何参数与包",
@@ -10326,6 +10857,7 @@
       "mentions": []
     },
     "B-fixed": {
+      "pdf": "pdf/12-abv.pdf#page=9",
       "lean": [],
       "title": "有限阶固定点与传递",
       "chapter": "12　对偶群上的几何参数与包",
@@ -10343,6 +10875,7 @@
       "mentions": []
     },
     "B-unipotent": {
+      "pdf": "pdf/12-abv.pdf#page=9",
       "lean": [],
       "title": "特殊幺幂表示的参数端",
       "chapter": "12　对偶群上的几何参数与包",
@@ -10360,6 +10893,7 @@
       "mentions": []
     },
     "B-unipotentClasses": {
+      "pdf": "pdf/12-abv.pdf#page=9",
       "lean": [],
       "title": "幺幂 Arthur 参数的中心化子枚举",
       "chapter": "12　对偶群上的几何参数与包",
@@ -10376,6 +10910,7 @@
       "mentions": []
     },
     "B-unipotentCycle": {
+      "pdf": "pdf/12-abv.pdf#page=10",
       "lean": [],
       "title": "幺幂包的余法判据和重数",
       "chapter": "12　对偶群上的几何参数与包",
@@ -10394,6 +10929,7 @@
       "mentions": []
     },
     "B-maxPrimitive": {
+      "pdf": "pdf/12-abv.pdf#page=10",
       "lean": [],
       "title": "极大原始理想检测幺幂包的并集",
       "chapter": "12　对偶群上的几何参数与包",
@@ -10409,6 +10945,7 @@
       "mentions": []
     },
     "B-trivialStrongForm": {
+      "pdf": "pdf/12-abv.pdf#page=11",
       "lean": [],
       "title": "平凡增强的强实形式",
       "chapter": "12　对偶群上的几何参数与包",
@@ -10428,6 +10965,7 @@
       "mentions": []
     },
     "B-stalkParity": {
+      "pdf": "pdf/12-abv.pdf#page=11",
       "lean": [],
       "title": "参数簇各无穷小分量上的奇偶消失",
       "chapter": "12　对偶群上的几何参数与包",
@@ -10445,6 +10983,7 @@
       "mentions": []
     },
     "B-bottomConstant": {
+      "pdf": "pdf/12-abv.pdf#page=11",
       "lean": [],
       "title": "常系数 IC 的最低层在闭包上的不变线",
       "chapter": "12　对偶群上的几何参数与包",
@@ -10462,6 +11001,7 @@
       "mentions": []
     },
     "B-signBoundary": {
+      "pdf": "pdf/12-abv.pdf#page=12",
       "lean": [],
       "title": "有闭包含而指定局部系统的边界 stalk 消失",
       "chapter": "12　对偶群上的几何参数与包",
@@ -10479,6 +11019,7 @@
       "mentions": []
     },
     "B-closure": {
+      "pdf": "pdf/12-abv.pdf#page=12",
       "lean": [],
       "title": "轨道闭包与标准模组成因子",
       "chapter": "12　对偶群上的几何参数与包",
@@ -10498,6 +11039,7 @@
       "mentions": []
     },
     "B-morse": {
+      "pdf": "pdf/12-abv.pdf#page=13",
       "lean": [],
       "title": "Morse 群记录微局部系数",
       "chapter": "12　对偶群上的几何参数与包",
@@ -10517,6 +11059,7 @@
       "mentions": []
     },
     "B-arthurDense": {
+      "pdf": "pdf/12-abv.pdf#page=13",
       "lean": [],
       "title": "Arthur 协向量的稠密轨道",
       "chapter": "12　对偶群上的几何参数与包",
@@ -10536,6 +11079,7 @@
       "mentions": []
     },
     "B-morseExact": {
+      "pdf": "pdf/12-abv.pdf#page=13",
       "lean": [],
       "title": "微局部纤维的正合性与首轨道",
       "chapter": "12　对偶群上的几何参数与包",
@@ -10553,6 +11097,7 @@
       "mentions": []
     },
     "B-arthurStablePacket": {
+      "pdf": "pdf/12-abv.pdf#page=14",
       "lean": [],
       "title": "Arthur 包的包含关系与稳定系数",
       "chapter": "12　对偶群上的几何参数与包",
@@ -10572,6 +11117,7 @@
       "mentions": []
     },
     "B-transferDatum": {
+      "pdf": "pdf/12-abv.pdf#page=14",
       "lean": [],
       "title": "层拉回的转置与内窥数据",
       "chapter": "12　对偶群上的几何参数与包",
@@ -10591,6 +11137,7 @@
       "mentions": []
     },
     "B-transferStandard": {
+      "pdf": "pdf/12-abv.pdf#page=14",
       "lean": [],
       "title": "标准传递的系数与简单传递的支撑",
       "chapter": "12　对偶群上的几何参数与包",
@@ -10608,6 +11155,7 @@
       "mentions": []
     },
     "B-transferFixedLocus": {
+      "pdf": "pdf/12-abv.pdf#page=15",
       "lean": [],
       "title": "以有限阶代表实现参数空间的固定分量",
       "chapter": "12　对偶群上的几何参数与包",
@@ -10625,6 +11173,7 @@
       "mentions": []
     },
     "B-transferMic": {
+      "pdf": "pdf/12-abv.pdf#page=15",
       "lean": [],
       "title": "通用余法方向上的内窥传递",
       "chapter": "12　对偶群上的几何参数与包",
@@ -10644,6 +11193,7 @@
       "mentions": []
     },
     "B-transferArthur": {
+      "pdf": "pdf/12-abv.pdf#page=16",
       "lean": [],
       "title": "Arthur 参数的传递与拟分裂源",
       "chapter": "12　对偶群上的几何参数与包",
@@ -10660,6 +11210,7 @@
       "mentions": []
     },
     "B-adjointAOneMatrix": {
+      "pdf": "pdf/12-abv.pdf#page=16",
       "lean": [],
       "title": "伴随 A1 的四参数与标准重数矩阵",
       "chapter": "12　对偶群上的几何参数与包",
@@ -10679,6 +11230,7 @@
       "mentions": []
     },
     "B-adjointAOneMicro": {
+      "pdf": "pdf/12-abv.pdf#page=17",
       "lean": [],
       "title": "闭轨道的微稳定和与标准和不同",
       "chapter": "12　对偶群上的几何参数与包",
@@ -10695,6 +11247,7 @@
       "mentions": []
     },
     "B-fixedSquareFibre": {
+      "pdf": "pdf/12-abv.pdf#page=17",
       "lean": [],
       "title": "指定普通实形式与平方的强实形式纤维",
       "chapter": "12　对偶群上的几何参数与包",
@@ -10711,6 +11264,7 @@
       "mentions": []
     },
     "B-slTwoStrongFibre": {
+      "pdf": "pdf/12-abv.pdf#page=18",
       "lean": [],
       "title": "分裂与紧的固定平方纤维",
       "chapter": "12　对偶群上的几何参数与包",
@@ -10725,6 +11279,7 @@
       "mentions": []
     },
     "B-enhancedFlagTest": {
+      "pdf": "pdf/12-abv.pdf#page=18",
       "lean": [],
       "title": "从提升的旗轨道到极限特征",
       "chapter": "12　对偶群上的几何参数与包",
@@ -10745,6 +11300,7 @@
       "mentions": []
     },
     "B-enhancedFlagHomology": {
+      "pdf": "pdf/12-abv.pdf#page=18",
       "lean": [],
       "title": "茎的普通上同调与 Borel 同调重数",
       "chapter": "12　对偶群上的几何参数与包",
@@ -10761,6 +11317,7 @@
       "mentions": []
     },
     "B-simpleFlagFingerprint": {
+      "pdf": "pdf/12-abv.pdf#page=19",
       "lean": [],
       "title": "已给定简单候选的有限检验",
       "chapter": "12　对偶群上的几何参数与包",
@@ -10781,6 +11338,7 @@
       "mentions": []
     },
     "B-splitTorusFlagTest": {
+      "pdf": "pdf/12-abv.pdf#page=19",
       "lean": [],
       "title": "分裂实环面的两个同微分候选",
       "chapter": "12　对偶群上的几何参数与包",
@@ -10796,6 +11354,7 @@
       "mentions": []
     },
     "B-splitA2Orbit": {
+      "pdf": "pdf/12-abv.pdf#page=20",
       "lean": [],
       "title": "分裂实旗点及其紧图像",
       "chapter": "12　对偶群上的几何参数与包",
@@ -10814,6 +11373,7 @@
       "mentions": []
     },
     "B-splitA2OpenStandard": {
+      "pdf": "pdf/12-abv.pdf#page=20",
       "lean": [],
       "title": "开轨道标准直像等于反室主系列",
       "chapter": "12　对偶群上的几何参数与包",
@@ -10833,6 +11393,7 @@
       "mentions": []
     },
     "B-splitA2OpenQuotient": {
+      "pdf": "pdf/12-abv.pdf#page=21",
       "lean": [],
       "title": "从简单子层到正室标准商",
       "chapter": "12　对偶群上的几何参数与包",
@@ -10853,6 +11414,7 @@
       "mentions": []
     },
     "B-spinA2CompactModel": {
+      "pdf": "pdf/12-abv.pdf#page=21",
       "lean": [],
       "title": "真实抛物的覆盖及其紧图像",
       "chapter": "12　对偶群上的几何参数与包",
@@ -10870,6 +11432,7 @@
       "mentions": []
     },
     "E-rank": {
+      "pdf": "pdf/13-covers.pdf#page=1",
       "lean": [],
       "title": "秩一根条件",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -10892,6 +11455,7 @@
       "mentions": []
     },
     "E-parameter": {
+      "pdf": "pdf/13-covers.pdf#page=1",
       "lean": [],
       "title": "正则 genuine 参数",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -10912,6 +11476,7 @@
       "mentions": []
     },
     "E-differential": {
+      "pdf": "pdf/13-covers.pdf#page=1",
       "lean": [],
       "title": "正则参数的微分修正",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -10931,6 +11496,7 @@
       "mentions": []
     },
     "E-centralGlue": {
+      "pdf": "pdf/13-covers.pdf#page=1",
       "lean": [],
       "title": "连通微分与中心字符的拼合",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -10948,6 +11514,7 @@
       "mentions": []
     },
     "E-rigidity": {
+      "pdf": "pdf/13-covers.pdf#page=2",
       "lean": [],
       "title": "从全群中心恢复 Cartan 表示",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -10966,6 +11533,7 @@
       "mentions": []
     },
     "E-extendedRoots": {
+      "pdf": "pdf/13-covers.pdf#page=2",
       "lean": [],
       "title": "扩大的整根系",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -10987,6 +11555,7 @@
       "mentions": []
     },
     "E-realParity": {
+      "pdf": "pdf/13-covers.pdf#page=2",
       "lean": [],
       "title": "实根秩一元的谱",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -11003,6 +11572,7 @@
       "mentions": []
     },
     "E-extendedLength": {
+      "pdf": "pdf/13-covers.pdf#page=3",
       "lean": [],
       "title": "扩展整长度",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -11024,6 +11594,7 @@
       "mentions": []
     },
     "E-parityTest": {
+      "pdf": "pdf/13-covers.pdf#page=3",
       "lean": [],
       "title": "实根与虚根在半整墙上的判别",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -11046,6 +11617,7 @@
       "mentions": []
     },
     "E-lowestCounterexample": {
+      "pdf": "pdf/13-covers.pdf#page=3",
       "lean": [],
       "title": "最低紧型重数二的非连通覆盖",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -11061,6 +11633,7 @@
       "mentions": []
     },
     "E-connectedLowest": {
+      "pdf": "pdf/13-covers.pdf#page=4",
       "lean": [],
       "title": "连通群的最低紧型重数一",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -11081,6 +11654,7 @@
       ]
     },
     "E-lowestMultiplicity": {
+      "pdf": "pdf/13-covers.pdf#page=4",
       "lean": [],
       "title": "一种根长时的最低紧型",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -11096,6 +11670,7 @@
       "mentions": []
     },
     "E-simpleObstruction": {
+      "pdf": "pdf/13-covers.pdf#page=4",
       "lean": [],
       "title": "标准模可约所需的简单根",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -11112,6 +11687,7 @@
       "mentions": []
     },
     "E-gspMixedCover": {
+      "pdf": "pdf/13-covers.pdf#page=5",
       "lean": [],
       "title": "辛相似群直积上一条具体的二重覆盖",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -11132,6 +11708,7 @@
       ]
     },
     "E-gspCompactTwo": {
+      "pdf": "pdf/13-covers.pdf#page=5",
       "lean": [],
       "title": "紧图像中重数二来自分支上的交织算子",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -11149,6 +11726,7 @@
       "mentions": []
     },
     "E-gspLowestTwo": {
+      "pdf": "pdf/13-covers.pdf#page=6",
       "lean": [],
       "title": "在一个不可约主系列上实际达到重数二",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -11168,6 +11746,7 @@
       ]
     },
     "E-cayleyFibres": {
+      "pdf": "pdf/13-covers.pdf#page=7",
       "lean": [],
       "title": "短整非紧虚根的 Cayley 分支",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -11184,6 +11763,7 @@
       "mentions": []
     },
     "E-family": {
+      "pdf": "pdf/13-covers.pdf#page=7",
       "lean": [],
       "title": "块关系与参数族",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -11205,6 +11785,7 @@
       "mentions": []
     },
     "E-order": {
+      "pdf": "pdf/13-covers.pdf#page=7",
       "lean": [],
       "title": "跨中心特征的箭头与同纤维的次序",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -11224,6 +11805,7 @@
       "mentions": []
     },
     "E-triangular": {
+      "pdf": "pdf/13-covers.pdf#page=8",
       "lean": [],
       "title": "合成因子的序与支撑",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -11241,6 +11823,7 @@
       "mentions": []
     },
     "E-quadratic": {
+      "pdf": "pdf/13-covers.pdf#page=8",
       "lean": [],
       "title": "两类简单算子的二次关系",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -11262,6 +11845,7 @@
       "mentions": []
     },
     "E-canonicalUniqueness": {
+      "pdf": "pdf/13-covers.pdf#page=8",
       "lean": [],
       "title": "次数界从三角对偶中选出至多一个规范元素",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -11283,6 +11867,7 @@
       ]
     },
     "E-finiteFamily": {
+      "pdf": "pdf/13-covers.pdf#page=9",
       "lean": [],
       "title": "正则全中心特征族的有限参数上界",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -11300,6 +11885,7 @@
       "mentions": []
     },
     "E-pairTermination": {
+      "pdf": "pdf/13-covers.pdf#page=9",
       "lean": [],
       "title": "有限相关族中的两指标下降",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -11316,6 +11902,7 @@
       "mentions": []
     },
     "E-descentKey": {
+      "pdf": "pdf/13-covers.pdf#page=9",
       "lean": [],
       "title": "规范元素的唯一性和双指标递归",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -11339,6 +11926,7 @@
       "mentions": []
     },
     "E-barResidual": {
+      "pdf": "pdf/13-covers.pdf#page=10",
       "lean": [],
       "title": "已知三角对偶时逐行求出全部规范系数",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -11356,6 +11944,7 @@
       "mentions": []
     },
     "E-barObstruction": {
+      "pdf": "pdf/13-covers.pdf#page=10",
       "lean": [],
       "title": "三角半线性对合仍可突破次数界",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -11370,6 +11959,7 @@
       "mentions": []
     },
     "E-cTwoMixedOperators": {
+      "pdf": "pdf/13-covers.pdf#page=11",
       "lean": [],
       "title": "同一长根轨道上两种不同下降算子",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -11388,6 +11978,7 @@
       "mentions": []
     },
     "E-cTwoSplitLabels": {
+      "pdf": "pdf/13-covers.pdf#page=11",
       "lean": [],
       "title": "辛秩二的裂覆盖字符与非整反射",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -11406,6 +11997,7 @@
       "mentions": []
     },
     "E-cTwoCayleyTable": {
+      "pdf": "pdf/13-covers.pdf#page=11",
       "lean": [],
       "title": "混合整性纤维的四个二元块及算子列",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -11431,6 +12023,7 @@
       ]
     },
     "E-cTwoAdjacentWalls": {
+      "pdf": "pdf/13-covers.pdf#page=12",
       "lean": [],
       "title": "完整 C2 扩大根系的两条相邻墙",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -11452,6 +12045,7 @@
       "mentions": []
     },
     "E-recursion": {
+      "pdf": "pdf/13-covers.pdf#page=13",
       "lean": [],
       "title": "扩展算子与规范基",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -11469,6 +12063,7 @@
       "mentions": []
     },
     "E-extParity": {
+      "pdf": "pdf/13-covers.pdf#page=13",
       "lean": [],
       "title": "相邻不可约模的扩张奇偶",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -11486,6 +12081,7 @@
       "mentions": []
     },
     "E-cohomologicalCoefficient": {
+      "pdf": "pdf/13-covers.pdf#page=13",
       "lean": [],
       "title": "同调次数与轨道余维的正规化",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -11503,6 +12099,7 @@
       "mentions": []
     },
     "E-geometricExistence": {
+      "pdf": "pdf/13-covers.pdf#page=14",
       "lean": [],
       "title": "真正等变模型中对偶与规范元素的存在",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -11520,6 +12117,7 @@
       "mentions": []
     },
     "E-cohomology": {
+      "pdf": "pdf/13-covers.pdf#page=14",
       "lean": [],
       "title": "组合与上同调多项式",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -11539,6 +12137,7 @@
       "mentions": []
     },
     "E-character": {
+      "pdf": "pdf/13-covers.pdf#page=14",
       "lean": [],
       "title": "特征标矩阵",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -11557,6 +12156,7 @@
       "mentions": []
     },
     "E-mpRankOneSeed": {
+      "pdf": "pdf/13-covers.pdf#page=15",
       "lean": [],
       "title": "半整特征上的四个参数",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -11577,6 +12177,7 @@
       "mentions": []
     },
     "E-mpRankOneOperator": {
+      "pdf": "pdf/13-covers.pdf#page=15",
       "lean": [],
       "title": "非整生成元的四阶矩阵",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -11596,6 +12197,7 @@
       ]
     },
     "E-mpRankOneKlv": {
+      "pdf": "pdf/13-covers.pdf#page=16",
       "lean": [],
       "title": "从非整算子算出规范列和两种重数矩阵",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -11614,6 +12216,7 @@
       ]
     },
     "E-dualTest": {
+      "pdf": "pdf/13-covers.pdf#page=16",
       "lean": [],
       "title": "从一个正则字符识别对偶块",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -11631,6 +12234,7 @@
       "mentions": []
     },
     "E-dual": {
+      "pdf": "pdf/13-covers.pdf#page=17",
       "lean": [],
       "title": "覆盖的对偶块",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -11646,6 +12250,7 @@
       "mentions": []
     },
     "E-transferSum": {
+      "pdf": "pdf/13-covers.pdf#page=17",
       "lean": [],
       "title": "平方匹配与稳定轨道有限和",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -11666,6 +12271,7 @@
       "mentions": []
     },
     "E-kernelSign": {
+      "pdf": "pdf/13-covers.pdf#page=17",
       "lean": [],
       "title": "提升在两片上的符号与空纤维",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -11680,6 +12286,7 @@
       "mentions": []
     },
     "E-torusLiftSpectrum": {
+      "pdf": "pdf/13-covers.pdf#page=18",
       "lean": [],
       "title": "环面提升的二挠检验与中心延拓",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -11698,6 +12305,7 @@
       "mentions": []
     },
     "E-splitTorusLift": {
+      "pdf": "pdf/13-covers.pdf#page=18",
       "lean": [],
       "title": "分裂二维环面提升出二维不可约项",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -11712,6 +12320,7 @@
       "mentions": []
     },
     "E-fourthRootLift": {
+      "pdf": "pdf/13-covers.pdf#page=19",
       "lean": [],
       "title": "不劈裂实一维分裂环面上提升有两个组成项",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -11726,6 +12335,7 @@
       "mentions": []
     },
     "E-transferTwist": {
+      "pdf": "pdf/13-covers.pdf#page=19",
       "lean": [],
       "title": "固定转移因子时的中央权扭转",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -11742,6 +12352,7 @@
       "mentions": []
     },
     "E-transferEigen": {
+      "pdf": "pdf/13-covers.pdf#page=19",
       "lean": [],
       "title": "本征参数随提升的变化",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -11760,6 +12371,7 @@
       "mentions": []
     },
     "E-transfer": {
+      "pdf": "pdf/13-covers.pdf#page=20",
       "lean": [],
       "title": "稳定虚特征标提升",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -11780,6 +12392,7 @@
       ]
     },
     "E-cayleySpan": {
+      "pdf": "pdf/13-covers.pdf#page=20",
       "lean": [],
       "title": "半整 Cayley 序列仅依赖张成空间",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -11797,6 +12410,7 @@
       "mentions": []
     },
     "E-glBlockInverse": {
+      "pdf": "pdf/13-covers.pdf#page=20",
       "lean": [],
       "title": "线性一般群二重覆盖的多项式块对偶",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -11814,6 +12428,7 @@
       "mentions": []
     },
     "E-kp": {
+      "pdf": "pdf/13-covers.pdf#page=21",
       "lean": [],
       "title": "两种 lifting 的比较",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -11830,6 +12445,7 @@
       "mentions": []
     },
     "E-shimuraLattice": {
+      "pdf": "pdf/13-covers.pdf#page=21",
       "lean": [],
       "title": "Shimura 映射的格模型",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -11844,6 +12460,7 @@
       "mentions": []
     },
     "E-oddTheta": {
+      "pdf": "pdf/13-covers.pdf#page=21",
       "lean": [],
       "title": "固定判别式的奇正交对应",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -11861,6 +12478,7 @@
       "mentions": []
     },
     "E-shimura": {
+      "pdf": "pdf/13-covers.pdf#page=22",
       "lean": [],
       "title": "pseudospherical 酉性比较",
       "chapter": "13　覆盖群的块、对偶和 lifting",
@@ -11877,6 +12495,7 @@
       "mentions": []
     },
     "AT-rootdata": {
+      "pdf": "pdf/14-atlas.pdf#page=1",
       "lean": [],
       "title": "从根数据到单边空间",
       "chapter": "14　从参数枚举到签名算法",
@@ -11895,6 +12514,7 @@
       "mentions": []
     },
     "AT-flagFiber": {
+      "pdf": "pdf/14-atlas.pdf#page=1",
       "lean": [],
       "title": "强实形式的旗轨道纤维",
       "chapter": "14　从参数枚举到签名算法",
@@ -11913,6 +12533,7 @@
       "mentions": []
     },
     "AT-squareFiber": {
+      "pdf": "pdf/14-atlas.pdf#page=1",
       "lean": [],
       "title": "固定平方的纤维",
       "chapter": "14　从参数枚举到签名算法",
@@ -11930,6 +12551,7 @@
       "mentions": []
     },
     "AT-reduced": {
+      "pdf": "pdf/14-atlas.pdf#page=2",
       "lean": [],
       "title": "有限的约简单边空间",
       "chapter": "14　从参数枚举到签名算法",
@@ -11946,6 +12568,7 @@
       "mentions": []
     },
     "AT-tits": {
+      "pdf": "pdf/14-atlas.pdf#page=2",
       "lean": [],
       "title": "参数枚举的 Tits 群输入",
       "chapter": "14　从参数枚举到签名算法",
@@ -11962,6 +12585,7 @@
       "mentions": []
     },
     "AT-kgbClosure": {
+      "pdf": "pdf/14-atlas.pdf#page=2",
       "lean": [],
       "title": "穷尽指定强实形式的 KGB 图",
       "chapter": "14　从参数枚举到签名算法",
@@ -11981,6 +12605,7 @@
       "mentions": []
     },
     "AT-enumerate": {
+      "pdf": "pdf/14-atlas.pdf#page=3",
       "lean": [],
       "title": "双边参数与穷尽",
       "chapter": "14　从参数枚举到签名算法",
@@ -11999,6 +12624,7 @@
       "mentions": []
     },
     "AT-torus": {
+      "pdf": "pdf/14-atlas.pdf#page=3",
       "lean": [],
       "title": "环面、格和 rho-cover",
       "chapter": "14　从参数枚举到签名算法",
@@ -12015,6 +12641,7 @@
       "mentions": []
     },
     "AT-standard": {
+      "pdf": "pdf/14-atlas.pdf#page=3",
       "lean": [],
       "title": "离散与连续参数",
       "chapter": "14　从参数枚举到签名算法",
@@ -12038,6 +12665,7 @@
       "mentions": []
     },
     "AT-signature": {
+      "pdf": "pdf/14-atlas.pdf#page=4",
       "lean": [],
       "title": "型、签名和可酉性",
       "chapter": "14　从参数枚举到签名算法",
@@ -12059,6 +12687,7 @@
       "mentions": []
     },
     "AT-hermitian": {
+      "pdf": "pdf/14-atlas.pdf#page=4",
       "lean": [],
       "title": "参数的 Hermitian 对偶",
       "chapter": "14　从参数枚举到签名算法",
@@ -12080,6 +12709,7 @@
       "mentions": []
     },
     "AT-imaginaryLevi": {
+      "pdf": "pdf/14-atlas.pdf#page=4",
       "lean": [],
       "title": "虚部中心化 Levi 的酉性归约",
       "chapter": "14　从参数枚举到签名算法",
@@ -12098,6 +12728,7 @@
       "mentions": []
     },
     "AT-hermitianFacets": {
+      "pdf": "pdf/14-atlas.pdf#page=5",
       "lean": [],
       "title": "固定离散参数的酉区域",
       "chapter": "14　从参数枚举到签名算法",
@@ -12116,6 +12747,7 @@
       "mentions": []
     },
     "AT-extended": {
+      "pdf": "pdf/14-atlas.pdf#page=5",
       "lean": [],
       "title": "扩张群参数与限制",
       "chapter": "14　从参数枚举到签名算法",
@@ -12135,6 +12767,7 @@
       "mentions": []
     },
     "AT-jantzen": {
+      "pdf": "pdf/14-atlas.pdf#page=6",
       "lean": [],
       "title": "穿过可约点的滤过",
       "chapter": "14　从参数枚举到签名算法",
@@ -12155,6 +12788,7 @@
       "mentions": []
     },
     "AT-elementaryDivisors": {
+      "pdf": "pdf/14-atlas.pdf#page=6",
       "lean": [],
       "title": "Jantzen 层的有限维计算",
       "chapter": "14　从参数枚举到签名算法",
@@ -12172,6 +12806,7 @@
       "mentions": []
     },
     "AT-filtrationBound": {
+      "pdf": "pdf/14-atlas.pdf#page=6",
       "lean": [],
       "title": "由紧型给出统一截断",
       "chapter": "14　从参数枚举到签名算法",
@@ -12190,6 +12825,7 @@
       "mentions": []
     },
     "AT-crossSignature": {
+      "pdf": "pdf/14-atlas.pdf#page=7",
       "lean": [],
       "title": "穿过孤立可约点的惯性",
       "chapter": "14　从参数枚举到签名算法",
@@ -12210,6 +12846,7 @@
       "mentions": []
     },
     "AT-translation": {
+      "pdf": "pdf/14-atlas.pdf#page=7",
       "lean": [],
       "title": "扩张群上的平移",
       "chapter": "14　从参数枚举到签名算法",
@@ -12227,6 +12864,7 @@
       "mentions": []
     },
     "AT-klRegular": {
+      "pdf": "pdf/14-atlas.pdf#page=8",
       "lean": [],
       "title": "正则块的两种多项式",
       "chapter": "14　从参数枚举到签名算法",
@@ -12246,6 +12884,7 @@
       "mentions": []
     },
     "AT-klSingular": {
+      "pdf": "pdf/14-atlas.pdf#page=8",
       "lean": [],
       "title": "奇异点的重数子矩阵",
       "chapter": "14　从参数枚举到签名算法",
@@ -12263,6 +12902,7 @@
       "mentions": []
     },
     "AT-involutionTrace": {
+      "pdf": "pdf/14-atlas.pdf#page=8",
       "lean": [],
       "title": "扭曲系数的界与奇偶",
       "chapter": "14　从参数枚举到签名算法",
@@ -12281,6 +12921,7 @@
       "mentions": []
     },
     "AT-twisted": {
+      "pdf": "pdf/14-atlas.pdf#page=9",
       "lean": [],
       "title": "普通与扭曲重数",
       "chapter": "14　从参数枚举到签名算法",
@@ -12301,6 +12942,7 @@
       "mentions": []
     },
     "AT-signed": {
+      "pdf": "pdf/14-atlas.pdf#page=9",
       "lean": [],
       "title": "签名重数公式",
       "chapter": "14　从参数枚举到签名算法",
@@ -12319,6 +12961,7 @@
       "mentions": []
     },
     "AT-deform": {
+      "pdf": "pdf/14-atlas.pdf#page=10",
       "lean": [],
       "title": "归约到零连续参数",
       "chapter": "14　从参数枚举到签名算法",
@@ -12338,6 +12981,7 @@
       "mentions": []
     },
     "AT-finiteUnitaryTest": {
+      "pdf": "pdf/14-atlas.pdf#page=10",
       "lean": [],
       "title": "由有限展开判定酉性",
       "chapter": "14　从参数枚举到签名算法",
@@ -12359,6 +13003,7 @@
       "mentions": []
     },
     "AT-complexRankOne": {
+      "pdf": "pdf/14-atlas.pdf#page=11",
       "lean": [],
       "title": "复秩一球主系列的边界点",
       "chapter": "14　从参数枚举到签名算法",
@@ -12376,6 +13021,7 @@
       "mentions": []
     },
     "AT-commonPurity": {
+      "pdf": "pdf/14-atlas.pdf#page=11",
       "lean": [],
       "title": "有限系数列的共同纯性",
       "chapter": "14　从参数枚举到签名算法",
@@ -12393,6 +13039,7 @@
       "mentions": []
     },
     "AT-parameterKeys": {
+      "pdf": "pdf/14-atlas.pdf#page=12",
       "lean": [],
       "title": "参数键的两种比较",
       "chapter": "14　从参数枚举到签名算法",
@@ -12412,6 +13059,7 @@
       "mentions": []
     },
     "AT-fixedHalving": {
+      "pdf": "pdf/14-atlas.pdf#page=12",
       "lean": [],
       "title": "稳定键的半和与半差",
       "chapter": "14　从参数枚举到签名算法",
@@ -12429,6 +13077,7 @@
       "mentions": []
     },
     "AT-oddColumn": {
+      "pdf": "pdf/14-atlas.pdf#page=13",
       "lean": [],
       "title": "扭曲墙修正在三角列上的计算",
       "chapter": "14　从参数枚举到签名算法",
@@ -12447,6 +13096,7 @@
       "mentions": []
     },
     "AT-firstWallReplay": {
+      "pdf": "pdf/14-atlas.pdf#page=13",
       "lean": [],
       "title": "复秩一首壁的中间系数",
       "chapter": "14　从参数枚举到签名算法",
@@ -12466,6 +13116,7 @@
       "mentions": []
     },
     "AT-rayFractions": {
+      "pdf": "pdf/14-atlas.pdf#page=14",
       "lean": [],
       "title": "径向缩放所枚举的全部根分数",
       "chapter": "14　从参数枚举到签名算法",
@@ -12485,6 +13136,7 @@
       ]
     },
     "AT-deformSpecialisations": {
+      "pdf": "pdf/14-atlas.pdf#page=14",
       "lean": [],
       "title": "变形递归的两个整数专门化",
       "chapter": "14　从参数枚举到签名算法",
@@ -12504,6 +13156,7 @@
       "mentions": []
     },
     "AT-zeroOverload": {
+      "pdf": "pdf/14-atlas.pdf#page=15",
       "lean": [],
       "title": "零参数多项式重载的系数反例",
       "chapter": "14　从参数枚举到签名算法",
@@ -12520,6 +13173,7 @@
       "mentions": []
     },
     "AT-twistedPrimitive": {
+      "pdf": "pdf/14-atlas.pdf#page=15",
       "lean": [],
       "title": "扭曲 KLV 列的带号原始化",
       "chapter": "14　从参数枚举到签名算法",
@@ -12537,6 +13191,7 @@
       "mentions": []
     },
     "AT-twistedCondense": {
+      "pdf": "pdf/14-atlas.pdf#page=16",
       "lean": [],
       "title": "奇异扭曲列的两种程序给出同一幸存行",
       "chapter": "14　从参数枚举到签名算法",
@@ -12555,6 +13210,7 @@
       "mentions": []
     },
     "AT-swappedRankOne": {
+      "pdf": "pdf/14-atlas.pdf#page=16",
       "lean": [],
       "title": "两个复秩一因子交换的扭曲列",
       "chapter": "14　从参数枚举到签名算法",
@@ -12574,6 +13230,7 @@
       "mentions": []
     },
     "AT-defaultSwapEdge": {
+      "pdf": "pdf/14-atlas.pdf#page=17",
       "lean": [],
       "title": "交换两复因子的默认延拓边号",
       "chapter": "14　从参数枚举到签名算法",
@@ -12592,6 +13249,7 @@
       ]
     },
     "AT-rankOneAlcoveKey": {
+      "pdf": "pdf/14-atlas.pdf#page=17",
       "lean": [],
       "title": "分裂秩一的变形缓存为何允许合并参数",
       "chapter": "14　从参数枚举到签名算法",
@@ -12610,6 +13268,7 @@
       "mentions": []
     },
     "AT-correct": {
+      "pdf": "pdf/14-atlas.pdf#page=18",
       "lean": [],
       "title": "算法输出的正确性",
       "chapter": "14　从参数枚举到签名算法",
@@ -12636,6 +13295,7 @@
       "mentions": []
     },
     "HD-character": {
+      "pdf": "pdf/15-hodge.pdf#page=1",
       "lean": [],
       "title": "分次紧型特征",
       "chapter": "15　Hodge 滤过、签名与基本平行多面体",
@@ -12655,6 +13315,7 @@
       "mentions": []
     },
     "HD-oneSidedWall": {
+      "pdf": "pdf/15-hodge.pdf#page=1",
       "lean": [],
       "title": "扭曲变形的单侧 Hodge 延拓",
       "chapter": "15　Hodge 滤过、签名与基本平行多面体",
@@ -12669,6 +13330,7 @@
       "mentions": []
     },
     "HD-vanish": {
+      "pdf": "pdf/15-hodge.pdf#page=1",
       "lean": [],
       "title": "逐层消失",
       "chapter": "15　Hodge 滤过、签名与基本平行多面体",
@@ -12687,6 +13349,7 @@
       "mentions": []
     },
     "HD-gradedSections": {
+      "pdf": "pdf/15-hodge.pdf#page=2",
       "lean": [],
       "title": "整体截面与单层分次的比较映射",
       "chapter": "15　Hodge 滤过、签名与基本平行多面体",
@@ -12702,6 +13365,7 @@
       "mentions": []
     },
     "HD-dominantSections": {
+      "pdf": "pdf/15-hodge.pdf#page=2",
       "lean": [],
       "title": "占优扭曲下的逐次截面公式",
       "chapter": "15　Hodge 滤过、签名与基本平行多面体",
@@ -12719,6 +13383,7 @@
       "mentions": []
     },
     "HD-goodCounterexample": {
+      "pdf": "pdf/15-hodge.pdf#page=2",
       "lean": [],
       "title": "好算子滤过仍可漏掉全局符号",
       "chapter": "15　Hodge 滤过、签名与基本平行多面体",
@@ -12733,6 +13398,7 @@
       "mentions": []
     },
     "HD-generate": {
+      "pdf": "pdf/15-hodge.pdf#page=3",
       "lean": [],
       "title": "滤过生成与局部化",
       "chapter": "15　Hodge 滤过、签名与基本平行多面体",
@@ -12753,6 +13419,7 @@
       "mentions": []
     },
     "HD-polar": {
+      "pdf": "pdf/15-hodge.pdf#page=3",
       "lean": [],
       "title": "极化的签名",
       "chapter": "15　Hodge 滤过、签名与基本平行多面体",
@@ -12771,6 +13438,7 @@
       "mentions": []
     },
     "HD-temperedGeneration": {
+      "pdf": "pdf/15-hodge.pdf#page=4",
       "lean": [],
       "title": "缓增简单层的局部滤过生成",
       "chapter": "15　Hodge 滤过、签名与基本平行多面体",
@@ -12787,6 +13455,7 @@
       "mentions": []
     },
     "HD-pbwSymbolTest": {
+      "pdf": "pdf/15-hodge.pdf#page=4",
       "lean": [],
       "title": "从整体符号检验 PBW 生成",
       "chapter": "15　Hodge 滤过、签名与基本平行多面体",
@@ -12803,6 +13472,7 @@
       "mentions": []
     },
     "HD-splitFiber": {
+      "pdf": "pdf/15-hodge.pdf#page=4",
       "lean": [],
       "title": "分裂情形最低层的评价映射",
       "chapter": "15　Hodge 滤过、签名与基本平行多面体",
@@ -12821,6 +13491,7 @@
       "mentions": []
     },
     "HD-splitGraded": {
+      "pdf": "pdf/15-hodge.pdf#page=5",
       "lean": [],
       "title": "分裂缓增模的关联分次",
       "chapter": "15　Hodge 滤过、签名与基本平行多面体",
@@ -12843,6 +13514,7 @@
       ]
     },
     "HD-unitary": {
+      "pdf": "pdf/15-hodge.pdf#page=5",
       "lean": [],
       "title": "逐分次的酉性判据",
       "chapter": "15　Hodge 滤过、签名与基本平行多面体",
@@ -12867,6 +13539,7 @@
       ]
     },
     "HD-jantzen": {
+      "pdf": "pdf/15-hodge.pdf#page=6",
       "lean": [],
       "title": "Jantzen 商的纯性",
       "chapter": "15　Hodge 滤过、签名与基本平行多面体",
@@ -12884,6 +13557,7 @@
       "mentions": []
     },
     "HD-relevance": {
+      "pdf": "pdf/15-hodge.pdf#page=6",
       "lean": [],
       "title": "奇异壁上的非零截面判据",
       "chapter": "15　Hodge 滤过、签名与基本平行多面体",
@@ -12902,6 +13576,7 @@
       "mentions": []
     },
     "HD-lowest": {
+      "pdf": "pdf/15-hodge.pdf#page=7",
       "lean": [],
       "title": "最低紧型的位置",
       "chapter": "15　Hodge 滤过、签名与基本平行多面体",
@@ -12920,6 +13595,7 @@
       "mentions": []
     },
     "HD-signNormalization": {
+      "pdf": "pdf/15-hodge.pdf#page=7",
       "lean": [],
       "title": "最低层极化的正号",
       "chapter": "15　Hodge 滤过、签名与基本平行多面体",
@@ -12937,6 +13613,7 @@
       "mentions": []
     },
     "HD-orientationShift": {
+      "pdf": "pdf/15-hodge.pdf#page=7",
       "lean": [],
       "title": "定向数与 Hodge 位移的差",
       "chapter": "15　Hodge 滤过、签名与基本平行多面体",
@@ -12953,6 +13630,7 @@
       "mentions": []
     },
     "HD-twoGradings": {
+      "pdf": "pdf/15-hodge.pdf#page=8",
       "lean": [],
       "title": "双分次 Hodge 重数与普通重数",
       "chapter": "15　Hodge 滤过、签名与基本平行多面体",
@@ -12970,6 +13648,7 @@
       "mentions": []
     },
     "HD-multiplicity": {
+      "pdf": "pdf/15-hodge.pdf#page=8",
       "lean": [],
       "title": "Hodge 证明的签名公式",
       "chapter": "15　Hodge 滤过、签名与基本平行多面体",
@@ -12987,6 +13666,7 @@
       "mentions": []
     },
     "HD-coverpair": {
+      "pdf": "pdf/15-hodge.pdf#page=9",
       "lean": [],
       "title": "有限覆盖的几何等变群",
       "chapter": "15　Hodge 滤过、签名与基本平行多面体",
@@ -13010,6 +13690,7 @@
       ]
     },
     "HD-involution": {
+      "pdf": "pdf/15-hodge.pdf#page=9",
       "lean": [],
       "title": "Hermitian 结构的 Cartan 对合",
       "chapter": "15　Hodge 滤过、签名与基本平行多面体",
@@ -13030,6 +13711,7 @@
       "mentions": []
     },
     "HD-leviSupport": {
+      "pdf": "pdf/15-hodge.pdf#page=10",
       "lean": [],
       "title": "支撑轨道检验上同调诱导",
       "chapter": "15　Hodge 滤过、签名与基本平行多面体",
@@ -13055,6 +13737,7 @@
       ]
     },
     "HD-negativeTwist": {
+      "pdf": "pdf/15-hodge.pdf#page=10",
       "lean": [],
       "title": "负基本权扭转的整体生成",
       "chapter": "15　Hodge 滤过、签名与基本平行多面体",
@@ -13073,6 +13756,7 @@
       "mentions": []
     },
     "HD-obstruct": {
+      "pdf": "pdf/15-hodge.pdf#page=11",
       "lean": [],
       "title": "最低层的障碍",
       "chapter": "15　Hodge 滤过、签名与基本平行多面体",
@@ -13094,6 +13778,7 @@
       "mentions": []
     },
     "HD-fpp": {
+      "pdf": "pdf/15-hodge.pdf#page=11",
       "lean": [],
       "title": "FPP 的 Levi 归约",
       "chapter": "15　Hodge 滤过、签名与基本平行多面体",
@@ -13113,6 +13798,7 @@
       "mentions": []
     },
     "HD-generatorParity": {
+      "pdf": "pdf/15-hodge.pdf#page=12",
       "lean": [],
       "title": "生成元商保留两种符号",
       "chapter": "15　Hodge 滤过、签名与基本平行多面体",
@@ -13127,6 +13813,7 @@
       "mentions": []
     },
     "HD-generatorUnitarity": {
+      "pdf": "pdf/15-hodge.pdf#page=12",
       "lean": [],
       "title": "Hodge 酉性判据的有限检验",
       "chapter": "15　Hodge 滤过、签名与基本平行多面体",
@@ -13145,6 +13832,7 @@
       "mentions": []
     },
     "HD-splitUnitarityTest": {
+      "pdf": "pdf/15-hodge.pdf#page=12",
       "lean": [],
       "title": "分裂开轨道上的首层检验",
       "chapter": "15　Hodge 滤过、签名与基本平行多面体",
@@ -13161,6 +13849,7 @@
       "mentions": []
     },
     "HD-openSLBound": {
+      "pdf": "pdf/15-hodge.pdf#page=13",
       "lean": [],
       "title": "分裂特殊线性群开轨道上的基本平行多面体界",
       "chapter": "15　Hodge 滤过、签名与基本平行多面体",
@@ -13177,6 +13866,7 @@
       "mentions": []
     },
     "HD-fixedOutside": {
+      "pdf": "pdf/15-hodge.pdf#page=13",
       "lean": [],
       "title": "一条越界简单根指定的部分旗投影",
       "chapter": "15　Hodge 滤过、签名与基本平行多面体",
@@ -13198,6 +13888,7 @@
       ]
     },
     "HD-prescribedLevi": {
+      "pdf": "pdf/15-hodge.pdf#page=14",
       "lean": [],
       "title": "所有越界根给出同一好范围归约",
       "chapter": "15　Hodge 滤过、签名与基本平行多面体",
@@ -13221,6 +13912,7 @@
       ]
     },
     "HD-localizedHead": {
+      "pdf": "pdf/15-hodge.pdf#page=14",
       "lean": [],
       "title": "由实际 HC 模的局部化取回唯一简单层",
       "chapter": "15　Hodge 滤过、签名与基本平行多面体",
@@ -13240,6 +13932,7 @@
       "mentions": []
     },
     "HD-discreteClosedOrbit": {
+      "pdf": "pdf/15-hodge.pdf#page=15",
       "lean": [],
       "title": "紧 Cartan 离散参数确定闭旗轨道和扭曲系数",
       "chapter": "15　Hodge 滤过、签名与基本平行多面体",
@@ -13258,6 +13951,7 @@
       "mentions": []
     },
     "HD-su21LeviLabel": {
+      "pdf": "pdf/15-hodge.pdf#page=15",
       "lean": [],
       "title": "SU(2,1) 的非紧 Levi 及其离散参数",
       "chapter": "15　Hodge 滤过、签名与基本平行多面体",
@@ -13277,6 +13971,7 @@
       "mentions": []
     },
     "HD-neutralTwist": {
+      "pdf": "pdf/15-hodge.pdf#page=16",
       "lean": [],
       "title": "测试线丛的扭转保持覆盖核字符",
       "chapter": "15　Hodge 滤过、签名与基本平行多面体",
@@ -13293,6 +13988,7 @@
       "mentions": []
     },
     "HD-slThreeGenuineFlag": {
+      "pdf": "pdf/15-hodge.pdf#page=16",
       "lean": [],
       "title": "旗线丛全部中性而开轨道上有真正系数",
       "chapter": "15　Hodge 滤过、签名与基本平行多面体",
@@ -13312,6 +14008,7 @@
       "mentions": []
     },
     "P-transform": {
+      "pdf": "pdf/16-plancherel.pdf#page=1",
       "lean": [],
       "title": "算子值 Fourier 变换",
       "chapter": "16　正则表示的谱测度与缓增诱导的交织代数",
@@ -13331,6 +14028,7 @@
       ]
     },
     "P-plancherel": {
+      "pdf": "pdf/16-plancherel.pdf#page=1",
       "lean": [],
       "title": "双正则表示的 Plancherel 分解",
       "chapter": "16　正则表示的谱测度与缓增诱导的交织代数",
@@ -13352,6 +14050,7 @@
       "mentions": []
     },
     "P-spectralSupport": {
+      "pdf": "pdf/16-plancherel.pdf#page=1",
       "lean": [],
       "title": "Plancherel 支撑与测度常数",
       "chapter": "16　正则表示的谱测度与缓增诱导的交织代数",
@@ -13370,6 +14069,7 @@
       "mentions": []
     },
     "P-atom": {
+      "pdf": "pdf/16-plancherel.pdf#page=2",
       "lean": [],
       "title": "Plancherel 原子与左正则直和项",
       "chapter": "16　正则表示的谱测度与缓增诱导的交织代数",
@@ -13390,6 +14090,7 @@
       ]
     },
     "P-temperedSupport": {
+      "pdf": "pdf/16-plancherel.pdf#page=2",
       "lean": [],
       "title": "缓增对偶的解析与算子定义",
       "chapter": "16　正则表示的谱测度与缓增诱导的交织代数",
@@ -13413,6 +14114,7 @@
       ]
     },
     "P-regular": {
+      "pdf": "pdf/16-plancherel.pdf#page=2",
       "lean": [],
       "title": "正则诱导参数的谱拓扑",
       "chapter": "16　正则表示的谱测度与缓增诱导的交织代数",
@@ -13434,6 +14136,7 @@
       ]
     },
     "P-density": {
+      "pdf": "pdf/16-plancherel.pdf#page=3",
       "lean": [],
       "title": "实群的谱密度",
       "chapter": "16　正则表示的谱测度与缓增诱导的交织代数",
@@ -13455,6 +14158,7 @@
       ]
     },
     "P-intertwiners": {
+      "pdf": "pdf/16-plancherel.pdf#page=3",
       "lean": [],
       "title": "自交织空间的生成",
       "chapter": "16　正则表示的谱测度与缓增诱导的交织代数",
@@ -13473,6 +14177,7 @@
       "mentions": []
     },
     "P-multiplicity": {
+      "pdf": "pdf/16-plancherel.pdf#page=4",
       "lean": [],
       "title": "交织算子独立与重数约束",
       "chapter": "16　正则表示的谱测度与缓增诱导的交织代数",
@@ -13493,6 +14198,7 @@
       "mentions": []
     },
     "P-twistedCommutant": {
+      "pdf": "pdf/16-plancherel.pdf#page=4",
       "lean": [],
       "title": "射影交织基的乘法数据",
       "chapter": "16　正则表示的谱测度与缓增诱导的交织代数",
@@ -13507,6 +14213,7 @@
       "mentions": []
     },
     "P-completeReduction": {
+      "pdf": "pdf/16-plancherel.pdf#page=4",
       "lean": [],
       "title": "非退化基本特征标的无重分解",
       "chapter": "16　正则表示的谱测度与缓增诱导的交织代数",
@@ -13523,6 +14230,7 @@
       "mentions": []
     },
     "P-temperedClasses": {
+      "pdf": "pdf/16-plancherel.pdf#page=5",
       "lean": [],
       "title": "用平凡 R 群筛选缓增参数",
       "chapter": "16　正则表示的谱测度与缓增诱导的交织代数",
@@ -13539,6 +14247,7 @@
       "mentions": []
     },
     "P-centralCoefficient": {
+      "pdf": "pdf/16-plancherel.pdf#page=5",
       "lean": [],
       "title": "给定中心型的平方可积系数",
       "chapter": "16　正则表示的谱测度与缓增诱导的交织代数",
@@ -13558,6 +14267,7 @@
       "mentions": []
     },
     "P-coefficientNorm": {
+      "pdf": "pdf/16-plancherel.pdf#page=5",
       "lean": [],
       "title": "从一个系数到全部系数",
       "chapter": "16　正则表示的谱测度与缓增诱导的交织代数",
@@ -13578,6 +14288,7 @@
       ]
     },
     "P-formalDegree": {
+      "pdf": "pdf/16-plancherel.pdf#page=6",
       "lean": [],
       "title": "模中心 Schur 正交",
       "chapter": "16　正则表示的谱测度与缓增诱导的交织代数",
@@ -13604,6 +14315,7 @@
       ]
     },
     "P-infiniteFiber": {
+      "pdf": "pdf/16-plancherel.pdf#page=6",
       "lean": [],
       "title": "无限核上的形式度数",
       "chapter": "16　正则表示的谱测度与缓增诱导的交织代数",
@@ -13623,6 +14335,7 @@
       ]
     },
     "P-atomDegree": {
+      "pdf": "pdf/16-plancherel.pdf#page=6",
       "lean": [],
       "title": "离散原子质量等于绝对形式度数",
       "chapter": "16　正则表示的谱测度与缓增诱导的交织代数",
@@ -13641,6 +14354,7 @@
       "mentions": []
     },
     "P-deckFourier": {
+      "pdf": "pdf/16-plancherel.pdf#page=7",
       "lean": [],
       "title": "固定核字符的双正则表示",
       "chapter": "16　正则表示的谱测度与缓增诱导的交织代数",
@@ -13659,6 +14373,7 @@
       "mentions": []
     },
     "P-finiteSectorMeasure": {
+      "pdf": "pdf/16-plancherel.pdf#page=7",
       "lean": [],
       "title": "有限核的扇区谱测度",
       "chapter": "16　正则表示的谱测度与缓增诱导的交织代数",
@@ -13675,6 +14390,7 @@
       "mentions": []
     },
     "P-shiftedComb": {
+      "pdf": "pdf/16-plancherel.pdf#page=8",
       "lean": [],
       "title": "离散频率列积分为连续谱",
       "chapter": "16　正则表示的谱测度与缓增诱导的交织代数",
@@ -13690,6 +14406,7 @@
       "mentions": []
     },
     "P-ballJacobian": {
+      "pdf": "pdf/16-plancherel.pdf#page=8",
       "lean": [],
       "title": "矩阵球的不变密度",
       "chapter": "16　正则表示的谱测度与缓增诱导的交织代数",
@@ -13707,6 +14424,7 @@
       "mentions": []
     },
     "P-ballIntegral": {
+      "pdf": "pdf/16-plancherel.pdf#page=8",
       "lean": [],
       "title": "逐行积分矩阵球的行列式幂",
       "chapter": "16　正则表示的谱测度与缓增诱导的交织代数",
@@ -13723,6 +14441,7 @@
       "mentions": []
     },
     "P-ballDiscreteDegree": {
+      "pdf": "pdf/16-plancherel.pdf#page=9",
       "lean": [],
       "title": "标量全纯离散系列的实际系数与度数",
       "chapter": "16　正则表示的谱测度与缓增诱导的交织代数",
@@ -13741,6 +14460,7 @@
       "mentions": []
     },
     "P-ballRootRatio": {
+      "pdf": "pdf/16-plancherel.pdf#page=9",
       "lean": [],
       "title": "同一 Haar 下的全正根比值",
       "chapter": "16　正则表示的谱测度与缓增诱导的交织代数",
@@ -13756,6 +14476,7 @@
       "mentions": []
     },
     "P-muComposite": {
+      "pdf": "pdf/16-plancherel.pdf#page=10",
       "lean": [],
       "title": "酉 Levi 参数的相反抛物复合",
       "chapter": "16　正则表示的谱测度与缓增诱导的交织代数",
@@ -13778,6 +14499,7 @@
       ]
     },
     "P-muIsometry": {
+      "pdf": "pdf/16-plancherel.pdf#page=10",
       "lean": [],
       "title": "酉轴非零点上的等距交织",
       "chapter": "16　正则表示的谱测度与缓增诱导的交织代数",
@@ -13793,6 +14515,7 @@
       "mentions": []
     },
     "P-sphericalCDensity": {
+      "pdf": "pdf/16-plancherel.pdf#page=11",
       "lean": [],
       "title": "球面谱密度中的逆模平方",
       "chapter": "16　正则表示的谱测度与缓增诱导的交织代数",
@@ -13810,6 +14533,7 @@
       "mentions": []
     },
     "P-aOneSpectralShape": {
+      "pdf": "pdf/16-plancherel.pdf#page=11",
       "lean": [],
       "title": "实秩一球面谱密度中的双曲正切",
       "chapter": "16　正则表示的谱测度与缓增诱导的交织代数",
@@ -13826,6 +14550,7 @@
       "mentions": []
     },
     "P-ellipticCuspLimit": {
+      "pdf": "pdf/16-plancherel.pdf#page=12",
       "lean": [],
       "title": "尖点轨道积分的紧 Cartan 展开和单位元极限",
       "chapter": "16　正则表示的谱测度与缓增诱导的交织代数",
@@ -13846,6 +14571,7 @@
       ]
     },
     "P-discreteTraceTest": {
+      "pdf": "pdf/16-plancherel.pdf#page=12",
       "lean": [],
       "title": "一个紧型的系数选出一个离散特征标",
       "chapter": "16　正则表示的谱测度与缓增诱导的交织代数",
@@ -13866,6 +14592,7 @@
       ]
     },
     "P-ellipticDegreeRatio": {
+      "pdf": "pdf/16-plancherel.pdf#page=13",
       "lean": [],
       "title": "同一 Haar 下任意两个离散系列的全根度数比",
       "chapter": "16　正则表示的谱测度与缓增诱导的交织代数",
@@ -13885,6 +14612,7 @@
       ]
     },
     "P-ellipticCentralQuotient": {
+      "pdf": "pdf/16-plancherel.pdf#page=13",
       "lean": [],
       "title": "有限中心商的离散参数与全根度数比",
       "chapter": "16　正则表示的谱测度与缓增诱导的交织代数",
@@ -13901,6 +14629,7 @@
       "mentions": []
     },
     "P-wavePacketConstant": {
+      "pdf": "pdf/16-plancherel.pdf#page=14",
       "lean": [],
       "title": "Eisenstein 波包的常数项变换",
       "chapter": "16　正则表示的谱测度与缓增诱导的交织代数",
@@ -13921,6 +14650,7 @@
       ]
     },
     "P-cuspSeparation": {
+      "pdf": "pdf/16-plancherel.pdf#page=14",
       "lean": [],
       "title": "所有 Levi 上的尖投影分离 Schwartz 函数",
       "chapter": "16　正则表示的谱测度与缓增诱导的交织代数",
@@ -13939,6 +14669,7 @@
       ]
     },
     "P-pointInversion": {
+      "pdf": "pdf/16-plancherel.pdf#page=15",
       "lean": [],
       "title": "Harish–Chandra Schwartz 函数逐点反演",
       "chapter": "16　正则表示的谱测度与缓增诱导的交织代数",
@@ -13957,6 +14688,7 @@
       "mentions": []
     },
     "Q-directions": {
+      "pdf": "pdf/17-cohomology.pdf#page=1",
       "lean": [],
       "title": "两种方向与共同的顶次扭转",
       "chapter": "17　上同调诱导的次数、紧型与酉性",
@@ -13995,6 +14727,7 @@
       ]
     },
     "Q-shift": {
+      "pdf": "pdf/17-cohomology.pdf#page=1",
       "lean": [],
       "title": "中心参数的半和移位",
       "chapter": "17　上同调诱导的次数、紧型与酉性",
@@ -14020,6 +14753,7 @@
       ]
     },
     "Q-duality": {
+      "pdf": "pdf/17-cohomology.pdf#page=2",
       "lean": [],
       "title": "中度数的形式由对偶传递",
       "chapter": "17　上同调诱导的次数、紧型与酉性",
@@ -14036,6 +14770,7 @@
       "mentions": []
     },
     "Q-euler": {
+      "pdf": "pdf/17-cohomology.pdf#page=2",
       "lean": [],
       "title": "逐紧型的 Euler 重数",
       "chapter": "17　上同调诱导的次数、紧型与酉性",
@@ -14058,6 +14793,7 @@
       ]
     },
     "Q-bottom": {
+      "pdf": "pdf/17-cohomology.pdf#page=3",
       "lean": [],
       "title": "最低层紧型的全等型分量",
       "chapter": "17　上同调诱导的次数、紧型与酉性",
@@ -14084,6 +14820,7 @@
       ]
     },
     "Q-rangeParameters": {
+      "pdf": "pdf/17-cohomology.pdf#page=3",
       "lean": [],
       "title": "好范围与公平范围的两个实部检验",
       "chapter": "17　上同调诱导的次数、紧型与酉性",
@@ -14107,6 +14844,7 @@
       ]
     },
     "Q-rangeBoundary": {
+      "pdf": "pdf/17-cohomology.pdf#page=3",
       "lean": [],
       "title": "公平而不弱好的秩二实例",
       "chapter": "17　上同调诱导的次数、紧型与酉性",
@@ -14121,6 +14859,7 @@
       "mentions": []
     },
     "Q-weakGood": {
+      "pdf": "pdf/17-cohomology.pdf#page=4",
       "lean": [],
       "title": "弱好范围的消失、不可约性与型",
       "chapter": "17　上同调诱导的次数、紧型与酉性",
@@ -14149,6 +14888,7 @@
       ]
     },
     "Q-fair": {
+      "pdf": "pdf/17-cohomology.pdf#page=4",
       "lean": [],
       "title": "一维 Levi 输入的弱公平范围",
       "chapter": "17　上同调诱导的次数、紧型与酉性",
@@ -14170,6 +14910,7 @@
       ]
     },
     "Q-eulerDistribution": {
+      "pdf": "pdf/17-cohomology.pdf#page=4",
       "lean": [],
       "title": "上同调诱导的虚特征标与实际特征标",
       "chapter": "17　上同调诱导的次数、紧型与酉性",
@@ -14191,6 +14932,7 @@
       "mentions": []
     },
     "Q-compactCartanWeight": {
+      "pdf": "pdf/17-cohomology.pdf#page=5",
       "lean": [],
       "title": "紧 Cartan 的参数换算",
       "chapter": "17　上同调诱导的次数、紧型与酉性",
@@ -14210,6 +14952,7 @@
       "mentions": []
     },
     "Q-su21BottomWeights": {
+      "pdf": "pdf/17-cohomology.pdf#page=5",
       "lean": [],
       "title": "同一中心特征的两个正室",
       "chapter": "17　上同调诱导的次数、紧型与酉性",
@@ -14228,6 +14971,7 @@
       "mentions": []
     },
     "Q-bottomHeight": {
+      "pdf": "pdf/17-cohomology.pdf#page=6",
       "lean": [],
       "title": "最低层由分级元的取值检测",
       "chapter": "17　上同调诱导的次数、紧型与酉性",
@@ -14244,6 +14988,7 @@
       "mentions": []
     },
     "Q-bottomComponentFailure": {
+      "pdf": "pdf/17-cohomology.pdf#page=6",
       "lean": [],
       "title": "Levi 未遇每个分支时的重数跳跃",
       "chapter": "17　上同调诱导的次数、紧型与酉性",
@@ -14259,6 +15004,7 @@
       "mentions": []
     },
     "Q-AqDefinition": {
+      "pdf": "pdf/17-cohomology.pdf#page=6",
       "lean": [],
       "title": "导出次数、相对上同调次数和字符参数",
       "chapter": "17　上同调诱导的次数、紧型与酉性",
@@ -14279,6 +15025,7 @@
       "mentions": []
     },
     "Q-AqGood": {
+      "pdf": "pdf/17-cohomology.pdf#page=7",
       "lean": [],
       "title": "Vogan–Zuckerman 容许线进入严格好范围",
       "chapter": "17　上同调诱导的次数、紧型与酉性",
@@ -14303,6 +15050,7 @@
       ]
     },
     "Q-AqSpectrum": {
+      "pdf": "pdf/17-cohomology.pdf#page=7",
       "lean": [],
       "title": "底层重数一和全部紧型的必要条件",
       "chapter": "17　上同调诱导的次数、紧型与酉性",
@@ -14321,6 +15069,7 @@
       "mentions": []
     },
     "Q-AqRecognition": {
+      "pdf": "pdf/17-cohomology.pdf#page=7",
       "lean": [],
       "title": "与原文刻画的识别",
       "chapter": "17　上同调诱导的次数、紧型与酉性",
@@ -14339,6 +15088,7 @@
       "mentions": []
     },
     "Q-AqFundamental": {
+      "pdf": "pdf/17-cohomology.pdf#page=8",
       "lean": [],
       "title": "基本 Cartan 上的实际群特征标",
       "chapter": "17　上同调诱导的次数、紧型与酉性",
@@ -14361,6 +15111,7 @@
       ]
     },
     "Q-AqCohomology": {
+      "pdf": "pdf/17-cohomology.pdf#page=8",
       "lean": [],
       "title": "有限维系数的非零上同调与反向分类",
       "chapter": "17　上同调诱导的次数、紧型与酉性",
@@ -14380,6 +15131,7 @@
       "mentions": []
     },
     "Q-centerReduction": {
+      "pdf": "pdf/17-cohomology.pdf#page=8",
       "lean": [],
       "title": "取出中心字符后只在导群上诱导",
       "chapter": "17　上同调诱导的次数、紧型与酉性",
@@ -14399,6 +15151,7 @@
       "mentions": []
     },
     "Q-reductiveCharacter": {
+      "pdf": "pdf/17-cohomology.pdf#page=9",
       "lean": [],
       "title": "连通线性群上的一维酉输入与基本 Cartan 公式",
       "chapter": "17　上同调诱导的次数、紧型与酉性",
@@ -14417,6 +15170,7 @@
       "mentions": []
     },
     "Q-partitionFunction": {
+      "pdf": "pdf/17-cohomology.pdf#page=9",
       "lean": [],
       "title": "非紧正根的权分拆函数",
       "chapter": "17　上同调诱导的次数、紧型与酉性",
@@ -14433,6 +15187,7 @@
       "mentions": []
     },
     "Q-blattnerPartitions": {
+      "pdf": "pdf/17-cohomology.pdf#page=10",
       "lean": [],
       "title": "由紧 Weyl 公式计算 Blattner 重数",
       "chapter": "17　上同调诱导的次数、紧型与酉性",
@@ -14457,6 +15212,7 @@
       ]
     },
     "Q-borelDiscreteSeries": {
+      "pdf": "pdf/17-cohomology.pdf#page=10",
       "lean": [],
       "title": "Borel 诱导实际实现的离散系列",
       "chapter": "17　上同调诱导的次数、紧型与酉性",
@@ -14481,6 +15237,7 @@
       ]
     },
     "Q-blattnerSingular": {
+      "pdf": "pdf/17-cohomology.pdf#page=11",
       "lean": [],
       "title": "紧简单壁上的抵消与极限的非消失",
       "chapter": "17　上同调诱导的次数、紧型与酉性",
@@ -14500,6 +15257,7 @@
       ]
     },
     "Q-geoAdjoint": {
+      "pdf": "pdf/17-cohomology.pdf#page=11",
       "lean": [],
       "title": "几何 Zuckerman 函子的泛性质",
       "chapter": "17　上同调诱导的次数、紧型与酉性",
@@ -14518,6 +15276,7 @@
       "mentions": []
     },
     "Q-geoSections": {
+      "pdf": "pdf/17-cohomology.pdf#page=11",
       "lean": [],
       "title": "几何右伴随的存在、扭转与取截面",
       "chapter": "17　上同调诱导的次数、紧型与酉性",
@@ -14538,6 +15297,7 @@
       "mentions": []
     },
     "Q-geometricAveraging": {
+      "pdf": "pdf/17-cohomology.pdf#page=12",
       "lean": [],
       "title": "沿齐性空间积分的几何模型",
       "chapter": "17　上同调诱导的次数、紧型与酉性",
@@ -14553,6 +15313,7 @@
       "mentions": []
     },
     "Q-geoToClassical": {
+      "pdf": "pdf/17-cohomology.pdf#page=12",
       "lean": [],
       "title": "几何右伴随算出经典右导函子的判据",
       "chapter": "17　上同调诱导的次数、紧型与酉性",
@@ -14570,6 +15331,7 @@
       "mentions": []
     },
     "Q-pointAveraging": {
+      "pdf": "pdf/17-cohomology.pdf#page=13",
       "lean": [],
       "title": "从点到轨道的维数平移",
       "chapter": "17　上同调诱导的次数、紧型与酉性",
@@ -14589,6 +15351,7 @@
       ]
     },
     "Q-standardCohomology": {
+      "pdf": "pdf/17-cohomology.pdf#page=13",
       "lean": [],
       "title": "标准层的截面是第几次 Zuckerman 模",
       "chapter": "17　上同调诱导的次数、紧型与酉性",
@@ -14606,6 +15369,7 @@
       "mentions": []
     },
     "Q-hmswDegrees": {
+      "pdf": "pdf/17-cohomology.pdf#page=13",
       "lean": [],
       "title": "与 HMSW 的逆否公式核对次数",
       "chapter": "17　上同调诱导的次数、紧型与酉性",
@@ -14622,6 +15386,7 @@
       "mentions": []
     },
     "Q-oppositeDictionary": {
+      "pdf": "pdf/17-cohomology.pdf#page=14",
       "lean": [],
       "title": "FPP 左导函子的相反抛物换算",
       "chapter": "17　上同调诱导的次数、紧型与酉性",
@@ -14647,6 +15412,7 @@
       ]
     },
     "Q-partialFlagComparison": {
+      "pdf": "pdf/17-cohomology.pdf#page=14",
       "lean": [],
       "title": "从 Levi 旗簇直像计算各次左导模",
       "chapter": "17　上同调诱导的次数、紧型与酉性",
@@ -14666,6 +15432,7 @@
       "mentions": []
     },
     "Q-AqLocalization": {
+      "pdf": "pdf/17-cohomology.pdf#page=15",
       "lean": [],
       "title": "几何上何时得到实际的诱导模",
       "chapter": "17　上同调诱导的次数、紧型与酉性",
@@ -14686,6 +15453,7 @@
       "mentions": []
     },
     "Q-rankOneLadder": {
+      "pdf": "pdf/17-cohomology.pdf#page=15",
       "lean": [],
       "title": "紧 Cartan 诱导的秩一权串",
       "chapter": "17　上同调诱导的次数、紧型与酉性",
@@ -14708,6 +15476,7 @@
       ]
     },
     "Q-AqRankOneComparison": {
+      "pdf": "pdf/17-cohomology.pdf#page=16",
       "lean": [],
       "title": "实特殊线性二阶群的四种读法",
       "chapter": "17　上同调诱导的次数、紧型与酉性",
@@ -14727,6 +15496,7 @@
       "mentions": []
     },
     "Q-su21PartialCharacter": {
+      "pdf": "pdf/17-cohomology.pdf#page=16",
       "lean": [],
       "title": "特殊酉群的非 Borel 算例与四种计算",
       "chapter": "17　上同调诱导的次数、紧型与酉性",
@@ -14746,6 +15516,7 @@
       "mentions": []
     },
     "Q-fairCompactZero": {
+      "pdf": "pdf/17-cohomology.pdf#page=17",
       "lean": [],
       "title": "严格公平的一维输入仍可全消失",
       "chapter": "17　上同调诱导的次数、紧型与酉性",
@@ -14764,6 +15535,7 @@
       ]
     },
     "Q-sameWallDifferentOutput": {
+      "pdf": "pdf/17-cohomology.pdf#page=17",
       "lean": [],
       "title": "同一弱好奇异特征的零与非零",
       "chapter": "17　上同调诱导的次数、紧型与酉性",
@@ -14779,6 +15551,7 @@
       "mentions": []
     },
     "Q-fppCentralAmbiguity": {
+      "pdf": "pdf/17-cohomology.pdf#page=18",
       "lean": [],
       "title": "FPP 外同一中心参数的不同诱导输入",
       "chapter": "17　上同调诱导的次数、紧型与酉性",
@@ -14797,6 +15570,7 @@
       ]
     },
     "Q-fixedLeviInfinitesimal": {
+      "pdf": "pdf/17-cohomology.pdf#page=18",
       "lean": [],
       "title": "给定抛物时可反解弱好 Levi 的实无穷小特征",
       "chapter": "17　上同调诱导的次数、紧型与酉性",
@@ -14817,6 +15591,7 @@
       ]
     },
     "Q-fixedLeviDifferentModules": {
+      "pdf": "pdf/17-cohomology.pdf#page=18",
       "lean": [],
       "title": "同一真抛物与 Levi 特征仍允许两个非零酉输入",
       "chapter": "17　上同调诱导的次数、紧型与酉性",
@@ -14838,6 +15613,7 @@
       ]
     },
     "Q-normalizedDuals": {
+      "pdf": "pdf/17-cohomology.pdf#page=19",
       "lean": [],
       "title": "归一化左导模的两种对偶",
       "chapter": "17　上同调诱导的次数、紧型与酉性",
@@ -14859,6 +15635,7 @@
       ]
     },
     "Q-sectorDualTest": {
+      "pdf": "pdf/17-cohomology.pdf#page=19",
       "lean": [],
       "title": "给定覆盖核字符的对偶检验",
       "chapter": "17　上同调诱导的次数、紧型与酉性",
@@ -14880,6 +15657,7 @@
       ]
     },
     "Q-fourfoldDualWeights": {
+      "pdf": "pdf/17-cohomology.pdf#page=20",
       "lean": [],
       "title": "四重覆盖上两种对偶的紧权检验",
       "chapter": "17　上同调诱导的次数、紧型与酉性",
@@ -14895,6 +15673,7 @@
       "mentions": []
     },
     "Q-fibreStandard": {
+      "pdf": "pdf/17-cohomology.pdf#page=20",
       "lean": [],
       "title": "从支撑纤维恢复弱好范围的左标准模",
       "chapter": "17　上同调诱导的次数、紧型与酉性",
@@ -14915,6 +15694,7 @@
       "mentions": []
     },
     "Q-rankOneFibre": {
+      "pdf": "pdf/17-cohomology.pdf#page=21",
       "lean": [],
       "title": "离散系列的 FPP 支撑点与纤维参数",
       "chapter": "17　上同调诱导的次数、紧型与酉性",
@@ -14939,6 +15719,7 @@
       ]
     },
     "Q-fixedParabolics": {
+      "pdf": "pdf/17-cohomology.pdf#page=21",
       "lean": [],
       "title": "由一个实际支撑旗点枚举全部候选抛物",
       "chapter": "17　上同调诱导的次数、紧型与酉性",
@@ -14958,6 +15739,7 @@
       "mentions": []
     },
     "Q-fibreCoefficient": {
+      "pdf": "pdf/17-cohomology.pdf#page=22",
       "lean": [],
       "title": "从保留抛物取回轨道与系数",
       "chapter": "17　上同调诱导的次数、紧型与酉性",
@@ -14981,6 +15763,7 @@
       ]
     },
     "Q-productLevi": {
+      "pdf": "pdf/17-cohomology.pdf#page=22",
       "lean": [],
       "title": "实秩二中筛出唯一的真抛物类型",
       "chapter": "17　上同调诱导的次数、紧型与酉性",
@@ -15001,6 +15784,7 @@
       "mentions": []
     },
     "Q-fppBridge": {
+      "pdf": "pdf/17-cohomology.pdf#page=23",
       "lean": [],
       "title": "从 FPP 的 Levi 归约取回具体模",
       "chapter": "17　上同调诱导的次数、紧型与酉性",
@@ -15026,6 +15810,7 @@
       "mentions": []
     },
     "J-cochains": {
+      "pdf": "pdf/18-relative.pdf#page=1",
       "lean": [],
       "title": "相对上链复形",
       "chapter": "18　相对 Lie 代数上同调与中心特征障碍",
@@ -15045,6 +15830,7 @@
       "mentions": []
     },
     "J-basic": {
+      "pdf": "pdf/18-relative.pdf#page=1",
       "lean": [],
       "title": "水平等变上链的封闭性",
       "chapter": "18　相对 Lie 代数上同调与中心特征障碍",
@@ -15064,6 +15850,7 @@
       "mentions": []
     },
     "J-euler": {
+      "pdf": "pdf/18-relative.pdf#page=1",
       "lean": [],
       "title": "Euler 数只需有限个紧型",
       "chapter": "18　相对 Lie 代数上同调与中心特征障碍",
@@ -15080,6 +15867,7 @@
       "mentions": []
     },
     "J-componentInvariants": {
+      "pdf": "pdf/18-relative.pdf#page=1",
       "lean": [],
       "title": "分支群取不变量与核字符",
       "chapter": "18　相对 Lie 代数上同调与中心特征障碍",
@@ -15097,6 +15885,7 @@
       "mentions": []
     },
     "J-components": {
+      "pdf": "pdf/18-relative.pdf#page=2",
       "lean": [],
       "title": "一个分支杀掉零次上同调",
       "chapter": "18　相对 Lie 代数上同调与中心特征障碍",
@@ -15111,6 +15900,7 @@
       "mentions": []
     },
     "J-ext": {
+      "pdf": "pdf/18-relative.pdf#page=2",
       "lean": [],
       "title": "相对标准解",
       "chapter": "18　相对 Lie 代数上同调与中心特征障碍",
@@ -15128,6 +15918,7 @@
       "mentions": []
     },
     "J-wigner": {
+      "pdf": "pdf/18-relative.pdf#page=2",
       "lean": [],
       "title": "Wigner 中心特征障碍",
       "chapter": "18　相对 Lie 代数上同调与中心特征障碍",
@@ -15146,6 +15937,7 @@
       "mentions": []
     },
     "J-generalizedWigner": {
+      "pdf": "pdf/18-relative.pdf#page=2",
       "lean": [],
       "title": "广义中心特征的消失障碍",
       "chapter": "18　相对 Lie 代数上同调与中心特征障碍",
@@ -15162,6 +15954,7 @@
       "mentions": []
     },
     "J-orientation": {
+      "pdf": "pdf/18-relative.pdf#page=4",
       "lean": [],
       "title": "取向系数与紧有限对偶",
       "chapter": "18　相对 Lie 代数上同调与中心特征障碍",
@@ -15179,6 +15972,7 @@
       "mentions": []
     },
     "J-topTrace": {
+      "pdf": "pdf/18-relative.pdf#page=4",
       "lean": [],
       "title": "顶次迹消去边界",
       "chapter": "18　相对 Lie 代数上同调与中心特征障碍",
@@ -15196,6 +15990,7 @@
       "mentions": []
     },
     "J-poincare": {
+      "pdf": "pdf/18-relative.pdf#page=4",
       "lean": [],
       "title": "容许模的相对 Poincaré 对偶",
       "chapter": "18　相对 Lie 代数上同调与中心特征障碍",
@@ -15213,6 +16008,7 @@
       "mentions": []
     },
     "J-orientationExample": {
+      "pdf": "pdf/18-relative.pdf#page=5",
       "lean": [],
       "title": "分支反转取向的正交群",
       "chapter": "18　相对 Lie 代数上同调与中心特征障碍",

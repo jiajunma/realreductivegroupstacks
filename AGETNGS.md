@@ -14,3 +14,5 @@
 - Existing Chinese content may be kept alongside its English counterpart. Both languages must share the same stable tags, hypotheses, proof status, sources, and dependencies. Do not discard the Chinese originals. Clearly mark any remaining Chinese-only material as a fallback until its English version is available.
 - Write the mathematical content in TeX. Build the static site programmatically. Do not use an LLM to generate, rewrite, or translate knowledge entries during export. Do not add GitHub Actions workflows.
 - The site defaults to English and lets readers switch to Chinese. Keep discussion with the user in Chinese.
+
+Publish both HTML and PDF editions from the same TeX. Keep the full-book download, individual chapter downloads, and tag-to-page links working. Rebuild the PDFs after changes to the manuscript or print layout. Verify the page map and links before publishing.

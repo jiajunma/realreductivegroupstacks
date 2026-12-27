@@ -36,3 +36,6 @@ assert.match(d.querySelector('footer nav').textContent,/Next/);
 assert.match(d.querySelector('.top').textContent,/Bibliography/);
 assert.equal(d.querySelector('details:not([id]) code').textContent.includes('指定核'),true);
 console.log('Language, search, citation, Lean and TeX checks passed.');
+assert.equal(doc.querySelectorAll('.chapters a.pdf').length,18);
+assert.equal(doc.querySelector('.editions a[href="pdf/book.pdf"]').textContent.includes('Download'),true);
+assert.match(d.querySelector('.tools a.pdf').getAttribute('href'),/01-scope\.pdf#page=\d+$/);

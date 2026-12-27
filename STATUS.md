@@ -22,3 +22,9 @@ The English interface includes a Chinese switch. Original Chinese prose remains 
 All 798 pages passed link and source consistency checks. The 796 entries and 698 proofs retain the original manuscript content. A second export was identical. Node and jsdom tests passed for the language preference, tag lookup, BibTeX citation and source links. No browser automation was used.
 
 Seven tags link to specific algebraic declarations in three Lean files at upstream revision 521dca8f2abcc330804eecb1af55ca7d2de1375b. Source lines were checked against that Git revision and all three remote files matched. No Lean compilation or additional theorem verification is claimed.
+
+## Web and PDF release
+
+SLURM job 4861929 ran build_pdf.py, export.py and verify.py successfully after the first typesetting pass in job 4861900. The build produced a 347-page A4 book and 18 chapter PDFs. Each of the 796 tag pages has a chapter PDF destination. The PDF checks compared each chapter's text and link counts with the full book and found all 796 return links. The site checks covered 798 HTML pages and 37,927 links and resource references.
+
+The final XeLaTeX log reports no missing glyphs. One line extends 3.71 pt into the margin. This is the original Chinese manuscript with an English interface and print navigation. No new mathematical or Lean verification is implied.

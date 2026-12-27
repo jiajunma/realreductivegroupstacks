@@ -1,6 +1,6 @@
 """Split a Blueprint reader into static tag pages without reserializing MathML."""
 import os
-from preview import render
+from preview import render, source_digest
 from tex_source import snippets
 from check import read_book, SRC
 from site_ui import CONTROL, NOTICE, LEAN_MAP, REPO, TOPICS, LEAN, pair, tools
@@ -15,6 +15,9 @@ from lxml import html
 
 root = Path(__file__).resolve().parent
 out = root / 'docs'
+pdf = json.loads((out/'pdf/pages.json').read_text(encoding='utf8'))
+if pdf['tex_sha256'] != source_digest(SRC):
+    raise ValueError('Rebuild PDFs before exporting the updated manuscript')
 book = read_book(SRC)
 tex = snippets()
 if not LEAN_MAP.keys() <= tex.keys():
@@ -40,6 +43,7 @@ def page(path, title, body, scripts=''):
     prefix = '../' if '/' in path else ''
     menu = link(prefix+'index.html', '实约化群') + link(prefix+'index.html#search', '检索')
     menu += link(prefix+'book.html#study-guide', '专题') + link(prefix+'book.html#reader-sources', '来源索引')
+    menu += link(prefix+'pdf/book.pdf', 'PDF')
     menu += f'<a href="{REPO}">GitHub</a>'+CONTROL
     if prefix:
         menu += ('<form action="../index.html#search" role="search"><input type="search" '
@@ -98,8 +102,11 @@ for node in doc.xpath('//span[@class="reader-scope"] | //article'):
             chapter_id = anchor
             topic = TOPICS.get(anchor.removeprefix('reader-chapter-'), label)
             chapter_ui = pair(f'{len(chapters)+1:02}　{escape(topic)}', escape(chapter))
-            chapters.append(f'<a href="#{anchor}">{chapter_ui}</a>')
-            catalog.append(f'<h2 id="{anchor}"><a href="book.html#{anchor}">{chapter_ui}</a></h2>')
+            slug = anchor.removeprefix('reader-chapter-')
+            first,last = pdf['chapters'][slug]
+            download = f'<a class="pdf" href="pdf/{slug}.pdf" aria-label="Chapter {len(chapters)+1} PDF">PDF</a>'
+            chapters.append(f'<div><a href="#{anchor}">{chapter_ui}</a>{download}</div>')
+            catalog.append(f'<h2 id="{anchor}"><a href="book.html#{anchor}">{chapter_ui}</a> {download}</h2>')
             local_section = 0
             section = ''
         else:
@@ -135,7 +142,11 @@ for node in doc.xpath('//span[@class="reader-scope"] | //article'):
         other = a.get('href')[1:]
         label = pair('← Previous','← 上一项') if a.get('rel') == 'prev' else pair('Next →','下一项 →')
         neighbors.append(f'<a href="{other}.html">{label}</a>')
-    actions = actions[:-6] + ''.join(neighbors) + '</div>'
+    name, local_page = pdf['tags'][tag]
+    assert name == slug and 1 <= local_page <= last-first+1
+    pdf_link = f'pdf/{name}.pdf#page={local_page}'
+    jump = f'<a class="pdf" href="../{pdf_link}">PDF · {pair("p. ", "第 ")}{first+local_page-1}</a>'
+    actions = actions[:-6] + jump + ''.join(neighbors) + '</div>'
     block = statement + proofs.get(tag, '') + '<footer id="references">' + footer
     block = block.replace('<div class="lean">','<div class="lean" id="lean">')
     block = re.sub(r'href="#([^"]+)"', route, block)
@@ -143,7 +154,7 @@ for node in doc.xpath('//span[@class="reader-scope"] | //article'):
     files['tag/'+tag+'.html'] = page('tag/'+tag+'.html', tag+' '+title, '<nav class="trail">'+trail+'</nav>'+actions+(NOTICE if fallback else '')+block)
     search.append([tag, title, caption, ' '.join([node.get('data-name'),node.get('data-source'),
                     chapter,section,plain(node.find('div')),plain(html.fromstring(proofs[tag])) if tag in proofs else ''])])
-    graph[tag] = dict(lean=[{'name':name, 'url':f'{LEAN}{file}#L{line}'}
+    graph[tag] = dict(pdf=pdf_link, lean=[{'name':name, 'url':f'{LEAN}{file}#L{line}'}
                             for file,line,name in LEAN_MAP.get(tag,[])], title=title, chapter=chapter, section=section, source=node.get('data-source'),
                       status=caption, proof=tag in proofs)
     for field in ['prerequisites','dependents','mentions']:
@@ -155,6 +166,8 @@ if edges != {(t,d) for t,g in graph.items() for d in g['dependents']}:
 stats = f'{len(chapters)} 章　{sections} 节　{len(graph)} 条目　{len(proofs)} 份论证　{len(edges)} 条直接依赖'
 lean_index = ' · '.join(link('tag/'+tag+'.html#lean', tag) for tag in LEAN_MAP)
 intro = f'''<h1>实约化群的结构、特征标与表示</h1><p>{stats}</p>{NOTICE}
+<div class="editions"><a href="book.html">{pair('Read online','在线阅读')}</a>
+<a href="pdf/book.pdf">{pair("Download the book","下载全书")} · PDF · {pdf['pages']} {pair('pages','页')}</a></div>
 <div id="search"><label for="query">按永久编号、题名、作者或证明文字检索</label>
 <input type="search" id="query" placeholder="G-lie　或　Cartan" autocomplete="off">
 <p id="count" role="status"></p><ol id="hits"></ol></div>
