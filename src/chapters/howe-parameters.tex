@@ -1,0 +1,289 @@
+\chapter{Reading the local lift from a Langlands parameter}
+
+For an irreducible source the first question is which levels
+contain it. Conservation relates the two answers. It does not
+say which tower comes first, or identify the representation
+there. In the non-archimedean correspondence the tempered
+parameter and its component character answer both questions.
+An even multiplicity can affect the first going-up lift
+without changing the first going-down index.
+
+We use the journal version of Atobe--Gan, \emph{Local theta
+correspondence of tempered representations and Langlands
+parameters}, abbreviated AG. The parameter is that of the
+quotient label $\pi$. In oscillator coinvariants the tensor
+input would be $\pi^\vee$. The output computed in this
+chapter is the irreducible $\theta(\pi)$. Claims about
+the entire $\Theta(\pi)$ will be stated separately.
+
+\section{Group, tower and packet conventions}\label{sec:Tll-data}
+
+\begin{definition}[Dimensions and splitting characters]\label{Tll-data}
+\uses{Tpf-nonarch,Tpf-ganTakeda,Tco-tower,Tco-quadratic}
+Use \ref{Tpf-nonarch} over a non-archimedean local field
+$F$ of characteristic zero. Take $E=F$ or a quadratic
+field extension with involution $c$. The source is $G(W_n)$
+on a $-\epsilon$-Hermitian space, the target $H(V_m)$ on an
+$\epsilon$-Hermitian space. Here $W_n$ names one member of
+the pair. The ambient symplectic space uses both. All
+dimensions are over $E$. Write
+\[
+ \epsilon_0=\begin{cases}\epsilon&E=F,\\0&E\ne F,\end{cases}
+ \qquad l=n+\epsilon_0-m,\qquad
+ \kappa=\begin{cases}1&l\text{ odd},\\2&l\text{ even}.\end{cases}
+\]
+Use full isometry groups and genuine representations of the
+metaplectic double cover on the symplectic side when its
+orthogonal partner is odd. Fix an additive character
+$\psi\ne1$ of $F$ and compatible unitary splitting characters
+$\chi_V,\chi_W$ on $E^\times$. For a space $U$ of size $d$
+use these conventions.
+\begin{itemize}
+\item On a symplectic space $\chi_U=1$. On an orthogonal
+space with polar form $B_U$ take
+\[
+ D_U=(-1)^{d(d-1)/2}2^{-d}\det B_U\bmod F^{\times2},
+              \qquad \chi_U(x)=(x,D_U)_F .
+\]
+\item When $E\ne F$ fix a nonzero $\delta\in E$ with
+$\operatorname{Tr}_{E/F}(\delta)=0$. Use
+$D_U=(-1)^{d(d-1)/2}\det B_U$ modulo norms and impose
+$\chi_U|_{F^\times}=\omega_{E/F}^d$. In particular
+$ {}^c\chi_U=\chi_U^{-1}$. Distinguish
+\[
+ \psi_E(x)=\psi(\operatorname{Tr}_{E/F}x),\qquad
+ \psi_a^E(x)=\psi\bigl((a/2)\operatorname{Tr}_{E/F}(\delta x)\bigr).
+\]
+Write $\psi^E=\psi_1^E$. Root numbers below use
+$\psi_2^E$, trivial on $F$, when this is indicated.
+\end{itemize}
+Normalized parabolic induction uses right translations. On a
+metaplectic Levi, notation for an ordinary general linear
+factor incorporates the fixed genuine Weil-index twist of
+\ref{Tpf-nonarch}. Keep $\psi$ and the splitting characters
+fixed along each tower.
+\record{Tll-data}{AG, pp.348--354, sections 2.1--2.10. Atobe 1502.03528v2, p.6. Gan--Ichino 1409.6824v2, pp.5--8}{howeParameters.data}
+\evidence{source}
+\audit{This chapter covers symplectic--orthogonal, metaplectic--odd orthogonal and unitary pairs over these fields. It gives no analogous parameter formula for quaternionic pairs, split quadratic algebras, archimedean fields or positive characteristic. Residue characteristic two is allowed.}
+\end{definition}
+
+\begin{lemma}[Two families of levels]\label{Tll-towers}
+\uses{Tll-data,Tco-nonarchimedean,Tco-quadratic,Tco-twist,Tco-antisplit,Tco-persistence}
+If $E\ne F$ or $\epsilon=+1$, take the two target Witt
+towers of the given parity and, for a quadratic form, fixed
+$D_V$. Use the following positive tower. The other is negative.
+\begin{itemize}
+\item In unitary type put
+$\operatorname{sgn}(U)=\omega_{E/F}(D_U)$ for a Hermitian
+space and $\omega_{E/F}(\delta^{-d}D_U)$ for a skew Hermitian
+space. Use sign $+1$ for the positive tower. Its bottom in
+even dimension is zero. In odd parity use the line of
+coefficient $1$ or $\delta$, respectively.
+\item In orthogonal type the positive bottom in even parity
+is zero if $D_V=1$, otherwise the norm form of
+$F(\sqrt{D_V})$. In odd parity it is the line of quadratic
+form $D_V x^2$.
+\end{itemize}
+For an orthogonal source there is one target tower. Compare
+the levels for $\pi$ and $\pi\otimes\det$. In odd dimension
+label the two extensions by the sign of their value at $-1$.
+In even dimension retain the actual input in each calculation.
+
+Let $m^\downarrow$ and $m^\uparrow$ be the smaller and larger
+first dimensions of these two families. Then
+\[
+ m^\downarrow+m^\uparrow=2(n+1+\epsilon_0),\qquad
+ L=n+\epsilon_0-m^\downarrow\ge-1 .
+\]
+Every actual space in a selected family occurs if and only
+if its dimension is at least that family's first dimension.
+When $L=-1$ both indices agree.
+\record{Tll-towers}{AG, pp.353--355, Propositions 2.4--2.5. Specialization of Sun--Zhu with the indicated characters}{howeParameters.towers}
+\evidence{derived}
+\audit{AG sorts the two numbers in the even orthogonal source case on p.355. The sorted symbol $m^+$ alone cannot identify the first extension. At a tie both actual inputs have the same first dimension.}
+\end{lemma}
+\begin{proofnote}{Tll-towers}{complete}
+The indicated discriminants are unchanged by hyperbolic
+addition. For a skew Hermitian plane the extra factor after
+normalization is $-\delta^{-2}$, a norm. The unitary pair
+with fixed parity and splitting has the two classes of
+\ref{Tco-antisplit}, while \ref{Tco-quadratic} gives the
+orthogonal targets. For a symplectic target the nontrivial
+companion in enhanced towers is the determinant character
+on the orthogonal source. Transfer it to the label by
+\ref{Tco-twist}. The bottom sums in \ref{Tco-nonarchimedean}
+are respectively $2,4,0$ for unitary, orthogonal and
+symplectic targets. These equal $2+2\epsilon_0$.
+Persistence gives every later actual level in that progression.
+The average of the two indices is $n+1+\epsilon_0$, giving
+the inequality and the equality case.
+\end{proofnote}
+
+\begin{definition}[Enhanced parameters for the full groups]\label{Tll-parameters}
+\uses{Tll-data,Tll-towers}
+Let $WD_E=W_E\times SL_2(\mathbb C)$ be the Weil--Deligne
+group and $S_j=\operatorname{Sym}^{j-1}\mathbb C^2$ the
+$j$-dimensional representation of its second factor. Use
+Frobenius semisimple parameters, algebraic on this factor,
+and local class field theory to write a character as a
+parameter. The standard representation of a parameter
+$\phi$ for a member of defining dimension $d$ has these
+conditions.
+\[
+\begin{array}{c|c|l}
+ \text{member}&\dim\phi&\text{type}\\ \hline
+ Sp_d&d+1&\text{orthogonal of determinant }1\\
+ Mp_d&d&\text{symplectic}\\
+ O_d,\ d\text{ even}&d&\text{orthogonal of determinant }\chi_U\\
+ O_d,\ d\text{ odd}&d-1&\text{symplectic}\\
+ U_d&d&\text{conjugate self-dual of sign }(-1)^{d-1}
+\end{array}
+\]
+Tempered means bounded on $W_E$. For the sign in the last
+row use a lift $s_c\in W_F$ of $c$ and an invariant pairing
+between $\phi$ and $ {}^c\phi$. Its sign $\sigma$ satisfies
+$B(y,x)=\sigma B(x,\phi(s_c^2)y)$ with the conjugation
+convention $ {}^c\phi(w)=\phi(s_cws_c^{-1})$.
+
+Separate the distinct irreducible summands $\phi_i$ of the
+same type as $\phi$, with multiplicities $m_i$. The other
+terms occur in pairs $\tau\oplus{}^c\tau^\vee$, allowing
+$\tau\simeq{}^c\tau^\vee$ of opposite type. Define
+\[
+ \begin{aligned}
+ A_\phi&=\bigoplus_i\mathbb F_2 a_i,&
+ z_\phi&=\sum_i m_i a_i,\\
+ \phi^a&=\bigoplus_{i:\,a_i\text{ occurs in }a}\phi_i,&
+ d_\phi(a)&=(-1)^{\dim\phi^a}.
+ \end{aligned}
+\]
+Use a character $\eta:A_\phi\to\{\pm1\}$, and for odd
+orthogonal groups an additional sign $\nu=\pi(-1)$. A
+component generator records a distinct summand once, including
+one of even multiplicity. The central element uses multiplicity
+modulo two.
+\record{Tll-parameters}{AG, pp.356--358, section 3, pp.395--396 and 400--407, Appendices A--B}{howeParameters.enhancements}
+\evidence{source}
+\audit{The label of an odd orthogonal representation requires three entries. For even orthogonal groups the determinant twist can change the component character without changing the standard parameter.}
+\end{definition}
+
+\begin{theorem}[The packet input and its normalization]\label{Tll-packets}
+\uses{Tll-parameters,Tll-towers}
+Use the local Langlands correspondence in AG's normalization.
+Choose the Whittaker datum on the quasi-split member. In
+even unitary dimension take $J_{\psi^E}$ on the Hermitian
+side and $J_\psi$ on the skew Hermitian side. In even
+orthogonal and symplectic dimensions use respectively
+$\mathfrak w_1$ and $\mathfrak w'_1$ of Atobe, including
+the compatible choice on the full orthogonal group. In
+odd unitary dimension or for odd special orthogonal groups
+the datum is unique. Normalize $Mp$ by Gan--Savin with
+$\psi$ and discriminant one.
+
+Across companion spaces an irreducible representation has
+one label as in \ref{Tll-parameters}. The label is tempered
+exactly for a tempered representation. For $Sp$ impose
+$\eta(z_\phi)=1$. On $Mp$ there is no such restriction.
+For unitary and orthogonal members the value of $\eta(z_\phi)$
+is the sign of the tower of the member. For odd orthogonal
+groups both extensions have the same $(\phi,\eta)$, with
+opposite $\nu$. For even orthogonal groups
+\[
+                 \pi\otimes\det\longleftrightarrow
+                          (\phi,\eta\,d_\phi).
+\]
+These rules give bijections using the indicated signs and
+all actual companion spaces.
+\record{Tll-packets}{AG, pp.356--358, Desideratum 3.1, pp.402--408, Appendix B. Chen--Zou, 2008.02632v2, pp.13--17, Theorems 4.2 and 4.4, and 2008.01771v2, pp.5--8, Theorems 2.5.1--2.5.5}{howeParameters.packets}
+\evidence{source}
+\audit{This uses named local correspondences and their induction and intertwining normalizations. The even orthogonal label is for the full group. No transfer identity for arbitrary inner-form endoscopic distributions is inferred from these parametrizations.}
+\end{theorem}
+\begin{proofnote}{Tll-packets}{reference}
+For unitary and even orthogonal groups use the local
+parametrizations and local intertwining relations of the two
+Chen--Zou theorems. For the orthogonal choice in their
+Theorem 4.4 use $c=c'=1$ with discriminant fixed. The
+sign of the positive form is then $+1$, and part (8)
+is the stated determinant rule. This choice corresponds
+in the two-dimensional residual split or anisotropic model
+to a trace form with coefficient one. On the symplectic
+side the generic character on the last simple root has
+coefficient one relative to $\psi$. These are AG Remark B.2,
+Atobe 1502.03528v2, sections 2.2--2.3, and Gan--Ichino
+1409.6824v2, section 2.4. For odd special orthogonal groups
+use the classical correspondence with its inner forms in
+AG Appendix B. The product $O_{2r+1}=SO_{2r+1}\times
+\{\pm1\}$ accounts for exactly the extra sign. For $Mp$
+use AG Theorem B.6 and Corollary B.7, a parametrization by
+the correspondence with odd orthogonal groups across their
+two forms modulo the determinant twist.
+
+For $Sp$, the component subgroup of determinant one is
+$\ker d_\phi$ and $d_\phi(z_\phi)=-1$ since the standard
+parameter has odd dimension. Extending a character from
+this subgroup by the value one on $z_\phi$ explains the
+stated convention. For even $O$ the determinant character
+$d_\phi$ is trivial on $z_\phi$, so twisting stays on the
+same form. The twist fixes a label precisely when there
+is no odd-dimensional orthogonal summand.
+\end{proofnote}
+
+\begin{lemma}[Root numbers for changing a segment]\label{Tll-root}
+\uses{Tll-data,Tll-parameters}
+Write $\varepsilon(R)=\varepsilon(1/2,R,\psi)$ over $F$
+and $\varepsilon(R,\psi_2^E)=\varepsilon(1/2,R,\psi_2^E)$
+over the quadratic field. Let $R$ be self-dual or conjugate
+self-dual of sign $(-1)^{j-1}$ with $j\ge1$. Write
+$m_R(S_j)$ for the multiplicity of $1\boxtimes S_j$.
+With the indicated characters suppressed, and the factor
+at $S_0$ understood as one,
+\[
+ \frac{\varepsilon(R\otimes S_{j+1})}
+      {\varepsilon(R\otimes S_{j-1})}
+ \begin{cases}\det R(-1)&E=F,\\1&E\ne F\end{cases}
+             =(-1)^{m_R(S_j)} .
+\]
+For a quadratic character $\chi$ of $F^\times$, including
+$1$, put $\Delta(\chi)=1$ if $\chi=1$ and $-1$ otherwise.
+Then $\varepsilon(\chi S_{2h})=-\Delta(\chi)\chi(-1)^h$.
+\record{Tll-root}{AG, p.363, Lemma 4.7, pp.395--397, local factors and Lemmas A.4--A.5}{howeParameters.root}
+\evidence{derived}
+\audit{Local constants use the functional equation and the Weil--Deligne normalization of AG, p.396. The representation $S_j$ has dimension $j$.}
+\end{lemma}
+\begin{proofnote}{Tll-root}{complete}
+We spell out the computation with the local factor identities
+on AG p.396. For an irreducible Weil representation $\rho$
+put $u_\rho=\det(-\rho(\operatorname{Frob}_E)|_{\rho^{I_E}})$
+and $w_\rho=\varepsilon(\rho)$ for the chosen additive
+character. Then
+\[
+             \varepsilon(\rho S_t)=w_\rho^t u_\rho^{t-1}.
+\]
+For $R=\rho S_d$ the Clebsch--Gordan decomposition of
+$S_d\otimes S_t$ has total dimension $dt$ and $\min(d,t)$
+constituents. Thus the ratio before the determinant factor
+equals
+\[
+    w_\rho^{2d} u_\rho^{2d-\min(d,j+1)+\min(d,j-1)}.
+\]
+On a pair $\rho S_d\oplus{}^c\rho^\vee S_d$ the two
+Frobenius determinants cancel. The product of Weil root
+numbers is $\det\rho(-1)$ over $F$, and one over $E$
+since $ {}^c\psi_2^E=(\psi_2^E)^{-1}$. In either case
+the even power and the determinant correction give one.
+
+On an individual summand of matching type, $w_\rho^2$
+is $\det\rho(-1)$ over $F$ and one over $E$, by the
+same functional equation. The determinant correction
+therefore cancels its contribution. Unless $\rho$ is an
+unramified character its inertia invariants vanish by
+irreducibility. An unramified self-dual or conjugate
+self-dual character takes the value $1$ or $-1$ on
+Frobenius. The exponent of $u_\rho$ is even unless $d=j$.
+When $d=j$ the exponent is odd, giving $-1$ exactly for
+$\rho=1$. Multiplication proves the formula. The same
+Weil--Deligne identity with $t=2h$ gives
+$w_\chi^{2h}=\chi(-1)^h$. The unramified factor contributes
+$-1$ just for $\chi=1$, proving the last assertion.
+\end{proofnote}
+

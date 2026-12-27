@@ -1,0 +1,273 @@
+\chapter{Matching the double lift and recovering every coefficient}
+
+The upper bound uses only regular descent. In good descent a
+second lift places the problem in a parabolically induced module
+whose weak cycle can be computed independently. The issue is how
+to use a sum of ranks at the second stage to recover each
+stabilizer class at the first stage. Keep the compact components,
+the scalar on the metaplectic kernel and the determinant tests
+until that comparison is made.
+
+\section{The test family}\label{sec:Tac-tests}
+
+\begin{definition}[Which representations enter the sum]\label{Tac-tests}
+\uses{Tdes-signature,Tdes-good,Tdes-fibre,Tint-growth,Tdg-double}
+Suppose $O$ is good for $\nabla^s_{s'}$, $N\ge2$, and take
+$O'=\nabla^s_{s'} O$. Set
+\[
+ s''=(\star',p'+\kappa,q'+\kappa),\qquad
+ N''=N'+2\kappa,\qquad O''=\operatorname{Ind}_{s'}^{s''}(O').
+\]
+The induction uses the isotropic $\kappa$-plane and the zero
+orbit in the general linear factor. For a genuine-when-required
+$O'$-bounded input $\pi'$ of order $\mu>-\kappa-1$, take the
+following list of pairs $(s_i,\pi_i')$.
+\[
+\begin{array}{c|l|c}
+ \star &\text{intermediate signatures and source inputs}
+       &\text{copies of the weak induction cycle}\\ \hline
+ B,D &(\star,a,N-a),\quad 0\le a\le N,\quad\pi' &2\\
+ C,\widetilde C &(\star,N/2,N/2),\quad\pi',\ \pi'\otimes\det &1\\
+ C^* &(C^*,a,N-a),\quad a\ \text{even},\quad 0\le a\le N,\quad\pi' &1\\
+ D^* &(D^*,N/2,N/2),\quad\pi' &1
+\end{array}
+\]
+Take both entries even if the twisted and untwisted representations
+are isomorphic. For each index write $\mathcal L_i$ for the first
+geometric lift, $\mathcal S_i$ for the second and
+\[
+ \begin{aligned}
+ A'_i&=\operatorname{AC}_{O'}(\pi_i'),&
+      P_i&=\mathcal L_i A'_i,\\
+ L_i&=\bar\Theta^{s_i}_{s'}(\pi_i'),&
+      A_i&=\operatorname{AC}_{O}(L_i),\\
+ B_i&=\operatorname{AC}_{O''}
+                         (\bar\Theta^{s''}_{s_i}(L_i)).
+ \end{aligned}
+\]
+The third column of the table records the identity proved below.
+\record{Tac-tests}{BMSZ, Theorem 7.12 and Proposition 10.5, pp.46 and 71. unipotentrepn 6081241e, matching, thm:double\_matching. The $\pi'\otimes\det$ test is retained in the proof of Theorem 10.2}{howeEquality.tests}
+\evidence{derived}
+\audit{The two test inputs in the symplectic rows are counted against a single induction cycle. A multiplicity of two within that cycle is a separate calculation.}
+\end{definition}
+
+\begin{lemma}[Both estimates have the required domains]\label{Tac-bounds}
+\uses{Tac-tests,Tint-quotient,Tint-margins,Tint-liftGrowth,Tdes-upper,Tdes-exact,Tdg-double}
+All the integrals in \ref{Tac-tests} are defined and the
+first lifts are inputs for the second lifts. The cycles are
+effective and satisfy
+\[
+       0\preceq A_i\preceq P_i,\qquad
+       0\preceq B_i\preceq\mathcal S_i A_i\preceq\mathcal S_i P_i.
+\]
+\record{Tac-bounds}{BMSZ, (10.2)--(10.5), p.72. Corrected convergence estimates of Tint-margins. unipotentrepn, integral_equality, lem:integral\_margins}{howeEquality.bounds}
+\evidence{derived}
+\audit{A zero integral quotient is allowed at this stage. The estimate for the second integral uses the actual order proved for the first quotient.}
+\end{lemma}
+\begin{proofnote}{Tac-bounds}{complete}
+Tensoring by the determinant at an orthogonal source does not
+alter absolute coefficient bounds. Its differential is zero,
+so the support bound is unchanged and the compact coefficient
+is twisted by the restricted character. The numerical
+inequalities of \ref{Tint-margins}, with \ref{Tint-liftGrowth},
+give the first convergence and the second convergence for the
+resulting order, uniformly for these tests. The construction in
+\ref{Tint-quotient} makes each integral space a quotient of the
+corresponding full lift. Apply \ref{Tdes-upper} first to $O$
+and then to the good second orbit of \ref{Tdg-double}. The
+last inequality uses positivity of the geometric lift in
+\ref{Tdes-exact}. Every class is effective by the ideal-layer
+construction.
+\end{proofnote}
+
+\begin{lemma}[The smaller quaternionic space misses the top orbit]\label{Tac-smaller}
+\uses{Tac-tests,Tdg-double,Tcy-symbol,Tfun-dense,Tint-quotient,Tcy-compare,Tcy-quotient}
+For $\star=C^*$ let $s_0$ be any allowed intermediate signature
+of size $N-2$ in the residual term of the critical series.
+Any quotient of the second full lift through this smaller
+space, using a first full lift or its quotient, is $O''$-bounded
+and has zero $\operatorname{AC}_{O''}$. The same is true of a
+quotient of their finite direct sum.
+\record{Tac-smaller}{BMSZ, Lemma 10.6, p.72. Direct rank proof adapted from unipotentrepn, matching, thm:smaller\_boundary}{howeEquality.smaller}
+\evidence{derived}
+\audit{This argument uses the unrestricted support inclusion twice. There is no convergence assumption on a second integral through a size $N-2$ space.}
+\end{lemma}
+\begin{proofnote}{Tac-smaller}{complete}
+The columns of $O''$ are $(x,x,c_2,c_3,\ldots)$, that is,
+two columns of height $x$ followed by those of $O'$, because
+$\Delta=0$ and $\kappa=x$. Thus its size is $N'+2x$ and
+the first power rank is $N'+x=N$. In the two moment problems
+write the successive products as
+\[
+  BA,\ AB,\ DC,\ CD
+\]
+where $A$ maps the original source to the smaller space and
+$C$ maps the smaller space to the final space. The other maps
+go in the reverse directions. By \ref{Tcy-symbol} and
+\ref{Tfun-dense}, points of the last support are represented by
+such products with $BA$ satisfying the $O'$ bounds and $DC$
+in the first support, hence of the form $AB$ or at least
+satisfying its power bounds. The moment images of closed
+invariant sets are closed by \ref{Tcy-quotient}, so these
+inequalities persist over any closures.
+
+One has $\operatorname{rank} CD\le N-2<N$, and for every
+$j\ge0$,
+\[
+ \operatorname{rank}(CD)^{j+2}\le\operatorname{rank}(DC)^{j+1}
+    \le\operatorname{rank}(AB)^{j+1}
+    \le\operatorname{rank}(BA)^j .
+\]
+The last rank is at most the tail sum for $O''$ after deleting
+$j+2$ columns. These inequalities also give nilpotence. Hence
+the support is in $\overline{O''}$ and misses the top orbit
+by the strict first inequality. The same common closed bound
+holds for a finite sum and its quotients.
+\end{proofnote}
+
+\begin{proposition}[The aggregate weak identity]\label{Tac-total}
+\uses{Tac-tests,Tac-bounds,Tac-smaller,Tint-branches,Tdg-wave,Tdg-match,Tcy-compare,Tsi-residualCokernel}
+The following equality holds on the final signed orbits:
+\[
+            \sum_i B_i^{\rm weak}
+                 =\sum_i(\mathcal S_i P_i)^{\rm weak}.
+\]
+\record{Tac-total}{BMSZ, Lemma 10.6 and (10.5) read with both terms of Theorem 7.12(b) and Proposition 10.5(b). unipotentrepn, matching and integral_equality}{howeEquality.total}
+\evidence{derived}
+\audit{For $C,\widetilde C$ this is the aggregate identity used in place of assuming an individual untwisted equality. The individual equality will follow from positivity.}
+\end{proposition}
+\begin{proofnote}{Tac-total}{complete}
+By \ref{Tdg-match} the right side equals the weak induction
+cycle with the multiplicity in the last column of
+\ref{Tac-tests}. Compute the left side using \ref{Tint-branches}.
+In $B,D$ there are two induced representations. The general
+linear characters in the two inductions have zero nilpotent
+orbit and rank one, so give the same weak class by
+\ref{Tdg-wave}. In $C,\widetilde C$ there is a single induction
+and two direct summands. The second comes from $\pi'\otimes\det$
+and also has an outer determinant twist at the last group.
+The latter twist preserves ranks. Dropping the entire second
+summand before taking ranks would not be valid. For $D^*$ the
+single summand is the single induction. For $C^*$ the sum
+injects into the induction with cokernel a quotient through
+the smaller intermediate spaces, by \ref{Tint-branches} and
+\ref{Tsi-residualCokernel}. Its coefficient vanishes by
+\ref{Tac-smaller}. Apply additivity at the common $O''$
+stratum in each case. This gives the same weak cycle as on
+the geometric side.
+\end{proofnote}
+
+\section{Equality and what follows from it}\label{sec:Tac-equality}
+
+\begin{theorem}[The three associated cycles in good descent]\label{Tac-equality}
+\uses{Tac-tests,Tac-bounds,Tac-total,Tdg-reflect,Tdg-order,Tdes-upper,Tdes-algebraic,Tint-quotient,Tdes-exact}
+For a good descent let $\pi'$ be a finite-length
+$O'$-bounded Casselman--Wallach representation, genuine for a
+metaplectic source, of order $\mu>-\kappa-1$. The integral
+quotient, separated full lift and algebraic full lift of its
+compact-finite vectors $\rho'$ are $O$-bounded and
+\[
+ \begin{aligned}
+   \operatorname{AC}_O(\bar\Theta^s_{s'}(\pi'))
+   &=\operatorname{AC}_O(\check\Theta^s_{s'}(\pi'))\\
+   &=\operatorname{AC}_O(\check\Theta^s_{s',\rm alg}(\rho'))\\
+   &=\check\vartheta^O_{O'}(\operatorname{AC}_{O'}(\pi')) .
+ \end{aligned}
+\]
+The equality is in the equivariant group. The corresponding
+second integral lifts have the predicted equivariant cycles at
+$O''$ as well for $N\ge2$.
+\record{Tac-equality}{BMSZ, Theorem 10.2, pp.70--72. unipotentrepn, integral_equality, lem:cycle\_gap and thm:integral\_marked, extended here to all effective stabilizer classes by Tdg-reflect}{howeEquality.threeLifts}
+\evidence{derived}
+\audit{The formal implication uses the induction comparison in Tdg-wave, with its stated source boundary for covers. The algebraic equality also has a separate proof in Tdes-algebraic without any order condition.}
+\end{theorem}
+\begin{proofnote}{Tac-equality}{complete}
+First suppose $N\ge2$. Keep the tests as distinct indexed
+entries. By \ref{Tac-bounds} there are effective differences
+\[
+          D_i=P_i-A_i,\qquad F_i=\mathcal S_i A_i-B_i.
+\]
+The weak equality of \ref{Tac-total} gives
+\[
+        \sum_i(\mathcal S_iD_i)^{\rm weak}
+                  +\sum_i F_i^{\rm weak}=0 .
+\]
+Each summand is effective. A nonzero effective stabilizer class
+has positive dimension somewhere, since every simple in a
+composition series has positive dimension. It follows that
+$F_i=\mathcal S_iD_i=0$ for every $i$. Moreover
+$0\preceq D_i\preceq P_i$, so \ref{Tdg-reflect} forces
+$D_i=0$. This recovers the indexed equivariant equalities
+from the aggregate weak equality. In particular take $s_i=s$
+and $\pi'_i=\pi'$. The two intermediate terms are trapped
+between equal endpoints by \ref{Tdes-upper} and
+\ref{Tint-quotient}. No subtraction of unrelated weak cycles
+is used.
+
+If $N=0$ or $1$ the goodness and parity conditions leave only
+source and target sizes at most one. In fact for $N=0$ one
+has $x=y=0$ and for $N=1$ one has $x=1,y=0$ and $N'=0$.
+The spaces of maps are zero, the groups are compact and the
+oscillator is a line with the specified kernel action.
+The Lie algebra coinvariant step is vacuous. Haar averaging
+projects onto the invariant summand and the integrated
+dual pairing restricts perfectly to it, by averaging a
+separating functional. All three lifts are therefore the
+same finite-dimensional module, precisely the formula at
+the point orbit.
+\end{proofnote}
+
+\begin{corollary}[What the equality says about kernels and a simple head]\label{Tac-kernels}
+\uses{Tac-equality,Tdes-upper,Tcy-compare,Tint-positivity,Tpf-positive,Tfun-smooth}
+Both comparison kernels on compact-finite modules are supported
+in the boundary of $O$. If $\pi'$ is irreducible, the integral
+quotient is positive in the sense of \ref{Tint-positivity}, and
+the geometric coefficient is nonzero, the simple lift with
+quotient label $(\pi')^\vee$ is unitarizable and has this
+equivariant cycle. If there are no nonzero possible subquotients
+of the algebraic lift supported on that boundary, both comparison
+maps are isomorphisms.
+\record{Tac-kernels}{Effective additivity and the positive quotient criterion. Compare unipotentrepn, induction_step, Sections Passing from the graded support and Howe duality}{howeEquality.kernels}
+\evidence{derived}
+\audit{Nonzero boundary modules in general are invisible to this test. Zero top coefficient alone does not decide occurrence. The positive form pertains to the integral quotient.}
+\end{corollary}
+\begin{proofnote}{Tac-kernels}{complete}
+In each quotient sequence the endpoints have the same
+coefficient by \ref{Tac-equality}. Hence the kernel has zero
+coefficient at every orbit of $O\cap\mathfrak p_s$. A coherent
+module nonzero there would have a nonzero layer by the ideal
+filtration, so the support lies in $\partial O$. The additional
+subquotient hypothesis therefore kills both kernels. Separately,
+the nonzero geometric coefficient forces a nonzero integral
+quotient. Its positive form and the unique-head property give
+simplicity by \ref{Tpf-positive}. The quotient dictionary in
+\ref{Tfun-smooth} gives the stated label.
+\end{proofnote}
+
+\begin{example}[Recovering both signs at a one-line defect]\label{Tac-signs}
+\uses{Tdes-example,Tac-equality,Tac-kernels,Tdg-twoTests,Tint-growth,Tint-xi,Tco-orthogonal}
+Take $G_s=Mp(4,\mathbb R)$ and $G_{s'}=O(2,1)$ as in
+\ref{Tdes-example}, with $O=(2,2)$, $O'=0$. For the two
+tensor inputs $\mathbf1,\det$ the geometric test on the orbit
+whose two symmetric blocks have rank one gives the ranks
+$1,0$, respectively. These are also the three actual top
+ranks on that orbit.
+\record{Tac-signs}{Direct example of BMSZ, Proposition 10.5(b) and Theorem 10.2}{howeEquality.signs}
+\evidence{derived}
+\audit{This computation concerns one specified orbit. In particular the zero on the second input is not by itself a proof that the corresponding representation vanishes.}
+\end{example}
+\begin{proofnote}{Tac-signs}{complete}
+Here $\Delta=1$, $\kappa=4-3+1=2$ and $\nu_{s'}=1$.
+The two characters have order $-1>-3$ by the trivial bound
+and the lower estimate for $\Xi_{s'}$. Both have zero-orbit
+coefficient the compact character itself. The unused line is
+positive in the indicated signature. Its reflection acts by
+$1$ on the first fibre and $-1$ on the second, with trivial
+source vacuum. Take coinvariants and apply \ref{Tac-equality}.
+
+As a separate check, $h(\mathbf1)=0$ in the ordinary substitution
+tower, so \ref{Tco-orthogonal} gives $h(\det)=3$. Both
+labels are self-dual. The symplectic rank here is two, hence
+the determinant input in fact has zero full lift. This stronger
+conclusion comes from conservation.
+\end{proofnote}

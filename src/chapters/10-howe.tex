@@ -136,78 +136,78 @@ Bao--Sun, Proposition 2.1 extends chosen Cartan involutions of the two members s
 
 \section{Algebraic and smooth quotients}\label{sec:T-diamond}
 
-\begin{theorem}[紧成员的较大对偶对]\label{T-diamond}
+\begin{theorem}[Larger dual pairs attached to the compact members]\label{T-diamond}
 \uses{T-pair,T-compatibleCartan}
-取相容极大紧 $K,K'$；对两边紧成员分别取辛中心化子得到较大的对偶对及夹链 $\mathfrak k\subset\mathfrak g\subset\mathfrak m$、$\mathfrak k'\subset\mathfrak g'\subset\mathfrak m'$。其保次数实部互成紧对偶对。
+Take compatible maximal compact subgroups $K,K'$. Taking the symplectic centralizer of each compact member gives larger dual pairs and chains of inclusions $\mathfrak k\subset\mathfrak g\subset\mathfrak m$ and $\mathfrak k'\subset\mathfrak g'\subset\mathfrak m'$. Their degree-preserving real parts form a compact dual pair.
 \record{T-diamond}{Howe, pp.539--540, Facts 1--2; section 5 by dual pairs}{howe.diamond}
 \evidence{source}
-\audit{离散紧分支要取全群中心化子；逐族矩阵计算待录。}
+\audit{For disconnected compact groups one needs the centralizer of the full group. The matrix calculations for each family remain to be recorded.}
 \end{theorem}
 \begin{proofnote}{T-diamond}{reference}
-取 T-compatibleCartan 的相容正复结构。紧成员 $K'$ 的辛中心化子含 $G$，因 $G$ 已中心化 $G'$。将两端交换得到另一条包含链。这里由紧子群互中心化得到较大对偶对，以及保次数紧实部分仍成对，是 Howe 的 Fact 1（p.539）与 Fact 2（p.540）。这两个事实通过第五节按实、复、四元数模型核算全辛中心化子而来。由 $G$ 与 $G'$ 的 Lie 括号为零只能得到包含，不能推出全中心化子或不连通分支的结论。将每一族矩阵核算展开仍属文献输入。
+Take the compatible positive complex structure of T-compatibleCartan. The symplectic centralizer of the compact member $K'$ contains $G$ because $G$ already centralizes $G'$. Interchanging the two sides gives the other chain of inclusions. The larger dual pairs obtained by centralizing the compact subgroups and the pairing of the degree-preserving compact real parts are Howe's Fact 1 (p. 539) and Fact 2 (p. 540). These facts rest on the calculations of the full symplectic centralizers for the real, complex and quaternionic models in Section 5. Vanishing of the Lie brackets between the Lie algebras of $G$ and $G'$ gives inclusions only. It does not determine full centralizers or disconnected components. We refer to the literature for the matrix calculations in each family.
 \end{proofnote}
 
-\begin{theorem}[次数分量恢复生成元]\label{T-graded}
+\begin{theorem}[Recovering generators from their graded components]\label{T-graded}
 \uses{T-diamond}
-对较大代数的 Fock 三分次，非紧生成元的升、降次投影分别生成对应的纯次数方向。因而较大复代数是包含原代数的最小分次子代数。
+In the Fock three-grading of the larger algebra, the raising and lowering projections of the noncompact generators generate the respective pure degree directions. The larger complex algebra is the smallest graded subalgebra containing the original algebra.
 \record{T-graded}{Howe, p.540, Fact 3, (3.4)--(3.5); p.548, table (5.3)}{howe.graded}
 \evidence{source}
-\audit{正交--辛的对角嵌入是检验；其余族的投影核须查表。}
+\audit{The diagonal embedding for an orthogonal--symplectic pair provides a test case. The projection kernels for the other families still require a check against the tables.}
 \end{theorem}
 \begin{proofnote}{T-graded}{reference}
-采用复化 Fock 三分次 $\mathfrak m^{(2,0)},\mathfrak m^{(1,1)},\mathfrak m^{(0,2)}$，指数差是算子改变多项式次数的量。Howe Fact 3（p.540，式 (3.4--5)）对 $\mathfrak g_{\mathbb C}$ 的 Cartan 非紧部分给出向两个纯次数方向的投影满性。取含 $\mathfrak g_{\mathbb C}$ 的最小分次 Lie 子代数 $\mathfrak b$；分次性迫使它同时含这些纯次数投影的像。因此两个纯次数方向均在 $\mathfrak b$ 中。保次数部分还须区分 $\mathfrak g$ 中已有的紧方向与较大中心化子的方向；原文 p.548 在表 (5.3) 对应的模型中识别此最小闭包就是较大的代数。这个识别是逐族的中心化子计算，非单凭两个纯次数投影满所得。对以 $E,F$ 为升降次算子的秩一对角嵌入，取升降投影有助于看清满性，仅有升降算子的次数标签并不能推出该满性。
+Use the complexified Fock three-grading $\mathfrak m^{(2,0)},\mathfrak m^{(1,1)},\mathfrak m^{(0,2)}$. The difference of the two indices is the change in polynomial degree under the operator. Howe's Fact 3 (p. 540, (3.4--5)) gives surjectivity of the projections from the noncompact part of the Cartan decomposition of $\mathfrak g_{\mathbb C}$ onto both pure degree directions. Let $\mathfrak b$ be the smallest graded Lie subalgebra containing $\mathfrak g_{\mathbb C}$. The grading forces it to contain the images of both pure degree projections, so both pure degree directions lie in $\mathfrak b$. In degree zero one must still distinguish the compact directions already in $\mathfrak g$ from those of the larger centralizer. On p. 548 Howe identifies the smallest graded closure with the larger algebra in the models of Table (5.3). This identification uses centralizer calculations in each family and does not follow from surjectivity of the two pure degree projections alone. For the rank-one diagonal embedding with raising and lowering operators $E,F$, the projections make surjectivity transparent. The degree labels of the operators alone do not prove it.
 \end{proofnote}
 
-\begin{theorem}[联合调和中的紧型]\label{T-harmonics}
+\begin{theorem}[Compact types in the joint harmonics]\label{T-harmonics}
 \uses{T-graded}
-在多项式空间取两族降次算子的公共核。出现的不可约紧型成对无重地对应；每对的两端最低多项式次数相同，且该对在最低层出现。
+In the polynomial space take the joint kernel of the two families of lowering operators. The irreducible compact types occurring there pair off without multiplicities. The two members of each pair have the same minimal polynomial degree, and the pair occurs in that minimal layer.
 \record{T-harmonics}{Howe, section 3, Prop. 3.1, Lems. 3.2--3.3, Prop. 3.4, pp. 542--544}{howe.harmonics}
 \evidence{source}
-\audit{利用紧对偶对的无重分解；紧型对应只说明可能的配对。}
+\audit{This uses the multiplicity-free decomposition for a compact dual pair. The compact type correspondence gives only the possible pairings.}
 \end{theorem}
 \begin{proofnote}{T-harmonics}{complete}
-在每一次数 $d$ 取 Fock 内积。乘以 $z_i$ 与 $\partial_{z_i}$ 互为伴随，所以两族升次算子从 $\mathcal P_{d-2}$ 所得像之和的正交补，恰为两族伴随降次算子的公共核。齐次空间有限维，按升次像取商即由调和投影识别为相同次数的联合调和空间。紧型配对还用紧对偶对定理：按 Howe 引理 3.2、3.3（pp.543--544，式 (3.14--15)），在单边等型空间中取双方调和，得到不可约 $\widetilde K\times\widetilde K'$ 联合块。交换两方时同一个块仍处在该方最低次数；由紧对偶分解的唯一搭档，两紧型互相确定，且在这个块内的重数为一。最低次数相等来自同一齐次空间。最后按命题 3.4，对次数归纳，从联合块经两侧的算子得到多项式模型。正交补计算只解释调和空间的形成，确定伙伴须保留上述紧对偶分解。
+Use the Fock inner product in each degree $d$. Multiplication by $z_i$ and differentiation by $\partial_{z_i}$ are adjoint. Thus the orthogonal complement of the sum of the images of the two families of raising operators on $\mathcal P_{d-2}$ is exactly the joint kernel of the two adjoint families of lowering operators. Each homogeneous space is finite-dimensional, so harmonic projection identifies the quotient by the raising images with the joint harmonics of the same degree. Pairing compact types also uses the compact dual pair theorem. By Howe's Lemmas 3.2 and 3.3 (pp. 543--544, (3.14--15)), taking harmonics for both sides inside an isotypic space for one side gives an irreducible joint $\widetilde K\times\widetilde K'$-block. Interchanging the sides puts that same block in the minimal degree for the other side as well. Uniqueness of partners in the compact dual decomposition makes the two compact types determine one another, and their pair has multiplicity one in this block. Their minimal degrees agree because they lie in the same homogeneous space. Finally Proposition 3.4 and induction on degree recover the polynomial model by applying operators from the two sides to the joint blocks. The orthogonal complement calculation explains the construction of harmonics. Determining partners requires the compact dual decomposition above.
 \end{proofnote}
 
-\begin{theorem}[最低型生成商]\label{T-degree}
+\begin{theorem}[Minimal types generate the quotient]\label{T-degree}
 \uses{T-harmonics}
-对出现为多项式商的不可约 $\rho$，将所有到 $\rho$ 的满射的核相交，得 $\rho$ 的最大等型商 $\rho\otimes M'$。其幸存的最低次数型与唯一伙伴在联合调和空间相遇，该空间的像生成最大商。
+For an irreducible $\rho$ occurring as a polynomial quotient, divide by the intersection of the kernels of all surjections onto $\rho$ to form the maximal $\rho$-isotypic quotient $\rho\otimes M'$. Its surviving types of minimal degree meet their unique partners in the joint harmonics. The image of this space generates the maximal quotient.
 \record{T-degree}{Howe, Prop. 3.1 (3.10b), Lem. 4.1, pp. 542--545}{howe.degree}
 \evidence{source}
-\audit{生成性与唯一不可约商分开。}
+\audit{Generation and uniqueness of the irreducible quotient are separate assertions.}
 \end{theorem}
 \begin{proofnote}{T-degree}{complete}
-令 $L=\operatorname{Hom}_{\mathfrak g,\widetilde K}(\mathcal P,\rho)$。对每个 $v\in\mathcal P$，评价 $A\mapsto A(v)$ 的值落在有限维空间：$v$ 的紧群轨道只含有限多个紧型，每个型在容许的 $\rho$ 中有有限重数。因此评价属于代数张量 $\rho\otimes L^*$，其公共核恰是所有 $A$ 的核之交。商 $\mathcal P_\rho$ 由此嵌入 $\rho$ 的若干副本的直和。简单模的直和是半单模，子模亦然，所以取 $M'=\operatorname{Hom}_{\mathfrak g,\widetilde K}(\rho,\mathcal P_\rho)$，由 Schur 引理得评价同构 $\rho\otimes M'\simeq\mathcal P_\rho$。第二端的微分与紧群作用因与第一端交换而作用在 $M'$ 上。
+Put $L=\operatorname{Hom}_{\mathfrak g,\widetilde K}(\mathcal P,\rho)$. For each $v\in\mathcal P$ the evaluation map $A\mapsto A(v)$ takes values in a finite-dimensional space. The compact group orbit of $v$ involves only finitely many compact types, and each has finite multiplicity in the admissible module $\rho$. Thus evaluation defines an element of the algebraic tensor product $\rho\otimes L^*$. The kernel of the resulting map on polynomials is exactly the intersection of the kernels of all $A$. This embeds the quotient $\mathcal P_\rho$ into a direct sum of copies of $\rho$. A direct sum of simple modules is semisimple, as are its submodules. Set $M'=\operatorname{Hom}_{\mathfrak g,\widetilde K}(\rho,\mathcal P_\rho)$. Schur's lemma gives the evaluation isomorphism $\rho\otimes M'\simeq\mathcal P_\rho$. The differential and compact group actions of the second member act on $M'$ because they commute with the first member.
 
-记 $N$ 为公共核，$d$ 为 $\mathcal P_{\le d}\subset N$ 的最大整数，常数层幸存时取 $d=-1$。Howe 引理 4.1 给两端幸存紧型的最小次数 $d+1$。取最低型 $\sigma$，设 $\sigma'$ 是其联合调和伙伴。在与 $\sigma$ 对应的单边调和空间中，其余伙伴型的像已由引理的次数判别排除。命题 3.1 的 (3.10b) 给出 $\sigma$ 等型空间由这单边调和空间受 $U(\mathfrak g')$ 作用生成。因此在商内，$\sigma$ 等型空间由这一个联合块的像在第二端生成。第一端的 $\rho$ 不可约，其非零 $\sigma$ 等型分量在第一端生成 $\rho$；两端交换，故这个联合块生成全 $\rho\otimes M'$，特别 $M'$ 由其 $\sigma'$ 等型分量生成。这里得到的是生成性；$M'$ 内 $\sigma'$ 的全部重数另论。
+Denote the common kernel by $N$ and let $d$ be the greatest integer for which $\mathcal P_{\le d}\subset N$, taking $d=-1$ if the constants survive. Howe's Lemma 4.1 gives $d+1$ as the minimal degree of the surviving compact types on the two sides. Choose a minimal type $\sigma$ and denote its joint harmonic partner by $\sigma'$. In the space of harmonics for one side corresponding to $\sigma$, the degree criterion of the lemma already rules out the images of the other partner types. Proposition 3.1, (3.10b), says that the $\sigma$-isotypic space is generated by these one-sided harmonics under $U(\mathfrak g')$. Thus in the quotient the second member generates the $\sigma$-isotypic space from the image of this single joint block. Since $\rho$ on the first side is irreducible, its nonzero $\sigma$-isotypic component generates $\rho$ under the first member. The two actions commute, so this joint block generates all of $\rho\otimes M'$. In particular $M'$ is generated by its $\sigma'$-isotypic component. This proves generation. The full multiplicity of $\sigma'$ in $M'$ is a separate question.
 \end{proofnote}
 
-\begin{theorem}[重数一生成紧型给出唯一简单商]\label{T-cyclicType}
+\begin{theorem}[A generating compact type of multiplicity one gives a unique simple quotient]\label{T-cyclicType}
 \uses{H-pair,H-isotype}
-设 $M$ 是 $K'$ 局部有限的复 $(\mathfrak g',K')$ 模，$K'$ 为紧群。不可约型 $\tau$ 在 $M$ 中重数为一，且其等型分量生成 $M$。每个真子模的 $\tau$ 等型分量均为零；它们的和也有零 $\tau$ 分量，因为紧群投影可对每个有限和逐项取分量。这个和为唯一极大真子模，因而给出唯一简单商。商中 $\tau$ 仍为一重，将交织算子限制到生成型，得到到此简单商的 Hom 维数为一。
+Let $M$ be a complex $(\mathfrak g',K')$-module locally finite under $K'$, with $K'$ compact. Suppose the irreducible type $\tau$ occurs with multiplicity one in $M$ and its isotypic component generates $M$. Every proper submodule has zero $\tau$-isotypic component. Their sum also has zero $\tau$-component, since compact projection acts termwise on any finite sum. This sum is the unique maximal proper submodule and therefore gives the unique simple quotient. The type $\tau$ still occurs with multiplicity one in the quotient. Restriction of intertwiners to the generating type shows that the Hom space to this simple quotient has dimension one.
 \record{T-cyclicType}{Compact isotypic projection and Schur lemma; compare Howe, section 4}{howe.cyclicTypeQuotient}
 \evidence{derived}
-\audit{应用此简证到伙伴重数模须证明整个模上的重数和生成性，联合调和中的无重性仅给出其中一层的信息。}
+\audit{Applying this short argument to the partner multiplicity module requires both the multiplicity and generation assertions for the whole module. Multiplicity freeness in the joint harmonics gives information on only one layer.}
 \end{theorem}
 \begin{proofnote}{T-cyclicType}{complete}
-记 $M[\tau]$ 为 $\tau$ 的等型分量，$p_\tau$ 为紧群的中心等型投影。任一 $(\mathfrak g',K')$ 子模 $N$ 对此投影封闭：每个向量位于有限维紧群子表示，其所属的有限维交空间在投影下不变。若 $N$ 真而 $p_\tau N\ne0$，因 $M[\tau]$ 本身不可约，有 $M[\tau]\subset N$；生成性即推出 $N=M$，矛盾。取所有真子模之和 $S$。和中每个元素都是有限和，故 $p_\tau S=0$。因此 $S$ 仍为真子模，包含所有真子模，且 $M/S$ 简单。由紧群完全可约性，$M[\tau]\to(M/S)[\tau]$ 为同构。任何 $M\to M/S$ 的交织算子限制在 $M[\tau]$ 上都是商映射的标量倍；二者在生成子空间相等即在全模相等。这给 Hom 维数一。此引理的应用条件是整个伙伴模的一重性，检查一个联合调和分量尚不足。
+Write $M[\tau]$ for the $\tau$-isotypic component and $p_\tau$ for the central isotypic projection of the compact group. Every $(\mathfrak g',K')$-submodule $N$ is stable under this projection. Each vector lies in a finite-dimensional compact subrepresentation, and the intersection of that subrepresentation with the submodule is stable under the projection. If $N$ is proper but $p_\tau N\ne0$, irreducibility of $M[\tau]$ implies $M[\tau]\subset N$ and generation gives $N=M$, a contradiction. Let $S$ be the sum of all proper submodules. Every element of this sum is a finite sum, so $p_\tau S=0$. Thus $S$ remains proper and contains all proper submodules, and $M/S$ is simple. Complete reducibility for the compact group gives an isomorphism $M[\tau]\to(M/S)[\tau]$. Any intertwiner $M\to M/S$ restricts on $M[\tau]$ to a scalar multiple of the quotient map. Agreement on a generating subspace implies agreement on the whole module. This proves that Hom has dimension one. The lemma requires multiplicity one in the entire partner module. Checking a single joint harmonic component does not suffice.
 \end{proofnote}
 
-\begin{theorem}[代数 Howe 商与图性质]\label{T-graph}
+\begin{theorem}[The algebraic Howe quotient and the graph property]\label{T-graph}
 \uses{T-degree}
-对每个代数发生的不可约 $\rho$，伙伴模 $M'$ 有限生成、容许且 quasi-simple，并有唯一极大真子模。此处 quasi-simple 指 $Z(U(\mathfrak g'))$ 中被伙伴全群伴随作用固定的元素按标量作用。由此得唯一简单商 $\rho'$，配对 Hom 为一维，交换两端得到发生集之间的双射。
+For every algebraically occurring irreducible $\rho$, the partner module $M'$ is finitely generated, admissible and quasi-simple, and has a unique maximal proper submodule. Here quasi-simple means that the elements of $Z(U(\mathfrak g'))$ fixed by the adjoint action of the full partner group act by scalars. This gives a unique simple quotient $\rho'$ and a one-dimensional Hom space for the pairing. Interchanging the two sides gives a bijection between their occurrence sets.
 \record{T-graph}{Howe, Thm. 2.1, (2.5); (4.2)--(4.8), Lem. 4.2 and end of section 4, pp.545--547}{howe.graph}
 \evidence{source}
-\audit{在原文 p.536 的 quasi-simple 范围内；唯一极大子模允许大提升可约。}
+\audit{Use quasi-simplicity in the sense of p. 536 of the original paper. Uniqueness of the maximal submodule allows a reducible big lift.}
 \end{theorem}
 \begin{proofnote}{T-graph}{complete}
-由 T-degree，选最低幸存型 $\sigma$ 及伙伴型 $\sigma'$，不可约联合块 $H$ 的像生成 $\rho\otimes M'$。有限维 $H$ 的一组基在此张量积里只用到有限多个 $M'$ 向量；第二端由这些向量生成的子模与 $\rho$ 张量，已含 $H$ 且对两端稳定，故 $M'$ 有限生成。非零有限生成模有极大真子模。
+By T-degree choose a minimal surviving type $\sigma$ with partner $\sigma'$. The image of the irreducible joint block $H$ generates $\rho\otimes M'$. A basis of the finite-dimensional space $H$ uses only finitely many vectors of $M'$ in this tensor product. Tensoring the submodule they generate on the second side with $\rho$ gives a submodule stable under both sides that already contains the image of $H$. Thus $M'$ is finitely generated. A nonzero finitely generated module has a maximal proper submodule.
 
-为证唯一性，取 T-degree 的 $d$，令 $Y^{(d)}$ 为 $\mathcal P_{\le d}$ 生成的两端子模，$W_H$ 为 $H$ 生成的子模。在 $Z=(W_H+Y^{(d)})/Y^{(d)}$ 上先作紧型计算。$Y^{(d)}$ 已落在源端公共核内，$W_H$ 的像生成最大商，故 $Z$ 满射到 $\rho\otimes M'$。在 $X_Z=\operatorname{Hom}_{\widetilde K\times\widetilde K'}(H,Z)$ 上，$A=U(\mathfrak g)^{\widetilde K}$ 与 $B=U(\mathfrak g')^{\widetilde K'}$ 的像交换。Howe 的等型投影 (4.3) 与生成等式 (4.4--8) 给出 $H$ 的自然像定义同一个 $e_0\in X_Z$，且 $Ae_0=X_Z=Be_0$。若 $Z$ 满射到 $D$，取此 Hom 仍满射，是因为定义域为有限维紧型，紧局部有限模可逐型分裂。故在 $X_D$ 中该向量的像仍分别循环。两个交换代数若有这样的共同循环向量，则每个与 $B$ 交换的算子都来自 $A$：取 $a$ 使 $ae_0=Te_0$，再在张成全空间的 $Be_0$ 上用交换性。同理另一方向成立。这是引理 4.2 的用法。
+To prove uniqueness take $d$ as in T-degree. Let $Y^{(d)}$ be the submodule for the two sides generated by $\mathcal P_{\le d}$ and $W_H$ the submodule generated by $H$. First compute compact types on $Z=(W_H+Y^{(d)})/Y^{(d)}$. Since $Y^{(d)}$ lies in the common kernel on the source side and the image of $W_H$ generates the maximal quotient, $Z$ surjects onto $\rho\otimes M'$. On $X_Z=\operatorname{Hom}_{\widetilde K\times\widetilde K'}(H,Z)$ the images of $A=U(\mathfrak g)^{\widetilde K}$ and $B=U(\mathfrak g')^{\widetilde K'}$ commute. Howe's isotypic projection (4.3) and generation equalities (4.4--8) show that the natural image of $H$ defines a single vector $e_0\in X_Z$ such that $Ae_0=X_Z=Be_0$. If $Z$ surjects onto $D$, applying this Hom functor preserves surjectivity because the domain is a finite-dimensional compact type and locally finite compact modules split type by type. The image of that vector in $X_D$ is still cyclic for each algebra separately. Given two commuting algebras and such a common cyclic vector, every operator T commuting with $B$ comes from $A$. Choose $a$ such that $ae_0=Te_0$ and use commutativity on $Be_0$, which spans the whole space. The converse follows by symmetry. This is the application of Lemma 4.2.
 
-假设有两个不同极大子模，则其和为 $M'$，从而有直和商 $M'\twoheadrightarrow S_1\oplus S_2$，即使两简单商同构也成立。取 $D=\rho\otimes(S_1\oplus S_2)$。$H$ 的像生成 $D$，故在两个直和项的投影均非零。此时 $X_D$ 分解为共同的源端重数空间 $\operatorname{Hom}_{\widetilde K}(\sigma,\rho)$ 张量两个非零伙伴重数空间之和。投影到第一直和项与 $B$ 交换，却不来自 $A$，因为 $A$ 只在共同源端因子上作用，一个算子不能同时在该因子上为恒等和零。这与上述交换子结论矛盾。遂得唯一极大子模；到简单伙伴的映射经唯一简单商分解，Schur 引理给配对重数一。交换源与伙伴即给图性质。这个证明使用共同循环向量，无须假设 $M'$ 的整个 $\sigma'$ 等型分量一重。
+If there were two distinct maximal submodules, their sum would be $M'$. We would obtain a direct sum quotient $M'\twoheadrightarrow S_1\oplus S_2$ even if the two simple quotients were isomorphic. Take $D=\rho\otimes(S_1\oplus S_2)$. The image of $H$ generates $D$ and therefore has nonzero projection to both summands. The space $X_D$ now decomposes as the common source multiplicity space $\operatorname{Hom}_{\widetilde K}(\sigma,\rho)$ tensored with the sum of two nonzero partner multiplicity spaces. Projection onto the first summand commutes with $B$ but cannot come from $A$. Indeed $A$ acts only on the common source factor, where a single operator cannot be both the identity and zero. This contradicts the commutant assertion above and proves uniqueness of the maximal submodule. Maps to a simple partner factor through the unique simple quotient. Schur's lemma gives multiplicity one for the pairing. Interchanging source and partner gives the graph property. This argument uses a common cyclic vector and does not assume multiplicity one for the entire $\sigma'$-isotypic component of $M'$.
 
-quasi-simple 使用 Howe 第四节末调用的中心作用比较 [H1, §5a]；结合有限生成、紧局部有限及该节所引容许性判据得容许性。非连通端保留定理 1A 前对全群不变中心的限定。
+Quasi-simplicity uses the comparison of central actions [H1, Section 5a] invoked at the end of Howe's Section 4. Together with finite generation and local finiteness under the compact group, the admissibility criterion cited there gives admissibility. For disconnected members retain the restriction to the center invariant under the full group, as before Theorem 1A.
 \end{proofnote}
 
 \begin{definition}[The source label in a smooth quotient]\label{T-sourceConvention}
@@ -223,228 +223,228 @@ using the completed projective tensor product and diagonal source action. Contra
 \audit{In the referenced implementation the tensor operation uses its supplied source. This convention requires passing $\pi^\vee$. Recovering a vector-valued continuous map from a map on the quotient requires a topological comparison.}
 \end{definition}
 
-\begin{theorem}[从连续 Hom 到代数 Hom 的单射]\label{T-restrict}
+\begin{theorem}[An injection from continuous Hom to algebraic Hom]\label{T-restrict}
 \uses{T-oscillator,T-sourceConvention,T-compatibleCartan}
-对同时保持两成员的辛群 Cartan 对合，以其极大紧群的有限向量 $\mathcal P$ 作代数振子模型。连续交织算子限制在稠密的 $\mathcal P$ 上，值落在 $\pi_K\otimes\pi'_{K'}$，且交织两边的微分和紧群。若限制为零，连续性推出原算子为零。故 Hom 空间之间有单射，投影到任一端也给发生集的包含。
+Choose a Cartan involution of the symplectic group preserving both members. Take the finite vectors $\mathcal P$ for its maximal compact subgroup as the algebraic oscillator model. The restriction of a continuous intertwiner to the dense subspace $\mathcal P$ takes values in $\pi_K\otimes\pi'_{K'}$ and intertwines the differential and compact group actions on both sides. If the restriction vanishes, continuity forces the original operator to vanish. Thus there is an injection on Hom spaces. Projection to either member also gives an inclusion of occurrence sets.
 \record{T-restrict}{Howe, Transcending, Lem. 2.2; Bao--Sun, (1.4)--(1.5), Prop. 1.1}{howe.smoothToAlgebraic}
 \evidence{derived}
-\audit{取环境辛群极大紧群的有限向量；取较小的 $K\times K'$ 的全部有限向量可能扩大模型。值在代数张量中用目标的容许性，逆向延拓需额外输入。}
+\audit{Take finite vectors for the maximal compact subgroup of the ambient symplectic group. Taking all finite vectors for the smaller $K\times K'$ can enlarge the model. Containment of the image in the algebraic tensor product uses admissibility of the target. Extension in the reverse direction needs an additional input.}
 \end{theorem}
 \begin{proofnote}{T-restrict}{complete}
-记 $C$ 为环境辛群极大紧群的全逆像。紧群 Peter--Weyl 逼近在光滑振子 Fréchet 空间的每个连续半范数下给出 $\omega[C\text{-finite}]$ 的稠密性。设 $A:\omega^\infty\to\pi\widehat\otimes\pi'$ 为连续群交织算子。对 $v\in\mathcal P$，较小的 $\widetilde K\times\widetilde K^\prime$ 在 $v$ 上仅张成有限维空间，故 $Av$ 在目标中也只含有限多个型对。对单个型对 $(\tau,\tau')$，在完成张量积上取两个紧群的等型投影。它们在稠密的代数张量积上的像位于 $\pi[\tau]\otimes\pi'[\tau']$；由于容许性，两因子均有限维，这个像已经闭。因此 $Av$ 落入两端 HC 模的代数张量积。两边光滑作用的轨道曲线可以经过连续线性算子取导数；故限制映射还交织微分作用。若限制为零，稠密性与连续性推出 $A=0$。同一论证去掉一个目标因子给单端版本。此处对光滑算子取限制，无须构造代数映射的连续延拓。
+Let $C$ denote the full inverse image of the maximal compact subgroup of the ambient symplectic group. Peter--Weyl approximation for the compact group gives density of $\omega[C\text{-finite}]$ for the topology defined by all continuous seminorms of the smooth oscillator Fréchet space. Let $A:\omega^\infty\to\pi\widehat\otimes\pi'$ be a continuous group intertwiner. For $v\in\mathcal P$ the smaller group $\widetilde K\times\widetilde K^\prime$ spans only a finite-dimensional space on $v$, so $Av$ in the target involves only finitely many pairs of types. For a single pair $(\tau,\tau')$ take the two compact isotypic projections on the completed tensor product. Their combined image on the dense algebraic tensor product lies in $\pi[\tau]\otimes\pi'[\tau']$. By admissibility both factors are finite-dimensional, so this image is already closed. It follows that $Av$ lies in the algebraic tensor product of the two Harish--Chandra modules. Continuous linear operators commute with differentiation of orbit curves for the smooth actions, so the restriction intertwines the differential actions as well. A vanishing restriction implies $A=0$ by density and continuity. Omitting one target factor gives the one-sided version by the same argument. Restricting a smooth intertwiner requires no construction of a continuous extension of an algebraic map.
 \end{proofnote}
 
-\begin{theorem}[光滑商与重数一]\label{T-smooth}
+\begin{theorem}[Smooth quotients and multiplicity one]\label{T-smooth}
 \uses{T-graph,T-restrict,H-finite}
-若不可约光滑商 $\pi\boxtimes\pi'$ 出现于 $\omega^\infty$，其 $K\times K'$ 有限部分给代数商。Howe 的闭核与逐双紧型比较给光滑出现集合的图性质；对已出现的一对，完成外张量积上的连续交织空间为一维。
+If an irreducible smooth quotient $\pi\boxtimes\pi'$ occurs in $\omega^\infty$, restriction to compact-finite vectors gives an algebraic quotient on the $K\times K'$-finite part of the target. Howe's comparison of closed kernels and of the individual pairs of compact types gives the graph property for smooth occurrence sets. For an occurring pair the continuous intertwining space into the completed external tensor product is one-dimensional.
 \record{T-smooth}{Howe, Lemma 2.2, Theorems 1 and 1A; Li--Sun--Tian, Invent. 184 (2011), p.118, remark (b) on the archimedean case}{howe.smooth}
 \evidence{source}
-\audit{重数用 Hom 维数；双射只说明同构类，不能代替维数论证。}
+\audit{Multiplicity means the dimension of Hom. A bijection of isomorphism classes alone does not prove the dimension assertion.}
 \end{theorem}
 \begin{proofnote}{T-smooth}{complete}
-用 Howe 引理 2.2 的闭核比较。令 $S=\omega^\infty$，$\mathcal P$ 为环境极大紧群的有限向量。设 $\pi$ 在第一端光滑发生，记 $\rho=\pi_{\widetilde K}$，令 $Y_\pi$ 为所有到该不可约整体化的连续交织算子的核之交。在 Howe 的原规范中取闭商，单端按无穷小等价识别；在这里可用非零连续 Hom 描述。确实，对一个非零映射除去闭核后得到嵌入 $\pi$ 的稠密像。在每个紧型上投影，此像稠密于有限维等型分量，因而已满。商光滑且缓增，紧有限模同构于 $\rho$，故由该群类的 Casselman--Wallach 整体化等价即得同一拓扑表示；此处使用 Bao--Sun p.459 采用的整体化范畴。
+Use the closed kernel comparison of Howe's Lemma 2.2. Write $S=\omega^\infty$ and let $\mathcal P$ be the finite vectors for the ambient maximal compact subgroup. Suppose $\pi$ occurs smoothly on the first side, put $\rho=\pi_{\widetilde K}$ and let $Y_\pi$ be the intersection of the kernels of all continuous intertwiners to that irreducible globalization. Howe's original convention takes closed quotients and identifies the single members up to infinitesimal equivalence. Here one can use nonzero continuous Hom. Indeed, dividing by the closed kernel of a nonzero map gives an embedding with dense image in $\pi$. On projecting to each compact type this image is dense in the finite-dimensional isotypic component and therefore equals it. The quotient is smooth of moderate growth and its compact-finite module is isomorphic to $\rho$. The Casselman--Wallach globalization equivalence for this class of groups therefore gives the same topological representation. We use the globalization category of Bao--Sun, p. 459.
 
-每个这样的连续映射限制在 $\mathcal P$ 上是代数交织。故 $N_\rho\subseteq\mathcal P\cap Y_\pi$，且
+Every such continuous map restricts on $\mathcal P$ to an algebraic intertwiner. Hence $N_\rho\subseteq\mathcal P\cap Y_\pi$ and the map
 \[
 \mathcal P/N_\rho\longrightarrow S/Y_\pi
 \]
-像稠密。左端由 T-graph 为 $\rho\otimes M'$，每个双紧型分量有限维。逐个双紧型投影，左端分量的像仍稠密且有限维，故等于右端相应分量；这一步是原文 (2.6)，不需要二者的核相等。因此 $(S/Y_\pi)_{\widetilde K\times\widetilde K'}$ 是 $\rho\otimes M'$ 的非零代数商。任何子模作为第一端模均为 $\rho$ 的若干副本之和，评价给相应的伙伴子模，所以此商形如 $\rho\otimes M''$，其中 $M''$ 是 $M'$ 的非零商。$M'$ 有唯一极大子模，故这个商与 $M'$ 有同一个简单头 $\rho'$。$M'$ 的容许性与有限生成保证所用有限长度；闭商 $S/Y_\pi$ 在两端的乘积上因而是光滑缓增、紧有限模有限长度的整体化。取其代数简单商 $\rho\otimes\rho'$，经乘积群的 Casselman--Wallach 函子得到非零连续映射到两不可约整体化的完成外张量积。这说明已光滑发生的单端确有光滑伙伴。反之任一连续配对限制后非零，由代数唯一性，其伙伴只能是该 $\rho'$ 的整体化。
+has dense image. By T-graph the left side is $\rho\otimes M'$ with finite-dimensional components for each pair of compact types. Project to one such pair at a time. The image of the corresponding component on the left remains dense in the component on the right, and finite-dimensionality gives equality. This is (2.6) of the paper and requires no equality between the two kernels. Hence $(S/Y_\pi)_{\widetilde K\times\widetilde K'}$ is a nonzero algebraic quotient of $\rho\otimes M'$. Every submodule is a sum of copies of $\rho$ as a module for the first member, and evaluation identifies the corresponding partner submodule. Thus the quotient has the form $\rho\otimes M''$ for a nonzero quotient $M''$ of $M'$. Since $M'$ has a unique maximal submodule, this quotient has the same simple head $\rho'$ as $M'$. Admissibility and finite generation of $M'$ give the required finite length. Consequently the closed quotient $S/Y_\pi$ is a smooth globalization of moderate growth on the product group with compact-finite module of finite length. Take its algebraic simple quotient $\rho\otimes\rho'$. The Casselman--Wallach functor for the product group gives a nonzero continuous map to the completed external tensor product of the two irreducible globalizations. Thus a member known to occur smoothly does have a smooth partner. Conversely, every continuous pairing has nonzero restriction, so algebraic uniqueness forces the partner to be the globalization of this $\rho'$.
 
-交换两端得发生集合间的双射。固定已出现的一对，T-restrict 的单射及 T-graph 的简单头给连续 Hom 维数至多一，存在性给维数至少一。这里比较的是实际出现的光滑源；对某个只知代数发生的源能否选到该连续映射，仍需独立的自动连续性结果。
+Interchanging the two members gives a bijection of the occurrence sets. For a fixed occurring pair the injection in T-restrict and the simple head in T-graph bound the continuous Hom dimension by one, while existence gives the reverse bound. The comparison starts with a source that actually occurs smoothly. For a source known only to occur algebraically, finding such a continuous map still requires an independent automatic continuity theorem.
 \end{proofnote}
 
 \section{Witt towers and first occurrence}\label{sec:T-enhancedTower}
 
 Use the metaplectic cover and its actual pullbacks. Commutation is established in \ref{T-coverCommute}. A determinant twist can change the first occurrence for a disconnected orthogonal group, even with the same restriction to the identity component.
 
-\begin{definition}[带振子数据的 Witt 塔]\label{T-enhancedTower}
+\begin{definition}[Witt towers with oscillator data]\label{T-enhancedTower}
 \uses{T-pair,T-stone}
-固定 $F=\mathbb R$ 或 $\mathbb C$、其上的除代数与对合 $D$、右 $\epsilon$-Hermitian 空间 $U$ 和非平凡酉加性字符。对反号的左空间 $V$，取 $\sigma=(V,\omega)$，其中 $\omega$ 是单端 Jacobi 群 $\bar G(U)\ltimes H(U\otimes_D V)$ 的光滑振子表示。这里 $\bar G(U)$ 在辛空间情形取 metaplectic 双覆盖，其余取 $G(U)$；辛端核生成元在 $\omega$ 上按 $(-1)^{\dim_D V}$ 作用。相加取空间正交直和与振子模型的完成张量；添上各自若干个同一规范的双曲平面 $H_U$ 后相等定义塔等价。每塔由唯一的各向异性代表及其依次加 $H_U$ 的代表组成。
+Fix $F=\mathbb R$ or $\mathbb C$, a division algebra $D$ with involution over that field, a right $\epsilon$-Hermitian space $U$ and a nontrivial unitary additive character. For a left space $V$ of the opposite sign take $\sigma=(V,\omega)$, where $\omega$ is a smooth oscillator representation of the one-sided Jacobi group $\bar G(U)\ltimes H(U\otimes_D V)$. Here $\bar G(U)$ is the metaplectic double cover in the symplectic case and $G(U)$ otherwise. At the symplectic member the generator of the kernel acts on $\omega$ by $(-1)^{\dim_D V}$. Addition uses orthogonal direct sums of spaces and completed tensor products of oscillator models. Two pairs are tower equivalent if they become isomorphic after adding possibly different numbers of copies of the same normalized hyperbolic plane $H_U$. Each tower consists of a unique anisotropic representative and the representatives obtained by successively adding $H_U$ to it.
 \record{T-enhancedTower}{Sun--Zhu, Conservation relations, Def. 1.8, (6)--(8), sections 7.1--7.2}{howe.enhancedTower}
 \evidence{source}
-\audit{改变振子延拓所用的源群字符可能改变塔。这里的单端群约定与 Bao--Sun 的统一双覆盖间要先扭转并识别核的作用。}
+\audit{Changing the character of the source group used to extend the oscillator representation can change the tower. Comparing the one-sided group convention here with Bao--Sun's uniform double cover requires a preliminary twist and identification of the kernel action.}
 \end{definition}
 
-\begin{lemma}[沿同一双曲塔的保持性]\label{T-persistence}
+\begin{lemma}[Persistence along a fixed hyperbolic tower]\label{T-persistence}
 \uses{T-enhancedTower}
-记 $R_\sigma$ 为存在非零连续映射 $\omega\to\pi$ 的不可约 Casselman--Wallach 源表示的集合。则 $R_\sigma\subseteq R_{\sigma+H_U}$。具体地，双曲振子因子在其标准极化中有非零的源群不变连续泛函；将这个泛函和原映射取张量即得下一层的非零映射。
+Let $R_\sigma$ be the set of irreducible Casselman--Wallach source representations admitting a nonzero continuous intertwiner $\omega\to\pi$. Then $R_\sigma\subseteq R_{\sigma+H_U}$. Indeed, in its standard polarization the hyperbolic oscillator factor has a nonzero continuous functional invariant under the source group. Its tensor product with the initial map gives a nonzero map at the next level.
 \record{T-persistence}{Sun--Zhu, section 1.5, after (7); archimedean scope section 7.2}{howe.towerPersistence}
 \evidence{source}
-\audit{要求使用增强塔的规范双曲因子；更换源端分裂时须同步扭转字符。}
+\audit{Use the normalized hyperbolic factor of the enhanced tower. A change of splitting on the source side requires a matching character twist.}
 \end{lemma}
 \begin{proofnote}{T-persistence}{complete}
-取非零连续交织算子 $A:\omega_\sigma\to\pi$。选双曲平面的各向同性基 $e_1,e_2$。按 Sun--Zhu 式 (5) 后对 $H_U$ 的规范，附加因子在 $\mathcal S(U\otimes e_1)$ 中实现，$\bar g$ 的作用为以 $g^{-1}$ 拉回。取 $\ell(f)=f(0)$；这是连续的，因为 Schwartz 零阶上确界半范数控制它。各 $g$ 固定原点，所以 $\ell$ 不变；取 $f(0)=1$ 可见其非零。增强振子模型之和在源群上的作用是对角张量作用，连续双线性映射 $(v,f)\mapsto A(v)\ell(f)$ 因而给出完成射影张量积上的源群交织算子。令 $A(v)\ne0$ 且 $f(0)=1$，其值非零。于是每个在本层发生的 $\pi$ 均在加一个双曲平面后发生。迭代给更高各层。
+Take a nonzero continuous intertwiner $A:\omega_\sigma\to\pi$. Choose an isotropic basis $e_1,e_2$ of the hyperbolic plane. In the normalization of $H_U$ following Sun--Zhu (5), the additional factor is realized in $\mathcal S(U\otimes e_1)$ and $\bar g$ acts by pullback along $g^{-1}$. Set $\ell(f)=f(0)$. The Schwartz seminorm given by the supremum in order zero bounds this functional, so it is continuous. Every $g$ fixes the origin, hence $\ell$ is invariant. A function with $f(0)=1$ shows it is nonzero. The source group acts by the diagonal tensor action on the sum of the enhanced oscillator models. Thus the continuous bilinear map $(v,f)\mapsto A(v)\ell(f)$ induces a source group intertwiner on the completed projective tensor product. Its value is nonzero when $A(v)\ne0$ and $f(0)=1$. Every $\pi$ occurring at this level therefore occurs after adding a hyperbolic plane. Iteration gives occurrence at every higher level.
 \end{proofnote}
 
-\begin{proposition}[稳定范围与整塔的发生集]\label{T-stableBound}
+\begin{proposition}[The stable range and occurrence throughout a tower]\label{T-stableBound}
 \uses{T-persistence}
-若 $\pi$ 的核作用与塔 $t$ 相容，且 $\sigma=(V,\omega)\in t$ 的目标 Witt 指数至少为 $\dim_D U$，则 $\pi\in R_\sigma$。因而按目标 $D$-维数计的首现 $n_t(\pi)$ 存在。在同塔所有容许维数中，恰有 $\dim_D V\ge n_t(\pi)$ 的各层发生；若各向异性代表维数为 $b_t$，则 $n_t(\pi)\le b_t+2\dim_D U$。
+Suppose the kernel action of $\pi$ is compatible with a tower $t$ and the target Witt index of $\sigma=(V,\omega)\in t$ is at least $\dim_D U$. Then $\pi\in R_\sigma$. Consequently the first occurrence $n_t(\pi)$ measured by target $D$-dimension exists. Among the admissible dimensions in the same tower, occurrence holds precisely at the levels satisfying $\dim_D V\ge n_t(\pi)$. If the anisotropic representative has dimension $b_t$, then $n_t(\pi)\le b_t+2\dim_D U$.
 \record{T-stableBound}{Sun--Zhu, sect. 7.2, p.37, Archimedean stable-range occurrence and persistence; Protsak--Przebinda (2008), Thm. 1}{howe.stableRangeBound}
 \evidence{source}
-\audit{Witt 指数数双曲平面，绝非整个目标维数。该上界是全塔的统一估计，具体表示可早得多。}
+\audit{The Witt index counts hyperbolic planes and generally differs from the full target dimension. This is a uniform bound for the tower. Individual representations may occur much earlier.}
 \end{proposition}
 \begin{proofnote}{T-stableBound}{complete}
-稳定范围的非零映射使用 Sun--Zhu 式 (7) 及其第 7.2 节指明的阿基米德非消失输入。为从它得出整塔结论，令 $m=\dim_D U$，从维数 $b_t$ 的各向异性代表开始加 $j$ 个双曲平面。Witt 分解给目标维数 $b_t+2j$、Witt 指数 $j$。在 $j=m$ 的层，稳定范围定理给非零连续 Hom，所以所有发生层的下标集合非空，有最小元 $j_0\le m$。保持性给每个 $j\ge j_0$ 的发生；按最小性的定义，$j<j_0$ 的层不发生。于是 $n_t=b_t+2j_0\le b_t+2m$。这一数值推断只在与 $\pi$ 的核作用相容的塔内进行。
+The nonzero map in the stable range uses Sun--Zhu (7) and the Archimedean nonvanishing result specified in their Section 7.2. To deduce the assertion for the entire tower, put $m=\dim_D U$. Start with the anisotropic representative of dimension $b_t$ and add $j$ hyperbolic planes. Witt decomposition gives target dimension $b_t+2j$ and Witt index $j$. At level $j=m$ the stable range theorem gives nonzero continuous Hom. Thus the set of indices of occurrence is nonempty and has a least element $j_0\le m$. Persistence gives occurrence at every $j\ge j_0$. Minimality excludes occurrence at every $j<j_0$. It follows that $n_t=b_t+2j_0\le b_t+2m$. This numerical argument applies only in a tower compatible with the kernel action of $\pi$.
 \end{proofnote}
 
-\begin{theorem}[复辛及四元数 Hermitian 源端的奇偶界]\label{T-parityBound}
+\begin{theorem}[Parity bounds for complex symplectic and quaternionic Hermitian sources]\label{T-parityBound}
 \uses{T-stableBound}
-当 $U$ 是复辛空间或实四元数 Hermitian 空间时，增强塔按目标维数的奇偶分为两塔。对与所选 $\sigma$ 核作用相容的不可约 Casselman--Wallach 源表示，若 $\dim_D V\ge\dim_D U$ 即发生。故相容塔的首现至多为 $\dim_D U$ 或 $\dim_D U+1$，由塔的奇偶决定。
+When $U$ is a complex symplectic space or a real quaternionic Hermitian space, the enhanced towers consist of two towers distinguished by the parity of the target dimension. An irreducible Casselman--Wallach source representation with kernel action compatible with the chosen $\sigma$ occurs whenever $\dim_D V\ge\dim_D U$. Thus the first occurrence in the compatible tower is bounded above by $\dim_D U$ or $\dim_D U+1$ according to its parity.
 \record{T-parityBound}{Sun--Zhu, Prop. 7.2 and Thm. 7.3, pp.38--39; Bao--Sun, p.462}{howe.parityFirstBound}
 \evidence{source}
-\audit{这是目标维数界，比统一稳定范围用到的 Witt 指数条件弱；不能从此界读出两个首现的固定和。}
+\audit{This target dimension bound requires less than the Witt index condition of the uniform stable range. It does not give a fixed sum of the two first occurrences.}
 \end{theorem}
 \begin{proofnote}{T-parityBound}{reference}
-对复辛、四元数 Hermitian 源端，Sun--Zhu 定理 7.3 直接给出与 $\sigma$ 相容的 $\pi$ 在 $\dim_D V\ge\dim_D U$ 时发生。其证明使用命题 7.2 关于分裂空间上退化主系列的识别；对一般 $U$，比较是在加倍得到的分裂空间中进行，不能把 7.2 的分裂假设安在原源端。两座塔分别只含偶维或奇维的目标，本情形其底层代表维数为零或一（复二次空间、实四元数斜 Hermitian 空间的 Witt 分解）。选与该塔同奇偶且不小于 $\dim_D U$ 的最小整数，得到 $\dim_D U$ 或 $\dim_D U+1$。该维数的目标存在，故给首现上界。这里使用 7.3 的发生结论，未展开其加倍论证。
+For complex symplectic and quaternionic Hermitian sources, Sun--Zhu Theorem 7.3 directly gives occurrence of $\pi$ compatible with $\sigma$ when $\dim_D V\ge\dim_D U$. Its proof uses the identification of the degenerate principal series on a split space in Proposition 7.2. For general $U$ the comparison takes place on the split space obtained by doubling. The splitting hypothesis of 7.2 is not imposed on the original source. One tower contains only even-dimensional targets, the other only odd-dimensional targets. Their bottom representatives have dimensions zero and one, respectively, by the Witt decompositions of complex quadratic spaces and real quaternionic skew-Hermitian spaces. The least integer of the specified parity at least $\dim_D U$ is $\dim_D U$ or $\dim_D U+1$. A target of that dimension exists and gives the asserted upper bound on first occurrence. Here we use the occurrence conclusion of 7.3 without reproducing its doubling argument.
 \end{proofnote}
 
-\begin{theorem}[辛、酉与四元数斜 Hermitian 源端的陪集守恒]\label{T-cosetConservation}
+\begin{theorem}[Conservation in a coset for symplectic, unitary and quaternionic skew-Hermitian sources]\label{T-cosetConservation}
 \uses{T-stableBound}
-取实辛、复 Hermitian 或斜 Hermitian、实四元数斜 Hermitian 空间 $U$。在增强 Witt 群内取 $K_U$ 的陪集 $T$，其中 $K_U$ 为 Sun--Zhu 式 (82) 后定义的无限循环像群（来自稳定 Kudla 同态之核）。$\pi$ 为与该陪集相容的不可约 Casselman--Wallach 源表示。以循环生成元计差的绝对值，对任意不同 $t,s\in T$ 有 $n_t(\pi)+n_s(\pi)\ge2\dim_D U+d|t-s|$；并存在不同 $t_1,t_2$ 满足首现之和恰为 $2\dim_D U+d$。这里 $d$ 在上述实辛、酉、四元数斜 Hermitian 三类源上依次为 $4,2,1$。
+Let $U$ be real symplectic, complex Hermitian or skew-Hermitian, or real quaternionic skew-Hermitian. In the enhanced Witt group take a coset $T$ of $K_U$, where $K_U$ is the infinite cyclic image group defined after Sun--Zhu (82) from the kernel of the stable Kudla homomorphism. Let $\pi$ be an irreducible Casselman--Wallach source representation compatible with this coset. Measure absolute differences in units of a cyclic generator. For all distinct $t,s\in T$ we have $n_t(\pi)+n_s(\pi)\ge2\dim_D U+d|t-s|$, and there exist distinct $t_1,t_2$ whose first occurrences sum to exactly $2\dim_D U+d$. The value of $d$ for the real symplectic, unitary and quaternionic skew-Hermitian sources is respectively $4,2,1$.
 \record{T-cosetConservation}{Sun--Zhu, (4), (82), Thm. 7.6, (84)--(85), pp.38--41}{howe.cosetConservation}
 \evidence{source}
-\audit{常数按目标空间的型选，见式 (4) 的表。等号只断言存在一对；在实域该常数不等于所有实各向异性空间维数的最大值。}
+\audit{Choose the constant by the type of the target space, as in the table in (4). Equality is asserted for some pair only. Over the reals this constant is not the largest dimension of all real anisotropic spaces.}
 \end{theorem}
 \begin{proofnote}{T-cosetConservation}{reference}
-Sun--Zhu 在式 (86) 先排除平凡表示在各非分裂差塔中过早发生，再以张量、逆否表示及 MVW 对合把该障碍转成式 (85) 的两塔下界。反向估计必须产生特定的塔。实辛与酉端用命题 7.4 对加倍空间退化主系列的描述，四元数斜 Hermitian 端改用 7.5 并分别取奇偶塔的最小指标。式 (84) 的存在性依赖这部分文献结果；保持性本身仅在一个塔内向上移动。
+In (86) Sun--Zhu first rule out early occurrence of the trivial representation in each nonsplit difference tower. Tensor products, contragredients and the MVW involution convert this obstruction into the lower bound for two towers in (85). The reverse estimate requires the construction of particular towers. For real symplectic and unitary sources this uses the description of the degenerate principal series on the doubled space in Proposition 7.4. For a quaternionic skew-Hermitian source it uses 7.5 and the minimal indices in the even and odd towers separately. The existence assertion in (84) depends on these results from the literature. Persistence alone moves upward within a single tower.
 
-从这两个有序量词可再推出一个可检查的结论。设 $t_1,t_2$ 是等号的一对。由于 $d>0$，两塔下界迫使 $|t_1-t_2|=1$，二者分属 $T/2K_U$ 的两个类。两类上的最小首现之和至多为等号右端。反之，取分别实现两类最小值的塔（非负整数的非空集合有最小元），它们不同，式 (85) 给同一个下界。故这两个最小值之和正是 $2\dim_D U+d$，并未确定任意指定塔的单个首现指标。
+The two quantifiers give another checkable consequence. Let $t_1,t_2$ be a pair attaining equality. Since $d>0$, the two-tower bound forces $|t_1-t_2|=1$, so the two towers belong to different classes in $T/2K_U$. The sum of the minimum first occurrences in the two classes is at most the right side of the equality. Conversely, choose towers realizing the two minima, which exist since a nonempty set of nonnegative integers has a least element. These towers are distinct and (85) gives the same lower bound. Thus the sum of those two minima is precisely $2\dim_D U+d$. This does not determine the individual first occurrence in an arbitrarily specified tower.
 \end{proofnote}
 
-\begin{theorem}[实正交群的首现守恒]\label{T-orthogonalOccurrence}
+\begin{theorem}[Conservation of first occurrence for real orthogonal groups]\label{T-orthogonalOccurrence}
 \uses{T-pair,T-stableBound,T-restrict}
-令 $V$ 为有限维非退化实二次空间，$\pi$ 为全正交群 $O(V)$ 的不可约 Casselman--Wallach 表示。固定非平凡酉加性特征并按 Sun--Zhu 的极化约定选取 $O(V)$ 作用。令 $W_j$ 为维数 $2j$ 的实辛空间，$n(\pi)$ 为使 $\operatorname{Hom}^{\mathrm{cont}}_{O(V)}(\omega_{V,W_j},\pi)\ne0$ 的最小 $j\ge0$。两次首现都有限，且
+Let $V$ be a finite-dimensional nondegenerate real quadratic space and $\pi$ an irreducible Casselman--Wallach representation of the full orthogonal group $O(V)$. Fix a nontrivial unitary additive character and choose the action of $O(V)$ according to Sun--Zhu's polarization convention. Let $W_j$ be a real symplectic space of dimension $2j$. Define $n(\pi)$ to be the smallest $j\ge0$ for which $\operatorname{Hom}^{\mathrm{cont}}_{O(V)}(\omega_{V,W_j},\pi)\ne0$. Both first occurrences below are finite and satisfy
 \[
  n(\pi)+n(\pi\otimes\det)=\dim_{\mathbb R}V.
 \]
 \record{T-orthogonalOccurrence}{Sun--Zhu, arXiv 1204.2969v1, (1)--(3), Thm A}{howe.orthogonalFirstOccurrence}
 \evidence{source}
-\audit{在与 $\dim V$ 同奇偶的辛群扩张上取 genuine 振子表示；限制到源端使用全 $O(V)$。原文 Heisenberg 乘法中心项为辛配对，本章取半配对，须同时换中心坐标与加性特征。该等式按目标辛空间的半维数计。}
+\audit{Use the genuine oscillator representation on the extension of the symplectic group of parity $\dim V$. Restrict on the source side to the full $O(V)$. The central term of the Heisenberg product in the paper is the symplectic pairing, while here it is half that pairing. Change the central coordinate and the additive character together. The identity counts half the dimension of the target symplectic space.}
 \end{theorem}
 \begin{proofnote}{T-orthogonalOccurrence}{complete}
-采用 Sun--Zhu v1 第五节的实域加倍论证。写 $m=\dim_{\mathbb R}V$，$a=n(\pi)$、$b=n(\pi\otimes\det)$。稳定范围给 $0\le a,b\le m$。下界可直接用该节引用的行列式非发生障碍，或用 Bao--Sun 引理 4.3 对两个代数首现的下界，再以限制单射比较各自的光滑首现。两种办法均给 $a+b\ge m$；后者只用 4.3，毋须引用已经使用本定理的 T-orthogonalComparison。
+Use the real doubling argument of Sun--Zhu v1, Section 5. Write $m=\dim_{\mathbb R}V$, $a=n(\pi)$ and $b=n(\pi\otimes\det)$. The stable range gives $0\le a,b\le m$. For the lower bound use the determinant nonoccurrence obstruction cited in that section, or apply the lower bound for algebraic first occurrences in Bao--Sun Lemma 4.3 and the restriction injection to compare each with its smooth counterpart. Both approaches give $a+b\ge m$. The latter uses only 4.3 and avoids appealing to T-orthogonalComparison, which already uses this theorem.
 
-上界中可交换 $\pi$ 与 $\pi\otimes\det$ 使 $a\ge b$。若 $a\le m/2$ 即得 $a+b\le m$，也包括 $m=0$。否则取辛空间 $W_0$ 的维数为 $2a-2\ge m-1$。在加倍正交群 $O(V\oplus V^-)$ 上取对角极大各向同性子空间的 Siegel 抛物。记 $J(s)$ 为从该抛物的绝对行列式幂归一化诱导所得的退化主系列，$R(W)$ 为源文式 (12) 的振子像，拓扑取振子空间的商拓扑。此处 $s=(\dim W_0-m+1)/2$。由引理 5.3，$J(s)$ 到 $\pi\widehat\otimes\pi^\vee$ 有非零的 $O(V)\times O(V^-)$ 交织算子。限制到 $R(W_0)$ 必为零，否则引理 5.2 会给低于 $a$ 的发生。故算子经商 $J(s)/R(W_0)$ 非零分解。
+To prove the upper bound interchange $\pi$ and $\pi\otimes\det$ if needed to arrange $a\ge b$. If $a\le m/2$ then $a+b\le m$, including the case $m=0$. Otherwise take a symplectic space $W_0$ of dimension $2a-2\ge m-1$. In the doubled orthogonal group $O(V\oplus V^-)$ take the Siegel parabolic stabilizing the diagonal maximal isotropic subspace. Let $J(s)$ be the degenerate principal series obtained by normalized induction of the absolute determinant power from this parabolic, and $R(W)$ the oscillator image from (12) of the paper with the quotient topology from the oscillator space. Here $s=(\dim W_0-m+1)/2$. By Lemma 5.3 there is a nonzero $O(V)\times O(V^-)$-intertwiner from $J(s)$ to $\pi\widehat\otimes\pi^\vee$. It vanishes on $R(W_0)$, since otherwise Lemma 5.2 would give occurrence below $a$. Thus it factors nontrivially through $J(s)/R(W_0)$.
 
-因为 $a\le m$，引理 5.4 在此给商同构于 $R(W')$ 张量加倍群的行列式字符，其中 $\dim W'=2m-2-\dim W_0=2(m-a)$。该字符限制到两端各为行列式，于是所得非零映射等价于 $R(W')\to(\pi\otimes\det)\widehat\otimes(\pi\otimes\det)^\vee$。再用引理 5.2，得到 $b\le m-a$。与下界合并即得等式。实域的深层输入是局部 zeta 积分给的 5.3 与实退化主系列商的 5.4；后者在 v1 明确引 Lee 的实域结果。若从守恒等式推出 T-detExtreme，不能再用该推论为这里的下界作证。
+Since $a\le m$, Lemma 5.4 identifies the quotient with $R(W')$ tensored with the determinant character of the doubled group, where $\dim W'=2m-2-\dim W_0=2(m-a)$. This character restricts to the determinant on each side. The resulting nonzero map is therefore equivalent to a nonzero map $R(W')\to(\pi\otimes\det)\widehat\otimes(\pi\otimes\det)^\vee$. Applying Lemma 5.2 again gives $b\le m-a$. Together with the lower bound this proves equality. The deep inputs over the reals are Lemma 5.3 from local zeta integrals and Lemma 5.4 on quotients of real degenerate principal series. For the latter, v1 explicitly cites Lee's result over the reals. If one deduces T-detExtreme from conservation, that consequence cannot be used to prove the lower bound here.
 \end{proofnote}
 
-\begin{example}[平凡表示与行列式的相反首现]\label{T-detExtreme}
+\begin{example}[Opposite first occurrences of the trivial and determinant representations]\label{T-detExtreme}
 \uses{T-orthogonalOccurrence,T-persistence}
-对正维非退化实二次空间 $V$ 的全正交群，标准源端分裂下 $W_0=0$ 的振子空间为一维平凡源表示。故 $n(\mathbf 1)=0$，$n(\det)=\dim_{\mathbb R}V$；后者在目标辛空间半维数小于 $\dim_{\mathbb R}V$ 时均不发生，而从该半维数起每一层都发生。
+For the full orthogonal group of a positive-dimensional nondegenerate real quadratic space $V$, use the standard source splitting. At $W_0=0$ the oscillator space is the one-dimensional trivial source representation. Thus $n(\mathbf 1)=0$ and $n(\det)=\dim_{\mathbb R}V$. The determinant does not occur at any target symplectic half-dimension below $\dim_{\mathbb R}V$ and occurs at every level starting at that half-dimension.
 \record{T-detExtreme}{Sun--Zhu, 1204.2969v1, (2)--(3) and Thm. A; zero-dimensional oscillator}{howe.determinantExtreme}
 \evidence{derived}
-\audit{在特殊正交群上限制行列式则成为平凡，不能把此首现值保留。}
+\audit{Restriction to the special orthogonal group makes the determinant trivial, so its first occurrence value above does not persist under this restriction.}
 \end{example}
 \begin{proofnote}{T-detExtreme}{complete}
-目标零辛空间给出零个 Schrödinger 变量，Schwartz 空间为 $\mathbb C$；标准的源群分裂作用为恒等。因此 $n(\mathbf1)=0$。将平凡表示代入实全正交的首现守恒式，得到 $0+n(\det)=\dim_{\mathbb R}V$。按首现定义，此维数以下各半维数的 Hom 均为零；从首现层开始，每加一个辛平面可用保持性，得到其余各层的非零映射。
+For the zero symplectic target there are no Schrödinger variables. The Schwartz space is $\mathbb C$, with identity action under the standard splitting of the source group. Hence $n(\mathbf1)=0$. Applying first occurrence conservation for the full real orthogonal group to the trivial representation gives $0+n(\det)=\dim_{\mathbb R}V$. By definition all Hom spaces at smaller half-dimensions vanish. From the first occurrence onward, adding one symplectic plane at a time and applying persistence gives nonzero maps at all remaining levels.
 \end{proofnote}
 
-\begin{theorem}[II 型的全发生性与自动连续]\label{T-typeII}
+\begin{theorem}[Universal occurrence and automatic continuity in type II]\label{T-typeII}
 \uses{T-smooth,T-graph,T-restrict}
-取 $(GL_r(D),GL_s(D))$，$D=\mathbb R,\mathbb C,\mathbb H$，$r\le s$，群上带从振子表示拉回的覆盖。小端每个 genuine 不可约 Casselman--Wallach 表示都光滑发生。故在两端和配对图上，光滑与代数发生集合分别相等。用 Godement--Jacquet 积分及塔中的持续性得小端全发生，再用两图的唯一性。
+Take $(GL_r(D),GL_s(D))$ with $D=\mathbb R,\mathbb C,\mathbb H$ and $r\le s$, using the covers pulled back from the oscillator representation. Every genuine irreducible Casselman--Wallach representation of the smaller member occurs smoothly. Consequently the smooth and algebraic occurrence sets agree on both sides and on the graph of the pairing. Godement--Jacquet integrals and persistence in the tower give universal occurrence on the smaller side. Uniqueness in both graphs then gives the result.
 \record{T-typeII}{Bao--Sun, Prop. 3.1, p. 462; Godement--Jacquet I.8}{howe.typeIIOccurrence}
 \evidence{source}
-\audit{全发生性针对小端；比较相容极大紧群给出的模型。}
+\audit{Universal occurrence concerns the smaller member. Compare models defined using compatible maximal compact subgroups.}
 \end{theorem}
 \begin{proofnote}{T-typeII}{complete}
-固定 $r\le s$，以 $G=GL_r(D)$ 为源端。解析输入取 Bao--Sun 命题 3.1 证明中引用的 Godement--Jacquet §I.8 及 II 型塔保持性：它们给出对当前振子覆盖、每个 genuine $\pi$ 都有非零的单端连续交织。反过来，在任何代数发生上，源端核的元素在振子空间中按负恒等作用，所以源表示也 genuine。结合连续限制，便有光滑与代数的源端发生集完全相等。
+Fix $r\le s$ and use $G=GL_r(D)$ as the source. The analytic inputs are Godement--Jacquet, Section I.8, cited in the proof of Bao--Sun Proposition 3.1, and persistence in type II towers. For this oscillator cover they give a nonzero one-sided continuous intertwiner for every genuine $\pi$. Conversely, in any algebraic occurrence the nonidentity element of the source kernel acts by minus the identity on the oscillator space, so the source representation is genuine as well. Combining this with restriction of continuous intertwiners gives equality of the smooth and algebraic source occurrence sets.
 
-任取代数配对 $(\pi,\pi')$。因源端光滑发生，由光滑图的投影性质存在 $\pi''$ 使 $(\pi,\pi'')$ 光滑出现。限制后它是代数配对，代数图在 $\pi$ 上唯一，故 $\pi''\simeq\pi'$。这给图的反向包含；正向包含由限制给出。再投影到第二端，得到第二端的发生集相等。此法不要求先验证任一给定代数算子的连续范数估计；代价是必须有全体小端 genuine 表示的光滑非消失。
+Take any algebraic pair $(\pi,\pi')$. Since the source occurs smoothly, the projection property of the smooth graph supplies a partner $\pi''$ for which $(\pi,\pi'')$ occurs smoothly. Restriction makes this an algebraic pair. Uniqueness over $\pi$ in the algebraic graph gives $\pi''\simeq\pi'$. This proves the reverse inclusion of graphs. The forward inclusion follows by restriction. Projection to the second side now gives equality of the occurrence sets there. This method avoids first proving continuous norm estimates for any given algebraic intertwiner. It requires smooth nonvanishing for all genuine representations on the smaller side.
 \end{proofnote}
 
-\begin{theorem}[四元数 I 型已知的等号范围]\label{T-quaternionicRange}
+\begin{theorem}[Known equality range in quaternionic type I]\label{T-quaternionicRange}
 \uses{T-graph,T-smooth,T-restrict,T-parityBound}
-对 $(Sp(p,q),O^*(2n))$ 固定拉回覆盖和振子表示。若 $p+q\le n$，则 $Sp(p,q)$ 的提群上每个 genuine 不可约 Casselman--Wallach 类均光滑发生；从而光滑与代数发生集合在两个端点及配对图上全部相等。用 Sun--Zhu 的阿基米德首现定理保证小端光滑发生，再以图的唯一性确定伙伴。
+For $(Sp(p,q),O^*(2n))$ fix the pullback covers and oscillator representation. If $p+q\le n$, every genuine irreducible Casselman--Wallach class of the cover of $Sp(p,q)$ occurs smoothly. Thus smooth and algebraic occurrence sets agree on both sides and on the graph of the pairing. The Archimedean first occurrence theorem of Sun--Zhu gives smooth occurrence on the smaller side, and uniqueness in the graph determines the partner.
 \record{T-quaternionicRange}{Bao--Sun, Prop. 3.2, p. 462; Sun--Zhu, Conservation relations, Thm. 7.3}{howe.quaternionicCoincidence}
 \evidence{source}
-\audit{$p+q>n$ 超出此命题；其自动连续性需独立比较。}
+\audit{The case $p+q>n$ lies outside this proposition and requires an independent comparison for automatic continuity.}
 \end{theorem}
 \begin{proofnote}{T-quaternionicRange}{complete}
-取 $U$ 为四元数 Hermitian 源空间，$\dim_{\mathbb H}U=p+q$，目标斜 Hermitian 空间的四元数维数为 $n$。在 $p+q\le n$ 时，T-parityBound 所用的 Sun--Zhu 定理 7.3 给出每个核作用相容的源表示的光滑发生。按 Bao--Sun 命题 3.2 对其单端规范和振子拉回覆盖的换算，这一集合在拉回覆盖上正是所有 genuine 不可约 Casselman--Wallach 类。代数出现必有相同的 genuine 核作用，于是由连续限制得到小端两种发生集相等。给定一个代数对，从同一源取一个光滑伙伴，限制后两者均在同一代数图上，故伙伴一致。图相等再给大端发生集相等。当 $p+q>n$ 时，第一步的全发生输入失去维数前提，后面的集合论推理无法代替它。
+Take a quaternionic Hermitian source space $U$ with $\dim_{\mathbb H}U=p+q$ and a target skew-Hermitian space of quaternionic dimension $n$. When $p+q\le n$, Sun--Zhu Theorem 7.3, as used in T-parityBound, gives smooth occurrence of every source representation with compatible kernel action. The conversion between the one-sided normalization and the oscillator pullback covers in Bao--Sun Proposition 3.2 identifies this set on the pullback cover with all genuine irreducible Casselman--Wallach classes. Algebraic occurrence requires the same genuine kernel action. Restriction of continuous intertwiners thus gives equality of the two occurrence sets on the smaller side. For a given algebraic pair, take a smooth partner of the same source. After restriction both pairs lie on the same algebraic graph, so their partners agree. Equality of graphs then gives equality of occurrence sets on the larger side. For $p+q>n$, the universal occurrence input in the first step loses its dimension hypothesis. The subsequent set-theoretic argument cannot replace that input.
 \end{proofnote}
 
-\begin{theorem}[行列式扭转与代数首现]\label{T-orthogonalComparison}
+\begin{theorem}[Determinant twists and algebraic first occurrence]\label{T-orthogonalComparison}
 \uses{T-restrict,T-orthogonalOccurrence,T-harmonics,T-persistence}
-在实正交群首现的同一分裂规范下，用多项式模型的源端非零交织子定义 $n_{\mathrm{alg}}(\pi)$。联合调和给 $n_{\mathrm{alg}}(\det)\ge\dim V$；两模型的张量论证给 $n_{\mathrm{alg}}(\pi)+n_{\mathrm{alg}}(\pi\otimes\det)\ge\dim V$。光滑限制给每一项 $n_{\mathrm{alg}}\le n$，而光滑指标之和为 $\dim V$。故代数指标逐项等于光滑指标。结合塔中持续性即可逐秩判定发生。
+With the same splitting convention as for first occurrence of real orthogonal groups, use nonzero source intertwiners on the polynomial model to define $n_{\mathrm{alg}}(\pi)$. Joint harmonics give $n_{\mathrm{alg}}(\det)\ge\dim V$. A tensor argument with the two models gives $n_{\mathrm{alg}}(\pi)+n_{\mathrm{alg}}(\pi\otimes\det)\ge\dim V$. Restriction from the smooth model gives $n_{\mathrm{alg}}\le n$ for each term, and the sum of the smooth indices is $\dim V$. Thus the algebraic and smooth indices agree term by term. Together with persistence in the tower this decides occurrence at every rank.
 \record{T-orthogonalComparison}{Bao--Sun, Prop. 4.1, Lems. 4.2--4.3, (4.1)--(4.2)}{howe.orthogonalAlgebraicOccurrence}
 \evidence{source}
-\audit{指标按辛空间半维计。在复正交群作为实群的情形，下界为 $\dim_{\mathbb C}V$，须用相应的复正交光滑守恒定理。}
+\audit{The index counts half the symplectic dimension. For a complex orthogonal group regarded as a real group, the lower bound is $\dim_{\mathbb C}V$ and one must use the corresponding smooth conservation theorem for complex orthogonal groups.}
 \end{theorem}
 \begin{proofnote}{T-orthogonalComparison}{complete}
-采用 Bao--Sun 引理 4.2 的显式联合调和输入与引理 4.3 的张量下界，记 $m=\dim_F V$。它们给 $n_{\mathrm{alg}}(\pi)+n_{\mathrm{alg}}(\pi\otimes\det)\ge m$。这里 $F=\mathbb R$，实全正交群的光滑守恒式给 $n(\pi)+n(\pi\otimes\det)=m$。在每个具体层限制交织算子即得 $n_{\mathrm{alg}}(\rho)\le n(\rho)$；对 $\rho=\pi,\pi\otimes\det$ 两次使用。两差均非负且和至多零，只能各自为零。对给定层若存在代数交织，则代数首现不大于该层下标；用相等的光滑首现及光滑保持性得到该层的光滑发生。反向仍由连续限制给出。复正交群须调用 Sun--Zhu 定理 7.1 的复域版本，并将目标辛维数减半后再用同一计算。直接延拓每个代数映射会要求控制其拓扑；此证明用上下界判定发生集，再以图的唯一性认定伙伴。
+Use the explicit joint harmonic input of Bao--Sun Lemma 4.2 and the tensor lower bound of Lemma 4.3. Write $m=\dim_F V$. They give $n_{\mathrm{alg}}(\pi)+n_{\mathrm{alg}}(\pi\otimes\det)\ge m$. Here $F=\mathbb R$ and smooth conservation for the full real orthogonal group gives $n(\pi)+n(\pi\otimes\det)=m$. Restriction of intertwiners at each level yields $n_{\mathrm{alg}}(\rho)\le n(\rho)$. Apply it for $\rho=\pi,\pi\otimes\det$. The two differences are nonnegative with sum at most zero, so both vanish. If an algebraic intertwiner exists at a given level, the algebraic first occurrence is at most that level's index. Equality with smooth first occurrence and smooth persistence then give smooth occurrence at that level. Restriction of continuous intertwiners again gives the converse. For the complex orthogonal group invoke the complex version of Sun--Zhu Theorem 7.1 and halve the target symplectic dimension before applying the same calculation. Direct extension of each algebraic map would require control of its topology. This argument uses upper and lower bounds to decide occurrence sets and uniqueness in the graph to identify the partners.
 \end{proofnote}
 
-\begin{theorem}[酉群两塔间的首现界]\label{T-unitaryTowers}
+\begin{theorem}[Bounds between two towers for unitary groups]\label{T-unitaryTowers}
 \uses{T-restrict,T-persistence,T-smooth,T-cosetConservation}
-设 $G$ 是复 $m$ 维 skew-Hermitian 空间的等距群。固定奇偶 $\delta$ 与覆盖 $G_\delta$，偶时为分裂双覆盖，奇时为行列式的平方根覆盖。对 genuine 不可约 $\pi$ 和 $t\equiv\delta\bmod 2$，记 $n_t$ 为使 $\pi$ 在与 $U(a,b)$ 的配对中光滑发生的最小 $a+b$，其中 $a-b=t$；以代数发生定义 $n'_t$。有两个不同的 $t_1,t_2$ 使 $n_{t_1}+n_{t_2}=2m+2$。任意不同的 $u,v$ 满足 $n'_u+n'_v\ge2m+|u-v|$。因此当 $n'_t\le m$ 时 $n'_t=n_t$；交换两端，以维数较大的空间作源，得到任意酉对的代数与光滑发生集合相等。
+Let $G$ be the isometry group of a skew-Hermitian space of complex dimension $m$. Fix a parity $\delta$ and a cover $G_\delta$, the split double cover for even parity and the square root cover of the determinant for odd parity. For a genuine irreducible $\pi$ and $t\equiv\delta\bmod 2$, let $n_t$ be the least $a+b$ for which $\pi$ occurs smoothly in the pairing with $U(a,b)$ subject to $a-b=t$. Define $n'_t$ by algebraic occurrence. There exist distinct $t_1,t_2$ with $n_{t_1}+n_{t_2}=2m+2$. All distinct $u,v$ satisfy $n'_u+n'_v\ge2m+|u-v|$. Thus $n'_t=n_t$ whenever $n'_t\le m$. By interchanging sides and taking the space of larger dimension as source, one obtains equality of algebraic and smooth occurrence sets for every unitary pair.
 \record{T-unitaryTowers}{Sun--Zhu, Thm. 7.6; Bao--Sun, Lems. 5.2--5.5, Prop. 5.1}{howe.unitaryTowerComparison}
 \evidence{source}
-\audit{两塔等号为存在断言。下界使用非零偶数签差的平凡源表示的代数首现；覆盖上的平凡源须对分裂核取指定符号。}
+\audit{Equality for two towers is an existence assertion. The lower bound uses algebraic first occurrence of the trivial source representation for a nonzero even signature difference. On the cover the trivial source must take the prescribed sign on the split kernel.}
 \end{theorem}
 \begin{proofnote}{T-unitaryTowers}{complete}
-取 Sun--Zhu 定理 7.6 给出的两个签差 $t_1,t_2$，使两光滑指标之和为 $2m+2$；代数下界来自 Bao--Sun 引理 5.3--5.4，其中平凡源表示在非零偶签差塔的首现是额外输入。记代数指标为 $a_t$，光滑指标为 $b_t$。由限制单射，$a_t\le b_t$。两签差同奇偶且不同，所以 $|t_1-t_2|\ge2$。于是
+Take the two signature differences $t_1,t_2$ given by Sun--Zhu Theorem 7.6 for which the smooth indices sum to $2m+2$. The algebraic lower bound comes from Bao--Sun Lemmas 5.3--5.4. They use as an additional input the first occurrence of the trivial source in towers of nonzero even signature difference. Write $a_t$ for the algebraic index and $b_t$ for the smooth index. The restriction injection gives $a_t\le b_t$. Since the two distinct signature differences have the same parity, $|t_1-t_2|\ge2$. Hence
 \[
 2m+2\le a_{t_1}+a_{t_2}\le b_{t_1}+b_{t_2}=2m+2.
 \]
-故在 $t_1,t_2$ 两塔均有 $a=b$。现设 $a_t\le m$ 且 $t$ 有别于这两者。对 $i=1,2$ 分别用同一下界，得 $a_{t_i}\ge2m+2-a_t\ge m+2$，与刚确定的和矛盾。这就证明 $a_t\le m$ 时的相等。对给定酉对取维数较大的一端为源；目标维数至多 $m$。任何代数配对使其源表示在该目标塔的代数首现不超过目标维数，故同层有光滑发生。光滑图中的伙伴限制后属于代数图；代数图在固定源端只有一个伙伴，故两图的这一点相同。交换两端涵盖所有维数。
+Thus $a=b$ on both towers $t_1,t_2$. Suppose now that $a_t\le m$ and that $t$ differs from both indices. Applying the same lower bound for $i=1,2$ separately gives $a_{t_i}\ge2m+2-a_t\ge m+2$, contradicting the sum just determined. This proves equality whenever $a_t\le m$. For a given unitary pair choose the larger-dimensional member as the source. The target dimension is at most $m$. Every algebraic pairing bounds the algebraic first occurrence of its source in that target tower by the target dimension. Consequently the source occurs smoothly at the same level. The partner given by the smooth graph belongs to the algebraic graph after restriction. Uniqueness of the algebraic partner for a fixed source gives the same point on both graphs. Interchanging the sides covers all dimensions.
 \end{proofnote}
 
-\begin{example}[四元数秩二源端的可算代数首现]\label{T-quaternionicPrincipalFirst}
+\begin{example}[An explicit algebraic first occurrence for a quaternionic source of dimension two]\label{T-quaternionicPrincipalFirst}
 \uses{T-graph,T-restrict}
-取 $O^*(4)$ 为源、$Sp(p,q)$ 为目标，固定 Bao 的分裂和加性特征 $\psi(t)=\exp(2\pi i t)$。取其 p.2435 所列的不可约主系列 $P_{\lambda_1,\lambda_2}$，其中 $\lambda_1,\lambda_2\in\mathbb C\setminus\mathbb Z$、$\lambda_1-\lambda_2\in\mathbb Z_{\ge1}$ 且 $\operatorname{Re}(\lambda_1+\lambda_2)\ge0$。固定签差 $d=p-q\ge1$，以四元数维数 $p+q$ 计首现。则这个表示在此塔的代数首现恰为 $d+2$，光滑首现至少为 $d+2$。
+Take $O^*(4)$ as the source and $Sp(p,q)$ as the target. Fix Bao's splitting and additive character $\psi(t)=\exp(2\pi i t)$. Consider the irreducible principal series $P_{\lambda_1,\lambda_2}$ on p. 2435 of that paper with $\lambda_1,\lambda_2\in\mathbb C\setminus\mathbb Z$, $\lambda_1-\lambda_2\in\mathbb Z_{\ge1}$ and $\operatorname{Re}(\lambda_1+\lambda_2)\ge0$. Fix the signature difference $d=p-q\ge1$ and measure first occurrence by quaternionic dimension $p+q$. The algebraic first occurrence of this representation in this tower is exactly $d+2$ and the smooth first occurrence is at least $d+2$.
 \record{T-quaternionicPrincipalFirst}{Yixin Bao, JFA 271 (2016), pp.2423,2435,2452, Thm.6.14(1)--(2)}{howe.quaternionicPrincipalFirst}
 \evidence{derived}
-\audit{范围限原文主系列与实际的 Fock 商。首层 $p+q=d+2>2$，已在 Bao--Sun 命题 3.2 的范围之外。}
+\audit{The statement concerns the principal series of that paper and actual Fock quotients. The first occurrence level $p+q=d+2>2$ is already outside the range of Bao--Sun Proposition 3.2.}
 \end{example}
 \begin{proofnote}{T-quaternionicPrincipalFirst}{complete}
-按塔次序目标先为 $(p,q)=(d,0)$，再为 $(d+1,1)$。Bao 定理 6.14(1) 给第一层代数提升为零；(2) 给第二层的 Langlands 数据
-$\pi(1,(p-1,p-2,\ldots,1),\Psi_1,\lambda_1-\lambda_2,\lambda_1+\lambda_2)$，
-其中 $\Psi_1$ 取该文选择，故确有不可约代数商。两层之间没有其他同塔目标，从而得到代数首现。T-restrict 把存在的连续交织子送到非零代数交织，所以第一层也不可能有光滑发生。签差 $d=1$ 时，第二层的连续交织已由 \ref{T-baoNeighborSmooth} 另证；对所有签差的独立证明见 \ref{T-baoNullRayFirst}。
+The first two targets in the tower are $(p,q)=(d,0)$ and $(d+1,1)$ in that order. Bao Theorem 6.14(1) gives zero algebraic lift at the first level. Part (2) gives the Langlands data at the second level,
+$\pi(1,(p-1,p-2,\ldots,1),\Psi_1,\lambda_1-\lambda_2,\lambda_1+\lambda_2)$,
+with $\Psi_1$ as chosen in that paper, so there is an irreducible algebraic quotient. No other target in this tower intervenes between these levels. This determines the algebraic first occurrence. T-restrict sends every nonzero continuous intertwiner to a nonzero algebraic one, so smooth occurrence at the first level is impossible as well. For signature difference $d=1$, \ref{T-baoNeighborSmooth} proves the existence of a continuous intertwiner at the second level separately. See \ref{T-baoNullRayFirst} for an independent proof covering all the indicated signature differences.
 \end{proofnote}
 
-\begin{theorem}[自动连续的适用边界]\label{T-auto}
+\begin{theorem}[Scope of automatic continuity]\label{T-auto}
 \uses{T-orthogonalComparison,T-unitaryTowers,T-typeII}
-若实约化对偶对无四元数 I 型不可约因子，代数与光滑 theta 对应的发生集合相同。结合图性质即可从紧有限商判定光滑伙伴。
+If a real reductive dual pair has no irreducible quaternionic type I factor, its algebraic and smooth theta correspondences have the same occurrence sets. Together with the graph property this determines the smooth partner from the compact-finite quotient.
 \record{T-auto}{Bao--Sun, Coincidence of algebraic and smooth theta correspondences}{howe.auto}
 \evidence{source}
-\audit{四元数 I 型的部分范围由该文 Prop. 3.2 另给；剩余范围需要独立来源。}
+\audit{Proposition 3.2 of the paper separately covers part of quaternionic type I. The remaining range requires an independent source.}
 \end{theorem}
 \begin{proofnote}{T-auto}{reference}
-Bao--Sun 将实约化对偶对分解为不可约因子；无四元数 I 型因子时，所需的不可约类型为实或复正交--辛、酉--酉及 II 型。在正交端，定理 7.1 的守恒和与代数下界相夹给首现相等；在酉端使用 7.6 与代数间距下界；II 型则直接使用小端全发生性。这三个输入各自给出发生图的等号（Bao--Sun 命题 4.1、5.1、3.1）。一般积的断言调用该文定理 1.3，须使用相容的振子张量分解及共用覆盖核的字符。这个论证绕过逐个代数算子的连续性估计，依赖各型的非消失或首现定理；其结论是发生集合相等。
+Bao--Sun decompose real reductive dual pairs into irreducible factors. In the absence of quaternionic type I factors the required irreducible cases are real or complex orthogonal--symplectic, unitary--unitary and type II. On the orthogonal side the conservation sum in Theorem 7.1 and the algebraic lower bound force equality of first occurrences. On the unitary side use Theorem 7.6 and the algebraic lower bound involving the distance between towers. In type II use universal occurrence on the smaller side directly. These inputs give equality of the occurrence graphs in Bao--Sun Propositions 4.1, 5.1 and 3.1, respectively. The assertion for general products invokes Theorem 1.3 of that paper, using a compatible tensor decomposition of the oscillator representation and the character of the common covering kernel. This argument avoids continuity estimates for individual algebraic operators. It relies on nonvanishing or first occurrence theorems for the different types and concludes equality of occurrence sets.
 \end{proofnote}
 
 \section{Occurrence on the compact side}\label{sec:T-compactOccurrence}
 
-\begin{lemma}[紧端的连续发生判据]\label{T-compactOccurrence}
+\begin{lemma}[A criterion for continuous occurrence on the compact side]\label{T-compactOccurrence}
 \uses{T-oscillator,T-restrict}
-若对偶对的一端紧，记其全逆像为 $C$。对 $C$ 的不可约表示 $\tau$，从多项式模 $\mathcal P$ 到 $\tau$ 有非零 $(\mathfrak c,C)$ 映射当且仅当从光滑振子空间 $S$ 到 $\tau$ 有连续非零 $C$ 映射。
+Suppose one member of the dual pair is compact and let $C$ be its full inverse image. For an irreducible representation $\tau$ of $C$, there is a nonzero $(\mathfrak c,C)$-map from the polynomial module $\mathcal P$ to $\tau$ if and only if there is a nonzero continuous $C$-map from the smooth oscillator space $S$ to $\tau$.
 \record{T-compactOccurrence}{Unitary Fock realization and compact-type projection}{howe.compactOccurrence}
 \evidence{derived}
-\audit{有限覆盖保持紧性。判据允许选另一张映射实现同一紧型。}
+\audit{A finite cover of a compact group remains compact. The criterion allows a different map realizing the same compact type.}
 \end{lemma}
 \begin{proofnote}{T-compactOccurrence}{complete}
-取两端极大紧群保持的正复结构，$C$ 保持各有界次数空间。给定非零代数映射，在某个有界次数空间上的像已是不可约的 $\tau$。由有限维完全可约性可在该空间取 $E\simeq\tau$。在 Fock Hilbert 空间向 $E$ 正交投影，有界且与 $C$ 交换。光滑拓扑强于 Hilbert 拓扑，故将投影限制于 $S$ 并复合 $E\simeq\tau$ 得连续映射，在 $E\subset S$ 上满射。反向由 $\mathcal P$ 在 $S$ 中稠密。
+Choose a positive complex structure preserved by both maximal compact subgroups. Then $C$ preserves each space of polynomials of bounded degree. A nonzero algebraic map already has image equal to the irreducible representation $\tau$ on some such space. Finite-dimensional complete reducibility gives a subspace $E\simeq\tau$ in it. Orthogonal projection onto $E$ in the Fock Hilbert space is bounded and commutes with $C$. Since the smooth topology is stronger than the Hilbert topology, restricting the projection to $S$ and composing with $E\simeq\tau$ gives a continuous map that is surjective on $E\subset S$. The converse follows from density of $\mathcal P$ in $S$.
 \end{proofnote}
 
-\begin{proposition}[一端紧时两张 Howe 图相等]\label{T-compactGraph}
+\begin{proposition}[Equality of the two Howe graphs when one member is compact]\label{T-compactGraph}
 \uses{T-compactOccurrence,T-graph,T-smooth,T-restrict}
-在紧端判据的假设下，光滑与代数配对图相等，两端单端发生集也分别相等。以取紧有限向量识别不可约 Casselman--Wallach 类。四元数对 $(Sp(p,q),O^*(2n))$ 在 $pq=0$ 或 $n=1$ 时均有此性质，无须 $p+q\le n$。
+Under the hypotheses of the compact member criterion the smooth and algebraic pairing graphs agree, as do the one-sided occurrence sets on each side. Identify irreducible Casselman--Wallach classes by passing to compact-finite vectors. The quaternionic pair $(Sp(p,q),O^*(2n))$ has this property when $pq=0$ or $n=1$, without the condition $p+q\le n$.
 \record{T-compactGraph}{Deduction from both Howe graph theorems and compact-side projection}{howe.compactPairGraph}
 \evidence{derived}
-\audit{给定参数在特定塔的首次代数发生层仍要计算。}
+\audit{The first level of algebraic occurrence of a given parameter in a specified tower still requires calculation.}
 \end{proposition}
 \begin{proofnote}{T-compactGraph}{complete}
-光滑图限制入代数图。对任意代数配对 $(\tau,\rho')$，把紧端写在前面。紧端判据表明 $\tau$ 光滑发生。光滑图向单端发生集满射，所以 $\tau$ 有光滑伙伴；其紧有限模必是 $\rho'$，因为代数图在 $\tau$ 上只有一个伙伴。Casselman--Wallach 等价确定该整体化。再取两个投影即得两端的等号。四元数 Hermitian 型定号时等距群紧，而 $O^*(2)$ 是斜 Hermitian 线上保型的单位复数圆，亦紧。
+Restriction sends the smooth graph into the algebraic graph. Take any algebraic pair $(\tau,\rho')$ with the compact member listed first. The compact member criterion gives smooth occurrence of $\tau$. The smooth graph projects onto the one-sided occurrence set, so $\tau$ has a smooth partner. The compact-finite module of that partner must be $\rho'$ by uniqueness of the partner of $\tau$ in the algebraic graph. The Casselman--Wallach equivalence determines its globalization. Taking both projections gives the two one-sided equalities. A definite quaternionic Hermitian form has compact isometry group. The group $O^*(2)$ is the circle of unit complex numbers preserving the form on a skew-Hermitian line and is also compact.
 \end{proofnote}
 
-\begin{example}[已发生的紧型上仍有不连续的单端商映射]\label{T-oneSidedFunctional}
+\begin{example}[A discontinuous one-sided quotient map for a compact type that occurs smoothly]\label{T-oneSidedFunctional}
 \uses{T-compactOccurrence,T-compactGraph,T-oscillator}
-取 $(Sp(1,1),O^*(2))$，以 $C$ 记圆群端的全逆像。令 $\tau$ 为真空线的 genuine 字符。$\mathcal P$ 有到 $\tau$ 的 $(\mathfrak c,C)$ 映射无法连续延拓至 $S$；同时 $S$ 到该字符有连续商。
+Take $(Sp(1,1),O^*(2))$ and write $C$ for the full inverse image of the circle member. Let $\tau$ be the genuine character of the vacuum line. There exists a $(\mathfrak c,C)$-map from $\mathcal P$ to $\tau$ admitting no continuous extension to $S$, even though $S$ has a continuous quotient with that character.
 \record{T-oneSidedFunctional}{Direct calculation in the polarized quaternionic space of signature (1,1)}{howe.oneSidedDiscontinuousMap}
 \evidence{derived}
-\audit{此映射只对紧端等变。配对图研究两个端点同时等变的简单商。}
+\audit{This map is equivariant only for the compact member. The pairing graph concerns simple quotients equivariant for both members at once.}
 \end{example}
 \begin{proofnote}{T-oneSidedFunctional}{complete}
-写实辛空间为 $\mathbb H^2$，辛型取 $\overline{x}_1y_1-\overline{x}_2y_2$ 的 $i$ 分量。圆群对两坐标同时右乘 $e^{i\theta}$，正复结构在两坐标上分别右乘 $i$ 和 $-i$。因此多项式坐标中有权互为相反数的线性坐标 $z,w$，真空贡献整体字符 $\tau$。单项式 $(zw)^r$ 乘真空给出线性无关的 $\tau$ 型向量 $m_r$，$r\ge1$。为 $S$ 取定义拓扑的可数半范数 $p_j$，令 $v_r=m_r/[r(1+\max_{j\le r}p_j(m_r))]$。每个固定半范数上 $v_r\to0$。把它们延为 $\mathcal P$ 的 $\tau$ 等型空间的代数基，令每个 $v_r$ 送到同一非零真空向量，其他基向量及其他 $C$ 型全送零。所得等变映射若有连续延拓，这些相等的非零像应趋零，矛盾。向真空线正交投影则给出连续商。
+Write the real symplectic space as $\mathbb H^2$ and take the symplectic form to be the $i$-component of $\overline{x}_1y_1-\overline{x}_2y_2$. The circle acts by simultaneous right multiplication by $e^{i\theta}$ on both coordinates. The positive complex structure acts by right multiplication by $i$ and $-i$ on the two coordinates, respectively. Thus the polynomial model has linear coordinates $z,w$ of opposite weights, with the vacuum contributing the common character $\tau$. Multiplying the vacuum by the monomials $(zw)^r$ gives linearly independent vectors $m_r$ of type $\tau$ for $r\ge1$. Choose a countable family of seminorms $p_j$ defining the topology of $S$ and put $v_r=m_r/[r(1+\max_{j\le r}p_j(m_r))]$. For each fixed seminorm we have $v_r\to0$. Extend these vectors to an algebraic basis of the $\tau$-isotypic space of $\mathcal P$. Send every $v_r$ to the same nonzero vacuum vector and all remaining basis vectors and other $C$-types to zero. A continuous extension of this equivariant map would force the identical nonzero images to converge to zero, a contradiction. Orthogonal projection onto the vacuum line gives a continuous quotient.
 \end{proofnote}

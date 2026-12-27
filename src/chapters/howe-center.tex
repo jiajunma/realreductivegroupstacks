@@ -1,0 +1,478 @@
+\chapter{The invariant center and infinitesimal character transfer}
+
+The first question about a putative pair of representations is
+often whether their infinitesimal characters are compatible. This
+chapter computes the necessary relation from the oscillator. It
+also explains why the calculation can be used on a full lift
+before knowing that the lift is irreducible.
+
+\section{The ring map and its coordinates}\label{sec:Tic-images}
+
+\begin{lemma}[Characters of the common operator algebra]\label{Tic-images}
+\uses{Tpf-center,Tpf-admissibility,H-center,H-hciso}
+Let $\mathbf G,\mathbf G'$ be the full complex dual pair of
+the tensor construction and put
+\[
+ Z_{\mathbf G}=U(\mathfrak g)^{\mathbf G},\qquad
+ Z_{\mathbf G'}=U(\mathfrak g')^{\mathbf G'},\qquad
+                  D=d\omega(Z_{\mathbf G})=d\omega(Z_{\mathbf G'}).
+\]
+For a nonzero paired quotient with characters $\chi,\chi'$ on
+these two invariant centers, both characters descend to one and
+the same character of $D$. In particular either character
+determines the other on the occurrence graph.
+\record{Tic-images}{Przebinda, Colloq. Math. 70 (1996), Theorems 1.4, 1.8 and diagram (1.7), pp.95--96. Tpf-center}{howeCenter.images}
+\evidence{derived}
+\audit{Read (1.6) as $\ker(d\omega|_{Z_{\mathbf G}})\subseteq\ker\chi$. Equality for one label would generally contradict the smaller-rank injectivity theorem.}
+\end{lemma}
+\begin{proofnote}{Tic-images}{complete}
+For $z,z'$ with common image, compose the oscillator operators
+with the nonzero quotient map. The resulting two multiples of
+that map have coefficients $\chi(z),\chi'(z')$, so these agree.
+Taking the second element zero gives the kernel inclusion.
+Surjectivity onto $D$ gives the unique descent and equality
+of the two descents. In particular the argument is valid for
+a single paired quotient without assuming faithfulness of its
+central character.
+
+For a concrete strict inclusion take the complex tensor block
+$GL_1,GL_1$. The degree operator on one polynomial variable
+plus $1/2$ has infinitely many distinct eigenvalues, so the
+one-variable polynomial center acts faithfully. At a fixed
+eigenvalue the ideal of the corresponding character contains
+the degree generator minus its eigenvalue. This is nonzero.
+\end{proofnote}
+
+\begin{definition}[Cartan conventions for the full pair]\label{Tic-coordinate}
+\uses{Tic-images,H-hciso,Tmod-real}
+Use Harish-Chandra parameters with the half sum added to a
+highest weight. In the complex general linear block of dimensions
+$m,n$ use coordinates in which the creation space in the compact
+test pair is the tensor of the two defining spaces. For an
+inverse right action convert that factor by the differential of
+$g\mapsto g^{-t}$. It negates the corresponding Cartan coordinates,
+up to permutations. For an orthogonal space of dimension $m$
+put $a=\lfloor m/2\rfloor$ and for a symplectic space of dimension
+$2n$ use $n$ coordinates. On the invariant center use permutations
+in type $A$ and arbitrary signed permutations for both members
+of an orthogonal--symplectic complex block. For a complex pair
+regarded as real, use two blocks with the corresponding embeddings
+matched on both sides.
+\record{Tic-coordinate}{Przebinda (1996), Definition (0.4), equations (1.16)--(1.20) and Appendix (A.4)--(A.6)}{howeCenter.coordinates}
+\evidence{derived}
+\audit{In even orthogonal type a single sign change is supplied by the full orthogonal group. The Pfaffian changes sign. This center can be smaller than the center invariant under the actual real group.}
+\end{definition}
+
+\begin{theorem}[Przebinda's map for one classical block]\label{Tic-map}
+\uses{Tic-images,Tic-coordinate,Tpf-fockBlocks,Tpf-center,Tmod-vacuum,Tsi-harmonicTypes,H-pbwCharacter,H-hciso}
+Put the member of smaller or equal complex rank first. Its
+invariant center embeds into the oscillator algebra. The homomorphism
+from the second invariant center onto the first obtained by
+matching operators is pullback along the following map of
+parameters. Keep the initial coordinates and append the indicated
+list in order, up to the full Weyl action:
+\[
+\begin{array}{c|c|c}
+ \mathbf G\to\mathbf G'&\text{indices}&\text{entry at }j\\ \hline
+ GL_m\to GL_n&m<j\le n &(m+n+1)/2-j\\
+ Sp_{2n}\to O_m&n<j\le a&m/2-j\\
+ O_m\to Sp_{2n}&a<j\le n&n+1+a-m/2-j
+\end{array}
+\]
+For several complex blocks with the same rank direction use the
+product map. The character statement uses a quotient label on
+the first side.
+\record{Tic-map}{Przebinda, Theorems 1.10, 1.13, 1.19 and Lemma A.7, pp.96--100. Full calculation of the shifts from a dense compact test family}{howeCenter.transfer}
+\evidence{derived}
+\audit{The paper writes $Sp(n,\mathbb C)$ for symplectic rank $n$. The first row uses the tensor convention, including the vacuum shifts on both factors. Provided ranks are ordered, the appended list can be empty.}
+\end{theorem}
+\begin{proofnote}{Tic-map}{complete}
+All the operators are algebraic in the complex symplectic
+tensor space. A complex symplectic change of coordinates induces
+an automorphism of the Weyl algebra preserving the infinitesimal
+action by symmetrized quadratics. Consequently a polynomial
+identity among these operators can be tested in any realization
+of the same full complex pair. For the general linear row use
+two compact unitary members, and for the other two rows use
+compact $O(m)$ with $Sp(2n,\mathbb R)$. For a product of
+complex blocks take an orthogonal direct sum of the test spaces,
+with tensor product of the Weyl algebras.
+
+For the first row take any partition $\lambda$ with at most
+$m$ rows. The Cauchy decomposition of the symmetric algebra
+gives highest weights $\lambda$ in each general linear factor,
+padding by zeros. Equivalently products of matching initial
+minors give these vectors, with the $j$-minor taken
+$\lambda_j-\lambda_{j+1}$ times. The vacuum adds $n/2$ on
+the first factor and $m/2$ on the second by
+\ref{Tmod-vacuum}. The two parameters start with
+$\lambda_j+(m+n+1)/2-j$, and the second continues with the
+first displayed tail.
+
+For the other rows take $\lambda$ with at most $\min(a,n)$
+parts. Its first two column lengths sum to at most $2a\le m$.
+The traceless tensors of \ref{Tsi-harmonicTypes} in the
+orthogonal slots of the Cauchy summand are nonzero. They give
+an orthogonal highest weight $\lambda$ up to the full signed
+action and a $GL_n$ highest weight $\lambda$ in the compact
+symplectic picture. Every pairwise orthogonal contraction
+annihilates them, so the lowering differential operators do too.
+Take the positive roots on the symplectic side to be $e_i-e_j$
+for $i<j$ and $-e_i-e_j$ for $i\le j$. A compact highest vector
+therefore is highest for this system. The compact half sum
+$(n+1-2j)/2$ plus the noncompact contribution $-(n+1)/2$
+equals $-j$. Together with the vacuum this gives
+$\lambda_j+m/2-j$ on the symplectic side. The orthogonal
+half sum is $m/2-j$ and its vacuum has zero differential.
+The common initial coordinates agree. The orthogonal tail
+is as stated, and the symplectic tail $m/2-j$ becomes the
+last row after reversing the tail and changing all its signs.
+For even orthogonal middle height the two possible final signs
+give the same invariant character.
+
+For either smaller rank $b$, the partitions used here are
+Zariski dense in the $b$ coordinates before quotient. Indeed
+their successive differences range independently over
+$\mathbb Z_{\ge0}$, and induction on variables proves density
+of this grid. Translation by a fixed vector preserves density.
+A central operator vanishing in the Weyl algebra therefore has
+zero Harish-Chandra polynomial on the smaller side, proving
+injectivity. Match any operator on the larger side by
+\ref{Tpf-center}. Its smaller preimage is now unique and the
+two polynomials agree after the asserted substitution by the
+same test on the dense grid. Multiplication of the Weyl
+operators gives a homomorphism. It is onto since both images
+are $D$.
+\end{proofnote}
+
+\begin{lemma}[Moving the center across coinvariants]\label{Tic-balance}
+\uses{Tic-map,Tmod-coinvariants,Tfun-dense,H-contragredient}
+Suppose $d\omega(z)=d\omega(z')$ for a target invariant
+central element $z$ and a source element $z'$. In the
+tensor-input convention the action of $z$ on a full lift is
+induced by $S(z')$ on the input, where $S$ is the principal
+antiautomorphism, $S(X)=-X$. If the input has an exact
+character the target has the character obtained by transferring
+the contragredient parameter. A generalized character killed
+by the $k$-th power of its maximal ideal gives the corresponding
+power bound on the transferred side whenever target elements
+admit these matches.
+\record{Tic-balance}{Adapted from unipotentrepn, induction_step, lem:ten\_balance and lem:ten\_scalar. Przebinda (1.11)}{howeCenter.balance}
+\evidence{derived}
+\audit{The principal antiautomorphism fixes the full orthogonal and symplectic invariant centers. In the general linear case it negates the parameter, independently of the inverse right action in Tic-coordinate.}
+\end{lemma}
+\begin{proofnote}{Tic-balance}{complete}
+In the algebraic quotient
+$[d\omega(X)f\otimes v]=-[f\otimes Xv]$ for a source
+direction. Induct on a product, starting with the leftmost
+operator, to reverse the order and obtain $S$. A matched
+target operator can be replaced by its source expression before
+moving it. This proves the statement on the algebraic full
+lift and its quotients. In the separated smooth case the
+compact-finite vectors are such a quotient by \ref{Tfun-dense}.
+Derived operators are continuous on a smooth Fréchet representation
+and the compact-finite subspace is dense, giving the identity
+of scalar actions on the whole space. Equivalently one may
+apply the differentiated balancing relation on pure smooth
+tensors and use their density.
+
+Under the Harish-Chandra isomorphism $S$ negates the parameter
+up to the Weyl action. Indeed apply the identity on the
+finite-dimensional representations and their duals, whose
+highest weights are $\lambda$ and $-w_0\lambda$, using
+$w_0\rho=-\rho$. Their shifted dominant lattice is Zariski
+dense. Negation belongs to the full signed group. Finally
+a product of $k$ elements vanishing at the transferred character
+moves to a product of $k$ elements vanishing at the source
+character, proving the generalized assertion.
+\end{proofnote}
+
+\section{The neutral element and the last possible support}\label{sec:Tic-neutral}
+
+\begin{definition}[Parameters on the six towers]\label{Tic-neutral}
+\uses{Tic-coordinate,Tdes-signature,H-hciso}
+Let $s$ be one of the six signatures of \ref{Tdes-signature}.
+Use a dual partition $X$ of the size below, belonging to the stated
+full complex dual group. In the last column insist on the indicated
+parity for every nonzero part when saying that $X$ has good parity.
+\[
+\begin{array}{c|c|c|c}
+\star &\check G & |X| &\text{good parity}\\ \hline
+B & Sp_{N-1}&N-1&\text{even}\\
+\widetilde C & Sp_N&N&\text{even}\\
+D,D^* & O_N&N&\text{odd}\\
+C,C^* & O_{N+1}&N+1&\text{odd}
+\end{array}
+\]
+Let $\chi_X$ be the character of $Z_{\mathbf G}$ corresponding to
+half the neutral element of an $\mathfrak{sl}_2$-triple of
+partition $X$. Use half the trace pairing on the defining
+representation to identify Cartan and dual Cartan in the
+metaplectic row. The full even orthogonal action forgets the
+choice between the two connected labels over a very even partition.
+\record{Tic-neutral}{BMSZ, JAMS, Table 2.1, (2.1)--(2.3), pp.4--6. BMSZ, Metaplectic Barbasch--Vogan duality, IMRN (2023), (6)--(7)}{howeCenter.neutral}
+\evidence{source}
+\audit{The dual in the metaplectic row is specific to this problem. The variable $N$ is the dimension of the defining space on the original side.}
+\end{definition}
+
+\begin{lemma}[One new row]\label{Tic-row}
+\uses{Tic-neutral,Tic-balance,Tic-map,Tdes-signature}
+Suppose $X=(x,X')$ with $x>0$ and $X'$ a dual partition for
+the partner $s'$. In tensor convention an input with exact
+invariant character $\chi_{X'}$ gives invariant character $\chi_X$
+on both full lifts and their quotients. This includes any
+quadratic twists on either side.
+\record{Tic-row}{Adapted from unipotentrepn, induction_step, lem:ten_neutral, lem:ten_prz, lem:ten_twist, thm:ten_10_7. BMSZ, JAMS, Lemma 10.7}{howeCenter.oneRow}
+\evidence{derived}
+\audit{The initial parameters need not be regular. Pairing zero weights is essential when two odd rows contribute the same doubled coordinate zero.}
+\end{lemma}
+\begin{proofnote}{Tic-row}{complete}
+In the standard module of an $\mathfrak{sl}_2$-triple the
+summand of dimension $x$ has weights $x-1,x-3,\ldots,1-x$.
+In the defining representation of the classical group, the
+Cartan coordinates give opposite pairs, with an extra unpaired
+zero in odd dimension. In the metaplectic case the paired
+diagonal entries contribute twice their product to the trace,
+canceling the factor $1/2$ in the identification of Cartans.
+Thus the doubled parameter has the positive weights from all
+rows and enough zeros to reach $\lfloor |X|/2\rfloor$.
+Put $m=|s'|$, $n=|s|$, $b=\lfloor m/2\rfloor$,
+$k=\lfloor n/2\rfloor-b$. The table gives
+$k=\lfloor(x+|X'|)/2\rfloor-\lfloor |X'|/2\rfloor\ge0$.
+In \ref{Tic-map} the doubled entry at $j=b+1+i$, $0\le i<k$, is
+\[
+\begin{cases}
+ n-2(b+1+i),&\text{orthogonal target},\\
+ n-m-2i,&\text{symplectic target}.
+\end{cases}
+\]
+For an orthogonal target $m$ is even and $x=n-m-1$.
+For a symplectic target $x=n-m+1$. Thus in each case
+the entries are $x-1-2i$. The extra entry when $x$ and
+$|X'|$ are odd is exactly the new paired zero. Now use
+\ref{Tic-balance}. The differential of a quadratic character
+is zero, since its restriction to each one-parameter subgroup
+is trivial by halving the argument. This proves the assertion
+including the twists.
+\end{proofnote}
+
+\begin{lemma}[Maximal ideals above the invariant character]\label{Tic-maximal}
+\uses{Tic-coordinate,Tic-neutral,H-hciso}
+For a complex reductive Lie algebra with full group $\mathbf G$
+as above write $Z=Z(U(\mathfrak g))$, $\Gamma=\pi_0(\mathbf G)$
+and $Z_{\mathbf G}=Z^\Gamma$. Given a character $\chi$ of
+$Z_{\mathbf G}$, write $J_\lambda$ for the unique maximal
+two-sided ideal of $U(\mathfrak g)$ above a character $\lambda$
+of $Z$ extending $\chi$. The unique largest proper
+$\mathbf G$-stable ideal containing $\ker\chi$ is
+\[
+          I_\chi=\bigcap_{\lambda|_{Z_{\mathbf G}}=\chi}J_\lambda.
+\]
+For $\chi_X$ of good parity in \ref{Tic-neutral} there is just one
+distinct $J_\lambda$ in the intersection.
+\record{Tic-maximal}{Duflo's uniqueness theorem as stated in BMSZ, JAMS p.5 and BMSZ, IMRN p.17827. Finite-component argument and zero-coordinate test}{howeCenter.maximal}
+\evidence{source}
+\audit{The external input is existence and uniqueness at a full central character. A character of the invariant center alone need not give a single full central character.}
+\end{lemma}
+\begin{proofnote}{Tic-maximal}{reference}
+The finite group quotient has as fibres on complex points
+exactly the finite orbits. Indeed $Z$ is integral over
+$Z^\Gamma$ by the product of the conjugate linear factors,
+and disjoint finite orbits are separated by first prescribing
+values on their union and then averaging. The extensions
+therefore form a nonempty orbit. All two-sided ideals are
+stable under the connected adjoint action by integration of
+the adjoint action on finite PBW pieces. Duflo's theorem
+implies that the maximal ideals in the intersection are
+permuted transitively. Their intersection is proper, stable
+and contains the prescribed kernel.
+
+Let $L$ be any proper stable ideal containing $\ker\chi$.
+There exists a simple module over $U/L$. On it the center acts
+by scalars. Indeed the module is cyclic of at most countable
+complex dimension. A nonscalar endomorphism in its commuting
+division algebra would be transcendental over $\mathbb C$ and
+its resolvents at distinct complex numbers, applied to a cyclic
+vector, would be linearly independent by clearing denominators.
+This is impossible. The character obtained is an extension
+$\lambda$, so $L$ is contained in $J_\lambda$ by maximal
+extension and uniqueness. Stability gives containment in every
+translate. Finally, only the nontrivial even orthogonal row can
+have multiple extensions here. For a nonempty good-parity
+partition of even size all rows are odd and at least two occur.
+A zero coordinate then lets one correct the parity of any sign
+change. The full signed orbit is a single even signed orbit.
+In rank zero the assertion is immediate.
+\end{proofnote}
+
+\begin{lemma}[Strict growth drop in an enveloping algebra]\label{Tic-drop}
+\uses{H-pbwCharacter,A-variety}
+Let $P\subsetneq J$ be proper two-sided ideals in
+$U=U(\mathfrak g)$ for a finite-dimensional complex Lie algebra,
+with $P$ prime. For the PBW filtration one has
+\[
+ \dim\mathcal V(\operatorname{gr} J)
+                  <\dim\mathcal V(\operatorname{gr} P).
+\]
+\record{Tic-drop}{Direct proof of the dimension step used in Borho--Kraft, Korollar 3.6. Compare MIT 18.706, Lecture 21, Theorem 21.11 on essential right ideals}{howeCenter.drop}
+\evidence{derived}
+\audit{The regular multiplier is constructed in the filtered ring. Its leading symbol need not be regular in the associated graded ring.}
+\end{lemma}
+\begin{proofnote}{Tic-drop}{complete}
+Put $R=U/P$, a right Noetherian prime ring by PBW, and
+$L=J/P$. Every nonzero right ideal $D$ meets $L$ nontrivially
+since $DL\subset D\cap L$ and $DL=0$ would imply
+$(RD)L=0$. We construct $a\in L$ such that left multiplication
+by $a$ is injective.
+
+In any nonzero right ideal $D_0$ select a nonzero $x$ with
+maximal right annihilator among its nonzero elements.
+Primeness supplies $t$ with $xtx\ne0$. Then
+$\operatorname{ann}_r(xtx)=\operatorname{ann}_r(x)$ by
+maximality, so $y=xt\in D_0$ satisfies
+$\operatorname{ann}_r(y^2)=\operatorname{ann}_r(y)$.
+In particular $yR\cap\operatorname{ann}_r(y)=0$.
+Start with $D=R$ and take such a $y$ in $D_0=D\cap L$.
+Replace $D$ by $D\cap\operatorname{ann}_r(y)$ and repeat
+as long as $D\ne0$. The new principal right ideal is independent
+of all its successors, which lie in its generator's right
+annihilator. Thus their sum is direct and Noetherianity forces
+termination. The sum $a$ of the generators belongs to $L$
+and has zero right annihilator by directness.
+
+Take $a\in F_kR$ and $h(n)=\dim F_nR$. Injectivity now gives
+$\dim F_n(R/L)\le h(n)-h(n-k)$ for $n\ge k$. By the Hilbert
+polynomial theorem applied to the standard graded quotient of
+the symmetric algebra, $h(n)$ eventually equals a polynomial
+of degree $\dim\mathcal V(\operatorname{gr}P)$. The difference
+has strictly lower degree, and in degree zero it would vanish,
+contradicting $R/L\ne0$. Applying the same polynomial theorem
+to $R/L$ proves the strict inequality.
+\end{proofnote}
+
+\begin{theorem}[The orbit input for a special character]\label{Tic-orbit}
+\uses{Tic-neutral,Tic-maximal,A-annihilator}
+For a dual partition $X$ in \ref{Tic-neutral} let $O=d^\star_{\rm BV}(X)$
+denote the corresponding Barbasch--Vogan dual orbit, with
+metaplectic duality used for $\widetilde C$. Then
+\[
+          \mathcal V(\operatorname{gr} I_{\chi_X})=\overline O .
+\]
+In particular every $J_\lambda$ in \ref{Tic-maximal} for $\chi_X$
+has associated variety of dimension $\dim O$.
+\record{Tic-orbit}{BMSZ, JAMS, Lemma 4.6. Barbasch--Vogan (1985), Corollary A3. BMSZ, IMRN (2023), Theorem B}{howeCenter.orbit}
+\evidence{source}
+\audit{The identification of the primitive orbit is an external representation-theoretic input. The explicit good-parity column rule will be used below.}
+\end{theorem}
+\begin{proofnote}{Tic-orbit}{reference}
+For the ordinary root data use the primitive ideal theorem
+of Barbasch--Vogan at the half-neutral parameter. In type
+$\widetilde C$ the defining dual group changes and the required
+identification is Theorem B of the metaplectic duality paper,
+with the half trace normalization of \ref{Tic-neutral}. The
+full-group reading takes the union over the extensions. Indeed,
+for an intersection of finitely many ideals, sandwich it between
+their product and each ideal. PBW gives inclusion of the product
+of their graded ideals in the graded intersection ideal. Taking
+zero sets gives precisely the union. All the ideals are conjugate,
+so the dimension of each term is the dimension of the union.
+\end{proofnote}
+
+\begin{theorem}[Detection of all nonzero subquotients]\label{Tic-detect}
+\uses{Tic-maximal,Tic-drop,Tic-orbit,Tcy-annihilator,Tcy-compare,Tdes-fibre,A-annihilator,H-length}
+More generally take any invariant character $\chi$ for which
+$\mathcal V(\operatorname{gr} I_\chi)=\overline O$ for a single
+full complex orbit. For an $O$-bounded finite-length
+Harish-Chandra module $M$ with this exact invariant character,
+every nonzero subquotient $L$ has
+$\operatorname{AC}_O(L)^{\rm weak}\ne0$. A simple $M$ is
+annihilated by $I_\chi$. If $\chi$ has just one extension, its
+annihilator is exactly $I_\chi$ for a simple $M$.
+These assertions hold as well on the corresponding smooth
+globalizations. In particular they apply to the special characters
+of \ref{Tic-orbit}.
+\record{Tic-detect}{BMSZ, JAMS, Lemma 10.8. unipotentrepn, induction_step, def:ten_associated and thm:ten_10_8. Replacement of the strict primitive inclusion step by Tic-drop}{howeCenter.detect}
+\evidence{derived}
+\audit{A zero invariant character ideal on each factor need not annihilate a nonsplit extension. The nonvanishing test uses all composition factors, the ideal assertion only simple objects.}
+\end{theorem}
+\begin{proofnote}{Tic-detect}{complete}
+First take a simple $M$. Restrict to the connected compact
+subgroup, and choose a simple submodule $W$ for the resulting
+pair as in \ref{Tcy-annihilator}. It is simple as a Lie
+algebra module by integration on each compact-finite span.
+Hence $P=\operatorname{Ann}W$ is primitive and prime. For the
+last fact, each two-sided ideal acts on a simple module either
+by zero or with image the whole module. The center acts on
+$W$ by some extension $\lambda$ of $\chi$. Thus
+$P\subset J_\lambda$. By support containment and saturation,
+\[
+ \dim O=\dim\mathcal V(\operatorname{gr} J_\lambda)
+     \le\dim\mathcal V(\operatorname{gr}P)\le\dim O .
+\]
+The first equality follows from the conjugate intersection
+argument of \ref{Tic-orbit}. The last inequality follows from
+$\operatorname{AV}(W)\subseteq\operatorname{AV}(M)$ and
+\ref{A-annihilator}, since $\overline O$ is stable.
+By \ref{Tic-drop} this forces $P=J_\lambda$. The component
+translates of $W$ span $M$, so the stable ideal $I_\chi$
+annihilates $M$. It equals $P$ if there is only one extension.
+The support of $W$ must meet $O$, since saturating any portion
+of the boundary stays in a closed set of strictly smaller
+dimension. This proves that at least one coefficient for $M$
+is nonzero by the layer calculation of \ref{Tdes-fibre}.
+
+Boundedness and the character condition pass to subquotients.
+A composition series and additivity of the effective coefficients
+now prove detection for any nonzero $L$. On a smooth
+globalization the action of a fixed enveloping algebra element
+is continuous and compact-finite vectors are dense. The same
+annihilator therefore works on all smooth vectors, and passage
+to compact-finite vectors is exact and detects zero.
+\end{proofnote}
+
+\begin{corollary}[Removing the two kernels]\label{Tic-kernels}
+\uses{Tic-detect,Tic-row,Tac-equality,Tac-kernels,Tdes-upper,Tfun-dense,Tpf-positive}
+Under the hypotheses of \ref{Tac-equality} suppose also that
+$O=d^\star_{\rm BV}(X)$ and the input has the exact character
+$\chi_{X'}$ of \ref{Tic-row}. The two quotient maps from the
+algebraic lift through the compact-finite vectors of the smooth
+full lift to those of the integral lift are isomorphisms. All
+three vanish precisely when the predicted top coefficient vanishes.
+For a simple input giving a positive integral quotient, any
+nonzero full lift is then simple and unitarizable.
+\record{Tic-kernels}{unipotentrepn, induction_step, kernel comparison. BMSZ, JAMS, end of Section 10.3. Extension to the algebraic full lift}{howeCenter.noKernel}
+\evidence{derived}
+\audit{This corollary retains the hypotheses on both the descent and the growth of the input from Tac-equality. Detection uses the transferred character already on the algebraic lift.}
+\end{corollary}
+\begin{proofnote}{Tic-kernels}{complete}
+By \ref{Tic-row} the algebraic lift has the required exact
+character. The regular upper bound gives the required support
+and finite length holds for the full lift. Both kernels miss
+the top stratum by \ref{Tac-kernels}, contradicting
+\ref{Tic-detect} unless they vanish. Apply the same test to
+the whole module and then the positive quotient criterion
+of \ref{Tpf-positive}. In the smooth category the same
+conclusion follows by the equivalence with Harish-Chandra
+modules.
+\end{proofnote}
+
+\begin{example}[A ramified invariant character]\label{Tic-even}
+\uses{Tic-maximal,Tic-neutral}
+Take $\mathfrak{so}_2(\mathbb C)$ and let $H$ have eigenvalues
+$1,-1$ in isotropic coordinates. The two centers are
+$\mathbb C[H]$ and $\mathbb C[H^2]$. At $H^2=a^2$ with $a\ne0$
+the stable ideal is $(H^2-a^2)$. At $H^2=0$ it is $(H)$.
+\record{Tic-even}{Calculation in the rank-one even orthogonal algebra}{howeCenter.evenExample}
+\evidence{derived}
+\audit{At the latter point the ideal generated by the invariant kernel is only $(H^2)$. The maximal stable ideal and the generated ideal can differ.}
+\end{example}
+\begin{proofnote}{Tic-even}{complete}
+The nonidentity component interchanges the two isotropic
+lines and sends $H$ to $-H$. For $a\ne0$ the two conjugate
+maximal ideals are comaximal. At zero there is only one
+maximal ideal, giving the two assertions by \ref{Tic-maximal}.
+For instance on the two-dimensional module $\mathbb C[H]/(H^2)$,
+$H^2$ acts by zero and $H$ does not. This is a test in the
+enveloping algebra, without a claim that this last module
+integrates to a compact torus.
+\end{proofnote}

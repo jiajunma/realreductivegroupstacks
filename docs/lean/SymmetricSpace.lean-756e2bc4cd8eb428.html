@@ -1,0 +1,159 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SymmetricSpace.lean · Lean source snapshot</title><link rel="stylesheet" href="../style.css">
+<style>pre span:target {background:#ffebad} pre span {scroll-margin-top:5rem}</style></head>
+<body><a href="../index.html">Real Reductive Groups</a><h1>SymmetricSpace.lean</h1>
+<p>Lean source snapshot from the upstream working tree. This listing does not certify a proof of the linked entry.</p>
+<p>SHA-256 <code>756e2bc4cd8eb428be329fb02e9cb3767fc4c7c00b90a8740fe07523f2f982f0</code></p><pre><span id="L1"><a href="#L1">   1</a> module</span>
+<span id="L2"><a href="#L2">   2</a> </span>
+<span id="L3"><a href="#L3">   3</a> public import RealCoveringGroup.Groups.CartanInvolution</span>
+<span id="L4"><a href="#L4">   4</a> public import RealCoveringGroup.Groups.SymmetricPair</span>
+<span id="L5"><a href="#L5">   5</a> </span>
+<span id="L6"><a href="#L6">   6</a> /-!</span>
+<span id="L7"><a href="#L7">   7</a> # Symmetric pairs on real Lie groups and the linear isotropy model</span>
+<span id="L8"><a href="#L8">   8</a> </span>
+<span id="L9"><a href="#L9">   9</a> S-symmetricPair, S-signCriterion, S-quotientModel, S-quotientMetric. The linear</span>
+<span id="L10"><a href="#L10">  10</a> quotient is intrinsic to the differential. Identifying it with the tangent of</span>
+<span id="L11"><a href="#L11">  11</a> a quotient manifold also requires a smooth structure on the homogeneous space.</span>
+<span id="L12"><a href="#L12">  12</a> -/</span>
+<span id="L13"><a href="#L13">  13</a> </span>
+<span id="L14"><a href="#L14">  14</a> @[expose] public section</span>
+<span id="L15"><a href="#L15">  15</a> </span>
+<span id="L16"><a href="#L16">  16</a> noncomputable section</span>
+<span id="L17"><a href="#L17">  17</a> </span>
+<span id="L18"><a href="#L18">  18</a> namespace RealCoveringGroup.Groups.RealLieGroup.SmoothInvolution</span>
+<span id="L19"><a href="#L19">  19</a> </span>
+<span id="L20"><a href="#L20">  20</a> open Topology</span>
+<span id="L21"><a href="#L21">  21</a> </span>
+<span id="L22"><a href="#L22">  22</a> variable {G : RealLieGroup} (Θ : SmoothInvolution G)</span>
+<span id="L23"><a href="#L23">  23</a> </span>
+<span id="L24"><a href="#L24">  24</a> /-- A subgroup open in the full fixed group, allowing intermediate components. -/</span>
+<span id="L25"><a href="#L25">  25</a> def IsSymmetricPair (H : Subgroup G.Carrier) : Prop :=</span>
+<span id="L26"><a href="#L26">  26</a>   H ≤ Θ.fixed ∧ IsOpen (H.subgroupOf Θ.fixed : Set Θ.fixed)</span>
+<span id="L27"><a href="#L27">  27</a> </span>
+<span id="L28"><a href="#L28">  28</a> /-- Forget the smooth structure while retaining the subgroup and the involution. -/</span>
+<span id="L29"><a href="#L29">  29</a> def quotient {H : Subgroup G.Carrier} (h : Θ.IsSymmetricPair H) :</span>
+<span id="L30"><a href="#L30">  30</a>     InvolutionQuotient G.Carrier := ⟨Θ.aut, Θ.involutive, H, h.1⟩</span>
+<span id="L31"><a href="#L31">  31</a> </span>
+<span id="L32"><a href="#L32">  32</a> theorem fixed_isSymmetricPair : Θ.IsSymmetricPair Θ.fixed := by</span>
+<span id="L33"><a href="#L33">  33</a>   refine ⟨le_rfl, ?_⟩</span>
+<span id="L34"><a href="#L34">  34</a>   have e : (Θ.fixed.subgroupOf Θ.fixed : Set Θ.fixed) = Set.univ :=</span>
+<span id="L35"><a href="#L35">  35</a>     Set.eq_univ_of_forall fun x ↦ x.property</span>
+<span id="L36"><a href="#L36">  36</a>   rw [e]</span>
+<span id="L37"><a href="#L37">  37</a>   exact isOpen_univ</span>
+<span id="L38"><a href="#L38">  38</a> </span>
+<span id="L39"><a href="#L39">  39</a> /-- The quotient by the full fixed group, with its point symmetries. -/</span>
+<span id="L40"><a href="#L40">  40</a> def fixedQuotient : InvolutionQuotient G.Carrier := Θ.quotient Θ.fixed_isSymmetricPair</span>
+<span id="L41"><a href="#L41">  41</a> </span>
+<span id="L42"><a href="#L42">  42</a> theorem cartan_injective : Function.Injective Θ.fixedQuotient.cartan :=</span>
+<span id="L43"><a href="#L43">  43</a>   Θ.fixedQuotient.cartan_injective_iff.mpr rfl</span>
+<span id="L44"><a href="#L44">  44</a> </span>
+<span id="L45"><a href="#L45">  45</a> theorem continuous_cartan : Continuous Θ.fixedQuotient.cartan :=</span>
+<span id="L46"><a href="#L46">  46</a>   Θ.fixedQuotient.continuous_cartan Θ.smooth.continuous</span>
+<span id="L47"><a href="#L47">  47</a> </span>
+<span id="L48"><a href="#L48">  48</a> variable {H : Subgroup G.Carrier}</span>
+<span id="L49"><a href="#L49">  49</a> </span>
+<span id="L50"><a href="#L50">  50</a> theorem hausdorff (h : Θ.IsSymmetricPair H) : T2Space (G.Carrier ⧸ H) :=</span>
+<span id="L51"><a href="#L51">  51</a>   (Θ.quotient h).hausdorff_of_openInFixed Θ.smooth.continuous h.2</span>
+<span id="L52"><a href="#L52">  52</a> </span>
+<span id="L53"><a href="#L53">  53</a> theorem continuous_reflection (h : Θ.IsSymmetricPair H) :</span>
+<span id="L54"><a href="#L54">  54</a>     Continuous (fun p : (G.Carrier ⧸ H) × (G.Carrier ⧸ H) ↦</span>
+<span id="L55"><a href="#L55">  55</a>       (Θ.quotient h).reflection p.1 p.2) :=</span>
+<span id="L56"><a href="#L56">  56</a>   (Θ.quotient h).continuous_reflection Θ.smooth.continuous</span>
+<span id="L57"><a href="#L57">  57</a> </span>
+<span id="L58"><a href="#L58">  58</a> theorem coverComparison {E : RealLieGroup} (p : G.LieCover E) (h : Θ.IsSymmetricPair H) :</span>
+<span id="L59"><a href="#L59">  59</a>     IsHomeomorph ((Θ.quotient h).coverComparison p.proj) :=</span>
+<span id="L60"><a href="#L60">  60</a>   (Θ.quotient h).coverComparison_homeomorph p.proj (p.covering.isQuotientMap p.onto)</span>
+<span id="L61"><a href="#L61">  61</a> </span>
+<span id="L62"><a href="#L62">  62</a> /-- The sign on a vector space quotient detects the whole fixed subspace. -/</span>
+<span id="L63"><a href="#L63">  63</a> theorem sign_iff {W : Submodule ℝ G.Lie} (hW : W ≤ Θ.plus) :</span>
+<span id="L64"><a href="#L64">  64</a>     (∀ X, W.mkQ (Θ.tangent X) = -W.mkQ X) ↔ W = Θ.plus := by</span>
+<span id="L65"><a href="#L65">  65</a>   constructor</span>
+<span id="L66"><a href="#L66">  66</a>   · intro h</span>
+<span id="L67"><a href="#L67">  67</a>     apply le_antisymm hW</span>
+<span id="L68"><a href="#L68">  68</a>     intro X hX</span>
+<span id="L69"><a href="#L69">  69</a>     have he := h X</span>
+<span id="L70"><a href="#L70">  70</a>     rw [(Θ.mem_plus X).mp hX] at he</span>
+<span id="L71"><a href="#L71">  71</a>     have h2 : (2 : ℝ) • W.mkQ X = 0 := by rw [two_smul, add_eq_zero_iff_eq_neg]; exact he</span>
+<span id="L72"><a href="#L72">  72</a>     exact (Submodule.Quotient.mk_eq_zero W).mp</span>
+<span id="L73"><a href="#L73">  73</a>       ((smul_eq_zero.mp h2).resolve_left (by norm_num))</span>
+<span id="L74"><a href="#L74">  74</a>   · rintro rfl X</span>
+<span id="L75"><a href="#L75">  75</a>     rw [← add_eq_zero_iff_eq_neg, ← map_add]</span>
+<span id="L76"><a href="#L76">  76</a>     apply (Submodule.Quotient.mk_eq_zero _).mpr</span>
+<span id="L77"><a href="#L77">  77</a>     rw [mem_plus, map_add, Θ.tangent_involutive, add_comm]</span>
+<span id="L78"><a href="#L78">  78</a> </span>
+<span id="L79"><a href="#L79">  79</a> /-- Coordinates on the quotient of the Lie algebra by its fixed subspace. -/</span>
+<span id="L80"><a href="#L80">  80</a> def quotientModel : (G.Lie ⧸ Θ.plus) ≃ₗ[ℝ] Θ.minus :=</span>
+<span id="L81"><a href="#L81">  81</a>   Θ.plus.quotientEquivOfIsCompl Θ.minus Θ.isCompl</span>
+<span id="L82"><a href="#L82">  82</a> </span>
+<span id="L83"><a href="#L83">  83</a> @[simp] theorem quotientModel_mk_minus (X : Θ.minus) :</span>
+<span id="L84"><a href="#L84">  84</a>     Θ.quotientModel (Θ.plus.mkQ X) = X :=</span>
+<span id="L85"><a href="#L85">  85</a>   Submodule.quotientEquivOfIsCompl_apply_mk_right Θ.isCompl X</span>
+<span id="L86"><a href="#L86">  86</a> </span>
+<span id="L87"><a href="#L87">  87</a> theorem quotientModel_mk (X : G.Lie) :</span>
+<span id="L88"><a href="#L88">  88</a>     (Θ.quotientModel (Θ.plus.mkQ X) : G.Lie) = (2⁻¹ : ℝ) • (X - Θ.tangent X) := by</span>
+<span id="L89"><a href="#L89">  89</a>   obtain ⟨⟨Y, Z⟩, he, _⟩ := Θ.existsUnique_add X</span>
+<span id="L90"><a href="#L90">  90</a>   change (Y : G.Lie) + (Z : G.Lie) = X at he</span>
+<span id="L91"><a href="#L91">  91</a>   have hY : Θ.plus.mkQ Y = 0 := (Submodule.Quotient.mk_eq_zero _).mpr Y.property</span>
+<span id="L92"><a href="#L92">  92</a>   rw [← he, map_add, hY, zero_add, Θ.quotientModel_mk_minus, map_add,</span>
+<span id="L93"><a href="#L93">  93</a>     (Θ.mem_plus _).mp Y.property, (Θ.mem_minus _).mp Z.property, add_sub_add_left_eq_sub,</span>
+<span id="L94"><a href="#L94">  94</a>     sub_neg_eq_add, ← two_smul ℝ, inv_smul_smul₀ (by norm_num : (2 : ℝ) ≠ 0)]</span>
+<span id="L95"><a href="#L95">  95</a> </span>
+<span id="L96"><a href="#L96">  96</a> /-- The isotropy representation, defined on every component of the fixed group. -/</span>
+<span id="L97"><a href="#L97">  97</a> def isotropy : Representation ℝ Θ.fixed (G.Lie ⧸ Θ.plus) where</span>
+<span id="L98"><a href="#L98">  98</a>   toFun g := Θ.plus.mapQ Θ.plus (adjoint (g : G.Carrier)).toLinearMap</span>
+<span id="L99"><a href="#L99">  99</a>     (fun _ hX ↦ Θ.adjoint_mem_eigenspace g.property hX)</span>
+<span id="L100"><a href="#L100"> 100</a>   map_one&#x27; := by</span>
+<span id="L101"><a href="#L101"> 101</a>     apply LinearMap.ext</span>
+<span id="L102"><a href="#L102"> 102</a>     intro x</span>
+<span id="L103"><a href="#L103"> 103</a>     obtain ⟨X, rfl⟩ := Submodule.Quotient.mk_surjective _ x</span>
+<span id="L104"><a href="#L104"> 104</a>     change Θ.plus.mkQ (adjoint (1 : G.Carrier) X) = Θ.plus.mkQ X</span>
+<span id="L105"><a href="#L105"> 105</a>     rw [adjoint_one]</span>
+<span id="L106"><a href="#L106"> 106</a>   map_mul&#x27; := by</span>
+<span id="L107"><a href="#L107"> 107</a>     intro g h</span>
+<span id="L108"><a href="#L108"> 108</a>     apply LinearMap.ext</span>
+<span id="L109"><a href="#L109"> 109</a>     intro x</span>
+<span id="L110"><a href="#L110"> 110</a>     obtain ⟨X, rfl⟩ := Submodule.Quotient.mk_surjective _ x</span>
+<span id="L111"><a href="#L111"> 111</a>     exact congrArg Θ.plus.mkQ (adjoint_mul (g : G.Carrier) (h : G.Carrier) X)</span>
+<span id="L112"><a href="#L112"> 112</a> </span>
+<span id="L113"><a href="#L113"> 113</a> theorem quotientModel_isotropy (g : Θ.fixed) (u : G.Lie ⧸ Θ.plus) :</span>
+<span id="L114"><a href="#L114"> 114</a>     (Θ.quotientModel (Θ.isotropy g u) : G.Lie) = adjoint (g : G.Carrier) (Θ.quotientModel u) := by</span>
+<span id="L115"><a href="#L115"> 115</a>   obtain ⟨X, rfl⟩ := Submodule.Quotient.mk_surjective _ u</span>
+<span id="L116"><a href="#L116"> 116</a>   change (Θ.quotientModel (Θ.plus.mkQ (adjoint (g : G.Carrier) X)) : G.Lie) =</span>
+<span id="L117"><a href="#L117"> 117</a>     adjoint (g : G.Carrier) (Θ.quotientModel (Θ.plus.mkQ X))</span>
+<span id="L118"><a href="#L118"> 118</a>   rw [Θ.quotientModel_mk, Θ.quotientModel_mk, Θ.tangent_adjoint,</span>
+<span id="L119"><a href="#L119"> 119</a>     (Θ.mem_fixed _).mp g.property, map_smul, map_sub]</span>
+<span id="L120"><a href="#L120"> 120</a> </span>
+<span id="L121"><a href="#L121"> 121</a> /-- Pull the restriction to the negative eigenspace back to the linear quotient. -/</span>
+<span id="L122"><a href="#L122"> 122</a> def quotientForm (B : LinearMap.BilinForm ℝ G.Lie) :</span>
+<span id="L123"><a href="#L123"> 123</a>     LinearMap.BilinForm ℝ (G.Lie ⧸ Θ.plus) :=</span>
+<span id="L124"><a href="#L124"> 124</a>   (B.restrict Θ.minus).compl₁₂ Θ.quotientModel.toLinearMap Θ.quotientModel.toLinearMap</span>
+<span id="L125"><a href="#L125"> 125</a> </span>
+<span id="L126"><a href="#L126"> 126</a> theorem quotientForm_apply (B : LinearMap.BilinForm ℝ G.Lie) (u v : G.Lie ⧸ Θ.plus) :</span>
+<span id="L127"><a href="#L127"> 127</a>     Θ.quotientForm B u v = B (Θ.quotientModel u) (Θ.quotientModel v) := rfl</span>
+<span id="L128"><a href="#L128"> 128</a> </span>
+<span id="L129"><a href="#L129"> 129</a> variable {Θ} {B : LinearMap.BilinForm ℝ G.Lie} (hB : Θ.CompatibleForm B)</span>
+<span id="L130"><a href="#L130"> 130</a> </span>
+<span id="L131"><a href="#L131"> 131</a> include hB in</span>
+<span id="L132"><a href="#L132"> 132</a> theorem quotientForm_symmetric : (Θ.quotientForm B).IsSymm :=</span>
+<span id="L133"><a href="#L133"> 133</a>   ⟨fun u v ↦ hB.symmetric.eq (Θ.quotientModel u) (Θ.quotientModel v)⟩</span>
+<span id="L134"><a href="#L134"> 134</a> </span>
+<span id="L135"><a href="#L135"> 135</a> include hB in</span>
+<span id="L136"><a href="#L136"> 136</a> theorem quotientForm_positive : (Θ.quotientForm B).toQuadraticMap.PosDef := by</span>
+<span id="L137"><a href="#L137"> 137</a>   intro u hu</span>
+<span id="L138"><a href="#L138"> 138</a>   refine hB.positive_on_minus (Θ.quotientModel u).property ?_</span>
+<span id="L139"><a href="#L139"> 139</a>   intro he</span>
+<span id="L140"><a href="#L140"> 140</a>   apply hu</span>
+<span id="L141"><a href="#L141"> 141</a>   apply Θ.quotientModel.injective</span>
+<span id="L142"><a href="#L142"> 142</a>   rw [map_zero]</span>
+<span id="L143"><a href="#L143"> 143</a>   exact Subtype.ext he</span>
+<span id="L144"><a href="#L144"> 144</a> </span>
+<span id="L145"><a href="#L145"> 145</a> include hB in</span>
+<span id="L146"><a href="#L146"> 146</a> theorem quotientForm_isotropy (g : Θ.fixed) (u v : G.Lie ⧸ Θ.plus) :</span>
+<span id="L147"><a href="#L147"> 147</a>     Θ.quotientForm B (Θ.isotropy g u) (Θ.isotropy g v) = Θ.quotientForm B u v := by</span>
+<span id="L148"><a href="#L148"> 148</a>   rw [quotientForm_apply, quotientForm_apply, Θ.quotientModel_isotropy,</span>
+<span id="L149"><a href="#L149"> 149</a>     Θ.quotientModel_isotropy, hB.adjoint_invariant]</span>
+<span id="L150"><a href="#L150"> 150</a> </span>
+<span id="L151"><a href="#L151"> 151</a> end RealCoveringGroup.Groups.RealLieGroup.SmoothInvolution</span>
+<span id="L152"><a href="#L152"> 152</a> end</span>
+</pre></body></html>

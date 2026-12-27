@@ -1,0 +1,1709 @@
+\chapter{First occurrence and conservation in classical theta correspondence}
+
+Fix an irreducible representation on one side of a type I pair.
+On the other side add hyperbolic planes. At which dimension does
+the representation first occur as a quotient of the oscillator?
+Persistence turns this into a question about an integer in each
+tower. A tensor product of two quotient maps obstructs simultaneous
+early occurrence. On the doubled group a map from a degenerate
+principal series obstructs simultaneous late occurrence. We will see
+why the resulting equality can involve two specified towers, two
+minima over infinitely many towers, or give way to a bound in a
+single tower.
+
+\section{Source, enhancement and index}\label{sec:Tco-tower}
+
+\begin{definition}[An enhanced tower and its first occurrence]\label{Tco-tower}
+\uses{T-heisenberg,T-enhancedTower,Tmod-quotients,Tmod-parity,Tsi-data}
+Let $F$ be a local field of characteristic zero. Take $D=F$, a
+quadratic field extension of $F$, or a quaternion division algebra
+over $F$, with its usual involution $\iota$. Put $E=Z(D)$ and
+$\delta=\delta_D=\sqrt{[D:E]}$. Fix a nontrivial unitary additive character
+$\psi$ of $F$, a sign $\epsilon$ and a nondegenerate right
+$\epsilon$-Hermitian space $U$ of dimension $m$ over $D$. The left
+$D$-space $V$ has the opposite sign. In this chapter $W=U\otimes_D V$
+is symplectic over $F$, with restriction of scalars for the real
+oscillator when $F=\mathbb C$. Use half the symplectic form in the
+Heisenberg group law. For Sun--Zhu's law with the same form send
+$(w,z)$ to $(w,2z)$ and use $\psi_{\rm SZ}(t)=\psi(t/2)$.
+
+Write $G(U)$ for the full isometry group. Use
+$\bar G(U)=G(U)$ except for a symplectic space over $F$, when we
+use its metaplectic double cover, split over $\mathbb C$ and for
+$U=0$. An enhancement $\sigma=(V,\omega)$ includes the extension
+of the smooth Heisenberg representation $S=\omega_\psi$ to
+$\bar G(U)\ltimes\mathcal H(W)$. In the symplectic case the kernel
+generator must act by $(-1)^{\dim_D V}$. Call an irreducible source
+label $\pi$ compatible when its kernel action agrees. Work with
+smooth admissible representations in the non-archimedean case and
+Casselman--Wallach representations with continuous maps at infinity.
+Set
+\[
+ R_\sigma=\{\pi:\operatorname{Hom}_{\bar G(U)}(\omega,\pi)\ne0\}.
+\]
+Thus $\pi$ labels a quotient. In the finite-length factorization of
+\ref{Tmod-quotients}, occurrence is equivalent to $\Theta(\pi)\ne0$
+and hence to $\theta(\pi)\ne0$.
+
+Add enhanced spaces by orthogonal sum and tensor product, completed
+projectively at infinity. Let $H_U$ be the hyperbolic plane with
+source action $f(x)\mapsto f(g^{-1}x)$ on $\mathcal S(U)$.
+The monoid of isometry classes, its group completion, and its group
+of towers will be denoted by
+\[
+ \widehat{\mathcal W}_U^+,\qquad
+ \widehat{\mathcal W}_U,\qquad
+ \mathcal W_U=\widehat{\mathcal W}_U/\mathbb Z H_U .
+\]
+For $t\in\mathcal W_U$ define
+\[
+ n_t(\pi)=\min\{\dim_D V:(V,\omega)\in t,\ \pi\in R_{(V,\omega)}\},
+ \qquad \min\varnothing=+\infty .
+\]
+\record{Tco-tower}{Sun--Zhu, JAMS 28 (2015), pp.939--944, Definitions 1.1, 1.3, 1.8, (5)--(8), and pp.974--975}{howeConservation.tower}
+\evidence{source}
+\audit{The cover here is Sun--Zhu's modified source group. The even symplectic parity descends to the linear group. In the pullback convention both kernel generators act by minus one before transport of splittings.}
+\end{definition}
+
+\begin{lemma}[The bottom, the dimension and the character torsor]\label{Tco-bottom}
+\uses{Tco-tower}
+Let $G(U)^*$ denote the continuous complex characters of the linear
+group, smooth in the non-archimedean case. Forgetting the enhancement
+gives an exact sequence
+\[
+ 0\longrightarrow G(U)^*\longrightarrow\mathcal W_U
+ \longrightarrow\mathcal W_0\longrightarrow0
+\]
+where $\mathcal W_0$ is the ordinary Witt group of target spaces.
+Every tower $t$ has an anisotropic bottom $\sigma_t$ of dimension
+$b_t$. The unique representative of dimension $\ell\equiv b_t\bmod2$
+in the group completion is
+\[
+ \sigma_{t,\ell}=\sigma_t+jH_U,\qquad j=(\ell-b_t)/2 .
+\]
+It is actual precisely for $j\ge0$, and then $j$ is its Witt index.
+For $j<0$ set $R_{\sigma_{t,\ell}}=\varnothing$ and its Siegel
+image $Q_{\sigma_{t,\ell}}=0$. For an isometric inclusion
+$U\subset U'$ restriction of an enhancement means taking the $U$
+factor of the oscillator on $U'\otimes_D V$. It commutes with the
+hyperbolic shift, depends only on the spaces up to isometry and
+reaches all enhancements of $U$ after allowing source twists.
+\record{Tco-bottom}{Sun--Zhu, pp.949--950, 952--956, Lemmas 3.4--3.10, Proposition 3.11, Lemmas 3.12--3.13, (34)--(37), and pp.963--964}{howeConservation.bottom}
+\evidence{source}
+\audit{A virtual representative may have nonnegative dimension strictly below its anisotropic degree. Only actual representatives carry oscillators.}
+\end{lemma}
+\begin{proofnote}{Tco-bottom}{complete}
+Use the existence and commutation theorem for the modified Jacobi
+group in Sun--Zhu, Lemmas 3.4--3.5. Given a space $V$, identify
+two Heisenberg models by Stone--von Neumann. Their implementers of
+each source element differ by a scalar by Schur's lemma. The group
+laws make these scalars a character, trivial on the covering kernel.
+An isometry of $V$ has an implementer commuting with the source by
+the two-sided extension, so it cannot identify two different twists.
+This proves the free transitive action on every fiber.
+
+An equality after adding a common summand gives an ordinary isometry
+by Witt cancellation. Its two lifts differ by a character, which
+must be trivial since the fiber after addition is still free.
+Consequently the monoid embeds in its completion. In the ordinary
+Witt decomposition of $V$ choose any enhancement of the anisotropic
+part and give every plane the fixed enhancement $H_U$. The single
+character needed to recover $\sigma$ can be absorbed into the
+anisotropic part, even if that part is zero. Cancellation proves
+uniqueness. Every formal difference can be moved into the monoid by
+adding planes, since a space plus its negative is hyperbolic and
+the enhancement on the negative can be adjusted by a character.
+This proves the assertions about the completion and the sequence.
+
+For restriction, use $U'=U\oplus U^\perp$. The Heisenberg
+representation factors under the sum map on centers. The two
+commuting source actions implement separate factors. Uniqueness of
+the implementers up to characters assigns each action to its own
+factor, with the prescribed kernel signs. The resulting product
+is (34) of Sun--Zhu. Witt extension conjugates two embeddings by
+an isometry of $U'$, whose lift intertwines these factorizations.
+The pullback model for $H_{U'}$ factors into the corresponding
+pullback models. Finally lift the ordinary space to $U'$ with any
+enhancement and correct its restriction by the unique source
+character on $U$.
+\end{proofnote}
+
+\begin{lemma}[Moving a twist between the two conventions]\label{Tco-twist}
+\uses{Tco-bottom,Tmod-coinvariants,Tmod-transport}
+For $\chi\in G(U)^*$ and a quotient label $\pi$ one has
+\[
+ n_{t+\chi}(\pi)=n_t(\pi\otimes\chi^{-1}).
+\]
+On the tensor-input side the natural identification is
+\[
+ ((\omega\otimes\chi)\widehat\otimes\pi^\vee)_{\bar G(U),\mathrm{Haus}}
+ \simeq
+ (\omega\widehat\otimes(\pi\otimes\chi^{-1})^\vee)_{\bar G(U),\mathrm{Haus}}
+\]
+at infinity. It respects every commuting target action left fixed
+in the change of splitting. Over a non-archimedean field use
+algebraic smooth coinvariants and ordinary tensors.
+\record{Tco-twist}{Transport in unipotentrepn, tower\_compat, lem:tower\_close, def:tower\_tensor and prop:tower\_coinvariants. Sun--Zhu, (29)}{howeConservation.twist}
+\evidence{derived}
+\audit{Only the common source twist can be removed from a pair of towers without changing its difference. The inverse on a quotient label becomes a direct twist on a contragredient tensor input.}
+\end{lemma}
+\begin{proofnote}{Tco-twist}{complete}
+The same linear map intertwines $\omega\otimes\chi$ with $\pi$
+exactly when it intertwines $\omega$ with $\pi\otimes\chi^{-1}$.
+This holds level by level. For coinvariants, move the one-dimensional
+factor to the second tensor factor. The diagonal actions agree on
+pure tensors since $(\pi\otimes\chi^{-1})^\vee=\pi^\vee\otimes\chi$.
+The tensor identification and its inverse extend continuously to
+the completions. They transport the linear spans of $gu-u$ and hence
+their closures by \ref{Tmod-transport}. A commuting target operator
+on the oscillator passes through the same identification.
+\end{proofnote}
+
+\begin{lemma}[Propagation and the stable range]\label{Tco-persistence}
+\uses{Tco-bottom,T-persistence}
+For compatible $\pi$, write $j_t(\pi)=(n_t(\pi)-b_t)/2$ when
+$n_t(\pi)$ is finite. The occurring levels are exactly the integer
+indices $j\ge j_t(\pi)$ and
+\[
+ 0\le j_t(\pi)\le m,\qquad b_t\le n_t(\pi)\le b_t+2m .
+\]
+The stable-range map can be constructed directly in the mixed
+model. In the finite comparison the upper bound also follows from
+the doubled argument below.
+\record{Tco-persistence}{Sun--Zhu, pp.943--944, (7)--(8), p.967, (63), and section 7.2, p.975. Protsak--Przebinda (2008), Theorem 1, preprint pp.2--4, (2)--(13), adapted to quotient labels}{howeConservation.propagation}
+\evidence{derived}
+\audit{The stable-range hypothesis is a lower bound on the Witt index of an actual target. It supplies a uniform upper bound on the first occurrence.}
+\end{lemma}
+\begin{proofnote}{Tco-persistence}{complete}
+Tensor a nonzero quotient map with $f\mapsto f(0)$ on the added
+hyperbolic factor. The resulting map is equivariant and nonzero on
+some pure tensor. At infinity use continuity as in
+\ref{T-persistence}. It remains to give a map at $j=m$.
+
+Write $A$ for the bottom oscillator and choose coordinates
+$U^m=\operatorname{End}_D(U)$. The $m$ normalized planes give
+the mixed model of $A$-valued Schwartz functions with action
+$(h f)(x)=A(h)f(h_0^{-1}x)$, where $h_0$ is the underlying
+isometry. It suffices to work first on pure tensors. Choose a
+nonzero continuous rank-one map $L:A\to\pi$, with algebraic
+linearity sufficient at a finite place. Use left Haar measure and
+define
+\[
+ B(f)=\int_{\bar G(U)} \pi(g)L\bigl(A(g^{-1})f(g_0)\bigr)\,dg .
+\]
+The integrand agrees on both sheets when there is a cover,
+by compatibility. The substitution $g=hu$ gives
+$B(h f)=\pi(h)B(f)$. At a finite place the support on the group
+is compact because its image is a closed matrix group and the
+cover is finite. The integral of a locally constant compactly
+supported vector-valued function is a finite sum.
+
+At infinity take a norm on the real matrix space. Inversion on
+the isometry group is adjoint, so $\|g_0^{-1}\|\le C\|g_0\|$.
+The Haar volume of $\|g_0\|\le R$ grows at most polynomially for
+$R\ge1$. Indeed partition a containing box into cubes of side
+$c/R$ with $c$ small. For two points in one cube, $g_0^{-1}h_0$
+lies in a fixed relatively compact neighborhood of the identity.
+The number of cubes is polynomially bounded and each nonempty
+intersection is covered by a translate of that neighborhood,
+with its full finite preimage upstairs. Moderate growth of $\pi$
+and of the smooth oscillator bounds each output seminorm of
+the integrand by
+\[
+ C(1+\|g_0\|)^N q(f(g_0))
+\]
+for a continuous seminorm $q$ on $A$. Here one can use
+$1+\|g_0\|+\|g_0^{-1}\|$ as the group norm. Arbitrarily rapid
+decay on the Schwartz factor gives absolute convergence in
+every seminorm and continuity by the projective tensor seminorms.
+Completeness gives the integral and the extension.
+
+Choose $v\in A$ and a functional on $\pi$ taking $L(v)$ to one.
+For $f(x)=\phi(x)v$, take $\phi$ nonnegative, compactly supported
+near the identity matrix and positive there. The paired
+coefficient multiplying $\phi$ has positive real part near
+every lift of the identity, so $B(f)\ne0$. This also covers
+$m=0$ by using the single matrix point. Taking the least
+occurring index and iterating the tensor construction now proves
+both assertions.
+\end{proofnote}
+
+\begin{lemma}[Contraction across different towers]\label{Tco-mixed}
+\uses{Tco-bottom}
+Suppose $\pi$ is compatible with both $t$ and $s$. If $\pi$ occurs
+at dimension $\ell$ in $t$ and $\pi^\vee$ at dimension $r$ in
+$-s$, then $\mathbf1_U$ occurs at dimension $\ell+r$ in $t-s$.
+In particular, for finite first occurrences,
+\[
+ n_t(\pi)+n_{-s}(\pi^\vee)\ \ge\ n_{t-s}(\mathbf1_U).
+\]
+\record{Tco-mixed}{Sun--Zhu, section 2.1, pp.946--947, (10)--(12), and p.977, (87)}{howeConservation.mixed}
+\evidence{derived}
+\audit{This is a mixed inequality. Replacing the second index by $n_s(\pi)$ needs a separate argument.}
+\end{lemma}
+\begin{proofnote}{Tco-mixed}{complete}
+Let $A$ and $B$ be the two nonzero maps. Contract
+$A(v)$ with $B(w)$ by the invariant pairing between the smooth
+contragredient and $\pi$. The images are surjective in the smooth
+non-archimedean category and dense in the irreducible topological
+representations at infinity. Nondegeneracy and continuity therefore
+make the contraction nonzero on some pair. It extends at infinity
+by joint continuity to the completed tensor product. The resulting
+invariant functional is on the sum of the two enhanced spaces,
+whose tower is $t-s$ and whose dimension is $\ell+r$.
+\end{proofnote}
+
+\section{Which towers can be compared?}\label{sec:Tco-kudla}
+
+\begin{definition}[The stable character and its kernel on towers]\label{Tco-kudla}
+\uses{Tco-bottom,Tsi-siegelMap}
+Take compatible enhancements over varying sources of the given
+type, with restriction as in \ref{Tco-bottom}. Their inverse limit
+on towers is denoted by $\mathcal W_\infty$. For a split source
+$U'$ and Lagrangian $X\subset U'$ let $\lambda_X$ be a nonzero
+$X\otimes_D V$-invariant Schrödinger functional. For $p$ stabilizing
+$X$ in the modified group put
+\[
+ |p|_X=j_X(p)=|\operatorname{Nrd}(p|_X)|_E^\delta,\qquad
+ \lambda_X(\omega(p)v)=
+ \kappa_{\sigma,X}(p)|p|_X^{\dim_D V/2}\lambda_X(v).
+\]
+Here the absolute value is normalized over $E$. The full multiplier
+is the unnormalized inducing character. The family of residual
+characters $\kappa$, with the split source allowed to grow, defines
+the Kudla homomorphism $\xi_\infty$. Equivalently for our purposes
+its kernel consists of the compatible classes with $\kappa=1$ on
+every split Siegel stabilizer. Put
+\[
+ K_U=\operatorname{im}(\ker\xi_\infty\longrightarrow\mathcal W_U).
+\]
+\record{Tco-kudla}{Sun--Zhu, pp.956--961, (38)--(52), and pp.974--976, (80)--(82)}{howeConservation.kudla}
+\evidence{source}
+\audit{The functional is unique up to scalar. Its multiplier is multiplicative for orthogonal sums, with residual character one on a normalized hyperbolic plane. Passing through the stable group avoids a choice of extension of characters from an anisotropic source.}
+\end{definition}
+
+\begin{proposition}[The finite comparison and the constant]\label{Tco-antisplit}
+\uses{Tco-kudla}
+Suppose $F$ is non-archimedean, or $F$ is archimedean and $U$
+is symmetric bilinear. In these cases the kernel at infinity in
+the inverse system has order two. Write $t_U^\circ$ for the image
+of its nonzero class. Then $K_U=\{0,t_U^\circ\}$, with collapse
+to a singleton only for the zero symmetric bilinear source.
+For $t-s=t_U^\circ$ one has $b_t+b_s=d$, where the rows are
+selected by the \emph{target}.
+\[
+\begin{array}{c|c|c}
+ U & V & d\\ \hline
+ \text{symmetric bilinear} & \text{symplectic} &0\\
+ \text{quaternionic skew-Hermitian} & \text{quaternionic Hermitian} &1\\
+ \text{unitary} &\text{unitary of opposite sign} &2\\
+ \text{quaternionic Hermitian}&\text{quaternionic skew-Hermitian}&3\\
+ \text{symplectic}&\text{symmetric bilinear}&4
+\end{array}
+\]
+Only the first row is used here at archimedean places. In that
+row $t_U^\circ$ is the determinant twist on the zero target.
+\record{Tco-antisplit}{Sun--Zhu, pp.942, 945, 961--963, 975, Propositions 1.6--1.7, Theorem 4.7, Corollary 4.8 and section 7.2, Case 1}{howeConservation.antisplit}
+\evidence{source}
+\audit{The character-kernel computation and the local classification of anisotropic forms are external inputs. Two arbitrary enhancements of complementary ordinary spaces need not have difference $t_U^\circ$.}
+\end{proposition}
+\begin{proofnote}{Tco-antisplit}{reference}
+In the non-archimedean case use Sun--Zhu's Table 4 with the maps
+(53)--(54) in the two exceptional rows. Corollary 4.8 computes
+the order of the kernel and the anisotropic degree $d$ of its
+nontrivial class. Proposition 1.6 supplies a unique anisotropic
+target $V^\circ$ of dimension $d$ containing a copy of every
+anisotropic target of this type. For $d>0$ the kernel generator
+therefore survives even after forgetting the enhancement.
+Embed the bottom $A$ of $t$ in $V^\circ$ and write
+$V^\circ=A\oplus B$. The ordinary class of $s$ is that of $-B$,
+where the minus sign negates the form. The complement is
+anisotropic, hence $b_s=\dim_D B=d-b_t$.
+
+For a symmetric source the target has no anisotropic part. The
+character-kernel calculation in Case 1 of section 4.3 and in
+section 7.2 gives determinant. Indeed on a split orthogonal group
+a Siegel Levi element has diagonal blocks $a,a^{-t}$, so
+determinant is invisible to every such stabilizer. A reflection
+detects it on any nonzero source. Both bottoms have dimension zero
+and the two enhancements are related by this character.
+\end{proofnote}
+
+\begin{proposition}[The archimedean alternatives]\label{Tco-signatures}
+\uses{Tco-kudla}
+For a complex symplectic or real quaternionic Hermitian source
+there are two towers, distinguished by target dimension modulo
+two, of bottom dimensions $0,1$. For the following real sources
+the comparison is instead within each coset $T$ of the infinite
+cyclic group $K_U$. Its step $d$ depends on the source family.
+\[
+\begin{array}{c|c|c|c}
+ G(U)&m&G(V)&d\\ \hline
+ Sp(2r,\mathbb R)&2r&O(a,b)&4\\
+ U(p,q)&p+q&U(a,b)&2\\
+ O^*(2m)&m&Sp(a,b)&1
+\end{array}
+\]
+Here $O^*(2m)$ is the isometry group of a skew-Hermitian
+quaternionic space of dimension $m$. Fix signs for signatures,
+using multiplication by a fixed skew scalar to identify the two
+unitary conventions. For $\Delta(t)=a-b$ one has
+\[
+ \Delta(T)=\Delta(t_0)+d\mathbb Z,\qquad
+ b_t=|\Delta(t)|,\qquad
+ |t-s|=\frac{|\Delta(t)-\Delta(s)|}{d}\quad(t,s\in T).
+\]
+Within $T$ each signature difference occurs once. The actual
+dimensions are $|\Delta(t)|+2j$ with $j\ge0$. In all cases a
+source label compatible with one member of a coset is compatible
+with every member.
+\record{Tco-signatures}{Sun--Zhu, pp.974--977, Table 5, (80)--(82), section 7.2, Cases 2 and 3}{howeConservation.signatures}
+\evidence{source}
+\audit{The integer $d$ is now a step in a signature lattice. The norm of a tower difference counts steps. The source dimension is quaternionic in the last row.}
+\end{proposition}
+\begin{proofnote}{Tco-signatures}{reference}
+Complex quadratic spaces and real quaternionic skew-Hermitian
+spaces have a single class in each dimension. The corresponding
+sources have no character ambiguity, by the perfectness used in
+Case 2 of Sun--Zhu. Removing planes leaves dimension zero or one.
+
+For the three signature rows, the input is Table 5 and (80)--(82).
+For a real symplectic source the Weil index on signed lines gives
+trivial residual character precisely for difference divisible
+by four. For a unitary source the character coordinate in the
+fiber product must be trivial, which leaves even difference.
+For the quaternionic skew-Hermitian source the stable character
+group in that table is trivial. In each row the virtual
+multiplicities of positive and negative lines are integers, with
+the plane represented by $(1,1)$. Taking the quotient leaves
+$d\mathbb Z$ in the kernel. Forgetting the enhancement retains the
+signature difference and thus detects the entire kernel on every
+source. A coset is a translate of this lattice. Removing paired
+signs proves the assertion about bottoms. Only the first signature
+row has a metaplectic parity condition, and $4$ is even.
+\end{proofnote}
+
+\begin{lemma}[Lifting an entire comparison to the doubled group]\label{Tco-double}
+\uses{Tco-twist,Tco-kudla,Tco-antisplit,Tco-signatures,Tco-bottom}
+Write $U^-=(U,-\langle\ ,\ \rangle_U)$,
+$U^\square=U\oplus U^-$ and $X=\{(u,u):u\in U\}$.
+The space $U^\square$ is split of dimension $2m$ with Lagrangian
+$X$ of dimension $m$. After removing one common character of
+$G(U)$, all members of a $K_U$-coset can be lifted to a common
+$K_{U^\square}$-coset. The dimensions of the chosen levels can
+be prescribed, including virtual ones. If $m>0$, restriction is
+bijective between these two translated cosets in the finite
+comparison and in each signature row.
+\record{Tco-double}{Sun--Zhu, pp.955--956, Lemmas 3.12--3.14, p.964, section 5.2, and p.966, Proposition 5.6}{howeConservation.double}
+\evidence{derived}
+\audit{One character of the original source is removed from every tower and from the quotient label. There is no need to extend that character to the doubled group.}
+\end{lemma}
+\begin{proofnote}{Tco-double}{complete}
+The diagonal is totally isotropic of half dimension. Lift the
+ordinary bottom of one tower to this split source and correct
+the restriction by a character $\chi$ as in \ref{Tco-bottom}.
+Remove $\chi$ everywhere by \ref{Tco-twist}. Every required
+difference comes from a single stable kernel element by definition.
+Use its value at $U^\square$ and then add integral multiples of
+$H_{U^\square}$ to set the dimensions. For the finite comparison
+the kernel generator survives on both nonzero sources. In the
+signature rows the signature difference detects it on both.
+These observations give the asserted bijection. For instance
+$O^*(2)$ is a circle and can carry extra twists. They are handled
+by this common change of label even when the split doubled source
+has no such characters.
+\end{proofnote}
+
+\section{The two inequalities for a finite comparison}\label{sec:Tco-upper}
+
+\begin{proposition}[Complementary levels cover every compatible label]\label{Tco-cover}
+\uses{Tco-antisplit,Tco-double,Tsi-doublingHom,Tsi-doubling,Tsi-nonarchSequence,Tsi-realSequence}
+In the finite comparison let $t-s=t_U^\circ$, $C=2m+d$ and take
+levels $\ell,r$ in their respective dimension progressions,
+allowing virtual levels. If
+\[
+ \ell+r=C-2 ,
+\]
+then each compatible $\pi$ occurs at one or both of these levels.
+\record{Tco-cover}{Sun--Zhu, pp.964--967, Proposition 5.2, Lemmas 5.3--5.4, Proposition 5.6, and p.975, section 7.2, Case 1}{howeConservation.cover}
+\evidence{derived}
+\audit{The offset is two in total dimension. Here only coverage is proved. Disjointness will require the lower bound.}
+\end{proposition}
+\begin{proofnote}{Tco-cover}{complete}
+When $m=0$, compatible labels occur at every actual level, and
+the sum of the two integer plane indices is $-1$. Exactly one
+index is nonnegative. Otherwise apply \ref{Tco-double} and name
+the two lifted levels $\alpha,\beta$ in decreasing order of
+dimension. By \ref{Tsi-nonarchSequence} or \ref{Tsi-realSequence}
+the relevant Siegel series on $\bar G(U^\square)$ fits into
+\[
+ 0\longrightarrow Q_\alpha\longrightarrow
+ I(\chi_{\alpha,X})\longrightarrow Q_\beta\longrightarrow0 .
+\]
+Restrict to the first $\bar G(U)$ and use \ref{Tsi-doublingHom}
+to take a nonzero map from the middle term to the transported
+label. If the restriction to $Q_\alpha$ is nonzero, keep it.
+If it vanishes, the map factors nontrivially through $Q_\beta$.
+At infinity use the quotient topology in the exact sequence.
+Either way \ref{Tsi-doubling} implies occurrence in the
+corresponding restricted oscillator. Undo the common twist.
+There is no extension of a map from the submodule in this proof.
+\end{proofnote}
+
+\begin{corollary}[The stable threshold and the upper sum]\label{Tco-upper}
+\uses{Tco-cover,Tco-antisplit}
+Under the finite comparison hypotheses each compatible $\pi$
+satisfies
+\[
+ n_t(\pi)\le b_t+2m,\qquad n_t(\pi)+n_s(\pi)\le C .
+\]
+\record{Tco-upper}{Sun--Zhu, pp.966--967, Corollary 5.7 and (63). Direct use of virtual levels}{howeConservation.upper}
+\evidence{derived}
+\audit{This deduction of finiteness uses no prior stable-range nonvanishing.}
+\end{corollary}
+\begin{proofnote}{Tco-upper}{complete}
+Take $\ell=b_t+2m$ and $r=b_s-2$. The latter level is virtual,
+and $b_t+b_s=d$, so \ref{Tco-cover} gives occurrence at $\ell$.
+In particular $k=n_t(\pi)$ is finite. Next take $\ell=k-2$ and
+$r=C-k$. The parities are correct because $k\equiv b_t\bmod2$.
+The first level is absent even if $k=b_t$. Coverage forces the
+second to occur.
+\end{proofnote}
+
+\begin{lemma}[Closing the four inequalities]\label{Tco-square}
+\uses{Tco-upper,Tco-mixed,Tco-cover}
+Assume in addition that
+$n_{t_U^\circ}(\mathbf1_U)\ge C$. For all compatible $\pi$ one has
+\[
+ n_t(\pi)+n_s(\pi)=C,\qquad
+ n_t(\pi)=n_{-t}(\pi^\vee),\qquad
+ n_s(\pi)=n_{-s}(\pi^\vee).
+\]
+Exactly one of the two levels in \ref{Tco-cover} occurs. In Witt
+indices the equality is $j_t(\pi)+j_s(\pi)=m$.
+\record{Tco-square}{Sun--Zhu, p.946, (10)--(12), and p.967, remark after Corollary 5.7}{howeConservation.fourInequalities}
+\evidence{derived}
+\audit{The contragredient equalities here are consequences. No involution realizing the contragredient is required, including for quaternionic groups over non-archimedean fields.}
+\end{lemma}
+\begin{proofnote}{Tco-square}{complete}
+Set $a=n_t(\pi)$, $b=n_s(\pi)$, $c=n_{-t}(\pi^\vee)$ and
+$e=n_{-s}(\pi^\vee)$. The difference has order dividing two, so
+both orderings and the negated towers give the same obstruction.
+By \ref{Tco-upper} and \ref{Tco-mixed},
+\[
+ a+b\le C,\qquad c+e\le C,\qquad a+e\ge C,\qquad b+c\ge C .
+\]
+The sums of the two left pairs coincide. Thus each inequality is
+an equality. Subtraction gives $a=c$ and $b=e$. Simultaneous
+occurrence at levels adding to $C-2$ would give $a+b\le C-2$.
+Finally subtract $b_t+b_s=d$ and divide by two.
+\end{proofnote}
+
+\section{Why the trivial representation occurs late over a non-archimedean field}\label{sec:Tco-null}
+
+For the rest of this section $F$ is non-archimedean.
+Let $A_U$ be the oscillator at the anisotropic bottom $V^\circ$
+of $t_U^\circ$. It is a representation of $G(U)$ because the
+symplectic source, if present, sees target dimension four. Write
+$G=G(U)$ and $\mathcal S$ for locally constant compactly supported
+functions. Our goal for $m>0$ is the vanishing of
+\[
+ \operatorname{Hom}_{G}
+ \bigl(\mathcal S(U^{m-1})\otimes A_U,\mathbf1\bigr).
+\]
+Indeed this is exactly the last level before Witt index $m$.
+The argument first handles the bottom, then the null cone and
+finally its complement.
+
+\begin{lemma}[The anisotropic oscillator and a Siegel radical]\label{Tco-radical}
+\uses{Tco-antisplit,Tco-kudla}
+If $U$ is split, $X\subset U$ is Lagrangian and $N(X)$ is the
+unipotent radical of its stabilizer, the $N(X)$-invariant linear
+functionals on $A_U$ form the line spanned by $\lambda_X$.
+For $V^\circ\ne0$ and $U\ne0$ this line has no nonzero $G$-fixed
+vector.
+\record{Tco-radical}{Sun--Zhu, pp.957, 968, (39), Lemmas 6.4--6.5. Schrödinger multiplication formula}{howeConservation.radical}
+\evidence{derived}
+\audit{Vanishing of the entire Gram matrix forces every entry of a tuple to vanish because the target is anisotropic.}
+\end{lemma}
+\begin{proofnote}{Tco-radical}{complete}
+Choose an opposite Lagrangian $Y$. In the Schrödinger realization
+on $Y\otimes_D V^\circ$ the subgroup $X\otimes_D V^\circ$ acts
+by linear phases. The functional $\lambda_X$ is evaluation at zero.
+A shear $n_B$ from $Y$ to $X$ acts by multiplication by the
+quadratic phase obtained by pairing $B$ with the Gram matrix of
+the tuple in $V^\circ$. To see the dependence on $B$, conjugate
+translations by multiplication by
+$\psi(\pm\langle By,y\rangle_W/2)$, with sign set by the order of
+the two Lagrangians. Polarization gives the added linear phase
+for the shear. Any scalar ambiguity is fixed by evaluation at
+zero, since the inducing character is trivial on the radical.
+The sum over the matrix entries of $B$ pairs with all entries of
+the Gram matrix by the reduced trace pairing. This pairing is
+nondegenerate on the required symmetry subspaces, by decomposing
+the full matrix space into the two eigenspaces of adjoint and
+using characteristic different from two.
+
+At every nonzero tuple the Gram matrix is nonzero. Varying $B$
+and scaling it over $F$ gives a phase different from one near
+that tuple. Subdivide any compact support away from zero into
+finitely many compact open pieces on which such phases are
+constant. A functional fixed by the shears vanishes on each
+piece. A locally constant function vanishing at zero has support
+away from zero, so the invariant functional factors through the
+value at zero. This also holds for the zero target. When both
+spaces are nonzero, the multiplier of $\lambda_X$ on the Levi
+is $|p|_X^{d/2}$, by the kernel condition. Scalar dilations of
+$X$ make this nontrivial.
+\end{proofnote}
+
+\begin{lemma}[The bottom for every nonzero source]\label{Tco-base}
+\uses{Tco-radical,Tco-bottom,Tsi-rallis,Tsi-nonarchSequence}
+For $m>0$ one has $\operatorname{Hom}_G(A_U,\mathbf1)=0$.
+\record{Tco-base}{Sun--Zhu, pp.965--966 and 968--969, Lemma 5.5, (61)--(62), Lemmas 6.6--6.7, (65)--(69)}{howeConservation.bottomVanishing}
+\evidence{derived}
+\audit{The converse passage from occurrence to a functional on a Siegel image is used only for the anisotropic bottom in dimension one.}
+\end{lemma}
+\begin{proofnote}{Tco-base}{complete}
+For $d=0$ a reflection acts by minus one. For an alternating
+source use \ref{Tco-radical}. In every remaining case a nonzero
+nondegenerate line $L$ exists. Indeed if all diagonal values of
+the form vanished, polarization with scalars in $D$ would force
+an alternating form over $F$. By restriction $A_U$ factors as
+$A_L\otimes A_{L^\perp}$ with the first group acting only on
+$A_L$. It suffices to handle $m=1$.
+
+Now $G$ and $G(V^\circ)$ are compact. On $U^\square$ take the
+anti-split bottom $\alpha$, whose two factors have opposite
+Heisenberg forms. The diagonal Schrödinger functional identifies
+them as dual oscillator models. In detail, the invariant pairing
+of a model with its complex conjugate is invariant under the
+diagonal Heisenberg polarization. Its line is unique. The
+diagonal $G$ acts trivially on that line because $\kappa=1$ and
+the modulus on $X$ is one there. Thus the second factor has the
+contragredient source action. Extend the first factor to the
+target, and the second by the conjugate action. These extensions
+make the functional target invariant.
+
+A nonzero $G$-invariant functional on $A_U$ would give a nonzero
+$G$-fixed vector by compact averaging. Its target translates
+span a nonzero finite-dimensional space $B$ of fixed vectors,
+since open stabilizers have finite index. Project onto $B$ with
+an invariant inner product and do the conjugate construction
+on the other factor. Contracting yields a nonzero functional
+invariant under $G(U)\times G(U^-)$ and the diagonal target.
+By \ref{Tsi-rallis} this descends to $Q_\alpha$.
+
+On the other hand $\dim_D U^\square=2$, so the complementary
+dimension to $d$ is zero. By \ref{Tsi-nonarchSequence} we have
+\[
+ 0\longrightarrow Q_\alpha\longrightarrow I(\chi_{\alpha,X})
+ \longrightarrow \mathbf1\longrightarrow0 .
+\]
+Every Lagrangian in $U^\square$ is the graph of an isometry,
+since both original lines are anisotropic. The first $G$ acts
+simply transitively on these graphs. Restriction identifies the
+series with $C^\infty(G)$, as its inducing line has trivial
+stabilizer in this first group. Haar integration spans the
+invariant functionals there. Compact averaging splits the
+sequence over $G$, so the trivial quotient already accounts for
+the whole invariant dual. This contradicts the functional on
+$Q_\alpha$.
+\end{proofnote}
+
+\begin{lemma}[Vanishing on the lower ranks of the null cone]\label{Tco-small}
+\uses{Tco-base,Tco-bottom}
+Set $k=m-1$ and define
+\[
+ \Gamma=\{x\in U^k:\langle x_i,x_j\rangle_U=0\text{ for all }i,j\},
+ \quad
+ \Gamma_i=\{x\in\Gamma:\dim_D \textstyle\sum_j x_jD=i\}.
+\]
+If $2i<m$ then
+$\operatorname{Hom}_G(\mathcal S(\Gamma_i)\otimes A_U,\mathbf1)=0$.
+Thus a $G$-invariant functional on the cone with these coefficients
+is determined by its restriction to $\Gamma_{m/2}$ when this
+stratum exists, and is zero otherwise.
+\record{Tco-small}{Sun--Zhu, pp.969--970, Lemma 6.8 and (70). Bernstein--Zelevinsky, Chapter I, Proposition 2.29}{howeConservation.lowerRanks}
+\evidence{derived}
+\audit{Averages over compact open subgroups suffice one test at a time. No smoothness assumption is imposed on an arbitrary linear functional.}
+\end{lemma}
+\begin{proofnote}{Tco-small}{complete}
+Change the tuple coordinates by right multiplication by $h^{-1}$
+for $h\in GL_k(D)$. Witt extension and basis changes make the
+stratum a single orbit for $G\times GL_k(D)$. It suffices to
+kill all $G\times L$-invariant functionals for compact open
+$L\subset GL_k(D)$. For any test, choose such an $L$ fixing it
+and average the functional over $L$ without changing that value.
+The $G\times L$ orbits are open in the stratum, so compactly
+supported tests meet only finitely many.
+
+At a tuple $x$ on an open orbit, Frobenius descent reduces the
+functional to a functional on $A_U$ equivariant under the
+stabilizer up to the positive modular character. To apply compact-support
+reciprocity, pull the functional back through integration over
+right stabilizer cosets. On the group the invariant functional
+on tests with coefficients is given by integrating the evaluation
+of a fixed functional on the coefficient translated by the inverse
+group element. Right translations by the stabilizer give precisely
+the modulus correction. Integration onto tests on the quotient
+is surjective using local sections and functions of integral one
+in the fiber.
+
+Extend the isotropic span of $x$ to a hyperbolic summand of
+dimension $2i$ and let $B$ be its nondegenerate complement.
+The stabilizer contains $G(B)$, acting trivially on the tuple.
+Its positive character is trivial since the full isometry group
+has only unitary characters, as in Sun--Zhu, Theorem 3.3.
+The oscillator has $G(B)$-factor $A_B$. Since $\dim_D B>0$,
+\ref{Tco-base} kills the functional.
+
+Ranks at most $i$ are closed. For a closed subset of a locally
+compact totally disconnected space in this filtration, compactly
+supported locally constant functions extend by finite compact
+open partitions. The kernel of restriction is the space of tests
+on the open complement. Iterating this exact sequence proves the
+last assertion.
+\end{proofnote}
+
+\begin{lemma}[The scalar exponent on the maximal isotropic stratum]\label{Tco-scale}
+\uses{Tco-small,Tco-radical,Tco-kudla,Tsi-modulus}
+Suppose $m=2r>0$ and $U$ is split. For $a\in E^\times$ act on
+tuples by $x\mapsto xa^{-1}$, on tests by
+$(a f)(x)=f(xa)$, and on functionals by the dual action. On
+$\operatorname{Hom}_G(\mathcal S(\Gamma_r)\otimes A_U,\mathbf1)$
+this last action is multiplication by $|a|_E^c$, where
+\[
+ \rho_r=\frac{2r+d-2}{4},\qquad \rho_1=\frac d4,\qquad
+ c=2\delta^2 r(\rho_r-\rho_1)=\delta^2 r(r-1).
+\]
+\record{Tco-scale}{Sun--Zhu, pp.964, 970--971, (59), Lemmas 6.9--6.11 and (71). Fiberwise Haar calculation}{howeConservation.scalarExponent}
+\evidence{derived}
+\audit{Both the quotient measure and the coefficient line contribute. The exponent uses the degree of the division algebra squared and the normalized absolute value of its center.}
+\end{lemma}
+\begin{proofnote}{Tco-scale}{complete}
+View a tuple as a map $D^k\to U$. Over a fixed kernel the
+remaining freedom is an isotropic frame spanning a Lagrangian
+$X$. Its stabilizer in $G$ fixes $X$ pointwise and equals
+$N=N(X)$. The frame space is $G/N$. On a Grassmannian chart
+choose bases of the quotient by the kernel, by a fixed nonzero
+minor. This trivializes the stratum locally as a product of that
+chart and $G/N$. The group acts on the second factor only, as
+does the scalar action. Tests on compact open rectangles are
+finite sums of products. We may therefore hold the first test
+fixed and compute on $G/N$, without restricting an arbitrary
+distribution to a single fiber.
+
+Let $m_a$ be the Levi element acting by $a$ on $X$ and by the
+inverse adjoint on its opposite. Scalars on points act by right
+translation by $m_a^{-1}$. Both $G$ and $N$ are unimodular. For
+the invariant measure $d\dot g$ on $G/N$,
+\[
+ (R_{m_a^{-1}})_*d\dot g
+   =\delta_{P(X)}(m_a)d\dot g
+   = |a|_E^{2\delta^2 r\rho_r}d\dot g .
+\]
+Indeed in the quotient integral for Haar measure on $G$ replace
+$gnm_a^{-1}$ by $gm_a^{-1}(m_anm_a^{-1})$. The change of the
+inner variable contributes the inverse determinant on the Lie
+algebra of $N$, hence the outer measure contributes that
+determinant. It is $|m_a|_X^{2\rho_r}$ by \ref{Tsi-modulus}, and
+$|m_a|_X=|a|_E^{\delta^2 r}$.
+
+By the same descent as for the lower ranks a functional on the
+fiber has the form
+\[
+ f\otimes v\longmapsto
+ \int_{G/N} f(gN)\lambda_X(A_U(g^{-1})v)\,d\dot g
+\]
+up to scalar, by \ref{Tco-radical}. Acting on the functional
+replaces $f(gN)$ by $f(gm_a^{-1}N)$. With the new variable,
+$\lambda_X$ is precomposed by $A_U(m_a^{-1})$ and so contributes
+$|a|_E^{-\delta^2 rd/2}$ by \ref{Tco-kudla}. Multiplying the
+two factors gives $c$. This exponent is independent of the
+Grassmannian chart and hence applies to every test.
+\end{proofnote}
+
+\begin{lemma}[Fourier transform excludes support on both null cones]\label{Tco-fourier}
+\uses{Tco-small,Tco-scale}
+For a $G$-invariant functional $\lambda$ on
+$\mathcal S(U^{m-1})\otimes A_U$ take the Fourier transform
+$\widehat\lambda(f\otimes v)=\lambda(\mathcal F f\otimes v)$
+in the first variable. If both functionals vanish on tests
+supported outside $\Gamma$, then $\lambda=0$.
+\record{Tco-fourier}{Sun--Zhu, pp.971--972, (72)--(76), Lemma 6.12 and Corollary 6.13}{howeConservation.fourier}
+\evidence{derived}
+\audit{Fourier inversion and the change of Haar measure are over the local field. The involution on the scalar must be retained for a quadratic extension.}
+\end{lemma}
+\begin{proofnote}{Tco-fourier}{complete}
+Use the nondegenerate $F$-bilinear pairing on the tuple space
+given by summing
+$(\langle x,y\rangle_U+\langle x,y\rangle_U^\iota)/2$
+over coordinates. The transform with $\psi$ and self-dual measure
+is invertible and commutes with $G$. The support hypothesis lets
+both functionals factor through tests on $\Gamma$. If $U$ is
+not split, \ref{Tco-small} already gives vanishing. Otherwise
+$m=2r$ and the restriction to the top stratum is injective on
+invariant functionals. Both therefore have exponent $c$ by
+\ref{Tco-scale}. On tests, change of variables gives
+\[
+ \mathcal F(af)=|a|_E^{-M}\,(a^{-1})^\iota\,\mathcal F(f),
+ \qquad M=\dim_E(U^{m-1})=\delta^2 m(m-1),
+\]
+where the scalar next to $\mathcal F(f)$ acts by dilation.
+Consequently $\widehat\lambda$ also has exponent $M-c$, since
+$|a^\iota|_E=|a|_E$. As
+$M-2c=2\delta^2r^2>0$, a uniformizer distinguishes the two
+characters. Thus $\widehat\lambda=0$ and inversion gives the claim.
+\end{proofnote}
+
+\begin{proposition}[Descent off the cone and late trivial occurrence]\label{Tco-late}
+\uses{Tco-base,Tco-fourier,Tco-bottom,Tco-upper,Tco-persistence}
+For every nonzero source over a non-archimedean field,
+\[
+ \operatorname{Hom}_G(\mathcal S(U^{m-1})\otimes A_U,\mathbf1)=0.
+\]
+For all sources, including dimension zero,
+$n_{t_U^\circ}(\mathbf1_U)=2m+d$.
+\record{Tco-late}{Sun--Zhu, pp.967--968 and 972--973, Propositions 6.1, 6.3, (64), (77)--(79), Lemmas 6.14--6.15}{howeConservation.late}
+\evidence{derived}
+\audit{Induction applies to the orthogonal complement and the same stable anti-split enhancement restricted to it. Fourier vanishing is invoked after descent.}
+\end{proposition}
+\begin{proofnote}{Tco-late}{complete}
+Induct on $m$. Use \ref{Tco-base} for $m=1$. For an alternating
+plane every single vector lies in the cone, so
+\ref{Tco-fourier} applies. In larger dimensions put $e=2$ in
+the alternating case and $e=1$ otherwise. Outside the cone the
+span contains a nondegenerate $e$-space $B$, by taking two
+vectors with nonzero pairing or a vector of nonzero norm.
+A change of tuple coordinates makes the first $e$ vectors a
+basis of $B$. Set $H=G(B^\perp)$ and
+\[
+ S_B=\operatorname{Bases}(B)\times U^{m-e-1},\qquad
+ \Phi:G\times S_B\longrightarrow U^{m-1},\quad (x,v)\mapsto xv .
+\]
+The map is a submersion. At the identity, varying the basis
+accounts for components in $B$. The off-diagonal block of a
+skew-adjoint infinitesimal transformation can be any map
+$B\to B^\perp$, with opposite block its negative adjoint.
+The remaining tuple entries vary freely. Translation gives
+surjectivity of the differential everywhere.
+
+The image is open. With Haar measures on $G$ and on the vector
+spaces, pushforward maps tests onto all tests on this open set.
+Indeed local submersion coordinates make the map a projection.
+The Jacobian absolute value is locally constant on small charts,
+and a compactly supported function of integral one in a fiber
+lifts each test on the base. A finite compact open partition
+handles its support. The map is equivariant for
+$(g,h)(x,v)=(gxh^{-1},hv)$ on the source and $(g,h)y=gy$ on the
+target. The measures are invariant, since the group is unimodular
+and the isometries have absolute determinant one.
+
+Pull a functional back along this surjection tensored with $A_U$.
+Descent along the first group variable gives
+\[
+ \operatorname{Hom}_{G\times H}
+  (\mathcal S(G\times S_B)\otimes A_U,\mathbf1)
+ \simeq
+ \operatorname{Hom}_H(\mathcal S(S_B)\otimes A_U|_H,\mathbf1).
+\]
+Here $H$ acts trivially on the coefficient on the left. Integrating
+the first variable with coefficient $A_U(x^{-1})v$ transports the
+right translation by $h^{-1}$ to the usual $H$ action on the
+coefficient on the right. The right-hand test space and coefficient
+factor into trivial $H$-spaces times
+$\mathcal S((B^\perp)^{m-e-1})\otimes A_{B^\perp}$.
+The induction hypothesis kills the latter invariant dual because
+$\dim_D B^\perp=m-e>0$.
+
+All such opens and their coordinate changes cover the complement
+of $\Gamma$. Finite partitions of supports show that every
+invariant functional vanishes there. Its Fourier transform is
+also invariant and hence vanishes there. Now apply
+\ref{Tco-fourier}. The resulting vanishing at Witt index $m-1$
+excludes every earlier level by persistence, and
+\ref{Tco-upper} supplies occurrence at index $m$. When $m=0$
+the bottom itself gives the answer.
+\end{proofnote}
+
+\section{Non-archimedean conservation and the two-sided test}\label{sec:Tco-nonarchimedean}
+
+\begin{theorem}[Conservation over a non-archimedean local field of characteristic zero]\label{Tco-nonarchimedean}
+\uses{Tco-antisplit,Tco-late,Tco-square}
+Let $t-s=t_U^\circ$ and let $\pi$ be an irreducible admissible
+smooth representation of $\bar G(U)$ compatible with $t$.
+Then
+\[
+ n_t(\pi)+n_s(\pi)=2m+d,\qquad
+ j_t(\pi)+j_s(\pi)=m,\qquad n_t(\pi)=n_{-t}(\pi^\vee).
+\]
+For $\ell+r=2m+d-2$ in the two progressions, exactly one level
+contains $\pi$. This includes all five rows of
+\ref{Tco-antisplit} and all residue characteristics.
+\record{Tco-nonarchimedean}{Sun--Zhu, pp.945--946, Theorem 1.10 and (12), pp.966--973, and p.979, remark (b)}{howeConservation.nonarchimedean}
+\evidence{derived}
+\audit{Characteristic zero is the local-field hypothesis of the conservation theorem used here. The residue characteristic may be two. No assumption of temperedness or unitarity of the label enters.}
+\end{theorem}
+\begin{proofnote}{Tco-nonarchimedean}{complete}
+The difference is compatible with the trivial representation.
+In particular for a symplectic source the two targets have the
+same parity, so $\pi$ is also compatible with $s$. Apply
+\ref{Tco-late} to supply the only missing hypothesis of
+\ref{Tco-square}. For $m=0$ the two plane indices are both zero
+and the bottom degrees add to $d$.
+\end{proofnote}
+
+\begin{example}[Quadratic targets and the equal-dimension dichotomy]\label{Tco-quadratic}
+\uses{Tco-nonarchimedean}
+Let $G(U)=Sp(2r,F)$ over a non-archimedean field and fix a
+quadratic character, allowing the trivial one. The invariant on
+a quadratic target of dimension $\ell$ is
+\[
+ \chi_V(x)=(x,(-1)^{\ell(\ell-1)/2}\det V)_F
+\]
+using the Hilbert symbol. Here $\det V$ is the determinant
+of the matrix of the quadratic polynomial, equal to
+$2^{-\ell}$ times the determinant of its polar bilinear form.
+At fixed parity and character the two
+ordinary towers have bottom dimensions as follows.
+\[
+\begin{array}{c|c|c}
+ \text{parity}&\chi_V&(b_+,b_-)\\ \hline
+ \text{even}&1&(0,4)\\
+ \text{even}&\ne1&(2,2)\\
+ \text{odd}&\text{any}&(1,3)
+\end{array}
+\]
+Their compatible first occurrences sum to $4r+4$. In odd parity
+a genuine metaplectic label occurs in exactly one tower at
+dimension $2r+1$, with a missing space counted as virtual. In
+even parity with trivial character the trivial linear label has
+indices $0$ and $4r+4$.
+\record{Tco-quadratic}{Kudla--Rallis, On First Occurrence, preprint pp.19--22, Definition 3.4, Theorem 3.8 and Corollary 3.10. Sun--Zhu, pp.961--963, (54)}{howeConservation.quadratic}
+\evidence{derived}
+\audit{Here $r$ is symplectic rank, so the source dimension in the conservation theorem is $2r$. The signs distinguish towers with the tower-normalized Hasse invariant.}
+\end{example}
+\begin{proofnote}{Tco-quadratic}{complete}
+The classification on p.19 of Kudla--Rallis gives the zero
+space and a quaternion division norm in the first row, two
+inequivalent scalings of the quadratic extension norm in the
+second, and a line and a scaled trace-zero quaternion norm in
+the third. The signed determinant is unchanged by a hyperbolic
+plane. Formula (54) of Sun--Zhu gives the same residual character
+for the two towers in each row, using the Weil-index character
+in odd parity. The two distinct classes therefore differ by
+$t_U^\circ$. There is no source character ambiguity for the
+symplectic group. Apply \ref{Tco-nonarchimedean} with $m=2r$,
+$d=4$. For the odd test, $2(2r+1)=4r+4-2$. For the last assertion
+the oscillator at the zero target is the trivial representation.
+\end{proofnote}
+
+\begin{example}[Unitary and quaternionic constants]\label{Tco-division}
+\uses{Tco-nonarchimedean,Tco-antisplit}
+Over a non-archimedean field choose the enhancement of the
+second tower by subtracting $t_U^\circ$ from the first. Unitary
+sources of dimension $m$ give the sum $2m+2$. A quaternionic
+Hermitian source gives $2m+3$, and a quaternionic skew-Hermitian
+source gives $2m+1$. For the last two cases the towers have
+opposite dimension parity.
+\record{Tco-division}{Sun--Zhu, pp.942, 945, (4), Theorem 1.10 and pp.947--948, section 2.2}{howeConservation.division}
+\evidence{derived}
+\audit{For a unitary source one must keep the splitting or its transport in the enhancement. The dimension of a quaternionic module is taken over the division algebra.}
+\end{example}
+\begin{proofnote}{Tco-division}{complete}
+Opposite sign makes the targets respectively unitary,
+quaternionic skew-Hermitian and quaternionic Hermitian.
+Substitute $d=2,3,1$ in that order. The two bottom dimensions
+sum to $d$ and adding planes preserves their respective parities.
+In particular if the first quaternionic Hermitian source tower
+has bottom zero and the label is trivial there, the other first
+occurrence is $2m+3$, with exactly $m$ planes added to a
+three-dimensional bottom.
+\end{proofnote}
+
+\begin{proposition}[What two-sided multiplicity one gives at a complementary pair]\label{Tco-droschl}
+\uses{Tsi-droschl,Tsi-nonarchSequence,Tsi-doubling,Tco-double,Tco-nonarchimedean}
+Use a linear non-archimedean symplectic, orthogonal or unitary
+source $G$ and the complementary sequence on its double, after
+the common twist. Suppose the middle term is the normalized
+$I(\chi,z)$ of \ref{Tsi-droschl}, $\chi$ a unitary character of
+$E^\times$, and write it as an extension
+\[
+ 0\longrightarrow Q_\alpha\longrightarrow I(\chi,z)
+ \longrightarrow Q_\beta\longrightarrow0,\qquad
+ Z=\pi\boxtimes((\chi\circ\det)\otimes\pi^\vee).
+\]
+If the $\alpha$-level is absent, then
+$\dim\operatorname{Hom}_{G\times G}(Q_\beta,Z)=1$.
+If the $\beta$-level is absent, the restriction of the
+one-dimensional space of maps from $I(\chi,z)$ to $Z$ injects
+into $\operatorname{Hom}_{G\times G}(Q_\alpha,Z)$.
+In particular two-sided nonvanishing alone suffices for coverage.
+\record{Tco-droschl}{Droschl, Advances in Mathematics 464 (2025), 110145, pp.3, 45, Theorem 5.2.1. Sun--Zhu, pp.964--966, Lemma 5.4 and Proposition 5.6}{howeConservation.twoSided}
+\evidence{derived}
+\audit{The exact sequence need not split. The second assertion gives no surjectivity of restriction. This use of Droschl's linear-group theorem excludes a genuine metaplectic source and division quaternionic groups.}
+\end{proposition}
+\begin{proofnote}{Tco-droschl}{complete}
+Write $H(B)=\operatorname{Hom}_{G\times G}(B,Z)$. A nonzero map
+can be evaluated against a linear functional of the second
+factor to give a nonzero first-group map to $\pi$. Thus absence
+at a level forces $H(Q)$ for its image to vanish by
+\ref{Tsi-doubling}. The sequence
+\[
+ 0\longrightarrow H(Q_\beta)\longrightarrow H(I(\chi,z))
+ \longrightarrow H(Q_\alpha)
+\]
+is exact. The middle dimension is one by \ref{Tsi-droschl}.
+The two claims follow separately by setting the corresponding
+outer space to zero. This proves coverage even before the lower
+bound. Conservation then ensures that exactly one level is absent.
+\end{proofnote}
+
+\begin{corollary}[The critical parameters in the Kudla--Rallis argument]\label{Tco-critical}
+\uses{Tco-droschl,Tco-quadratic,Tsi-droschl}
+For $Sp(2r,F)$ and even-dimensional quadratic targets the
+multiplicity hypothesis in Kudla--Rallis, Theorem 3.9, holds
+for every irreducible smooth linear $\pi$. In their normalized
+variable $z=\ell/2-(2r+1)/2$ the required finite sets are
+\[
+ \begin{cases}
+ [-r-\tfrac12,r+\tfrac12]\cap(\mathbb Z+\tfrac12),&\chi=1,\\
+ [-r+\tfrac12,r-\tfrac12]\cap(\mathbb Z+\tfrac12),&\chi\ne1 .
+ \end{cases}
+\]
+\record{Tco-critical}{Kudla--Rallis, On First Occurrence, preprint pp.21--22, 26--28, Theorem 3.9, Proposition 4.1 and (4.10)--(4.13). Droschl, Theorem 5.2.1}{howeConservation.critical}
+\evidence{derived}
+\audit{The odd-parity row in Kudla--Rallis involves a covering group and is outside this application. The one-sided proof of the sum above does not require a two-sided multiplicity computation.}
+\end{corollary}
+\begin{proofnote}{Tco-critical}{complete}
+For the double of the symplectic source the square root of the
+Siegel modulus has exponent $(2r+1)/2$. Subtract it from the
+evaluation exponent $\ell/2$. The determinant on the second
+symplectic group is one and the quadratic character is unitary,
+so \ref{Tsi-droschl} gives dimension one with second factor
+$\pi^\vee$ at every complex $z$, hence at the parameters on
+p.21 of Kudla--Rallis. Their Theorem 3.9 now applies.
+
+To see how the critical test works, write $h$ for the smaller
+first occurrence. When $h=0$ use the trivial-label example.
+When $h=2$ and $\chi\ne1$ the other tower has bottom two,
+so the stable bound $4r+2$ there and the lower sum suffice.
+In the remaining cases $2\le h\le 2r+2$, the last inequality
+following from generation of the series by both images at
+$2r+2$ in (4.10). Both images at $h-2$
+have zero two-sided Hom by minimality. At the reflected
+dimension $4r+4-h$, (4.10)--(4.12) identify the quotient
+of the series by the intersection of its two images with
+the sum of the two lower images, using zero for nonexistent
+spaces. A nonzero map to $\pi\boxtimes\pi^\vee$ cannot vanish
+on the intersection. Its restriction to the opposite tower's
+image is thus nonzero and forces occurrence there. The lower
+bound gives equality. This includes the balanced case $h=2r+2$
+on pp.27--28, where the intersection is $X(1/2)$ in their
+notation. Equivalently, use the complementary tests of
+\ref{Tco-droschl} at $h-2$ and $4r+4-h$.
+\end{proofnote}
+
+\section{The archimedean obstruction in Fock coordinates}\label{sec:Tco-symbol}
+
+At infinity a first occurrence can be bounded below before passing
+from polynomials to smooth vectors. The next argument gives the
+specific obstruction to the one-dimensional quotient needed here.
+It uses the quadratic multiplication terms in the oscillator and
+works even when the full ideal of their common zero locus is not
+known.
+
+\begin{lemma}[The first nonzero degree of a character quotient]\label{Tco-symbol}
+\uses{T-oscillator,T-restrict,Tmod-vacuum}
+Write $\mathcal P=\mathcal L\otimes\operatorname{Sym}(Z)$ in
+creation variables $Z$, with vacuum line $\mathcal L$ and compact
+source $K$. For each complexified source Lie algebra element let
+$q_X$ be the degree-raising quadratic multiplier, possibly zero.
+Put $J=(q_X:X\in\mathfrak g_{\mathbb C})$ in $\operatorname{Sym}(Z)$.
+If a one-dimensional source representation $\eta$ is an algebraic
+quotient of $\mathcal P$, then
+$\mathcal L\otimes(\operatorname{Sym}(Z)/J)$ contains
+$\eta|_K$. This is necessary also for a smooth quotient.
+\record{Tco-symbol}{Degree filtration of the oscillator. Compare Howe, Transcending, sections 1--2, and Loke--Ma, Compositio 151 (2015), pp.181--182, 199--200}{howeConservation.symbol}
+\evidence{derived}
+\audit{The conclusion concerns a necessary compact type in a graded quotient. It gives no lift from a polynomial intertwiner to a continuous one.}
+\end{lemma}
+\begin{proofnote}{Tco-symbol}{complete}
+Let $h$ be the smallest homogeneous degree on which the map $A$
+is nonzero. For $f$ homogeneous of degree $h-2$,
+$A(Xf)=d\eta(X)A(f)=0$. The terms of degrees $h-2$ and $h-4$
+also map to zero. Hence $A(q_X f)=0$. This kills the degree
+$h$ part of the ideal, which is zero if $h<2$. The degree
+$h$ space is finite dimensional and $K$ preserves the grading
+and the ideal. Compact complete reducibility proves the claim.
+For a smooth map, restriction to the dense polynomial model
+is nonzero by \ref{T-restrict}.
+\end{proofnote}
+
+\begin{lemma}[Full minors forced by a last weight or a determinant]\label{Tco-minors}
+\uses{Tco-symbol,H-weightTraceInput}
+Let $Y$ be an $r$ by $b$ matrix of polynomial variables, with
+$r>0$. The row variables transform as copies of the defining
+$GL_r$ representation. If a polynomial row type has highest
+weight $\lambda=(\lambda_1,\ldots,\lambda_r)$ with
+$\lambda_r\ge k>0$, its entire isotypic part is in the $k$-th
+power of the ideal of full $r$-row minors. Every polynomial
+transforming by determinant under $O(r,\mathbb R)$ on the rows
+is in the first power of that ideal. An empty list of full
+minors generates zero.
+\record{Tco-minors}{Finite-dimensional polynomial highest weights and Gaussian elimination. Derivation for the degree test}{howeConservation.minors}
+\evidence{derived}
+\audit{A contragredient row block is first treated as a defining block and its representation is then dualized. The ideal inclusion holds with extra independent variables as coefficients.}
+\end{lemma}
+\begin{proofnote}{Tco-minors}{complete}
+In each homogeneous degree decompose under the two general
+linear groups acting on rows and columns. Use the triangular
+convention in which adding earlier rows or columns to later ones
+fixes the leading minors $D_i$. A joint highest vector is
+invariant under these operations. On the dense open set where
+the first $\min(r,b)$ leading minors are nonzero they reduce the
+matrix to a rectangular diagonal matrix with entries $D_i/D_{i-1}$,
+where $D_0=1$. Torus weights force the restriction of a joint
+highest vector to be a single monomial with the row weights as
+exponents. Any row weights beyond $b$ must vanish. Thus the
+vector is a scalar times
+$\prod_i D_i^{\lambda_i-\lambda_{i+1}}$ with trailing zeros.
+This follows on all matrices by polynomial identity. When
+$\lambda_r\ge k$ this product contains $D_r^k$, and the ideal
+power is stable under both groups. The highest vectors generate
+all the asserted summands.
+
+A determinant polynomial vanishes on every real matrix of rank
+less than $r$ by reflecting in a line orthogonal to its columns.
+It therefore vanishes on the complex rank-deficient locus, by
+writing such matrices as products through a space of dimension
+$r-1$ and using polynomial identity on real entries. The space
+of polynomials vanishing there is stable under both general
+linear groups. A highest vector with $\lambda_r=0$ would be
+nonzero on a rectangular diagonal matrix of rank
+$\min(r-1,b)$. Thus all its constituents have $\lambda_r>0$,
+which proves the remaining assertion.
+\end{proofnote}
+
+\begin{lemma}[An exterior identity in the quadratic ideal]\label{Tco-exterior}
+\uses{Tco-symbol}
+For row vectors $x_1,\ldots,x_p$ in a complex space of dimension
+$b$ and $y_1,\ldots,y_q$ in its dual, if $p+q>b$, every product
+of a full $p$-row minor of $X$ and a full $q$-row minor of $Y$
+belongs to the ideal generated by the entries of $XY^t$.
+For $r$ vectors in a symplectic space of dimension $2b$, if
+$r>b$ every full $r$-row minor belongs to the ideal of the
+entries of $YJ_{2b}Y^t$, where $J_{2b}$ is a symplectic matrix.
+The first assertion permits substitutions, in particular $X=Y$
+using a symmetric form to identify the two spaces.
+\record{Tco-exterior}{Exterior multiplication and symplectic contraction in a Darboux basis}{howeConservation.exterior}
+\evidence{derived}
+\audit{This is membership in the generated ideal itself. Vanishing of the minors on the common zero set would only give radical membership.}
+\end{lemma}
+\begin{proofnote}{Tco-exterior}{complete}
+In dimension $2b$ let $L$ be exterior multiplication by
+$\sum_i e_i\wedge f_i$ in a Darboux basis, and let $\Lambda$
+be its adjoint for the Hermitian inner product with orthonormal
+wedge monomials. This is contraction by the symplectic pairing.
+For each basis pair the commutator $[\Lambda,L]$ contributes
+$1,0,-1$ on monomials containing zero, one or two of that pair.
+The total on degree $j$ is $b-j$. If $\Lambda v=0$ and $j>b$
+then $\|Lv\|^2=(b-j)\|v\|^2$, forcing $v=0$.
+The injective linear map in this degree has a linear left
+inverse, so remains injective after extending coefficients to
+any complex quotient algebra.
+
+Modulo all pairings among a list of vectors, contraction of
+their wedge is zero by expansion. In degree greater than $b$
+the wedge itself is zero, which proves the symplectic assertion.
+For the first assertion use the symplectic direct sum of the
+space and its dual. Each summand is isotropic and the cross
+pairings are precisely the entries of $XY^t$ up to sign. The
+wedge coordinates in the two summands are the stated products.
+One may now apply any polynomial substitution to the identity.
+\end{proofnote}
+
+\begin{lemma}[The row blocks and quadratic multipliers]\label{Tco-blocks}
+\uses{Tco-symbol,Tco-signatures,Tmod-real,Tmod-vacuum,Tco-double}
+Use the normalized pullback action for orthogonal sources with
+symplectic target of rank $j$. In the signature rows use a
+difference tower in $K_U$ and $\Delta=a-b>0$. Write $J_{2u}$
+for the standard skew matrix in dimension $2u$. The following
+are creation variables and generators contained in $J$, up to
+nonzero factors and simultaneous dualization. A row marked
+$\vee$ carries the dual defining compact type. Matrix products
+list all their entries.
+\[
+\begin{array}{c|c|c}
+ G(U)& \text{variable matrices and sizes}&
+          \text{quadratics used}\\ \hline
+ O(p,q)& X:p\times j,\ Y:q\times j&XY^t\\
+ O(m,\mathbb C)& Z:m\times 2j&ZJ_{2j}Z^t\\
+ Sp(2r,\mathbb R)& X:r\times a,\ Y^\vee:r\times b&YY^t\\
+ U(p,q)& X_p:p\times a,\ X_q^\vee:q\times a,\
+          Y_p^\vee:p\times b,\ Y_q:q\times b&Y_pY_q^t\\
+ O^*(2m)& X:m\times 2a,\ Y^\vee:m\times 2b&YJ_{2b}Y^t
+\end{array}
+\]
+The two orthogonal vacua are trivial for the chosen splitting.
+The remaining vacuum characters on $U(r)$, $U(p)\times U(q)$,
+$U(m)$ are respectively
+\[
+ \det^{\Delta/2},\qquad
+ \det_p^{\Delta/2}\det_q^{-\Delta/2},\qquad
+ \det^\Delta .
+\]
+\record{Tco-blocks}{Loke--Ma, Compositio 151 (2015), p.200, Table 2, in row coordinates. Paul, JFA 195 (2002), pp.141--142, (3.1)--(3.3). Bao, JFA 271 (2016), p.2436, (23)}{howeConservation.blocks}
+\evidence{derived}
+\audit{Only the multiplication terms of the differentiated action are used. The superscript on a matrix marks a row representation, not a transpose or inverse in a displayed quadratic.}
+\end{lemma}
+\begin{proofnote}{Tco-blocks}{complete}
+Complexify the ambient symplectic representation as $Z\oplus Z^*$
+for the positive polarization. A source matrix with block
+$B:Z^*\to Z$ gives the multiplication term
+$\frac12\sum B_{ij}z_i z_j$ in creation coordinates, by the
+commutator with each annihilation operator. Thus a source block
+coupling rows contracts the column indices against the form
+identifying the corresponding column spaces. Here are the
+identifications.
+
+For $O(p,q)$ the positive and negative row spaces use the two
+opposite target polarizations, paired by the identity matrix of
+size $j$. A noncompact matrix has arbitrary off-diagonal block
+and its transpose. Thus the coefficients of the arbitrary entries
+are the mixed row products. For $O(m,\mathbb C)$ viewed as a real
+group the compact group is $O(m)\times Sp(j)$ for the pair.
+The complexified real tensor has two copies of the tensor of the
+defining spaces. Equivalently use the positive complex structure
+given by real conjugation on the orthogonal factor tensored with
+the compact quaternionic structure on the symplectic factor.
+Scalar $i$ of the original complex tensor exchanges its two
+eigenspaces after complexification. A noncompact source element
+$iB$ with $B$ real skew gives a skew row matrix contracted with
+the skew column form $J_{2j}$. The Gaussian in the pullback
+Schrödinger model is invariant under the compact orthogonal
+group in either case.
+
+For the real symplectic source the complexified defining
+representation splits into the compact defining space and its
+dual. Positive target columns choose the first summand for
+creation and negative columns the second. The two opposite
+symmetric off-diagonal source blocks act independently. On the
+negative columns the identity column form gives $YY^t$.
+For a unitary pair the complexified real tensor is a tensor
+and its dual. The signs on the two row and two column spaces
+select the tensor when the signs agree and its dual when they
+differ, after fixing the overall convention. On negative
+columns the two row blocks thus have opposite variance. The
+arbitrary off-diagonal source matrix from the positive to the
+negative rows gives $Y_pY_q^t$. The opposite matrix gives the
+positive-column products. For a quaternionic skew-Hermitian
+source the complexified tensor is the orthogonal defining
+space of size $2m$ tensored with the symplectic one of size
+$2a+2b$. The former splits under $GL_m$ into defining and dual
+spaces. The latter splits into the two symplectic blocks of
+sizes $2a,2b$. Negative columns again select dual rows. The
+two off-diagonal skew source blocks give, on these columns,
+$YJ_{2b}Y^t$. This also explains why the skew generators are
+empty in one row.
+
+Half the sum of the creation weights is the infinitesimal vacuum
+weight. Counting the columns gives the three displayed exponents.
+For the unitary enhancement the center needs an additional check.
+Make the calculation first on the doubled split source. A change
+of extension adds the same weight to both compact determinants,
+since a character factors through the determinant on this group.
+The compact diagonal $U(m)$ preserves $X$ in \ref{Tco-double}.
+The Schrödinger functional is nonzero on the Gaussian, by
+evaluation in the opposite polarization. Its character is
+trivial there because the tower is in the stable kernel. The
+two opposite half-trace weights already cancel on the diagonal,
+so the common shift is zero. Restrict to the original source,
+using a split positive polarization respecting the orthogonal
+sum. For the skew-Hermitian quaternionic case the nonzero
+doubled group is connected semisimple, so the restriction also
+fixes the normalization when $O^*(2)$ itself is a circle.
+Exchanging the choice of sign of the additive character
+dualizes the compact data and yields the same tests.
+\end{proofnote}
+
+
+\begin{proposition}[The archimedean late-occurrence tests]\label{Tco-archLate}
+\uses{Tco-blocks,Tco-minors,Tco-exterior,Tco-symbol,Tco-persistence,Tsi-determinant}
+For a real or complex orthogonal source the determinant in the
+ordinary pullback model first occurs at symplectic rank $m$.
+For the three signature rows and $0\ne u\in K_U$,
+\[
+ n_u(\mathbf1_U)=2m+d|u|=2m+|\Delta(u)|.
+\]
+Both assertions hold for the polynomial quotient test as well
+as for the smooth one.
+\record{Tco-archLate}{Derivation of the obstruction in Sun--Zhu, pp.975, 977, Case 1 and (86). Compare Loke, Howe quotients, Theorem 1.2.1, preprint p.2, and Bao--Sun, pp.463--464, Lemmas 4.2 and 5.3}{howeConservation.archLate}
+\evidence{derived}
+\audit{The symplectic signature obstruction uses divisibility by four. A difference of two alone would force only one full minor. The zero difference tower has trivial first occurrence zero.}
+\end{proposition}
+\begin{proofnote}{Tco-archLate}{complete}
+In the real orthogonal case the required compact character is
+$\det_p\det_q$. Its polynomials lie in the product of the two
+full minor ideals by \ref{Tco-minors}, applied in the separate
+tensor factors. Interpret a minor in zero rows as one. When
+$j<p+q$ this product lies in $(XY^t)$ by \ref{Tco-exterior}.
+For the complex orthogonal group the compact determinant forces
+a full $m$-row minor. When $j<m$ those minors lie in
+$(ZJ_{2j}Z^t)$. Thus \ref{Tco-symbol} excludes determinant
+before rank $m$ in either case. At rank $m$ the stable-range
+map gives occurrence, or one can apply the determinant of the
+matrix of derivatives at zero as in \ref{Tsi-determinant},
+using holomorphic derivatives in the complex matrix variables.
+Restriction gives algebraic occurrence there.
+
+For the signature rows take $a>b$, reversing the signs and
+dualizing the compact data for $a<b$. We need to exclude the
+trivial compact type modulo the quadratic ideal when $b<m$.
+Decompose each fixed multidegree of the variables under the
+compact row groups. For a pair of defining and dual row blocks
+of size $r$, write $F_\lambda$ and $F_\mu^*$ for their respective
+irreducible types. In the presence of a vacuum factor $\det^k$,
+$k>0$, a trivial summand requires
+$F_\mu=F_\lambda\otimes\det^k$ by Schur's lemma. Hence
+$\mu_r=\lambda_r+k\ge k$.
+
+For $Sp(2r,\mathbb R)$ take $k=(a-b)/2\ge2$ because the
+difference is a positive multiple of four. Thus the $Y$ factor
+contains two full minors in the ideal sense of \ref{Tco-minors}.
+The substitution $X=Y$ in \ref{Tco-exterior} puts all such
+products in $(YY^t)$ when $b<2r=m$.
+For $U(p,q)$ the integer $k=(a-b)/2$ is positive. Apply the
+same argument on the $p$ rows and its dual on the $q$ rows.
+This forces a full minor of $Y_p$ and a full minor of $Y_q$,
+whose product lies in $(Y_pY_q^t)$ when $b<p+q$.
+For $O^*(2m)$ the exponent is $a-b\ge1$. A full minor of $Y$
+lies in $(YJ_{2b}Y^t)$ if $b<m$. In all three cases the
+necessary compact type disappears in the graded quotient
+because averaging over the compact group lifts its isotypic
+part to polynomials of that same type. The first possible
+dimension is therefore $|\Delta(u)|+2m$. At Witt index $m$
+use \ref{Tco-persistence} and restrict to polynomials. When
+$m=0$ the bottom already gives the stated dimensions.
+\end{proofnote}
+
+\begin{definition}[The polynomial first occurrence]\label{Tco-polynomial}
+\uses{Tco-tower,Tco-persistence,T-restrict}
+At an archimedean place fix a compatible maximal compact source
+$K$, using its prescribed lift where necessary. In each tower let
+$n_t^{\rm alg}(\pi)$ be the least actual target dimension where
+$\mathcal P$ has a nonzero $(\mathfrak g_{\mathbb C},K)$-map to
+$\pi_K$. Choose compatible Fock polarizations on orthogonal sums.
+By smooth restriction and stable occurrence,
+\[
+ b_t\le n_t^{\rm alg}(\pi)\le n_t(\pi)\le b_t+2m .
+\]
+\record{Tco-polynomial}{Bao--Sun, Representation Theory 21 (2017), pp.459--464. Restriction and stable occurrence}{howeConservation.polynomial}
+\evidence{derived}
+\audit{Both indices here use total target dimension. When the target is symplectic its rank is half that number.}
+\end{definition}
+
+\begin{lemma}[Algebraic contraction and the inverse tower]\label{Tco-algMixed}
+\uses{Tco-polynomial,Tco-mixed,Tco-archLate,H-contragredient}
+In the signature rows let $t,s$ be different members of a
+common coset. Then
+\[
+ n_t^{\rm alg}(\pi)+n_{-s}^{\rm alg}(\pi^\vee)
+ \ge 2m+d|t-s| .
+\]
+For an archimedean orthogonal source with $t-s=t_U^\circ$ the
+same left side is at least $2m$. The negative tower is realized
+by negating the target form and conjugating the oscillator with
+the central coordinate reversed.
+\record{Tco-algMixed}{Sun--Zhu, pp.946, 965 and 977, (10), Lemma 5.5 and (87). Bao--Sun, pp.463--464, Lemmas 4.3 and 5.4}{howeConservation.algebraicMixed}
+\evidence{derived}
+\audit{The contraction pairs the Harish--Chandra module with its restricted dual. It does not identify the conjugate of an arbitrary source label with its contragredient.}
+\end{lemma}
+\begin{proofnote}{Tco-algMixed}{complete}
+The Heisenberg group for the negative form maps to that for the
+original form by $(w,z)\mapsto(w,-z)$. Pulling the conjugate
+oscillator back by this map restores central character $\psi$.
+Its tensor product with the original is the hyperbolic model.
+One way to see the enhancement is to use Schwartz kernels on
+the Schrödinger space and the Weyl transform. Under conjugation
+by an implementer, a Weyl symbol $f$ on $W$ goes to $f(g^{-1}w)$,
+since the Weyl operators are carried to those at the transformed
+vectors and the measure is preserved. The implementer phases
+cancel. The transform is a partial Fourier transform followed
+by a linear coordinate change, and identifies the two Heisenberg
+actions with the Schrödinger action for the diagonal and opposite
+diagonal polarization of $W\oplus W^-$. These are the two
+isotropic summands from $V\oplus V^-$. Thus the enhancement
+is $\dim_D V$ normalized planes. This verifies the inverse
+convention including character twists.
+
+A compatible direct sum polarization identifies the polynomial
+model of an orthogonal sum with the algebraic tensor product of
+the two polynomial models. Both nonzero maps onto the respective
+simple Harish--Chandra modules are surjective. Their contraction
+with the nondegenerate invariant pairing on compact-finite vectors
+gives a nonzero trivial quotient at the sum of the dimensions in
+$t-s$. In the orthogonal case the difference tower twists the
+usual oscillator by determinant. Apply \ref{Tco-archLate} to
+each case. For the zero orthogonal source the asserted lower
+bound is simply zero.
+\end{proofnote}
+
+\section{Orthogonal conservation and the parity bound}\label{sec:Tco-orthogonal}
+
+\begin{theorem}[Orthogonal source and determinant twist]\label{Tco-orthogonal}
+\uses{Tco-nonarchimedean,Tco-upper,Tco-algMixed,Tco-twist,Tco-persistence,Tco-square}
+For the full orthogonal group of a nondegenerate symmetric
+bilinear space of dimension $m$ over any local field of
+characteristic zero, let $h(\pi)$ be the least symplectic
+\emph{rank} $j$ with a nonzero quotient from $\mathcal S(U^j)$,
+using the ordinary pullback action. Then
+\[
+ h(\pi)+h(\pi\otimes\det)=m .
+\]
+Equivalently $n_t(\pi)+n_s(\pi)=2m$ when $t-s=t_U^\circ$.
+At infinity the algebraic and smooth indices agree for every
+label and every such tower. At each fixed rank the two tests of
+occurrence agree.
+\record{Tco-orthogonal}{Sun--Zhu, pp.945, 975--976, Theorems 1.10 and 7.1. Bao--Sun, p.463, Proposition 4.1 and (4.1)--(4.2)}{howeConservation.orthogonal}
+\evidence{derived}
+\audit{This includes complex orthogonal groups viewed as real groups. Restriction to the special orthogonal subgroup loses the determinant comparison.}
+\end{theorem}
+\begin{proofnote}{Tco-orthogonal}{complete}
+A symplectic target is a sum of planes. In the zero tower its
+dimension is $2h(\pi)$ at first occurrence. The other enhancement
+moves determinant to the quotient label by \ref{Tco-twist}.
+Every other comparable pair is obtained by a common twist. Over
+a non-archimedean field use $d=0$ in
+\ref{Tco-nonarchimedean}.
+
+At infinity take the four smooth indices for $(t,s,\pi)$ and
+$(-t,-s,\pi^\vee)$ as in \ref{Tco-square}. Their sum is at most
+$4m$ by \ref{Tco-upper}. The four algebraic indices are bounded
+above term by term by these smooth indices. The two mixed
+algebraic inequalities in \ref{Tco-algMixed} give a lower
+bound $4m$ on their total. Consequently all four differences
+vanish and the smooth sums are both $2m$. Divide by two to
+obtain the rank formula. From the common first rank onwards,
+smooth persistence and restriction give both occurrences. Below
+that rank neither is possible.
+\end{proofnote}
+
+
+\begin{example}[Reading the complex orthogonal first rank from a parameter]\label{Tco-complex}
+\uses{Tco-orthogonal}
+Take $O(2r+\tau,\mathbb C)$ with $\tau=0$ or $1$.
+In the Adams--Barbasch convention write $\pi=L(\mu,\nu)$ with
+\[
+ \mu=(a_1,\ldots,a_k,0,\ldots,0\,;\eta),\qquad
+ a_1\ge\cdots\ge a_k>0,\quad \eta=\pm1,\qquad
+ \nu=(b_1,\ldots,b_r).
+\]
+Let $q\le r-k$ be largest such that all of
+$\tau,\tau+2,\ldots,\tau+2(q-1)$ occur up to individual signs
+among $b_{k+1},\ldots,b_r$, using distinct indices. Allow $q=0$.
+Then
+\[
+ h(\pi)=r-\eta q+\frac{1-\eta}{2}\tau .
+\]
+For example in $O(5,\mathbb C)$ the data $k=0$, $\nu=(3,1)$
+give $q=2$, hence ranks $0$ and $5$ for the two signs.
+\record{Tco-complex}{Adams--Barbasch, JFA 132 (1995), pp.6, 9--10, 14 and 39--41, Definition 1.6, Proposition 1.7 and Theorem 2.8}{howeConservation.complexParameter}
+\evidence{source}
+\audit{The parameter formula is a separate input for individual algebraic ranks. It is used after proving equality of the two tests of occurrence.}
+\end{example}
+\begin{proofnote}{Tco-complex}{reference}
+The signed permutations of the trailing zero block of $\mu$
+allow precisely the indicated string in $\nu$. Theorem 2.8 of
+Adams--Barbasch gives the displayed first algebraic rank with
+this maximal string, and \ref{Tco-orthogonal} gives its smooth
+interpretation. Their two compact labels are associated Young
+diagrams whose first columns have complementary lengths.
+Twisting by determinant exchanges the signs and leaves $q$
+unchanged. The sum is $2r+\tau$. In the even case $k=r$ the
+two labels agree, the convention uses $\eta=1$, and $q=0$,
+so the common first rank is $r$. In the example the two
+entries of $\nu$ supply both $1$ and $3$.
+\end{proofnote}
+
+\begin{theorem}[Complex symplectic and real quaternionic Hermitian sources]\label{Tco-parity}
+\uses{Tco-signatures,Tco-double,Tsi-paritySequence,Tsi-doublingHom,Tsi-doubling}
+Suppose $G(U)=Sp(2r,\mathbb C)$ with $m=2r$, or $G(U)=Sp(p,q)$
+with $m=p+q$. The targets are respectively complex orthogonal
+and real quaternionic skew-Hermitian. Each compatible $\pi$
+occurs at every actual dimension $\ell\ge m$. Thus
+\[
+ n_t(\pi)\le
+ \begin{cases}
+ m,&b_t\equiv m\pmod2,\\
+ m+1,&b_t\not\equiv m\pmod2 .
+ \end{cases}
+\]
+\record{Tco-parity}{Sun--Zhu, p.976, Proposition 7.2 and Theorem 7.3. Bao--Sun, p.462, Proposition 3.2}{howeConservation.parity}
+\evidence{derived}
+\audit{At a complex symplectic source the split modified double cover still has a specified kernel parity. At a quaternionic Hermitian source both towers are available to a fixed linear label.}
+\end{theorem}
+\begin{proofnote}{Tco-parity}{complete}
+For $m=0$ use the bottom. Otherwise lift the given target to
+the split double, which has Witt index $m$. The enhancement is
+unique at the given parity and dimension. For $\ell\ge m$
+\ref{Tsi-paritySequence} identifies its Siegel image with the
+entire principal series. The one-sided nonzero map of
+\ref{Tsi-doublingHom} is therefore a map on that image.
+Apply \ref{Tsi-doubling} to obtain occurrence on the original
+source. The two bottom degrees are $0$ and $1$, so rounding $m$
+up within the progression gives exactly the stated bound.
+\end{proofnote}
+
+\begin{example}[Two parity towers with different sums]\label{Tco-parityExample}
+\uses{Tco-parity,Tco-tower}
+For compact $Sp(1)$ the trivial source has first dimensions
+$(0,1)$ in the even and odd towers. Every nontrivial irreducible
+source has first dimensions $(2,1)$.
+\record{Tco-parityExample}{Theorem 7.3 of Sun--Zhu with quaternionic source dimension one}{howeConservation.parityExample}
+\evidence{derived}
+\audit{The sums are one and three for the same dual-pair family. There is no single conservation constant for these two towers.}
+\end{example}
+\begin{proofnote}{Tco-parityExample}{complete}
+The odd bottom already reaches $m=1$. At the even bottom the
+oscillator is the trivial line and at the next level the
+dimension is two. Apply \ref{Tco-parity} at one and two.
+\end{proofnote}
+
+\section{Infinite families of signature towers}\label{sec:Tco-coset}
+
+\begin{proposition}[Producing two upper bounds in a coset]\label{Tco-produce}
+\uses{Tco-signatures,Tco-double,Tco-persistence,Tsi-cosetSequence,Tsi-doublingHom,Tsi-doubling}
+In any of the three signature rows fix a coset $T$ and a
+compatible irreducible $\pi$. Put
+\[
+ C=2m+d,\qquad B=C-2.
+\]
+There are two different towers $t_1,t_2\in T$ with
+$n_{t_1}(\pi)+n_{t_2}(\pi)\le C$.
+\record{Tco-produce}{Sun--Zhu, pp.977--979, Propositions 7.4--7.5, (83) and (89), proof of Theorem 7.6}{howeConservation.produce}
+\evidence{derived}
+\audit{The symplectic and unitary tests start with a specified absent level. The quaternionic test compares all levels of each of two dimensions of opposite parity.}
+\end{proposition}
+\begin{proofnote}{Tco-produce}{complete}
+When $m=0$ the indices are the absolute values in a residue
+class modulo $d$. Two consecutive values of $\Delta$ on opposite
+sides of zero, allowing zero itself, have absolute values summing
+to $d$. Now take $m>0$, transport the coset to the double by
+\ref{Tco-double} and suppress the common change of label.
+
+First suppose $G(U)$ is real symplectic or unitary. All dimensions
+in the coset have one parity. For a specified $t$ take an allowed
+integer $\ell\le B/2$, possibly virtual. The first formula of
+\ref{Tsi-cosetSequence} says that an appropriate series $I$ has
+the sum of the images at dimension $B-\ell$ for $s\ne t$ in
+this coset as a submodule and the image for $(t,\ell)$ as its
+quotient. Only finitely many summands can be nonzero because
+$|\Delta(s)|\le B-\ell$ is necessary. Take a nonzero map
+$I\to\pi$ from \ref{Tsi-doublingHom}. If $(t,\ell)$ is absent,
+\ref{Tsi-doubling} prevents factorization through the quotient.
+The map is therefore nonzero on one summand. Its tower $s$
+differs from $t$ and $n_s(\pi)\le B-\ell$.
+
+Take the largest integer $v\le B/2$ of the prescribed parity
+and set $u=B-v$. Then $u-v$ is zero or two. Testing an arbitrary
+tower at $v$ gives some tower $t_1$ with $k=n_{t_1}(\pi)\le u$,
+whether the test succeeds there or requires another tower. Since
+$k-2\le u-2\le v$, test $t_1$ at the absent dimension $k-2$.
+The other tower produced by the preceding argument has
+$n_{t_2}(\pi)\le B-(k-2)=C-k$.
+
+For $O^*(2m)$ the transported coset has one tower for each
+integer signature difference, and $d=1$. Write $N_i$ for the
+minimum over towers with dimensions congruent to $i\bmod2$.
+These minima exist by \ref{Tco-persistence}. If
+$N_0+N_1>2m+1$, parity gives $N_0+N_1\ge2m+3$. Put
+\[
+ \ell=N_0-2,\qquad r=2m-1-\ell .
+\]
+Then $\ell$ is even, $r$ is odd, $\ell<N_0$ and $r<N_1$.
+Order the two dimensions by size. The second formula of
+\ref{Tsi-cosetSequence} has submodule the sum of all images
+at the larger dimension and quotient the direct sum of all
+images at the smaller one. A nonzero map from the middle term
+must be nonzero on a summand of the submodule or factor to a
+nonzero map on a summand of the quotient. Either possibility
+gives an occurrence by \ref{Tsi-doubling}, a contradiction.
+Thus towers attaining the two minima suffice.
+\end{proofnote}
+
+\begin{lemma}[From mixed bounds to bounds on one integer lattice]\label{Tco-lattice}
+\uses{Tco-produce,Tco-algMixed}
+Let $d>0$ and $C$ be real numbers and let $f_i,g_i$ be finite
+real numbers for $i\in\mathbb Z$. Assume that for every $i\ne j$
+\[
+ f_i+g_j\ge C+d(|i-j|-1).
+\]
+Suppose each sequence has two distinct indices whose values sum
+to at most $C$. Then each such pair has sum $C$ and consists
+of neighbors. For all $i\ne j$,
+\[
+ f_i+f_j\ge C+d(|i-j|-1),\qquad
+ g_i+g_j\ge C+d(|i-j|-1).
+\]
+\record{Tco-lattice}{Direct integer-lattice argument from the two upper tests and the mixed inequality. Compare Sun--Zhu, pp.977--978, (87)--(88)}{howeConservation.lattice}
+\evidence{derived}
+\audit{This argument needs no pointwise identification of the two sequences. The MVW argument in Sun--Zhu gives the additional pointwise identity.}
+\end{lemma}
+\begin{proofnote}{Tco-lattice}{complete}
+Choose $a\ne b$ with $A=f_a\le B'=f_b$ and $A+B'\le C$.
+Take a corresponding upper pair for $g$ and order its indices
+$c,e$ so that $a\ne c$ and $b\ne e$. One gets such a matching by
+pairing a common index with the other index.
+Then
+\[
+ 2C\ge f_a+f_b+g_c+g_e
+ \ge 2C+d(|a-c|+|b-e|-2)\ge 2C .
+\]
+Consequently both original sums are $C$, the cross distances
+are one and $g_c=B'$, $g_e=A$.
+
+If $A<B'$, we must have $a=e$, since otherwise $2A<C$
+contradicts the mixed bound. If $A=B'$, every index of one
+pair is at distance at most one from every index of the other.
+Two distinct integers have at least two common integer points
+within distance one of both only when they are consecutive,
+in which case those points are the pair itself. We may again
+take $e=a$. Thus $|a-b|=|a-c|=1$ in both cases.
+
+For every $t\ne a$ the comparison with $g_a$ gives
+$f_t\ge B'+d(|t-a|-1)$. This proves the claim for pairs
+containing $a$. For two indices strictly on the same side of
+$a$, add these bounds, using $2B'\ge C$ and
+$|i-a|+|j-a|\ge|i-j|+2$. For indices on opposite sides label
+$i$ the one opposite $c$. Comparing with $g_c$ gives the
+second bound $f_i\ge A+d|i-a|$. Add the first bound for $j$
+and use $A+B'=C$ and $|i-a|+|j-a|=|i-j|$. This proves the
+assertion for $f$. Interchanging the roles proves it for $g$.
+\end{proofnote}
+
+
+\begin{theorem}[Conservation in a signature coset]\label{Tco-coset}
+\uses{Tco-lattice,Tco-produce,Tco-polynomial,Tco-algMixed,Tco-signatures}
+Let $T$ be any $K_U$-coset in one of the three signature rows,
+and $\pi$ any compatible irreducible Casselman--Wallach source.
+For every two different $t,s\in T$,
+\[
+ n_t(\pi)+n_s(\pi)\ \ge\
+ n_t^{\rm alg}(\pi)+n_s^{\rm alg}(\pi)\
+ \ge\ 2m+d|t-s|.
+\]
+There exist different $t_1,t_2\in T$ with
+$n_{t_1}(\pi)+n_{t_2}(\pi)=2m+d$. In particular
+\[
+ \sum_{Q\in T/2K_U}\ \min_{t\in Q} n_t(\pi)=2m+d ,
+\]
+and the same identity holds for the algebraic indices.
+\record{Tco-coset}{Sun--Zhu, pp.977--979, Theorem 7.6, (84)--(89). Derivation with polynomial bounds and a separate integer-lattice argument}{howeConservation.coset}
+\evidence{derived}
+\audit{The first assertion is universal over different towers. The second is existential. The two minima are over alternating steps in the coset, which coincide with dimension parity only in the quaternionic skew-Hermitian row.}
+\end{theorem}
+\begin{proofnote}{Tco-coset}{complete}
+Enumerate $t_i$ by successive signature differences increasing by
+$d$. Use
+$f_i=n_{t_i}^{\rm alg}(\pi)$ and
+$g_i=n_{-t_i}^{\rm alg}(\pi^\vee)$. For $C=2m+d$ the hypothesis
+on mixed sums in \ref{Tco-lattice} is \ref{Tco-algMixed}.
+By \ref{Tco-produce} for $(T,\pi)$ and $(-T,\pi^\vee)$ there
+is an upper pair in each smooth sequence. These are also upper
+pairs for $f$ and $g$. Apply the lemma. The polynomial lower
+bound follows, and the smooth upper pair must have both sums
+equal to $C$ and distance one.
+
+The two towers of the upper pair lie in different classes modulo
+$2K_U$. The minima in those classes sum to at most $C$. Conversely,
+towers realizing the two minima exist by well ordering, are
+distinct and give the lower bound $C$. Apply this argument to
+each of the two kinds of first occurrence.
+\end{proofnote}
+
+\begin{corollary}[Which neighboring towers realize equality?]\label{Tco-neighbors}
+\uses{Tco-coset,Tco-persistence,Tco-polynomial}
+Let the two class minima for the smooth indices be $A\le B$.
+They are also the respective class minima for the polynomial
+indices. Any choice of one smooth minimizer in each class gives
+two neighbors. If $A<B$ the tower of value $A$ is unique, and
+the other minimum is realized at one or both neighbors. If
+$A=B$ exactly two towers attain the common minimum, and they
+are neighbors.
+
+More generally, whenever different $t,s$ satisfy the sharp
+smooth equality $n_t(\pi)+n_s(\pi)=2m+d|t-s|$, both indices
+agree with their polynomial counterparts, and the two occurrence
+tests agree level by level in both towers. In particular any
+$t$ with $n_t^{\rm alg}(\pi)\le m$ belongs to every smooth
+pair with sum $2m+d$.
+\record{Tco-neighbors}{Deductions from the coset inequality. Compare Bao--Sun, p.464, Lemma 5.5, for unitary groups}{howeConservation.neighbors}
+\evidence{derived}
+\audit{A neighboring tower need not realize the second minimum. Agreement of occurrence tests alone says nothing about continuity of every one-sided algebraic map.}
+\end{corollary}
+\begin{proofnote}{Tco-neighbors}{complete}
+The class minima of the polynomial indices are bounded above
+by the corresponding smooth ones and the sums agree, so each
+minimum agrees separately. Any two chosen smooth minimizers
+sum to $2m+d$, hence are adjacent. Two different towers of
+the smaller value would sum to less than $2m+d$ if $A<B$.
+If $A=B$, three minimizers would include two at distance at
+least two, again impossible. For a sharp pair the two
+nonnegative differences between the smooth and algebraic
+indices sum to zero by \ref{Tco-coset}. This gives equality
+of the indices. Persistence of smooth occurrence and restriction
+to polynomials give the assertion at every level.
+If $t$ were outside an upper pair and $n_t^{\rm alg}(\pi)\le m$,
+the algebraic lower bound with $t$ would force both members of
+the pair to have indices at least $m+d$. This contradicts the
+sum $2m+d$.
+\end{proofnote}
+
+\begin{proposition}[The independent contragredient identity at infinity]\label{Tco-involution}
+\uses{Tco-algMixed,Tco-signatures,Tco-square}
+For the archimedean signature rows and compatible $\pi$ one
+has $n_t(\pi)=n_{-t}(\pi^\vee)$ for every $t$.
+\record{Tco-involution}{Sun--Zhu, pp.978--979, (88) and remark (b). Compare Przebinda, On Howe's duality theorem, JFA 81 (1988), and the references to MVW involutions in Sun--Zhu}{howeConservation.involution}
+\evidence{source}
+\audit{This is the separate contragredient theorem used in the published proof. The argument in the preceding entries did not assume it.}
+\end{proposition}
+\begin{proofnote}{Tco-involution}{reference}
+Use the MVW input of Sun--Zhu (88). The involution on the
+modified source group carries each irreducible representation
+to its contragredient and carries the oscillator action to the
+one with reversed symplectic sign. The latter is the negative
+enhancement of \ref{Tco-algMixed}. A source character changes
+to its inverse under the same involution. Transporting a
+nonzero quotient along the involution therefore compares the
+two occurrence tests at the same dimension. Its inverse gives
+the reverse implication. Taking the two minima gives (88).
+In the non-archimedean quaternionic case such an involution
+need not exist, as noted on p.979. There the identity was
+obtained from \ref{Tco-square}.
+\end{proofnote}
+
+\begin{example}[The trivial source across an entire signature lattice]\label{Tco-example}
+\uses{Tco-archLate,Tco-coset,Tco-neighbors}
+In the kernel coset itself, write $t_i$ for the tower of
+signature difference $di$. Then
+\[
+ n_{t_0}(\mathbf1)=0,\qquad
+ n_{t_i}(\mathbf1)=2m+d|i|\quad(i\ne0).
+\]
+For $Sp(2,\mathbb R)$ the values in order at signature
+differences $-8,-4,0,4,8$ are $12,8,0,8,12$.
+\record{Tco-example}{Calculation from the normalized zero model and the late-occurrence test}{howeConservation.example}
+\evidence{derived}
+\audit{Here the class minima are attained at zero and at both immediate neighbors. Adjacency by itself does not force equality.}
+\end{example}
+\begin{proofnote}{Tco-example}{complete}
+The normalized zero target gives the trivial line. Apply
+\ref{Tco-archLate} at every nonzero difference. For $m=2,d=4$
+the two sums involving zero and a neighbor are $8$, whereas
+the adjacent values at differences $4$ and $8$ sum to $20$.
+In particular the trivial source can occur at the very bottom
+or first occur at the stable threshold in different towers.
+\end{proofnote}
+

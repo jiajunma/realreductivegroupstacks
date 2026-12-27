@@ -4,338 +4,338 @@ The occurrence problem compares different ambient oscillator representations wit
 
 \section{Neighboring towers for self-dual quaternionic sources}\label{sec:T-quaternionicSelfDualTowers}
 
-\begin{proposition}[自对偶源指定了实现守恒等号的塔]\label{T-quaternionicSelfDualTowers}
+\begin{proposition}[A self-dual source determines the towers attaining equality in conservation]\label{T-quaternionicSelfDualTowers}
 \uses{T-cosetConservation}
-令 $U$ 为实四元数斜 Hermitian 空间，$n=\dim_{\mathbb H}U\ge2$。采用固定加性字符及标准分裂，取 $O^*(2n)$ 上满足 $\pi\simeq\pi^\vee$ 的不可约 Casselman--Wallach 表示。在含零塔的陪集中，记 $N_t$ 为固定 $p-q=t$ 的 $Sp(p,q)$ 塔中光滑首次发生的最小 $p+q$。则
+Let $U$ be a real quaternionic skew-Hermitian space with $n=\dim_{\mathbb H}U\ge2$. Fix the additive character and standard splitting. Take an irreducible Casselman--Wallach representation of $O^*(2n)$ satisfying $\pi\simeq\pi^\vee$. In the coset containing the zero tower, write $N_t$ for the least $p+q$ at which smooth occurrence holds in the $Sp(p,q)$-tower with fixed $p-q=t$. Then
 \[
  N_{-t}=N_t,\qquad N_t\ge n+|t|\quad(t\ne0),
  \qquad N_0+N_1=2n+1,\qquad N_0\le n .
 \]
 \record{T-quaternionicSelfDualTowers}{Sun--Zhu, Conservation relations, section 7.2, (82), Thm. 7.6 (84)--(85), and (88); Bao, JFA 271, p.2423 for the splitting}{howe.selfDualQuaternionicTowers}
 \evidence{derived}
-\audit{这里的自对偶是光滑逆否同构。未假设每个源均自对偶，亦未假设任意两座相邻塔都取等。}
+\audit{Self-duality here is an isomorphism with the smooth contragredient. We assume neither that every source is self-dual nor that every pair of adjacent towers attains equality.}
 \end{proposition}
 \begin{proofnote}{T-quaternionicSelfDualTowers}{complete}
-固定 $\psi$。同一 Heisenberg 表示的两个酉延拓在源群上的比由 Schur 引理给一个连续标量字符，规定 genuine 核作用后其比降至普通 $O^*(2n)$。当 $n\ge2$，该群连通且 Lie 代数半单，字符微分为零，故字符平凡。于是取反的振子塔确由换号空间表示，固定分裂不会另扭源字符。$O^*(2)$ 有额外字符，紧端论证见 \ref{T-compactGraph}。
-四元数 Hermitian 目标在式 (4) 中的常数为一。式 (82) 的双曲平面为一正一负线之和，故在固定加性字符的零陪集中，以正线为生成元时塔标是整数 $t=p-q$；Witt 逆元将签差换号。Bao 所用两端的 metaplectic 拉回有唯一的群分裂；取普通表示或其按分裂附上 genuine 核作用给同一发生问题。Sun--Zhu 的阿基米德式 (88) 比较 $N_t(\pi)$ 与 $N_{-t}(\pi^\vee)$，由自对偶得到所述对称性。对 $t\ne0$，$t,-t$ 是不同两塔；两塔下界给 $2N_t\ge2n+2|t|$。另一方面式 (84) 给两座不同的塔，其首现和为 $2n+1$；若二者签差均非零，刚证下界使其和至少为 $2n+2$。因此其中必有零塔。以另一塔的签差为 $s$，再按 (85) 得 $2n+1\ge 2n+|s|$，故 $|s|=1$。对称性给等式，$N_1\ge n+1$ 给最后的上界。
+Fix $\psi$. By Schur's lemma two unitary extensions of the same Heisenberg representation differ on the source group by a continuous scalar character. Once the genuine kernel action is prescribed, this character descends to the ordinary group $O^*(2n)$. For $n\ge2$ that group is connected with semisimple Lie algebra. The character has zero differential and is therefore trivial. Thus the inverse oscillator tower is represented by the space with the form negated, with no further twist of the source character from the choice of splitting. The group $O^*(2)$ has additional characters. See \ref{T-compactGraph} for the compact member argument.
+The constant in (4) for a quaternionic Hermitian target is one. The hyperbolic plane of (82) is the sum of one positive and one negative line. Thus in the zero coset for the fixed additive character, taking a positive line as generator labels towers by the integer $t=p-q$. Witt inversion negates the signature difference. The metaplectic pullbacks on the two sides used by Bao have a unique group splitting in this setting. Ordinary representations and their extensions by the genuine kernel action via the splitting give the same occurrence problem. The Archimedean formula (88) of Sun--Zhu compares $N_t(\pi)$ with $N_{-t}(\pi^\vee)$. Self-duality gives the asserted symmetry. For $t\ne0$ the towers $t,-t$ are distinct, so the two-tower lower bound gives $2N_t\ge2n+2|t|$. On the other hand, (84) gives two distinct towers with first occurrences summing to $2n+1$. If both signature differences were nonzero the lower bound just proved would give a sum at least $2n+2$. Thus one must be the zero tower. Write $s$ for the other signature difference. By (85) we have $2n+1\ge 2n+|s|$, hence $|s|=1$. Symmetry gives the equality and $N_1\ge n+1$ gives the last upper bound.
 \end{proofnote}
 
-\begin{corollary}[秩二源的零塔与签差一塔首现]\label{T-quaternionicNeighborFirst}
+\begin{corollary}[First occurrence for a source of dimension two in the zero tower and its neighbors]\label{T-quaternionicNeighborFirst}
 \uses{T-quaternionicSelfDualTowers}
-对 $O^*(4)$ 的任一非平凡自对偶不可约 Casselman--Wallach 表示，$N_0=2$ 且 $N_1=N_{-1}=3$。在选定分裂下对普通平凡表示有 $N_0=0$ 且 $N_1=N_{-1}=5$。
+For any nontrivial self-dual irreducible Casselman--Wallach representation of $O^*(4)$ we have $N_0=2$ and $N_1=N_{-1}=3$. For the ordinary trivial representation in the chosen splitting we have $N_0=0$ and $N_1=N_{-1}=5$.
 \record{T-quaternionicNeighborFirst}{Specialization of Sun--Zhu (84),(85),(88) to dimension two; zero-dimensional oscillator}{howe.quaternionicNeighborFirst}
 \evidence{derived}
-\audit{首现指标按四元数总维数计。$N_1=3$ 的实际目标是 $Sp(2,1)$，$N_{-1}=3$ 的是 $Sp(1,2)$，两端均非紧。}
+\audit{The first occurrence index counts total quaternionic dimension. For $N_1=3$ the actual target is $Sp(2,1)$ and for $N_{-1}=3$ it is $Sp(1,2)$. Both members are noncompact.}
 \end{corollary}
 \begin{proofnote}{T-quaternionicNeighborFirst}{complete}
-零塔中 $p=q$，故 $N_0$ 为偶数；前条给 $N_0\le 2$。在 $p=q=0$ 时辛空间为零，唯一分裂下振子限制是普通平凡表示。因此非平凡源只能有 $N_0=2$，而平凡源确有 $N_0=0$。分别代入 $N_0+N_1=5$。
+In the zero tower $p=q$, so $N_0$ is even. The preceding entry gives $N_0\le 2$. When $p=q=0$ the symplectic space is zero, and in the unique splitting the oscillator restriction is the ordinary trivial representation. Thus a nontrivial source must have $N_0=2$ and the trivial one indeed has $N_0=0$. Substitute these two values into $N_0+N_1=5$.
 \end{proofnote}
 
-\begin{example}[秩二主系列在签差一外区的连续伙伴]\label{T-baoNeighborSmooth}
+\begin{example}[A smooth partner of a rank-two principal series outside the known range at signature difference one]\label{T-baoNeighborSmooth}
 \uses{T-quaternionicPrincipalFirst,T-quaternionicNeighborFirst,T-graph,T-smooth,T-restrict}
-对 \ref{T-quaternionicPrincipalFirst} 中全部不可约 $P_{\lambda_1,\lambda_2}$，在 $d=p-q=1$ 的固定塔上，首次代数发生和首次光滑发生均在 $q=1$。第二端为 $Sp(2,1)$；其光滑伙伴取紧有限向量，正是 Bao 定理 6.14(2) 中 $p=2$ 的模。按签差 $-1$ 同样有光滑首现 $p+q=3$。
+For every irreducible $P_{\lambda_1,\lambda_2}$ in \ref{T-quaternionicPrincipalFirst}, both algebraic and smooth first occurrence in the fixed tower $d=p-q=1$ are at $q=1$. The second member is $Sp(2,1)$. The compact-finite vectors of the smooth partner give precisely the module of Bao Theorem 6.14(2) with $p=2$. For signature difference $-1$ the smooth first occurrence is likewise at $p+q=3$.
 \record{T-baoNeighborSmooth}{Bao, JFA 271 (2016), pp.2433--2435, Thms. 2.5(1), 2.7(1), p.2452, Thm. 6.14(1)--(2); Sun--Zhu, Thm. 7.6 and (88)}{howe.baoNeighborSmooth}
 \evidence{derived}
-\audit{此例将特定代数伙伴落实为实际连续商。对一般 $d\ge2$ 的精确结论另见 \ref{T-baoNullRayFirst}。}
+\audit{This example realizes a specific algebraic partner by an actual continuous quotient. For the exact result for general $d\ge2$ see \ref{T-baoNullRayFirst}.}
 \end{example}
 \begin{proofnote}{T-baoNeighborSmooth}{complete}
-置 $k=\lambda_1-\lambda_2-1$、$\nu=\lambda_1+\lambda_2$。Bao 的 $O^*(4)$ 模型是 $(SU(2)\times SL(2,\mathbb R))/\{\pm(I,I)\}$；上述主系列来自 $\tau_k\boxtimes I^k(\nu)$，其中 $\tau_k$ 是最高权 $k$ 的紧群表示，第二因子是由符号奇偶 $k$ 和参数 $\nu$ 归一化诱导的不可约主系列。第一因子自对偶。对第二因子，参数 $\nu$ 与 $-\nu$ 的紧图像在 $SO(2)$ 上积分逐点乘积给出不变双线性配对：两个指数相消，归一化半模相乘正好补偿换元的 Jacobian。各紧权与其反权非退化配对，故紧有限逆否是 $I^k(-\nu)$。Bao 2.5(1) 在此不可约参数范围内给 $I^k(-\nu)\simeq I^k(\nu)$，Casselman--Wallach 等价使之成为光滑逆否同构。张量的对角中心作用平凡，故自对偶下降至 $O^*(4)$。主系列有无限多个紧权，所以非平凡。前条给 $N_{\pm1}=3$。在 $(p,q)=(2,1)$ 由光滑图性质确有一个连续伙伴，限制入代数图后由唯一性等于 Bao 6.14(2) 的模；$(1,0)$ 的早层按 6.14(1) 已无代数商。
+Put $k=\lambda_1-\lambda_2-1$ and $\nu=\lambda_1+\lambda_2$. Bao's model for $O^*(4)$ is $(SU(2)\times SL(2,\mathbb R))/\{\pm(I,I)\}$. The principal series above comes from $\tau_k\boxtimes I^k(\nu)$, where $\tau_k$ is the compact group representation of highest weight $k$ and the second factor is the irreducible principal series obtained by normalized induction with sign parity $k$ and parameter $\nu$. The first factor is self-dual. For the second factor take the compact pictures at $\nu$ and $-\nu$ and integrate the pointwise product over $SO(2)$. This gives an invariant bilinear pairing. The exponents cancel and the product of the normalizing half-moduli exactly compensates for the Jacobian of the change of variables. Each compact weight pairs nondegenerately with its opposite, so the compact-finite contragredient is $I^k(-\nu)$. In this irreducible parameter range Bao 2.5(1) gives $I^k(-\nu)\simeq I^k(\nu)$. The Casselman--Wallach equivalence makes this an isomorphism with the smooth contragredient. The diagonal center acts trivially on the tensor product, so self-duality descends to $O^*(4)$. The principal series has infinitely many compact weights and is therefore nontrivial. The preceding entry gives $N_{\pm1}=3$. At $(p,q)=(2,1)$ the smooth graph property supplies a continuous partner. After restriction to the algebraic graph, uniqueness identifies it with the module in Bao 6.14(2). The earlier level $(1,0)$ already has no algebraic quotient by 6.14(1).
 \end{proofnote}
 
-\begin{corollary}[秩二固定塔只余一个边界层]\label{T-quaternionicTwoLevels}
+\begin{corollary}[A single boundary level remains in a fixed tower for a rank-two source]\label{T-quaternionicTwoLevels}
 \uses{T-quaternionicSelfDualTowers,T-quaternionicNeighborFirst,T-stableBound,T-persistence,T-quaternionicPrincipalFirst,T-smooth,T-graph}
-在上述 $O^*(4)$ 的标准分裂中，对每个自对偶不可约源和每个非零签差 $t$，有
+In the standard splitting above for $O^*(4)$, for every self-dual irreducible source and every nonzero signature difference $t$ we have
 \[
  N_t\in\{|t|+2,|t|+4\}.
 \]
-在 $p\ge q$ 且 $d=p-q\ge2$ 时，Bao 不可约主系列的 $q=0$ 层光滑为零，$q\ge2$ 全部光滑非零；$q=2$ 的光滑伙伴就是 Bao 定理 6.14(3) 给出的代数伙伴的整体化。按这一二值界，只需判定 $q=1$；其非零性随后由 \ref{T-baoNullRayFirst} 的直接积分给出。
+For $p\ge q$ with $d=p-q\ge2$ the irreducible principal series of Bao has no smooth occurrence at $q=0$ and has smooth occurrence at every $q\ge2$. The smooth partner at $q=2$ is the globalization of the algebraic partner of Bao Theorem 6.14(3). By this two-value bound only $q=1$ remains to be decided. The direct integral calculation in \ref{T-baoNullRayFirst} below gives its nonvanishing.
 \record{T-quaternionicTwoLevels}{Sun--Zhu, sect. 7.2, p.37 and (85),(88); Protsak--Przebinda (2008), Thm. 1; Bao 6.14(1)--(3)}{howe.quaternionicTwoLevels}
 \evidence{derived}
-\audit{对于一般自对偶源，此二值界给光滑首现，未指定其代数首现。Bao 主系列另有逐层代数公式。}
+\audit{For a general self-dual source the two-value bound concerns smooth first occurrence and does not determine algebraic first occurrence. Bao's principal series has additional algebraic formulas at each level.}
 \end{corollary}
 \begin{proofnote}{T-quaternionicTwoLevels}{complete}
-下界为 $2+|t|$。塔的第 $j$ 层具有 Witt 指数 $j$ 和四元数维数 $|t|+2j$。$j=2$ 时 Witt 指数达到源维数二，Sun--Zhu §7.2 p.37 引用的实域稳定范围非消失 [PP] 给连续非零，故 $N_t\le |t|+4$。按奇偶仅余所列两值。对 Bao 主系列，6.14(1)、(2) 分别排除 $q=0$ 并给出 $q=1$ 的代数商。$q=2$ 时所知光滑非零及光滑图性质给一个连续伙伴，它在代数图中由 6.14(3) 唯一确定。加双曲平面给后继各层的持续性。因此整个正签差塔的比较在这个家族上归结到 $q=1$。
+The lower bound is $2+|t|$. Level $j$ of the tower has Witt index $j$ and quaternionic dimension $|t|+2j$. At $j=2$ the Witt index reaches the source dimension two, so the real stable range nonvanishing result [PP] cited in Sun--Zhu, Section 7.2, p. 37, gives a nonzero continuous intertwiner. Thus $N_t\le |t|+4$. Parity leaves just the two displayed values. For Bao's principal series, 6.14(1) rules out $q=0$ and 6.14(2) gives the algebraic quotient at $q=1$. At $q=2$ the known smooth nonvanishing and the smooth graph property give a continuous partner uniquely determined in the algebraic graph by 6.14(3). Adding hyperbolic planes gives persistence at the subsequent levels. Thus for this family the comparison throughout a positive signature difference tower reduces to $q=1$.
 \end{proofnote}
 
 \section{Isotropic lines and degenerate principal series}\label{sec:T-nullRayMellin}
 
-\begin{lemma}[四元数斜双曲平面的抛物作用]\label{T-skewPlaneModel}
+\begin{lemma}[The parabolic action for a quaternionic skew-Hermitian hyperbolic plane]\label{T-skewPlaneModel}
 \uses{T-stone,T-oscillator}
-在 $O^*(4)$ 的实模型 $(Sp(1)\times SL(2,\mathbb R))/\{\pm(I,I)\}$ 中取第二因子的上三角抛物。令 $V=\mathbb H^{p,q}$，$m=4(p+q)$，取 $B$ 为 Hermitian 型的实部（按辛张量所用实迹作相同的实倍数调整），$Q(x)=B(x,x)$。在 $\mathcal S(V)$ 的 Schrödinger 极化下，正对角元 $a=\operatorname{diag}(a,a^{-1})$ 的作用为 $a^{m/2}f(ax)$，$u\in Sp(1)$ 的作用为 $f(xu)$。上幺幂群按 $Q$ 的相位乘，在 $Q(x)=0$ 上恒为一。
+In the real model $(Sp(1)\times SL(2,\mathbb R))/\{\pm(I,I)\}$ of $O^*(4)$ take the upper triangular parabolic in the second factor. Put $V=\mathbb H^{p,q}$, $m=4(p+q)$ and let $B$ be the real part of the Hermitian form, adjusted by the same real factor as in the real trace used for the symplectic tensor product. Write $Q(x)=B(x,x)$. In the Schrödinger polarization on $\mathcal S(V)$ the positive diagonal element $a=\operatorname{diag}(a,a^{-1})$ acts by $a^{m/2}f(ax)$ and $u\in Sp(1)$ acts by $f(xu)$. The upper unipotent subgroup acts by multiplication by a phase depending on $Q$, identically one on $Q(x)=0$.
 \record{T-skewPlaneModel}{Bao, JFA 271 (2016), p.2423, section 2.3; direct Heisenberg covariance calculation}{howe.skewPlaneParabolic}
 \evidence{derived}
-\audit{用 Bao 的唯一群分裂。$SL_2$ 的 $-I$ 等于 $Sp(1)$ 的 $-1$ 在商群中的像。}
+\audit{Use Bao's unique group splitting. In the quotient the image of $-I$ in the $SL_2$ factor equals that of $-1$ in the $Sp(1)$ factor.}
 \end{lemma}
 \begin{proofnote}{T-skewPlaneModel}{complete}
-在 Bao §3 的左右模约定中，向量作右四元数列，另一因子作左四元数行；行上右乘 $g^{-1}$ 给左作用。在函数上取逆，单位四元数因而作用为 $f(xu)$。实 $SL_2$ 的对偶列作用 $g^{-t}$ 由实辛矩阵与 $g$ 共轭，取相应的频率、平移次序就对应 Bao 的上三角。给四元数斜平面取实反对称 Gram 矩阵，其两条坐标线均全迷向；实矩阵 $SL_2$ 作用在双曲坐标上，单位四元数作共同标量作用，二者交换，核为对角的二元群。这给 Bao §2.3 的两因子。张量后的两个拉格朗日空间均为 $V$ 的实底空间，以 $B$ 配对，按频率 $\xi$、平移 $y$ 排序。取 Weyl 算子
+In the left and right module conventions of Bao, Section 3, vectors are quaternionic columns for the right module and the other factor uses quaternionic rows for the left module. Right multiplication on rows by $g^{-1}$ gives a left action. Inverting the action on functions thus gives $f(xu)$ for unit quaternions. The dual column action $g^{-t}$ of real $SL_2$ is conjugate to $g$ by a real symplectic matrix. The corresponding order of frequencies and translations gives Bao's upper triangular subgroup. Give the quaternionic skew-Hermitian plane a real skew-symmetric Gram matrix. Both coordinate lines are totally isotropic. The real matrix group $SL_2$ acts on the hyperbolic coordinates and the unit quaternions act by common scalars. These actions commute and their product has kernel the diagonal group of order two. This gives the two factors of Bao, Section 2.3. After tensoring, both Lagrangian spaces are the real vector space underlying $V$, paired by $B$. Order the coordinates as frequency $\xi$ and translation $y$. Take the Weyl operators
 \[
  W(\xi,y)f(x)=e^{2\pi i(B(\xi,x)+B(\xi,y)/2)} f(x+y).
 \]
-算子 $D_af(x)=a^{m/2}f(ax)$ 酉，且共轭 $W(\xi,y)$ 成 $W(a\xi,a^{-1}y)$。算子 $f(x)\mapsto f(xu)$ 同时将 $\xi,y$ 右乘 $u^{-1}$。乘 $e^{-\pi i b Q(x)}$ 共轭 $W(\xi,y)$ 成 $W(\xi+by,y)$，由展开 $Q(x+y)$ 即得。按相反辛号时相位共轭，零锥上的作用不变。
+The operator $D_af(x)=a^{m/2}f(ax)$ is unitary and conjugates $W(\xi,y)$ to $W(a\xi,a^{-1}y)$. The operator $f(x)\mapsto f(xu)$ acts on the Weyl parameters $\xi,y$ by simultaneous right multiplication by $u^{-1}$. Multiplication by $e^{-\pi i b Q(x)}$ conjugates $W(\xi,y)$ to $W(\xi+by,y)$, as follows by expanding $Q(x+y)$. With the opposite symplectic sign the phase is conjugated and the action on the null cone is unchanged.
 
-这些算子与真实振子作用按不可约 Heisenberg 交织只差标量。$Sp(1)$ 连通半单，两个群作用的标量比是平凡字符。对幺幂群，正对角元把 $b$ 换成 $a^2b$，故该群上的标量字符不变于所有正缩放，只能为一。正对角群的标量字符记为 $c(a)$。Weyl 元由 $B$ 的傅里叶变换实现至标量，该变换将 $D_a$ 共轭为 $D_{a^{-1}}$。比较群关系得 $c(a)=c(a^{-1})$，故正连通对角群上的该字符也平凡。
+By irreducibility of the Heisenberg representation these intertwiners differ from the actual oscillator action only by scalars. Since $Sp(1)$ is connected and semisimple, the scalar ratio of the two group actions is a trivial character. On the unipotent subgroup the positive diagonal element changes $b$ to $a^2b$, so the scalar character there is invariant under all positive dilations and must equal one. Write $c(a)$ for the scalar character of the positive diagonal group. The Fourier transform for $B$ realizes the Weyl element up to a scalar and conjugates $D_a$ to $D_{a^{-1}}$. Comparing the group relation gives $c(a)=c(a^{-1})$, so this character of the connected positive diagonal group is also trivial.
 \end{proofnote}
 
-\begin{lemma}[沿四元数零线实现归一化诱导的边值]\label{T-nullRayMellin}
+\begin{lemma}[Boundary values of normalized induction on a quaternionic isotropic line]\label{T-nullRayMellin}
 \uses{T-skewPlaneModel,L-induce}
-设 $p,q\ge1$，取 $0\ne x_0\in V$ 且 $Q(x_0)=0$。给 $Sp(1)$ 型 $\tau_k$（最高权 $k\ge0$）和参数 $\operatorname{Re}\nu\ge0$，置 $s=m/2-1+\nu$。从光滑振子表示到 $O^*(4)$ 的光滑归一化主系列 $\tau_k\boxtimes I^k(-\nu)$ 有非零连续等变映射。
+Suppose $p,q\ge1$ and choose $0\ne x_0\in V$ with $Q(x_0)=0$. Given a type $\tau_k$ of $Sp(1)$ of highest weight $k\ge0$ and a parameter with $\operatorname{Re}\nu\ge0$, put $s=m/2-1+\nu$. There is a nonzero continuous equivariant map from the smooth oscillator representation to the smooth normalized principal series $\tau_k\boxtimes I^k(-\nu)$ of $O^*(4)$.
 \record{T-nullRayMellin}{Direct Mellin integral; Bao section 2.3 for inducing data; Bao--Sun p.459, following (1.2), for the Schwartz model}{howe.nullRayMellin}
 \evidence{derived}
-\audit{先得到单端连续 Hom。参数取 $-\nu$ 使积分在零端绝对收敛，未用分布的亚纯延拓。}
+\audit{This first gives a one-sided continuous Hom. The choice of parameter $-\nu$ ensures absolute convergence at zero without meromorphic continuation of distributions.}
 \end{lemma}
 \begin{proofnote}{T-nullRayMellin}{complete}
-固定 $0\ne v\in\tau_k$，以概率 Haar 测度 $du$ 置
+Fix $0\ne v\in\tau_k$ and use probability Haar measure $du$ to set
 \[
  \ell(f)=\int_0^\infty\!\int_{Sp(1)}
     f(x_0ru)\,\tau_k(u)^{-1}v\,du\,r^s\,\frac{dr}{r}.
 \]
-因 $\operatorname{Re}s>0$，零端由上确界半范数控制。取正定欧氏范数使 $Sp(1)$ 右作用等距，则 $\|x_0ru\|=r\|x_0\|$，无穷端以任何次数大于 $\operatorname{Re}s$ 的 Schwartz 衰减半范数控制。轨道是去掉原点的四元数直线，$(r,u)$ 为其光滑坐标。可在 $r=1,u=1$ 附近取非负紧支撑函数，使积分在某个取 $v$ 为正值的实线性泛函下非零，再沿法方向乘紧支撑截断延为 $V$ 上的光滑测试函数。因此 $\ell\ne0$。
+Since $\operatorname{Re}s>0$, the supremum seminorm controls the integral near zero. Choose a positive definite Euclidean norm invariant under the right action of $Sp(1)$. Then $\|x_0ru\|=r\|x_0\|$, and any Schwartz decay seminorm of order greater than $\operatorname{Re}s$ controls the tail at infinity. The orbit is the quaternionic line with its origin removed, with smooth coordinates $(r,u)$. Near $r=1,u=1$ choose a nonnegative compactly supported function so that the integral is nonzero under some real linear functional taking a positive value on $v$. Multiplying by a compactly supported cutoff in the normal directions extends this function to a smooth test function on $V$. Thus $\ell\ne0$.
 
-右平移 $u$ 换元给 $\ell(\omega(u)f)=\tau_k(u)\ell(f)$。$r$ 换元给 $\ell(\omega(a)f)=a^{m/2-s}\ell(f)=a^{1-\nu}\ell(f)$，其中 $a$ 为归一化诱导的 $\delta_P^{1/2}$。幺幂因子在积分轨道上按一作用。$SL_2$ 的中心符号随 $u=-1$ 给 $(-1)^k$。故 $f\mapsto [g\mapsto\ell(\omega(g^{-1})f)]$ 满足右乘抛物的逆系数变换律，左移则与振子作用交织。在恒等点的值为 $\ell(f)$，故非零。其值光滑，因为振子轨道映射光滑且 $\ell$ 连续。限制到紧图像上，每个有限阶导数的上确界由一组 Schwartz 半范数控制：对紧群参数求导得到有限阶微分表示算子，再取连续紧群作用的紧参数族。因而到光滑归一化诱导空间的映射连续。
+Right translation in the $u$-variable gives $\ell(\omega(u)f)=\tau_k(u)\ell(f)$. Changing the $r$-variable gives $\ell(\omega(a)f)=a^{m/2-s}\ell(f)=a^{1-\nu}\ell(f)$, where $a$ is the factor $\delta_P^{1/2}$ in normalized induction. The unipotent factor acts by one on the orbit of integration. The central sign of $SL_2$ is $(-1)^k$ by taking $u=-1$. Consequently $f\mapsto [g\mapsto\ell(\omega(g^{-1})f)]$ satisfies the inverse coefficient transformation law for right multiplication by the parabolic, and left translation intertwines the oscillator action. Evaluation at the identity gives $\ell(f)$, so the map is nonzero. Its values are smooth because oscillator orbit maps are smooth and $\ell$ is continuous. In the compact picture a collection of Schwartz seminorms bounds the supremum of each finite-order derivative. Differentiating in the compact group parameter gives finite-order operators of the differential representation followed by a compact family of continuous group actions. This proves continuity into the smooth normalized induced representation.
 \end{proofnote}
 
-\begin{corollary}[Bao 秩二主系列在每座固定塔的光滑首现]\label{T-baoNullRayFirst}
+\begin{corollary}[Smooth first occurrence of Bao's rank-two principal series in every fixed tower]\label{T-baoNullRayFirst}
 \uses{T-nullRayMellin,T-baoNeighborSmooth,T-quaternionicPrincipalFirst,T-graph,T-smooth,T-restrict}
-对 Bao 定理 2.7(1) 的全部不可约 $O^*(4)$ 主系列和任意整数签差 $d=p-q$，代数首现与光滑首现均为 $|d|+2$。换言之，恰在 $\min(p,q)\ge1$ 时发生。对 $d\ge0$，最早光滑伙伴的紧有限模是其定理 6.14(2) 中 $p=d+1$ 的显式表示。
+For every irreducible $O^*(4)$ principal series in Bao Theorem 2.7(1) and every integral signature difference $d=p-q$, both algebraic and smooth first occurrence equal $|d|+2$. Equivalently, occurrence holds exactly when $\min(p,q)\ge1$. For $d\ge0$ the compact-finite module of the earliest smooth partner is the explicit representation with $p=d+1$ in Theorem 6.14(2) of that paper.
 \record{T-baoNullRayFirst}{Project deduction using the null-line integral; Bao, Thms. 2.5, 2.7, 6.14 and Lem. 3.4; Bao--Sun, definition of smooth occurrence before Prop. 1.1}{howe.baoNullRayFirst}
 \evidence{derived}
-\audit{此法使用源端确是诱导主系列。可约参数的指定子商需要检验复合映射。有限维源的检验与结论见 \ref{T-baoFiniteFirst}，最高与最低权两商的分别检验见 \ref{T-indefiniteWingTest}。一般 $O^*(2n)$ 的稳定子也不再由这一条四元数线描述。}
+\audit{The method uses the fact that the source itself is an induced principal series. For a specified subquotient at a reducible parameter one must check the composite map. See \ref{T-baoFiniteFirst} for the finite-dimensional source calculation and \ref{T-indefiniteWingTest} for the two separate tests for the highest and lowest weight quotients. For general $O^*(2n)$ a single quaternionic line no longer describes the stabilizer either.}
 \end{corollary}
 \begin{proofnote}{T-baoNullRayFirst}{complete}
-在不定 $V$ 上选一正一负单位向量之和为零向量 $x_0\ne0$。沿其四元数线的积分得到到 $\tau_k\boxtimes I^k(-\nu)$ 的连续非零 Hom；在所述不可约范围内，Bao 2.5(1) 与光滑整体化的唯一性将目标识别为指定主系列。Bao--Sun 对光滑单端发生的定义正是这种 Hom 非零。用 \ref{T-smooth} 将该点提升到光滑配对图，再限制入代数图；由 \ref{T-graph} 同源只有一个代数伙伴。因此此处无需声称任意多项式交织子都连续，且对 $p=d+1,q=1$ 可用 Bao 6.14(2) 识别伙伴。定号 $Sp(p,0)$ 的代数零性由 6.14(1) 给出，包括 $p=0$；相反定号由 Bao 引理 3.4 换号取逆否及本族的自对偶得出。光滑限制排除这些早层。固定签差的第一种不定签名在 $\min(p,q)=1$，其四元数维数为 $|d|+2$，结论随之成立。
+In an indefinite space $V$ take the sum of mutually orthogonal positive and negative unit vectors to obtain a nonzero null vector $x_0\ne0$. Integration along its quaternionic line gives a nonzero continuous intertwiner to $\tau_k\boxtimes I^k(-\nu)$. In the stated irreducible range Bao 2.5(1) and uniqueness of smooth globalization identify the target with the prescribed principal series. This nonvanishing of Hom is precisely smooth one-sided occurrence in the sense of Bao--Sun. Apply \ref{T-smooth} to lift the point to the smooth pairing graph and restrict to the algebraic graph. By \ref{T-graph} the same source has just one algebraic partner. Thus the argument needs no assertion that every polynomial intertwiner is continuous. At $p=d+1,q=1$ we can identify the partner by Bao 6.14(2). For definite $Sp(p,0)$ algebraic vanishing follows from 6.14(1), including $p=0$. For the opposite sign use Bao Lemma 3.4 on sign reversal and contragredients and the self-duality of this family. Restriction of smooth intertwiners excludes these early levels. At fixed signature difference the first indefinite signature has $\min(p,q)=1$ and quaternionic dimension $|d|+2$, as claimed.
 \end{proofnote}
 
 \section{Finite quotients of degenerate series}\label{sec:T-nullRayRegularized}
 
-\begin{lemma}[按角型消去零线 Mellin 泛函的极点]\label{T-nullRayRegularized}
+\begin{lemma}[Removing poles of the Mellin functional on an isotropic line by angular type]\label{T-nullRayRegularized}
 \uses{T-nullRayMellin,T-skewPlaneModel}
-仍取 $p,q\ge1$，用 $\ell_s$ 记 \ref{T-nullRayMellin} 的积分，其中 Mellin 指数 $s$ 现为独立变量。对任意 $s\in\mathbb C$，归一化
+Retain $p,q\ge1$ and denote by $\ell_s$ the integral of \ref{T-nullRayMellin}, now treating the Mellin exponent $s$ as an independent variable. For every $s\in\mathbb C$ the normalization
 \[
        \mathcal L_s=\Gamma((s+k)/2)^{-1}\ell_s
 \]
-延拓为 $\mathcal S(V)$ 上的连续 $\tau_k$ 值泛函。在归一化诱导中它给出到 $\tau_k\boxtimes I^k(m/2-1-s)$ 的连续交织映射 $\Phi_s$，容许此标准模可约。
+extends to a continuous $\tau_k$-valued functional on $\mathcal S(V)$. In normalized induction it gives a continuous intertwiner $\Phi_s$ to $\tau_k\boxtimes I^k(m/2-1-s)$, even if this standard module is reducible.
 \record{T-nullRayRegularized}{Taylor continuation on a real half-line and weights of tensor powers of the defining SU(2) module}{howe.angularMellinNormalization}
 \evidence{derived}
-\audit{对每个固定 $s$ 先证明泛函连续，再用光滑紧图像得到诱导映射。是否命中所需不可约子商须另检。}
+\audit{First prove continuity of the functional for each fixed $s$, then obtain the induced map in the smooth compact picture. Whether the desired irreducible subquotient occurs in the image requires a separate check.}
 \end{lemma}
 \begin{proofnote}{T-nullRayRegularized}{complete}
-置 $h_f(r)=\int_{Sp(1)} f(x_0ru)\tau_k(u)^{-1}v\,du$。在 $r=0$ 作 Taylor 展开，$j$ 次系数在角变量上来自四元数坐标的 $j$ 次齐次多项式。四个实坐标的复线性张成在右 $Sp(1)$ 下是两份定义模 $\tau_1$，故 $j$ 次项只含最高权不大于 $j$、与 $j$ 同奇偶的类型。由紧群正交性，$h_f$ 的系数除 $j=k,k+2,\ldots$ 外均为零。把积分在 $1$ 处分开，在 $(0,1)$ 减去至 $J$ 次的多项式，再加回各项的积分 $h_f^{(j)}(0)/(j!(s+j))$。余项在 $\operatorname{Re}s>-(J+1)$ 绝对收敛，由有限个 Schwartz 导数半范数控制；无穷端在每个竖直有界实部区间均由快速衰减控制。令 $J$ 任意增大，至多在 $s=-k-2a$（$a$ 非负整数）有一阶极点。逆 Gamma 因子在这些点有简单零点，消去极点后的值也是连续泛函。对每个测试函数及固定抛物元，上条的变换等式在收敛域成立，乘相同的归一化因子后按解析延拓处处成立。特别地 $a>0$ 的变换因子为 $a^{m/2-s}$。沿 $g^{-1}$ 取轨道映射并限制到紧图像，按前条的导数估计即得所述连续交织。
+Put $h_f(r)=\int_{Sp(1)} f(x_0ru)\tau_k(u)^{-1}v\,du$. In the Taylor expansion at $r=0$ the coefficient of degree $j$ comes in the angular variable from a homogeneous polynomial of degree $j$ in quaternionic coordinates. The complex span of the four real coordinates under right $Sp(1)$ is two copies of the defining module $\tau_1$. Hence the term of degree $j$ contains only types of highest weight at most $j$ and of the same parity as $j$. By compact group orthogonality the coefficients of $h_f$ vanish except for $j=k,k+2,\ldots$. Split the integral at $1$. On $(0,1)$ subtract the Taylor polynomial through degree $J$ and add back the integrals $h_f^{(j)}(0)/(j!(s+j))$ of its terms. The remainder converges absolutely on $\operatorname{Re}s>-(J+1)$ and is controlled by finitely many Schwartz derivative seminorms. Rapid decay controls the tail at infinity on every strip of bounded real part. Letting $J$ increase arbitrarily leaves at most simple poles at $s=-k-2a$ for $a$ a nonnegative integer. The reciprocal Gamma factor has simple zeros there. The values after cancellation are also continuous functionals. For each test function and fixed parabolic element, the transformation identity of the preceding entry holds in the region of convergence. After multiplication by the same normalizing factor, analytic continuation gives the identity everywhere. In particular the transformation factor for $a>0$ is $a^{m/2-s}$. Taking the orbit map along $g^{-1}$ and restricting to the compact picture gives the stated continuous intertwiner by the preceding derivative estimates.
 \end{proofnote}
 
-\begin{lemma}[用谐多项式检测有限维商]\label{T-finiteCompactTest}
+\begin{lemma}[Detecting the finite-dimensional quotient with harmonic polynomials]\label{T-finiteCompactTest}
 \uses{T-nullRayRegularized,T-skewPlaneModel}
-取 $p\ge q\ge1$，记 $d=p-q$，$\nu$ 正整数且 $\nu\equiv k+1\bmod2$。归一化主系列 $I^k(\nu)$ 有有限维简单商 $F_{\nu-1}$。若 $2d-k\le\nu-1$，则可选择上述零向量及角向量，使 $s=m/2-1-\nu$ 处 $\Phi_s$ 到 $\tau_k\boxtimes F_{\nu-1}$ 的复合非零。
+Take $p\ge q\ge1$, write $d=p-q$ and let $\nu$ be a positive integer with $\nu\equiv k+1\bmod2$. The normalized principal series $I^k(\nu)$ has a finite-dimensional simple quotient $F_{\nu-1}$. If $2d-k\le\nu-1$, one can choose the null vector and angular vector above so that the composite of $\Phi_s$ with the quotient map to $\tau_k\boxtimes F_{\nu-1}$ is nonzero at $s=m/2-1-\nu$.
 \record{T-finiteCompactTest}{Bao section 2.3, Thm. 2.5(2); direct Gaussian and angular coefficient calculation}{howe.finiteCompactQuotientTest}
 \evidence{derived}
-\audit{当标准模可约，单知某个 $\Phi_s$ 非零不足以保证它命中有限维商。这里显式检验核以外的一个圆权。}
+\audit{For a reducible standard module, nonvanishing of some $\Phi_s$ alone does not imply that it reaches the finite-dimensional quotient. Here we explicitly test a circle weight absent from the kernel.}
 \end{lemma}
 \begin{proofnote}{T-finiteCompactTest}{complete}
-把 $B$ 写成标准正负平方和。选 $x_0$ 在正、负两部各有一个四元数坐标等于 $1$，其余为零。写 $z(h)$ 为 $h$ 的第一个复坐标，使在单位四元数的定义矩阵上 $z(u)=u_{11}$。对 $0\le j\le k$ 选测试向量
+Write $B$ in standard form as a difference of sums of squares. Choose $x_0$ with one quaternionic coordinate equal to $1$ in each of the positive and negative parts and all remaining coordinates zero. Write $z(h)$ for the first complex coordinate of $h$ so that $z(u)=u_{11}$ in the defining matrix representation of unit quaternions. For $0\le j\le k$ take the test vector
 \[
  f_j(x)=z(x_+)^jz(x_-)^{k-j}e^{-\pi\|x\|^2},
 \]
-其中 $x_+,x_-$ 为所选两个坐标。沿 $x_0ru$ 其值为 $r^ku_{11}^k e^{-2\pi r^2}$。$u_{11}^k$ 是 $\tau_k=\operatorname{Sym}^k(\mathbb C^2)$ 的非零矩阵系数。由矩阵系数正交性，选最高权向量作 $v$，角积分为非零常向量 $c$。径向积分在收敛域为 $\tfrac12(2\pi)^{-(s+k)/2}\Gamma((s+k)/2)$，归一化后处处有 $\mathcal L_s(f_j)=\tfrac12(2\pi)^{-(s+k)/2}c\ne0$。所以 $\Phi_s(f_j)$ 在恒等点非零。
+where $x_+,x_-$ are the two chosen coordinates. Along $x_0ru$ its value is $r^ku_{11}^k e^{-2\pi r^2}$. The function $u_{11}^k$ is a nonzero matrix coefficient of $\tau_k=\operatorname{Sym}^k(\mathbb C^2)$. By orthogonality of matrix coefficients, choosing a highest weight vector for $v$ makes the angular integral a nonzero constant vector $c$. The radial integral in its region of convergence is $\tfrac12(2\pi)^{-(s+k)/2}\Gamma((s+k)/2)$. After normalization we have $\mathcal L_s(f_j)=\tfrac12(2\pi)^{-(s+k)/2}c\ne0$ everywhere, so $\Phi_s(f_j)$ is nonzero at the identity.
 
-在 $SL_2$ 的极大紧圆下，$f_j$ 的权至圆的取向为 $2d+2j-k$。确实，由二次乘子及其 Fourier 共轭，紧圆的无穷小作用至总符号为 $i$ 乘正、负两部谐振子之差。每一部的谐振子是 $\pi\|x\|^2-\Delta/(4\pi)$，作用于 $l$ 次齐次谐多项式乘 Gaussian，特征值为 $l$ 加该部实维数的一半，这从乘积微分及 Euler 恒等式直接得出。两部的幂多项式分别谐，实维数为 $4p,4q$，得到所列权。取向反转不影响其绝对值。
+Under the maximal compact circle of $SL_2$ the weight of $f_j$ is $2d+2j-k$ up to the orientation of the circle. Indeed, the quadratic multiplier and its Fourier conjugate give the infinitesimal action of the compact circle, up to an overall sign, as $i$ times the difference of the harmonic oscillators on the positive and negative parts. In each part the oscillator is $\pi\|x\|^2-\Delta/(4\pi)$. On a homogeneous harmonic polynomial of degree $l$ times a Gaussian, its eigenvalue is $l$ plus half the real dimension of that part, directly by the product rule and Euler's identity. The powers of the coordinate functions in the two parts are harmonic and the real dimensions are $4p,4q$. This gives the stated weight. Reversing orientation preserves its absolute value.
 
-这些整数覆盖从 $2d-k$ 到 $2d+k$ 的同奇偶权。在假设下该区间与 $[-(\nu-1),\nu-1]$ 有同奇偶整数交点。取对应 $j$。由 Bao 2.5(2)，$I^k(\nu)\to F_{\nu-1}$ 的核为最低权 $\nu+1$ 与最高权 $-(\nu+1)$ 的两支之和，在所取权上为零。因此非零的 $\Phi_s(f_j)$ 在商中仍非零。
+These integers run through the weights of the specified parity from $2d-k$ to $2d+k$. Under the hypothesis this interval and $[-(\nu-1),\nu-1]$ share an integer of that parity. Choose the corresponding $j$. By Bao 2.5(2) the kernel of $I^k(\nu)\to F_{\nu-1}$ is the sum of two branches of lowest weight $\nu+1$ and highest weight $-(\nu+1)$. It vanishes at the chosen weight. Thus the nonzero vector $\Phi_s(f_j)$ stays nonzero in the quotient.
 \end{proofnote}
 
-\begin{theorem}[秩二有限维源的光滑与代数首现]\label{T-baoFiniteFirst}
+\begin{theorem}[Smooth and algebraic first occurrence of finite-dimensional rank-two sources]\label{T-baoFiniteFirst}
 \uses{T-finiteCompactTest,T-quaternionicSelfDualTowers,T-stableBound,T-restrict,T-smooth,T-graph}
-取 Bao 定理 2.7(4) 的 $O^*(4)$ 有限维不可约 $F_{\lambda_1,\lambda_2}$。这里 $\lambda_i\in\mathbb Z$、$\nu=\lambda_1+\lambda_2\ge1$、$k=\lambda_1-\lambda_2-1\ge0$。固定签差 $t=p-q$ 和标准分裂，令 $b=|t|$。代数与光滑首现均为 $b+2j$，其中：
+Take the finite-dimensional irreducible representation $F_{\lambda_1,\lambda_2}$ of $O^*(4)$ in Bao Theorem 2.7(4). Here $\lambda_i\in\mathbb Z$, $\nu=\lambda_1+\lambda_2\ge1$ and $k=\lambda_1-\lambda_2-1\ge0$. Fix a signature difference $t=p-q$ and the standard splitting and put $b=|t|$. Algebraic and smooth first occurrence both equal $b+2j$, where
 \[
  j=\begin{cases}
  0 & b=0,\ (\lambda_1,\lambda_2)=(1,0),\\
- 1 & \lambda_1\ge b+1\text{ 且上项不适用},\\
+ 1 & \lambda_1\ge b+1\text{ and the first case does not apply},\\
  2 & \lambda_1<b+1 .
  \end{cases}
 \]
 \record{T-baoFiniteFirst}{Project deduction from the normalized null-ray integral; Bao Thms. 2.5, 2.7 and 6.15, Lem. 3.4; Sun--Zhu (88) and real stable range}{howe.baoFiniteFirst}
 \evidence{derived}
-\audit{普通表示按唯一分裂与 genuine 拉回模型换算。结论涉及整个有限维源家族，参数可约处保留被选的有限维商。}
+\audit{The unique splitting converts ordinary representations to the genuine pullback model. The result covers the entire family of finite-dimensional sources and retains the specified finite-dimensional quotient at reducibility parameters.}
 \end{theorem}
 \begin{proofnote}{T-baoFiniteFirst}{complete}
-先取 $t=b\ge0$。源是 $\tau_k\boxtimes F_{\nu-1}$ 的下降。Bao 6.15(1) 排除 $q=0$ 的全部源，唯有 $p=0$ 的平凡源例外，此时光滑振子空间本身是一维平凡模。$q=1$ 时 $p=b+1$，Bao 6.15(2) 判定代数非零当且仅当 $\lambda_1\ge p$。由 $2\lambda_1=k+1+\nu$，这正等于 $2b-k\le\nu-1$。有限维商的紧型检验给出这层的非零连续 Hom。若该不等式失败，光滑限制排除了 $q=1$ 的非零；$q=2$ 的目标 Witt 指数为二，阿基米德稳定范围给出光滑非零。每个光滑非零的层由光滑图产生伙伴，代数图唯一性将其识别为 Bao 的相应伙伴。对负签差，两个有限维因子均自对偶，故源自对偶。光滑首现由 Sun--Zhu (88) 交换签差，代数零性与非零性由 Bao 引理 3.4 同样交换。所有情形均得到所列 $j$。
+First take $t=b\ge0$. The source is the descent of $\tau_k\boxtimes F_{\nu-1}$. Bao 6.15(1) excludes all these sources at $q=0$ except for the trivial source when $p=0$, in which case the smooth oscillator space itself is the one-dimensional trivial module. At $q=1$ we have $p=b+1$ and Bao 6.15(2) gives algebraic nonvanishing exactly when $\lambda_1\ge p$. Since $2\lambda_1=k+1+\nu$, the condition is equivalent to $2b-k\le\nu-1$. The compact type test for the finite-dimensional quotient gives nonzero continuous Hom at this level under that condition. If the inequality fails, restriction of continuous intertwiners rules out smooth occurrence at $q=1$. At $q=2$ the target Witt index is two, so the Archimedean stable range gives smooth nonvanishing. At every level with smooth occurrence the smooth graph supplies a partner, and uniqueness in the algebraic graph identifies it with Bao's corresponding partner. To treat negative signature differences, note that both finite-dimensional factors are self-dual and hence so is the source. Sun--Zhu (88) exchanges the signature differences for smooth first occurrence. Bao Lemma 3.4 does the same for algebraic vanishing and nonvanishing. This gives the displayed $j$ in all cases.
 \end{proofnote}
 
-\begin{lemma}[在可约诱导的两个无穷维商中检测圆权]\label{T-indefiniteWingTest}
+\begin{lemma}[Testing circle weights in the two infinite-dimensional quotients of a reducible induced representation]\label{T-indefiniteWingTest}
 \uses{T-nullRayMellin,T-finiteCompactTest}
-设 $p\ge q=1$，$d=p-1$，$\nu\in\mathbb Z_{\ge0}$、$k\ge0$ 且 $k\equiv\nu+1\bmod2$。由 $I^k(-\nu)$ 取最低、最高权两商 $D_{\nu+1}$ 与 $D_{-(\nu+1)}$，并各张 $\tau_k$。在 $p\ge2$ 时，至少一个商有非零连续发生；若 $k\ge2d+\nu+1$，两个商都有连续发生。在 $p=1$ 时，$k\ge\nu+1$ 亦保证两个商均连续发生。
+Suppose $p\ge q=1$, $d=p-1$, $\nu\in\mathbb Z_{\ge0}$, $k\ge0$ and $k\equiv\nu+1\bmod2$. Take the lowest and highest weight quotients $D_{\nu+1}$ and $D_{-(\nu+1)}$ of $I^k(-\nu)$ and tensor each with $\tau_k$. If $p\ge2$, at least one quotient occurs continuously. If in addition $k\ge2d+\nu+1$, both do. When $p=1$, the condition $k\ge\nu+1$ also ensures continuous occurrence of both.
 \record{T-indefiniteWingTest}{Bao Thm. 2.5(3),(4); explicit Sp(1)-invariant determinant in two positive quaternionic coordinates}{howe.indefiniteWingTest}
 \evidence{derived}
-\audit{未指定方向的紧圆权只用来检测相反两翼；仅检出一翼时，由已定位的代数零性确定其名称。}
+\audit{Circle weights with no prescribed orientation serve only to detect the two opposite branches. When just one branch is detected, an established algebraic vanishing identifies it.}
 \end{lemma}
 \begin{proofnote}{T-indefiniteWingTest}{complete}
-当前目标为参数 $-\nu$ 的标准模，故积分用 $s=m/2-1+\nu>0$，绝对收敛。$\nu>0$ 时 Bao 2.5(3) 给出到两个无穷维商直和的满射，核为有限维 $F_{\nu-1}$；$\nu=0$ 时 $k$ 奇，2.5(4) 已是两个极限的直和。圆权在 $\nu+1$ 及以上的向量只可能投至正权商，在 $-(\nu+1)$ 及以下的只可能投至负权商，两翼均不在核内。
+The target is now the standard module of parameter $-\nu$. Use $s=m/2-1+\nu>0$ in the integral, which converges absolutely. When $\nu>0$, Bao 2.5(3) gives a surjection onto the direct sum of the two infinite-dimensional quotients with finite-dimensional kernel $F_{\nu-1}$. When $\nu=0$, the integer $k$ is odd and 2.5(4) already gives the direct sum of the two limits. Vectors of circle weight at least $\nu+1$ can project only to the positive weight quotient, and those of weight at most $-(\nu+1)$ only to the negative weight quotient. Both ranges are absent from the kernel.
 
-若 $p\ge2$，把每个正部四元数坐标写成复行向量，两行在右单位四元数下同乘一个 $SU(2)$ 矩阵。取头两行的行列式 $D$。它是右 $Sp(1)$ 不变量，也是正部上的二次全纯多项式。选 $x_0$ 的头两个正坐标是 $1,\mathbf j$、负坐标是 $\sqrt2$，其余为零；于是 $Q(x_0)=0$ 且 $D(x_0)\ne0$。以前条的 $f_j$ 为基础，只用第一个正坐标和唯一负坐标构造它；再乘 $D^h$，$h\ge0$。沿零线 $D^h$ 等于非零常数乘 $r^{2h}$，原角系数仍为 $u_{11}^k$ 的非零倍数。$s$ 现为正实数，径向积分严格正，故所得像在恒等点非零。这些多项式在正、负两部各自全纯，因而各自谐；紧圆权在同一取向下为 $2d-k+2j+2h$，$0\le j\le k$。取 $h$ 大可越过一端阈值；若 $2d-k\le-(\nu+1)$，取 $j=h=0$ 又能达到另一翼。因此按两个自然投影确有上述连续交织。当 $p=q=1$ 时只用 $h=0$ 的原测试向量，区间 $[-k,k]$ 即在所述条件下越过两个阈值。
+If $p\ge2$, write each positive quaternionic coordinate as a complex row vector. Right multiplication by a unit quaternion multiplies both rows by the same $SU(2)$ matrix. Take the determinant $D$ of the first two rows. It is invariant under right $Sp(1)$ and is a holomorphic quadratic polynomial on the positive part. Choose $x_0$ with first two positive coordinates $1,\mathbf j$, negative coordinate $\sqrt2$ and all others zero. Then $Q(x_0)=0$ and $D(x_0)\ne0$. Start with the test vector $f_j$ from the preceding calculation, using only the first positive coordinate and the unique negative one. Multiply it by $D^h$ for $h\ge0$. Along the isotropic line $D^h$ is a nonzero constant times $r^{2h}$, so the angular coefficient remains a nonzero multiple of $u_{11}^k$. Now $s$ is positive real and the radial integral is strictly positive, so the image is nonzero at the identity. The polynomials are holomorphic and hence harmonic separately on the positive and negative parts. In the same orientation their compact circle weights are $2d-k+2j+2h$ with $0\le j\le k$. Taking $h$ large crosses the threshold on one side. If $2d-k\le-(\nu+1)$, taking $j=h=0$ also reaches the other branch. The two natural projections thus give the continuous intertwiners asserted above. When $p=q=1$ use only the original test vectors with $h=0$. The interval $[-k,k]$ then reaches both thresholds under the stated hypothesis.
 \end{proofnote}
 
-\begin{theorem}[四元数斜端维数二时的两张完整发生图]\label{T-oStarFourGraph}
+\begin{theorem}[The two full occurrence graphs for a quaternionic skew-Hermitian member of dimension two]\label{T-oStarFourGraph}
 \uses{T-indefiniteWingTest,T-baoFiniteFirst,T-baoNullRayFirst,T-compactGraph,T-stableBound,T-smooth,T-graph,T-restrict}
-取 Bao 的标准分裂与固定加性特征。对每个签名 $(p,q)$，$Sp(p,q)\times O^*(4)$ 的光滑与代数发生集在两端及配对图上均相等。
+Use Bao's standard splitting and the fixed additive character. For every signature $(p,q)$ the smooth and algebraic occurrence sets for $Sp(p,q)\times O^*(4)$ agree on both sides and on the graph of the pairing.
 \record{T-oStarFourGraph}{Project derivation; Bao 2.5--2.7, 3.4, 6.14--6.17; Sun--Zhu section 7.2, (88); both real Howe graph theorems}{howe.oStarFourGraph}
 \evidence{derived}
-\audit{对群参数 $n=2$ 而言，结论包括全部 $p+q>2$。证明使用低秩分解为 $SU(2)$ 与实 $SL_2$ 的中心商，以及可约处仅有的两个无穷维端商。一般更高秩四元数斜端须另证。}
+\audit{For group parameter $n=2$ this includes all $p+q>2$. The proof uses the low-rank description as a central quotient of the product of $SU(2)$ with real $SL_2$ and the two infinite-dimensional extremal quotients at reducibility points. Higher-dimensional quaternionic skew-Hermitian members require a separate proof.}
 \end{theorem}
 \begin{proofnote}{T-oStarFourGraph}{complete}
-对 $(p,q)=(0,0)$ 单独按零辛空间约定：Schrödinger 空间为一维，标准分裂下两端作用平凡，两种范畴只给平凡配对。下文的非零对偶对均有 $p+q>0$。
-先取 $p\ge q$。$q=0$ 时用紧端图，$q\ge2$ 时目标 Witt 指数至少为源维数二，光滑稳定范围给每一个相容 $O^*(4)$ 源发生。余下 $q=1$。Bao 2.7 列四类源，主系列与有限维类的实际发生已分别计算。另两类为 $\tau_k$ 与 $D_{\nu+1}$ 或 $D_{-(\nu+1)}$ 的张量，含 $\nu=0$ 的极限。最高权支的 Bao 参数为 $\lambda_1=(k+1-\nu)/2$、$\lambda_2=(-k-1-\nu)/2$。由 6.16(2),(3)，其在 $q=1$ 代数发生当且仅当 $\lambda_1\ge p$，即 $k\ge 2(p-1)+\nu+1$。
+Treat $(p,q)=(0,0)$ separately using the zero symplectic space convention. The Schrödinger space is one-dimensional and both members act trivially in the standard splitting. Both categories give only the trivial pair. The remaining nonzero dual pairs all have $p+q>0$.
+First take $p\ge q$. When $q=0$ use the compact member graph. When $q\ge2$ the target Witt index is at least the source dimension two, so the smooth stable range gives occurrence of every compatible $O^*(4)$ source. It remains to treat $q=1$. Bao 2.7 lists four classes of sources. The occurrence of the principal series and finite-dimensional classes has already been calculated separately. The other two classes are tensor products of $\tau_k$ with $D_{\nu+1}$ or $D_{-(\nu+1)}$, including the limits at $\nu=0$. Bao's parameters for the highest weight branch are $\lambda_1=(k+1-\nu)/2$ and $\lambda_2=(-k-1-\nu)/2$. By 6.16(2),(3) it occurs algebraically at $q=1$ precisely when $\lambda_1\ge p$, or equivalently $k\ge 2(p-1)+\nu+1$.
 
-当 $p\ge2$ 且此不等式成立，两翼都被前引理的连续映射检出。当不等式失败，代数图已排除最高权支，而前引理仍至少检出一个连续发生的商。连续发生必代数发生，这个商遂唯一可能为最低权支。对 $p=1$，若 $k\ge\nu+1$，也由引理同时检出两翼；否则由奇偶性 $k\le\nu-1$。最高权支已被 6.16(3) 排除。最低权支的参数为 $\lambda_1=(\nu+k+1)/2$、$\lambda_2=(\nu-k-1)/2\ge0$，故 6.17(10) 在 $(1,1)$ 同样给零。
+When $p\ge2$ and this inequality holds, both branches are detected by the continuous maps of the preceding lemma. When it fails, the algebraic graph excludes the highest weight branch, while the preceding lemma still detects at least one continuously occurring quotient. Continuous occurrence implies algebraic occurrence, so the only possibility is the lowest weight branch. For $p=1$ the lemma again detects both branches if $k\ge\nu+1$. Otherwise parity gives $k\le\nu-1$. The highest weight branch is already excluded by 6.16(3). The lowest weight branch has parameters $\lambda_1=(\nu+k+1)/2$ and $\lambda_2=(\nu-k-1)/2\ge0$, so 6.17(10) likewise gives zero at $(1,1)$.
 
-对 $p<q$，Bao 引理 3.4 通过换号取逆否交换代数非零性。光滑侧 Sun--Zhu (88) 交换签差与源的逆否、保持首次维数，再由阿基米德保持性可逐层交换非零性。故两种单端发生集合在 $O^*(4)$ 侧一致。任给代数配对，已光滑发生的源有一个连续伙伴，其紧有限模由代数图的唯一性确定；这给联合图的反向包含。最后投影到 $Sp(p,q)$ 端即得另一端等号。
+For $p<q$, Bao Lemma 3.4 exchanges algebraic nonvanishing under sign change and passage to the contragredient. On the smooth side Sun--Zhu (88) exchanges signature differences and passes to the contragredient source while preserving the first occurrence dimension. Archimedean persistence then exchanges nonvanishing level by level. Thus the two one-sided occurrence sets agree on the $O^*(4)$ side. For any algebraic pairing the smoothly occurring source has a continuous partner whose compact-finite module is determined by uniqueness in the algebraic graph. This gives the reverse inclusion of the joint graphs. Finally project to the $Sp(p,q)$ side to obtain equality on the other side.
 \end{proofnote}
 
 \section{Bounds on the skew-Hermitian side}\label{sec:T-quaternionicBounds}
 
-\begin{definition}[同一签差的两种首现]\label{T-fixedSignature}
+\begin{definition}[Two first occurrence indices at fixed signature difference]\label{T-fixedSignature}
 \uses{T-enhancedTower,T-stableBound,T-restrict,T-compatibleCartan}
-固定 $n\ge2$、实四元数斜 Hermitian 空间 $U$、$\dim_{\mathbb H}U=n$、$G=O^*(2n)$ 和 $K=U(n)$。用 Bao 的加性特征 $\psi(x)=\exp(2\pi i x)$、标准分裂和 $Sp(p,q)$ 的正负次序。给不可约 Casselman--Wallach 表示 $\pi$，固定 $t=p-q\in\mathbb Z$。用 $A_t(\pi)$ 和 $N_t(\pi)$ 分别记多项式振子模到 $\pi_K$ 有非零 $(\mathfrak g,K)$ 映射、光滑振子表示到 $\pi$ 有非零连续 $G$ 映射的最小 $p+q$。目标维数按四元数计，层号 $j=\min(p,q)$，故 $p+q=|t|+2j$。零目标只取平凡源。稳定范围与限制单射给
+Fix $n\ge2$, a real quaternionic skew-Hermitian space $U$ with $\dim_{\mathbb H}U=n$, and the groups $G=O^*(2n)$ and $K=U(n)$. Use Bao's additive character $\psi(x)=\exp(2\pi i x)$, standard splitting and order of the positive and negative signs for $Sp(p,q)$. For an irreducible Casselman--Wallach representation $\pi$ fix $t=p-q\in\mathbb Z$. Let $A_t(\pi)$ and $N_t(\pi)$ denote the least $p+q$ giving, respectively, a nonzero $(\mathfrak g,K)$-map from the polynomial oscillator module to $\pi_K$ and a nonzero continuous $G$-map from the smooth oscillator representation to $\pi$. We count quaternionic target dimension. The level index is $j=\min(p,q)$, so $p+q=|t|+2j$. Only the trivial source occurs for the zero target. The stable range and the restriction injection give
 \[
  |t|\le A_t(\pi)\le N_t(\pi)\le |t|+2n.
 \]
 \record{T-fixedSignature}{Bao (2016), pp.2423,2435--2437; Sun--Zhu, sect. 7.2; joint normalization of the two models}{howe.fixedSignature}
 \evidence{derived}
-\audit{取标准分裂是为了写普通 $G$ 模。若用 metaplectic 拉回，两边都须张回指定的核符号。逆否表示只在换号或收缩源的两个因子时引入。}
+\audit{The standard splitting lets us use ordinary $G$-modules. With the metaplectic pullback one must restore the prescribed kernel sign on both sides by tensoring. The contragredient enters only under sign change or contraction of the two source factors.}
 \end{definition}
 
-\begin{proposition}[真空移位及两个长度检验]\label{T-quaternionicLengths}
+\begin{proposition}[The vacuum shift and two length tests]\label{T-quaternionicLengths}
 \uses{T-fixedSignature,T-harmonics,T-degree,T-graph}
-对 $\pi_K$ 中一个 $U(n)$ 最高权 $\kappa=(\kappa_1\ge\cdots\ge\kappa_n)$，令
+For a highest weight $\kappa=(\kappa_1\ge\cdots\ge\kappa_n)$ of $U(n)$ occurring in $\pi_K$ set
 \[
  r_t(\kappa)=\#\{i:\kappa_i>t\},\quad
  s_t(\kappa)=\#\{i:\kappa_i<t\},\quad
  h_t(\kappa)=\sum_i|\kappa_i-t|.
 \]
-若 $\pi$ 在 $(p,q)$ 代数发生，则每个 $\kappa$ 都有 $r_t(\kappa)\le 2p,\ s_t(\kappa)\le2q$。对使 $h_t$ 最小的每个 $\kappa$，还有 $r_t(\kappa)\le p,\ s_t(\kappa)\le q$，并在伙伴中得到最低次数紧型
+If $\pi$ occurs algebraically at $(p,q)$, then every $\kappa$ satisfies $r_t(\kappa)\le 2p,\ s_t(\kappa)\le2q$. For every $\kappa$ minimizing $h_t$ we also have $r_t(\kappa)\le p,\ s_t(\kappa)\le q$ and obtain the following compact type of minimal degree in the partner,
 \[
  (\kappa_1-t,\ldots,\kappa_{r_t}-t,0,\ldots,0\,;\,
    t-\kappa_n,\ldots,t-\kappa_{n-s_t+1},0,\ldots,0).
 \]
-左右分别补到 $p,q$ 项，空段视为无正部。
+Pad the two sides with zeros to lengths $p,q$ respectively. An empty segment contributes no positive entries.
 \record{T-quaternionicLengths}{Bao, JFA 271 (2016), pp.2435--2436, Thm. 3.1, (23)--(25), Lem. 3.2(1),(2)}{howe.quaternionicTypeLengths}
 \evidence{source}
-\audit{引理 3.2(1) 检验在整个 Fock 模中出现的紧型，(2) 检验联合调和。把第二个界用到任意非最低次数紧型会误排真实的商。}
+\audit{Lemma 3.2(1) tests the compact types occurring in the whole Fock module and (2) tests the joint harmonics. Applying the second bound to arbitrary types of nonminimal degree could incorrectly rule out actual quotients.}
 \end{proposition}
 \begin{proofnote}{T-quaternionicLengths}{complete}
-非零代数映射满到简单模，紧投影把每个目标型的一个非零向量提升到源中的同型向量。按 Bao (23)，剥去真空权 $(t,\ldots,t)$ 后，正、负两段分别是分拆与逆序负分拆。引理 3.2(1) 给长度上界，(25) 给其在多项式中的最低次数 $h_t$。这些次数是非负整数，故最小值可取到。用代数图取实际伙伴。由定理 3.1 的反向断言，各最低次数型均出现于联合调和中，且对应到伙伴的最低次数型。引理 3.2(2) 将长度界各缩小一半并按所写顺序恢复两段分拆。
+A nonzero algebraic map onto a simple module is surjective. Compact projection lifts a nonzero vector of each target type to a vector of the same type in the source. By Bao (23), after removing the vacuum weight $(t,\ldots,t)$ the positive and negative segments are respectively a partition and a negated partition in reverse order. Lemma 3.2(1) gives the length bounds and (25) gives the least polynomial degree $h_t$. These degrees are nonnegative integers, so the minimum is attained. Take an actual partner using the algebraic graph. By the converse assertion of Theorem 3.1 every type of minimal degree occurs in the joint harmonics and corresponds to a type of minimal degree in the partner. Lemma 3.2(2) halves the two length bounds and recovers the two partitions in the order displayed.
 \end{proofnote}
 
-\begin{corollary}[稳定范围的首层何时恰好必要]\label{T-distantSignature}
+\begin{corollary}[When first occurrence requires the first stable range level]\label{T-distantSignature}
 \uses{T-quaternionicLengths,T-stableBound,T-restrict}
-若 $t>0$ 且 $\pi_K$ 所有最高权均满足 $\kappa_1<t$，或 $t<0$ 且均满足 $\kappa_n>t$，则
+Suppose $t>0$ and every highest weight of $\pi_K$ satisfies $\kappa_1<t$, or $t<0$ and every such weight satisfies $\kappa_n>t$. Then
 \[
  A_t(\pi)=N_t(\pi)=|t|+2n.
 \]
-特别对平凡源及每个非零签差均成立。
+In particular this holds for the trivial source at every nonzero signature difference.
 \record{T-distantSignature}{Deduction from Bao 3.1--3.2 and Archimedean stable occurrence; compare Sun--Zhu (86) for the trivial source}{howe.distantSignature}
 \evidence{derived}
-\audit{严格不等式保证移位后没有零坐标。正签差时只须所有最低次数型中有一个满足 $\kappa_1<t$，负签差同理。}
+\audit{The strict inequalities ensure there are no zero coordinates after the shift. For positive signature difference it suffices that one type of minimal degree satisfy $\kappa_1<t$, and likewise for negative signature difference.}
 \end{corollary}
 \begin{proofnote}{T-distantSignature}{complete}
-假定代数发生。正签差时取一个最低次数型，减去 $t$ 之后有 $n$ 个严格负坐标，故 $q\ge n$。负签差时有 $n$ 个严格正坐标，故 $p\ge n$。这正是 $j\ge n$。当 $j=n$，光滑稳定范围定理给实际非零映射，限制到多项式即给代数非零。平凡源只有零权。
+Assume algebraic occurrence. For positive signature difference choose a type of minimal degree. Subtracting $t$ leaves $n$ strictly negative coordinates, so $q\ge n$. For negative signature difference there are $n$ strictly positive coordinates, so $p\ge n$. This is exactly the condition $j\ge n$. At $j=n$ the smooth stable range theorem gives an actual nonzero map, whose restriction to the polynomials gives algebraic nonvanishing. The trivial source has only the zero weight.
 \end{proofnote}
 
-\begin{lemma}[两个代数商收缩到签差之差]\label{T-quaternionicContraction}
+\begin{lemma}[Contracting two algebraic quotients to the difference of their signature indices]\label{T-quaternionicContraction}
 \uses{T-distantSignature,T-compatibleCartan,T-oscillator,T-sourceConvention,H-contragredient}
-在上面的分裂规范下，任意不可约 $\pi$ 及 $t\ne s$ 满足
+In the splitting convention above, every irreducible $\pi$ and every pair $t\ne s$ satisfy
 \[
  A_t(\pi)+A_s(\pi)\ \ge\ 2n+|t-s|.
 \]
 \record{T-quaternionicContraction}{Algebraic tensor contraction; Bao (2016), Lem. 3.4, p.2436; compare Sun--Zhu (87)--(88) for the smooth argument}{howe.quaternionicContraction}
 \evidence{derived}
-\audit{这是多项式商的下界。来自不同签差的两个配对只在共同源群上作收缩，保留同一加性特征。}
+\audit{This is a lower bound for polynomial quotients. Contract the two pairings of different signature differences only over the common source group and keep the same additive character.}
 \end{lemma}
 \begin{proofnote}{T-quaternionicContraction}{complete}
-选实现左边两项的目标 $(p,q),(p',q')$。Bao 引理 3.4 将第二个代数发生换到 $(q',p')$ 上的 $\pi_K^\vee$。若目标为零，所作换号仍给平凡表示。取两满射的代数张量积再接 $\pi_K\otimes\pi_K^\vee\to\mathbb C$ 的评价，得到非零的对角源不变泛函。非零性可在任一非零紧型内选取互配向量后分别取原像验证。
+Choose targets $(p,q),(p',q')$ realizing the two terms on the left. By Bao Lemma 3.4 the second algebraic occurrence becomes occurrence of $\pi_K^\vee$ at $(q',p')$. For a zero target this sign change still gives the trivial representation. Take the algebraic tensor product of the two surjections and compose with evaluation $\pi_K\otimes\pi_K^\vee\to\mathbb C$. This gives a nonzero functional invariant under the diagonal source action. To see nonvanishing, choose vectors pairing nontrivially in any nonzero compact type and its dual and lift them separately.
 
-为识别这个泛函的定义域，在目标 Hermitian 空间的正交和上采用分块正复结构。可在两块上用同一 $U(n)$，将正坐标与负坐标分别合并后，复结构正是新签名的标准选择。对应复拉格朗日空间为直和，多项式代数为两者的代数张量积。真空线的紧角色相乘，二次微分作用在正交和的对角源上逐块相加。两种实现若相差源的标量字符，它在连通半单群 $O^*(2n)$ 上必平凡。因此该泛函给 $(p+q',q+p')$ 上平凡源的代数发生。这里签差是 $t-s\ne0$，总维数是左边，前条给出下界。
+To identify the domain of this functional, equip the orthogonal sum of the target Hermitian spaces with the blockwise positive complex structure. Use the same $U(n)$ on both blocks. Grouping the positive coordinates together and the negative coordinates together gives the standard complex structure for the new signature. The complex Lagrangian is the direct sum of the two earlier ones and its polynomial algebra is the algebraic tensor product of their polynomial algebras. The compact characters of the vacuum lines multiply. The quadratic differential actions on the diagonal source in the orthogonal sum add block by block. Any scalar character of the source relating the two realizations must be trivial on the connected semisimple group $O^*(2n)$. Thus this functional gives algebraic occurrence of the trivial source at $(p+q',q+p')$. The signature difference is $t-s\ne0$ and the total dimension is the left side of the desired inequality. The preceding entry gives the lower bound.
 \end{proofnote}
 
-\begin{theorem}[取等的两塔逐层比较]\label{T-quaternionicEqualityPair}
+\begin{theorem}[Level-by-level comparison for two towers attaining equality]\label{T-quaternionicEqualityPair}
 \uses{T-quaternionicContraction,T-cosetConservation,T-persistence,T-graph,T-smooth,T-restrict}
-对固定 $\pi$，若 $t\ne s$ 且 $N_t+N_s=2n+|t-s|$，则 $A_t=N_t$、$A_s=N_s$，且这两座塔中每层的代数与光滑发生性相同，发生时伙伴相互对应。总能找到一对满足此式的相邻塔。若某座塔满足 $A_t\le n$，它一定属于每一对满足 $N_a+N_b=2n+1$ 的不同塔。
+Fix $\pi$. If $t\ne s$ and $N_t+N_s=2n+|t-s|$, then $A_t=N_t$ and $A_s=N_s$. Algebraic and smooth occurrence agree at every level in both towers, and whenever they occur the partners correspond. There always exists a pair of adjacent towers satisfying this equality. A tower satisfying $A_t\le n$ must belong to every pair of distinct towers with $N_a+N_b=2n+1$.
 \record{T-quaternionicEqualityPair}{Algebraic contraction combined with Sun--Zhu 7.6; comparison argument as in Bao--Sun 5.4--5.5 for the unitary case}{howe.quaternionicEqualityPair}
 \evidence{derived}
-\audit{这里允许取等的两个层中有一个的总维数大于 $n$。对其他更远塔还需要额外的非零或消失判据。}
+\audit{One of the levels attaining equality may have total dimension greater than $n$. More distant towers still require additional tests for nonvanishing or vanishing.}
 \end{theorem}
 \begin{proofnote}{T-quaternionicEqualityPair}{complete}
-两塔的和被夹在同一个下界与光滑和之间，两个非负差 $N_t-A_t$ 与 $N_s-A_s$ 之和为零。首现以前两种映射均不存在，自首现起光滑保持性与限制给每层的两种发生。光滑图中的伙伴在代数图也出现，唯一性识别其紧有限模。Sun--Zhu 定理 7.6 给不同 $a,b$ 使 $N_a+N_b=2n+1$，下界迫使 $|a-b|=1$。若另有 $t$ 异于两者且 $A_t\le n$，分别配 $a,b$ 得 $A_a,A_b\ge n+1$，与它们的和为 $2n+1$ 矛盾。
+The sum of the two algebraic first occurrences lies between the common lower bound and the smooth sum. The nonnegative differences $N_t-A_t$ and $N_s-A_s$ therefore sum to zero. Before first occurrence neither type of map exists. From first occurrence onward smooth persistence and restriction give both types at each level. The partner in the smooth graph also occurs in the algebraic graph, where uniqueness identifies its compact-finite module. Sun--Zhu Theorem 7.6 gives distinct $a,b$ with $N_a+N_b=2n+1$. The lower bound forces $|a-b|=1$. If some $t$ distinct from both satisfied $A_t\le n$, pairing it separately with $a,b$ would give $A_a,A_b\ge n+1$, contradicting the fact that their sum is $2n+1$.
 \end{proofnote}
 
-\begin{proposition}[一般源的唯一小维数塔和相邻检验]\label{T-quaternionicSmallTower}
+\begin{proposition}[The unique small-dimensional tower for a general source and a test for its neighbors]\label{T-quaternionicSmallTower}
 \uses{T-quaternionicEqualityPair,T-quaternionicContraction,T-quaternionicRange,T-fixedSignature}
-不要求 $\pi$ 自对偶。恰有一个签差 $a$ 满足 $A_a\le n$。该处 $A_a=N_a=:u$。令 $v=2n+1-u$。在 $a-1,a+1$ 之中至少有一个 $s$ 满足
+No self-duality hypothesis on $\pi$ is needed. Exactly one signature difference $a$ satisfies $A_a\le n$, and there $A_a=N_a=:u$. Put $v=2n+1-u$. At least one $s$ among $a-1,a+1$ satisfies
 \[
  A_s=N_s=v.
 \]
-对任何 $t\ne a$ 有 $A_t\ge 2n-u+|t-a|$。因此在已给小维数发生表时，只需在 $p+q\le n$ 内找出 $(a,u)$。若由长度检验排除一个相邻塔总维数 $v$ 的代数发生，另一个塔的两种首现都确定。
+For every $t\ne a$ we have $A_t\ge 2n-u+|t-a|$. Thus given a table of occurrences in small dimensions, it suffices to find $(a,u)$ among $p+q\le n$. If the length test rules out algebraic occurrence in one neighboring tower at total dimension $v$, both first occurrences in the other tower are determined.
 \record{T-quaternionicSmallTower}{Deduction from the algebraic lower bound and Sun--Zhu 7.6 with the quaternionic dimension convention}{howe.quaternionicSmallTower}
 \evidence{derived}
-\audit{有限搜索需要给定小维数代数发生表或判定法。此处没有假设两座邻塔必同时取等。}
+\audit{The finite search requires a table or a method for deciding algebraic occurrence in small dimensions. The two neighboring towers need not be assumed to attain equality simultaneously.}
 \end{proposition}
 \begin{proofnote}{T-quaternionicSmallTower}{complete}
-守恒保证存在一对相邻光滑首现之和为 $2n+1$。其中恰有一项至多 $n$，且取等比较使两项都等于各自的代数首现。若第二个不同签差也有代数首现至多 $n$，收缩下界给两者之和至少 $2n+1$，矛盾。故小塔不依赖守恒对的选择，和任一其他塔作收缩即得所写不等式。小维数三角形内只有有限个 $(p,q)$，且两图相等。读出唯一出现的签差后，在同一签差上取最小总维数即得 $u$。两相邻塔至少一座须在 $v$ 光滑出现，由限制可在代数上排除不合者。
+Conservation gives an adjacent pair with smooth first occurrences summing to $2n+1$. Exactly one is at most $n$, and comparison in the equality case identifies both with their algebraic first occurrences. If another signature difference had algebraic first occurrence at most $n$, the contraction bound would give a sum at least $2n+1$, a contradiction. Thus the small tower is independent of the choice of conservation pair. Contracting with any other tower gives the stated inequality. There are only finitely many $(p,q)$ in the small-dimensional triangle, where the two graphs agree. Find the unique signature difference that occurs, then take the least total dimension at that difference to obtain $u$. At least one of the two neighboring towers must have smooth occurrence at $v$. Restriction therefore allows exclusion of a candidate by algebraic means.
 \end{proofnote}
 
-\begin{corollary}[自对偶源的待比较层数]\label{T-selfDualWindow}
+\begin{corollary}[How many levels remain to compare for a self-dual source]\label{T-selfDualWindow}
 \uses{T-quaternionicEqualityPair,T-quaternionicSelfDualTowers,T-fixedSignature}
-令 $\pi\simeq\pi^\vee$，写 $N_0=2c$。则 $0\le c\le\lfloor n/2\rfloor$，
+Suppose $\pi\simeq\pi^\vee$ and write $N_0=2c$. Then $0\le c\le\lfloor n/2\rfloor$ and
 \[
  A_0=N_0,\quad A_{\pm1}=N_{\pm1}=2n+1-2c,\qquad
  |t|+2(n-c)\le A_t\le N_t\le |t|+2n\quad(t\ne0).
 \]
-故每座 $|t|\ge2$ 的塔只须比较 $n-c\le j<n$ 的 $c$ 层。
+Thus in each tower with $|t|\ge2$ one need only compare the $c$ levels with $n-c\le j<n$.
 \record{T-selfDualWindow}{Algebraic contraction with the balanced tower and the two self-dual conservation equalities}{howe.selfDualWindow}
 \evidence{derived}
-\audit{这里比较的是两种发生集以及不可约伙伴。若要给出伙伴的完整参数，仍须进一步计算。}
+\audit{The comparison concerns the two occurrence sets and the irreducible partners. Complete parameters of the partners still require further calculation.}
 \end{corollary}
 \begin{proofnote}{T-selfDualWindow}{complete}
-零塔层的维数为偶数。自对偶守恒给 $N_0\le n$，且 $N_0+N_{\pm1}=2n+1$。在这两对上分别应用取等定理，再把签差 $t\ne0$ 与零塔作代数收缩，得到 $A_t\ge 2n+|t|-2c$。稳定范围从 $j=n$ 起，故只有所列层既未排除代数发生、又未保证光滑发生。
+Dimensions in the zero tower are even. Conservation for self-dual sources gives $N_0\le n$ and $N_0+N_{\pm1}=2n+1$. Apply the equality theorem to these two pairs separately, then contract the tower of signature difference $t\ne0$ with the zero tower algebraically. This gives $A_t\ge 2n+|t|-2c$. The stable range starts at $j=n$, so only the displayed levels have neither algebraic exclusion nor guaranteed smooth occurrence.
 \end{proofnote}
 
-\begin{corollary}[斜维数三的非平凡自对偶源]\label{T-oStarSixSelfDual}
+\begin{corollary}[Nontrivial self-dual sources of skew-Hermitian dimension three]\label{T-oStarSixSelfDual}
 \uses{T-selfDualWindow,T-distantSignature}
-对于 $O^*(6)$ 的每个非平凡自对偶不可约 Casselman--Wallach 表示，
+For every nontrivial self-dual irreducible Casselman--Wallach representation of $O^*(6)$,
 \[
  A_0=N_0=2,\qquad A_1=N_1=A_{-1}=N_{-1}=5 .
 \]
-当 $|t|\ge2$，若代数图与光滑图在此源上不同，唯一可能的层是 $j=2$。在 $t>0$ 一侧该层为 $(p,q)=(t+2,2)$，且每个使 $h_t$ 最小的紧型都必须有 $\kappa_1\ge t$。在 $t<0$ 一侧交换两端签名并要求 $\kappa_3\le t$。
+For $|t|\ge2$, if the algebraic and smooth graphs differ at this source, the only possible level is $j=2$. On the side $t>0$ this level is $(p,q)=(t+2,2)$, and every compact type minimizing $h_t$ must satisfy $\kappa_1\ge t$. On the side $t<0$ interchange the positive and negative signature entries and require $\kappa_3\le t$.
 \record{T-oStarSixSelfDual}{Self-dual tower bound specialized to quaternionic dimension three; lowest-degree length obstruction}{howe.oStarSixSelfDual}
 \evidence{derived}
-\audit{这里没有对任意 $O^*(6)$ 源假设自对偶。平凡源在零塔第零层发生，各非零塔由稳定首层判据确定。}
+\audit{We do not assume self-duality for arbitrary $O^*(6)$ sources. The trivial source occurs at level zero of the zero tower, and the criterion for first occurrence at the first stable level determines its indices in the nonzero towers.}
 \end{corollary}
 \begin{proofnote}{T-oStarSixSelfDual}{complete}
-$n=3$ 时 $c\le1$，而零维振子只给平凡源，故 $c=1$。代入上一条。在正签差的候选层，若一个最低次数型有 $\kappa_1<t$，其三个坐标均在真空权之下，联合调和要求 $q\ge3$，矛盾。负签差的证明用正坐标个数与 $p$ 比较。
+For $n=3$ we have $c\le1$. The zero-dimensional oscillator gives only the trivial source, so $c=1$. Substitute in the preceding entry. At the candidate level for positive signature difference, if a minimal-degree type satisfied $\kappa_1<t$, all three coordinates would be below the vacuum weight and joint harmonics would require $q\ge3$, a contradiction. For negative signature difference compare the number of positive coordinates with $p$.
 \end{proofnote}
 
 \section{Balanced towers and signatures}\label{sec:T-quaternionicJets}
 
-\begin{lemma}[双曲模型的原点 Taylor 商]\label{T-quaternionicJets}
+\begin{lemma}[Taylor quotients at the origin in the hyperbolic model]\label{T-quaternionicJets}
 \uses{T-fixedSignature,T-oscillator,T-persistence}
-记 $V$ 为 $O^*(2n)$ 的 $2n$ 维复定义表示，$n\ge2$。在目标签名 $(j,j)$ 的标准分裂下，对任意整数 $j,d\ge0$ 都有连续的源群等变满射
+Let $V$ be the $2n$-dimensional complex defining representation of $O^*(2n)$ with $n\ge2$. In the standard splitting for target signature $(j,j)$, for any integers $j,d\ge0$ there is a continuous source-equivariant surjection
 \[
  \omega^\infty_{j,j}\ \longrightarrow\ \operatorname{Sym}^d(V^{\oplus 2j}) .
 \]
 \record{T-quaternionicJets}{Sun--Zhu, normalization of the hyperbolic plane after (5); origin Taylor coefficients in the real Schwartz model}{howe.quaternionicJets}
 \evidence{derived}
-\audit{只要求源群等变。目标紧群不必保持所选实极化，勿把这个对称幂认作完整 theta 伙伴。}
+\audit{Only source group equivariance is required. The target compact group need not preserve the chosen real polarization. This symmetric power should not be identified with the full theta partner.}
 \end{lemma}
 \begin{proofnote}{T-quaternionicJets}{complete}
-以 $U_{\mathbb R}$ 表示斜 Hermitian 空间的底层实空间。逐个双曲平面选实极化，即得 $\mathcal S(U_{\mathbb R}^j)$，源作用为经 $g^{-1}$ 拉回。映射
+Denote the underlying real space of the skew-Hermitian space by $U_{\mathbb R}$. Choosing a real polarization on each hyperbolic plane gives $\mathcal S(U_{\mathbb R}^j)$ with source action by pullback along $g^{-1}$. The map
 \[
  f\longmapsto\left[x\longmapsto
  \left.\frac{1}{d!}\frac{d^d}{du^d}f(ux)\right|_{u=0}\right]
 \]
-与线性换元交换，系数由有限个 Schwartz 半范数控制。任取齐次多项式，乘一个原点附近等于一的光滑紧支截断即为原像。选四元数中的复数域，$U_{\mathbb R}\otimes_{\mathbb R}\mathbb C=V\oplus\overline V$。另一虚单位的乘法给与群交换的反线性同构 $V\to V$，从而 $\overline V\simeq V$。定义表示保持的复对称非退化型给 $V^\vee\simeq V$。齐次多项式空间因而是所写对称幂。$j=0$ 时只在 $d=0$ 给非零商。
+commutes with linear substitutions, and finitely many Schwartz seminorms control its coefficients. Any homogeneous polynomial multiplied by a smooth compactly supported cutoff equal to one near the origin gives a preimage of that polynomial. Choose a copy of the complex numbers in the quaternions. Then $U_{\mathbb R}\otimes_{\mathbb R}\mathbb C=V\oplus\overline V$. Multiplication by another imaginary unit gives an antilinear isomorphism $V\to V$ commuting with the group, hence $\overline V\simeq V$. The nondegenerate complex symmetric form preserved by the defining representation gives $V^\vee\simeq V$. Thus the homogeneous polynomials form the indicated symmetric power. For $j=0$ the quotient is nonzero only when $d=0$.
 \end{proofnote}
 
-\begin{proposition}[有限维张量最高权的平衡首现]\label{T-balancedPartition}
+\begin{proposition}[Balanced first occurrence for finite-dimensional tensor highest weights]\label{T-balancedPartition}
 \uses{T-quaternionicJets,T-quaternionicLengths,T-selfDualWindow,T-distantSignature}
-在复化 $\mathfrak{so}(2n,\mathbb C)$ 取正根 $e_i-e_k,e_i+e_k$，$i<k$，并使紧正根为 $e_i-e_k$。给整数分拆
-$\lambda=(\lambda_1,\ldots,\lambda_r,0,\ldots,0)$，$\lambda_1\ge\cdots\ge\lambda_r>0$，$1\le r<n$。记 $\pi_\lambda$ 为相应有限维不可约 $SO(2n,\mathbb C)$ 模限制到 $O^*(2n)$。则
+In the complexification $\mathfrak{so}(2n,\mathbb C)$ choose positive roots $e_i-e_k,e_i+e_k$ for $i<k$, with compact positive roots $e_i-e_k$. Take the integral partition
+$\lambda=(\lambda_1,\ldots,\lambda_r,0,\ldots,0)$ with $\lambda_1\ge\cdots\ge\lambda_r>0$ and $1\le r<n$. Let $\pi_\lambda$ be the restriction of the corresponding finite-dimensional irreducible $SO(2n,\mathbb C)$-module to $O^*(2n)$. Then
 \[
  A_0=N_0=2\lceil r/2\rceil,\qquad
  A_{\pm1}=N_{\pm1}=2n+1-2\lceil r/2\rceil,\qquad
@@ -343,96 +343,96 @@ $\lambda=(\lambda_1,\ldots,\lambda_r,0,\ldots,0)$，$\lambda_1\ge\cdots\ge\lambd
 \]
 \record{T-balancedPartition}{Project deduction by highest-weight minors in the Taylor quotient, Weyl complete reducibility and the self-dual window}{howe.balancedPartition}
 \evidence{derived}
-\audit{这里只对末坐标为零的整张量权作断言。所用有限维最高权理论与完全可约性为外部基础输入。没有把半旋量表示降到普通群。}
+\audit{We assert this only for integral tensor weights with last coordinate zero. The finite-dimensional highest weight theory and complete reducibility used here are external inputs. No descent of a half-spin representation to the ordinary group is assumed.}
 \end{proposition}
 \begin{proofnote}{T-balancedPartition}{complete}
-实群的 Lie 代数复化为整个复正交代数，故限制仍不可约。最高权向量也是 $U(n)$ 的最高权向量。若在 $(j,j)$ 代数发生，整个 Fock 模的长度检验给 $r\le2j$。这里未假设该向量的次数最小。
+The real Lie algebra complexifies to the full complex orthogonal algebra, so restriction preserves irreducibility. A highest weight vector is also a highest weight vector for $U(n)$. If there is algebraic occurrence at $(j,j)$, the length test in the full Fock module gives $r\le2j$. This does not assume the vector has minimal degree.
 
-反过来设 $2j\ge r$。在 $V$ 中取权为 $e_1,\ldots,e_n$ 的各向同性基向量 $v_1,\ldots,v_n$，记 $v_a^{(b)}$ 为第 $b$ 份中的向量。在对称代数中作
+Conversely suppose $2j\ge r$. In $V$ choose isotropic basis vectors $v_1,\ldots,v_n$ of weights $e_1,\ldots,e_n$. Write $v_a^{(b)}$ for the vector in copy $b$. In the symmetric algebra form
 \[
  D_i=\det(v_a^{(b)})_{1\le a,b\le i},\qquad
  v=\prod_{i=1}^{r}D_i^{\lambda_i-\lambda_{i+1}}.
 \]
-每个行列式的对角项由独立变量组成，不能抵消，故整环中 $v\ne0$。它的次数为 $\sum_i\lambda_i$，权为 $\lambda$。根 $e_a-e_b$（$a<b$）的升算子替换出现的第 $b$ 行时得到重复行，根 $e_a+e_b$ 的升算子杀掉所有 $v_i$。所以完全可约性给相应简单直和项及到它的投影。由 Taylor 商复合此投影得光滑发生。
+The diagonal monomial of each determinant uses independent variables and cannot cancel. Since the algebra is a domain, $v\ne0$. This vector has degree $\sum_i\lambda_i$ and weight $\lambda$. For a root $e_a-e_b$ with $a<b$, the raising operator replaces row $b$ when present, producing a repeated row. The raising operator for $e_a+e_b$ kills every $v_i$. Thus complete reducibility gives the corresponding simple summand and a projection onto it. Composing the Taylor quotient with this projection gives smooth occurrence.
 
-$D_n$ 的偶数变号可以把 $\lambda$ 变为 $-\lambda$，因为有一个零坐标可调节变号奇偶，故 $\pi_\lambda$ 自对偶。自对偶界确定相邻塔。最后在
+An even number of sign changes in type $D_n$ can send $\lambda$ to $-\lambda$ because a zero coordinate allows adjustment of the parity of the sign changes. Hence $\pi_\lambda$ is self-dual. The bounds for self-dual sources determine the neighboring towers. Finally, in
 $\bigotimes_i(\bigwedge^i V)^{\otimes(\lambda_i-\lambda_{i+1})}$
-中张量各列最高向量也给出 $\lambda$。每列的权在单个坐标上只能取 $0,\pm1$，列数为 $\lambda_1$。因此每个紧型的每个坐标绝对值至多 $\lambda_1$，远端判据适用。
+the tensor product of the column highest weight vectors also has weight $\lambda$. Each coordinate of a weight of one column can only take values $0,\pm1$, and there are $\lambda_1$ columns. Thus the absolute value of each coordinate of each compact type is at most $\lambda_1$, and the distant signature criterion applies.
 \end{proofnote}
 
-\begin{corollary}[单列权在全部签差的两种首现]\label{T-columnFirst}
+\begin{corollary}[Both first occurrence indices for a single-column weight at every signature difference]\label{T-columnFirst}
 \uses{T-balancedPartition,T-persistence,T-restrict,T-smooth,T-graph}
-令 $\lambda=(1^r,0^{n-r})$，$1\le r<n$。按 $t=0$、$|t|=1$、$|t|\ge2$ 的次序，首现层号 $j$ 分别为
+Let $\lambda=(1^r,0^{n-r})$ with $1\le r<n$. For $t=0$, $|t|=1$ and $|t|\ge2$, in that order, the first occurrence levels $j$ are respectively
 \[
  \lceil r/2\rceil,\qquad n-\lceil r/2\rceil,\qquad n.
 \]
-在每层两张图对该源给出同一发生判定，发生时伙伴相同。
+At every level the two graphs give the same occurrence decision for this source and the same partner whenever occurrence holds.
 \record{T-columnFirst}{Single-column specialization of the balanced and distant tower calculations}{howe.columnFirst}
 \evidence{derived}
-\audit{把总维数换为层号要先减去 $|t|$ 再除以二。最高权 $(1^n)$ 的情形未包括在内。}
+\audit{To pass from total dimension to level index, first subtract $|t|$ and then divide by two. The case of highest weight $(1^n)$ is excluded.}
 \end{corollary}
 \begin{proofnote}{T-columnFirst}{complete}
-此时 $\lambda_1=1$，上条三个区域覆盖全部整数。两种首现之前都无商。自首现起由光滑保持性及限制得到两种商，图的唯一性识别伙伴。
+Here $\lambda_1=1$, so the three regions in the preceding entry cover all integers. There is no quotient of either kind before first occurrence. From that point onward smooth persistence and restriction give both kinds of quotients. Uniqueness in the graphs identifies the partners.
 \end{proofnote}
 
-\begin{theorem}[已发生的伙伴的无穷小特征]\label{T-quaternionicInfinitesimal}
+\begin{theorem}[The infinitesimal character of a partner known to occur]\label{T-quaternionicInfinitesimal}
 \uses{T-fixedSignature,T-graph,H-hciso}
-取 $m=p+q\ge n$。若 $\pi$ 在 $(p,q)$ 代数发生，且其 $D_n$ 无穷小特征由 $\xi=(\xi_1,\ldots,\xi_n)$ 表示，则 $Sp(p,q)$ 伙伴的 $C_m$ 无穷小特征由下列向量表示
+Suppose $m=p+q\ge n$. If $\pi$ occurs algebraically at $(p,q)$ and its infinitesimal character of type $D_n$ is represented by $\xi=(\xi_1,\ldots,\xi_n)$, then the infinitesimal character of type $C_m$ of its $Sp(p,q)$ partner is represented by
 \[
  (\xi_1,\ldots,\xi_n,m-n,m-n-1,\ldots,1).
 \]
-$m=n$ 时尾段为空。允许奇异特征。
+The tail is empty when $m=n$. Singular characters are allowed.
 \record{T-quaternionicInfinitesimal}{Bao, JFA 271 (2016), p.2437, Thm. 3.5, referring to Thm. 1.19 of its reference [20]}{howe.quaternionicInfinitesimal}
 \evidence{source}
-\audit{必须先核非零性。中心特征单独不能确定 Langlands 参数。源的偶变号和置换都属于目标的有符号置换，故不依赖所选源代表。}
+\audit{First establish nonvanishing. The central character alone does not determine the Langlands parameter. Even sign changes and permutations on the source belong to the signed permutation group on the target, so the result is independent of the chosen source representative.}
 \end{theorem}
 \begin{proofnote}{T-quaternionicInfinitesimal}{reference}
-取代数图给出的实际配对，按 Bao 第三节以斜端为带撇的表示，直接用定理 3.5 的 $p+q\ge n$ 方向。中心特征沿 Harish--Chandra 同构用已平移的坐标，故尾段加在 $\xi$ 上，无需再次加 $\rho$。这里以原定理为输入，尚未展开振子代数内两中心像的比较。
+Take the actual pairing from the algebraic graph. As in Section 3 of Bao, use the primed representation for the skew-Hermitian member and apply Theorem 3.5 in the direction $p+q\ge n$. Central characters are written in already shifted coordinates under the Harish--Chandra isomorphism. Thus append the tail to $\xi$ without adding $\rho$ again. We invoke the theorem here. The comparison between the images of the two centers in the oscillator algebra has yet to be developed.
 \end{proofnote}
 
-\begin{example}[六维定义表示的首现、伙伴紧型与中心]\label{T-oStarSixStandard}
+\begin{example}[First occurrence, partner compact types and central character for the six-dimensional defining representation]\label{T-oStarSixStandard}
 \uses{T-columnFirst,T-quaternionicLengths,T-quaternionicInfinitesimal,H-hciso}
-以 $V$ 为 $O^*(6)$ 的六维复定义表示，$t=p-q\ge0$。记 $0^a$ 为 $a$ 个零。表中列出首现处由最低次数型给出的 $Sp(p)\times Sp(q)$ 紧型，最后一栏为最低次数。
+Let $V$ be the six-dimensional complex defining representation of $O^*(6)$ and take $t=p-q\ge0$. Write $0^a$ for a string of $a$ zeros. The table lists the $Sp(p)\times Sp(q)$ compact types obtained from the minimal-degree types at first occurrence, with minimal degree in the final column.
 \[
 \begin{array}{c|c|c|c}
- t & (p,q)& \text{伙伴紧型}& \text{次数}\\ \hline
+ t & (p,q)& \text{Partner compact types}& \text{Degree}\\ \hline
  0 &(1,1)&(1;0),\ (0;1)&1\\
  1 &(3,2)&(0^3;1,1)&2\\
  t\ge2 &(t+3,3)&(0^{t+3};t,t,t-1)&3t-1
 \end{array}
 \]
-负签差取 $|t|$ 行并交换正负两块。首现总维数依次为 $2,5,|t|+6$，代数与光滑判定相同。当 $m=p+q\ge3$ 且发生时，伙伴无穷小特征为 $(3,1,0,m-3,\ldots,1)$，末段在 $m=3$ 时为空。
+For a negative signature difference use the row for $|t|$ and exchange the positive and negative blocks. The respective total dimensions at first occurrence are $2,5,|t|+6$, and the algebraic and smooth tests agree. Whenever $m=p+q\ge3$ and occurrence holds, the partner infinitesimal character is $(3,1,0,m-3,\ldots,1)$, with empty tail at $m=3$.
 \record{T-oStarSixStandard}{Single-column first occurrence, specialization of Bao (23)--(25), Thms. 3.1 and 3.5, and the D3 half-sum}{howe.oStarSixStandard}
 \evidence{derived}
-\audit{平衡塔首现处 $m=2$，不能代入上述中心公式。紧型的次数指多项式最低次数，与最低紧型范数的排序须作区分。}
+\audit{At first occurrence in the balanced tower $m=2$, so the central character formula above does not apply. The degree of a compact type is its minimal polynomial degree here, distinct from the ordering by lowest compact type norm.}
 \end{example}
 \begin{proofnote}{T-oStarSixStandard}{complete}
-取 $n=3,r=1$，由单列权公式得到三种层号 $1,2,3$。在 $U(3)$ 上，$V=E\oplus E^\vee$，其中 $E$ 为三维定义表示。两最高权为 $(1,0,0)$、$(0,0,-1)$。在 $t=0$ 两者同为一次，分别给正块、负块的定义型。在 $t\ge1$ 次数分别为 $3t-1,3t+1$。仅第一型最低，减去真空权后为 $(1-t,-t,-t)$，反读其负部得到 $(t,t,t-1)$ 并去掉末零。负签差用互为逆否的两型作同一计算。最后 $D_3$ 的正根半和为 $(2,1,0)$，加上 $V$ 的最高权 $(1,0,0)$，再按已发生的总维数添加尾段。
+For $n=3,r=1$ the single-column formula gives the three level indices $1,2,3$. On $U(3)$ we have $V=E\oplus E^\vee$, where $E$ is the three-dimensional defining representation. The two highest weights are $(1,0,0)$ and $(0,0,-1)$. For $t=0$ both have degree one and give the defining types in the positive and negative blocks respectively. For $t\ge1$ the degrees are respectively $3t-1,3t+1$. Only the first type is minimal. Subtracting the vacuum weight gives $(1-t,-t,-t)$. Reading the absolute values of the negative part in reverse gives $(t,t,t-1)$ with a trailing zero removed if present. For negative signature difference use the two contragredient types in the same calculation. Finally the half-sum of positive roots of $D_3$ is $(2,1,0)$. Add the highest weight $(1,0,0)$ of $V$ and then append the tail for the total dimension at which occurrence holds.
 \end{proofnote}
 
 \section{Asymmetric towers and the remaining range problem}\label{sec:T-skewSmallSignatures}
 
-\begin{corollary}[用小维数签名分别控制正负方向]\label{T-quaternionicAsymmetric}
+\begin{corollary}[Separate bounds in the positive and negative directions from the small signature]\label{T-quaternionicAsymmetric}
 \uses{T-quaternionicSmallTower,T-fixedSignature,T-persistence,T-restrict,T-smooth,T-graph}
-写唯一小塔的首次签名为 $(P,Q)$，即 $a=P-Q$ 且 $u=P+Q\le n$。若 $(p,q)$ 上有代数商，则
+Write $(P,Q)$ for the signature of first occurrence in the unique small tower, so $a=P-Q$ and $u=P+Q\le n$. If there is an algebraic quotient at $(p,q)$, then
 \[
  \begin{array}{ll}
  q\ge n-P & (p-q>a),\\
  p\ge n-Q & (p-q<a).
  \end{array}
 \]
-特别地，若 $Q=0$，每个 $t\le0$ 且 $t<a$ 的塔首现恰为 $|t|+2n$，两图在该源的这些塔逐层一致。$P=0$ 时对称。
+In particular, if $Q=0$, every tower with $t\le0$ and $t<a$ has first occurrence exactly $|t|+2n$. For this source the two graphs agree level by level in these towers. The assertion for $P=0$ follows by symmetry.
 \record{T-quaternionicAsymmetric}{Signed form of the contraction bound with the unique small occurrence and stable nonvanishing}{howe.quaternionicAsymmetric}
 \evidence{derived}
-\audit{未对小塔以外的源端作自对偶假设。两个半空间的界不同，不能只记 $|a|$ 而丢掉正负方向。}
+\audit{There is no self-duality assumption on the source in the other towers. The bounds in the two half-spaces differ, so recording only $|a|$ would lose the distinction between the positive and negative directions.}
 \end{corollary}
 \begin{proofnote}{T-quaternionicAsymmetric}{complete}
-若 $t=p-q>a$，则 $p+q\ge 2n-u+t-a=2n-2P+p-q$。消去 $p$ 即得第一个界。若 $t<a$，改用 $2n-u+a-t=2n-2Q-p+q$，消去 $q$。当 $Q=0$ 且 $t\le0$、$t<a$，第二个界正是 $\min(p,q)\ge n$。光滑稳定发生和限制在此处取等，再由图唯一性识别伙伴。交换两块得到最后的结论。
+If $t=p-q>a$, then $p+q\ge 2n-u+t-a=2n-2P+p-q$. Cancel $p$ to get the first bound. If $t<a$, use the lower bound $2n-u+a-t=2n-2Q-p+q$ instead and cancel $q$. When $Q=0$ and both $t\le0$ and $t<a$ hold, the second bound says precisely that $\min(p,q)\ge n$. Smooth stable occurrence and restriction give equality at the threshold, and uniqueness in the graphs identifies the partners. Exchanging the two blocks gives the last assertion.
 \end{proofnote}
 
-\begin{example}[斜维数三的小签名与两侧候选层]\label{T-oStarSixWindows}
+\begin{example}[Small signatures and candidate levels on both sides in skew-Hermitian dimension three]\label{T-oStarSixWindows}
 \uses{T-quaternionicAsymmetric,T-quaternionicSmallTower,T-compactGraph,T-fixedSignature,T-cosetConservation,T-persistence}
-取 $n=3$。若 $a<0$，先用逆否及交换签名化到 $a>0$。表中列出 $a\ge0$ 时小签名的所有整数候选及代数发生所必需的 $j=\min(p,q)$ 下界。中栏按 $t=0,1,\ldots,a-1$ 顺列，空区间以横线标记。
+Take $n=3$. If $a<0$, pass to the contragredient and exchange the signature entries to reduce to $a>0$. For $a\ge0$ the table gives every integral candidate for the small signature and the lower bounds on $j=\min(p,q)$ necessary for algebraic occurrence. The middle column lists values for $t=0,1,\ldots,a-1$ in order, with a dash for an empty interval.
 \[
  \begin{array}{c|c|c|c|c}
  (P,Q)&a&t<0&0\le t<a&t>a\\\hline
@@ -444,31 +444,31 @@ $m=n$ 时尾段为空。允许奇异特征。
  (3,0)&3&3&3,2,1&0
  \end{array}
 \]
-在 $t=a$ 已知首现为 $j=Q$。其余各列中，比较两张图只须看不小于表值的 $j=1,2$，且至少有一座邻塔首现已由守恒取等。
+At $t=a$ we already know that first occurrence is at $j=Q$. In the remaining columns comparison of the two graphs requires only those levels $j=1,2$ at or above the listed bound. Conservation already gives equality at first occurrence in at least one neighboring tower.
 \record{T-oStarSixWindows}{All nonnegative pairs with P at least Q and sum at most three; Bao Lem. 3.4 and Sun--Zhu (88) for swapping signatures}{howe.oStarSixWindows}
 \evidence{derived}
-\audit{表列必要条件，不断言每行均由某个给定参数实现。表值零时紧端图比较仍有效，却未判定某个具体源在紧端是否出现。}
+\audit{The table gives necessary conditions. It does not assert realization of each row by a prescribed parameter. When a listed bound is zero the compact member comparison still applies, though occurrence of a particular source at the compact member remains to be decided.}
 \end{example}
 \begin{proofnote}{T-oStarSixWindows}{complete}
-代数发生的换号用 Bao 引理 3.4，光滑换号用 Sun--Zhu (88) 和保持性。$P\ge Q\ge0$ 且 $P+Q\le3$ 只给表列六种。负签差用 $j=p\ge3-Q$，中间用 $j=p-t\ge3-Q-t$，右侧用 $j=q\ge3-P$。$j=0$ 用紧端，$j\ge3$ 用稳定范围。小塔在首现前两图都空，自首现起两图都有同一伙伴。相邻塔的陈述用小塔定理。
+For reversal of signs use Bao Lemma 3.4 for algebraic occurrence and Sun--Zhu (88) with persistence for smooth occurrence. The inequalities $P\ge Q\ge0$ and $P+Q\le3$ leave exactly the six rows listed. For negative signature difference use $j=p\ge3-Q$, in the middle range use $j=p-t\ge3-Q-t$ and on the right use $j=q\ge3-P$. At $j=0$ use the compact member and at $j\ge3$ use the stable range. In the small tower both graphs are empty before first occurrence and have the same partner from first occurrence onward. The assertion about neighboring towers follows from the small tower theorem.
 \end{proofnote}
 
-\begin{example}[紧端平凡型产生的非自对偶源]\label{T-compactVacuumNeighbor}
+\begin{example}[A non-self-dual source paired with the trivial type of the compact member]\label{T-compactVacuumNeighbor}
 \uses{T-compactGraph,T-quaternionicLengths,T-quaternionicSmallTower,T-quaternionicAsymmetric,T-quaternionicEqualityPair,H-contragredient}
-在 $n\ge2$、目标签名 $(n,0)$ 处，令 $\pi$ 为紧端 $Sp(n)$ 的平凡表示在 $O^*(2n)$ 的伙伴，取标准分裂。则 $\pi\not\simeq\pi^\vee$，且
+For $n\ge2$ and target signature $(n,0)$ let $\pi$ be the partner on $O^*(2n)$ of the trivial representation of the compact member $Sp(n)$. Use the standard splitting. Then $\pi\not\simeq\pi^\vee$ and
 \[
  A_n=N_n=n,\qquad A_{n-1}=N_{n-1}=n+1,\qquad
  A_t=N_t=|t|+2n\quad(t\le0).
 \]
-在 $O^*(6)$ 上这给出一例小签名 $(3,0)$、左邻签名 $(3,1)$、平衡塔首现签名 $(3,3)$ 的实际源。
+For $O^*(6)$ this gives an actual source with small signature $(3,0)$, left neighboring signature $(3,1)$ and first occurrence in the balanced tower at signature $(3,3)$.
 \record{T-compactVacuumNeighbor}{Compact occurrence, Bao Thm. 3.1 and Lem. 3.2, and the two possible neighbours of the small tower}{howe.compactVacuumNeighbor}
 \evidence{derived}
-\audit{平凡的是紧端表示。斜端伙伴含行列式的 $n$ 次幂，故并非普通平凡源。}
+\audit{Triviality refers to the compact member representation. The skew-Hermitian partner contains the $n$-th power of the determinant and is therefore nontrivial as an ordinary source.}
 \end{example}
 \begin{proofnote}{T-compactVacuumNeighbor}{complete}
-常数多项式乘真空在紧端按平凡字符作用，因为连通半单群 $Sp(n)$ 没有非平凡连续字符。故该紧型在次数零发生，紧投影与图定理给伙伴。按最低次数型对应，伙伴含 $U(n)$ 型 $(n,\ldots,n)$。整个 Fock 模的长度界又给每个紧型的末坐标都不小于 $n$，故逆否的紧型与它不相交。此处 $p+q=n$，同一签差无更小目标，因而 $(P,Q)=(n,0)$。
+The constant polynomial times the vacuum transforms trivially on the compact side because the connected semisimple group $Sp(n)$ has no nontrivial continuous characters. Thus this compact type occurs in degree zero. Compact projection and the graph theorem give its partner. By the correspondence of minimal-degree types this partner contains the $U(n)$-type $(n,\ldots,n)$. The length bound for the entire Fock module forces the last coordinate of each compact type to be at least $n$, so its compact types and those of its contragredient are disjoint. Here $p+q=n$ and no smaller target has this signature difference. Hence $(P,Q)=(n,0)$.
 
-两个邻塔中至少一座须在总维数 $n+1$ 发生。若签差是 $n+1$，唯一可能的目标为 $(n+1,0)$，全部紧型末坐标必须至少是 $n+1$，与已知的真空型矛盾。故在签差 $n-1$ 取等，解得 $(p,q)=(n,1)$。其余 $t\le0$ 的公式由有向界得到。
+At least one neighboring tower must have occurrence at total dimension $n+1$. For signature difference $n+1$ the only possible target would be $(n+1,0)$. Every compact type would then have last coordinate at least $n+1$, contradicting the known vacuum type. Thus equality holds for signature difference $n-1$, giving $(p,q)=(n,1)$. The formula for the remaining $t\le0$ follows from the directional bound.
 \end{proofnote}
 
 \begin{problem}[Exact first occurrence and smooth realization in quaternionic towers]\label{T-range}

@@ -48,3 +48,10 @@ details:target{border:1px solid #397695}
 .pdf:hover,.pdf:focus-visible{background:#fbeee8}
 .chapters h2,.part{grid-column:1/-1;font-size:1.15rem;font-weight:600;margin:1.2rem 0 .3rem;color:#17394a}
 .part{background:#edf4f1;padding:.7rem}
+
+#symmetric-series-guide{border-block:1px solid #c5d4d3;padding:1rem 0;margin:1.75rem 0;line-height:1.75}
+#symmetric-series-guide strong{display:block;color:#183749;font:600 1.35rem/1.4 serif;margin-bottom:.5rem}
+#symmetric-series-guide p{margin:.45rem 0 0;font-size:.86rem}
+#symmetric-series-guide a{display:inline-block}
+.reading ul{margin-top:.35rem;padding-left:1.5rem}
+.lean code{overflow-wrap:anywhere}

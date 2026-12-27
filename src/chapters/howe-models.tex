@@ -1,0 +1,501 @@
+\chapter{Dual pairs, source conventions and the Howe quotient}
+
+Fix a nontrivial unitary additive character $\psi$ and a real symplectic
+space $W$. The ambient representation is the oscillator of the Heisenberg
+group with this central character. We ask three questions. Does a given
+representation occur on one side? What representation of the other side
+does its entire isotypic quotient carry? Which simple representation
+survives in the head? Keeping the three objects separate is essential
+both in the Siegel model and when computing multiplicities of nilpotent
+orbits.
+
+\section{The two groups and the oscillator}\label{sec:Tmod-real}
+
+\begin{definition}[A real classical pair in tensor coordinates]\label{Tmod-real}
+\uses{T-pair,T-coverCommute}
+Write $Sp(2n,F)$ for the group of a symplectic space of dimension $2n$
+over $F$. In particular $Sp(p,q)$ denotes a quaternionic isometry group.
+For type I use two spaces $U,V$ over a division algebra $D$, with
+opposite Hermitian signs and the same involution. Take one right and
+one left module. The form on $W=U\otimes_D V$ is the real trace of
+the product of the two forms, in balanced order. More explicitly, with
+the form on $U$ linear in the second variable and the form on $V$
+linear in the first, take
+\[
+ B(u\otimes v,u'\otimes v')
+  =\ell\bigl(\langle u,u'\rangle_U\langle v',v\rangle_V\bigr),
+\]
+where $\ell$ is a nonzero real scalar multiple of real part.
+The two full isometry groups act on the two tensor factors.
+For $D=\mathbb C$ use either conjugation (unitary groups)
+or the identity involution (complex bilinear forms).
+For type II set $X=\operatorname{Hom}_D(U,V)$ on right modules,
+$W=X\oplus X^*_{\mathbb R}$, and use the cotangent lifts of
+$x\mapsto h x g^{-1}$.
+\record{Tmod-real}{Howe 1989, sections 1 and 5. Bao--Sun 2017, section 2. Explicit tensor convention}{howeModels.realization}
+\evidence{derived}
+\audit{The sign and scale of $B$ belong to the data. The tables below concern positive dimensions. A zero member at the end of a tower is interpreted by pullback of the trivial action on the zero space.}
+\end{definition}
+
+\begin{lemma}[Balancing, dimensions and the list of irreducible pairs]\label{Tmod-table}
+\uses{Tmod-real,T-polarizedGLCommute}
+The preceding forms are symplectic. Up to exchanging the members, the
+classical irreducible real pairs have the following coordinates, with
+the last column giving $\dim_{\mathbb R}W$.
+\[
+\begin{array}{c|c|c}
+ G & G' & \dim_{\mathbb R}W\\ \hline
+ O(p,q)&Sp(2n,\mathbb R)&2n(p+q)\\
+ U(a,b)&U(p,q)&2(a+b)(p+q)\\
+ Sp(p,q)&O^*(2n)&4n(p+q)\\
+ O(m,\mathbb C)&Sp(2n,\mathbb C)&4mn\\
+ GL_r(D)&GL_s(D)&2rs\dim_{\mathbb R}D
+\end{array}
+\]
+In the last row $D=\mathbb R,\mathbb C,\mathbb H$.
+The complex groups are here regarded as real groups.
+\record{Tmod-table}{Howe 1989, section 5. Geng--Xue 2601.14832v2, section 2.2, tables on p.5}{howeModels.pairTable}
+\evidence{source}
+\audit{The structural classification of reductive dual pairs is a literature input. The table describes images on $W$ and leaves all covering and splitting choices visible.}
+\end{lemma}
+\begin{proofnote}{Tmod-table}{reference}
+Write $*$ for the common involution. In the first tensor variable
+replacing $u$ by $ud$ puts $d^*$ on the left of the product inside
+$\ell$, while replacing $v$ by $dv$ puts it on the right. Cyclicity
+of $\ell$ identifies the two. Balancing the second argument follows
+from associativity. Interchanging the two arguments multiplies by
+the product of the two signs and takes the involution in reversed
+order. Cyclicity and $\ell(a^*)=\ell(a)$ give skew symmetry.
+Write a nonzero tensor as $\sum u_i\otimes v_i$ in a basis of $U$.
+Choose $u'$ dual to an index with $v_i\ne0$ and $v'$ pairing to
+$1$ with $v_i$. This tests nondegeneracy. For type II the two
+Lagrangians pair perfectly by evaluation.
+
+For exhaustiveness use the classification in Howe, section 5, in
+the coordinates of Bao--Sun, section 2. The involutions give real
+symmetric and alternating forms, Hermitian and skew-Hermitian complex
+forms (multiplication by $i$ converts one to the other), quaternionic
+Hermitian and skew-Hermitian forms, or the complex bilinear pair.
+The paired isotropic summands give the general linear row.
+Taking real dimensions gives the entries displayed above. For the
+complex bilinear pair the real trace amounts to restricting scalars
+and composing the complex central character with a real linear form.
+\end{proofnote}
+
+\begin{definition}[The action upstairs and the two compact groups]\label{Tmod-actions}
+\uses{Tmod-table,T-compatibleCartan,T-oscillator}
+Use the pullbacks $\widetilde G,\widetilde G'$ of $Mp(W)$.
+Write $K,K'$ for maximal compact subgroups downstairs chosen
+simultaneously, and $\widetilde K,\widetilde K'$ for their preimages.
+Let $S=\omega_\psi^\infty$ be the Schwartz model with its smooth
+Fréchet topology, and $\mathcal P$ the vectors finite for the
+\emph{ambient} maximal compact. Thus for the polynomial coordinate
+space $\mathcal X$ of a compatible Fock model,
+\[
+ \mathcal P=\varsigma\otimes\mathbb C[\mathcal X],\qquad
+ \mathbb C[\mathcal X]=\operatorname{Sym}(\mathcal X^*).
+\]
+Here $\varsigma$ is the vacuum line and the ordinary action on functions
+is by inverse substitution. Write $\mathfrak g,\mathfrak g'$ for
+complexified Lie algebras. Unless a splitting or character change
+is specified, all representation labels upstairs are genuine.
+\record{Tmod-actions}{Howe 1989, sections 1--3. Loke--Ma 2015, sections 1.1 and 3.3}{howeModels.actions}
+\evidence{derived}
+\audit{The Hilbert tensor product, the completed projective tensor product $\widehat\otimes$ of smooth spaces and the algebraic tensor product of compact-finite modules have distinct uses.}
+\end{definition}
+
+\begin{lemma}[The vacuum and a change of splitting]\label{Tmod-vacuum}
+\uses{Tmod-actions,T-coverCommute}
+On the ambient compact preimage $\varsigma^2=\det(\mathcal X^*)$.
+On the product write $\varsigma=\varsigma_G\boxtimes\varsigma_{G'}$
+by restriction. Both factors are genuine. If a model of the two
+actions is changed to
+$\omega'=\omega\otimes(\chi\boxtimes\chi')$, the quotient labels
+$(\pi,\pi')$ become $(\chi\pi,\chi'\pi')$. For two lifts of a common
+action into a circle extension their ratio is such a character.
+\record{Tmod-vacuum}{Symmetric quantization in T-oscillator. Comparison of two sections of a central extension}{howeModels.vacuum}
+\evidence{derived}
+\audit{A character of the circle extension can remove phases in a linear model even when the pulled-back double cover does not split. A trivial source in that model must be translated back before using genuineness.}
+\end{lemma}
+\begin{proofnote}{Tmod-vacuum}{complete}
+A diagonal infinitesimal transformation with weights $a_j$ on the
+linear polynomials acts by $\sum a_j(z_j\partial_j+1/2)$.
+Its action on $1$ is half the trace. Squaring gives the asserted
+determinant on the connected torus cover, and both squares are
+trivial on the kernel. Equivalently they descend to characters of
+the connected ambient unitary group with equal differential. Pull
+back along multiplication of the two commuting compact preimages.
+Each separate kernel element acts by $-1$, their diagonal by $1$.
+For two group lifts the pointwise ratio is central, so the ratio at
+a product is the product of the ratios. A character of a product
+factors by restriction. Tensoring an intertwining map and then
+tensoring with the inverse characters gives inverse identifications.
+\end{proofnote}
+
+\begin{proposition}[The symplectic cover in an orthogonal pair]\label{Tmod-parity}
+\uses{Tmod-actions,T-symplecticPiOne,Tmod-vacuum}
+For $(O(p,q),Sp(2n,\mathbb R))$ with $n>0$, the symplectic
+pullback is the connected metaplectic double cover for $p+q$ odd
+and a split double cover for $p+q$ even. In the latter case a genuine
+character trivial on the identity component exists. For the
+orthogonal action on the Schrödinger space $\mathcal S((\mathbb R^{p+q})^n)$
+one may use the ordinary inverse substitution after removing its
+scalar phase.
+\record{Tmod-parity}{Restriction of the Maslov class by signed direct sum. Compare Geng--Xue 2601.14832v2, section 2.2}{howeModels.symplecticParity}
+\evidence{derived}
+\audit{The parity assertion concerns the symplectic member. On the disconnected orthogonal member the operator model and an actual section of the double cover are different data.}
+\end{proposition}
+\begin{proofnote}{Tmod-parity}{complete}
+Choose an orthogonal basis with $p$ positive and $q$ negative lines.
+The symplectic representation is the sum of $p$ copies of the
+standard space and $q$ with the form reversed. A generator turns one
+symplectic plane once. With the compatible complex structures on the
+summands its determinant winding is $p-q$ up to a common sign.
+Reduction modulo two gives the monodromy of the pullback.
+If zero, lifting paths from the identity defines a single-valued
+group section, and projection on the remaining sign gives the
+character. Otherwise a lifted generator joins the two sheets.
+On the other side the substitution operators are unitary, implement
+the given action on the Heisenberg representation, and multiply
+exactly. The ratio to the pulled-back operators is a character by
+Schur's lemma and multiplicativity.
+\end{proofnote}
+
+\section{Two descriptions of a full lift}\label{sec:Tmod-quotients}
+
+\begin{definition}[Maximal isotypic quotient, full lift and simple head]\label{Tmod-quotients}
+\uses{Tmod-actions,T-sourceConvention,H-pair}
+Let $\pi$ be irreducible in the Casselman--Wallach category of
+$\widetilde G$ and put $V=\pi_{\widetilde K}$. Use the two kernels
+\[
+ N_V=\bigcap_{a:\mathcal P\to V}\ker a,\qquad
+ Y_\pi=\bigcap_{b:S\to\pi}\ker b .
+\]
+The first family consists of $(\mathfrak g,\widetilde K)$-maps, the
+second of continuous $\widetilde G$-maps. Call the quotients
+$\mathcal P/N_V$ and $S/Y_\pi$ the algebraic and smooth Howe
+quotients. In the factorizations
+\[
+ \mathcal P/N_V\simeq V\otimes\Theta_{\rm alg}(V),\qquad
+ S/Y_\pi\simeq\pi\widehat\otimes\Theta_\psi(\pi)
+\]
+the multiplicity objects are the full or big theta lifts. Write
+$\theta$ for their maximal semisimple quotient when of finite length,
+with the same category subscript when needed. The zero lift has
+zero head. Occurrence on the source means a nonzero quotient.
+\record{Tmod-quotients}{Howe 1989, Theorems 1, 1A and 2.1, formula (2.5). Loke--Ma 2015, p.180}{howeModels.isotypicQuotient}
+\evidence{derived}
+\audit{The factorizations, finite length, simplicity of a nonzero head and injectivity of the pairing require proofs. In formulas involving a Siegel series the phrase Howe quotient can refer to the multiplicity object after removing a one-dimensional source.}
+\end{definition}
+
+\begin{definition}[Tensor-input convention and the two coinvariants]\label{Tmod-coinvariants}
+\uses{Tmod-quotients,H-contragredient}
+For a source module $M$ define
+\[
+ \check\Theta_{\rm alg}(M)
+   =(\mathcal P\otimes M)_{\mathfrak g,\widetilde K}
+   =\frac{\mathcal P\otimes M}
+   {\mathfrak g(\mathcal P\otimes M)+
+    \operatorname{span}\{ku-u:k\in\widetilde K\}} .
+\]
+For a smooth source $E$ put
+\[
+ \check\Theta_\psi(E)=
+ (S\widehat\otimes E)_{\widetilde G,\mathrm{Haus}}
+ =\frac{S\widehat\otimes E}
+ {\overline{\operatorname{span}}\{gu-u:g\in\widetilde G\}} .
+\]
+All source actions are diagonal. Thus the \emph{tensor input}
+for a quotient label $\pi$ is $\pi^\vee$, and similarly $V^\vee$
+on compact-finite vectors. We use $\vee$ for the smooth or restricted
+contragredient, specifying the category as above.
+\record{Tmod-coinvariants}{BMSZ Construction, JAMS 2026, sections 6 and 8. Loke--Ma--Tang 1207.6451, Prop. 2.3. Compare unipotentrepn, tower_compat}{howeModels.tensorInput}
+\evidence{derived}
+\audit{Coinvariants use the full compact group including components. With the raw product pullbacks a wrong central parity gives zero, since the central source involution alone then produces the relation $-2u$.}
+\end{definition}
+
+\begin{lemma}[What a map out of the coinvariants tests]\label{Tmod-test}
+\uses{Tmod-coinvariants}
+For any Hausdorff complete locally convex target $Z$ with a continuous
+partner action, continuous partner maps $\check\Theta_\psi(E)\to Z$
+are exactly jointly continuous bilinear maps $B:S\times E\to Z$
+such that
+\[
+ B(\omega(g)w,ge)=B(w,e),\qquad
+ B(\omega(g')w,e)=g'B(w,e).
+\]
+The algebraic version uses diagonal compact invariance and
+$B(Xw,e)+B(w,Xe)=0$. In a model with an honest source action,
+$\check\Theta_\psi(\mathbf1)$ is the largest Hausdorff quotient of
+$S$ on which that source acts trivially. For a source character
+$\xi$ the largest quotient with action $\xi$ uses input $\xi^{-1}$.
+\record{Tmod-test}{Universal property of the projective tensor product and of a separated quotient}{howeModels.balancedTest}
+\evidence{derived}
+\audit{This gives a factorization test for the map to a principal series. Its injectivity on the separated quotient requires an additional argument.}
+\end{lemma}
+\begin{proofnote}{Tmod-test}{complete}
+Linearize on the algebraic tensor product. Joint continuity is
+exactly continuity for the projective topology and completeness
+gives the unique extension. A continuous map to a Hausdorff space
+kills the relation span precisely when it kills its closure.
+The partner identity extends by density. Conversely compose with
+the quotient map on pure tensors. With a line as the second
+factor the relations reduce to $\omega(g)w-\xi(g)w$ after an
+invertible rescaling. Omitting continuity and imposing the two
+types of algebraic relations gives the compact-finite statement.
+\end{proofnote}
+
+\begin{proposition}[Algebraic factorization by contraction]\label{Tmod-algebraic}
+\uses{Tmod-test,H-contragredient,H-isotype}
+For an irreducible admissible $V$ as above the natural map
+\[
+ \mathcal P\longrightarrow V\otimes C,\qquad
+ C=\check\Theta_{\rm alg}(V^\vee),\qquad
+ w\longmapsto\bigl(\lambda\mapsto[w\otimes\lambda]\bigr)
+\]
+is a surjection with kernel $N_V$. It follows that
+$\Theta_{\rm alg}(V)=C$, canonically in the stated realization.
+\record{Tmod-algebraic}{Contraction proof. Compare Loke--Ma--Tang 1207.6451, Prop. 2.3, and Howe 1989, (2.5)}{howeModels.algebraicContraction}
+\evidence{derived}
+\audit{The proof needs finite multiplicity in $V$. It imposes no admissibility on the oscillator restricted to the source and no simplicity on the multiplicity space.}
+\end{proposition}
+\begin{proofnote}{Tmod-algebraic}{complete}
+A fixed $w$ lies in a finite sum of compact types. Compact invariance
+kills all summands of $V^\vee$ outside the corresponding dual types,
+which together have finite dimension by admissibility. Hence the
+display really takes values in $V\otimes C$. The infinitesimal
+relation and the negative transpose on $V^\vee$ give equivariance,
+as does the compact relation. The commuting partner acts on $C$.
+
+As a source module the target is a direct sum of copies of $V$.
+Every submodule of such a module is semisimple, and each map from
+$V$ to such a sum has finite support because one nonzero vector
+generates $V$. Schur's lemma therefore writes the image as $V\otimes D$
+for a subspace $D\subset C$. Its contractions span $C$ by the definition
+of $[w\otimes\lambda]$, so $D=C$. Every source map $a$ gives the
+functional $[w\otimes\lambda]\mapsto\lambda(a(w))$. Conversely every
+linear functional on $C$ gives such an $a$ by contracting the displayed
+map. Linear functionals separate points, proving the kernel equality.
+\end{proofnote}
+
+\begin{lemma}[Transport of a completed quotient]\label{Tmod-transport}
+\uses{Tmod-test}
+Let $i:F\to F_1$ be a topological linear isomorphism between
+two presentations of the tensor space intertwining the source
+actions along a group isomorphism and the partner actions on pure
+tensors. Suppose $q_1:F_1\to Z$ is continuous, open and onto with
+kernel the closed source relation space. Then
+$[u]\mapsto q_1(iu)$ identifies the first Hausdorff quotient with
+$Z$ as a topological partner representation. This applies also to
+reassociation of completed projective tensor products.
+\record{Tmod-transport}{Adapted from unipotentrepn 6081241e, tower_compat, lem:tower_close and prop:tower_coinvariants. See also double_integrals, section 1}{howeModels.transport}
+\evidence{derived}
+\audit{The source twist belongs inside the test on pure tensors. The final partner twist acts on the resulting quotient.}
+\end{lemma}
+\begin{proofnote}{Tmod-transport}{complete}
+For a fixed group element, equality of two continuous operators
+on pure tensors extends to their dense span and then everywhere.
+Thus $i$ carries each relation into a relation. Taking closures
+and using the inverse proves equality of the relation spaces under
+$i$. The two open quotient maps now have the same kernel on $F$.
+Factoring each through the other gives continuous inverse maps
+which intertwine the partner by the second operator identity.
+For reassociation the projective seminorm of a finite sum of
+triple tensors is obtained by the infimum of sums of products of
+three seminorms. Expanding a binary presentation within any given
+positive error gives that same infimum in either order. Dense
+completion gives the topological isomorphism.
+\end{proofnote}
+
+\begin{corollary}[The algebraic Hom dictionary]\label{Tmod-Hom}
+\uses{Tmod-algebraic}
+For any partner module $V'$,
+\[
+ \operatorname{Hom}_{(\mathfrak g,\widetilde K)\times
+  (\mathfrak g',\widetilde K')}(\mathcal P,V\otimes V')
+ \simeq
+ \operatorname{Hom}_{\mathfrak g',\widetilde K'}
+  (\Theta_{\rm alg}(V),V').
+\]
+If $V'$ is irreducible and the lift has finite length, the right side
+depends only on its head.
+\record{Tmod-Hom}{Contraction and Schur's lemma}{howeModels.pairedHom}
+\evidence{derived}
+\audit{The multiplicity measured here is the multiplicity in the head, which need not count all composition factors.}
+\end{corollary}
+\begin{proofnote}{Tmod-Hom}{complete}
+Coordinate projections on the second factor show that every map
+on the left kills $N_V$. On $V\otimes\Theta_{\rm alg}(V)$ its
+restriction to $V\otimes c$ is the identity on $V$ times a vector
+of $V'$ by Schur's lemma, with the finite-support argument of
+\ref{Tmod-algebraic}. The resulting operator on $c$ intertwines the
+partner action, and tensoring such an operator with the identity
+reverses the construction. Every nonzero map to a simple module
+kills the intersection of the maximal submodules.
+\end{proofnote}
+
+\section{Computations that fix the conventions}\label{sec:Tmod-examples}
+
+\begin{proposition}[One compact member]\label{Tmod-compact}
+\uses{Tmod-test,Tmod-algebraic,Tmod-actions}
+Suppose $C=\widetilde G$ is compact and $E$ is an irreducible
+$C$-module. Then
+\[
+ \check\Theta_\psi(E^\vee)=(S\otimes E^\vee)^C
+   \simeq \operatorname{Hom}_C(E,S),\qquad
+ \Theta_{\rm alg}(E)\simeq\operatorname{Hom}_C(E,\mathcal P).
+\]
+The image of the second space is dense in the first. In particular
+one can test occurrence on polynomials.
+\record{Tmod-compact}{Haar projection and the ambient compact-finite approximation. Compare T-compactOccurrence and unipotentrepn, compact_lift}{howeModels.compact}
+\evidence{derived}
+\audit{Projection constructs an isotypic quotient. A discontinuous algebraic functional on its multiplicity space can still exist, as in \ref{T-oneSidedFunctional}.}
+\end{proposition}
+\begin{proofnote}{Tmod-compact}{complete}
+On $S\otimes E^\vee$ normalized Haar averaging is a continuous
+idempotent. Its kernel contains the relations and is contained in
+their closed span because subtracting the average is an integral of
+differences. The invariant subspace is a continuous section of the
+quotient. On the locally finite algebraic model the averages are
+taken in finite-dimensional spaces, where the relations already
+span the kernel. The Hom descriptions are evaluation of a finite
+dual tensor. Ambient compact-finite approximation is dense, and
+applying the same projection to an approximating net preserves
+convergence.
+\end{proofnote}
+
+\begin{example}[The compact orthogonal group and one symplectic plane]\label{Tmod-fischer}
+\uses{Tmod-compact,Tmod-vacuum,Tmod-parity}
+Take $O(m)\times Sp(2,\mathbb R)$, $m\ge1$, with the orthogonal
+phase removed and the holomorphic sign of $\psi$. Put
+$Q=\sum z_i^2$, $\Delta=\sum\partial_i^2$ and
+$\mathcal H_\ell=\ker\Delta\cap\mathbb C[z_1,\ldots,z_m]_\ell$.
+For each nonzero $\mathcal H_\ell$ the algebraic full lift is
+simple, with successive compact weights
+\[
+       \ell+m/2,\quad \ell+m/2+2,\quad\ell+m/2+4,\ \ldots .
+\]
+For $m=1$ these are the even and odd oscillator strings with initial
+weights $1/2$ and $3/2$. The zero symplectic space sees only the
+trivial orthogonal character in the linear model.
+\record{Tmod-fischer}{Fischer decomposition and the three quadratic oscillator operators. Compare Howe 1989, sections 2--3}{howeModels.fischerPlane}
+\evidence{derived}
+\audit{Weights are measured on the lifted rotation whose linear creation operators have weight $1$. The opposite complex convention reverses the weights.}
+\end{example}
+\begin{proofnote}{Tmod-fischer}{complete}
+In the positive polynomial inner product with monomial norms
+squared $\beta!$, $Q$ is adjoint to $\Delta$. Splitting off the
+orthogonal complement of $Q\mathcal P_{\ell-2}$ at each degree
+gives the direct sum of $Q^j\mathcal H_\ell$. The infinitesimal
+operators
+\[
+ E=Q/2,\quad F=-\Delta/2,\quad H=\sum z_i\partial_i+m/2
+\]
+satisfy $[H,E]=2E,\ [H,F]=-2F,\ [E,F]=H$. In particular
+$FE^j h=-j(\ell+m/2+j-1)E^{j-1}h$ for $h\in\mathcal H_\ell$.
+Each multiplicity string is generated by its bottom and any nonzero
+submodule contains a weight vector and hence the bottom.
+
+For clarity, here is why a string accounts for the whole multiplicity
+space. For $m\ge2$ the polynomial $(z_1+i z_2)^\ell$ is harmonic.
+An $O(m-1)$-invariant harmonic is a sum of
+$z_1^{\ell-2j}(\sum_{i>1}z_i^2)^j$ with the coefficients after the
+first determined by $\Delta h=0$. Indeed invariance on real spheres
+in the last variables forces the stated shape and the Laplacian
+of the radial power has coefficient $2j(2j+m-3)$ for $j>0$.
+Evaluation at the first basis vector is nonzero on every nonzero
+$O(m)$-submodule, since its translates evaluate on the entire real
+unit sphere and homogeneity detects every polynomial there.
+Each such submodule thus contains a fixed vector of $O(m-1)$ by
+finite-dimensional duality. Compact complete reducibility and the
+one-dimensional bound give irreducibility. The operator
+$\sum_{i<j}(z_i\partial_j-z_j\partial_i)^2
+=Q\Delta-(H-m/2)(H-m/2+m-2)$ separates the different $\ell$.
+For $m=1$ the two nonzero harmonics are the constant and the
+linear polynomial and the reflection distinguishes them. Finally
+the oscillator of the zero symplectic space is a line.
+\end{proofnote}
+
+\begin{example}[Both general linear factors of degree one]\label{Tmod-mellin}
+\uses{Tmod-table,Tmod-vacuum,Tmod-test}
+In the ordinary type II model on $\mathcal S(\mathbb R)$, let
+$(a,b)$ act by $U_{b/a}$ with
+$U_\lambda f(x)=|\lambda|^{-1/2}f(x/\lambda)$.
+Every character $\chi(x)=\operatorname{sgn}(x)^\epsilon|x|^{s-1/2}$
+with $\epsilon=0,1$ and $s\in\mathbb C$ gives the pair
+$(\chi^{-1},\chi)$. No other pairs of continuous characters occur.
+Even at the exceptional values $s=-\epsilon-2j$, $j\ge0$, the
+space of paired functionals is one-dimensional.
+\record{Tmod-mellin}{Mellin continuation on the two real half-lines and distributions supported at zero}{howeModels.mellinPair}
+\evidence{derived}
+\audit{This calculation uses linearized actions and the quotient convention. Restoring phases twists both labels as in \ref{Tmod-vacuum}.}
+\end{example}
+\begin{proofnote}{Tmod-mellin}{complete}
+For $\operatorname{Re}s>0$ integrate
+$f(x)\operatorname{sgn}(x)^\epsilon|x|^s\,dx/|x|$.
+Changing variables gives eigencharacter $\chi$ under $U_\lambda$.
+Subtract a Taylor polynomial at zero on $|x|\le1$ and integrate it
+separately. A term of degree $k$ contributes
+$(1+(-1)^{k+\epsilon})f^{(k)}(0)/(k!(s+k))$.
+The remainder is holomorphic for $\operatorname{Re}s>-k_{\max}-1$
+with bounds by Schwartz seminorms on compact subsets. This gives
+a meromorphic family with simple poles exactly as asserted.
+Off the poles it is nonzero on a test function away from zero.
+At a pole take the nonzero residue, still equivariant.
+
+The diagonal acts trivially so the two characters are inverses.
+On $\mathbb R^\times$ a functional with the required covariance is
+a scalar multiple of the displayed density by Haar uniqueness
+after untwisting (equivalently, differentiate translations in
+$\log|x|$ and use reflection). Distributions supported at zero
+are finite sums of derivatives of evaluation. Their eigencharacters
+are precisely the exceptional ones, each once. At a pole $s_0$
+let $A$ be the constant Laurent coefficient and $R$ the residue.
+Then
+\[
+ A(U_\lambda f)-\chi_{s_0}(\lambda)A(f)
+ =\chi_{s_0}(\lambda)\log|\lambda|\,R(f).
+\]
+Adding a distribution supported at zero cannot remove the residue
+component, since dilations act diagonally there. Thus an eigenfunctional
+at a pole must vanish away from zero and is a multiple of the residue.
+This also explains why mere evaluation of a diverging integral
+would miss a member of the graph.
+\end{proofnote}
+
+\begin{lemma}[A see-saw identity in the tensor convention]\label{Tmod-seesaw}
+\uses{Tmod-test,Tmod-transport}
+Suppose $G,H$ act continuously and commute on the same smooth
+oscillator space $S$, using compatible covers and characters.
+For smooth Fréchet $G$- and $H$-modules $E,F$ and a commuting
+auxiliary action there are natural isomorphisms
+\[
+ \big((S\widehat\otimes E)_{G,\mathrm{Haus}}
+          \widehat\otimes F\big)_{H,\mathrm{Haus}}
+ \simeq
+ (S\widehat\otimes E\widehat\otimes F)_{G\times H,\mathrm{Haus}}
+ \simeq
+ \big((S\widehat\otimes F)_{H,\mathrm{Haus}}
+          \widehat\otimes E\big)_{G,\mathrm{Haus}}.
+\]
+In a see-saw of dual pairs $(G,G')$, $(H,H')$ with
+$H\subset G'$ and $G\subset H'$ these are two restrictions of
+full lifts tested against the opposite input.
+\record{Tmod-seesaw}{Universal property of balanced trilinear maps. Compare unipotentrepn, double_integrals, section 1}{howeModels.seesaw}
+\evidence{derived}
+\audit{A shared oscillator and agreement on overlapping covering kernels are required. Replacing either full lift by its head or by an integral quotient needs a comparison.}
+\end{lemma}
+\begin{proofnote}{Tmod-seesaw}{complete}
+All three spaces represent jointly continuous trilinear maps to
+a complete Hausdorff space satisfying the two separate invariances.
+Indeed a trilinear map extends first in two variables by each
+projective seminorm estimate. For fixed third argument it kills
+the closed relation space. Joint continuity on the product with
+the first quotient follows since the quotient map times the
+identity is open and surjective. Apply \ref{Tmod-test} again.
+The separate relations generate the product relations by writing
+$ghu-u=g(hu-u)+(gu-u)$. Apply these factorizations to the
+three universal maps themselves. The composites fix all pure
+tensor classes and hence are identities. The auxiliary action
+intertwines on those same classes.
+\end{proofnote}

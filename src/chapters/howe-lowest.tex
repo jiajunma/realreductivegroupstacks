@@ -1,0 +1,1256 @@
+\chapter{Lowest weight lifts beyond the stable range}
+
+Consider the symplectic source $Sp(2n,\mathbb R)$ and the
+orthogonal output $O(p,q)$. A lowest weight representation
+constructed using a compact $O(t)$ can be transferred by
+taking compact covariants on $O(p,q+t)$. This is useful even
+when $q<2n$. When $q$ falls below $n$, the smaller matrix
+block has too few rows for a free change of frame. A second,
+smaller null cone then enters the multiplicity.
+
+We prove the associated-cycle calculation of Loke--Ma--Tang,
+arXiv 1207.6451v2, using one filtration on the larger pair.
+We give the orbit separately in the two rank ranges, keep
+track of the contragredient and prove the extension of sections
+separately from the support calculation.
+
+\section{Compact input and a larger pair}\label{sec:Tlow-pair}
+
+\begin{definition}[The compact construction and the parity condition]\label{Tlow-data}
+\uses{Tmod-actions,Tmod-vacuum,Tmod-parity,Tmod-quotients,Tcy-maps}
+Let $n\ge1$ and $p,q,t\ge0$ be integers. Put
+\[
+ S_0=Sp(2n,\mathbb R),\quad G'=O(p,q),\quad
+ H=O(p,q+t),\quad m=q+t .
+\]
+The action of $S_0$ is the source action. Use the pullback
+covers, and write $O_j=O(j,\mathbb C)$, $J=GL_n(\mathbb C)$,
+$\mathbf K'=O_p\times O_q$ for the complex compact groups.
+Use $A,B,C$ for matrices of sizes $p,q,t$ by $n$ respectively
+and $D=\binom BC$. On points the action is
+\[
+ (k,l,h,g)(A,B,C)
+      =(kAg^{-1},lBg^t,hCg^t),\qquad
+ (k,l,h,g)\in O_p\times O_q\times O_t\times J .
+\]
+On functions use inverse substitution. Superscript $t$ on
+a matrix means transpose.
+
+Let $\mathcal P_+$ be the polynomial oscillator for
+$O(t,0)\times S_0$. For an irreducible genuine compact label
+$\mu$ occurring in it define
+\[
+       L=(\mathcal P_+\otimes\mu^\vee)^{\widetilde{O(t)}} .
+\]
+Write $\mathcal P_-=\mathcal P_+^\vee$ for its opposite
+polynomial oscillator, and $\varsigma_-$ for the vacuum
+of this negative block. Thus $\tau=\varsigma_-|_{\widetilde{O(t)}}
+\otimes\mu$ is a linear $O_t$-module. Denote the restricted
+vacuum on the output compact cover by $\varsigma_{G'}$.
+Except for statements about this compact construction alone,
+assume
+\[
+ p+m\equiv0\pmod2,\qquad p,m\ge2n,\qquad \max(p,m)>2n,
+ \qquad \delta=(p-m)/2 .
+\]
+In particular $p+q$ and $t$ have the same parity, so the
+two source covers for $G'$ and $O(t,0)$ match. On the
+split symplectic pullback for $H$ denote by $\sigma$ the
+genuine line trivial on the connected subgroup.
+\record{Tlow-data}{Loke--Ma--Tang, arXiv 1207.6451v2, pp.3--6, (4), (8), (18), (20) and Appendix B.1. Source-first notation of Tcy-maps}{howeLowest.data}
+\evidence{source}
+\audit{All associated cycles here are for Harish-Chandra modules. The size hypothesis is on the augmented pair. It excludes the single simultaneous equality $p=m=2n$.}
+\end{definition}
+
+\begin{lemma}[Lowest weight module and the cycle of its dual]\label{Tlow-compact}
+\uses{Tlow-data,Tsi-harmonicTypes,Tpf-algebraic,Tpf-fockBlocks,Tcy-coefficients,Tcy-compare}
+The compact construction gives a nonzero irreducible unitary
+lowest weight module exactly when the orthogonal label of
+$\tau$ has first column length at most $n$. Let
+$d=\min(t,n)$. With coordinates $(A^tA,B^tB)$ on the two
+source symbol blocks, the support of $L^\vee$ is
+\[
+ \overline{\mathcal O'_d}
+    =\{(0,y): y=y^t,\ \operatorname{rank}y\le d\}.
+\]
+For $y$ of rank $d$ the fibre after removing the source
+vacuum of the negative block is
+\[
+ E_y=(\mathbb C[\{C:C^tC=y\}]\otimes\tau)^{O_t},
+ \qquad
+ \dim E_y=
+ \begin{cases}
+  \dim\tau & t\le n,\\
+  \dim\tau^{O_{t-n}} & t>n .
+ \end{cases}
+\]
+Thus $\operatorname{AC}(L^\vee)=(\dim E_y)
+[\overline{\mathcal O'_d}]$. The action of $J_y$ on $E_y$
+is by $f(C)\mapsto f(Cg^{-t})$.
+\record{Tlow-compact}{Loke--Ma--Tang, pp.11--12, (18)--(19), Theorems 4.3--4.4. Direct Gram-fibre argument}{howeLowest.compactInput}
+\evidence{derived}
+\audit{The dual occurs because $L$ labels a quotient on the symplectic source. The rank is bounded by $t$ even when the compact construction is outside the geometric stable range.}
+\end{lemma}
+\begin{proofnote}{Tlow-compact}{complete}
+The first column criterion is \ref{Tsi-harmonicTypes}.
+A compact multiplicity module in the polynomial oscillator
+is already a full lift. The invariant positive form on each
+finite compact isotype gives orthogonal complements to all
+submodules. The unique-head assertion of \ref{Tpf-algebraic}
+therefore gives simplicity. The raising part on the positive
+side is multiplication by quadratics. Taking the smallest
+polynomial degree gives the lowest weight space, which generates
+by simplicity. The central circle of the symplectic compact
+group separates degrees. Hence the compact-finite dual is
+computed degree by degree and gives
+$L^\vee=(\mathcal P_-\otimes\mu)^{\widetilde{O(t)}}$.
+
+Use the polynomial degree filtration, with degree two for
+the noncompact symbols. Only the negative Gram block acts
+in the associated graded. After removing the vacuum it is
+$(\mathbb C[C]\otimes\tau)^{O_t}$ over $\mathbb C[C^tC]$.
+This is a finite module. Indeed the polynomial module generated
+by all covariants has finitely many covariant generators by
+Noetherianity. Average the scalar coefficients of an invariant
+expression to obtain generators over the invariant ring,
+which is the Gram ring by invariant theory. The two-degree
+filtration compresses to an ordinary good filtration, since
+the element $-1$ of $O_t$ fixes the degree parity of a
+covariant. Here and below the zero-dimensional matrix space
+has degree zero.
+
+The support is contained in the reduced symmetric rank locus
+by Gram factorization. A nonzero polynomial covariant cannot
+vanish on all frames of maximal Gram rank, a dense open set.
+The rank-$d$ locus is transitive under congruence, hence this
+proves equality of supports. Exact averaging gives the fibre
+by setting the Gram entries equal to $y$. For $t\ge n$ the
+full Gram rank equations are smooth by the differential.
+For $t<n$ choose an invertible $t$-column block with
+nonsingular Gram matrix. Its mixed Gram entries determine
+the other columns, so again the fibre is reduced. It is
+a single $O_t$-orbit by the isometry extension theorem,
+with stabilizer trivial for $t\le n$ and $O_{t-n}$ otherwise.
+Evaluation of covariants at one frame now gives the asserted
+dimensions. The reduced ideal acts by zero, so there are no
+further normal layers in \ref{Tcy-coefficients}.
+\end{proofnote}
+
+\begin{proposition}[The compact see-saw for the full quotient]\label{Tlow-seesaw}
+\uses{Tlow-data,Tlow-compact,Tmod-algebraic,Tmod-coinvariants,Tun-unitary,Tpf-algebraic,Tpf-smooth,T-auto}
+With the size hypotheses of \ref{Tlow-data} there is a natural
+identification of algebraic full lifts
+\[
+        \Theta_{G'}(L)
+       \simeq\bigl(\Theta_H(\sigma)\otimes\mu\bigr)^{\widetilde{O(t)}} .
+\]
+Here the subscripts name the output groups. If nonzero this is
+unitarizable and equals the simple lift $\theta_{G'}(L)$. Its
+globalization is the full smooth lift.
+\record{Tlow-seesaw}{Loke--Ma--Tang, p.13, (20)--(21), Proposition 4.6. Algebraic contraction and positivity argument}{howeLowest.seesaw}
+\evidence{derived}
+\audit{The compact member in $H$ is the negative $O(0,t)$. Thus the coefficient in this invariant space is $\mu$, while the coefficient constructing $L$ was $\mu^\vee$.}
+\end{proposition}
+\begin{proofnote}{Tlow-seesaw}{complete}
+The larger polynomial oscillator restricts as
+$\mathcal P_{G'}\otimes\mathcal P_-$ by orthogonal sum.
+On the diagonal symplectic group the two covering signs
+cancel by the parity condition. Equivalently, on the split
+pullback remove $\sigma$ by the tensor input $\sigma^\vee$.
+Taking compact covariants commutes with the diagonal
+$(\mathfrak{sp}_{2n},\widetilde{U(n)})$-coinvariants since
+the actions commute and the compact projection is exact.
+After the compact projection the second factor is $L^\vee$.
+Now apply \ref{Tmod-algebraic}. This algebraic identity
+itself needs only the matching covers.
+
+By \ref{Tun-unitary} the larger lift is unitary under the
+explicit strict inequality. Tensoring its positive form with
+the compact form on $\mu$ and restricting gives a positive
+form. The finite-length full quotient has a unique maximal
+proper submodule if nonzero, hence is simple by taking
+compact-type orthogonal complements. For this real
+orthogonal--symplectic pair \ref{T-auto} gives agreement of
+occurrence. The comparison surjection of \ref{Tpf-smooth}
+out of a simple full algebraic lift must then be an
+isomorphism when it is nonzero.
+\end{proofnote}
+
+\begin{proposition}[One good filtration for the smaller output]\label{Tlow-graded}
+\uses{Tlow-seesaw,Tlow-compact,Tcy-Koszul,Tcy-gram,Tcy-maps,Tcy-commutative,Tcy-compare,Tpf-fft}
+Set
+\[
+ \mathcal N_{a,n}=\{Z\in\operatorname{Mat}_{a,n}:Z^tZ=0\},
+ \quad
+ \mathcal N=\mathcal N_{p,n}\times\mathcal N_{m,n},\quad
+ \xi(A,B,C)=AB^t .
+\]
+The associated graded for a good filtration of
+$\Theta_{G'}(L)$, as an ungraded equivariant module over the
+output symbols, is
+\[
+ \varsigma_{G'}\otimes\mathcal B,\qquad
+ \mathcal B=
+ \left(\mathbb C[\mathcal N]\otimes\det_J^\delta\otimes\tau
+                                      \right)^{J\times O_t}.
+\]
+The two null cones are reduced complete intersections.
+The scalar invariant ring is generated by the entries of
+$\xi$. The module $\mathcal B$ is finite over this reduced ring.
+\record{Tlow-graded}{Loke--Ma--Tang, Corollary 3.5, Proposition 3.6, Lemma 5.2 and (23)--(24). Independent filtration by compact projection of the larger lift}{howeLowest.graded}
+\evidence{derived}
+\audit{Flatness is used for the larger pair only. The argument needs a good filtration for cycle computations. It does not require equality with a specified lowest-type filtration on the smaller pair.}
+\end{proposition}
+\begin{proofnote}{Tlow-graded}{complete}
+The two Gram maps for the larger pair are flat with reduced
+fibres by \ref{Tcy-gram}. Apply \ref{Tcy-Koszul} to the
+symplectic line, whose graded support is zero. The larger
+null cone occurs with its actual coordinate ring. On $J$ the
+vacuum times the inverse input line gives
+$\det^{(p-m)/2}$ by the $p$ standard and $m$ dual rows of
+creation operators. On the other compact factors the vacuum
+splits as $\varsigma_{G'}\varsigma_-|_{\widetilde{O(t)}}$.
+Tensor the resulting filtration with $\mu$ and take the
+compact projection of \ref{Tlow-seesaw}. It commutes with
+associated graded by exactness, with the smaller group symbols
+acting by the indicated submatrix of the large moment map.
+
+For finiteness first take $O_t$-invariants in the scalar
+coordinate ring. Exactness and \ref{Tpf-fft} replace every
+invariant involving $C$ by its Gram entries, equal to
+$-B^tB$ on the null cone. The remaining $J$-invariants are
+generated by the contractions $AB^t$. Exactness permits
+both calculations in the polynomial ring before imposing
+the equations. The finite-generation argument in
+\ref{Tlow-compact} applies to the covariants too. Each
+filtered piece is finite dimensional and the symbol module
+is finite over the smaller output polynomial ring. Thus the
+filtration is good, and \ref{Tcy-compare} applies.
+\end{proofnote}
+
+\section{The orbit and the fibre}\label{sec:Tlow-orbit}
+
+\begin{lemma}[A rank formula valid on both sides of $q=n$]\label{Tlow-ranks}
+\uses{Tlow-graded,Tlow-compact,Tcy-maps,Tcy-gram}
+Put $u=\min(q,n)$ and $v=\min(t,u)$. In the $p$ by $q$
+output matrices the geometric image of
+$\overline{\mathcal O'_d}$ equals
+\[
+ \xi(\mathcal N)=
+ \{x:x^t x=0,\quad \operatorname{rank}x\le u,\quad
+                      \operatorname{rank}(xx^t)\le v\}.
+\]
+It is the closure of a single full $\mathbf K'$-orbit
+$\mathcal O$ where the two ranks are $u,v$. Its signed
+partition is
+\[
+       3_+^{\,v}\ 2_+^{\,u-v}\ 2_-^{\,u-v}\
+          1_+^{\,p-2u}\ 1_-^{\,q+v-2u}.
+\]
+For $q<n$ this becomes $3_+^{\,q}\,1_+^{\,p-2q}$.
+The open set $\mathcal D=\xi^{-1}(\mathcal O)$ is dense in
+every component of $\mathcal N$.
+\record{Tlow-ranks}{Matrix derivation from Loke--Ma--Tang, (5), Lemma 5.4, (22), Appendices B.1--B.2. Corrected rank in Case II}{howeLowest.ranks}
+\evidence{derived}
+\audit{In (5) of arXiv 1207.6451v2 the exponents use $n,d$ throughout. For $q<n$ this would give $q-n<0$ on the last block. Both ranks must be bounded by the available $q$ rows.}
+\end{lemma}
+\begin{proofnote}{Tlow-ranks}{complete}
+The projected null cone has equations $A^tA=0$ and
+$\operatorname{rank}(B^tB)\le d$, because every symmetric
+matrix of rank at most $t$ is a Gram matrix of $t$ rows.
+The sign of the second Gram matrix is absorbed by multiplying
+$C$ by $i$. Hence this projection gives the inverse image
+of the stated source support. The output $x=AB^t$ satisfies
+the three conditions. Conversely, extend the isotropic column
+space of $x$ to an isotropic $n$-plane, possible since
+$p\ge2n$. Take a frame $A$ and write $x=AB^t$. Then
+$\operatorname{rank}(B^tB)=\operatorname{rank}(xx^t)$
+since $A$ is injective. Complete by $C$ as above. This proves
+the image equality, including closedness.
+
+The row space of $x$ has dimension $\operatorname{rank}x$
+and restricted symmetric form of rank
+$\operatorname{rank}(xx^t)$. Witt extension on the right
+identifies any two such row spaces. Equal row space gives
+equal kernel as maps from $\mathbb C^q$, and the induced
+identification of the two isotropic images extends on the
+left. Thus the two ranks determine one full orbit.
+Both maximal ranks occur together. Take $A$ a full isotropic
+frame. When $q,t\ge n$ take standard orthonormal $n$-frames
+in both blocks of $D$, multiplying the second by $i$.
+If $s=\min(q,t)<n$, first match $s$ columns with opposite
+Gram matrices and then add $n-s$ independent isotropic
+columns in the remaining $m-2s$ rows of the larger block.
+The small block is zero on the last $n-s$ columns.
+
+By \ref{Tcy-gram} the full frames in either null cone are
+dense and transitive under its full orthogonal group.
+For dimension larger than $2n$ the stabilizer contains a
+reflection on the nondegenerate remainder, so the connected
+orthogonal group is already transitive. At equality the
+two families are exchanged by a reflection. A reflection in
+one of the $q,t$ blocks provides one on their sum. Thus the
+construction meets every component, and the maximal-rank
+open subset is dense in each. For the signed partition put
+$x$ and $x^t$ in the off-diagonal blocks of the orthogonal
+symmetric-pair model. The resulting nilpotent has rank $2u$,
+square of rank $v$ on the positive block and cube zero.
+All length-three chains start and end on the positive side.
+Each off-diagonal map has rank $u$, leaving $u-v$ two-chains
+in each orientation. Subtraction gives the singleton counts.
+\end{proofnote}
+
+\begin{proposition}[A nonzero generic fibre detects the entire lift]\label{Tlow-fibre}
+\uses{Tlow-ranks,Tlow-graded,Tlow-seesaw,Tcy-coefficients}
+Fix $x\in\mathcal O$, let $Z_x=\xi^{-1}(x)$ in $\mathcal N$,
+and set
+\[
+ F_x=(\mathbb C[Z_x]\otimes\det_J^\delta\otimes\tau)^{J\times O_t}.
+\]
+This fibre is finite dimensional. The lift is nonzero precisely
+when $F_x\ne0$. In that event
+\[
+ \operatorname{AV}(\theta_{G'}(L))=\overline{\mathcal O},
+ \qquad
+ \operatorname{AC}(\theta_{G'}(L))
+                  =(\dim F_x)[\overline{\mathcal O}].
+\]
+The isotropy module in this filtration is
+$\varsigma_{G'}|_{\widetilde{\mathbf K}'_x}\otimes F_x$.
+For a disconnected open orbit the bracket denotes the sum
+of the irreducible components, each with the indicated
+coefficient.
+\record{Tlow-fibre}{Loke--Ma--Tang, pp.15--17, Lemma 5.6 and (24). Detection by restriction to a dense open inverse image}{howeLowest.fibre}
+\evidence{derived}
+\audit{The implication from nonzero lift to nonzero fibre uses reducedness and density. Surjectivity onto all global sections on the open orbit is unnecessary.}
+\end{proposition}
+\begin{proofnote}{Tlow-fibre}{complete}
+An orbit of a complex algebraic group has a smooth surjective
+orbit map. Pull back $\mathcal D\to\mathcal O$ along
+$\mathbf K'\to\mathcal O$, $k\mapsto kx$. The result is
+$\mathbf K'\times Z_x$ by $(k,z)\mapsto(k,kz)$, with inverse
+using $k^{-1}$. Since $\mathcal D$ is reduced and this base
+change is smooth, the product is reduced. Therefore the
+scheme fibre $Z_x$ is reduced. Averaging is exact for
+$J\times O_t$. Since the ideal of $x$ is generated by
+invariant coordinates minus constants, averaging the
+coefficients of these generators shows
+$\mathcal B/\mathfrak m_x\mathcal B=F_x$.
+This proves finiteness by \ref{Tlow-graded}.
+
+A nonzero covariant on the reduced $\mathcal N$ has nonzero
+restriction to $\mathcal D$ by \ref{Tlow-ranks}. Translating
+the base point into the prescribed fibre gives a nonzero
+restriction there of a translated covariant. Hence $F_x\ne0$.
+The reverse implication follows from the fibre quotient.
+Equivariance gives support the whole orbit closure. Since
+its reduced ideal acts by zero already on the graded module,
+the coefficient in \ref{Tcy-coefficients} is the dimension
+of the fibre itself. Apply \ref{Tlow-seesaw}.
+\end{proofnote}
+
+\begin{theorem}[Case I, the frame is determined up to $GL_n$]\label{Tlow-free}
+\uses{Tlow-data,Tlow-fibre,Tlow-compact,Tlow-ranks,Tmod-vacuum}
+Suppose $q\ge n$. Write $x=AB^t$ on the open orbit and
+$y=-B^t B$. There is a homomorphism
+\[
+  \beta:\mathbf K'_x\longrightarrow J_y,\qquad
+  (k,l)\longmapsto g,\qquad kA=Ag,\quad lB=Bg^{-t}.
+\]
+Then
+\[
+              F_x\simeq(\det_J^\delta\otimes E_y)\circ\beta .
+\]
+Consequently every $L$ in \ref{Tlow-data} has nonzero lift,
+and the cycle of the lift has the same coefficient as that of
+$L^\vee$ on $\overline{\mathcal O'_d}$. The output support is
+its geometric lift.
+\record{Tlow-free}{Loke--Ma--Tang, Theorem B, Lemma 5.8, (25)--(28), Appendix B.4. Explicit trivialization of the factorization space}{howeLowest.free}
+\evidence{derived}
+\audit{This extends the coefficient equality to some pairs with $n\le q<2n$. Only the augmented pair is assumed to satisfy the strict stable inequalities.}
+\end{theorem}
+\begin{proofnote}{Tlow-free}{complete}
+Both factors of $x$ have rank $n$. Every other factorization
+is uniquely $(Ag^{-1},Bg^t)$, since the first matrix frames
+the image of $x$. The parameter and its inverse are regular
+by taking a fixed left inverse of $A$. Stabilizing $x$ thus
+gives the displayed homomorphism, with $gyg^t=y$ because
+$l$ preserves the symmetric form. The completed fibre
+$Z_x$ is isomorphic to
+$J\times\{C:C^tC=y\}$ by
+\[
+       (g,C)\longmapsto (Ag^{-1},Bg^t,Cg^t).
+\]
+A covariant is determined by its restriction at $g=1$ and
+any $O_t$-covariant there extends by multiplication by
+$\det(g)^\delta$. Acting by $(k,l)$ on functions uses
+$(k^{-1},l^{-1})$ on points. At the fixed frame this gives
+$f(C)\mapsto\det(g)^\delta f(Cg^{-t})$ for $g=\beta(k,l)$.
+This verifies the sign and the fibre action. By
+\ref{Tlow-compact} its dimension is positive and equals the
+source multiplicity. Now apply \ref{Tlow-fibre}.
+\end{proofnote}
+
+\begin{corollary}[A symplectic line and an orthogonal stabilizer]\label{Tlow-line}
+\uses{Tlow-free,Tlow-data}
+For $t=0$ the cycle of the full and simple lift of the
+genuine symplectic line is
+$[\overline{\mathcal O}]$ with signed partition
+$2_+^n2_-^n1_+^{p-2n}1_-^{q-2n}$. In isotropic frames
+$A,B$ write $P_A,P_B$ for the compact complex stabilizers
+of their spans, $g_A,g_B$ for their actions in those frames.
+The stabilizer and its fibre after removing the output
+vacuum are
+\[
+  \mathbf K'_x=\{(k,l)\in P_A\times P_B:
+                     g_B(l)=g_A(k)^{-t}\},\qquad
+             F_x=\det(g_A)^{(p-q)/2}.
+\]
+\record{Tlow-line}{Loke--Ma--Tang, Theorem A(i)--(iii), pp.4--5. Stabilizer written in the two column frames of Tlow-data}{howeLowest.line}
+\evidence{derived}
+\audit{If the second Levi quotient is defined on the dual frame, the displayed inverse transpose becomes equality of the two Levi quotients.}
+\end{corollary}
+\begin{proofnote}{Tlow-line}{complete}
+There is no $C$ block and $E_0$ is a line. Both frames are
+isotropic of rank $n$. Preservation of $AB^t$ requires
+$g_Ag_B^t=1$, so the claim follows from \ref{Tlow-free}.
+\end{proofnote}
+
+\begin{theorem}[Case II, the residual null cone]\label{Tlow-residual}
+\uses{Tlow-data,Tlow-graded,Tlow-fibre,Tlow-ranks}
+Let $q<n$, so $t>n$. Put
+\[
+       a=p-2q,\qquad b=t-q,\qquad e=n-q .
+\]
+Then $a,b\ge2e$, $\max(a,b)>2e$, and $(a-b)/2=\delta$.
+Choose Witt coordinates
+$\mathbb C^p=E\oplus\mathbb C^a\oplus E^*$ with
+$\dim E=q$ and take $x$ to be the embedding of
+$\mathbb C^q$ onto $E$ in these coordinates.
+The stabilizer in $\mathbf K'$ has Levi
+$L_x=\Delta O_q\times O_a$ with
+$(h,k)$ acting by $(\operatorname{diag}(h,k,h),h)$.
+Define
+\[
+  \mathcal B_s=
+  \left(\mathbb C[\mathcal N_{a,e}\times\mathcal N_{b,e}]
+                  \otimes \det_{GL_e}^{\,\delta}\right)^{GL_e}
+\]
+using the positive and negative actions of \ref{Tlow-data}.
+Then
+\[
+ F_x|_{L_x}\simeq
+ \det_{O_q}^{\,\delta}\otimes
+ \left(\mathcal B_s\otimes
+            \tau|_{O_q\times O_b}\right)^{O_b}.
+\]
+Thus the nonvanishing and coefficient in \ref{Tlow-fibre}
+are computed by a smaller stable pair
+$(Sp(2e,\mathbb R),O(a,b))$. The actions of $O_a$ and $O_b$
+on $\mathcal B_s$ have their vacuum removed.
+\record{Tlow-residual}{Loke--Ma--Tang, Theorem C, pp.16--17, (29)--(30), Appendix B.1.2 and (38). Explicit calculation in the quotient-label convention}{howeLowest.residual}
+\evidence{derived}
+\audit{The smaller negative block has $t-q$ rows. The fibre here belongs to the lift of $L$. The input to tensor coinvariants is $L^\vee$. The formula specifies the Levi restriction, which suffices for the multiplicity.}
+\end{theorem}
+\begin{proofnote}{Tlow-residual}{complete}
+In this case $x$ is an isotropic embedding of rank $q$ by
+\ref{Tlow-ranks}. A stabilizing element in $O_p$ preserves
+$E$, and its action on $E$ equals the second orthogonal
+factor. This gives the stated Levi with the unipotent radical
+of the stabilizer of $E$. The inequalities for $a,b,e$ follow
+by subtracting $2q$ from each augmented size.
+
+Write $A_1$ for the first $q$ rows of $A$. The equations on
+$Z_x$ imply
+\[
+          A_1B^t=1_q,\qquad (A_1 C^t)(A_1 C^t)^t=-1_q .
+\]
+The first equation splits $\mathbb C^n$ as
+$\operatorname{im}B^t\oplus\ker A_1$. A change of basis in
+$J$ makes $A_1=B=(1_q,0)$. The second equation allows an
+$O_t$ change making $A_1C^t=(i1_q,0)$, independently of
+the first choice since this product is $J$-invariant.
+The other rows of $AB^t=x$ fix the first $q$ columns of
+$A$. The cross equations of $A^t A=0$ in the Witt form
+force the bottom block to vanish. The cross equations of
+$B^tB+C^tC=0$ force the upper right block of $C$ to
+vanish. The remaining arrays are
+\[
+ A=\begin{pmatrix}1_q&0\\0&A_s\\0&0\end{pmatrix},\qquad
+ B=(1_q,0),\qquad
+ C=\begin{pmatrix}i1_q&0\\0&C_s\end{pmatrix},\qquad
+ A_s^tA_s=C_s^t C_s=0 .
+\]
+This is a scheme calculation in the normalized slice. It
+allows arbitrary ranks in the two residual arrays.
+
+The normalizing data $(A_1,B,A_1C^t)$ form a homogeneous
+space under $J\times O_t$ with stabilizer $GL_e\times O_b$.
+Pulling back along this smooth orbit map gives the product
+of $J\times O_t$ with the displayed slice by the group action.
+It follows that regular covariants on $Z_x$ are precisely
+regular covariants on the slice for $GL_e\times O_b$.
+Explicitly extend from the slice by the action on the values.
+Independence of a transporter follows from stabilizer
+covariance, and regularity follows on local smooth sections
+in the étale topology and descends.
+
+On the slice the determinant character restricts to
+$\det_{GL_e}^\delta$. For $(h,k)$ in the Levi, inverse
+substitution on $A,B$ is restored to the selected frames
+by using $\operatorname{diag}(h,1_e)$ in $J$ and
+$\operatorname{diag}(h,1_b)$ in $O_t$. The resulting action
+on values is $\det(h)^\delta\tau(h)$ and the remaining
+matrix substitution is $A_s\mapsto k^{-1}A_s$. This gives
+the formula. Finally \ref{Tlow-graded} for the smaller pair
+with no extra compact rows identifies $\mathcal B_s$ with
+the graded lift of its symplectic line after removing the
+vacuum.
+\end{proofnote}
+
+\begin{example}[A doubled coefficient and a vanishing lift]\label{Tlow-examples}
+\uses{Tlow-residual,Tlow-fibre,Tlow-compact,Tpf-fft}
+Take $n=2$, $q=1$ and choose the genuine compact vacuum
+label so that $\tau=\mathbf1$. For $(p,t)=(4,5)$ the lift
+has cycle
+\[
+                  2[\overline{\mathcal O}],
+ \qquad\mathcal O\text{ of signed type }3_+1_+^2 .
+\]
+For $(p,t)=(6,3)$ the lift is zero. In both cases the cycle
+of $L^\vee$ has coefficient one.
+\record{Tlow-examples}{Direct evaluation of Tlow-residual with $e=1$}{howeLowest.examples}
+\evidence{derived}
+\audit{The two examples use the same source rank and different scalar lowest weights. They illustrate both ways in which generic coefficient equality can fail for $q<n$.}
+\end{example}
+\begin{proofnote}{Tlow-examples}{complete}
+The one-column residual arrays are null vectors of dimensions
+$a=p-2$ and $b=t-1$. Invariants of $O_b$ on its null vector
+are constants by the first fundamental theorem. The group
+$GL_1$ acts on positive coordinate functions in degree $j$
+by weight $j$. Thus $j+\delta=0$ is necessary and sufficient.
+For $(4,5)$ one has $\delta=-1$ and $a=2$. The quadratic
+null relation imposes no linear relation, so the dimension
+is two. For $(6,3)$ one has $\delta=1$ and no such degree.
+Use \ref{Tlow-fibre} and the source calculation of
+\ref{Tlow-compact}.
+\end{proofnote}
+
+\section{Extension to all regular sections}\label{sec:Tlow-sections}
+
+\begin{lemma}[The two projection ranks on the full frame space]\label{Tlow-projections}
+\uses{Tlow-ranks,Tcy-gram}
+Suppose $s=\min(q,t)<n$ and write
+$\mathcal N_{m,n}^\circ$ for the full frames in the negative
+null cone. Inside this smooth open set the condition
+\[
+ \operatorname{rank}D_{\rm small}=s,\qquad
+ \operatorname{rank}D_{\rm large}=n
+\]
+on the projections to the $s$ and $m-s$ rows has complement
+of codimension at least two. The product of this open set
+with the full positive frames lies in $\mathcal D$.
+\record{Tlow-projections}{Incidence calculation for isotropic Grassmannians. Compare Loke--Ma--Tang, Lemma 5.12 and Appendix B.5}{howeLowest.projections}
+\evidence{derived}
+\audit{Codimension here is computed inside the full frame locus. Dropping the full frame condition may introduce a divisor in the whole null cone.}
+\end{lemma}
+\begin{proofnote}{Tlow-projections}{complete}
+For $s=0$ both assertions are immediate. Otherwise pass to
+the isotropic $n$-plane $R$ spanned by $D$. The frame map
+is locally a product with $GL_n$, and the dimension of the
+plane variety is
+\[
+            f(m,n)=n(m-n)-n(n+1)/2
+\]
+by \ref{Tcy-gram}. Failure of the larger projection requires
+a line in $R$ inside the small nondegenerate summand. Such
+an isotropic line varies in dimension $s-2$ when it exists.
+The planes containing it correspond to isotropic
+$(n-1)$-planes in a space of dimension $m-2$. The codimension
+is therefore at least
+$f(m,n)-(s-2)-f(m-2,n-1)=m-s-n+1\ge2$.
+
+Failure of the smaller projection puts $R$ in the perpendicular
+space to a line of the small summand. For a nonisotropic line
+the dimension is bounded by $(s-1)+f(m-1,n)$, giving
+codimension at least $n-s+1$. For an isotropic line already
+in $R$ use the preceding estimate. Otherwise project $R$
+to the nondegenerate quotient of the perpendicular by that
+line. Lifting the projected plane costs $n$ parameters.
+The dimension is at most $(s-2)+f(m-2,n)+n$, giving
+codimension at least $n-s+2$. Discard any impossible
+incidence. Finally the small projection is surjective,
+so its Gram matrix has rank $s$. Together with full rank
+of the larger projection and of $A$ this gives the two
+ranks in \ref{Tlow-ranks}.
+\end{proofnote}
+
+\begin{lemma}[Extending the covariants through a rank divisor]\label{Tlow-extension}
+\uses{Tlow-projections,Tlow-graded,Tlow-ranks,Tcy-gram,Tcy-codim}
+If $\min(q,t)<n$, restriction gives an isomorphism
+\[
+ \mathcal B\xrightarrow{\ \sim\ }
+ \left(\Gamma(\mathcal D,\mathcal O_{\mathcal D})
+             \otimes\det_J^\delta\otimes\tau\right)^{J\times O_t}.
+\]
+\record{Tlow-extension}{Independent extension argument for Loke--Ma--Tang, Proposition 5.11. Determinant calculation along the two branches where a symmetric frame drops rank}{howeLowest.extension}
+\evidence{derived}
+\audit{The assertion concerns covariants with the specified determinant exponent. At equality on one side the corresponding assertion for arbitrary regular functions on the open set may fail.}
+\end{lemma}
+\begin{proofnote}{Tlow-extension}{complete}
+Injectivity follows from \ref{Tlow-ranks}. Let $F$ be a
+covariant on $\mathcal D$, viewed as a vector-valued function
+with
+\[
+        F(Ag^{-1},Dg^t)=\det(g)^\delta F(A,D).
+\]
+On the full frame product it extends uniquely by
+\ref{Tlow-projections} and extension across codimension at
+least two on a smooth variety. Below we use the same extension
+principle on complete intersections. Indeed their local
+rings are Cohen--Macaulay. For a closed complement of
+codimension at least two the first two local cohomology
+groups in degrees zero and one vanish by depth, giving
+extension and uniqueness. The statement holds componentwise
+for values in a finite-dimensional vector space. Uniqueness
+preserves covariance.
+
+By \ref{Tcy-codim} the rank-deficient locus in
+$\mathcal N_{a,n}$ has codimension at least two if $a>2n$.
+Thus we can extend through the deficient frames on each such
+side. If both are strict we are done. In the remaining cases
+only one side is at equality. Rank at most $n-2$ there has
+codimension at least two by \ref{Tcy-gram}. It remains to
+extend over rank $n-1$.
+
+First let $m=2n$, so $p>2n$ and $\delta>0$. Locally choose
+the first $n-1$ columns $D_0$ to be independent, permuting
+columns if needed. They span an isotropic subspace $R$ and
+$R^\perp/R$ is a nondegenerate plane. Choose lifts $v_+,v_-$
+of a hyperbolic basis, locally in the étale topology.
+Such a basis is available by diagonalizing the form and
+adjoining square roots of units. The final column is
+$D_0c+z_+v_++z_-v_-$ with $z_+z_-=0$. Equivalently on
+either branch write
+\[
+ D=(D_0,v_\pm)T,\qquad
+       T=\begin{pmatrix}1_{n-1}&c\\0&z_\pm\end{pmatrix}.
+\]
+For $z_\pm\ne0$ equivariance gives
+\[
+         F(A,D)=z_\pm^\delta
+                      F(AT^t,(D_0,v_\pm)).
+\]
+The expression on the right is regular also for $z_\pm=0$
+since the first side already allows all ranks. It then
+vanishes on both branches. These extensions glue in the
+ring with $z_+z_-=0$, whose elements are pairs agreeing at
+the common zero.
+
+If $p=2n$ then $m>2n$ and $\delta<0$. Write instead
+$A=(A_0,v_\pm)T$ in the same coordinates. The identity
+\[
+        F(A,D)=z_\pm^{-\delta}
+                        F((A_0,v_\pm),DT^t)
+\]
+follows by taking $g^{-1}=T$, and extends for the same
+reason. The extensions in either case are unique on the
+dense full frame locus, hence agree on overlaps and descend
+from the étale charts. Extension over the deeper degeneracy
+set finishes the proof. The resulting covariant restricts
+to the original one on $\mathcal D$ by density.
+\end{proofnote}
+
+\begin{theorem}[The compact spectrum as sections on the orbit]\label{Tlow-sections}
+\uses{Tlow-fibre,Tlow-extension,Tcy-coefficients,H-exactTypes}
+If $\min(q,t)<n$ then the compact spectrum of the lift is
+\[
+ \theta_{G'}(L)|_{\widetilde K'}
+       \simeq \varsigma_{G'}\otimes
+            \operatorname{Ind}_{\mathbf K'_x}^{\mathbf K'} F_x .
+\]
+Induction denotes regular sections of the homogeneous algebraic
+bundle on $\mathcal O$. The formula includes a zero lift.
+\record{Tlow-sections}{Loke--Ma--Tang, Theorems A(iii) and D, Proposition 5.11. Proof with the covariant extension of Tlow-extension}{howeLowest.sections}
+\evidence{derived}
+\audit{The representation on the right uses the full stabilizer action on the fibre of Tlow-fibre. A Levi character alone need not determine the action of a unipotent radical.}
+\end{theorem}
+\begin{proofnote}{Tlow-sections}{complete}
+The map $\xi:\mathcal N\to\overline{\mathcal O}$ is affine.
+Over principal open subsets of the base, localizing at the
+corresponding invariant function commutes with covariants
+by averaging. Thus sections of the sheaf of $\mathcal B$
+on $\mathcal O$ are the covariants on $\mathcal D$. The
+previous lemma identifies them with $\mathcal B$. Over this
+orbit the equivariant sheaf is the homogeneous bundle with
+fibre $F_x$, by the product trivialization in
+\ref{Tlow-fibre}. Its sections are precisely the indicated
+algebraic induction. Finally compact types split the filtration
+degree by degree, so the associated graded has the same
+compact spectrum. Restore the output vacuum.
+\end{proofnote}
+
+\begin{example}[Two reasons to distinguish the open inverse image from one orbit]\label{Tlow-openChecks}
+\uses{Tlow-extension,Tlow-ranks,Tlow-residual}
+The size assumptions and $\min(q,t)<n$ do not force
+$\mathcal D$ to be a single orbit of
+$\mathbf K'\times J\times O_t$, or force its complement in
+$\mathcal N$ to have codimension at least two.
+\record{Tlow-openChecks}{Direct checks on the open set in Loke--Ma--Tang, arXiv 1207.6451v2, pp.18, 23--24, Lemmas 5.12 and B.3}{howeLowest.openChecks}
+\evidence{derived}
+\audit{These examples isolate issues with the proposed extension argument. They are compatible with the associated-cycle and compact-spectrum formulas just proved.}
+\end{example}
+\begin{proofnote}{Tlow-openChecks}{complete}
+For $(n,p,q,t)=(2,4,1,5)$ the normalized arrays in
+\ref{Tlow-residual} permit $A_s$ equal to zero or to a nonzero
+isotropic two-vector, in both cases with $C_s=0$. The image
+$x$ is unchanged and lies in $\mathcal O$, but the ranks of
+$A$ are one and two. The group preserves those ranks.
+
+For $(n,p,q,t)=(1,2,4,0)$ the positive null cone is the
+union of two lines meeting at the origin. The open inverse
+image requires nonzero vectors in both blocks, so the
+positive origin times the whole negative cone gives a
+divisor in the complement. A function on the open set that
+is one on the first positive branch and zero on the second
+cannot extend regularly through the intersection. Its
+transformation law has exponent zero. The required
+covariants have $\delta=-1$, which is exactly the extra
+factor used in \ref{Tlow-extension}.
+\end{proofnote}
+
+\section{The two other Hermitian sources}\label{sec:Tlow-others}
+
+\begin{definition}[Augmented unitary and quaternionic pairs]\label{Tlow-others}
+\uses{Tlow-data,Tmod-vacuum,Tcy-range,Tcy-maps}
+Continue to write $m=q+t$. Replace the groups in
+\ref{Tlow-data} by one of the two rows
+\[
+ \begin{array}{c|c|c|c|c}
+  G&G'&H&T&\text{size condition}\\ \hline
+ U(a,b)&U(p,q)&U(p,m)&U(t)&p,m\ge a+b\\
+ O^*(2n)&Sp(p,q)&Sp(p,m)&Sp(t)&p,m\ge n .
+ \end{array}
+\]
+Here $a,b,n$ are positive integers. Let $J$ denote the
+complexification of the source compact group, $T_c$ that of
+the compact auxiliary group $T$. They are
+$GL_a\times GL_b, GL_t$ in the first row and
+$GL_n,Sp_{2t}(\mathbb C)$ in the second. Select a genuine
+unitary character $\sigma$ on the augmented source pullback.
+For the second row take the line corresponding to the trivial
+linear character. Take a compact label $\mu$ in the positive
+auxiliary oscillator, giving a nonzero lowest weight lift $L$.
+Use $\mathcal P_-$ for its opposite oscillator as before. Set
+\[
+       \alpha=\varsigma_{H,\mathrm{source}}\otimes\sigma^\vee,
+    \qquad \tau=\varsigma_-|_{\widetilde T}\otimes\mu .
+\]
+These descend to $J$ and $T_c$ respectively. The quotient
+label $\pi$ on the smaller source is specified by its tensor
+input
+\[
+                   \pi^\vee=\sigma^\vee\otimes L^\vee .
+\]
+Take products on the common pullback, where the two oscillator
+extensions multiply to the augmented extension, and descend
+along the covering kernels. In particular to specify
+$\pi=\eta^\vee\otimes L$ one uses the augmented quotient
+label $\sigma=\eta^\vee$.
+\record{Tlow-others}{Loke--Ma--Tang, pp.19--20, Table 1 and (32)--(33). Tensor-input convention of Tmod-coinvariants}{howeLowest.otherPairs}
+\evidence{derived}
+\audit{The dual on a nontrivial unitary character is essential. The formulas below use the character $\alpha$ of the compact source after the tensor input, so a change of splitting is explicit.}
+\end{definition}
+
+\begin{proposition}[A fibre computation for the augmented pairs]\label{Tlow-otherFibre}
+\uses{Tlow-others,Tlow-compact,Tlow-seesaw,Tlow-graded,Tlow-fibre,Tcy-gram,Tcy-contract,Tcy-Koszul,Tcy-quotient,Tun-unitary,Tmod-test,Tfun-smooth,Tpf-algebraic,Tpf-smooth}
+Let $\mathcal N$ be the zero fibre of the source moment map
+for $(G,H)$ in \ref{Tlow-others}. Denote the negative auxiliary
+space by $\mathcal X_t$ and its source symbol by $\Psi_t$.
+Let $\xi$ be the output symbol after deleting the auxiliary
+rows. Then
+\[
+ \Theta_{G'}(\pi)
+     =(\Theta_H(\sigma)\otimes\mu)^{\widetilde T},
+ \qquad
+ \mathcal B=(\mathbb C[\mathcal N]\otimes\alpha\otimes\tau)
+                                                  ^{J\times T_c}
+\]
+give the full algebraic lift and its associated graded with
+output vacuum removed. A nonzero lift is irreducible and
+unitarizable, and the smooth full lift has this compact-finite
+module.
+
+The source support of $\pi^\vee$ is the closure of the open
+$J$-orbit in $\Psi_t(\mathcal X_t)$. At $y$ in that orbit its
+multiplicity equals the dimension of
+\[
+ E_y=(\mathbb C[\Psi_t^{-1}(y)]\otimes\tau)^{T_c}.
+\]
+If $\mathcal O$ is the open output orbit in $\xi(\mathcal N)$,
+set
+\[
+        F_x=(\mathbb C[\xi^{-1}(x)]\otimes\alpha\otimes\tau)
+                                                    ^{J\times T_c},
+                    \qquad x\in\mathcal O .
+\]
+Then the lift is nonzero exactly when $F_x\ne0$. In that
+case its support is $\xi(\mathcal N)$, the geometric lift of
+the source support, and its cycle is
+$(\dim F_x)[\overline{\mathcal O}]$.
+\record{Tlow-otherFibre}{Derivation of the two further cases outlined in Loke--Ma--Tang, Table 1 and pp.19--20. Independent smooth comparison by compact averaging}{howeLowest.otherFibre}
+\evidence{derived}
+\audit{This statement will be used with the explicit open orbits below. Smooth comparison here is for these compactly constructed inputs. It does not require a general quaternionic automatic-continuity theorem.}
+\end{proposition}
+\begin{proofnote}{Tlow-otherFibre}{complete}
+The compact argument of \ref{Tlow-compact} applies to the
+new polynomial blocks. The central circle of $U(n)$ or
+the opposite scalar circles of $U(a)\times U(b)$ separate
+degrees of the positive auxiliary oscillator. The dual is
+the negative block with the dual vacuum. Taking $T$-multiplicity
+commutes with the source quotient as in \ref{Tlow-seesaw}.
+The larger lift is simple unitary by \ref{Tun-unitary},
+including the equality cases in these two rows. Restrict
+the positive form to the compact projection. Simplicity if
+nonzero follows from \ref{Tpf-algebraic}.
+
+For smooth nonvanishing, project the negative Schwartz
+oscillator tensored with $\mu$ to $\widetilde T$-invariants.
+This realizes the smooth full lift of the dual compact label
+since compact projection splits the quotient. It is nonzero
+on polynomials, with compact-finite module $L^\vee$ by
+simplicity and \ref{Tpf-smooth}. On the product of the two
+Schwartz oscillators use the augmented quotient with tensor
+input $\sigma^\vee$, tensor by $\mu$ and project by the
+compact average. If the displayed algebraic lift is nonzero
+this projected map is nonzero on polynomials, since the
+larger comparison is an isomorphism. The average acts on
+the second oscillator and $\mu$ alone. It commutes with
+completion of the tensor product since it is a continuous
+idempotent with complementary projection. We have therefore
+obtained a nonzero continuous balanced map on the smaller
+oscillator tensored with the smooth realization of $\pi^\vee$.
+Apply \ref{Tmod-test} and \ref{Tfun-smooth}. The comparison
+surjection out of a simple module is then an isomorphism.
+
+For the geometric assertions, the positive and full negative
+zero fibres are either the contraction fibres of
+\ref{Tcy-contract} or the alternating Gram fibres of
+\ref{Tcy-gram}. They are reduced and irreducible since the
+dense frame orbits are under connected groups. Apply
+\ref{Tcy-Koszul} on the augmented pair. Exact compact projection
+then gives the module $\mathcal B$ by the calculation of
+\ref{Tlow-graded}. The auxiliary invariant contractions can
+be replaced by the negatives of the original second source
+block on $\mathcal N$. The remaining scalar invariants are
+generated by $\xi$ by \ref{Tcy-quotient}, so the module is
+finite over the reduced image. Projection of $\mathcal N$
+before applying the output symbol imposes precisely membership
+of the smaller source symbol in $-\Psi_t(\mathcal X_t)$.
+The minus sign does not change this conic image.
+
+For the source use the degree filtration on the auxiliary
+oscillator as in \ref{Tlow-compact}. Its graded module up to
+a line is $(\mathbb C[\mathcal X_t]\otimes\tau)^{T_c}$.
+Tensoring by a character only changes the degree-zero compact
+action. In both source and output a nonzero covariant survives
+on the dense open inverse image. Fibres over an orbit are
+reduced by the smooth base change argument of \ref{Tlow-fibre}.
+Exact averaging computes their covariants, and the scalar
+rings have no normal thickening. This proves the multiplicity
+claims.
+\end{proofnote}
+
+\begin{lemma}[Full matrix factors and the transfer of coefficients]\label{Tlow-transfer}
+\uses{Tlow-others,Tlow-otherFibre,Tlow-free}
+In either row of \ref{Tlow-others} suppose that on an open
+output fibre, after deleting the auxiliary rows, the remaining
+matrices are a free transitive $J$-space with regular frame
+coordinates. Suppose the required auxiliary symbol at a fixed
+frame is $y$ in the open source orbit. Then
+\[
+                 F_x=(\alpha\otimes E_y)\circ\beta,
+\]
+where $\beta:\mathbf K'_x\to J_y$ is defined by requiring
+$(k,\beta(k))$ to stabilize the chosen frame. In particular
+every such lift is nonzero and
+$\operatorname{AC}(\theta_{G'}(\pi))=(\dim E_y)
+[\overline{\mathcal O}]$.
+\record{Tlow-transfer}{Frame argument of Tlow-free, giving (32)--(33) of Loke--Ma--Tang in the indicated cases}{howeLowest.transfer}
+\evidence{derived}
+\audit{The output vacuum must still multiply $F_x$ when computing the genuine isotropy representation.}
+\end{lemma}
+\begin{proofnote}{Tlow-transfer}{complete}
+Equivariance of the zero-fibre equation identifies the total
+fibre with $J\times\Psi_t^{-1}(y)$ by translating a chosen
+frame and the auxiliary coordinates by the same element of
+$J$. Uniqueness on the frame gives the homomorphism into
+$J_y$. A covariant is uniquely specified at the identity
+of $J$, where it is a $T_c$-covariant. Restoring its
+$\alpha$ factor under translation gives the displayed
+action as in \ref{Tlow-free}. Apply \ref{Tlow-otherFibre}.
+\end{proofnote}
+
+\begin{theorem}[Alternating Gram matrices for $O^*(2n)$]\label{Tlow-quaternion}
+\uses{Tlow-others,Tlow-otherFibre,Tlow-transfer,Tlow-residual,Tlow-ranks,Tlow-free,Tcy-maps}
+For the second row take $A,B,C$ of sizes $2p,2q,2t$ by $n$.
+Write $\langle A\rangle=A^t J_{2p}A$ and likewise in the
+other blocks. The equations and output are
+\[
+ \langle A\rangle=0,\qquad
+ \langle B\rangle+\langle C\rangle=0,\qquad x=AB^t .
+\]
+The source negative rank is $2\min(t,\lfloor n/2\rfloor)$.
+The output image has $x^t J_{2p}x=0$, with open orbit at
+\[
+ \operatorname{rank}x=u=\min(n,2q),\qquad
+ \operatorname{rank}(xJ_{2q}x^t)
+              =2\min(t,\lfloor u/2\rfloor).
+\]
+For $2q\ge n$ the coefficient is the source coefficient by
+\ref{Tlow-transfer}. For $2q<n$ put $e=n-2q$, $a=p-2q$
+and $b=t-q$. Write $\mathcal N^{\rm alt}_{a,e}$ for
+$2a$ by $e$ matrices with zero alternating Gram matrix.
+The coefficient, zero for a vanishing lift, is
+\[
+ \dim\left(\left(
+   \mathbb C[\mathcal N^{\rm alt}_{a,e}\times
+              \mathcal N^{\rm alt}_{b,e}]
+       \otimes\det_{GL_e}^{\,p-m}
+       \otimes\tau|_{Sp_{2b}(\mathbb C)}
+     \right)^{GL_e\times Sp_{2b}(\mathbb C)}\right) .
+\]
+The smaller pair has $a,b\ge e$.
+\record{Tlow-quaternion}{Calculation for the last row of Loke--Ma--Tang, Table 1. Alternating block model of Tcy-maps}{howeLowest.quaternion}
+\evidence{derived}
+\audit{The pullback of an alternating form has even rank. In particular the largest source rank for odd $n$ is at most $n-1$. Each quaternionic compact dimension counts twice in the matrix model.}
+\end{theorem}
+\begin{proofnote}{Tlow-quaternion}{complete}
+The vacuum computation for the chosen line gives
+$\alpha=\det^{p-m}$ on $J=GL_n$. Alternating Gram matrices
+of $2t$ rows realize exactly the alternating matrices of
+rank at most $2t$. The image argument of \ref{Tlow-ranks}
+works with the two alternating forms. Extend the isotropic
+column space of $x$ to a full $n$-frame in dimension $2p$,
+then factor $x=AB^t$ and use the rank of $xJ_{2q}x^t$
+to supply $C$. Rank and restricted alternating rank classify
+the row spaces by Witt extension, and the full left group
+matches the isotropic images. The stated ranks can be
+realized simultaneously. Indeed a space of dimension $u$
+and alternating rank $v$ embeds into a nondegenerate space
+of dimension $2q$ whenever $2u-v\le2q$, by adding duals
+to the radical. For $v=2\min(t,\lfloor u/2\rfloor)$ this
+inequality follows from $q+t\ge n$ and $u\le2q$.
+The image is irreducible, giving the open orbit. When
+$2q\ge n$ both factors have full rank and the remaining
+frame is a $GL_n$ torsor with a fixed left-inverse chart,
+as in \ref{Tlow-free}. The required auxiliary Gram matrix
+has maximal allowed rank.
+
+For $2q<n$ choose the column space of $x$ as the first
+isotropic $2q$ coordinates of a Witt decomposition. Normalize
+the first rows of $A$ and all of $B$ to $(1_{2q},0)$ by
+the splitting used in \ref{Tlow-residual}. Now the first
+$2q$ columns of $C$ have form $-J_{2q}$, so a symplectic
+change of frame makes them $i1_{2q}$ on a nondegenerate
+summand and zero on its complement. The cross equations
+force the remaining columns of $C$ into the complement
+and remove the bottom rows of $A$. What remains is the
+product of the two smaller alternating null cones, with
+stabilizer $GL_e\times Sp_{2b}(\mathbb C)$. The same
+transport of regular covariants along the frame orbit as
+in \ref{Tlow-residual} gives the dimension formula. Finally
+$a-e=p-n$ and $b-e=m-n$, proving the size bounds.
+\end{proofnote}
+
+\begin{theorem}[Two matrix products for the unitary groups]\label{Tlow-unitary}
+\uses{Tlow-others,Tlow-otherFibre,Tlow-transfer,Tcy-maps,Tpf-fockBlocks}
+For the first row of \ref{Tlow-others} use matrices
+$A,B,C,D,C_t,D_t$ of sizes $p\times a,p\times b,q\times a,
+q\times b,t\times a,t\times b$. The equations and output
+maps are
+\[
+ A^tB=0,\qquad D^t C+D_t^t C_t=0,\qquad
+             x=AC^t,\qquad y=DB^t .
+\]
+The source support is the closure of the one-block orbit
+of rank $d=\min(t,a,b)$. The output support bound is
+\[
+  yx=0,\quad \operatorname{rank}x\le u=\min(a,q),
+  \quad\operatorname{rank}y\le v=\min(b,q),
+  \quad\operatorname{rank}(xy)\le w=\min(t,u,v).
+\]
+Its open orbit has equality in the three rank bounds.
+For $q\ge\max(a,b)$ the lift is nonzero and the coefficient
+is the source coefficient. For $q<\max(a,b)$ the coefficient
+and nonvanishing are given by the fibre of
+\ref{Tlow-otherFibre}, evaluated below by smaller arrays.
+\record{Tlow-unitary}{Calculation for the first row of Loke--Ma--Tang, Table 1, using the vector and covector maps of Tcy-maps}{howeLowest.unitary}
+\evidence{derived}
+\audit{The equation $yx=0$ uses the positive null equations. Reversing the compact construction exchanges which product must vanish.}
+\end{theorem}
+\begin{proofnote}{Tlow-unitary}{complete}
+Use the column action
+\[
+  (A,C)\mapsto(Ag^{-1},Cg^t),\qquad
+  (B,D)\mapsto(Bh^t,Dh^{-1})
+\]
+for $(g,h)\in J$, with $C_t,D_t$ transforming as $C,D$.
+On the auxiliary rows $k\in GL_t$ acts by
+$(C_t,D_t)\mapsto(kC_t,k^{-t}D_t)$. Thus $D_t^t C_t$
+is the compact invariant product. Its rank can be any
+integer up to $d$ by matrix factorization. Use the dual
+bases of the output compact factors so that $x:Q\to P$
+and $y:P\to Q$, for dimensions $q,p$ of $Q,P$. The
+displayed constraints follow by multiplication.
+
+Conversely $yx=0$ makes the image of $x$ orthogonal to the
+image of $y^t$ under the pairing of $P$ with $P^*$. Extend
+these images to mutually annihilating frames of dimensions
+$a,b$, possible since $p\ge a+b$. With these as $A,B$ the
+two factorizations determine $C,D$. Then
+$\operatorname{rank}(D^t C)=\operatorname{rank}(xy)$ and
+the remaining equation is solved using $t$ rows. This proves
+the image assertion. A pair of maps with $yx=0$ is classified
+under $GL(P)\times GL(Q)$ by the three ranks. Indeed apply
+the Jordan chain construction to the off-diagonal operator
+on $P\oplus Q$. The construction uses homogeneous vectors,
+since all kernels and images of powers are graded. The
+length-three chains have both ends in $P$ and number
+$\operatorname{rank}(xy)$. The numbers of two-chains
+in the two directions and of singletons follow by subtraction.
+The maximal ranks are feasible since
+$u+v-w\le q$ by $q+t\ge a+b$ and $u+v\le p$.
+The image is irreducible by \ref{Tlow-otherFibre}.
+
+When $q\ge a,b$ the first factorization has rank $a$ and
+the second rank $b$. The two changes of basis are free and
+transitive with regular coordinates from fixed left or right
+inverses. Since $w=d$, the remaining auxiliary product has
+maximal rank. Apply \ref{Tlow-transfer}.
+\end{proofnote}
+
+\begin{proposition}[Unitary multiplicities when a frame is too short]\label{Tlow-unitaryResidual}
+\uses{Tlow-unitary,Tlow-otherFibre,Tlow-residual}
+Suppose $q<\max(a,b)$ and retain $u,v$ from
+\ref{Tlow-unitary}. Put
+\[
+ a_0=a-u,\qquad b_0=b-v,\qquad p_0=p-u-v,\qquad
+ d_0=\min(u,v),\qquad t_0=t-d_0,\qquad
+        J_0=GL_{a_0}\times GL_{b_0}.
+\]
+Zero-dimensional general linear groups are trivial. The output
+coefficient is
+\[
+ \dim\left(\left(\mathbb C[\mathcal Z_0]\otimes
+            \alpha|_{J_0}\otimes\tau|_{GL_{t_0}}\right)
+                                      ^{J_0\times GL_{t_0}}\right),
+\]
+where the dimension is taken \emph{after} forming invariants.
+The space $\mathcal Z_0$ has positive matrices $A_0,B_0$ of
+sizes $p_0\times a_0,p_0\times b_0$ with $A_0^t B_0=0$.
+The remaining matrices are as follows.
+\begin{enumerate}
+\item For $q\le\min(a,b)$ add $C_0,D_0$ of sizes
+$t_0\times a_0,t_0\times b_0$ with $D_0^t C_0=0$.
+\item For $b<q<a$ add just an unrestricted $t_0\times(a-b)$
+matrix, with the last $a_0$ columns of type $C_0$ and the
+first $q-b$ columns fixed by $J_0$.
+\item For $a<q<b$ add just an unrestricted $t_0\times(b-a)$
+matrix, with the last $b_0$ columns of type $D_0$ and the
+first $q-a$ columns fixed by $J_0$.
+\end{enumerate}
+The actions on the positive matrices and the last columns
+are those of \ref{Tlow-unitary} in the new sizes. The entire
+remaining row block transforms by $k$ in the second case and
+$k^{-t}$ in the third for $k\in GL_{t_0}$.
+\record{Tlow-unitaryResidual}{Fibre calculation from the equations of Tlow-unitary for the Case II left implicit after (33) of Loke--Ma--Tang}{howeLowest.unitaryResidual}
+\evidence{derived}
+\audit{In an unequal intermediate range the extra columns have trivial smaller source action but still carry the auxiliary action. Dropping them changes the covariants.}
+\end{proposition}
+\begin{proofnote}{Tlow-unitaryResidual}{complete}
+On the open orbit $w=d_0$ since $t\ge a+b-q$ and
+$q<\max(a,b)$. Split $P=P_1\oplus P_0\oplus P_2$ of sizes
+$u,p_0,v$ with $x$ supported in the first summand and $y$
+factoring through the last. Write $X$ for the surjection
+$Q\to P_1$ and $Y$ for the injection $P_2\to Q$. Choose
+bases with $XY$ the rectangular identity, that is, an
+identity of size $d_0$ and zeros elsewhere. In the fibre
+let $A_1,B_2$ be the corresponding first and last row
+blocks. Then $A_1 C^t=X$ and $D B_2^t=Y$. The ranks of
+$C,D$ are $u,v$ since these are their maximum possible
+ranks. Thus the images of $C^t,D^t$ split the kernels of
+$A_1,B_2$ respectively. Use $J$ to normalize
+\[
+ A_1=(1_u,0),\quad C=(X^t,0),\qquad
+ B_2=(1_v,0),\quad D=(Y,0).
+\]
+The unused positive rows vanish on the corresponding first
+columns. The cross equations of $A^t B=0$ then give
+\[
+ A=\begin{pmatrix}1_u&0\\0&A_0\\0&0\end{pmatrix},\qquad
+ B=\begin{pmatrix}0&0\\0&B_0\\1_v&0\end{pmatrix},
+      \qquad A_0^t B_0=0 .
+\]
+The remaining column group is $J_0$.
+
+The auxiliary equation requires $C_t^t D_t$ to equal
+$-XY$ in its first $u$ by $v$ corner and zero elsewhere.
+The leading $d_0$ columns of $C_t,D_t$ are a vector and
+covector frame with pairing $-1_{d_0}$. Their transitive
+$GL_t$-space has stabilizer $GL_{t_0}$. Normalize them to
+the first $d_0$ basis vectors and the negatives of the dual
+vectors. All other columns must lie in the corresponding
+complements by the cross equations. Their residual mutual
+pairing must be zero. If $u=v=q$ these columns have numbers
+$a_0,b_0$. If $b<q<a$ all $b$ covectors have been used,
+leaving $a-b$ vectors, of which the first $q-b$ belong to
+the original frame coordinates. If $a<q<b$ interchange
+the two roles, retaining covectors. This gives precisely
+the three stated spaces.
+
+All the normalizing data are frames with fixed ranks and
+nondegenerate specified pairings. The restrictions are
+regular on the homogeneous spaces of such frames, and
+the product description after pullback follows by the
+group action as in \ref{Tlow-residual}. Evaluating covariants
+on the normalized slice gives exactly the stated invariants.
+Finiteness and the interpretation of dimension zero follow
+from \ref{Tlow-otherFibre}.
+\end{proofnote}
+
+\begin{proposition}[Sufficient conditions for the other section formulas]\label{Tlow-otherSections}
+\uses{Tlow-others,Tlow-otherFibre,Tlow-quaternion,Tlow-unitary,Tlow-sections,Tlow-extension,Tcy-codim}
+The section formula
+\[
+ \theta_{G'}(\pi)|_{\widetilde K'}
+  \simeq\varsigma_{G'}\otimes
+                  \operatorname{Ind}_{\mathbf K'_x}^{\mathbf K'} F_x
+\]
+holds in each of the following ranges of \ref{Tlow-others}.
+For $O^*(2n)$ take $2q\ge n$ and either $n>2t$ or $n$ odd.
+For $U(a,b)$ a sufficient range is
+\[
+     p,m>a+b,\qquad q>\max(a,b),\qquad
+        \min(a,b,t)\text{ attained just once}.
+\]
+\record{Tlow-otherSections}{Incidence and rank proof for the section calculation in Loke--Ma--Tang, Table 1. The unitary hypotheses are sufficient bounds derived here}{howeLowest.otherSections}
+\evidence{derived}
+\audit{Extension is a further assertion beyond computing the generic cycle. In the unitary case the broader inequality in the last column of Table 1 does not suffice for all characters.}
+\end{proposition}
+\begin{proofnote}{Tlow-otherSections}{complete}
+In both cases it suffices to bound the complement of the
+inverse image of the open orbit in the augmented null cone.
+It is a complete intersection. Codimension at least two
+then gives extension by the depth argument of
+\ref{Tlow-extension}, and \ref{Tlow-sections} applies with
+the corresponding compact groups.
+
+In the alternating case the rank-deficient positive and
+total negative frames cost at least two dimensions by
+\ref{Tcy-codim}. For a full negative frame write $R$ for
+its isotropic $n$-plane in dimension $2m$. The dimension of
+the plane variety is $f(2m,n)=n(2m-n)-n(n-1)/2$. If the
+$B$ projection loses rank, $R$ meets the last $2t$ rows
+in a line. Its incidence has codimension at least
+\[
+ f(2m,n)-(2t-1)-f(2m-2,n-1)=2q-n+1\ge2 .
+\]
+The last inequality uses either odd $n$ or $q\ge n-t$
+and $n>2t$. When $n>2t$ the remaining test is surjectivity
+of the projection onto the last $2t$ rows. Failure puts
+$R$ perpendicular to a line there. Lines in $R$ were
+already counted. Otherwise projecting to the quotient
+of its perpendicular by the line costs at most $n$ free
+parameters on lifting back, giving codimension at least
+$f(2m,n)-(2t-1)-f(2m-2,n)-n=n-2t+1$. At $t=0$ both
+incidences are empty.
+
+If $n$ is odd and $2t\ge n$, project instead to $C$ on
+the open set where $B$ has full rank. This is smooth since
+the differential of the Gram map in $B$ is onto. Deficiency
+of $C$ costs at least $2t-n+1\ge2$. For full $C$, its
+Gram map is smooth and loss of maximal alternating rank
+requires kernel dimension at least three. This has codimension
+at least three by choosing a three-plane in the kernel and an
+alternating form on the quotient. For $n=1$ the loss is
+impossible.
+
+For the unitary range first require all four augmented frames
+$A,B,\binom C{C_t},\binom D{D_t}$ to have full rank. This
+costs a complement of codimension at least two by
+\ref{Tcy-codim}. The projections from the total negative
+full frame space to either individual total frame are smooth.
+For instance, fixing the first, the second varies among
+full frames in its annihilator. Thus failure of full
+rank in $C$ or $D$ costs at least $q-a+1$ or $q-b+1$.
+On the remaining locus projection to $(C_t,D_t)$ is smooth
+since the differential of $D^t C$ in $D$ is onto.
+If $t$ is uniquely smallest, the auxiliary product loses
+rank precisely when at least one auxiliary matrix loses row
+rank, a defect of codimension at least two. If $a$ is uniquely
+smallest, failure of column rank in $C_t$ costs $t-a+1$.
+For full $C_t$ the product $D_t^t C_t$ varies freely in the
+space of $b$ by $a$ matrices, so its rank loss costs $b-a+1$.
+Interchanging the two matrices handles uniquely smallest $b$.
+These counts all use the elementary matrix rank formula
+$\dim\{Z:\operatorname{rank}Z=j\}=j(r+s-j)$ for $r$ by $s$
+matrices, obtained by choosing the image and a surjection
+onto it. The rank formulas proved above give the required
+open orbit.
+\end{proofnote}
+
+\begin{example}[A missing divisor in the unitary section test]\label{Tlow-unitaryPole}
+\uses{Tlow-unitary,Tlow-otherFibre,Tlow-transfer,Tlow-otherSections,Tmod-vacuum,Tpf-fft}
+Take $G=U(2,1)$, $G'=U(4,2)$, $t=2$, hence $H=U(4,4)$.
+Choose the compact vacuum label so $\tau=\mathbf1$ and
+the genuine line with determinant twist on the augmented
+source so $\alpha(g,h)=\det(g)^{-1}\det(h)^{-1}$ on
+$J=GL_2\times GL_1$. The cycle coefficient is one, but the
+compact spectrum is strictly smaller than all sections over
+the open orbit.
+\record{Tlow-unitaryPole}{Direct test of the last column of Table 1 and the paragraph after (33) in Loke--Ma--Tang, arXiv 1207.6451v2, pp.19--20}{howeLowest.unitaryPole}
+\evidence{derived}
+\audit{The example satisfies $q\ge\max(a,b)$ and $\max(a,b)>\min(t,a,b)$. Only the section claim is affected. It uses a nontrivial character twist.}
+\end{example}
+\begin{proofnote}{Tlow-unitaryPole}{complete}
+Since $p=m$ the determinant contributions of the two source
+vacuum blocks cancel. The augmented symplectic implementers
+on the unitary source can be chosen as a representation and
+its conjugate on equal positive and negative parts. Their
+tensor action splits the pullback, equivalently the compact
+determinant square is trivial and the compact subgroup is
+a deformation retract. Use the genuine sign on this splitting
+times the linear determinant on $U(2,1)$ as $\sigma$.
+The vacuum choice for $\mu$ gives $\tau=\mathbf1$, so
+$E_y$ is one dimensional on the generic auxiliary fibre
+by the invariant product calculation. Apply
+\ref{Tlow-transfer}.
+
+In the notation of \ref{Tlow-unitary} the matrix $C$ is
+two by two and $D$ a column of length two. On the inverse
+image of the open output orbit $C$ is invertible since
+$x=AC^t$ has rank two. The function
+\[
+                         F=\frac{D_1}{\det C}
+\]
+is regular there and transforms on points by $\alpha$.
+It is independent of the auxiliary rows and is fixed by
+the positive $GL_4$ after removing the output vacuum.
+It is nonzero, since $C=1_2$ and $D$ the first basis
+column admit a completion by auxiliary rows, and full
+positive frames with $A^tB=0$ exist. By invariant
+localization this gives a nonzero section on the open
+orbit.
+
+On the entire null cone the $GL_4$-invariants involving
+the positive variables are generated by $A^tB$, which is
+zero. Auxiliary invariants are generated by $D_t^t C_t$,
+equal to $-D^tC$. Exact averaging thus leaves only
+polynomials in $C,D$. The central element $g=z1_2$ acts
+on these points by $(C,D)\mapsto(zC,D)$, so no nonzero
+such polynomial can transform by $z^{-2}$. The actual
+compact module after removing the vacuum has zero $GL_4$
+invariants. This distinguishes the two compact spectra,
+independently of the choice of restriction map.
+\end{proofnote}

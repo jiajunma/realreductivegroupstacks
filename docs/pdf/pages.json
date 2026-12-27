@@ -1,134 +1,239 @@
 {
-  "tex_sha256": "0007d26dd134a910ec729360fe8c3894c11e7d1478b6a05859a423fe926109bc",
-  "pages": 572,
+  "tex_sha256": "3ed66e1888e2a55d56a99be79e09f0c9a0cfadb2eac8e3f29227384216706da3",
+  "layout_sha256": "cb00fada107571f2094f88007db80c09d79c07dcf0ed0e7b8076bfd6f4fe3ab0",
+  "pages": 841,
   "chapters": {
     "01-scope": [
-      9,
-      12
+      11,
+      14
+    ],
+    "tangent-structure": [
+      15,
+      17
     ],
     "02-structure": [
-      13,
-      29
+      18,
+      31
     ],
     "global-forms": [
-      30,
-      42
+      32,
+      41
+    ],
+    "cartan-data": [
+      42,
+      51
+    ],
+    "cover-structure": [
+      52,
+      53
+    ],
+    "symmetric-pairs": [
+      54,
+      58
+    ],
+    "symmetric-models": [
+      59,
+      59
+    ],
+    "matrix-models": [
+      60,
+      61
+    ],
+    "linear-flags": [
+      62,
+      75
+    ],
+    "compact-quotients": [
+      76,
+      81
     ],
     "algebra": [
-      43,
-      50
+      82,
+      88
     ],
     "04-unitary": [
-      51,
-      66
+      89,
+      104
     ],
     "05-modules": [
-      67,
-      84
+      105,
+      119
     ],
     "18-relative": [
-      85,
-      90
+      120,
+      125
     ],
     "06-induction": [
-      91,
-      102
+      126,
+      140
     ],
     "07-geometry": [
-      103,
-      120
+      141,
+      155
     ],
     "averaging": [
-      121,
-      129
+      156,
+      164
     ],
     "08-characters": [
-      130,
-      146
+      165,
+      178
     ],
     "patching": [
-      147,
-      168
+      179,
+      195
     ],
     "series": [
-      169,
-      179
+      196,
+      204
     ],
     "langlands": [
-      180,
-      191
+      205,
+      214
     ],
     "globalization": [
-      192,
-      203
-    ],
-    "16-plancherel": [
-      204,
-      216
-    ],
-    "component-characters": [
-      217,
+      215,
       227
     ],
-    "17-cohomology": [
+    "16-plancherel": [
       228,
-      243
+      241
+    ],
+    "component-characters": [
+      242,
+      250
+    ],
+    "17-cohomology": [
+      251,
+      268
+    ],
+    "symmetric-series": [
+      269,
+      286
     ],
     "11-vogan": [
-      244,
-      327
+      287,
+      363
     ],
     "12-abv": [
-      328,
-      356
+      364,
+      398
     ],
     "unitarity": [
-      357,
-      362
+      399,
+      403
     ],
     "character-formulas": [
-      363,
-      376
+      404,
+      414
     ],
     "14-atlas": [
-      377,
-      402
+      415,
+      464
     ],
     "15-hodge": [
-      403,
-      420
+      465,
+      491
     ],
     "geometric-induction": [
-      421,
-      439
+      492,
+      507
     ],
     "09-cycles": [
-      440,
-      455
+      508,
+      525
     ],
     "10-howe": [
-      456,
-      471
+      526,
+      541
     ],
-    "exceptional": [
-      472,
-      475
-    ],
-    "quaternionic": [
-      476,
-      489
-    ],
-    "03-rank-one": [
-      490,
-      518
-    ],
-    "13-covers": [
-      519,
+    "howe-models": [
+      542,
       548
     ],
-    "comparisons": [
+    "howe-proof": [
       549,
-      572
+      570
+    ],
+    "howe-functors": [
+      571,
+      574
+    ],
+    "howe-siegel": [
+      575,
+      593
+    ],
+    "howe-conservation": [
+      594,
+      613
+    ],
+    "howe-cycles": [
+      614,
+      628
+    ],
+    "howe-unitary": [
+      629,
+      634
+    ],
+    "howe-lowest": [
+      635,
+      648
+    ],
+    "howe-descent": [
+      649,
+      660
+    ],
+    "howe-integrals": [
+      661,
+      683
+    ],
+    "howe-diagrams": [
+      684,
+      700
+    ],
+    "howe-equality": [
+      701,
+      704
+    ],
+    "howe-center": [
+      705,
+      710
+    ],
+    "howe-paintings": [
+      711,
+      716
+    ],
+    "howe-unitarygroups": [
+      717,
+      728
+    ],
+    "howe-whittaker": [
+      729,
+      734
+    ],
+    "howe-parameters": [
+      735,
+      738
+    ],
+    "exceptional": [
+      739,
+      741
+    ],
+    "quaternionic": [
+      742,
+      756
+    ],
+    "03-rank-one": [
+      757,
+      787
+    ],
+    "13-covers": [
+      788,
+      817
+    ],
+    "comparisons": [
+      818,
+      841
     ]
   },
   "tags": {
@@ -154,7 +259,7 @@
     ],
     "G-class": [
       "01-scope",
-      3
+      2
     ],
     "G-wallach": [
       "01-scope",
@@ -166,11 +271,31 @@
     ],
     "G-kvPair": [
       "01-scope",
-      4
+      3
     ],
     "C-linearProduct": [
       "01-scope",
-      4
+      3
+    ],
+    "G-relatedBracket": [
+      "tangent-structure",
+      1
+    ],
+    "G-tangentFunctor": [
+      "tangent-structure",
+      1
+    ],
+    "G-complexFixed": [
+      "tangent-structure",
+      2
+    ],
+    "G-unitBracket": [
+      "tangent-structure",
+      2
+    ],
+    "G-linearModels": [
+      "tangent-structure",
+      2
     ],
     "S-theta": [
       "02-structure",
@@ -194,7 +319,7 @@
     ],
     "S-curvature": [
       "02-structure",
-      3
+      2
     ],
     "S-compactFixedPoint": [
       "02-structure",
@@ -202,7 +327,7 @@
     ],
     "S-global": [
       "02-structure",
-      4
+      3
     ],
     "S-root": [
       "02-structure",
@@ -210,119 +335,119 @@
     ],
     "S-weight": [
       "02-structure",
-      5
+      4
     ],
     "S-reflect": [
       "02-structure",
-      5
+      4
     ],
     "S-regularCentralizer": [
       "02-structure",
-      5
+      4
     ],
     "S-maxFlat": [
       "02-structure",
-      6
+      5
     ],
     "S-torusConnected": [
       "02-structure",
-      6
+      5
     ],
     "S-chamberKernel": [
       "02-structure",
-      6
+      5
     ],
     "S-rootInteger": [
       "02-structure",
-      7
+      6
     ],
     "S-weyl": [
       "02-structure",
-      7
+      6
     ],
     "S-compactInner": [
       "02-structure",
-      7
+      6
     ],
     "S-componentWeyl": [
       "02-structure",
-      8
+      6
     ],
     "S-maxSplitCartan": [
       "02-structure",
-      8
+      7
     ],
     "S-cartan": [
       "02-structure",
-      9
+      7
     ],
     "S-cartanFinite": [
       "02-structure",
-      9
+      7
     ],
     "S-nilBCH": [
       "02-structure",
-      10
+      8
     ],
     "S-closedAN": [
       "02-structure",
-      10
+      8
     ],
     "S-openClosedAN": [
       "02-structure",
-      10
+      8
     ],
     "S-kan": [
       "02-structure",
-      11
+      9
     ],
     "S-cartanProjection": [
       "02-structure",
-      11
+      9
     ],
     "S-nilOrbit": [
       "02-structure",
-      12
+      10
     ],
     "S-bruhat": [
       "02-structure",
-      12
+      10
     ],
     "S-nonreducedCell": [
       "02-structure",
-      13
+      10
     ],
     "S-faceGrading": [
       "02-structure",
-      13
+      11
     ],
     "S-standardRootSets": [
       "02-structure",
-      13
+      11
     ],
     "S-leviProjection": [
       "02-structure",
-      14
+      11
     ],
     "S-fullIwasawa": [
       "02-structure",
-      15
+      12
     ],
     "S-faceCompact": [
       "02-structure",
-      15
+      12
     ],
     "S-man": [
       "02-structure",
-      16
+      13
     ],
     "S-kakRootBlock": [
       "02-structure",
-      16
+      13
     ],
     "S-kakHaar": [
       "02-structure",
-      17
+      14
     ],
     "G-cover": [
       "global-forms",
@@ -346,7 +471,7 @@
     ],
     "G-centerPreimage": [
       "global-forms",
-      3
+      2
     ],
     "G-finite": [
       "global-forms",
@@ -354,79 +479,563 @@
     ],
     "G-periodDescent": [
       "global-forms",
-      4
+      3
     ],
     "G-coverCriterion": [
       "global-forms",
-      4
+      3
     ],
     "G-adjointModel": [
       "global-forms",
-      5
+      4
     ],
     "G-finiteIndexLinear": [
       "global-forms",
-      5
+      4
     ],
     "G-polarPullback": [
       "global-forms",
-      5
+      4
     ],
     "G-kvReconstruct": [
       "global-forms",
-      6
+      5
     ],
     "G-kvInvolution": [
       "global-forms",
-      6
+      5
     ],
     "S-lift": [
       "global-forms",
-      7
+      6
     ],
     "S-coverFlag": [
       "global-forms",
-      7
+      6
     ],
     "S-coverKakHaar": [
       "global-forms",
-      8
+      6
     ],
     "S-innerKakHaar": [
       "global-forms",
-      9
+      7
     ],
     "S-realLift": [
       "global-forms",
-      9
+      7
     ],
     "S-componentObstruction": [
       "global-forms",
-      9
+      8
     ],
     "S-circleDetection": [
       "global-forms",
-      10
+      8
     ],
     "S-componentRealization": [
       "global-forms",
-      10
+      8
     ],
     "G-centralPeriodMap": [
       "global-forms",
-      11
+      9
     ],
     "G-compactDefect": [
       "global-forms",
-      12
+      9
     ],
     "G-invertingDeck": [
       "global-forms",
-      12
+      10
     ],
     "G-periodTwist": [
       "global-forms",
+      10
+    ],
+    "S-smoothInvolution": [
+      "cartan-data",
+      1
+    ],
+    "S-tangentGrading": [
+      "cartan-data",
+      1
+    ],
+    "S-fixedAdjoint": [
+      "cartan-data",
+      1
+    ],
+    "S-compatibleForm": [
+      "cartan-data",
+      2
+    ],
+    "S-formSigns": [
+      "cartan-data",
+      2
+    ],
+    "S-twistedAdjoint": [
+      "cartan-data",
+      2
+    ],
+    "S-killingCompatibility": [
+      "cartan-data",
+      2
+    ],
+    "S-periodTest": [
+      "cartan-data",
+      3
+    ],
+    "S-ordinaryWeights": [
+      "cartan-data",
+      3
+    ],
+    "S-maximalMinus": [
+      "cartan-data",
+      3
+    ],
+    "S-weightGrade": [
+      "cartan-data",
+      4
+    ],
+    "S-realSpectral": [
+      "cartan-data",
+      4
+    ],
+    "S-rootNormal": [
+      "cartan-data",
+      4
+    ],
+    "S-realTriple": [
+      "cartan-data",
+      5
+    ],
+    "S-tripleSpectrum": [
+      "cartan-data",
+      5
+    ],
+    "S-realInteger": [
+      "cartan-data",
+      5
+    ],
+    "S-realReflection": [
+      "cartan-data",
+      6
+    ],
+    "S-realProportional": [
+      "cartan-data",
+      6
+    ],
+    "S-restrictedCoroot": [
+      "cartan-data",
+      6
+    ],
+    "S-restrictedPairing": [
+      "cartan-data",
+      6
+    ],
+    "S-rootAnnihilator": [
+      "cartan-data",
+      7
+    ],
+    "S-fullRootSystem": [
+      "cartan-data",
+      7
+    ],
+    "S-finiteProper": [
+      "cartan-data",
+      7
+    ],
+    "S-compactInverse": [
+      "cartan-data",
+      8
+    ],
+    "S-involutionLift": [
+      "cartan-data",
+      8
+    ],
+    "S-circleLift": [
+      "cartan-data",
+      8
+    ],
+    "G-coverComponents": [
+      "cartan-data",
+      9
+    ],
+    "G-coverComponentsCount": [
+      "cartan-data",
+      9
+    ],
+    "G-subgroupCenter": [
+      "cartan-data",
+      9
+    ],
+    "G-centerCriterion": [
+      "cartan-data",
+      10
+    ],
+    "G-connectedCommutator": [
+      "cartan-data",
+      10
+    ],
+    "G-derivedCenterLift": [
+      "cartan-data",
+      10
+    ],
+    "G-reductiveTransport": [
+      "cover-structure",
+      1
+    ],
+    "G-adSeries": [
+      "cover-structure",
+      1
+    ],
+    "G-adSeriesMeaning": [
+      "cover-structure",
+      1
+    ],
+    "G-innerTransport": [
+      "cover-structure",
+      2
+    ],
+    "G-coverClassTests": [
+      "cover-structure",
+      2
+    ],
+    "S-involutionQuotient": [
+      "symmetric-pairs",
+      1
+    ],
+    "S-cartanFibers": [
+      "symmetric-pairs",
+      1
+    ],
+    "S-pointReflection": [
+      "symmetric-pairs",
+      1
+    ],
+    "S-transvections": [
+      "symmetric-pairs",
+      2
+    ],
+    "S-reflectionTopology": [
+      "symmetric-pairs",
+      2
+    ],
+    "S-symmetricPair": [
+      "symmetric-pairs",
+      2
+    ],
+    "S-pairTangent": [
+      "symmetric-pairs",
+      3
+    ],
+    "S-invariantPairMetric": [
+      "symmetric-pairs",
+      3
+    ],
+    "S-splitPair": [
+      "symmetric-pairs",
+      3
+    ],
+    "S-cartanOrbit": [
+      "symmetric-pairs",
+      4
+    ],
+    "S-polarImage": [
+      "symmetric-pairs",
+      4
+    ],
+    "S-cartanMatrix": [
+      "symmetric-pairs",
+      4
+    ],
+    "S-sphereProjective": [
+      "symmetric-pairs",
+      5
+    ],
+    "S-coverReflections": [
+      "symmetric-pairs",
+      5
+    ],
+    "S-signCriterion": [
+      "symmetric-models",
+      1
+    ],
+    "S-quotientModel": [
+      "symmetric-models",
+      1
+    ],
+    "S-quotientMetric": [
+      "symmetric-models",
+      1
+    ],
+    "S-sectionProduct": [
+      "matrix-models",
+      1
+    ],
+    "S-realPolar": [
+      "matrix-models",
+      1
+    ],
+    "S-positiveContractible": [
+      "matrix-models",
+      1
+    ],
+    "S-compactSymmetricNorm": [
+      "matrix-models",
+      2
+    ],
+    "S-orthogonalMaximal": [
+      "matrix-models",
+      2
+    ],
+    "F-realFlags": [
+      "linear-flags",
+      1
+    ],
+    "F-compactModel": [
+      "linear-flags",
+      1
+    ],
+    "F-realProjection": [
+      "linear-flags",
+      1
+    ],
+    "F-oppositeChart": [
+      "linear-flags",
+      2
+    ],
+    "F-realCells": [
+      "linear-flags",
+      2
+    ],
+    "F-borelAlgebra": [
+      "linear-flags",
+      3
+    ],
+    "F-parabolicAlgebra": [
+      "linear-flags",
+      3
+    ],
+    "F-borelExistence": [
+      "linear-flags",
+      3
+    ],
+    "F-minimalParabolic": [
+      "linear-flags",
+      3
+    ],
+    "F-borelNormalizer": [
+      "linear-flags",
+      3
+    ],
+    "F-transport": [
+      "linear-flags",
+      4
+    ],
+    "F-algebraAction": [
+      "linear-flags",
+      4
+    ],
+    "F-algebraOrbit": [
+      "linear-flags",
+      4
+    ],
+    "F-algebraPullback": [
+      "linear-flags",
+      5
+    ],
+    "F-complexFlags": [
+      "linear-flags",
+      5
+    ],
+    "F-parabolicOrbit": [
+      "linear-flags",
+      5
+    ],
+    "F-borelOrbit": [
+      "linear-flags",
+      5
+    ],
+    "F-parabolicCorrespondence": [
+      "linear-flags",
+      6
+    ],
+    "F-realForm": [
+      "linear-flags",
+      6
+    ],
+    "F-linearFlags": [
+      "linear-flags",
+      7
+    ],
+    "F-coordinate": [
+      "linear-flags",
+      7
+    ],
+    "F-adapted": [
+      "linear-flags",
+      7
+    ],
+    "F-linearParabolic": [
+      "linear-flags",
+      7
+    ],
+    "F-blockUpper": [
+      "linear-flags",
+      8
+    ],
+    "F-quotient": [
+      "linear-flags",
+      8
+    ],
+    "F-forget": [
+      "linear-flags",
+      8
+    ],
+    "F-endomorphisms": [
+      "linear-flags",
+      9
+    ],
+    "F-endomorphismMatrix": [
+      "linear-flags",
+      9
+    ],
+    "F-upperSolvable": [
+      "linear-flags",
+      9
+    ],
+    "F-tripleObstruction": [
+      "linear-flags",
+      9
+    ],
+    "F-upperBorel": [
+      "linear-flags",
+      10
+    ],
+    "F-stabilizerParabolic": [
+      "linear-flags",
+      10
+    ],
+    "F-recoverFlag": [
+      "linear-flags",
+      10
+    ],
+    "F-endomorphismOrbit": [
+      "linear-flags",
+      10
+    ],
+    "F-lieStep": [
+      "linear-flags",
+      11
+    ],
+    "F-invariantChain": [
+      "linear-flags",
+      11
+    ],
+    "F-linearBorel": [
+      "linear-flags",
+      11
+    ],
+    "F-borelConjugacy": [
+      "linear-flags",
+      12
+    ],
+    "F-incidence": [
+      "linear-flags",
+      12
+    ],
+    "F-incidenceFunctor": [
+      "linear-flags",
+      12
+    ],
+    "F-incidenceEquiv": [
+      "linear-flags",
+      12
+    ],
+    "F-linearGeometry": [
+      "linear-flags",
       13
+    ],
+    "F-frames": [
+      "linear-flags",
+      13
+    ],
+    "F-rankOne": [
+      "linear-flags",
+      14
+    ],
+    "F-compactRankOne": [
+      "linear-flags",
+      14
+    ],
+    "F-orbitComparison": [
+      "compact-quotients",
+      1
+    ],
+    "F-transitiveOrbit": [
+      "compact-quotients",
+      1
+    ],
+    "F-compactQuotient": [
+      "compact-quotients",
+      1
+    ],
+    "F-orbitTopologyFailure": [
+      "compact-quotients",
+      2
+    ],
+    "F-cosetProjection": [
+      "compact-quotients",
+      2
+    ],
+    "F-projectionFibers": [
+      "compact-quotients",
+      2
+    ],
+    "F-projectionChart": [
+      "compact-quotients",
+      3
+    ],
+    "F-compactFiber": [
+      "compact-quotients",
+      3
+    ],
+    "F-diagonalOrbit": [
+      "compact-quotients",
+      3
+    ],
+    "F-pairOfPoints": [
+      "compact-quotients",
+      4
+    ],
+    "F-isometryGroup": [
+      "compact-quotients",
+      4
+    ],
+    "F-orthogonalBasis": [
+      "compact-quotients",
+      4
+    ],
+    "F-isometryAction": [
+      "compact-quotients",
+      4
+    ],
+    "F-compactLinear": [
+      "compact-quotients",
+      5
+    ],
+    "F-flagTopology": [
+      "compact-quotients",
+      5
+    ],
+    "F-orthogonalBlocks": [
+      "compact-quotients",
+      5
+    ],
+    "F-compactLinearForget": [
+      "compact-quotients",
+      6
     ],
     "H-lieRepresentation": [
       "algebra",
@@ -446,11 +1055,11 @@
     ],
     "H-center": [
       "algebra",
-      3
+      2
     ],
     "H-centerOrbit": [
       "algebra",
-      3
+      2
     ],
     "H-pbwCharacter": [
       "algebra",
@@ -458,11 +1067,11 @@
     ],
     "H-reflectionShift": [
       "algebra",
-      4
+      3
     ],
     "H-weightTraceInput": [
       "algebra",
-      4
+      3
     ],
     "H-chevalleyRestriction": [
       "algebra",
@@ -470,27 +1079,27 @@
     ],
     "H-centralSymbol": [
       "algebra",
-      5
+      4
     ],
     "H-hciso": [
       "algebra",
-      5
+      4
     ],
     "H-centralFiber": [
       "algebra",
-      6
+      5
     ],
     "H-invariantFree": [
       "algebra",
-      6
+      5
     ],
     "H-radicalFree": [
       "algebra",
-      7
+      6
     ],
     "H-coinvariantFiber": [
       "algebra",
-      8
+      6
     ],
     "U-action": [
       "04-unitary",
@@ -526,7 +1135,7 @@
     ],
     "U-reduced": [
       "04-unitary",
-      4
+      3
     ],
     "U-centralSectors": [
       "04-unitary",
@@ -562,7 +1171,7 @@
     ],
     "U-openIdeal": [
       "04-unitary",
-      7
+      8
     ],
     "U-factor": [
       "04-unitary",
@@ -574,7 +1183,7 @@
     ],
     "U-centerDecomp": [
       "04-unitary",
-      8
+      9
     ],
     "U-kirillovMeasure": [
       "04-unitary",
@@ -606,7 +1215,7 @@
     ],
     "U-connectedReductiveCCR": [
       "04-unitary",
-      12
+      13
     ],
     "U-connectedDualMultiplicity": [
       "04-unitary",
@@ -614,7 +1223,7 @@
     ],
     "U-finiteOrbitCommutant": [
       "04-unitary",
-      13
+      14
     ],
     "U-finiteIndexCCR": [
       "04-unitary",
@@ -626,7 +1235,7 @@
     ],
     "U-infiniteComponentFactor": [
       "04-unitary",
-      14
+      15
     ],
     "U-temperedDescent": [
       "04-unitary",
@@ -634,7 +1243,7 @@
     ],
     "U-splitTempered": [
       "04-unitary",
-      15
+      16
     ],
     "H-smooth": [
       "05-modules",
@@ -658,7 +1267,7 @@
     ],
     "H-integrateMap": [
       "05-modules",
-      3
+      2
     ],
     "H-exactTypes": [
       "05-modules",
@@ -666,115 +1275,115 @@
     ],
     "H-noetherianTensor": [
       "05-modules",
-      4
+      3
     ],
     "H-contractMinus": [
       "05-modules",
-      4
+      3
     ],
     "H-finiteCovariants": [
       "05-modules",
-      5
+      4
     ],
     "H-coverAdmissible": [
       "05-modules",
-      5
+      4
     ],
     "H-osborneFactor": [
       "05-modules",
-      6
+      5
     ],
     "H-finiteness": [
       "05-modules",
-      6
+      5
     ],
     "H-length": [
       "05-modules",
-      7
+      6
     ],
     "H-continuousDual": [
       "05-modules",
-      7
+      6
     ],
     "H-contragredient": [
       "05-modules",
-      8
+      6
     ],
     "H-matrixAnalytic": [
       "05-modules",
-      8
+      7
     ],
     "H-compactDetect": [
       "05-modules",
-      9
+      7
     ],
     "H-invariantClosure": [
       "05-modules",
-      9
+      7
     ],
     "H-embedding": [
       "05-modules",
-      10
+      8
     ],
     "H-compactCasimir": [
       "05-modules",
-      10
+      8
     ],
     "H-localEnergyCount": [
       "05-modules",
-      11
+      9
     ],
     "H-typeGrowth": [
       "05-modules",
-      11
+      9
     ],
     "H-scale": [
       "05-modules",
-      12
+      10
     ],
     "H-seminormQuotient": [
       "05-modules",
-      12
+      10
     ],
     "H-frechetClosure": [
       "05-modules",
-      13
+      10
     ],
     "H-factorization": [
       "05-modules",
-      13
+      11
     ],
     "H-schwartzAction": [
       "05-modules",
-      14
+      11
     ],
     "H-componentData": [
       "05-modules",
-      14
+      11
     ],
     "H-componentCategory": [
       "05-modules",
-      15
+      12
     ],
     "H-componentClifford": [
       "05-modules",
-      15
+      12
     ],
     "H-simpleProduct": [
       "05-modules",
-      16
+      13
     ],
     "H-productDescent": [
       "05-modules",
-      17
+      13
     ],
     "H-compactDescent": [
       "05-modules",
-      17
+      14
     ],
     "H-compactUnitary": [
       "05-modules",
-      18
+      14
     ],
     "J-cochains": [
       "18-relative",
@@ -798,7 +1407,7 @@
     ],
     "J-ext": [
       "18-relative",
-      2
+      3
     ],
     "J-wigner": [
       "18-relative",
@@ -806,7 +1415,7 @@
     ],
     "J-generalizedWigner": [
       "18-relative",
-      3
+      4
     ],
     "J-orientation": [
       "18-relative",
@@ -842,7 +1451,7 @@
     ],
     "L-stageModulus": [
       "06-induction",
-      2
+      1
     ],
     "L-stageInduction": [
       "06-induction",
@@ -850,7 +1459,7 @@
     ],
     "L-exact": [
       "06-induction",
-      3
+      2
     ],
     "L-quotientHalfDensity": [
       "06-induction",
@@ -858,11 +1467,11 @@
     ],
     "L-unitary": [
       "06-induction",
-      4
+      3
     ],
     "L-stageUnitary": [
       "06-induction",
-      4
+      3
     ],
     "L-coverCompactNorm": [
       "06-induction",
@@ -870,63 +1479,111 @@
     ],
     "L-iwasawaHaar": [
       "06-induction",
-      5
+      4
     ],
     "L-parabolicHaar": [
       "06-induction",
-      6
+      5
     ],
     "L-openCellDensity": [
       "06-induction",
-      6
+      5
     ],
     "L-coinvariants": [
       "06-induction",
-      7
+      5
     ],
     "L-exponentSpectrum": [
       "06-induction",
-      7
+      6
     ],
     "L-stageCoinvariants": [
       "06-induction",
-      7
+      6
     ],
     "L-evaluation": [
       "06-induction",
-      8
+      6
     ],
     "L-evaluateJet": [
       "06-induction",
-      8
+      7
     ],
     "L-separatedJets": [
       "06-induction",
-      9
+      7
     ],
     "L-subrepresentation": [
       "06-induction",
-      9
+      8
     ],
     "L-cohomological": [
       "06-induction",
+      8
+    ],
+    "Q-compactProduct": [
+      "06-induction",
+      8
+    ],
+    "Q-restrictionTest": [
+      "06-induction",
+      9
+    ],
+    "Q-noLeftRestriction": [
+      "06-induction",
+      9
+    ],
+    "Q-compactAdjunctions": [
+      "06-induction",
+      9
+    ],
+    "Q-sameCompact": [
+      "06-induction",
       10
+    ],
+    "Q-compactExt": [
+      "06-induction",
+      10
+    ],
+    "Q-sectorFunctor": [
+      "06-induction",
+      11
+    ],
+    "Q-normalSector": [
+      "06-induction",
+      11
     ],
     "Q-directions": [
       "06-induction",
-      10
+      11
     ],
     "Q-shift": [
       "06-induction",
-      10
+      12
+    ],
+    "Q-compactStages": [
+      "06-induction",
+      12
+    ],
+    "Q-parabolicExchange": [
+      "06-induction",
+      12
+    ],
+    "Q-leftStages": [
+      "06-induction",
+      13
+    ],
+    "Q-leftTypeBound": [
+      "06-induction",
+      13
     ],
     "C-realPointsA": [
       "06-induction",
-      11
+      14
     ],
     "L-normalizedCenter": [
       "06-induction",
-      11
+      14
     ],
     "X-flag": [
       "07-geometry",
@@ -938,7 +1595,7 @@
     ],
     "X-fixedGraph": [
       "07-geometry",
-      2
+      1
     ],
     "X-affineOrbit": [
       "07-geometry",
@@ -946,11 +1603,11 @@
     ],
     "X-twistedOperators": [
       "07-geometry",
-      3
+      2
     ],
     "X-intermediateImage": [
       "07-geometry",
-      3
+      2
     ],
     "X-simple": [
       "07-geometry",
@@ -958,7 +1615,7 @@
     ],
     "X-sectorOnOrbit": [
       "07-geometry",
-      4
+      3
     ],
     "X-orbitConormal": [
       "07-geometry",
@@ -966,99 +1623,99 @@
     ],
     "X-orbitRegular": [
       "07-geometry",
-      5
+      4
     ],
     "X-weakOrbitTest": [
       "07-geometry",
-      6
+      5
     ],
     "X-twistedStabilizer": [
       "07-geometry",
-      6
+      5
     ],
     "X-adjunction": [
       "07-geometry",
-      7
+      5
     ],
     "X-operatorInputs": [
       "07-geometry",
-      7
+      6
     ],
     "X-finiteSections": [
       "07-geometry",
-      8
+      6
     ],
     "X-sectionAction": [
       "07-geometry",
-      8
+      7
     ],
     "X-coverEquivalence": [
       "07-geometry",
-      9
+      7
     ],
     "X-localize": [
       "07-geometry",
-      10
+      8
     ],
     "X-singularQuotient": [
       "07-geometry",
-      10
+      8
     ],
     "X-closedStandard": [
       "07-geometry",
-      11
+      9
     ],
     "X-orbitInvariant": [
       "07-geometry",
-      12
+      9
     ],
     "X-parityOnLine": [
       "07-geometry",
-      12
+      9
     ],
     "X-survival": [
       "07-geometry",
-      13
+      10
     ],
     "X-componentLocalization": [
       "07-geometry",
-      13
+      11
     ],
     "X-untwistedSectorList": [
       "07-geometry",
-      14
+      11
     ],
     "X-centralInertia": [
       "07-geometry",
-      14
+      11
     ],
     "X-derivedFiber": [
       "07-geometry",
-      15
+      12
     ],
     "X-fiberEdge": [
       "07-geometry",
-      16
+      12
     ],
     "A-variety": [
       "07-geometry",
-      16
+      13
     ],
     "A-radicalInvariant": [
       "07-geometry",
-      17
+      13
     ],
     "A-annihilator": [
       "07-geometry",
-      17
+      14
     ],
     "A-characteristic": [
       "07-geometry",
-      18
+      14
     ],
     "A-moment": [
       "07-geometry",
-      18
+      14
     ],
     "X-dualityBridge": [
       "averaging",
@@ -1080,13 +1737,17 @@
       "averaging",
       2
     ],
+    "Q-ordinaryComplex": [
+      "averaging",
+      3
+    ],
     "Q-typeComplex": [
       "averaging",
       3
     ],
     "Q-geoAdjoint": [
       "averaging",
-      3
+      4
     ],
     "Q-geoSections": [
       "averaging",
@@ -1122,7 +1783,7 @@
     ],
     "Q-standardCohomology": [
       "averaging",
-      7
+      8
     ],
     "Q-hardOrientation": [
       "averaging",
@@ -1158,7 +1819,7 @@
     ],
     "C-characterMultiplier": [
       "08-characters",
-      3
+      2
     ],
     "C-strongIntegral": [
       "08-characters",
@@ -1166,7 +1827,7 @@
     ],
     "C-nuclearBound": [
       "08-characters",
-      4
+      3
     ],
     "C-diagonalTest": [
       "08-characters",
@@ -1174,95 +1835,95 @@
     ],
     "C-compactWords": [
       "08-characters",
-      5
+      4
     ],
     "C-nuclearParseval": [
       "08-characters",
-      5
+      4
     ],
     "C-weakCharacter": [
       "08-characters",
-      6
+      5
     ],
     "C-densityConjugation": [
       "08-characters",
-      6
+      5
     ],
     "C-finiteRepresentative": [
       "08-characters",
-      7
+      6
     ],
     "C-gradedTypeBound": [
       "08-characters",
-      7
+      6
     ],
     "C-traceEstimate": [
       "08-characters",
-      8
+      7
     ],
     "C-finiteCoverTrace": [
       "08-characters",
-      9
+      7
     ],
     "C-regularDiscriminant": [
       "08-characters",
-      9
+      8
     ],
     "C-cartanConjugationDegree": [
       "08-characters",
-      10
+      8
     ],
     "C-WeylIntegral": [
       "08-characters",
-      11
+      9
     ],
     "C-trace": [
       "08-characters",
-      11
+      9
     ],
     "C-eigen": [
       "08-characters",
-      11
+      9
     ],
     "C-descent": [
       "08-characters",
-      12
+      10
     ],
     "C-sliceTests": [
       "08-characters",
-      12
+      10
     ],
     "C-radial": [
       "08-characters",
-      13
+      11
     ],
     "C-radialKernel": [
       "08-characters",
-      13
+      11
     ],
     "C-regularity": [
       "08-characters",
-      14
+      11
     ],
     "C-unique": [
       "08-characters",
-      14
+      12
     ],
     "C-independent": [
       "08-characters",
-      15
+      12
     ],
     "C-linearTrace": [
       "08-characters",
-      15
+      12
     ],
     "C-linearRegularity": [
       "08-characters",
-      16
+      13
     ],
     "C-linearDictionary": [
       "08-characters",
-      17
+      13
     ],
     "C-rootWalls": [
       "patching",
@@ -1286,7 +1947,7 @@
     ],
     "C-hiraiData": [
       "patching",
-      3
+      2
     ],
     "C-hirai": [
       "patching",
@@ -1294,119 +1955,119 @@
     ],
     "C-hcPatching": [
       "patching",
-      4
+      3
     ],
     "C-openPatch": [
       "patching",
-      5
+      4
     ],
     "C-chamberPolynomial": [
       "patching",
-      5
+      4
     ],
     "C-frequencySeparation": [
       "patching",
-      6
+      5
     ],
     "C-oneRootDerivative": [
       "patching",
-      6
+      5
     ],
     "C-cartanLevi": [
       "patching",
-      6
+      5
     ],
     "C-eigenFiber": [
       "patching",
-      7
+      6
     ],
     "C-eigenJetModel": [
       "patching",
-      7
+      6
     ],
     "C-realWallAtlas": [
       "patching",
-      8
+      6
     ],
     "C-jetIdentity": [
       "patching",
-      8
+      7
     ],
     "C-cartDataGlue": [
       "patching",
-      9
+      7
     ],
     "C-cayleyJetRows": [
       "patching",
-      9
+      8
     ],
     "C-eigenAssembly": [
       "patching",
-      10
+      8
     ],
     "C-centralJets": [
       "patching",
-      11
+      9
     ],
     "C-centralAssembly": [
       "patching",
-      11
+      9
     ],
     "C-regularChamberModes": [
       "patching",
-      12
+      10
     ],
     "C-WeylTangentialFactor": [
       "patching",
-      12
+      10
     ],
     "C-regularCayleyCancellation": [
       "patching",
-      13
+      10
     ],
     "C-patchData": [
       "patching",
-      14
+      11
     ],
     "C-patchBounds": [
       "patching",
-      14
+      11
     ],
     "C-patchNormals": [
       "patching",
-      15
+      12
     ],
     "C-patchScales": [
       "patching",
-      15
+      12
     ],
     "C-patchIsolation": [
       "patching",
-      16
+      13
     ],
     "C-patchCasimir": [
       "patching",
-      17
+      14
     ],
     "C-patchHigher": [
       "patching",
-      18
+      15
     ],
     "C-patchGreen": [
       "patching",
-      19
+      15
     ],
     "C-finitePatching": [
       "patching",
-      20
+      16
     ],
     "C-patchRows": [
       "patching",
-      20
+      16
     ],
     "C-patchReductive": [
       "patching",
-      21
+      17
     ],
     "L-tempered": [
       "series",
@@ -1426,7 +2087,7 @@
     ],
     "C-compactFormula": [
       "series",
-      3
+      2
     ],
     "C-induced": [
       "series",
@@ -1438,11 +2099,11 @@
     ],
     "C-singularAlternant": [
       "series",
-      5
+      4
     ],
     "C-homology": [
       "series",
-      5
+      4
     ],
     "C-leading": [
       "series",
@@ -1450,47 +2111,47 @@
     ],
     "C-osborneDomain": [
       "series",
-      6
+      5
     ],
     "C-osborne": [
       "series",
-      6
+      5
     ],
     "C-exponents": [
       "series",
-      6
+      5
     ],
     "C-germ": [
       "series",
-      7
+      6
     ],
     "C-ellipticHomology": [
       "series",
-      7
+      6
     ],
     "C-allCartanRecovery": [
       "series",
-      8
+      7
     ],
     "C-orbitTensor": [
       "series",
-      8
+      7
     ],
     "C-singularModes": [
       "series",
-      9
+      7
     ],
     "C-momentSeparation": [
       "series",
-      10
+      8
     ],
     "C-finiteCharacterTest": [
       "series",
-      10
+      8
     ],
     "C-spectrumFiniteness": [
       "series",
-      10
+      9
     ],
     "L-strictIntegral": [
       "langlands",
@@ -1510,7 +2171,7 @@
     ],
     "L-independentData": [
       "langlands",
-      3
+      2
     ],
     "L-independentPairing": [
       "langlands",
@@ -1518,59 +2179,59 @@
     ],
     "L-independentEstimates": [
       "langlands",
-      4
+      3
     ],
     "L-independentHead": [
       "langlands",
-      5
+      4
     ],
     "L-independentSeparation": [
       "langlands",
-      5
+      4
     ],
     "X-transverseExponents": [
       "langlands",
-      6
+      5
     ],
     "X-faceNotation": [
       "langlands",
-      6
+      5
     ],
     "X-restrictedTransversals": [
       "langlands",
-      7
+      6
     ],
     "X-faceAttainment": [
       "langlands",
-      7
+      6
     ],
     "X-faceProjection": [
       "langlands",
-      8
+      7
     ],
     "X-faceReciprocity": [
       "langlands",
-      9
+      7
     ],
     "X-independentExhaustion": [
       "langlands",
-      9
+      7
     ],
     "X-independentClassification": [
       "langlands",
-      10
+      8
     ],
     "X-independentReductive": [
       "langlands",
-      11
+      9
     ],
     "X-geometricClassification": [
       "langlands",
-      11
+      9
     ],
     "X-temperedStandard": [
       "langlands",
-      12
+      10
     ],
     "L-intertwine": [
       "globalization",
@@ -1594,7 +2255,7 @@
     ],
     "L-extremal": [
       "globalization",
-      3
+      4
     ],
     "L-disjoint": [
       "globalization",
@@ -1622,7 +2283,7 @@
     ],
     "H-goodExtension": [
       "globalization",
-      6
+      7
     ],
     "H-goodInduce": [
       "globalization",
@@ -1634,7 +2295,7 @@
     ],
     "H-global": [
       "globalization",
-      7
+      8
     ],
     "H-sobolev": [
       "globalization",
@@ -1642,7 +2303,7 @@
     ],
     "H-strictExact": [
       "globalization",
-      8
+      9
     ],
     "H-centralTwistBridge": [
       "globalization",
@@ -1654,7 +2315,7 @@
     ],
     "H-poissonRealization": [
       "globalization",
-      9
+      10
     ],
     "H-poissonKernel": [
       "globalization",
@@ -1662,7 +2323,7 @@
     ],
     "H-componentGlobal": [
       "globalization",
-      10
+      11
     ],
     "H-unitaryCompletion": [
       "globalization",
@@ -1710,7 +2371,7 @@
     ],
     "P-coefficientNorm": [
       "16-plancherel",
-      3
+      4
     ],
     "P-formalDegree": [
       "16-plancherel",
@@ -1722,7 +2383,7 @@
     ],
     "P-atomDegree": [
       "16-plancherel",
-      4
+      5
     ],
     "P-intertwiners": [
       "16-plancherel",
@@ -1742,7 +2403,7 @@
     ],
     "P-temperedClasses": [
       "16-plancherel",
-      6
+      7
     ],
     "P-muComposite": [
       "16-plancherel",
@@ -1750,7 +2411,7 @@
     ],
     "P-muIsometry": [
       "16-plancherel",
-      7
+      8
     ],
     "P-ellipticCuspLimit": [
       "16-plancherel",
@@ -1758,7 +2419,7 @@
     ],
     "P-discreteTraceTest": [
       "16-plancherel",
-      8
+      9
     ],
     "P-ellipticDegreeRatio": [
       "16-plancherel",
@@ -1766,7 +2427,7 @@
     ],
     "P-ellipticCentralQuotient": [
       "16-plancherel",
-      9
+      10
     ],
     "P-wavePacketConstant": [
       "16-plancherel",
@@ -1774,7 +2435,7 @@
     ],
     "P-cuspSeparation": [
       "16-plancherel",
-      10
+      11
     ],
     "P-pointInversion": [
       "16-plancherel",
@@ -1782,7 +2443,7 @@
     ],
     "P-density": [
       "16-plancherel",
-      11
+      12
     ],
     "P-sphericalCDensity": [
       "16-plancherel",
@@ -1790,15 +2451,15 @@
     ],
     "P-deckFourier": [
       "16-plancherel",
-      12
+      13
     ],
     "P-finiteSectorMeasure": [
       "16-plancherel",
-      12
+      13
     ],
     "P-shiftedComb": [
       "16-plancherel",
-      13
+      14
     ],
     "C-twistedComponent": [
       "component-characters",
@@ -1810,7 +2471,7 @@
     ],
     "C-componentSeparation": [
       "component-characters",
-      2
+      1
     ],
     "C-crossedIndependence": [
       "component-characters",
@@ -1818,7 +2479,7 @@
     ],
     "C-componentSign": [
       "component-characters",
-      3
+      2
     ],
     "C-cliffordTrace": [
       "component-characters",
@@ -1826,7 +2487,7 @@
     ],
     "C-innerComponents": [
       "component-characters",
-      4
+      3
     ],
     "C-realPointsAssembly": [
       "component-characters",
@@ -1834,55 +2495,55 @@
     ],
     "C-realPointsRegularity": [
       "component-characters",
-      5
+      4
     ],
     "C-realPointsTwist": [
       "component-characters",
-      5
+      4
     ],
     "C-realPointsJets": [
       "component-characters",
-      6
+      5
     ],
     "C-cycleTensorTrace": [
       "component-characters",
-      6
+      5
     ],
     "C-cycleSubmersion": [
       "component-characters",
-      7
+      6
     ],
     "C-realReturn": [
       "component-characters",
-      7
+      6
     ],
     "C-permutationCharacter": [
       "component-characters",
-      8
+      6
     ],
     "C-centralLine": [
       "component-characters",
-      8
+      7
     ],
     "C-coverDistribution": [
       "component-characters",
-      9
+      7
     ],
     "C-coverConjugation": [
       "component-characters",
-      9
+      7
     ],
     "C-periodEigen": [
       "component-characters",
-      9
+      8
     ],
     "C-coverCoefficients": [
       "component-characters",
-      10
+      8
     ],
     "C-coverWallTransport": [
       "component-characters",
-      10
+      8
     ],
     "Q-duality": [
       "17-cohomology",
@@ -1902,131 +2563,307 @@
     ],
     "Q-rangeBoundary": [
       "17-cohomology",
-      2
+      3
+    ],
+    "Q-middleComparison": [
+      "17-cohomology",
+      3
+    ],
+    "Q-voganUnitary": [
+      "17-cohomology",
+      3
+    ],
+    "Q-shapovalovPositive": [
+      "17-cohomology",
+      4
     ],
     "Q-weakGood": [
       "17-cohomology",
-      3
+      4
     ],
     "Q-fair": [
       "17-cohomology",
-      3
+      4
     ],
     "Q-eulerDistribution": [
       "17-cohomology",
-      4
+      5
     ],
     "L-goodrange": [
       "17-cohomology",
-      4
+      5
     ],
     "Q-compactCartanWeight": [
       "17-cohomology",
-      5
+      6
     ],
     "Q-su21BottomWeights": [
       "17-cohomology",
-      5
+      6
     ],
     "Q-bottomHeight": [
       "17-cohomology",
-      5
+      7
     ],
     "Q-bottomComponentFailure": [
       "17-cohomology",
-      6
+      7
     ],
     "Q-AqDefinition": [
       "17-cohomology",
-      6
+      7
     ],
     "Q-AqGood": [
       "17-cohomology",
-      6
+      8
     ],
     "Q-AqSpectrum": [
       "17-cohomology",
-      7
+      8
     ],
     "Q-AqRecognition": [
       "17-cohomology",
-      7
+      8
     ],
     "Q-AqFundamental": [
       "17-cohomology",
-      7
+      9
     ],
     "Q-AqCohomology": [
       "17-cohomology",
-      8
+      9
     ],
     "Q-centerReduction": [
       "17-cohomology",
-      8
+      10
     ],
     "Q-reductiveCharacter": [
       "17-cohomology",
-      9
+      10
     ],
     "Q-partitionFunction": [
       "17-cohomology",
-      9
+      11
     ],
     "Q-blattnerPartitions": [
       "17-cohomology",
-      9
+      11
     ],
     "Q-borelDiscreteSeries": [
       "17-cohomology",
-      10
+      11
     ],
     "Q-blattnerSingular": [
       "17-cohomology",
-      10
+      12
     ],
     "Q-mackeyZuckerman": [
       "17-cohomology",
-      11
+      12
     ],
     "Q-componentInduction": [
       "17-cohomology",
-      11
+      13
     ],
     "Q-componentStages": [
       "17-cohomology",
-      12
+      13
     ],
     "Q-componentMultiplicity": [
       "17-cohomology",
-      12
+      14
     ],
     "Q-componentAq": [
       "17-cohomology",
-      13
+      14
     ],
     "Q-parabolicInflation": [
       "17-cohomology",
-      13
+      15
     ],
     "Q-adjointInflation": [
       "17-cohomology",
-      14
+      15
     ],
     "Q-centralDescent": [
       "17-cohomology",
-      14
+      16
     ],
     "J-centralKoszul": [
       "17-cohomology",
-      15
+      16
     ],
     "J-reductiveAq": [
       "17-cohomology",
-      15
+      17
     ],
     "J-inducedComponents": [
       "17-cohomology",
+      17
+    ],
+    "SX-pair": [
+      "symmetric-series",
+      1
+    ],
+    "SX-measure": [
+      "symmetric-series",
+      1
+    ],
+    "SX-discrete": [
+      "symmetric-series",
+      1
+    ],
+    "SX-atoms": [
+      "symmetric-series",
+      2
+    ],
+    "SX-period": [
+      "symmetric-series",
+      2
+    ],
+    "SX-evaluation": [
+      "symmetric-series",
+      2
+    ],
+    "SX-distinction": [
+      "symmetric-series",
+      3
+    ],
+    "SX-ranks": [
+      "symmetric-series",
+      3
+    ],
+    "SX-compact": [
+      "symmetric-series",
+      3
+    ],
+    "SX-elliptic": [
+      "symmetric-series",
+      4
+    ],
+    "SX-rank": [
+      "symmetric-series",
+      4
+    ],
+    "SX-tests": [
+      "symmetric-series",
+      5
+    ],
+    "SX-central": [
+      "symmetric-series",
+      5
+    ],
+    "SX-reductive": [
+      "symmetric-series",
+      5
+    ],
+    "SX-grassmann": [
+      "symmetric-series",
+      6
+    ],
+    "SX-eigenspaces": [
+      "symmetric-series",
+      6
+    ],
+    "SX-finite": [
+      "symmetric-series",
+      7
+    ],
+    "SX-dual": [
+      "symmetric-series",
+      7
+    ],
+    "SX-duality": [
+      "symmetric-series",
+      7
+    ],
+    "SX-boundary": [
+      "symmetric-series",
+      8
+    ],
+    "SX-parameters": [
+      "symmetric-series",
+      8
+    ],
+    "SX-lattice": [
+      "symmetric-series",
+      9
+    ],
+    "SX-ray": [
+      "symmetric-series",
+      9
+    ],
+    "SX-orbitWeights": [
+      "symmetric-series",
+      10
+    ],
+    "SX-levi": [
+      "symmetric-series",
+      10
+    ],
+    "SX-line": [
+      "symmetric-series",
+      11
+    ],
+    "SX-classification": [
+      "symmetric-series",
+      11
+    ],
+    "SX-components": [
+      "symmetric-series",
+      11
+    ],
+    "SX-projective": [
+      "symmetric-series",
+      12
+    ],
+    "SX-cover": [
+      "symmetric-series",
+      12
+    ],
+    "SX-hyperboloid": [
+      "symmetric-series",
+      13
+    ],
+    "SX-radial": [
+      "symmetric-series",
+      13
+    ],
+    "SX-ladders": [
+      "symmetric-series",
+      14
+    ],
+    "SX-noZero": [
+      "symmetric-series",
+      14
+    ],
+    "SX-hyperboloidSpectrum": [
+      "symmetric-series",
+      15
+    ],
+    "SX-inducing": [
+      "symmetric-series",
+      15
+    ],
+    "SX-plancherel": [
+      "symmetric-series",
+      15
+    ],
+    "SX-twisted": [
+      "symmetric-series",
       16
+    ],
+    "SX-bernstein": [
+      "symmetric-series",
+      16
+    ],
+    "SX-dkks": [
+      "symmetric-series",
+      17
+    ],
+    "SX-sphericalLattice": [
+      "symmetric-series",
+      17
     ],
     "V-exactGroup": [
       "11-vogan",
@@ -2054,7 +2891,7 @@
     ],
     "V-quotientDiamond": [
       "11-vogan",
-      3
+      2
     ],
     "V-removeSimple": [
       "11-vogan",
@@ -2062,615 +2899,695 @@
     ],
     "V-intrinsicFactors": [
       "11-vogan",
-      4
+      3
     ],
     "V-simpleCoordinates": [
       "11-vogan",
-      4
+      3
     ],
     "V-standardDrop": [
       "11-vogan",
-      5
+      4
     ],
     "V-heightRecursion": [
       "11-vogan",
-      5
+      4
     ],
     "V-blockSupport": [
       "11-vogan",
-      6
+      5
     ],
     "V-incidenceBridge": [
       "11-vogan",
-      6
+      5
     ],
     "V-translate": [
       "11-vogan",
-      6
+      5
     ],
     "V-familyDatum": [
       "11-vogan",
-      7
+      6
     ],
     "V-family": [
       "11-vogan",
-      7
+      6
     ],
     "V-familyAction": [
       "11-vogan",
-      8
+      6
     ],
     "V-familyProjection": [
       "11-vogan",
-      8
+      7
     ],
     "V-familyOrbitGroups": [
       "11-vogan",
-      9
+      7
     ],
     "V-familyVirtual": [
       "11-vogan",
-      9
+      7
     ],
     "V-familySeparation": [
       "11-vogan",
-      10
+      8
     ],
     "V-familyTransfer": [
       "11-vogan",
-      10
+      8
     ],
     "V-transferKernel": [
       "11-vogan",
-      11
+      9
     ],
     "V-familyKernel": [
       "11-vogan",
-      11
+      9
     ],
     "V-enhancedFlag": [
       "11-vogan",
-      12
+      9
     ],
     "V-enhancedTransport": [
       "11-vogan",
-      12
+      10
     ],
     "V-verticalPeriods": [
       "11-vogan",
-      13
+      10
     ],
     "V-logDescent": [
       "11-vogan",
-      13
+      11
     ],
     "V-returnFiber": [
       "11-vogan",
-      14
+      11
     ],
     "V-enhancedSeed": [
       "11-vogan",
-      14
+      12
     ],
     "V-motionPath": [
       "11-vogan",
-      15
+      12
     ],
     "V-homogeneousRecognition": [
       "11-vogan",
-      15
+      13
     ],
     "V-liftComponents": [
       "11-vogan",
-      16
+      13
     ],
     "V-isotropyScalar": [
       "11-vogan",
-      17
+      14
     ],
     "V-returnCocycle": [
       "11-vogan",
-      17
+      14
     ],
     "V-associatedSystem": [
       "11-vogan",
-      18
+      14
     ],
     "V-stabilizerImage": [
       "11-vogan",
-      18
+      15
     ],
     "V-seedRecognition": [
       "11-vogan",
-      19
+      15
     ],
     "V-seedClasses": [
       "11-vogan",
-      20
+      16
     ],
     "V-stableTorus": [
       "11-vogan",
-      20
+      16
     ],
     "V-actualStabilizer": [
       "11-vogan",
-      21
+      17
     ],
     "V-coverOrbitGroup": [
       "11-vogan",
-      21
+      17
     ],
     "V-fixedTorus": [
       "11-vogan",
-      22
+      18
     ],
     "V-verticalAlgebraic": [
       "11-vogan",
-      23
+      18
     ],
     "V-regularCoefficient": [
       "11-vogan",
-      23
+      19
     ],
     "V-coefficientImage": [
       "11-vogan",
-      24
+      19
     ],
     "V-coverSector": [
       "11-vogan",
-      25
+      20
     ],
     "V-twistedOrbits": [
       "11-vogan",
-      25
+      20
     ],
     "V-lineTransport": [
       "11-vogan",
-      26
+      21
     ],
     "V-sameLocalSystem": [
       "11-vogan",
-      27
+      22
     ],
     "V-fiberCorrection": [
       "11-vogan",
-      28
+      22
     ],
     "V-imageClass": [
       "11-vogan",
-      28
+      23
     ],
     "V-eulerTelescope": [
       "11-vogan",
-      29
+      23
     ],
     "V-primaryClasses": [
       "11-vogan",
-      29
+      23
     ],
     "V-exactLength": [
       "11-vogan",
-      30
+      24
     ],
     "V-flagEuler": [
       "11-vogan",
-      30
+      24
     ],
     "V-weightFiltration": [
       "11-vogan",
-      31
+      25
     ],
     "V-familyGeometry": [
       "11-vogan",
-      32
+      25
     ],
     "V-simpleTraceTest": [
       "11-vogan",
-      33
+      26
     ],
     "V-familyCharacters": [
       "11-vogan",
-      33
+      27
     ],
     "V-familyWall": [
       "11-vogan",
-      34
+      27
     ],
     "V-familyColumns": [
       "11-vogan",
-      34
+      28
     ],
     "V-vanishingLabels": [
       "11-vogan",
-      35
+      28
     ],
     "V-familyCoinvariants": [
       "11-vogan",
-      35
+      28
     ],
     "V-dominantWeights": [
       "11-vogan",
-      36
+      29
     ],
     "V-translationComparison": [
       "11-vogan",
-      37
+      29
     ],
     "V-basalReflection": [
       "11-vogan",
-      37
+      30
     ],
     "V-cartanFamily": [
       "11-vogan",
-      38
+      30
     ],
     "V-cartanSeed": [
       "11-vogan",
-      38
+      31
     ],
     "V-oppositeMarking": [
       "11-vogan",
-      39
+      31
     ],
     "V-normalShift": [
       "11-vogan",
-      39
+      31
     ],
     "V-cartanDescent": [
       "11-vogan",
-      40
+      32
     ],
     "V-coverSplit": [
       "11-vogan",
-      40
+      32
     ],
     "V-coverCartanSeed": [
       "11-vogan",
-      41
+      33
     ],
     "V-polarRealPoints": [
       "11-vogan",
-      42
+      33
     ],
     "V-realStableTorus": [
       "11-vogan",
-      43
+      34
     ],
     "V-markedConjugacy": [
       "11-vogan",
-      43
+      35
     ],
     "V-markedOrbits": [
       "11-vogan",
-      44
+      35
     ],
     "V-realCartanParts": [
       "11-vogan",
-      44
+      35
     ],
     "V-imaginaryConvention": [
       "11-vogan",
-      45
+      36
     ],
     "V-globalSeeds": [
       "11-vogan",
-      46
+      36
     ],
     "V-compactReduction": [
       "11-vogan",
-      46
+      37
     ],
     "V-centralAdjunction": [
       "11-vogan",
-      47
+      38
     ],
     "V-reductivePoint": [
       "11-vogan",
-      48
+      38
     ],
     "V-compactDeterminant": [
       "11-vogan",
-      49
+      39
     ],
     "V-kvBorel": [
       "11-vogan",
-      49
+      39
     ],
     "V-relatedBorels": [
       "11-vogan",
-      49
+      39
     ],
     "V-orbitBorel": [
       "11-vogan",
-      50
+      40
     ],
     "V-generalPoint": [
       "11-vogan",
-      50
+      40
     ],
     "V-polarizationChoice": [
       "11-vogan",
-      51
+      41
     ],
     "V-kvTransfer": [
       "11-vogan",
-      52
+      41
     ],
     "V-voganInput": [
       "11-vogan",
-      52
+      42
     ],
     "V-principalStages": [
       "11-vogan",
-      53
+      42
     ],
     "V-voganStandard": [
       "11-vogan",
-      54
+      43
     ],
     "V-classSimple": [
       "11-vogan",
-      55
+      44
     ],
     "V-intrinsicSystem": [
       "11-vogan",
-      55
+      44
     ],
     "V-bmszBases": [
       "11-vogan",
-      56
+      45
     ],
     "V-familyMatch": [
       "11-vogan",
-      56
+      45
     ],
     "V-bmszGeometric": [
       "11-vogan",
-      57
+      46
     ],
     "V-bmszCharacters": [
       "11-vogan",
-      58
+      46
     ],
     "V-familyRestriction": [
       "11-vogan",
-      58
+      47
     ],
     "V-familyCross": [
       "11-vogan",
-      59
+      47
     ],
     "V-familyInduction": [
       "11-vogan",
-      59
+      47
     ],
     "V-familySupport": [
       "11-vogan",
-      60
+      48
     ],
     "V-familyDoubleCosets": [
       "11-vogan",
-      60
+      48
     ],
     "V-coherent": [
       "11-vogan",
-      61
+      48
     ],
     "V-icDegrees": [
       "11-vogan",
-      61
+      49
     ],
     "V-stalkBound": [
       "11-vogan",
-      61
+      49
     ],
     "V-stalkEven": [
       "11-vogan",
-      62
+      49
     ],
     "V-rankOneSystems": [
       "11-vogan",
-      62
+      50
     ],
     "V-rankOneColumns": [
       "11-vogan",
-      63
+      50
     ],
     "V-ic": [
       "11-vogan",
-      63
+      51
     ],
     "V-borelMultiplicity": [
       "11-vogan",
-      64
+      51
     ],
     "V-wallAdjunction": [
       "11-vogan",
-      64
+      52
     ],
     "V-wallComplex": [
       "11-vogan",
-      65
+      52
     ],
     "V-wallInput": [
       "11-vogan",
-      65
+      52
     ],
     "V-headSocle": [
       "11-vogan",
-      65
+      52
     ],
     "V-wallExt": [
       "11-vogan",
-      66
+      53
     ],
     "V-wallReflection": [
       "11-vogan",
-      66
+      53
     ],
     "V-wallSquare": [
       "11-vogan",
-      67
+      54
     ],
     "V-extParity": [
       "11-vogan",
-      67
+      54
     ],
     "V-eulerLevi": [
       "11-vogan",
-      68
+      54
     ],
     "V-geometricModule": [
       "11-vogan",
-      68
+      55
     ],
     "V-splittingTest": [
       "11-vogan",
-      68
+      55
     ],
     "V-leviCohomology": [
       "11-vogan",
-      69
+      55
     ],
     "V-wallTransport": [
       "11-vogan",
-      69
+      56
     ],
     "V-wallSemisimplicity": [
       "11-vogan",
-      70
+      56
     ],
     "V-nestedHomology": [
       "11-vogan",
-      70
+      57
     ],
     "V-parabolicDualDegree": [
       "11-vogan",
-      71
+      57
     ],
     "V-twoColumnHomology": [
       "11-vogan",
-      71
+      57
     ],
     "V-rankOneLeviParity": [
       "11-vogan",
-      71
+      58
     ],
     "V-suThreeBorelTest": [
       "11-vogan",
-      72
+      58
     ],
     "V-antidominantKostant": [
       "11-vogan",
-      72
+      59
     ],
     "V-antidominantEdge": [
       "11-vogan",
-      72
+      59
     ],
     "V-antidominantLeviKlv": [
       "11-vogan",
-      73
+      59
     ],
     "V-suFourLeviTest": [
       "11-vogan",
-      73
+      60
     ],
     "V-weakRealForm": [
       "11-vogan",
-      74
+      60
     ],
     "V-dualParameters": [
       "11-vogan",
-      74
+      61
+    ],
+    "V-integralLength": [
+      "11-vogan",
+      61
+    ],
+    "V-lengthShift": [
+      "11-vogan",
+      61
+    ],
+    "V-realParityDatum": [
+      "11-vogan",
+      61
+    ],
+    "V-cogradingSign": [
+      "11-vogan",
+      62
+    ],
+    "V-regularCross": [
+      "11-vogan",
+      62
+    ],
+    "V-cayleyCircle": [
+      "11-vogan",
+      62
+    ],
+    "V-cayleyExtension": [
+      "11-vogan",
+      63
+    ],
+    "V-crossCayleyTypes": [
+      "11-vogan",
+      63
+    ],
+    "V-heckeColumns": [
+      "11-vogan",
+      64
+    ],
+    "V-quadratic": [
+      "11-vogan",
+      64
+    ],
+    "V-integralProxy": [
+      "11-vogan",
+      65
+    ],
+    "V-bruhatSupport": [
+      "11-vogan",
+      65
+    ],
+    "V-supportOrders": [
+      "11-vogan",
+      65
+    ],
+    "V-dualityExpansion": [
+      "11-vogan",
+      65
+    ],
+    "V-strictBar": [
+      "11-vogan",
+      66
+    ],
+    "V-barComputation": [
+      "11-vogan",
+      66
     ],
     "V-barUniqueness": [
       "11-vogan",
-      74
+      67
     ],
     "V-singleCorrection": [
       "11-vogan",
-      75
+      67
     ],
     "V-triangularCorrection": [
       "11-vogan",
-      75
+      67
     ],
     "V-canonicalPolynomial": [
       "11-vogan",
-      76
+      68
     ],
     "V-dualGenerator": [
       "11-vogan",
-      76
+      68
     ],
     "V-parity": [
       "11-vogan",
-      77
+      68
     ],
     "V-inverse": [
       "11-vogan",
-      77
+      69
     ],
     "V-borelTopDegree": [
       "11-vogan",
-      78
+      69
     ],
     "V-rationalSpan": [
       "11-vogan",
-      78
+      69
+    ],
+    "V-secondSupport": [
+      "11-vogan",
+      70
+    ],
+    "V-proxyPositivity": [
+      "11-vogan",
+      70
+    ],
+    "V-dualBar": [
+      "11-vogan",
+      70
+    ],
+    "V-dualEigenbasis": [
+      "11-vogan",
+      71
     ],
     "V-dualHecke": [
       "11-vogan",
-      79
+      71
     ],
     "V-oneSidedDuality": [
       "11-vogan",
-      79
+      71
     ],
     "V-dual": [
       "11-vogan",
-      79
+      72
     ],
     "V-dualClass": [
       "11-vogan",
-      80
+      72
     ],
     "V-coherentDualPairing": [
       "11-vogan",
-      80
+      73
     ],
     "V-cellOpposition": [
       "11-vogan",
-      81
+      73
     ],
     "V-projectedCharacter": [
       "11-vogan",
-      81
+      74
     ],
     "V-adjointCoherence": [
       "11-vogan",
-      82
+      74
     ],
     "V-symmetricContinuation": [
       "11-vogan",
-      82
+      74
     ],
     "V-latticeAction": [
       "11-vogan",
-      83
+      75
     ],
     "V-generalizedInertia": [
       "11-vogan",
-      83
+      75
     ],
     "V-orbitTranslation": [
       "11-vogan",
-      84
+      76
     ],
     "V-componentBlocks": [
       "11-vogan",
-      84
+      76
     ],
     "B-real": [
       "12-abv",
@@ -2690,7 +3607,7 @@
     ],
     "B-extensionLaw": [
       "12-abv",
-      3
+      2
     ],
     "B-weilPresentation": [
       "12-abv",
@@ -2698,11 +3615,11 @@
     ],
     "B-extended": [
       "12-abv",
-      4
+      3
     ],
     "B-disjoint": [
       "12-abv",
-      4
+      3
     ],
     "B-weilPair": [
       "12-abv",
@@ -2710,51 +3627,67 @@
     ],
     "B-orbit": [
       "12-abv",
-      5
+      4
     ],
     "B-flatProof": [
       "12-abv",
-      5
+      4
     ],
     "B-unipotentFibre": [
       "12-abv",
-      6
+      5
     ],
     "B-complete": [
       "12-abv",
-      6
+      5
     ],
     "B-enhancementTransport": [
       "12-abv",
-      7
+      5
     ],
     "B-perverse": [
       "12-abv",
-      7
+      6
     ],
     "B-torus": [
       "12-abv",
-      8
+      6
     ],
     "B-projective": [
       "12-abv",
-      8
+      7
     ],
     "B-limitTests": [
       "12-abv",
-      8
+      7
     ],
     "B-parityShift": [
       "12-abv",
-      9
+      7
     ],
     "B-limitReduction": [
       "12-abv",
-      9
+      7
     ],
     "B-splitTermination": [
       "12-abv",
-      10
+      8
+    ],
+    "B-dualFinality": [
+      "12-abv",
+      8
+    ],
+    "B-maxSplitComponents": [
+      "12-abv",
+      8
+    ],
+    "B-torusComponentQuotient": [
+      "12-abv",
+      9
+    ],
+    "B-lineEnhancements": [
+      "12-abv",
+      9
     ],
     "B-cartan": [
       "12-abv",
@@ -2762,7 +3695,7 @@
     ],
     "B-based": [
       "12-abv",
-      11
+      10
     ],
     "B-classify": [
       "12-abv",
@@ -2770,9 +3703,21 @@
     ],
     "B-regularTranslation": [
       "12-abv",
-      12
+      11
     ],
     "B-geometricPolynomial": [
+      "12-abv",
+      11
+    ],
+    "B-lengthData": [
+      "12-abv",
+      12
+    ],
+    "B-rootCodimension": [
+      "12-abv",
+      12
+    ],
+    "B-standardProbe": [
       "12-abv",
       12
     ],
@@ -2780,153 +3725,221 @@
       "12-abv",
       13
     ],
-    "B-mixedInverse": [
+    "B-rationalTorsor": [
       "12-abv",
       13
     ],
-    "B-pair": [
+    "B-eulerReduction": [
       "12-abv",
       14
     ],
-    "B-matrices": [
+    "B-flagCoefficient": [
       "12-abv",
       14
     ],
-    "B-stalkRecovery": [
+    "B-denominatorChange": [
+      "12-abv",
+      14
+    ],
+    "B-enhancedFlagTest": [
       "12-abv",
       15
     ],
-    "B-characterRecovery": [
+    "B-enhancedFlagHomology": [
       "12-abv",
       15
     ],
-    "B-classRecovery": [
-      "12-abv",
-      15
-    ],
-    "B-characterLattice": [
+    "B-solutionStandard": [
       "12-abv",
       16
     ],
-    "B-stable": [
+    "B-rowCorrection": [
+      "12-abv",
+      16
+    ],
+    "B-stalkInterval": [
+      "12-abv",
+      16
+    ],
+    "B-simpleFlagFingerprint": [
       "12-abv",
       17
+    ],
+    "B-splitTorusFlagTest": [
+      "12-abv",
+      17
+    ],
+    "B-mixedPairing": [
+      "12-abv",
+      17
+    ],
+    "B-mixedAdjoint": [
+      "12-abv",
+      18
+    ],
+    "B-generatorWeight": [
+      "12-abv",
+      18
+    ],
+    "B-columnWeight": [
+      "12-abv",
+      19
+    ],
+    "B-weightedOrthogonality": [
+      "12-abv",
+      19
+    ],
+    "B-ordinaryPolynomial": [
+      "12-abv",
+      19
+    ],
+    "B-mixedInverse": [
+      "12-abv",
+      20
+    ],
+    "B-pair": [
+      "12-abv",
+      20
+    ],
+    "B-matrices": [
+      "12-abv",
+      20
+    ],
+    "B-stalkRecovery": [
+      "12-abv",
+      21
+    ],
+    "B-characterRecovery": [
+      "12-abv",
+      21
+    ],
+    "B-classRecovery": [
+      "12-abv",
+      22
+    ],
+    "B-characterLattice": [
+      "12-abv",
+      22
+    ],
+    "B-stable": [
+      "12-abv",
+      23
     ],
     "B-kashiwara": [
       "12-abv",
-      17
+      23
     ],
     "B-stableRows": [
       "12-abv",
-      18
+      24
     ],
     "B-micro": [
       "12-abv",
-      18
+      24
     ],
     "B-richardson": [
       "12-abv",
-      19
+      24
     ],
     "B-arthur": [
       "12-abv",
-      19
+      25
     ],
     "B-fixedStrata": [
       "12-abv",
-      20
+      25
     ],
     "B-morse": [
       "12-abv",
-      20
+      25
     ],
     "B-fixed": [
       "12-abv",
-      21
+      26
     ],
     "B-unipotent": [
       "12-abv",
-      21
+      26
     ],
     "B-unipotentClasses": [
       "12-abv",
-      21
+      26
     ],
     "B-unipotentCycle": [
       "12-abv",
-      22
+      27
     ],
     "B-maxPrimitive": [
       "12-abv",
-      22
+      27
     ],
     "B-trivialStrongForm": [
       "12-abv",
-      22
+      28
     ],
     "B-stalkParity": [
       "12-abv",
-      23
+      28
     ],
     "B-bottomConstant": [
       "12-abv",
-      23
+      29
     ],
     "B-signBoundary": [
       "12-abv",
-      24
+      29
     ],
     "B-arthurDense": [
       "12-abv",
-      24
+      29
     ],
     "B-closure": [
       "12-abv",
-      24
+      30
     ],
     "B-morseExact": [
       "12-abv",
-      25
+      30
     ],
     "B-arthurStablePacket": [
       "12-abv",
-      25
+      31
     ],
     "B-transferDatum": [
       "12-abv",
-      26
+      31
     ],
     "B-transferStandard": [
       "12-abv",
-      26
+      31
     ],
     "B-transferFixedLocus": [
       "12-abv",
-      26
+      32
     ],
     "B-transferMic": [
       "12-abv",
-      27
+      32
     ],
     "B-transferArthur": [
       "12-abv",
-      27
+      33
     ],
     "B-adjointAOneMatrix": [
       "12-abv",
-      28
+      33
     ],
     "B-adjointAOneMicro": [
       "12-abv",
-      28
+      34
     ],
     "B-fixedSquareFibre": [
       "12-abv",
-      29
+      34
     ],
     "B-slTwoStrongFibre": [
       "12-abv",
-      29
+      35
     ],
     "C-distributionStar": [
       "unitarity",
@@ -2950,7 +3963,7 @@
     ],
     "C-positiveSemisimple": [
       "unitarity",
-      3
+      2
     ],
     "C-signatureRecovery": [
       "unitarity",
@@ -2958,19 +3971,19 @@
     ],
     "C-connectedPositiveTest": [
       "unitarity",
-      4
+      3
     ],
     "C-eigenCharacterImage": [
       "unitarity",
-      4
+      3
     ],
     "U-diracPair": [
       "unitarity",
-      5
+      4
     ],
     "U-diracSquare": [
       "unitarity",
-      5
+      4
     ],
     "U-diracBound": [
       "unitarity",
@@ -2986,7 +3999,7 @@
     ],
     "AT-torus": [
       "character-formulas",
-      2
+      1
     ],
     "AT-parameterLevels": [
       "character-formulas",
@@ -2998,7 +4011,7 @@
     ],
     "C-borelSplit": [
       "character-formulas",
-      3
+      2
     ],
     "C-borelEuler": [
       "character-formulas",
@@ -3006,7 +4019,7 @@
     ],
     "C-absoluteNumerator": [
       "character-formulas",
-      4
+      3
     ],
     "C-borelCenter": [
       "character-formulas",
@@ -3014,7 +4027,7 @@
     ],
     "C-reductiveBorel": [
       "character-formulas",
-      5
+      4
     ],
     "C-borelDictionary": [
       "character-formulas",
@@ -3022,63 +4035,63 @@
     ],
     "C-realPointsIntegral": [
       "character-formulas",
-      6
+      5
     ],
     "C-integralCoordinates": [
       "character-formulas",
-      6
+      5
     ],
     "C-compactInflation": [
       "character-formulas",
-      7
+      6
     ],
     "C-openIntegral": [
       "character-formulas",
-      8
+      6
     ],
     "C-orientedColumn": [
       "character-formulas",
-      8
+      7
     ],
     "C-chamberChange": [
       "character-formulas",
-      8
+      7
     ],
     "C-columnDuality": [
       "character-formulas",
-      9
+      7
     ],
     "V-borelTensor": [
       "character-formulas",
-      10
+      8
     ],
     "V-integralProjection": [
       "character-formulas",
-      10
+      8
     ],
     "V-integralWall": [
       "character-formulas",
-      11
+      9
     ],
     "V-openProjection": [
       "character-formulas",
-      11
+      9
     ],
     "C-fiberCharacter": [
       "character-formulas",
-      12
+      10
     ],
     "C-fiberLayers": [
       "character-formulas",
-      12
+      10
     ],
     "C-singularFiberCharacter": [
       "character-formulas",
-      13
+      10
     ],
     "C-fiberJetBounds": [
       "character-formulas",
-      13
+      11
     ],
     "AT-rootdata": [
       "14-atlas",
@@ -3116,189 +4129,433 @@
       "14-atlas",
       4
     ],
-    "AT-continuousLocus": [
+    "AT-cartanDictionary": [
       "14-atlas",
       4
+    ],
+    "AT-realOrdering": [
+      "14-atlas",
+      4
+    ],
+    "AT-componentDeterminant": [
+      "14-atlas",
+      5
+    ],
+    "AT-parityDictionary": [
+      "14-atlas",
+      5
+    ],
+    "AT-finalDictionary": [
+      "14-atlas",
+      6
+    ],
+    "AT-commonFlagLine": [
+      "14-atlas",
+      6
+    ],
+    "AT-continuousLocus": [
+      "14-atlas",
+      6
     ],
     "AT-standard": [
       "14-atlas",
-      4
+      7
     ],
     "AT-twoInductions": [
       "14-atlas",
-      5
+      7
     ],
     "AT-vzLowest": [
       "14-atlas",
-      5
+      8
     ],
-    "AT-diagonalOne": [
-      "14-atlas",
-      6
-    ],
-    "AT-standardBasis": [
-      "14-atlas",
-      6
-    ],
-    "AT-characterCoordinates": [
-      "14-atlas",
-      6
-    ],
-    "AT-openParameters": [
-      "14-atlas",
-      7
-    ],
-    "AT-openClassification": [
-      "14-atlas",
-      7
-    ],
-    "AT-integralTransition": [
+    "AT-sharedStandards": [
       "14-atlas",
       8
     ],
-    "AT-realExponentParity": [
+    "AT-finalLowest": [
+      "14-atlas",
+      8
+    ],
+    "AT-zeroEndpoint": [
       "14-atlas",
       9
     ],
-    "AT-imaginaryStandard": [
+    "AT-diagonalOne": [
       "14-atlas",
       9
     ],
-    "AT-strictDatum": [
+    "AT-standardBasis": [
+      "14-atlas",
+      9
+    ],
+    "AT-characterCoordinates": [
       "14-atlas",
       10
     ],
-    "AT-signature": [
+    "AT-openParameters": [
+      "14-atlas",
+      10
+    ],
+    "AT-openClassification": [
       "14-atlas",
       11
+    ],
+    "AT-integralTransition": [
+      "14-atlas",
+      11
+    ],
+    "AT-retainedParity": [
+      "14-atlas",
+      12
+    ],
+    "AT-realExponentParity": [
+      "14-atlas",
+      12
+    ],
+    "AT-imaginaryStandard": [
+      "14-atlas",
+      12
+    ],
+    "AT-strictDatum": [
+      "14-atlas",
+      13
+    ],
+    "AT-realDual": [
+      "14-atlas",
+      13
+    ],
+    "AT-dualForms": [
+      "14-atlas",
+      14
+    ],
+    "AT-orthogonalCut": [
+      "14-atlas",
+      14
+    ],
+    "AT-signature": [
+      "14-atlas",
+      15
+    ],
+    "AT-definite": [
+      "14-atlas",
+      15
+    ],
+    "AT-hermitianGroup": [
+      "14-atlas",
+      15
+    ],
+    "AT-formDescent": [
+      "14-atlas",
+      16
+    ],
+    "AT-reductionChoices": [
+      "14-atlas",
+      16
+    ],
+    "AT-hermitianBasis": [
+      "14-atlas",
+      17
     ],
     "AT-hermitian": [
       "14-atlas",
-      11
+      17
+    ],
+    "AT-bottomSignature": [
+      "14-atlas",
+      18
+    ],
+    "AT-fineSigns": [
+      "14-atlas",
+      18
+    ],
+    "AT-compactBase": [
+      "14-atlas",
+      18
+    ],
+    "AT-compactBasis": [
+      "14-atlas",
+      19
     ],
     "AT-imaginaryLevi": [
       "14-atlas",
-      11
+      19
+    ],
+    "AT-pinnedCartan": [
+      "14-atlas",
+      20
+    ],
+    "AT-compactImplementer": [
+      "14-atlas",
+      20
+    ],
+    "AT-changeForm": [
+      "14-atlas",
+      20
+    ],
+    "AT-standardRigidity": [
+      "14-atlas",
+      21
     ],
     "AT-extended": [
       "14-atlas",
-      12
+      21
     ],
-    "AT-jantzen": [
-      "14-atlas",
-      12
-    ],
-    "AT-elementaryDivisors": [
-      "14-atlas",
-      12
-    ],
-    "AT-filtrationBound": [
-      "14-atlas",
-      13
-    ],
-    "AT-crossSignature": [
-      "14-atlas",
-      13
-    ],
-    "AT-translation": [
-      "14-atlas",
-      14
-    ],
-    "AT-klRegular": [
-      "14-atlas",
-      14
-    ],
-    "AT-klSingular": [
-      "14-atlas",
-      15
-    ],
-    "AT-dualStalk": [
-      "14-atlas",
-      15
-    ],
-    "AT-involutionTrace": [
-      "14-atlas",
-      16
-    ],
-    "AT-twisted": [
-      "14-atlas",
-      16
-    ],
-    "AT-signed": [
-      "14-atlas",
-      16
-    ],
-    "AT-deform": [
-      "14-atlas",
-      17
-    ],
-    "AT-finiteUnitaryTest": [
-      "14-atlas",
-      17
-    ],
-    "AT-complexRankOne": [
-      "14-atlas",
-      18
-    ],
-    "AT-commonPurity": [
-      "14-atlas",
-      18
-    ],
-    "AT-parameterKeys": [
-      "14-atlas",
-      19
-    ],
-    "AT-fixedHalving": [
-      "14-atlas",
-      19
-    ],
-    "AT-oddColumn": [
-      "14-atlas",
-      20
-    ],
-    "AT-firstWallReplay": [
-      "14-atlas",
-      20
-    ],
-    "AT-rayFractions": [
+    "AT-extendedForms": [
       "14-atlas",
       21
     ],
-    "AT-deformSpecialisations": [
-      "14-atlas",
-      21
-    ],
-    "AT-zeroOverload": [
+    "AT-typeTest": [
       "14-atlas",
       22
     ],
-    "AT-twistedPrimitive": [
+    "AT-extendedTorus": [
       "14-atlas",
       22
     ],
-    "AT-twistedCondense": [
+    "AT-foldedWeyl": [
+      "14-atlas",
+      22
+    ],
+    "AT-minimalMinus": [
       "14-atlas",
       23
     ],
-    "AT-swappedRankOne": [
+    "AT-extendedLabel": [
       "14-atlas",
       23
     ],
-    "AT-defaultSwapEdge": [
+    "AT-torusExtensions": [
       "14-atlas",
       24
     ],
-    "AT-rankOneAlcoveKey": [
+    "AT-unshiftedFailure": [
       "14-atlas",
       24
     ],
-    "AT-hermitianFacets": [
+    "AT-singularRootSets": [
       "14-atlas",
       25
     ],
-    "AT-correct": [
+    "AT-foldedLifts": [
+      "14-atlas",
+      25
+    ],
+    "AT-transportCharacter": [
+      "14-atlas",
+      25
+    ],
+    "AT-transportCoroot": [
       "14-atlas",
       26
+    ],
+    "AT-transportKernel": [
+      "14-atlas",
+      26
+    ],
+    "AT-extendingChamber": [
+      "14-atlas",
+      27
+    ],
+    "AT-extensionTransport": [
+      "14-atlas",
+      27
+    ],
+    "AT-twoChambers": [
+      "14-atlas",
+      28
+    ],
+    "AT-longTwist": [
+      "14-atlas",
+      28
+    ],
+    "AT-jantzen": [
+      "14-atlas",
+      29
+    ],
+    "AT-elementaryDivisors": [
+      "14-atlas",
+      29
+    ],
+    "AT-filtrationBound": [
+      "14-atlas",
+      29
+    ],
+    "AT-crossSignature": [
+      "14-atlas",
+      30
+    ],
+    "AT-coherentTau": [
+      "14-atlas",
+      30
+    ],
+    "AT-wallEmbedding": [
+      "14-atlas",
+      31
+    ],
+    "AT-commonTranslation": [
+      "14-atlas",
+      31
+    ],
+    "AT-translation": [
+      "14-atlas",
+      32
+    ],
+    "AT-maximalProbe": [
+      "14-atlas",
+      32
+    ],
+    "AT-splitProbe": [
+      "14-atlas",
+      33
+    ],
+    "AT-splitEdge": [
+      "14-atlas",
+      33
+    ],
+    "AT-normalizedCohomology": [
+      "14-atlas",
+      34
+    ],
+    "AT-adaptedOrdering": [
+      "14-atlas",
+      34
+    ],
+    "AT-adaptedProbe": [
+      "14-atlas",
+      34
+    ],
+    "AT-probeBoundary": [
+      "14-atlas",
+      35
+    ],
+    "AT-rankLength": [
+      "14-atlas",
+      35
+    ],
+    "AT-orthogonalRank": [
+      "14-atlas",
+      35
+    ],
+    "AT-lengthDictionary": [
+      "14-atlas",
+      36
+    ],
+    "AT-klRegular": [
+      "14-atlas",
+      36
+    ],
+    "AT-klSingular": [
+      "14-atlas",
+      37
+    ],
+    "AT-survivorInverse": [
+      "14-atlas",
+      37
+    ],
+    "AT-cayleyRows": [
+      "14-atlas",
+      37
+    ],
+    "AT-dualStalk": [
+      "14-atlas",
+      38
+    ],
+    "AT-involutionTrace": [
+      "14-atlas",
+      38
+    ],
+    "AT-twisted": [
+      "14-atlas",
+      39
+    ],
+    "AT-orientation": [
+      "14-atlas",
+      39
+    ],
+    "AT-orientationLift": [
+      "14-atlas",
+      39
+    ],
+    "AT-signed": [
+      "14-atlas",
+      39
+    ],
+    "AT-stalkCoefficient": [
+      "14-atlas",
+      40
+    ],
+    "AT-deform": [
+      "14-atlas",
+      40
+    ],
+    "AT-finiteUnitaryTest": [
+      "14-atlas",
+      41
+    ],
+    "AT-complexRankOne": [
+      "14-atlas",
+      41
+    ],
+    "AT-commonPurity": [
+      "14-atlas",
+      42
+    ],
+    "AT-parameterKeys": [
+      "14-atlas",
+      42
+    ],
+    "AT-fixedHalving": [
+      "14-atlas",
+      43
+    ],
+    "AT-oddColumn": [
+      "14-atlas",
+      43
+    ],
+    "AT-firstWallReplay": [
+      "14-atlas",
+      44
+    ],
+    "AT-rayFractions": [
+      "14-atlas",
+      44
+    ],
+    "AT-deformSpecialisations": [
+      "14-atlas",
+      45
+    ],
+    "AT-zeroOverload": [
+      "14-atlas",
+      46
+    ],
+    "AT-twistedPrimitive": [
+      "14-atlas",
+      46
+    ],
+    "AT-twistedCondense": [
+      "14-atlas",
+      47
+    ],
+    "AT-swappedRankOne": [
+      "14-atlas",
+      47
+    ],
+    "AT-defaultSwapEdge": [
+      "14-atlas",
+      48
+    ],
+    "AT-rankOneAlcoveKey": [
+      "14-atlas",
+      48
+    ],
+    "AT-hermitianFacets": [
+      "14-atlas",
+      49
+    ],
+    "AT-correct": [
+      "14-atlas",
+      49
     ],
     "HD-coverpair": [
       "15-hodge",
@@ -3308,289 +4565,361 @@
       "15-hodge",
       1
     ],
-    "HD-character": [
+    "HD-torsor": [
       "15-hodge",
       1
     ],
-    "HD-oneSidedWall": [
+    "HD-weightDictionary": [
       "15-hodge",
       2
+    ],
+    "HD-standardLift": [
+      "15-hodge",
+      2
+    ],
+    "HD-character": [
+      "15-hodge",
+      3
+    ],
+    "HD-oneSidedWall": [
+      "15-hodge",
+      3
     ],
     "HD-vanish": [
       "15-hodge",
-      2
+      3
     ],
     "HD-gradedSections": [
       "15-hodge",
-      2
+      4
     ],
     "HD-dominantSections": [
       "15-hodge",
-      3
+      4
     ],
     "HD-goodCounterexample": [
       "15-hodge",
-      3
+      4
     ],
     "HD-generate": [
       "15-hodge",
-      4
+      5
     ],
     "HD-polar": [
       "15-hodge",
-      4
+      5
     ],
     "HD-splitFiber": [
       "15-hodge",
-      4
+      5
     ],
     "HD-pbwSymbolTest": [
       "15-hodge",
-      5
+      6
     ],
     "HD-splitGraded": [
       "15-hodge",
-      5
+      6
     ],
     "HD-temperedGeneration": [
       "15-hodge",
-      6
+      7
     ],
     "HD-unitary": [
       "15-hodge",
-      6
+      7
     ],
     "HD-jantzen": [
       "15-hodge",
-      7
+      8
     ],
     "HD-relevance": [
       "15-hodge",
-      7
+      8
     ],
     "HD-lowest": [
       "15-hodge",
-      7
+      8
     ],
     "HD-signNormalization": [
       "15-hodge",
-      8
+      9
     ],
     "HD-flagBases": [
       "15-hodge",
-      8
+      9
     ],
     "HD-orientationShift": [
       "15-hodge",
       9
     ],
+    "HD-markedLift": [
+      "15-hodge",
+      10
+    ],
+    "HD-lengthComparison": [
+      "15-hodge",
+      10
+    ],
     "HD-twoGradings": [
       "15-hodge",
-      9
+      11
     ],
     "HD-periodReturn": [
       "15-hodge",
-      10
+      11
     ],
     "HD-familyShift": [
       "15-hodge",
-      10
+      11
+    ],
+    "HD-relevantLift": [
+      "15-hodge",
+      12
+    ],
+    "HD-ordinaryTable": [
+      "15-hodge",
+      12
+    ],
+    "HD-stalkConjugation": [
+      "15-hodge",
+      13
     ],
     "HD-degreeRecovery": [
       "15-hodge",
-      11
+      13
     ],
     "HD-multiplicity": [
       "15-hodge",
-      11
+      14
+    ],
+    "HD-stalkBidegree": [
+      "15-hodge",
+      14
     ],
     "HD-stalkSignature": [
       "15-hodge",
-      12
+      15
     ],
-    "HD-leviSupport": [
-      "15-hodge",
-      12
-    ],
-    "HD-negativeTwist": [
-      "15-hodge",
-      13
-    ],
-    "HD-obstruct": [
-      "15-hodge",
-      13
-    ],
-    "HD-fpp": [
-      "15-hodge",
-      14
-    ],
-    "HD-generatorParity": [
-      "15-hodge",
-      14
-    ],
-    "HD-generatorUnitarity": [
+    "Q-oppositeDictionary": [
       "15-hodge",
       15
     ],
-    "HD-characterPositivity": [
-      "15-hodge",
-      15
-    ],
-    "HD-componentTest": [
-      "15-hodge",
-      15
-    ],
-    "HD-splitUnitarityTest": [
+    "HD-twoQuotients": [
       "15-hodge",
       16
     ],
-    "HD-openSLBound": [
+    "HD-fiberTwist": [
       "15-hodge",
       16
     ],
-    "HD-fixedOutside": [
+    "HD-imageConventions": [
       "15-hodge",
-      16
+      17
+    ],
+    "HD-fiberTransfer": [
+      "15-hodge",
+      17
+    ],
+    "HD-relativeAverage": [
+      "15-hodge",
+      18
+    ],
+    "HD-spreadFiber": [
+      "15-hodge",
+      19
+    ],
+    "Q-partialFlagComparison": [
+      "15-hodge",
+      19
     ],
     "HD-localizedHead": [
       "15-hodge",
-      17
+      20
+    ],
+    "HD-adaptedLevi": [
+      "15-hodge",
+      20
+    ],
+    "HD-leviParameter": [
+      "15-hodge",
+      21
+    ],
+    "HD-closedInduction": [
+      "15-hodge",
+      21
+    ],
+    "HD-leviSupport": [
+      "15-hodge",
+      22
+    ],
+    "HD-negativeTwist": [
+      "15-hodge",
+      22
+    ],
+    "HD-fixedOutside": [
+      "15-hodge",
+      23
+    ],
+    "HD-obstruct": [
+      "15-hodge",
+      23
+    ],
+    "HD-fpp": [
+      "15-hodge",
+      24
+    ],
+    "HD-generatorParity": [
+      "15-hodge",
+      25
+    ],
+    "HD-generatorUnitarity": [
+      "15-hodge",
+      25
+    ],
+    "HD-characterPositivity": [
+      "15-hodge",
+      25
+    ],
+    "HD-componentTest": [
+      "15-hodge",
+      26
+    ],
+    "HD-splitUnitarityTest": [
+      "15-hodge",
+      26
+    ],
+    "HD-openSLBound": [
+      "15-hodge",
+      26
     ],
     "HD-neutralTwist": [
       "15-hodge",
-      18
-    ],
-    "Q-oppositeDictionary": [
-      "geometric-induction",
-      1
-    ],
-    "Q-partialFlagComparison": [
-      "geometric-induction",
-      1
+      27
     ],
     "Q-AqLocalization": [
       "geometric-induction",
-      2
+      1
     ],
     "Q-geometricCenter": [
       "geometric-induction",
-      2
+      1
     ],
     "Q-AqGeometricObject": [
       "geometric-induction",
-      3
+      2
     ],
     "Q-AqCompareFlags": [
       "geometric-induction",
-      4
+      2
     ],
     "Q-AqGeometricTrace": [
       "geometric-induction",
-      4
+      3
     ],
     "Q-normalizedDuals": [
       "geometric-induction",
-      4
+      3
     ],
     "Q-sectorDualTest": [
       "geometric-induction",
-      5
+      4
     ],
     "Q-fourfoldDualWeights": [
       "geometric-induction",
-      5
+      4
     ],
     "Q-detectingLine": [
       "geometric-induction",
-      6
+      5
     ],
     "Q-exactCoinduction": [
       "geometric-induction",
-      6
+      5
     ],
     "Q-borelAdjunction": [
       "geometric-induction",
-      7
+      5
     ],
     "Q-borelExt": [
       "geometric-induction",
-      7
+      6
     ],
     "Q-borelEdge": [
       "geometric-induction",
-      8
+      6
     ],
     "Q-borelFinite": [
       "geometric-induction",
-      9
+      7
     ],
     "Q-borelRecognition": [
       "geometric-induction",
-      9
+      7
     ],
     "Q-borelNumerator": [
       "geometric-induction",
-      10
+      8
     ],
     "X-parameterFiber": [
       "geometric-induction",
-      10
+      8
     ],
     "X-sheafRecognition": [
       "geometric-induction",
-      11
+      9
     ],
     "Q-fibreStandard": [
       "geometric-induction",
-      12
+      9
     ],
     "Q-fixedParabolics": [
       "geometric-induction",
-      12
+      10
     ],
     "Q-fibreCoefficient": [
       "geometric-induction",
-      13
+      10
     ],
     "AT-geometricAqComparison": [
       "geometric-induction",
-      13
+      11
     ],
     "X-singularHead": [
       "geometric-induction",
-      14
+      11
     ],
     "X-singularComparison": [
       "geometric-induction",
-      14
+      12
     ],
     "X-leviLabel": [
       "geometric-induction",
-      15
+      12
     ],
     "Q-standardExactInput": [
       "geometric-induction",
-      15
+      13
     ],
     "Q-geometricStandard": [
       "geometric-induction",
-      16
+      13
     ],
     "Q-geometricAqLabel": [
       "geometric-induction",
-      17
+      14
     ],
     "X-voganSubstandard": [
       "geometric-induction",
-      17
+      14
     ],
     "HD-discreteClosedOrbit": [
       "geometric-induction",
-      18
+      15
     ],
     "HD-prescribedLevi": [
       "geometric-induction",
-      18
+      15
     ],
     "A-cycle": [
       "09-cycles",
@@ -3630,7 +4959,7 @@
     ],
     "A-componentOrbitClass": [
       "09-cycles",
-      3
+      4
     ],
     "A-sheafMatsuki": [
       "09-cycles",
@@ -3638,7 +4967,7 @@
     ],
     "A-microMatsuki": [
       "09-cycles",
-      4
+      5
     ],
     "A-orbitTransport": [
       "09-cycles",
@@ -3646,7 +4975,7 @@
     ],
     "A-genericLength": [
       "09-cycles",
-      5
+      6
     ],
     "A-kernelFiber": [
       "09-cycles",
@@ -3654,7 +4983,7 @@
     ],
     "A-filtrationClass": [
       "09-cycles",
-      6
+      7
     ],
     "A-exactCycle": [
       "09-cycles",
@@ -3662,87 +4991,87 @@
     ],
     "A-compactCharacter": [
       "09-cycles",
-      7
+      8
     ],
     "A-characterIntegral": [
       "09-cycles",
-      7
+      8
     ],
     "A-weightedPush": [
       "09-cycles",
-      8
+      9
     ],
     "A-chang": [
       "09-cycles",
-      8
+      9
     ],
     "A-analyticPush": [
       "09-cycles",
-      9
+      10
     ],
     "A-zeroSectionTest": [
       "09-cycles",
-      9
+      10
     ],
     "A-transverseTest": [
       "09-cycles",
-      9
+      10
     ],
     "A-equalRankTest": [
       "09-cycles",
-      10
+      11
     ],
     "A-fixedLocal": [
       "09-cycles",
-      10
+      11
     ],
     "A-lieFixed": [
       "09-cycles",
-      11
+      12
     ],
     "A-compactFlagTest": [
       "09-cycles",
-      11
+      12
     ],
     "A-compactRestriction": [
       "09-cycles",
-      12
+      13
     ],
     "A-projectedNilpotence": [
       "09-cycles",
-      12
+      13
     ],
     "A-realFlagSigns": [
       "09-cycles",
-      13
+      14
     ],
     "A-splitFlagInduction": [
       "09-cycles",
-      13
+      14
     ],
     "A-splitFlagTest": [
       "09-cycles",
-      14
+      15
     ],
     "A-sv": [
       "09-cycles",
-      14
+      16
     ],
     "A-geometric": [
       "09-cycles",
-      15
+      16
     ],
     "A-mixedDegreeTest": [
       "09-cycles",
-      15
+      16
     ],
     "A-componentRestriction": [
       "09-cycles",
-      15
+      17
     ],
     "A-componentWave": [
       "09-cycles",
-      16
+      17
     ],
     "T-heisenberg": [
       "10-howe",
@@ -3762,7 +5091,7 @@
     ],
     "T-crossCommutator": [
       "10-howe",
-      3
+      2
     ],
     "T-symplecticPiOne": [
       "10-howe",
@@ -3770,11 +5099,11 @@
     ],
     "T-commutingSymplecticLifts": [
       "10-howe",
-      4
+      3
     ],
     "T-coverCommute": [
       "10-howe",
-      4
+      3
     ],
     "T-polarizedGLCommute": [
       "10-howe",
@@ -3782,7 +5111,7 @@
     ],
     "T-compatibleCartan": [
       "10-howe",
-      5
+      4
     ],
     "T-diamond": [
       "10-howe",
@@ -3790,19 +5119,19 @@
     ],
     "T-graded": [
       "10-howe",
-      6
+      5
     ],
     "T-harmonics": [
       "10-howe",
-      6
+      5
     ],
     "T-degree": [
       "10-howe",
-      7
+      6
     ],
     "T-cyclicType": [
       "10-howe",
-      7
+      6
     ],
     "T-graph": [
       "10-howe",
@@ -3818,11 +5147,11 @@
     ],
     "T-smooth": [
       "10-howe",
-      9
+      8
     ],
     "T-enhancedTower": [
       "10-howe",
-      10
+      9
     ],
     "T-persistence": [
       "10-howe",
@@ -3834,7 +5163,7 @@
     ],
     "T-parityBound": [
       "10-howe",
-      11
+      10
     ],
     "T-cosetConservation": [
       "10-howe",
@@ -3842,7 +5171,7 @@
     ],
     "T-orthogonalOccurrence": [
       "10-howe",
-      12
+      11
     ],
     "T-detExtreme": [
       "10-howe",
@@ -3884,6 +5213,1430 @@
       "10-howe",
       16
     ],
+    "Tmod-real": [
+      "howe-models",
+      1
+    ],
+    "Tmod-table": [
+      "howe-models",
+      1
+    ],
+    "Tmod-actions": [
+      "howe-models",
+      2
+    ],
+    "Tmod-vacuum": [
+      "howe-models",
+      2
+    ],
+    "Tmod-parity": [
+      "howe-models",
+      2
+    ],
+    "Tmod-quotients": [
+      "howe-models",
+      3
+    ],
+    "Tmod-coinvariants": [
+      "howe-models",
+      3
+    ],
+    "Tmod-test": [
+      "howe-models",
+      3
+    ],
+    "Tmod-algebraic": [
+      "howe-models",
+      4
+    ],
+    "Tmod-transport": [
+      "howe-models",
+      4
+    ],
+    "Tmod-Hom": [
+      "howe-models",
+      5
+    ],
+    "Tmod-compact": [
+      "howe-models",
+      5
+    ],
+    "Tmod-fischer": [
+      "howe-models",
+      5
+    ],
+    "Tmod-mellin": [
+      "howe-models",
+      6
+    ],
+    "Tmod-seesaw": [
+      "howe-models",
+      6
+    ],
+    "Tpf-wallach": [
+      "howe-proof",
+      1
+    ],
+    "Tpf-quotient": [
+      "howe-proof",
+      1
+    ],
+    "Tpf-fock": [
+      "howe-proof",
+      2
+    ],
+    "Tpf-fockBlocks": [
+      "howe-proof",
+      2
+    ],
+    "Tpf-projection": [
+      "howe-proof",
+      3
+    ],
+    "Tpf-fft": [
+      "howe-proof",
+      4
+    ],
+    "Tpf-weyl": [
+      "howe-proof",
+      4
+    ],
+    "Tpf-center": [
+      "howe-proof",
+      5
+    ],
+    "Tpf-interpolate": [
+      "howe-proof",
+      5
+    ],
+    "Tpf-single": [
+      "howe-proof",
+      6
+    ],
+    "Tpf-blocks": [
+      "howe-proof",
+      6
+    ],
+    "Tpf-harmonics": [
+      "howe-proof",
+      7
+    ],
+    "Tpf-missingType": [
+      "howe-proof",
+      7
+    ],
+    "Tpf-survival": [
+      "howe-proof",
+      7
+    ],
+    "Tpf-cyclic": [
+      "howe-proof",
+      8
+    ],
+    "Tpf-commutant": [
+      "howe-proof",
+      9
+    ],
+    "Tpf-admissibility": [
+      "howe-proof",
+      9
+    ],
+    "Tpf-algebraic": [
+      "howe-proof",
+      9
+    ],
+    "Tpf-lowest": [
+      "howe-proof",
+      10
+    ],
+    "Tpf-topology": [
+      "howe-proof",
+      10
+    ],
+    "Tpf-closed": [
+      "howe-proof",
+      11
+    ],
+    "Tpf-smooth": [
+      "howe-proof",
+      11
+    ],
+    "Tpf-positive": [
+      "howe-proof",
+      12
+    ],
+    "Tpf-unitary": [
+      "howe-proof",
+      12
+    ],
+    "Tpf-nonarch": [
+      "howe-proof",
+      13
+    ],
+    "Tpf-head": [
+      "howe-proof",
+      13
+    ],
+    "Tpf-regular": [
+      "howe-proof",
+      14
+    ],
+    "Tpf-doubling": [
+      "howe-proof",
+      14
+    ],
+    "Tpf-boundary": [
+      "howe-proof",
+      15
+    ],
+    "Tpf-socle": [
+      "howe-proof",
+      15
+    ],
+    "Tpf-kudlaJacquet": [
+      "howe-proof",
+      16
+    ],
+    "Tpf-descent": [
+      "howe-proof",
+      16
+    ],
+    "Tpf-ganTakeda": [
+      "howe-proof",
+      17
+    ],
+    "Tpf-opposite": [
+      "howe-proof",
+      18
+    ],
+    "Tpf-quaternionic": [
+      "howe-proof",
+      18
+    ],
+    "Tpf-ganSun": [
+      "howe-proof",
+      19
+    ],
+    "Tpf-typeII": [
+      "howe-proof",
+      20
+    ],
+    "Tpf-origin": [
+      "howe-proof",
+      21
+    ],
+    "Tpf-droschl": [
+      "howe-proof",
+      21
+    ],
+    "Tpf-short": [
+      "howe-proof",
+      22
+    ],
+    "Tpf-metaplectic": [
+      "howe-proof",
+      22
+    ],
+    "Tfun-pairing": [
+      "howe-functors",
+      1
+    ],
+    "Tfun-smooth": [
+      "howe-functors",
+      1
+    ],
+    "Tfun-dense": [
+      "howe-functors",
+      2
+    ],
+    "Tfun-four": [
+      "howe-functors",
+      2
+    ],
+    "Tfun-coincidence": [
+      "howe-functors",
+      3
+    ],
+    "Tfun-homology": [
+      "howe-functors",
+      3
+    ],
+    "Tfun-Hausdorff": [
+      "howe-functors",
+      3
+    ],
+    "Tfun-EP": [
+      "howe-functors",
+      4
+    ],
+    "Tsi-data": [
+      "howe-siegel",
+      1
+    ],
+    "Tsi-modulus": [
+      "howe-siegel",
+      1
+    ],
+    "Tsi-siegelMap": [
+      "howe-siegel",
+      2
+    ],
+    "Tsi-rallis": [
+      "howe-siegel",
+      3
+    ],
+    "Tsi-nonarchSequence": [
+      "howe-siegel",
+      3
+    ],
+    "Tsi-doubling": [
+      "howe-siegel",
+      3
+    ],
+    "Tsi-doublingHom": [
+      "howe-siegel",
+      4
+    ],
+    "Tsi-boundary": [
+      "howe-siegel",
+      4
+    ],
+    "Tsi-droschl": [
+      "howe-siegel",
+      5
+    ],
+    "Tsi-compactTest": [
+      "howe-siegel",
+      5
+    ],
+    "Tsi-polynomialTypes": [
+      "howe-siegel",
+      6
+    ],
+    "Tsi-harmonicTypes": [
+      "howe-siegel",
+      7
+    ],
+    "Tsi-symplecticImage": [
+      "howe-siegel",
+      8
+    ],
+    "Tsi-determinant": [
+      "howe-siegel",
+      8
+    ],
+    "Tsi-compactPair": [
+      "howe-siegel",
+      9
+    ],
+    "Tsi-compactImages": [
+      "howe-siegel",
+      10
+    ],
+    "Tsi-unitaryImage": [
+      "howe-siegel",
+      10
+    ],
+    "Tsi-unitaryJet": [
+      "howe-siegel",
+      11
+    ],
+    "Tsi-complexImages": [
+      "howe-siegel",
+      11
+    ],
+    "Tsi-transitions": [
+      "howe-siegel",
+      12
+    ],
+    "Tsi-quaternionImage": [
+      "howe-siegel",
+      13
+    ],
+    "Tsi-small": [
+      "howe-siegel",
+      13
+    ],
+    "Tsi-dualQuotient": [
+      "howe-siegel",
+      14
+    ],
+    "Tsi-realSequence": [
+      "howe-siegel",
+      14
+    ],
+    "Tsi-paritySequence": [
+      "howe-siegel",
+      15
+    ],
+    "Tsi-wall": [
+      "howe-siegel",
+      15
+    ],
+    "Tsi-cosetSequence": [
+      "howe-siegel",
+      15
+    ],
+    "Tsi-SpFour": [
+      "howe-siegel",
+      16
+    ],
+    "Tsi-orthogonalSeries": [
+      "howe-siegel",
+      17
+    ],
+    "Tsi-criticalRallis": [
+      "howe-siegel",
+      17
+    ],
+    "Tsi-quarterExample": [
+      "howe-siegel",
+      18
+    ],
+    "Tsi-residualCokernel": [
+      "howe-siegel",
+      18
+    ],
+    "Tco-tower": [
+      "howe-conservation",
+      1
+    ],
+    "Tco-bottom": [
+      "howe-conservation",
+      1
+    ],
+    "Tco-twist": [
+      "howe-conservation",
+      2
+    ],
+    "Tco-persistence": [
+      "howe-conservation",
+      2
+    ],
+    "Tco-mixed": [
+      "howe-conservation",
+      3
+    ],
+    "Tco-kudla": [
+      "howe-conservation",
+      4
+    ],
+    "Tco-antisplit": [
+      "howe-conservation",
+      4
+    ],
+    "Tco-signatures": [
+      "howe-conservation",
+      4
+    ],
+    "Tco-double": [
+      "howe-conservation",
+      5
+    ],
+    "Tco-cover": [
+      "howe-conservation",
+      5
+    ],
+    "Tco-upper": [
+      "howe-conservation",
+      6
+    ],
+    "Tco-square": [
+      "howe-conservation",
+      6
+    ],
+    "Tco-radical": [
+      "howe-conservation",
+      7
+    ],
+    "Tco-base": [
+      "howe-conservation",
+      7
+    ],
+    "Tco-small": [
+      "howe-conservation",
+      8
+    ],
+    "Tco-scale": [
+      "howe-conservation",
+      8
+    ],
+    "Tco-fourier": [
+      "howe-conservation",
+      9
+    ],
+    "Tco-late": [
+      "howe-conservation",
+      9
+    ],
+    "Tco-nonarchimedean": [
+      "howe-conservation",
+      10
+    ],
+    "Tco-quadratic": [
+      "howe-conservation",
+      11
+    ],
+    "Tco-division": [
+      "howe-conservation",
+      11
+    ],
+    "Tco-droschl": [
+      "howe-conservation",
+      11
+    ],
+    "Tco-critical": [
+      "howe-conservation",
+      12
+    ],
+    "Tco-symbol": [
+      "howe-conservation",
+      13
+    ],
+    "Tco-minors": [
+      "howe-conservation",
+      13
+    ],
+    "Tco-exterior": [
+      "howe-conservation",
+      13
+    ],
+    "Tco-blocks": [
+      "howe-conservation",
+      14
+    ],
+    "Tco-archLate": [
+      "howe-conservation",
+      15
+    ],
+    "Tco-polynomial": [
+      "howe-conservation",
+      16
+    ],
+    "Tco-algMixed": [
+      "howe-conservation",
+      16
+    ],
+    "Tco-orthogonal": [
+      "howe-conservation",
+      16
+    ],
+    "Tco-complex": [
+      "howe-conservation",
+      17
+    ],
+    "Tco-parity": [
+      "howe-conservation",
+      17
+    ],
+    "Tco-parityExample": [
+      "howe-conservation",
+      18
+    ],
+    "Tco-produce": [
+      "howe-conservation",
+      18
+    ],
+    "Tco-lattice": [
+      "howe-conservation",
+      19
+    ],
+    "Tco-coset": [
+      "howe-conservation",
+      19
+    ],
+    "Tco-neighbors": [
+      "howe-conservation",
+      20
+    ],
+    "Tco-involution": [
+      "howe-conservation",
+      20
+    ],
+    "Tco-example": [
+      "howe-conservation",
+      20
+    ],
+    "Tcy-coefficients": [
+      "howe-cycles",
+      1
+    ],
+    "Tcy-compare": [
+      "howe-cycles",
+      1
+    ],
+    "Tcy-thickening": [
+      "howe-cycles",
+      2
+    ],
+    "Tcy-maps": [
+      "howe-cycles",
+      2
+    ],
+    "Tcy-quotient": [
+      "howe-cycles",
+      2
+    ],
+    "Tcy-commutative": [
+      "howe-cycles",
+      3
+    ],
+    "Tcy-symbol": [
+      "howe-cycles",
+      3
+    ],
+    "Tcy-natural": [
+      "howe-cycles",
+      4
+    ],
+    "Tcy-Koszul": [
+      "howe-cycles",
+      4
+    ],
+    "Tcy-range": [
+      "howe-cycles",
+      5
+    ],
+    "Tcy-gram": [
+      "howe-cycles",
+      5
+    ],
+    "Tcy-contract": [
+      "howe-cycles",
+      6
+    ],
+    "Tcy-open": [
+      "howe-cycles",
+      6
+    ],
+    "Tcy-alpha": [
+      "howe-cycles",
+      7
+    ],
+    "Tcy-fibre": [
+      "howe-cycles",
+      7
+    ],
+    "Tcy-stable": [
+      "howe-cycles",
+      8
+    ],
+    "Tcy-defect": [
+      "howe-cycles",
+      8
+    ],
+    "Tcy-plane": [
+      "howe-cycles",
+      8
+    ],
+    "Tcy-average": [
+      "howe-cycles",
+      9
+    ],
+    "Tcy-counterexample": [
+      "howe-cycles",
+      10
+    ],
+    "Tcy-harmonic": [
+      "howe-cycles",
+      10
+    ],
+    "Tcy-codim": [
+      "howe-cycles",
+      11
+    ],
+    "Tcy-sections": [
+      "howe-cycles",
+      11
+    ],
+    "Tcy-divisor": [
+      "howe-cycles",
+      11
+    ],
+    "Tcy-admissible": [
+      "howe-cycles",
+      12
+    ],
+    "Tcy-annihilator": [
+      "howe-cycles",
+      12
+    ],
+    "Tcy-column": [
+      "howe-cycles",
+      13
+    ],
+    "Tcy-complex": [
+      "howe-cycles",
+      14
+    ],
+    "Tcy-veryEven": [
+      "howe-cycles",
+      14
+    ],
+    "Tun-decay": [
+      "howe-unitary",
+      1
+    ],
+    "Tun-finitep": [
+      "howe-unitary",
+      2
+    ],
+    "Tun-positive": [
+      "howe-unitary",
+      2
+    ],
+    "Tun-chart": [
+      "howe-unitary",
+      3
+    ],
+    "Tun-tests": [
+      "howe-unitary",
+      4
+    ],
+    "Tun-unitary": [
+      "howe-unitary",
+      4
+    ],
+    "Tun-iterate": [
+      "howe-unitary",
+      5
+    ],
+    "Tun-compact": [
+      "howe-unitary",
+      5
+    ],
+    "Tlow-data": [
+      "howe-lowest",
+      1
+    ],
+    "Tlow-compact": [
+      "howe-lowest",
+      1
+    ],
+    "Tlow-seesaw": [
+      "howe-lowest",
+      2
+    ],
+    "Tlow-graded": [
+      "howe-lowest",
+      2
+    ],
+    "Tlow-ranks": [
+      "howe-lowest",
+      3
+    ],
+    "Tlow-fibre": [
+      "howe-lowest",
+      4
+    ],
+    "Tlow-free": [
+      "howe-lowest",
+      4
+    ],
+    "Tlow-line": [
+      "howe-lowest",
+      5
+    ],
+    "Tlow-residual": [
+      "howe-lowest",
+      5
+    ],
+    "Tlow-examples": [
+      "howe-lowest",
+      6
+    ],
+    "Tlow-projections": [
+      "howe-lowest",
+      6
+    ],
+    "Tlow-extension": [
+      "howe-lowest",
+      7
+    ],
+    "Tlow-sections": [
+      "howe-lowest",
+      8
+    ],
+    "Tlow-openChecks": [
+      "howe-lowest",
+      8
+    ],
+    "Tlow-others": [
+      "howe-lowest",
+      8
+    ],
+    "Tlow-otherFibre": [
+      "howe-lowest",
+      9
+    ],
+    "Tlow-transfer": [
+      "howe-lowest",
+      10
+    ],
+    "Tlow-quaternion": [
+      "howe-lowest",
+      10
+    ],
+    "Tlow-unitary": [
+      "howe-lowest",
+      11
+    ],
+    "Tlow-unitaryResidual": [
+      "howe-lowest",
+      11
+    ],
+    "Tlow-otherSections": [
+      "howe-lowest",
+      12
+    ],
+    "Tlow-unitaryPole": [
+      "howe-lowest",
+      13
+    ],
+    "Tdes-signature": [
+      "howe-descent",
+      1
+    ],
+    "Tdes-spaces": [
+      "howe-descent",
+      1
+    ],
+    "Tdes-moment": [
+      "howe-descent",
+      2
+    ],
+    "Tdes-vacuum": [
+      "howe-descent",
+      3
+    ],
+    "Tdes-good": [
+      "howe-descent",
+      3
+    ],
+    "Tdes-realize": [
+      "howe-descent",
+      4
+    ],
+    "Tdes-rank": [
+      "howe-descent",
+      4
+    ],
+    "Tdes-joint": [
+      "howe-descent",
+      5
+    ],
+    "Tdes-extension": [
+      "howe-descent",
+      5
+    ],
+    "Tdes-tangent": [
+      "howe-descent",
+      6
+    ],
+    "Tdes-reduced": [
+      "howe-descent",
+      6
+    ],
+    "Tdes-fibre": [
+      "howe-descent",
+      7
+    ],
+    "Tdes-exact": [
+      "howe-descent",
+      7
+    ],
+    "Tdes-evaluate": [
+      "howe-descent",
+      8
+    ],
+    "Tdes-transfer": [
+      "howe-descent",
+      8
+    ],
+    "Tdes-upper": [
+      "howe-descent",
+      9
+    ],
+    "Tdes-determinant": [
+      "howe-descent",
+      9
+    ],
+    "Tdes-example": [
+      "howe-descent",
+      10
+    ],
+    "Tdes-topFlat": [
+      "howe-descent",
+      10
+    ],
+    "Tdes-strict": [
+      "howe-descent",
+      11
+    ],
+    "Tdes-algebraic": [
+      "howe-descent",
+      11
+    ],
+    "Tint-data": [
+      "howe-integrals",
+      1
+    ],
+    "Tint-polarization": [
+      "howe-integrals",
+      1
+    ],
+    "Tint-dual": [
+      "howe-integrals",
+      2
+    ],
+    "Tint-full": [
+      "howe-integrals",
+      2
+    ],
+    "Tint-cartan": [
+      "howe-integrals",
+      2
+    ],
+    "Tint-xi": [
+      "howe-integrals",
+      3
+    ],
+    "Tint-growth": [
+      "howe-integrals",
+      4
+    ],
+    "Tint-radial": [
+      "howe-integrals",
+      5
+    ],
+    "Tint-siegel": [
+      "howe-integrals",
+      5
+    ],
+    "Tint-oscillator": [
+      "howe-integrals",
+      6
+    ],
+    "Tint-convergence": [
+      "howe-integrals",
+      6
+    ],
+    "Tint-quotient": [
+      "howe-integrals",
+      7
+    ],
+    "Tint-liftGrowth": [
+      "howe-integrals",
+      7
+    ],
+    "Tint-plane": [
+      "howe-integrals",
+      8
+    ],
+    "Tint-weak": [
+      "howe-integrals",
+      8
+    ],
+    "Tint-gram": [
+      "howe-integrals",
+      9
+    ],
+    "Tint-weakOsc": [
+      "howe-integrals",
+      10
+    ],
+    "Tint-positivity": [
+      "howe-integrals",
+      10
+    ],
+    "Tint-projective": [
+      "howe-integrals",
+      11
+    ],
+    "Tint-star": [
+      "howe-integrals",
+      11
+    ],
+    "Tint-double": [
+      "howe-integrals",
+      12
+    ],
+    "Tint-model": [
+      "howe-integrals",
+      12
+    ],
+    "Tint-necessary": [
+      "howe-integrals",
+      13
+    ],
+    "Tint-optimal": [
+      "howe-integrals",
+      13
+    ],
+    "Tint-exception": [
+      "howe-integrals",
+      14
+    ],
+    "Tint-induced": [
+      "howe-integrals",
+      14
+    ],
+    "Tint-graph": [
+      "howe-integrals",
+      15
+    ],
+    "Tint-openOrbit": [
+      "howe-integrals",
+      16
+    ],
+    "Tint-open": [
+      "howe-integrals",
+      17
+    ],
+    "Tint-cutoff": [
+      "howe-integrals",
+      17
+    ],
+    "Tint-starInduction": [
+      "howe-integrals",
+      18
+    ],
+    "Tint-margins": [
+      "howe-integrals",
+      18
+    ],
+    "Tint-trivial": [
+      "howe-integrals",
+      19
+    ],
+    "Tint-tests": [
+      "howe-integrals",
+      19
+    ],
+    "Tint-branches": [
+      "howe-integrals",
+      20
+    ],
+    "Tint-spherical": [
+      "howe-integrals",
+      21
+    ],
+    "Tint-goodExample": [
+      "howe-integrals",
+      21
+    ],
+    "Tint-finalGrowth": [
+      "howe-integrals",
+      22
+    ],
+    "Tdg-signed": [
+      "howe-diagrams",
+      1
+    ],
+    "Tdg-primitive": [
+      "howe-diagrams",
+      1
+    ],
+    "Tdg-column": [
+      "howe-diagrams",
+      2
+    ],
+    "Tdg-incidence": [
+      "howe-diagrams",
+      3
+    ],
+    "Tdg-marked": [
+      "howe-diagrams",
+      3
+    ],
+    "Tdg-fibre": [
+      "howe-diagrams",
+      4
+    ],
+    "Tdg-order": [
+      "howe-diagrams",
+      4
+    ],
+    "Tdg-twist": [
+      "howe-diagrams",
+      4
+    ],
+    "Tdg-truncate": [
+      "howe-diagrams",
+      5
+    ],
+    "Tdg-twoTests": [
+      "howe-diagrams",
+      5
+    ],
+    "Tdg-lift": [
+      "howe-diagrams",
+      6
+    ],
+    "Tdg-inverse": [
+      "howe-diagrams",
+      6
+    ],
+    "Tdg-augmentation": [
+      "howe-diagrams",
+      7
+    ],
+    "Tdg-transfer": [
+      "howe-diagrams",
+      7
+    ],
+    "Tdg-metaplectic": [
+      "howe-diagrams",
+      8
+    ],
+    "Tdg-collapse": [
+      "howe-diagrams",
+      8
+    ],
+    "Tdg-ks": [
+      "howe-diagrams",
+      9
+    ],
+    "Tdg-realRows": [
+      "howe-diagrams",
+      10
+    ],
+    "Tdg-induction": [
+      "howe-diagrams",
+      10
+    ],
+    "Tdg-indInverse": [
+      "howe-diagrams",
+      10
+    ],
+    "Tdg-flags": [
+      "howe-diagrams",
+      11
+    ],
+    "Tdg-wave": [
+      "howe-diagrams",
+      12
+    ],
+    "Tdg-double": [
+      "howe-diagrams",
+      13
+    ],
+    "Tdg-restrict": [
+      "howe-diagrams",
+      13
+    ],
+    "Tdg-reflect": [
+      "howe-diagrams",
+      14
+    ],
+    "Tdg-rankLoss": [
+      "howe-diagrams",
+      14
+    ],
+    "Tdg-match": [
+      "howe-diagrams",
+      15
+    ],
+    "Tdg-joint": [
+      "howe-diagrams",
+      15
+    ],
+    "Tdg-recover": [
+      "howe-diagrams",
+      16
+    ],
+    "Tdg-tail": [
+      "howe-diagrams",
+      16
+    ],
+    "Tdg-tailExample": [
+      "howe-diagrams",
+      17
+    ],
+    "Tac-tests": [
+      "howe-equality",
+      1
+    ],
+    "Tac-bounds": [
+      "howe-equality",
+      1
+    ],
+    "Tac-smaller": [
+      "howe-equality",
+      2
+    ],
+    "Tac-total": [
+      "howe-equality",
+      2
+    ],
+    "Tac-equality": [
+      "howe-equality",
+      3
+    ],
+    "Tac-kernels": [
+      "howe-equality",
+      3
+    ],
+    "Tac-signs": [
+      "howe-equality",
+      4
+    ],
+    "Tic-images": [
+      "howe-center",
+      1
+    ],
+    "Tic-coordinate": [
+      "howe-center",
+      1
+    ],
+    "Tic-map": [
+      "howe-center",
+      1
+    ],
+    "Tic-balance": [
+      "howe-center",
+      2
+    ],
+    "Tic-neutral": [
+      "howe-center",
+      3
+    ],
+    "Tic-row": [
+      "howe-center",
+      3
+    ],
+    "Tic-maximal": [
+      "howe-center",
+      4
+    ],
+    "Tic-drop": [
+      "howe-center",
+      4
+    ],
+    "Tic-orbit": [
+      "howe-center",
+      5
+    ],
+    "Tic-detect": [
+      "howe-center",
+      5
+    ],
+    "Tic-kernels": [
+      "howe-center",
+      6
+    ],
+    "Tic-even": [
+      "howe-center",
+      6
+    ],
+    "Tpt-shape": [
+      "howe-paintings",
+      1
+    ],
+    "Tpt-paint": [
+      "howe-paintings",
+      1
+    ],
+    "Tpt-size": [
+      "howe-paintings",
+      2
+    ],
+    "Tpt-bv": [
+      "howe-paintings",
+      2
+    ],
+    "Tpt-good": [
+      "howe-paintings",
+      2
+    ],
+    "Tpt-naive": [
+      "howe-paintings",
+      3
+    ],
+    "Tpt-correct": [
+      "howe-paintings",
+      3
+    ],
+    "Tpt-exists": [
+      "howe-paintings",
+      3
+    ],
+    "Tpt-collision": [
+      "howe-paintings",
+      4
+    ],
+    "Tpt-obstruction": [
+      "howe-paintings",
+      4
+    ],
+    "Tpt-tail": [
+      "howe-paintings",
+      4
+    ],
+    "Tpt-tailCounts": [
+      "howe-paintings",
+      5
+    ],
+    "Tpt-tailSum": [
+      "howe-paintings",
+      5
+    ],
+    "Tpt-inverse": [
+      "howe-paintings",
+      6
+    ],
+    "Tug-data": [
+      "howe-unitarygroups",
+      1
+    ],
+    "Tug-signs": [
+      "howe-unitarygroups",
+      1
+    ],
+    "Tug-covers": [
+      "howe-unitarygroups",
+      2
+    ],
+    "Tug-recursions": [
+      "howe-unitarygroups",
+      2
+    ],
+    "Tug-Hom": [
+      "howe-unitarygroups",
+      3
+    ],
+    "Tug-read": [
+      "howe-unitarygroups",
+      3
+    ],
+    "Tug-real": [
+      "howe-unitarygroups",
+      4
+    ],
+    "Tug-compact": [
+      "howe-unitarygroups",
+      4
+    ],
+    "Tug-dual": [
+      "howe-unitarygroups",
+      5
+    ],
+    "Tug-top": [
+      "howe-unitarygroups",
+      5
+    ],
+    "Tug-parameter": [
+      "howe-unitarygroups",
+      6
+    ],
+    "Tug-packet": [
+      "howe-unitarygroups",
+      7
+    ],
+    "Tug-visible": [
+      "howe-unitarygroups",
+      7
+    ],
+    "Tug-step": [
+      "howe-unitarygroups",
+      7
+    ],
+    "Tug-parametrization": [
+      "howe-unitarygroups",
+      8
+    ],
+    "Tug-survival": [
+      "howe-unitarygroups",
+      8
+    ],
+    "Tug-rectangles": [
+      "howe-unitarygroups",
+      9
+    ],
+    "Tug-three": [
+      "howe-unitarygroups",
+      9
+    ],
+    "Tug-middle": [
+      "howe-unitarygroups",
+      10
+    ],
+    "Tug-reduction": [
+      "howe-unitarygroups",
+      10
+    ],
+    "Tug-flag": [
+      "howe-unitarygroups",
+      11
+    ],
+    "Tug-mixed": [
+      "howe-unitarygroups",
+      11
+    ],
+    "Twh-data": [
+      "howe-whittaker",
+      1
+    ],
+    "Twh-heisenberg": [
+      "howe-whittaker",
+      1
+    ],
+    "Twh-model": [
+      "howe-whittaker",
+      2
+    ],
+    "Twh-central": [
+      "howe-whittaker",
+      2
+    ],
+    "Twh-descent": [
+      "howe-whittaker",
+      2
+    ],
+    "Twh-stable": [
+      "howe-whittaker",
+      3
+    ],
+    "Twh-stabilizer": [
+      "howe-whittaker",
+      3
+    ],
+    "Twh-degree": [
+      "howe-whittaker",
+      4
+    ],
+    "Twh-evaluation": [
+      "howe-whittaker",
+      5
+    ],
+    "Twh-phases": [
+      "howe-whittaker",
+      5
+    ],
+    "Twh-covariance": [
+      "howe-whittaker",
+      6
+    ],
+    "Tll-data": [
+      "howe-parameters",
+      1
+    ],
+    "Tll-towers": [
+      "howe-parameters",
+      1
+    ],
+    "Tll-parameters": [
+      "howe-parameters",
+      2
+    ],
+    "Tll-packets": [
+      "howe-parameters",
+      2
+    ],
+    "Tll-root": [
+      "howe-parameters",
+      3
+    ],
     "T-exceptionalDatum": [
       "exceptional",
       1
@@ -3902,7 +6655,7 @@
     ],
     "T-exceptionalLadder": [
       "exceptional",
-      3
+      2
     ],
     "T-exceptionalCompactGraph": [
       "exceptional",
@@ -3910,7 +6663,7 @@
     ],
     "T-exceptionalNoncompact": [
       "exceptional",
-      4
+      3
     ],
     "T-quaternionicSelfDualTowers": [
       "quaternionic",
@@ -3930,7 +6683,7 @@
     ],
     "T-skewPlaneModel": [
       "quaternionic",
-      2
+      3
     ],
     "T-nullRayMellin": [
       "quaternionic",
@@ -3950,7 +6703,7 @@
     ],
     "T-baoFiniteFirst": [
       "quaternionic",
-      5
+      6
     ],
     "T-indefiniteWingTest": [
       "quaternionic",
@@ -3958,15 +6711,15 @@
     ],
     "T-oStarFourGraph": [
       "quaternionic",
-      6
+      7
     ],
     "T-fixedSignature": [
       "quaternionic",
-      7
+      8
     ],
     "T-quaternionicLengths": [
       "quaternionic",
-      7
+      8
     ],
     "T-distantSignature": [
       "quaternionic",
@@ -3974,59 +6727,59 @@
     ],
     "T-quaternionicContraction": [
       "quaternionic",
-      8
+      9
     ],
     "T-quaternionicEqualityPair": [
       "quaternionic",
-      8
+      9
     ],
     "T-quaternionicSmallTower": [
       "quaternionic",
-      9
+      10
     ],
     "T-selfDualWindow": [
       "quaternionic",
-      9
+      10
     ],
     "T-oStarSixSelfDual": [
       "quaternionic",
-      9
+      10
     ],
     "T-quaternionicJets": [
       "quaternionic",
-      10
+      11
     ],
     "T-balancedPartition": [
       "quaternionic",
-      10
+      11
     ],
     "T-columnFirst": [
       "quaternionic",
-      11
+      12
     ],
     "T-quaternionicInfinitesimal": [
       "quaternionic",
-      11
+      12
     ],
     "T-oStarSixStandard": [
       "quaternionic",
-      12
+      13
     ],
     "T-quaternionicAsymmetric": [
       "quaternionic",
-      12
+      13
     ],
     "T-oStarSixWindows": [
       "quaternionic",
-      12
+      14
     ],
     "T-compactVacuumNeighbor": [
       "quaternionic",
-      13
+      14
     ],
     "T-range": [
       "quaternionic",
-      13
+      15
     ],
     "R-section": [
       "03-rank-one",
@@ -4078,7 +6831,7 @@
     ],
     "R-principalLadder": [
       "03-rank-one",
-      5
+      6
     ],
     "R-signatureRatio": [
       "03-rank-one",
@@ -4094,7 +6847,7 @@
     ],
     "R-metaplecticComplement": [
       "03-rank-one",
-      7
+      8
     ],
     "R-genuineSignatureWall": [
       "03-rank-one",
@@ -4102,7 +6855,7 @@
     ],
     "R-sphericalC": [
       "03-rank-one",
-      8
+      9
     ],
     "R-sphericalAsymptotic": [
       "03-rank-one",
@@ -4122,7 +6875,7 @@
     ],
     "R-radialOrigin": [
       "03-rank-one",
-      10
+      11
     ],
     "R-xiCritical": [
       "03-rank-one",
@@ -4130,7 +6883,7 @@
     ],
     "R-su21BlattnerFan": [
       "03-rank-one",
-      11
+      12
     ],
     "R-su21AsymptoticK": [
       "03-rank-one",
@@ -4138,7 +6891,7 @@
     ],
     "U-diracRankOne": [
       "03-rank-one",
-      12
+      13
     ],
     "X-signOrbit": [
       "03-rank-one",
@@ -4146,7 +6899,7 @@
     ],
     "X-weightModel": [
       "03-rank-one",
-      13
+      14
     ],
     "X-openSimpleFamily": [
       "03-rank-one",
@@ -4154,11 +6907,11 @@
     ],
     "X-polynomialQuotient": [
       "03-rank-one",
-      14
+      15
     ],
     "X-pointSections": [
       "03-rank-one",
-      14
+      15
     ],
     "X-positiveFibre": [
       "03-rank-one",
@@ -4166,115 +6919,115 @@
     ],
     "X-metaplecticOpen": [
       "03-rank-one",
-      15
+      16
     ],
     "X-rankOneObstruction": [
       "03-rank-one",
-      16
+      17
     ],
     "X-vanishingExample": [
       "03-rank-one",
-      16
+      17
     ],
     "X-oddComparison": [
       "03-rank-one",
-      16
+      17
     ],
     "X-rankOneFibre": [
       "03-rank-one",
-      17
+      18
     ],
     "L-oddWallSplit": [
       "03-rank-one",
-      18
+      19
     ],
     "L-wallInvolution": [
       "03-rank-one",
-      19
+      20
     ],
     "L-wallRGroup": [
       "03-rank-one",
-      19
+      20
     ],
     "L-evenWallScalar": [
       "03-rank-one",
-      19
+      21
     ],
     "C-WeylSLtwo": [
       "03-rank-one",
-      20
+      21
     ],
     "C-rankSlices": [
       "03-rank-one",
-      20
+      22
     ],
     "C-rankPrincipal": [
       "03-rank-one",
-      20
+      22
     ],
     "C-rankFactors": [
       "03-rank-one",
-      21
+      22
     ],
     "C-rankMatching": [
       "03-rank-one",
-      22
+      23
     ],
     "C-rankOneAbelBoundary": [
       "03-rank-one",
-      22
+      24
     ],
     "C-rankNormalization": [
       "03-rank-one",
-      22
+      24
     ],
     "C-rankOneCentralWalls": [
       "03-rank-one",
-      23
+      24
     ],
     "C-slTwoAllEigen": [
       "03-rank-one",
-      23
+      25
     ],
     "C-slTwoCharacterBasis": [
       "03-rank-one",
-      24
+      25
     ],
     "C-osborneRecovery": [
       "03-rank-one",
-      24
+      26
     ],
     "X-allRotationSectors": [
       "03-rank-one",
-      25
+      27
     ],
     "X-resonantBoundary": [
       "03-rank-one",
-      25
+      27
     ],
     "X-wallSections": [
       "03-rank-one",
-      26
+      28
     ],
     "X-singularRotationFibre": [
       "03-rank-one",
-      26
+      28
     ],
     "X-nonintegralStrings": [
       "03-rank-one",
-      27
+      29
     ],
     "X-nonintegralArrows": [
       "03-rank-one",
-      27
+      29
     ],
     "X-coverPositiveFibre": [
       "03-rank-one",
-      28
+      30
     ],
     "X-secondGenuineWall": [
       "03-rank-one",
-      28
+      31
     ],
     "R-pairing": [
       "13-covers",
@@ -4294,7 +7047,7 @@
     ],
     "R-sectorHom": [
       "13-covers",
-      3
+      2
     ],
     "R-sectorEvaluation": [
       "13-covers",
@@ -4302,7 +7055,7 @@
     ],
     "R-extendSector": [
       "13-covers",
-      4
+      3
     ],
     "R-inducedLine": [
       "13-covers",
@@ -4310,143 +7063,143 @@
     ],
     "R-intermediateCharacter": [
       "13-covers",
-      5
+      4
     ],
     "R-central": [
       "13-covers",
-      6
+      5
     ],
     "R-orbitRanks": [
       "13-covers",
-      6
+      5
     ],
     "R-enhancedRadical": [
       "13-covers",
-      7
+      6
     ],
     "R-sectorCounting": [
       "13-covers",
-      8
+      6
     ],
     "R-quaternionCartan": [
       "13-covers",
-      8
+      7
     ],
     "C-quaternionZeros": [
       "13-covers",
-      9
+      7
     ],
     "E-rank": [
       "13-covers",
-      9
+      7
     ],
     "E-parameter": [
       "13-covers",
-      9
+      8
     ],
     "E-differential": [
       "13-covers",
-      9
+      8
     ],
     "E-centralGlue": [
       "13-covers",
-      10
+      8
     ],
     "E-rigidity": [
       "13-covers",
-      10
+      8
     ],
     "E-extendedRoots": [
       "13-covers",
-      10
+      9
     ],
     "E-realParity": [
       "13-covers",
-      11
+      9
     ],
     "E-extendedLength": [
       "13-covers",
-      11
+      9
     ],
     "E-parityTest": [
       "13-covers",
-      11
+      10
     ],
     "E-lowestCounterexample": [
       "13-covers",
-      11
+      10
     ],
     "E-connectedLowest": [
       "13-covers",
-      12
+      10
     ],
     "E-lowestMultiplicity": [
       "13-covers",
-      12
+      11
     ],
     "E-simpleObstruction": [
       "13-covers",
-      13
+      11
     ],
     "E-gspMixedCover": [
       "13-covers",
-      13
+      12
     ],
     "E-gspCompactTwo": [
       "13-covers",
-      13
+      12
     ],
     "E-gspLowestTwo": [
       "13-covers",
-      14
+      13
     ],
     "E-cayleyFibres": [
       "13-covers",
-      15
+      14
     ],
     "E-family": [
       "13-covers",
-      15
+      14
     ],
     "E-order": [
       "13-covers",
-      16
+      15
     ],
     "E-triangular": [
       "13-covers",
-      16
+      15
     ],
     "E-quadratic": [
       "13-covers",
-      16
+      15
     ],
     "E-canonicalUniqueness": [
       "13-covers",
-      17
+      16
     ],
     "E-finiteFamily": [
       "13-covers",
-      17
+      16
     ],
     "E-pairTermination": [
       "13-covers",
-      17
+      16
     ],
     "E-descentKey": [
       "13-covers",
-      18
+      17
     ],
     "E-barResidual": [
       "13-covers",
-      18
+      17
     ],
     "E-barObstruction": [
       "13-covers",
-      19
+      18
     ],
     "E-cTwoMixedOperators": [
       "13-covers",
-      19
+      18
     ],
     "E-cTwoSplitLabels": [
       "13-covers",
@@ -4454,11 +7207,11 @@
     ],
     "E-extParity": [
       "13-covers",
-      20
+      19
     ],
     "E-cohomologicalCoefficient": [
       "13-covers",
-      20
+      19
     ],
     "E-geometricExistence": [
       "13-covers",
@@ -4466,7 +7219,7 @@
     ],
     "E-cohomology": [
       "13-covers",
-      21
+      20
     ],
     "E-character": [
       "13-covers",
@@ -4478,7 +7231,7 @@
     ],
     "E-dual": [
       "13-covers",
-      22
+      21
     ],
     "E-transferSum": [
       "13-covers",
@@ -4486,11 +7239,11 @@
     ],
     "E-kernelSign": [
       "13-covers",
-      23
+      22
     ],
     "E-torusLiftSpectrum": [
       "13-covers",
-      23
+      22
     ],
     "E-splitTorusLift": [
       "13-covers",
@@ -4498,7 +7251,7 @@
     ],
     "E-fourthRootLift": [
       "13-covers",
-      24
+      23
     ],
     "E-transferEigen": [
       "13-covers",
@@ -4510,7 +7263,7 @@
     ],
     "E-transferTwist": [
       "13-covers",
-      25
+      24
     ],
     "E-cayleySpan": [
       "13-covers",
@@ -4530,7 +7283,7 @@
     ],
     "E-oddTheta": [
       "13-covers",
-      27
+      26
     ],
     "E-shimura": [
       "13-covers",
@@ -4550,7 +7303,7 @@
     ],
     "E-cTwoCayleyTable": [
       "13-covers",
-      29
+      28
     ],
     "E-cTwoAdjacentWalls": [
       "13-covers",
@@ -4594,7 +7347,7 @@
     ],
     "S-su21RadialVolume": [
       "comparisons",
-      4
+      5
     ],
     "L-rankOneCellDensity": [
       "comparisons",
@@ -4606,7 +7359,7 @@
     ],
     "P-ballIntegral": [
       "comparisons",
-      5
+      6
     ],
     "P-ballDiscreteDegree": [
       "comparisons",
@@ -4614,19 +7367,19 @@
     ],
     "P-ballRootRatio": [
       "comparisons",
-      6
+      7
     ],
     "X-closedDiscreteFibre": [
       "comparisons",
-      7
+      8
     ],
     "X-spFourClosedFlags": [
       "comparisons",
-      7
+      8
     ],
     "X-spFourScalarParameters": [
       "comparisons",
-      8
+      9
     ],
     "X-spFourMixedKTypes": [
       "comparisons",
@@ -4634,67 +7387,51 @@
     ],
     "X-spFourDiscreteLabels": [
       "comparisons",
-      9
+      10
     ],
     "Q-rankOneLadder": [
       "comparisons",
-      10
+      11
     ],
     "Q-AqRankOneComparison": [
       "comparisons",
-      11
+      12
     ],
     "Q-su21PartialCharacter": [
       "comparisons",
-      11
+      12
     ],
     "Q-rankOneFibre": [
       "comparisons",
-      12
+      13
     ],
     "Q-productLevi": [
       "comparisons",
-      13
+      14
     ],
     "Q-fairCompactZero": [
       "comparisons",
-      13
+      14
     ],
     "Q-sameWallDifferentOutput": [
       "comparisons",
-      13
+      15
     ],
     "Q-fppCentralAmbiguity": [
       "comparisons",
-      14
+      15
     ],
     "Q-fixedLeviInfinitesimal": [
       "comparisons",
-      14
+      15
     ],
     "Q-fixedLeviDifferentModules": [
-      "comparisons",
-      14
-    ],
-    "B-enhancedFlagTest": [
-      "comparisons",
-      15
-    ],
-    "B-enhancedFlagHomology": [
-      "comparisons",
-      15
-    ],
-    "B-simpleFlagFingerprint": [
-      "comparisons",
-      16
-    ],
-    "B-splitTorusFlagTest": [
       "comparisons",
       16
     ],
     "B-splitA2Orbit": [
       "comparisons",
-      17
+      16
     ],
     "B-splitA2OpenStandard": [
       "comparisons",
@@ -4702,7 +7439,7 @@
     ],
     "B-splitA2OpenQuotient": [
       "comparisons",
-      18
+      17
     ],
     "B-spinA2CompactModel": [
       "comparisons",
@@ -4710,7 +7447,7 @@
     ],
     "L-planeLineDual": [
       "comparisons",
-      19
+      18
     ],
     "C-A2WallOperators": [
       "comparisons",
@@ -4746,7 +7483,7 @@
     ],
     "Q-fppBridge": [
       "comparisons",
-      23
+      24
     ],
     "X-compare": [
       "comparisons",
@@ -4754,38 +7491,64 @@
     ]
   },
   "files": {
-    "01-scope.pdf": "92434a96434393aa3aab9eec1d28291c7c985472da0f8a742fef5a581df4196f",
-    "02-structure.pdf": "d1a450436f78536d0a325a6acb398b6185875fc3c50726aeec7a5a4833dff5e6",
-    "03-rank-one.pdf": "ec6f70fb6f7cab6edfa9182789ed1ee90aa85d34c42a59725f08ae69e66ebc8a",
-    "04-unitary.pdf": "463817bb9b7b0adcd21bf37c28aed84402a1bbe489a64bc2ca002de0c0808ae6",
-    "05-modules.pdf": "be71bc2fb4a6a136b36b25582d92bbfd273c8d6c45e0c4de93f0a4548d74119b",
-    "06-induction.pdf": "7c4203703612898e53a32a7128872b6b77eae7caf9677bf393b093becce2ab64",
-    "07-geometry.pdf": "0766f0dae87247da7d6774bdf20316fb45121ce00ad8265ed81bb025309d7250",
-    "08-characters.pdf": "23cc35db5e48e9ba1c49d270b36d4dbbfe942240d17c8e75f2e3253ccf50cf19",
-    "09-cycles.pdf": "e384ef394d93a8fdb76e05dc1c998d9931d83238bb9cab26a5a39f16e54e9e1c",
-    "10-howe.pdf": "7a29866ef8a7d5758f86cf570c4f6f2303928bcee9ddcd71f788e8e2522b2762",
-    "11-vogan.pdf": "98ef0cd09971c86167039fd6b447a28b0e6ffd2a3f0a09b237bb24eb7d7c22d2",
-    "12-abv.pdf": "2460f7ae8e1554c61c57deea68b3c2d3a68102dd4c57453a792affa9d7f7a24e",
-    "13-covers.pdf": "f18680449d85374126fe363f0b3b834b109ba08112d0ef3933dd46cf2c3269af",
-    "14-atlas.pdf": "362611bc7e28ce340bc30ce65a9c3c4d95b1f95cd10975dfa17dd4e772beaafa",
-    "15-hodge.pdf": "6ae178c6adee5130492843fbea433dab3abfa288ac305e7af1265a86e6bf4da1",
-    "16-plancherel.pdf": "e0512ab36083d6017bdd4802a869840d4506af6dbd0bfab45efe5530e592d967",
-    "17-cohomology.pdf": "4a495663c0d0ed729b9c50bedfad2143a5c0c409e929da18c94fb5586e50116f",
-    "18-relative.pdf": "5534924f9272b462533a0615dddebe2345c1636904056529e54ee378abcecf5d",
-    "algebra.pdf": "d321916248fb0e8447b64482378b94bff92fb2eace0129bd6d8bca3c5009be9b",
-    "averaging.pdf": "844f2463e454eae7144d7deba1264152371edea2e1df587ba61b7bc58c3d8a5d",
-    "book.pdf": "d3ddc88fbe7c2fd9fef915b8ef85f95f526030d8a571f175ee8275fd2592995e",
-    "character-formulas.pdf": "6f3fd61c38d00efed6a446c60daea5c11fbc04d104c67cec71f84321f5193a2e",
-    "comparisons.pdf": "973fd7aa872a119bcd4871fd4ab408ed62bddba43caeaef8b809e0f4f59db923",
-    "component-characters.pdf": "9f79fbce71367e817f8831ac32f3fb1802515c30b370e723965b8f1a3acacf91",
-    "exceptional.pdf": "501a3196035d9d66db8ce87bed2793be9c4acedeb10d3f87b422fd5702b4187f",
-    "geometric-induction.pdf": "2a6a712cf67d14f823d06f41d00efd33765a2322886c455ce74c3f946e64561e",
-    "global-forms.pdf": "eea311ddfc9c043338de94f8f22f8a04ff08b3782c56c017c49e7a10177ea9ab",
-    "globalization.pdf": "50f4f6cf8699659814561b9ce00201be7765f3a2df64affd798cdd6d6af4e149",
-    "langlands.pdf": "50ae435f9349ac2d7cffbf5c3702cda9f0c41d4e044929711eaa179936fb8f19",
-    "patching.pdf": "a8ff86ed6e6ac1f2430aeab5aaad6339adc032c68f076601790537c9ccea0af2",
-    "quaternionic.pdf": "480d856b614d310ac6edc2fe46927b2c5b92c558301c9fd30c98489c59b8ed92",
-    "series.pdf": "c7d6b6634c3254f5e625ccb57798b2c8d2d7fb3881e068eedde5d488501ec2aa",
-    "unitarity.pdf": "f488db36d5f563b006485b044ade94ce339401438cf306097e39a6c039b47676"
+    "01-scope.pdf": "9f1fa3c592fee6804da59321ffa3284aa4a20398bb2e88086460c82be6b5b86c",
+    "02-structure.pdf": "3f838c17ddae74945a15140e56654cd1747d2dd53eebc06f9f680b9472911385",
+    "03-rank-one.pdf": "a3b149ca6eb4ae8b3c4c680bc36159517b0ecf90fbeb07b40a9825828691fc25",
+    "04-unitary.pdf": "1767cd82f47f218274f29650fe469fecea0b76d731aea826e99df736370c219e",
+    "05-modules.pdf": "ddbf1148c1590f51cb37554fc5e28db3ff2f7995e500f6298c3b22e65051c902",
+    "06-induction.pdf": "24abdc553fb781492f0b1987e8fd52546fa38d39e9b9446951dec31a64315cce",
+    "07-geometry.pdf": "f51c13d8a4e99b40188177025ac3978a365c3b9127911292b96c4c967ceab643",
+    "08-characters.pdf": "1106c71219d2350b0f4d2aea3d1d6a3bcd88f1215ec27ab7fe9e2bcb7d9f42fc",
+    "09-cycles.pdf": "542eb3ed51b78593013250a793787b64b5adb6db4d850417139ffb0f2c469528",
+    "10-howe.pdf": "24e625d1c81bbcca49025dbc7c239e417255623d61d9b85e168cb11d164cb3f0",
+    "11-vogan.pdf": "3f91562f1e7a8db00ac8fd13c4ddf8858f1a715e07c9525c83903388aee8b98d",
+    "12-abv.pdf": "a0db0679bd271f0640d5fa0c81e8cc8dc89122de06785dd7751fbd29a26ead4f",
+    "13-covers.pdf": "28faac28b74e0c7826e5ee5b08df46282cf1451438db52aa0c0b04ad16198b96",
+    "14-atlas.pdf": "9c93e98f8cc49aa0ed8f1e4ec82b87abea1f5ab2623091650321ab2e3176d9c7",
+    "15-hodge.pdf": "9952d5b20b56fca0218244665560b10c1dc1c39054daa8d059afb23915af5a74",
+    "16-plancherel.pdf": "60a844e82223662e6d7231d10b2d6fd2631323b51f9e1d638c3995f260f05d2e",
+    "17-cohomology.pdf": "9acfd40c88a4a878b52367dea964604745fde083cee28fc59a19cce28214b3af",
+    "18-relative.pdf": "8a728c70c99db51e9ee6c5e7a4da96b4e20455a0e25bcf485cf8b6dcf5fe6739",
+    "algebra.pdf": "aafb192530315d32ae1719dbc4dd0f0a01b630b1f1d9693ce6aef419f37f2ce7",
+    "averaging.pdf": "dd04fad9158ed799072843eecc2781a3baadea495129d4a446115bbaede5afb5",
+    "book.pdf": "bc6306fdeffa58e688a323ca75d9c25058e2bfb96a9494c436aa646838fe6f52",
+    "cartan-data.pdf": "1e765581a5fd94fc29e37ed464fe416410afd1e9391ff07a75c0fb7404486b2a",
+    "character-formulas.pdf": "f5e2c40212c777d843a992cb5aab2807164d093cf08d9693170f6d841a5ec457",
+    "compact-quotients.pdf": "de1f77fc92b6fc434ad8b1c90dda79ffd605fa683aefdee7d416f851876a02dc",
+    "comparisons.pdf": "c51f2651983e201a88a383ca20efacca87f409b05e2a6913df796af4eee34ca8",
+    "component-characters.pdf": "cf06070a697f675f16c4e05e297747e748456d9a19638f9f531a7e234a643302",
+    "cover-structure.pdf": "bbd0bed417aa967c6f295ca91584439e401745ebb84d5a97a2af6c3b1a66d37f",
+    "exceptional.pdf": "ff4b753e1d0d5478caf94680a07e56d94678874e8c3477d77509f9eb3374bde6",
+    "geometric-induction.pdf": "d9e432f82021720c3bec2401efe031d92c3277875c4314195a81cacfe3264f21",
+    "global-forms.pdf": "d0b195f7cba6348f772075e6b6e83b0525e373e049482f37694e95feaea657f5",
+    "globalization.pdf": "b8c344a6ca2dc788f02e9283ca7b7141b7e94ccc5acb8da75573a2e58585ab60",
+    "howe-center.pdf": "63f45749515db97e30fa4786b2ce9c6c44344f8a58a8fc0cf9b89022985e6ac9",
+    "howe-conservation.pdf": "f3b35ad1f2c5296358b433f4e940afdc4142e2ae02c530e36c4a6eec41e587b2",
+    "howe-cycles.pdf": "761b9c7f00b88f2fe2f65a3bbfdf5540e0a72787e684ea54603d67ad4e191ac2",
+    "howe-descent.pdf": "cd507bf95cc6b6d9f3682d60fb2a33d2761577be1ceed94a14007d3c5689b33d",
+    "howe-diagrams.pdf": "feef936fbe7f7832a0fb70da8257afa497862f451ba40e54280eeddddbdcf4c5",
+    "howe-equality.pdf": "2934f515790837397c00482b47a392293a058cf3fd412ea1836a556b3ccde173",
+    "howe-functors.pdf": "76c5c09f749b22902e0727683e5d021089dd2d3992bf92c5b49a08382a99baea",
+    "howe-integrals.pdf": "f577d0670840bec90d51b8a16a26deab537200def0a3a18c72d42ec4c79d7e58",
+    "howe-lowest.pdf": "f0ddf4db9151375bd12806e66261ad6aed2cdb412152bc0e8b592bb7df67ccd2",
+    "howe-models.pdf": "4e74831542ddb2e31c0a72f41f33f35acbcfd610313ff0855f38f171a566674d",
+    "howe-paintings.pdf": "26978c7790e0f8df2b3050468f6580a8438bd54806a13fa336c2e6d5ce657665",
+    "howe-parameters.pdf": "f9e4dd798db2fd9b43aa7554fc7700f878a0a4bd8a86b2c0c622815b66b63cc7",
+    "howe-proof.pdf": "4111302353188a8ee4087b9947df2813d6052dfd919ff53ecc2c876c3ad61e8d",
+    "howe-siegel.pdf": "6311becd13ddb6206a971b904204c0588e2a52d9a3e7aac3cc36ae4cd825df2d",
+    "howe-unitary.pdf": "c0d5180d45ed9ad092a4928ce2e2410cd1d918290db4a6d328cf7f0efe49c108",
+    "howe-unitarygroups.pdf": "abde525a0f37b4e36e89194a6569c9070365a718223f647c3b646f6df25c9d1e",
+    "howe-whittaker.pdf": "7d7676223760deb169aae0aee8a98341b6ed36f75ef58b7f0593e4c232ac7c3d",
+    "langlands.pdf": "a7b2413230825fe85c9877deb8d23e19eaeaf7e86c4b03cb4732a094a914632f",
+    "linear-flags.pdf": "0810640e190f31d254e7963bebe3042c1cf6f5fbd0acec4f0fd5f804dfd5c972",
+    "matrix-models.pdf": "c4acbb661480787a877d04425025506558e66259b314b1a52503aaf8d90beee5",
+    "patching.pdf": "26b45f8af2c5dd9dee5fa9620d537bc22b76120602a7914a5f64c671c70005e6",
+    "quaternionic.pdf": "2adb190a764ce9877d715224f9988da81f6f41364480d86f2eece4a188f96a98",
+    "series.pdf": "93a6897a494a8b5f89671f4c5ec079377d8e2ceb37c03554efc43dd39b27ed32",
+    "symmetric-models.pdf": "59762fb78e99400056dcc8a259d795671435dff5476f8c315e9209894039842f",
+    "symmetric-pairs.pdf": "74bd1bc143d9a0bf885c050f11e45d4939d8d9ff243e88a1e74c6bcbce7ab656",
+    "symmetric-series.pdf": "26d1b70b31c972780f24ae1182ba87e5df6230c9578afb91f60a9cc024c1fa73",
+    "tangent-structure.pdf": "e5e168daed98f48c1b0838f1501140c490692c1a7c9ba29fea4ddf0fae57f34a",
+    "unitarity.pdf": "c76473f00a0027af9941669cb736c1d8a2330d7c241fef0a4dcb9530b6b872eb"
   }
 }

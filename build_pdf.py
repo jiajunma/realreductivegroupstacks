@@ -19,7 +19,7 @@ OUT = SRC.parent/'docs'/'pdf'
 
 def compile_book(work):
     env = dict(os.environ, TEXINPUTS=str(SRC)+os.pathsep+os.getenv('TEXINPUTS', ''),
-               SOURCE_DATE_EPOCH='1798329600', FORCE_SOURCE_DATE='1')
+               SOURCE_DATE_EPOCH='1798387809', FORCE_SOURCE_DATE='1')
     runs = ['xelatex', '-no-shell-escape', '-no-pdf', '-interaction=nonstopmode',
             '-halt-on-error', 'print.tex']
     for i in range(3):
@@ -54,7 +54,7 @@ def split_chapter(book, toc, start, end, path):
     chapter.close()
 
 
-def package(work):
+def package(work, digest, layout):
     log = (work/'print.log').read_text()
     if re.search(r'Missing character:|undefined references|multiply defined|Rerun to get', log):
         raise ValueError('Check missing glyphs and unresolved references in print.log')
@@ -65,7 +65,9 @@ def package(work):
     toc = book.get_toc()
     starts = [p-1 for level,_,p in toc if level==1] + [len(book)]
     assert len(starts)==len(data.sections)+1 and starts == sorted(set(starts)), starts
-    manifest = dict(tex_sha256=source_digest(SRC), pages=len(book), chapters={}, tags={})
+    if digest != source_digest(SRC) or layout != layout_digest():
+        raise ValueError('TeX or layout changed during compilation')
+    manifest = dict(tex_sha256=digest, layout_sha256=layout, pages=len(book), chapters={}, tags={})
     OUT.mkdir(exist_ok=True,parents=True)
     with TemporaryDirectory(dir=OUT.parent) as tmp:
         tmp = Path(tmp)
@@ -88,8 +90,13 @@ def package(work):
     print(len(book),'pages,',len(data.sections),'chapters,',len(data.entries),'entry destinations')
 
 
+def layout_digest():
+    return hashlib.sha256((SRC/'print.tex').read_bytes()).hexdigest()
+
+
 if __name__ == '__main__':
     work = SRC.parent/'.work'/'pdf'
     work.mkdir(parents=True,exist_ok=True)
+    digest, layout = source_digest(SRC), layout_digest()
     compile_book(work)
-    package(work)
+    package(work, digest, layout)

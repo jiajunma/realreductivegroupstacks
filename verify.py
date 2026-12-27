@@ -6,6 +6,8 @@ import hashlib
 from lxml import html
 from preview import source_digest, SRC
 from tex_source import snippets
+from check import read_book
+from sx_sources import SOURCES
 from site_ui import LEAN, LEAN_MAP, REPO, source_url
 
 root = Path(__file__).resolve().parent/'docs'
@@ -14,13 +16,29 @@ assert source_digest(SRC) == manifest['tex_sha256']
 assert hashlib.sha256((root/"book.html").read_bytes()).hexdigest() == manifest["reader_sha256"]
 tags = manifest['tags']
 tex = snippets()
+book = read_book(SRC)
+assert tags.keys() == book.entries.keys()
+assert {k for k,v in tags.items() if v['proof']} == book.proofs.keys()
+for tag, entry in book.entries.items():
+    item = tags[tag]
+    assert item['kind'] == entry.kind and item['evidence'] == entry.evidence
+    assert item['proposed'] == entry.proposed and item['source'] == entry.source
+    assert item['prerequisites'] == list(entry.deps)
+    assert item['proof_status'] == (book.proofs[tag].status if tag in book.proofs else None)
+    assert item['lean'] == [dict(name=name, url=source_url(file,line))
+                            for file,line,name in LEAN_MAP.get(tag,[])]
 assert tags.keys() == tex.keys()
 pdf = json.loads((root/'pdf/pages.json').read_text())
 assert pdf['tex_sha256'] == manifest['tex_sha256']
 assert set(pdf['tags']) == set(tags)
+assert pdf['layout_sha256'] == hashlib.sha256((SRC/'print.tex').read_bytes()).hexdigest()
+assert {p.name for p in (root/'pdf').glob('*.pdf')} == pdf['files'].keys()
+assert {p.stem for p in (root/'tag').glob('*.html')} == tags.keys()
 for filename, checksum in pdf['files'].items():
     data = (root/'pdf'/filename).read_bytes()
     assert data.startswith(b'%PDF-') and hashlib.sha256(data).hexdigest() == checksum
+papers = {url for refs in SOURCES.values() for _,url in refs}
+assert all(urlsplit(url).scheme == 'https' for url in papers)
 anchors = {}
 links = []
 content = {}
@@ -30,10 +48,12 @@ for path in sorted(root.rglob('*.html')):
     assert doc.get('lang') == 'en'
     if path.parent.name != 'lean':
         assert doc.xpath('//*[@data-set]/@data-set') == ['en','zh']
-    anchors[path] = set(doc.xpath('//@id'))
+    ids = doc.xpath('//@id')
+    anchors[path] = set(ids)
+    assert len(anchors[path]) == len(ids), f'Duplicate anchor in {path.name}'
     for url in doc.xpath('//@href | //@src'):
         target = urlsplit(url)
-        if url.startswith((LEAN,REPO+"/")) or url == REPO:
+        if url.startswith((LEAN,REPO+"/")) or url == REPO or url in papers:
             continue
         if target.scheme or target.netloc:
             raise ValueError(url)
@@ -46,6 +66,12 @@ for path in sorted(root.rglob('*.html')):
         assert listed == [f'tag/{tag}.html' for tag in tags]
         continue
     if path.name != 'book.html':
+        archive = tags[path.stem].get('archive')
+        assert doc.xpath('//div[@class="tools"]/a[starts-with(@href, "../archive/")]/@href') == (
+            ['../'+archive] if archive else [])
+        reading = doc.xpath('//div[@class="reading"]//a')
+        assert [(a.text_content(), a.get('href')) for a in reading] == list(SOURCES.get(path.stem, ())), path
+        assert tags[path.stem].get('reading', []) == [dict(label=a.text_content(), url=a.get('href')) for a in reading]
         assert doc.xpath('//div[@class="lean"]/a/@href') == [
             url if url.startswith('https:') else '../'+url for file,line,_ in LEAN_MAP.get(path.stem,[]) for url in [source_url(file,line)]]
         assert doc.xpath('string(//details[not(@id)]/pre/code)') == tex[path.stem], path
@@ -71,6 +97,7 @@ for path,dest,fragment in links:
         continue
     if not dest.is_file() or (fragment and fragment not in anchors.get(dest,set())):
         raise ValueError((path,dest,fragment))
+assert content.keys() == tags.keys() | {'proof:'+tag for tag in book.proofs}
 for key, copies in content.items():
     assert len(copies)==2 and copies[0]==copies[1], key
 print(len(anchors),'pages,',len(links),'links,',len(content),'matched statements and proofs')

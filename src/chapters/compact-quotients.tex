@@ -1,0 +1,398 @@
+\chapter{Compact models and fibers of homogeneous spaces}
+
+Two quotient constructions connect the symmetric space to the real
+flags. A subgroup that acts transitively supplies a second model of a
+homogeneous space. An inclusion of stabilizers gives a projection
+between homogeneous spaces. Both constructions work for disconnected
+groups. We first isolate the topological hypotheses and then apply
+the constructions to parabolics.
+
+\section{A transitive subgroup}\label{sec:F-orbitComparison}
+
+\begin{definition}[Comparison of coset spaces]\label{F-orbitComparison}
+For subgroups $K,P$ of a group $G$ write $J_P=K\cap P$, viewed as
+a subgroup of $K$. Write $KP$ for the set of products $kp$. Let
+\[
+ \iota_{K,P}\colon K/J_P\longrightarrow G/P,\qquad kJ_P\longmapsto kP
+\]
+be the orbit map on left cosets. When $G$ is a topological group we
+use the subspace topology on subgroups and the quotient topology on
+cosets.
+\record{F-orbitComparison}{The action of a subgroup on the orbit of the identity coset}{Groups.CompactQuotient.inclusion}
+\evidence{derived}
+\audit{The product $KP$ need not be a subgroup. No normality assumption enters this construction.}
+\end{definition}
+
+\begin{lemma}[Transitivity and factorization]\label{F-transitiveOrbit}
+\uses{F-orbitComparison}
+The map $\iota_{K,P}$ is a well-defined $K$-equivariant injection.
+It is surjective exactly when $G=KP$. If $P\leq Q\leq G$ then
+the projection $G/P\to G/Q$ carries $\iota_{K,P}(kJ_P)$ to
+$\iota_{K,Q}(kJ_Q)$.
+\record{F-transitiveOrbit}{The stabilizer in a subgroup and the equality criterion for left cosets}{Groups.CompactQuotient.inclusion_surjective_iff}
+\evidence{derived}
+\audit{Transitivity does not imply uniqueness of the two factors. The entire ambiguity of the first factor is a right translate by $J_P$.}
+\end{lemma}
+\begin{proofnote}{F-transitiveOrbit}{complete}
+The stabilizer of $P$ in $K$ is $J_P$, since $kP=P$ precisely when
+$k\in P$. Thus $kP=k'P$ exactly when $k^{-1}k'\in J_P$ for $k,k'\in K$.
+The formula commutes with left multiplication and with replacing $P$
+by $Q$. A coset $gP$ has a representative $k\in K$ precisely when
+$k^{-1}g\in P$ for some $k\in K$.
+\end{proofnote}
+
+\begin{theorem}[Compact model in the quotient topology]\label{F-compactQuotient}
+\uses{F-transitiveOrbit}
+Let $G$ be a topological group. The map $\iota_{K,P}$ is continuous.
+It is a homeomorphism precisely when $k\mapsto kP$ from $K$ to $G/P$
+is a quotient map. If $G=KP$ and $K$ is compact then $G/P$ is compact.
+If in addition $P$ is closed then $\iota_{K,P}$ is a homeomorphism.
+\record{F-compactQuotient}{Universal property of a quotient topology and the compact to Hausdorff theorem}{Groups.CompactQuotient.compactModel}
+\evidence{derived}
+\audit{Compactness means the finite subcover property. Closedness of $P$ supplies the Hausdorff conclusion separately. The smooth comparison in \ref{F-compactModel} uses Lie theory.}
+\end{theorem}
+\begin{proofnote}{F-compactQuotient}{complete}
+The continuous orbit map on $K$ factors through the quotient
+$K\to K/J_P$, so $\iota_{K,P}$ is continuous. The same factorization
+shows that it is a quotient map if and only if the orbit map is.
+An injective quotient map is a homeomorphism. Under factorization
+the orbit map is onto, so compactness passes to $G/P$. For closed $P$
+the relation $g^{-1}h\in P$ is closed in $G\times G$, and $G\to G/P$
+is open since saturation of an open set is a union of right translates.
+Disjoint neighborhoods of two distinct cosets now follow by projecting
+a rectangle disjoint from the relation. The continuous bijection
+from the compact space $K/J_P$ to the Hausdorff space $G/P$ is closed.
+\end{proofnote}
+
+\begin{example}[A factorization with discontinuous inverse]\label{F-orbitTopologyFailure}
+\uses{F-compactQuotient}
+Let $\mathbb R_d$ be the additive reals with the discrete topology.
+Set $G=\mathbb R_d\times\mathbb R$, $P=\mathbb R_d\times\{0\}$ and
+$K=\{(x,x):x\in\mathbb R\}$. These are closed subgroups of a Hausdorff
+topological group with $G=K+P$. The orbit comparison is a continuous
+bijection with discontinuous inverse.
+\record{F-orbitTopologyFailure}{The diagonal of a product with one discrete factor}{Groups.CompactQuotient.discreteDiagonal}
+\evidence{derived}
+\audit{This example tests the precise hypotheses for arbitrary topological groups. It lies outside the second countable Lie group setting.}
+\end{example}
+\begin{proofnote}{F-orbitTopologyFailure}{complete}
+The second projection identifies $G/P$ with the usual real line.
+The diagonal is closed as the kernel of the continuous difference map.
+Its intersection with $P$ is zero and its subspace topology is
+discrete by the first projection. The decomposition
+$(x,y)=(y,y)+(x-y,0)$ gives the claimed bijection. Its inverse would
+make singletons open in the usual real line.
+\end{proofnote}
+
+\section{Forgetting part of a flag}\label{sec:F-cosetProjection}
+
+\begin{lemma}[Projection to a larger stabilizer]\label{F-cosetProjection}
+\uses{F-orbitComparison}
+For subgroups $P\leq Q$ of a topological group $G$ the map
+\[
+ \pi_{P,Q}\colon G/P\longrightarrow G/Q,\qquad gP\longmapsto gQ
+\]
+is a $G$-equivariant open quotient map. For $P\leq Q\leq R$ the
+successive projections compose to $\pi_{P,R}$.
+\record{F-cosetProjection}{Descent of the open quotient map from the group through its smaller stabilizer}{Groups.CompactQuotient.projection_isOpenQuotientMap}
+\evidence{derived}
+\audit{No closedness of $P$ or $Q$ is required. Open quotient maps are surjective and continuous.}
+\end{lemma}
+\begin{proofnote}{F-cosetProjection}{complete}
+The equality criterion for cosets makes the map well defined.
+Its composite with the quotient by $P$ is the quotient by $Q$,
+giving continuity and surjectivity. The image of an open set is the
+image in $G/Q$ of its open inverse image in $G$, hence is open by
+saturation. Equivariance and composition follow on representatives.
+\end{proofnote}
+
+\begin{theorem}[The fiber and its dependence on the lift]\label{F-projectionFibers}
+\uses{F-cosetProjection,F-transitiveOrbit}
+For $P\leq Q$ as above and $g\in G$, the map
+\[
+ \tau_g\colon Q/P\longrightarrow \pi_{P,Q}^{-1}(gQ),
+ \qquad qP\longmapsto gqP
+\]
+is a homeomorphism for the subspace topology on the fiber. It satisfies
+$\tau_{ag}(u)=a\tau_g(u)$ for $a\in G$ and
+$\tau_{gb}(u)=\tau_g(bu)$ for $b\in Q$.
+\record{F-projectionFibers}{Restriction of an open quotient to a saturated subspace and left translation}{Groups.CompactQuotient.fiberHomeomorph}
+\evidence{derived}
+\audit{The identity coset gives a distinguished fiber. A choice of lift for any other coset determines the identification up to the left action of $Q$ on $Q/P$.}
+\end{theorem}
+\begin{proofnote}{F-projectionFibers}{complete}
+At $g=1$ the map is the comparison for the subgroup $Q$. Its image
+is the indicated fiber because $xQ=Q$ means $x\in Q$. The set $Q$
+is saturated for the quotient map $p\colon G\to G/P$. Therefore for
+every open $V\subseteq G$ one has $p(V\cap Q)=p(V)\cap p(Q)$. This
+makes $Q\to p(Q)$ an open quotient map, giving the asserted topology.
+Left translation by $g$ is a homeomorphism carrying this fiber onto
+the fiber at $gQ$. Both identities follow by associativity.
+\end{proofnote}
+
+\begin{proposition}[Trivialization from a section]\label{F-projectionChart}
+\uses{F-projectionFibers}
+Let $U\subseteq G/Q$ and let $s\colon U\to G$ be continuous with
+$s(x)Q=x$. There is a homeomorphism over $U$
+\[
+ U\times Q/P\longrightarrow \pi_{P,Q}^{-1}(U),\qquad
+ (x,u)\longmapsto \tau_{s(x)}(u).
+\]
+For another such section $t$, the change from $s$-coordinates to
+$t$-coordinates sends $u$ to $t(x)^{-1}s(x)u$.
+\record{F-projectionChart}{Action on the base fiber. Smooth sections for closed Lie subgroups follow from Etingof, MIT 18.745, Fall 2020, Theorem 4.1(i), p. 28}{Groups.CompactQuotient.trivialization}
+\evidence{derived}
+\audit{An open cover by section domains gives local triviality. A set-theoretic choice of representatives alone gives no continuous product coordinates.}
+\end{proposition}
+\begin{proofnote}{F-projectionChart}{complete}
+Write $x=\pi_{P,Q}(y)$. Then $s(x)^{-1}y$ lies in the identity fiber,
+so the inverse sends $y$ to $(x,\tau_1^{-1}(s(x)^{-1}y))$. Both maps
+are continuous by the action, the section and the homeomorphism of
+the base fiber. Applying the second inverse to the first forward map
+gives the change of coordinates since $t(x)^{-1}s(x)\in Q$.
+\end{proofnote}
+
+\begin{corollary}[The smaller compact model of a fiber]\label{F-compactFiber}
+\uses{F-compactQuotient,F-transitiveOrbit,F-projectionFibers}
+Suppose $G=KP$, $K$ compact, $P$ closed and $P\leq Q$ in a topological
+group $G$. Then $Q/P$ is homeomorphic to $J_Q/J_P$ by the map
+$kJ_P\mapsto kP$ from $J_Q/J_P$ to $Q/P$.
+\record{F-compactFiber}{Restrict the compact model to the fiber of the projection}{Groups.CompactQuotient.compactFiberModel}
+\evidence{derived}
+\audit{If $Q$ is closed, $J_Q$ is compact and the fiber itself is compact. The homeomorphism does not require this last closedness assumption.}
+\end{corollary}
+\begin{proofnote}{F-compactFiber}{complete}
+The projection square commutes by \ref{F-transitiveOrbit}. The comparison
+$K/J_Q\to G/Q$ is injective and carries $J_Q$ to $Q$. Hence the
+homeomorphism $K/J_P\to G/P$ restricts to a homeomorphism of the
+two identity fibers. Apply \ref{F-projectionFibers} to each projection.
+When $Q$ is closed, $J_Q$ is a closed subspace of $K$, so its quotient
+is compact.
+\end{proofnote}
+
+\section{A point and a flag}\label{sec:F-diagonalOrbit}
+
+\begin{theorem}[The diagonal orbit of the two base points]\label{F-diagonalOrbit}
+\uses{F-compactQuotient,F-cosetProjection}
+Let $K,P$ be subgroups of a topological group $G$. Suppose
+$\iota_{K,P}$ is a homeomorphism, as holds for $G=KP$ with $K$ compact
+and $P$ closed. Then there is a $G$-equivariant homeomorphism
+\[
+ \Psi\colon G/(K\cap P)\longrightarrow G/K\times G/P,\qquad
+ g(K\cap P)\longmapsto(gK,gP),
+\]
+where $G$ acts diagonally on the product.
+\record{F-diagonalOrbit}{General topological argument for the map in Harrach, Poisson transforms for differential forms, arXiv 1604.00297v2, section 2.1, p. 2}{Groups.CompactQuotient.diagonalHomeomorph}
+\evidence{derived}
+\audit{Harrach treats connected semisimple groups with finite center. The argument here uses only the orbit comparison. The subgroup in the denominator on the left is viewed inside $G$.}
+\end{theorem}
+\begin{proofnote}{F-diagonalOrbit}{complete}
+The two projections give continuity and equivariance. Equality in
+both coordinates means that the quotient of representatives belongs
+to both subgroups, giving injectivity. Consider
+\[
+ (g,k)\longmapsto(gK,gkP)
+ \quad\text{from }G\times K\text{ to }G/K\times G/P.
+\]
+This is an open quotient map. Indeed, first apply the open quotient
+$k\mapsto kP$ in the second coordinate, then the homeomorphism
+$(g,y)\mapsto(g,gy)$, then the open quotient by $K$ in the first
+coordinate. This composite factors as the continuous map
+$(g,k)\mapsto gk(K\cap P)$ followed by $\Psi$. Thus $\Psi$ is
+itself a quotient map, and injectivity proves the assertion.
+\end{proofnote}
+
+\begin{corollary}[The symmetric space together with a real flag]\label{F-pairOfPoints}
+\uses{S-symmetricPair,F-realFlags,F-compactModel,F-realProjection,F-compactFiber,F-diagonalOrbit}
+For a connected linear real reductive group with the data of
+\ref{F-realFlags}, write $X=G/K$ and $J_F=Z_K(\mathfrak a_F)$. Then
+\[
+ G/J_F\simeq X\times\mathcal F_F(G),\qquad
+ gJ_F\longmapsto(gK,gP_F)
+\]
+is a $G$-equivariant diffeomorphism. For $F\subseteq F'$ passage
+from $G/J_F$ to $G/J_{F'}$ keeps the point in $X$ and forgets part of
+the flag. The fiber at the base pair is $J_{F'}/J_F$.
+\record{F-pairOfPoints}{The compact flag stabilizer and the smooth orbit theorem in Etingof, MIT 18.745, Fall 2020, Proposition 4.12 and Corollary 4.13, p. 31}{Groups.CompactQuotient.realFlagPair}
+\evidence{derived}
+\audit{For $F$ empty, $J_F=M=Z_K(\mathfrak a)$, giving $G/M$ over $G/K$ with fiber $K/M$. For $F=\Delta$ the flag is a point and $J_F=K$.}
+\end{corollary}
+\begin{proofnote}{F-pairOfPoints}{complete}
+The compact model gives $J_F=K\cap P_F$ and the required orbit
+comparison. By \ref{F-diagonalOrbit} the diagonal orbit is the whole
+product. It is therefore embedded, so the smooth orbit theorem
+identifies the quotient by its stabilizer with the product by a
+diffeomorphism. On representatives the map for $F\subseteq F'$ sends
+$(gK,gP_F)$ to $(gK,gP_{F'})$. The identity fiber is
+$P_{F'}/P_F$, with compact model $J_{F'}/J_F$ by
+\ref{F-compactFiber} and smooth comparison by \ref{F-realProjection}.
+\end{proofnote}
+
+\section{Orthogonal and unitary models of linear flags}\label{sec:F-isometryGroup}
+
+\begin{definition}[The operator group and its isometries]\label{F-isometryGroup}
+\uses{F-linearFlags,F-linearParabolic}
+Take $k=\mathbb R$ or $\mathbb C$ and an $n$-dimensional inner product
+space $V$ over $k$. Let $G$ be the group of units in the algebra of
+continuous $k$-linear endomorphisms of $V$, with its operator norm
+topology. Write $K$ for the image in $G$ of the unitary operators
+$u^*u=uu^*=1$. These are the orthogonal operators over $\mathbb R$
+and the unitary operators over $\mathbb C$. Write $\rho$ for the
+homomorphism from $G$ to $GL(V)$ forgetting continuity. For an ordered
+basis $b$ and $D\subseteq\{0,\ldots,n\}$ put
+\[
+ P=\rho^{-1}(P_D(b)),\qquad J=K\cap P.
+\]
+Let $G$ act on $\operatorname{Fl}_D(V)$ through $\rho$.
+\record{F-isometryGroup}{The operator algebra of a finite dimensional inner product space and the stabilizer of a coordinate flag}{Groups.OrthogonalFlags.isometryGroup}
+\evidence{derived}
+\audit{All complex operators are complex linear. The unitary condition is equivalent to preservation of the inner product for an invertible operator. The real group here includes both determinant signs when $n>0$.}
+\end{definition}
+
+\begin{lemma}[Orthonormal bases adapted to partial flags]\label{F-orthogonalBasis}
+\uses{F-isometryGroup,F-coordinate,F-adapted}
+Ordered Gram--Schmidt orthonormalization sends every basis $b$ to a
+basis $c$ with $E_d(c)=E_d(b)$ for all $0\leq d\leq n$. In particular
+each flag of type $D$ admits a single adapted orthonormal basis.
+\record{F-orthogonalBasis}{Upper triangularity of the Gram--Schmidt change of basis and equality of dimensions}{Groups.OrthogonalFlags.exists_adapted_orthonormalBasis}
+\evidence{derived}
+\audit{The orthonormalization uses the original index order. No choice from a positive dimensional subspace is needed in dimension zero.}
+\end{lemma}
+\begin{proofnote}{F-orthogonalBasis}{complete}
+The vector with index $j$ is obtained by subtracting its projections
+onto the earlier orthonormal vectors, then normalizing. Independence
+of the original basis makes the remainder nonzero. Thus $b_j$ has
+zero coefficient along $c_i$ whenever $j<i$. By \ref{F-coordinate}
+this gives $E_d(b)\subseteq E_d(c)$ for every $d$, and the two spaces
+have dimension $d$. Apply the conclusion to the basis of \ref{F-adapted}.
+\end{proofnote}
+
+\begin{theorem}[Transitivity of the isometry group]\label{F-isometryAction}
+\uses{F-orthogonalBasis,F-linearParabolic}
+The group $K$ acts transitively on $\operatorname{Fl}_D(V)$ for every
+choice of $D$. For any ordered basis $b$ the corresponding stabilizer
+satisfies $G=KP$.
+\record{F-isometryAction}{Transport of orthonormal bases followed by the stabilizer criterion}{Groups.OrthogonalFlags.factorization}
+\evidence{derived}
+\audit{Even for an orthonormal coordinate basis the factorization has the ambiguity $J$. A triangular factor with positive real diagonal would require additional normalization.}
+\end{theorem}
+\begin{proofnote}{F-isometryAction}{complete}
+Choose adapted orthonormal bases for two flags. The linear operator
+taking the first basis to the second is an isometry and takes every
+retained subspace to the corresponding subspace. Apply this to
+$E_D(b)$ and $gE_D(b)$. For the resulting $u\in K$ one has
+$u^{-1}g\in P$, giving the asserted product.
+\end{proofnote}
+
+\begin{theorem}[Compact quotient of the operator group]\label{F-compactLinear}
+\uses{F-isometryAction,F-compactQuotient,F-blockUpper,F-quotient}
+The homomorphism $\rho$ is an isomorphism of groups, $K$ is compact
+and $P$ is closed in $G$. There are a $K$-equivariant homeomorphism
+and a $G$-equivariant bijection, respectively,
+\[
+ K/J\longrightarrow G/P,\quad uJ\longmapsto uP,\qquad
+ G/P\longrightarrow\operatorname{Fl}_D(V),\quad
+ gP\longmapsto \rho(g)E_D(b).
+\]
+In particular the quotient topology on the flag set is compact and
+Hausdorff.
+\record{F-compactLinear}{Finite dimensional continuity, compactness of unitary operators, and closedness of linear incidence conditions}{Groups.OrthogonalFlags.compactModel}
+\evidence{derived}
+\audit{The topology on the tuples in this statement is transported from the homogeneous quotient. A comparison with a topology on a product of Grassmannians requires another argument.}
+\end{theorem}
+\begin{proofnote}{F-compactLinear}{complete}
+Every linear endomorphism is continuous in finite dimension, as is
+the inverse of an invertible one. Inversion is continuous on the
+units, so their topology agrees with the subspace topology in the
+operator algebra. The unitary equations define a closed set of
+operators with norm at most one. This set is compact in finite
+dimension, and its inclusion in the units is continuous since
+inversion there is the adjoint. For each $j<d$ with $d\in D$, the
+condition $g b_j\in E_d(b)$ is closed by continuity of evaluation
+and closedness of the fixed subspace. Their intersection is exactly
+$P$ by \ref{F-blockUpper}. The two comparisons now follow from
+\ref{F-compactQuotient} and \ref{F-quotient}.
+\end{proofnote}
+
+\begin{lemma}[Independence of the quotient topology]\label{F-flagTopology}
+\uses{F-compactLinear,F-isometryAction}
+For any fixed $D$, the quotient topology transported to
+$\operatorname{Fl}_D(V)$ is independent of the coordinate basis $b$.
+The orbit map $g\mapsto \rho(g)E_D(b)$ is an open quotient map for
+this topology. The induced bijection from $K/J$ onto the tuples is
+a homeomorphism. The $G$-action and its restriction to $K$ are jointly
+continuous.
+\record{F-flagTopology}{A change of base flag is right translation on the source of the orbit map}{Groups.OrthogonalFlags.quotientTopology_eq}
+\evidence{derived}
+\audit{One may also change the base flag by any element of $G$. The proof concerns a fixed inner product and fixed dimension set.}
+\end{lemma}
+\begin{proofnote}{F-flagTopology}{complete}
+The orbit map at $E_D(b)$ is the quotient by $P$ followed by the
+homeomorphism defining the transported topology. For another basis
+$c$, choose $u\in K$ with $\rho(u)E_D(b)=E_D(c)$ using
+\ref{F-isometryAction}. The orbit map at $E_D(c)$ is the orbit map
+at $E_D(b)$ precomposed with $g\mapsto gu$. This is a homeomorphism
+of $G$, so it leaves the quotient topology unchanged. Compose the
+two comparisons of \ref{F-compactLinear} to obtain the compact
+homeomorphism. The action on $G/P$ descends from multiplication via
+the open quotient $G\times G\to G\times G/P$. Transport it through
+the equivariant homeomorphism and restrict the first variable to $K$.
+\end{proofnote}
+
+\begin{proposition}[The blocks of the compact stabilizer]\label{F-orthogonalBlocks}
+\uses{F-isometryGroup,F-orthogonalBasis,F-compactLinear}
+Write $0=d_0<d_1<\cdots<d_r=n$ for the distinct elements of
+$D\cup\{0,n\}$ in increasing order, and put
+\[
+ W_i=E_{d_i}(b)\cap E_{d_{i-1}}(b)^\perp,\qquad m_i=d_i-d_{i-1}.
+\]
+Then $V$ is the orthogonal direct sum of the $W_i$ and $J$ consists
+of those isometries preserving every $W_i$. Equivalently an isometry
+in $J$ preserves every $E_e(b)\cap E_d(b)^\perp$ for
+$d,e\in D\cup\{0,n\}$, and these conditions characterize $J$.
+In adapted orthonormal
+coordinates this gives the compact models
+\[
+ O(n)\big/\prod_{i=1}^r O(m_i)
+ \quad\text{and}\quad
+ U(n)\big/\prod_{i=1}^r U(m_i)
+\]
+over the real and complex fields respectively.
+\record{F-orthogonalBlocks}{Ye, Wong and Lim, Optimization on flag manifolds, arXiv 1907.00949v2, (8), p. 9. Bykov, Flag manifold sigma-models, arXiv 1901.02861v1, (4), p. 5}{Groups.OrthogonalFlags.stabilizerBlocks}
+\evidence{derived}
+\audit{Only formula (4) is used from Bykov. In general the stabilizer is parabolic. It is a maximal proper parabolic precisely for one retained dimension strictly between zero and $n$.}
+\end{proposition}
+\begin{proofnote}{F-orthogonalBlocks}{complete}
+In an adapted orthonormal basis $W_i$ is spanned by the vectors with
+indices $d_{i-1}\leq j<d_i$. An isometry preserving a subspace
+preserves its orthogonal complement. Thus each element of $J$
+preserves the blocks. Conversely every retained space is a sum of
+initial blocks, so block preservation suffices. The interval spaces
+are sums of consecutive blocks when $d<e$ and zero otherwise.
+Taking $d=0$ recovers each retained space. Arbitrary isometries
+of the blocks act by their orthogonal direct sum, giving the stated
+stabilizers. For $n=0$ the sum is empty and the product is trivial.
+\end{proofnote}
+
+\begin{corollary}[The compact model respects restriction]\label{F-compactLinearForget}
+\uses{F-flagTopology,F-forget,F-transitiveOrbit,F-cosetProjection,F-projectionFibers,F-compactFiber}
+For $D'\subseteq D$ and the same basis $b$, let $P',J'$ denote
+the two subgroups for $D'$. Forgetting the subspaces in $D\setminus D'$
+is an open quotient map and agrees in compact coordinates with
+$uJ\mapsto uJ'$. The fiber above
+the coordinate flag of type $D'$ is homeomorphic to $J'/J$ and
+to $P'/P$. Both identifications send a coset represented by $p$ to
+$\rho(p)E_D(b)$.
+\record{F-compactLinearForget}{Restriction of the comparison square and the two identity fiber models}{Groups.OrthogonalFlags.forget_compactEquiv}
+\evidence{derived}
+\audit{Forgetting all proper subspaces gives the original compact quotient as a fiber. Keeping every dimension unchanged gives a one point fiber.}
+\end{corollary}
+\begin{proofnote}{F-compactLinearForget}{complete}
+The inclusions $P\leq P'$ and $J\leq J'$ follow from the stabilizer
+conditions. Both paths take $uJ$ to the tuple of spaces
+$\rho(u)E_d(b)$ for $d\in D'$. The corresponding formula for $gP$
+identifies restriction with the open quotient map of
+\ref{F-cosetProjection}. Its fiber over $P'$ is $P'/P$ by
+\ref{F-projectionFibers}. Apply \ref{F-compactFiber} to $G=KP$ for
+the other presentation.
+\end{proofnote}

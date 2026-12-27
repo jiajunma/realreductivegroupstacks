@@ -4,383 +4,383 @@ We distinguish the real wave front set, the associated variety in the complex no
 
 \section{Good filtrations and equivariant orbit coefficients}\label{sec:A-variety}
 
-\begin{definition}[关联循环的重数]\label{A-cycle}
+\begin{definition}[Multiplicities in the associated cycle]\label{A-cycle}
 \uses{A-variety,A-radicalInvariant}
-在最大维不可约分支的泛点对分次模局部化，长度为 $m_i$，$AC(V)=\sum m_i[\overline{\mathcal O_i}]$。约定只取最高维；讨论非纯维模时须标明维数层。
+Localize the graded module at the generic point of each irreducible component of maximal dimension. Write $m_i$ for its length there and put $AC(V)=\sum m_i[\overline{\mathcal O_i}]$. Our convention retains only the top dimension. For modules whose support is not pure-dimensional, specify the dimension stratum under consideration.
 \record{A-cycle}{Vogan, associated varieties; SV introduction}{cycles.cycle}
 \evidence{derived}
-\audit{长度包含横向非约化重数，不能只取约化纤维维数。}
+\audit{The length includes transverse multiplicities from nonreduced structure. The dimension of the reduced fiber alone need not recover them.}
 \end{definition}
 
-\begin{definition}[关联特征的轨道系数]\label{A-fiber}
+\begin{definition}[Orbit coefficients of the associated character]\label{A-fiber}
 \uses{A-variety}
-在开稠密轨道的邻域去掉其他分支和边界，以轨道理想逐次过滤相干模。各层限制到轨道的等变向量丛在代表点取纤维并求和，得稳定子表示环中的类。忘去作用取维数给关联循环的系数。
+Near a dense open orbit of a component, remove the other components and the boundary. Filter the coherent module by powers of the orbit ideal. Restrict the successive quotients to the orbit, take the fibers of the resulting equivariant vector bundles at a representative point and add their classes in the representation ring of the stabilizer. Forgetting the action and taking dimensions gives the corresponding coefficient of the associated cycle.
 \record{A-fiber}{Vogan, isotropy representations; BMSZ sections 4--5}{cycles.fiber}
 \evidence{derived}
-\audit{Adams--Vogan (4.2e--h) 对每个开轨道的稳定子表示环系数写 $\mu_Y(X)$，称带此系数的和为 associated cycle，取维数后才称 weak associated cycle。本书 AC 指数值顶维循环；对非纯维支撑还须选维数层。BMSZ 对轨道数据另取复系数。}
+\audit{Adams--Vogan (4.2e--h) write $\mu_Y(X)$ for the coefficient in the representation ring of the stabilizer of each open orbit. They call the sum with these coefficients the associated cycle and its image under dimension the weak associated cycle. In this book AC denotes the numerical top-dimensional cycle. For support of mixed dimensions one must also specify a dimension stratum. BMSZ further use complex coefficients for orbit data.}
 \end{definition}
 
 \section{Wave front sets and cycles}\label{sec:A-wave}
 
 If a covering kernel acts trivially on the base, a rank or numerical support may still discard its action on the fiber. Applying the Schmid--Vilonen comparison to a nonlinear group requires an equivariant localization and a microlocal comparison in that sector.
 
-\begin{definition}[波前方向与波前循环]\label{A-wave}
+\begin{definition}[Wave front directions and the wave front cycle]\label{A-wave}
 \uses{C-germ}
-固定指数坐标，取特征标分布在单位元的光滑波前纤维。实非零余向量 $\xi$ 在其补集中，恰当且仅当存在单位元附近为一的紧支撑截断和包含 $\xi$ 的开锥，使截断分布的 Fourier 变换在该锥按任意多项式阶速降。检测实频率 $\eta$ 取核 $e^{-i\langle\eta,Y\rangle}$；几何特征标积分作用于测试函数时取相反号。本文将此纤维乘 $i$ 置于 $i\mathfrak g_0^*$，不添零。从首项的轨道 Fourier 展开取得 $WF_{\mathrm{cyc}}=\sum c_j[\overline{\Omega_j}]$。支撑、测度与系数是三类数据。
+Fix exponential coordinates and take the fiber of the smooth wave front set of the character distribution at the identity. A nonzero real covector $\xi$ lies outside this fiber exactly when there exist a compactly supported smooth cutoff equal to one near the identity and an open cone containing $\xi$ such that the Fourier transform of the localized distribution decays faster than every inverse power in that cone. To test a real frequency $\eta$, use the kernel $e^{-i\langle\eta,Y\rangle}$. The geometric character integral uses the opposite sign when applied to test functions. We multiply the fiber by $i$ to place it in $i\mathfrak g_0^*$ and do not adjoin zero. The orbital Fourier expansion of the leading term gives $WF_{\mathrm{cyc}}=\sum c_j[\overline{\Omega_j}]$. Its support, measures and coefficients are separate data.
 \record{A-wave}{Smooth wave front set in a chart; Schmid--Vilonen 2000, p.1072, (1.2) for the leading cycle}{cycles.wave}
 \evidence{derived}
-\audit{分布的光滑与解析波前、表示全部矩阵系数的波前须以定理比较。}
+\audit{Comparing the smooth and analytic wave front sets of the distribution with the wave front set defined using all matrix coefficients of the representation requires comparison theorems.}
 \end{definition}
 
-\begin{theorem}[实轨道与对称幂零轨道]\label{A-sekiguchi}
+\begin{theorem}[Real and symmetric nilpotent orbits]\label{A-sekiguchi}
 \uses{S-theta,A-variety}
-先用复半单代数的连通伴随群、连通实伴随群和相配的连通复紧子群；中心上的幂零分量为零。固定复幂零轨道，其与 $\mathfrak p^*$ 的交中的 $K_\mathbb C$ 轨道，与对应实余代数幂零轨道有 Kostant--Sekiguchi 双射。通过正规 $\mathfrak{sl}_2$ 三元组与 Cayley 变换实现。
+Start with the connected adjoint group of a complex semisimple algebra, the connected real adjoint group and the corresponding connected complexification of the compact subgroup. The central component of a nilpotent element is zero. Fix a complex nilpotent orbit. The Kostant--Sekiguchi correspondence gives a bijection between the $K_\mathbb C$-orbits in its intersection with $\mathfrak p^*$ and the corresponding real nilpotent coadjoint orbits. Normal $\mathfrak{sl}_2$-triples and the Cayley transform realize the bijection.
 \record{A-sekiguchi}{Schmid--Vilonen, On the geometry of nilpotent orbits, (7.4)--(7.11), including note 3}{cycles.sekiguchi}
 \evidence{source}
-\audit{需追踪实结构、乘 $i$、分支群与取向。}
+\audit{Keep track of the real structure, multiplication by $i$, component groups and orientations.}
 \end{theorem}
 \begin{proofnote}{A-sekiguchi}{reference}
-用不变双线性型识别伴随与余伴随空间，实侧按 SV 约定乘 $i$。在 Schmid--Vilonen《On the geometry of nilpotent orbits》§7，取与实结构及 Cartan 对合相容的 $\mathfrak{sl}_2$ 同态 $\Phi$，并以 $e,h,f$ 为标准三元组。(7.4) 用 $\Phi(ie)$ 参数化非零实轨道的核（模实紧群共轭）；(7.5) 对复侧使用 $\Phi((h+ie+if)/2)$。两项都是同一复幂零轨道的元素，在同一同态类上读两次得到双射；反向由该类的唯一性得到。零轨道单独配对到零。(7.11) 与脚注 3 指明复共轭或实侧取负会改变这套对应的标号。存在和共轭唯一性用原文的三元组/核定理；覆盖群的纤维表示与分支群作用须另作比较。
+Identify the adjoint and coadjoint spaces by an invariant bilinear form and multiply by $i$ on the real side following the SV convention. In Schmid--Vilonen, On the geometry of nilpotent orbits, Section 7, take an $\mathfrak{sl}_2$-homomorphism $\Phi$ compatible with the real structure and the Cartan involution, with standard triple $e,h,f$. Formula (7.4) parametrizes the cores of nonzero real orbits by $\Phi(ie)$ up to conjugacy by the real compact group. Formula (7.5) uses $\Phi((h+ie+if)/2)$ on the complex side. Both elements belong to the same complex nilpotent orbit. Evaluating the same homomorphism class in these two ways gives the correspondence, and uniqueness of the class gives the inverse. Pair the zero orbit separately with zero. Formula (7.11) and footnote 3 explain how complex conjugation or negation on the real side changes the labels in this correspondence. Existence and uniqueness up to conjugacy use the triple and core theorems of that paper. Fiber representations for covering groups and the component group actions require a separate comparison.
 \end{proofnote}
 
-\begin{definition}[渐近支撑]\label{A-asymptotic}
+\begin{definition}[Asymptotic support]\label{A-asymptotic}
 \uses{H-finite}
-对 $K$ 型最高权的支撑 $S$，取 $t_j\lambda_j$ 的极限，其中 $\lambda_j\in S,t_j\downarrow0$，得到闭正室内的渐近 $K$ 支撑。对实余轨道集合可同样取渐近锥，位于不同的余空间。
+Let $S$ be the support of the highest weights of the $K$-types. The limits of $t_j\lambda_j$ with $\lambda_j\in S,t_j\downarrow0$ form the asymptotic $K$-support in the closed positive chamber. One may form the asymptotic cone of a set of real coadjoint orbits in the same way, in a different dual space.
 \record{A-asymptotic}{Kobayashi, Discrete decomposability II, (2.7.1a--b); Kashiwara--Vergne}{cycles.asymptotic}
 \evidence{source}
-\audit{两者与波前方向的联系需限制或矩映射及紧群不变化，不作恒等。}
+\audit{Relating either set to wave front directions requires restriction or a moment map and saturation under the compact group. We make no direct identification of these sets.}
 \end{definition}
 
-\begin{theorem}[离散系列的几何实现]\label{A-schmid}
+\begin{theorem}[Geometric realization of the discrete series]\label{A-schmid}
 \uses{C-discrete,X-flag}
-在 Schmid--Wolf 导言复述的连通线性实半单群上，取紧 Cartan 和由 Borel 指定的复结构。选离散系列正则参数以及与之匹配、满足该复结构负性条件的可积线丛特征。在 $G/T$ 的相应齐性线丛上，合适次数的平方可积调和 Dolbeault 形式实现相应离散系列。
+For a connected linear real semisimple group as in the introduction of Schmid--Wolf, fix a compact Cartan and a complex structure determined by a Borel subgroup. Choose a regular discrete series parameter and a matching line bundle character that integrates to the Cartan and satisfies the negativity condition for that complex structure. Square-integrable harmonic Dolbeault forms of the appropriate degree with values in the corresponding homogeneous line bundle on $G/T$ realize the discrete series with this parameter.
 \record{A-schmid}{Schmid--Wolf, Geometric quantization and derived functor modules, pp. 49--50 and ref. 21; Schmid, Ann. Math. 103 (1976), 375--394}{cycles.schmid}
 \evidence{source}
-\audit{已核 Schmid--Wolf 印刷 pp.49--51 与 p.112 的 [21] 书目；一般带符号次数及线丛权的半和移位仍待核 Schmid 原篇。对圆盘及有限旋转覆盖，\ref{A-discBergman}、\ref{A-discHarmonicDegree} 独立给出两者，\ref{A-discSheafComparison} 检验从调和到普通层同调的映射。其他非线性群及极限离散系列须另证。}
+\audit{We checked the printed pp. 49--51 of Schmid--Wolf and their bibliography entry [21] on p. 112. The general degree with its sign conventions and the half-sum shift of the line bundle weight still require verification in Schmid's original paper. For the disc and finite covers of the rotation group, \ref{A-discBergman} and \ref{A-discHarmonicDegree} determine both independently, and \ref{A-discSheafComparison} tests the map from harmonic to ordinary sheaf cohomology. Other nonlinear groups and limits of discrete series require separate proofs.}
 \end{theorem}
 \begin{proofnote}{A-schmid}{reference}
-在紧 Cartan 情形，Borel 的极化给 $G/T$ 不变复结构，Cartan 的可积字符给实际的齐性全纯线丛。先用 $G$ 不变度量及线丛 Hermitian 度量构造平方可积 Dolbeault 复形，取闭算子意义的约化 $L^2$ 上同调。Hilbert 复形的正交分解把它等距识别为同时处于 $\bar\partial$ 及其伴随的核的形式。Schmid--Wolf pp.49--50 在其符号和负性范围引用 Schmid 1976（参考文献 21）：除指定次数 $s$ 外该上同调为零，第 $s$ 群携带相应离散系列。普通层上同调在相应 Fréchet 模中给出另一整体化；从 $L^2$ 模到它的比较用原文所引稠密嵌入与 HC 模识别。Hilbert 复形分解本身既不能推出其他次数消失，也不能识别所得表示。此处所核为 Schmid--Wolf 对定理的引用；原始调和估计和 $s$ 随正根选择的换算仍需直接核对。
+For a compact Cartan, the polarization given by the Borel subgroup defines an invariant complex structure on $G/T$. A character that integrates to the Cartan gives an actual homogeneous holomorphic line bundle. Use a $G$-invariant metric and a Hermitian metric on the bundle to form the square-integrable Dolbeault complex and take reduced $L^2$-cohomology for the closed operators. The orthogonal decomposition of a Hilbert complex identifies this cohomology isometrically with the joint kernel of $\bar\partial$ and its adjoint. In their conventions and negativity range Schmid--Wolf, pp. 49--50, cite Schmid (1976), reference 21, for vanishing outside the specified degree $s$ and for the realization of the corresponding discrete series in degree $s$. Ordinary sheaf cohomology gives another globalization in the corresponding Fréchet module. The comparison from the $L^2$-module uses the dense embedding and the identification of Harish--Chandra modules cited there. The Hilbert complex decomposition alone implies neither the vanishing in other degrees nor the identification of the representation. We have checked Schmid--Wolf's citation of the theorem. The original harmonic estimates and the conversion of $s$ under changes of positive roots still require direct verification.
 \end{proofnote}
 
-\begin{definition}[整个分次模的等变类]\label{A-gradedCharacter}
+\begin{definition}[The equivariant class of the full graded module]\label{A-gradedCharacter}
 \uses{A-variety,A-fiber}
-在幂零锥与 $\mathfrak k^\perp$ 的交上，取 $\mathrm{gr}\,V$ 在等变相干层 Grothendieck 群中的类。其在开层按支撑过滤的像给出轨道纤维类。若保留次数还须记录伸缩作用和滤过平移，不同移位可改变次数特征。
+On the intersection of the nilpotent cone with $\mathfrak k^\perp$, take the class of $\mathrm{gr}\,V$ in the Grothendieck group of equivariant coherent sheaves. Its image on the open stratum for the support filtration gives the orbit fiber classes. To retain the grading, record the dilation action and the shift of the filtration as well. Different shifts can change the graded character.
 \record{A-gradedCharacter}{Adams--Vogan, Associated varieties; BMSZ sections 4--5}{cycles.gradedCharacter}
 \evidence{source}
-\audit{全支撑的等变类、开轨道上的 associated character 与取秩的数值循环三者应分别比较。}
+\audit{Compare separately the equivariant class on the entire support, the associated character on the open orbits and the numerical cycle obtained by taking ranks.}
 \end{definition}
 
 \section{Signed multiplicities on nilpotent orbits}\label{sec:A-orbitCoreSlice}
 
-\begin{lemma}[临界点的定向法切片]\label{A-orbitCoreSlice}
+\begin{lemma}[An oriented normal slice at a critical point]\label{A-orbitCoreSlice}
 \uses{A-sekiguchi}
-在 SV (6.11) 的约化后，取连通实半单群、非零复幂零轨道 $\mathcal O$、其中的 $K_{\mathbb C}$ 轨道 $\mathcal O_p\subset\mathfrak p$ 及实轨道 $\mathcal O_j\subset i\mathfrak g_0$。以 SV (6.19)--(6.21) 的不变 Hermitian 范数定义射影矩映射 $m$，即以 $\|\zeta\|^{-2}$ 乘沿 $\exp(tu)$ 的范数平方在零点的导数，作为 $2\operatorname{Re}\langle m(\zeta),u\rangle$。在 $\mathcal O_j$ 中取 $\|m\|^2$ 的临界点 $v_0$。存在 $\ker(\operatorname{ad}v_0)\cap\mathfrak g_0$ 在 $\mathfrak g_0$ 的实补 $\mathfrak q$ 及小半径 $a$，使切片 $N(v_0,a)=\{\operatorname{Ad}(\exp(iu))v_0:u\in\mathfrak q,\ \|u\|<a\}$ 满足下述结论。令 $f_s(\zeta)=\operatorname{Ad}(\exp(s^{-1}\operatorname{Re}\zeta))\zeta$。当 $s>0$ 足够小时，若 $\mathcal O_j$ 是指定的 Sekiguchi 伙伴，则 $f_s(\mathcal O_p)$ 与该切片横截相交一次，交数为 $+1$；若不是伙伴，则无交点。
+After the reduction in SV (6.11), take a connected real semisimple group, a nonzero complex nilpotent orbit $\mathcal O$, a $K_{\mathbb C}$-orbit $\mathcal O_p\subset\mathfrak p$ in it and a real orbit $\mathcal O_j\subset i\mathfrak g_0$ in it. Use the invariant Hermitian norm in SV (6.19)--(6.21) to define the projective moment map $m$. Multiplying the derivative at zero of the squared norm along $\exp(tu)$ by $\|\zeta\|^{-2}$ gives $2\operatorname{Re}\langle m(\zeta),u\rangle$. In $\mathcal O_j$ choose a critical point $v_0$ of $\|m\|^2$. There exist a real complement $\mathfrak q$ to $\ker(\operatorname{ad}v_0)\cap\mathfrak g_0$ in $\mathfrak g_0$ and a small radius $a$ with the following property for the slice $N(v_0,a)=\{\operatorname{Ad}(\exp(iu))v_0:u\in\mathfrak q,\ \|u\|<a\}$. Set $f_s(\zeta)=\operatorname{Ad}(\exp(s^{-1}\operatorname{Re}\zeta))\zeta$. For sufficiently small $s>0$, if $\mathcal O_j$ is the designated Sekiguchi partner, then $f_s(\mathcal O_p)$ meets the slice transversely at one point with intersection number $+1$. Otherwise there is no intersection.
 \record{A-orbitCoreSlice}{Schmid--Vilonen (2000), (6.15), Lemmas 6.24--6.25, 6.28--6.29, pp. 1102--1106}{cycles.criticalOrbitSlice}
 \evidence{source}
-\audit{采用使 $\mathcal O_j$ 在 $v_0$ 与切片交数为 $+1$ 的取向。这里的射影矩映射与余切丛的 Springer 矩映射不同。}
+\audit{Orient the slice so that its intersection number with $\mathcal O_j$ at $v_0$ is $+1$. The projective moment map here differs from the Springer moment map on the cotangent bundle.}
 \end{lemma}
 \begin{proofnote}{A-orbitCoreSlice}{reference}
-6.24 的矩映射临界集在每个实轨道上与恰一个紧实群乘正实缩放的轨道相交，故能选 $v_0$。6.25 用相容的 $\mathfrak{sl}_2$ 三元组辨认伙伴，但只跟踪一条轨迹。保证指定切片的交点数、横截与符号的是 6.29，文中将其及其所用的 6.28 估计交给配套的幂零轨道论文。这里保留原引理作输入。
+By (6.24) the critical set of the moment map norm on each real orbit is a single orbit under the real compact group and positive real dilations. This gives the choice of $v_0$. Formula (6.25) uses compatible $\mathfrak{sl}_2$-triples to identify the partner but tracks only one trajectory. Lemma (6.29) supplies the intersection count, transversality and sign for the specified slice. SV refer its proof and the estimate (6.28) used in it to the companion paper on nilpotent orbits. We retain that lemma as an input.
 \end{proofnote}
 
-\begin{lemma}[活动切片的边界不能趋近零参数]\label{A-sliceBoundary}
+\begin{lemma}[Uniform avoidance of the boundary of a moving slice near parameter zero]\label{A-sliceBoundary}
 \uses{A-orbitCoreSlice}
-在同一非零复轨道内缩小 $a$，并以上述同一补空间对 $v_0$ 附近的 $v\in\mathcal O_j$ 定义 $N(v,a)$。存在 $v_0$ 的邻域与 $\delta>0$，使对其中的 $v$ 和 $0<s<\delta$，$f_s(\mathcal O_p)$ 不遇侧边界 $\partial N(v,a)$。
+Shrink $a$ within the same nonzero complex orbit and use the same complement to define $N(v,a)$ for $v\in\mathcal O_j$ near $v_0$. There exist a neighborhood of $v_0$ and $\delta>0$ such that for $v$ in that neighborhood and $0<s<\delta$, the set $f_s(\mathcal O_p)$ avoids the lateral boundary $\partial N(v,a)$.
 \record{A-sliceBoundary}{Schmid--Vilonen (2000), (5.13), (6.30)--(6.31), (6.41), pp. 1097, 1106--1109}{cycles.noBoundaryEscape}
 \evidence{derived}
-\audit{这是对载体极限的控制。只知极限循环的非零支撑不足以排除抵消的分支。}
+\audit{This controls limits of the underlying sets. The nonzero support of the limiting cycle alone cannot rule out branches that cancel.}
 \end{lemma}
 \begin{proofnote}{A-sliceBoundary}{complete}
-在 $v_0$ 的小乘积坐标内，$N(v_0,a)$ 仅于中心点遇到 $i\mathfrak g_0$。选取闭半径也在同一坐标片内。若断言失败，可取 $v_\ell\to v_0$、$s_\ell\downarrow0$ 及 $u_\ell\in\mathfrak q$，$\|u_\ell\|=a$，使 $\operatorname{Ad}(\exp(iu_\ell))v_\ell\in f_{s_\ell}(\mathcal O_p)$。紧球面给收敛子列，极限在 $\partial N(v_0,a)$。另一方面，SV 对 (5.13) 的载体估计（在 (6.37b)、(6.41) 的证明中使用）使任何这样的极限都在 $i\mathfrak g_0$，矛盾。因而临界点附近从零跑到切片边缘的曲线不可能全部压缩到 $s=0$。
+In small product coordinates at $v_0$, the slice $N(v_0,a)$ meets $i\mathfrak g_0$ only at its center. Choose the radius so the closed slice lies in the same chart. If the claim failed, we could choose $v_\ell\to v_0$, $s_\ell\downarrow0$ and $u_\ell\in\mathfrak q$ with $\|u_\ell\|=a$ such that $\operatorname{Ad}(\exp(iu_\ell))v_\ell\in f_{s_\ell}(\mathcal O_p)$. Compactness of the sphere gives a convergent subsequence with limit in $\partial N(v_0,a)$. But the estimate on the underlying sets for SV (5.13), used in the proofs of (6.37b) and (6.41), puts every such limit in $i\mathfrak g_0$, a contradiction. Thus paths running from the center to the edge of a slice near the critical point cannot all collapse to $s=0$.
 \end{proofnote}
 
-\begin{lemma}[有分支时的基本类求和]\label{A-componentOrbitClass}
+\begin{lemma}[Summing fundamental classes over connected components]\label{A-componentOrbitClass}
 \uses{A-sekiguchi}
-在 SV 第六节的群类与固定 $2k$ 维复幂零轨道层上，一个完整 $K_{\mathbb C}$ 轨道的基本类是其各连通分支按复取向的基本类之和。实侧取由轨道辛形式规定的取向也有同样公式。在相应的顶维局部有限同调中，这些全轨道和分别构成不变部分的基。连通分支间的双射若与实极大紧群的分支作用相容，且每个连通基本类以正号送到伙伴，就把这些全轨道和以系数一送至对应全轨道和。
+For the groups of SV, Section 6, work on the stratum of complex nilpotent orbits of dimension $2k$. The fundamental class of a full $K_{\mathbb C}$-orbit is the sum of the fundamental classes of its connected components with their complex orientations. The same statement holds on the real side with the orientations determined by the orbital symplectic forms. On each side these full orbit sums form a basis for the invariant part of the corresponding top-dimensional locally finite homology. A bijection between connected components compatible with the component action of the real maximal compact group, carrying each connected fundamental class to its partner with positive sign, carries each full orbit sum to the corresponding full orbit sum with coefficient one.
 \record{A-componentOrbitClass}{Schmid--Vilonen (2000), (6.1a,b), (6.10)--(6.11), pp. 1100--1102}{cycles.componentOrbitClass}
 \evidence{derived}
-\audit{只在同维轨道层上求和，稳定子表示及覆盖核字符不在此同调基内。}
+\audit{Sum only within a stratum of orbits of the same dimension. This homology basis does not record stabilizer representations or characters of a covering kernel.}
 \end{lemma}
 \begin{proofnote}{A-componentOrbitClass}{complete}
-在该维数层中各连通轨道分支既开又闭，按给定取向各贡献一个顶维局部有限同调生成元。复侧的作用全纯，实侧的作用保持轨道辛形式，故分支群只置换生成元。一个线性组合不变等价于它的系数在每个置换轨道上为常数。取同一置换轨道的全部基元之和即得所述基。SV (6.10) 将两侧的分支群识别到实极大紧群的分支群，而 $f_s$ 对实极大紧群等变。输运各基元的等变双射于是把全体不同伙伴各计算一次，系数仍为一。
+Within the stratum each connected orbit component is both open and closed. With the given orientation it contributes one generator of top-dimensional locally finite homology. The action on the complex side is holomorphic and that on the real side preserves the orbital symplectic form, so the component groups act by permutations of generators. A linear combination is invariant precisely when its coefficients are constant on each permutation orbit. Summing the basis elements over each such orbit therefore gives the asserted basis. SV (6.10) identifies the component groups on both sides with that of the real maximal compact group, and $f_s$ is equivariant for this compact group. An equivariant bijection transporting individual generators thus counts each distinct partner exactly once, with coefficient one.
 \end{proofnote}
 
 \section{Microlocal comparison on the flag variety}\label{sec:A-sheafMatsuki}
 
-\begin{theorem}[两种等变层的整体化相容]\label{A-sheafMatsuki}
+\begin{theorem}[Compatibility of globalization for the two equivariant sheaf categories]\label{A-sheafMatsuki}
 \uses{X-matsuki,X-flag}
-在 SV 第 2 节的实形式范围，固定局部化参数 $\lambda$ 和全旗簇 $X$。层的 Matsuki 等价 $\gamma$ 从 SV 的 $D_{K_{\mathbb C}}(X)_{-\lambda}$ 送到 $D_G(X)_{-\lambda}$。对源端对象 $\mathcal F$，在源端取逆 de Rham 后的整体上同调交错和；在目标端取 Verdier 对偶后的 $\sum_j(-1)^j\operatorname{Ext}^j(\mathbb D\gamma\mathcal F,\mathcal O^{\mathrm{hol}}(\lambda))$。目标端虚表示取紧有限向量，得到源端同一虚 HC 模类。
+For the real forms in SV, Section 2, fix a localization parameter $\lambda$ and the full flag variety $X$. The Matsuki equivalence $\gamma$ for sheaves goes from SV's $D_{K_{\mathbb C}}(X)_{-\lambda}$ to $D_G(X)_{-\lambda}$. For an object $\mathcal F$ of the source category, take the alternating sum of global cohomology after the inverse de Rham functor on the source side. On the target side apply Verdier duality and form $\sum_j(-1)^j\operatorname{Ext}^j(\mathbb D\gamma\mathcal F,\mathcal O^{\mathrm{hol}}(\lambda))$. Taking the compact-finite vectors of the resulting virtual representation gives the same virtual Harish--Chandra module class as on the source side.
 \record{A-sheafMatsuki}{Schmid--Vilonen (2000), (2.2)--(2.9), pp. 1075--1077; Kashiwara--Schmid}{cycles.matsukiSheafGlobalization}
 \evidence{source}
-\audit{两侧固定无穷小特征 $\chi_\lambda$；层的指标使用原文含 $\rho$ 移位的扭曲约定。等式在 Grothendieck 群中，不能由交错和推出逐次数同构。}
+\audit{Fix the infinitesimal character $\chi_\lambda$ on both sides. The sheaf indices use the twisting convention of the paper, including the $\rho$-shift. The equality holds in the Grothendieck group. The alternating sums do not imply isomorphisms in each degree.}
 \end{theorem}
 \begin{proofnote}{A-sheafMatsuki}{reference}
-取 SV (2.8) 的对应空间和投影。层的 Matsuki 等价用 Mirković--Uzawa--Vilonen 定理，而几何整体化的比较另用 Kashiwara--Schmid 的 Ext 构造。SV 在 (2.9) 之后逐项比较：逆 de Rham 一侧的第 $p$ 上同调，与相应扭曲及 Verdier 对偶规范下第 $n-p$ 个 Ext 所给 HC 模的对偶相关，其中 $n=\dim_{\mathbb C}X$。须匹配两种文献中看似不同的层函子及所用对偶。按该文的移位、对偶取交错和，并在解析端取紧有限向量，便得到 (2.9) 的 Grothendieck 群交换图。单有实轨道到复紧群轨道的闭包反序双射不能推出此等式。推广到覆盖需在对应空间上指定核的等变结构。
+Take the correspondence space and projections of SV (2.8). The Matsuki equivalence for sheaves uses the theorem of Mirković--Uzawa--Vilonen. Comparing geometric globalizations also uses the Ext construction of Kashiwara--Schmid. After (2.9), SV compare terms individually. The cohomology in degree $p$ on the inverse de Rham side is related to the dual of the Harish--Chandra module given by Ext in degree $n-p$ with the corresponding twists and Verdier duality conventions, where $n=\dim_{\mathbb C}X$. One must match the apparently different sheaf functors and dualities used in the two references. Form the alternating sums with the shifts and dualities of SV and take the compact-finite vectors on the analytic side. This gives the commutative diagram of Grothendieck groups in (2.9). The closure-reversing bijection between real orbits and orbits of the complexified compact group alone does not imply this equality. For a cover, one must specify the equivariant structure for the covering kernel on the correspondence space.
 \end{proofnote}
 
-\begin{theorem}[Matsuki 函子对特征循环的作用]\label{A-microMatsuki}
+\begin{theorem}[Action of the Matsuki functor on characteristic cycles]\label{A-microMatsuki}
 \uses{A-sheafMatsuki,A-characteristic}
-在相同旗簇与参数上，存在从复化紧群轨道的余法循环群到实群轨道的余法循环群的变换 $\Phi$，使每个扭曲等变构造复形 $\mathcal F$ 满足 $CC(\gamma\mathcal F)=\Phi(CC(\mathcal F))$。证明在实余切空间识别和 SV 的定向下取微局部变形极限，再用开嵌入下特征循环的公式识别该极限。
+For the same flag variety and parameter there is a transformation $\Phi$ from the group of conormal cycles for the orbits of the complexified compact group to that for the real group orbits. Every twisted equivariant constructible complex $\mathcal F$ satisfies $CC(\gamma\mathcal F)=\Phi(CC(\mathcal F))$. The proof takes a microlocal deformation limit with the real cotangent space identification and orientations of SV, then identifies this limit by the characteristic cycle formula for open embeddings.
 \record{A-microMatsuki}{Schmid--Vilonen (2000), Thm. 3.7 and section 4}{cycles.microlocalMatsuki}
 \evidence{source}
-\audit{轨道双射本身不规定一条余法循环的像。须使用带方向和整数重数的循环。}
+\audit{The orbit bijection alone does not determine the image of a conormal cycle. One needs oriented cycles with integral multiplicities.}
 \end{theorem}
 \begin{proofnote}{A-microMatsuki}{reference}
-SV (2000) §3 用 $s>0$ 的余切变形 $F_s$ 搬移复侧余法循环，并取 $s$ 趋零的局部有限循环极限。定理 3.7 同时给出极限存在、其支撑在实侧余法集合以及与层函子所得 $CC$ 相等。这三个输入各有作用：只知支撑落在目标集合，仍会遗失极限的系数和取向。§4 通过开嵌入的特征循环公式处理特征循环的变形；对等变层类应用该定理获得 $CC(\gamma\mathcal F)=\Phi(CC(\mathcal F))$。此时尚未沿 $\mu$ 积分，不需要先假定 A-sv。
+SV (2000), Section 3, transport complex-side conormal cycles by the cotangent deformation $F_s$ for $s>0$ and take the locally finite cycle limit as $s$ tends to zero. Theorem 3.7 gives the existence of the limit, containment of its support in the real-side conormal set and equality with the $CC$ obtained by the sheaf functor. These three inputs have distinct roles. Knowing only the containment of the support leaves the coefficients and orientations undetermined. Section 4 treats the deformation of characteristic cycles using the formula for open embeddings. Applying the theorem to equivariant sheaf classes gives $CC(\gamma\mathcal F)=\Phi(CC(\mathcal F))$. No fiber integration along $\mu$ has yet occurred, so the argument does not assume A-sv.
 \end{proofnote}
 
-\begin{theorem}[循环变形在幂零锥上的作用]\label{A-orbitTransport}
+\begin{theorem}[Action of the cycle deformation on the nilpotent cone]\label{A-orbitTransport}
 \uses{A-microMatsuki,A-sekiguchi,A-moment,A-orbitCoreSlice,A-sliceBoundary,A-componentOrbitClass}
-固定幂零复轨道及其维数层。在 SV 第 5 节定义的循环下推和相应维数分次上，旗簇余切空间的变换 $\Phi$ 下放为轨道循环变换 $\phi$。对该层中的复化紧群轨道，$\phi$ 将其基本循环送到 Sekiguchi 对应的实轨道的基本循环，系数为 $1$。因此下推后无需再为不同实轨道各选一个独立比例常数。
+Fix a complex nilpotent orbit and its dimension stratum. With the cycle pushforward defined in SV, Section 5, and the corresponding associated graded for the dimension filtration, the transformation $\Phi$ on the cotangent bundle of the flag variety descends to a transformation $\phi$ of orbit cycles. For an orbit of the complexified compact group in that stratum, $\phi$ carries its fundamental cycle to that of the corresponding real orbit under the Sekiguchi correspondence with coefficient $1$. Thus the pushforward requires no independent proportionality constant for each real orbit.
 \record{A-orbitTransport}{Schmid--Vilonen (2000), section 5, Thm. 6.3, diagram (7.1)}{cycles.sekiguchiCycleTransport}
 \evidence{source}
-\audit{此处下推含 SV 指定的纤维积分与维数过滤。实际表示还用第 7 节分别识别代数侧与解析侧的下推；关联特征的稳定子表示不在该图的目标中。}
+\audit{This pushforward uses the fiber integration and dimension filtration specified by SV. For representations one also needs the identifications of the algebraic and analytic pushforwards in Section 7. Stabilizer representations from the associated character lie outside the target of this diagram.}
 \end{theorem}
 \begin{proofnote}{A-orbitTransport}{reference}
-在 (5.3)--(5.5) 的维数过滤上使用 SV 定理 5.10，使带权下推与变形相容。以 \ref{A-componentOrbitClass} 约化到连通群及非零复幂零轨道。SV (6.16) 在一般点以法切片的有符号交数读出 (6.13) 的整数系数，\ref{A-orbitCoreSlice} 则在选定的临界点给出 $+1$ 或零。两种切片之间还需 SV (6.30)--(6.40) 对有限条实解析几何曲线的比较。在活动法切片参数族中，只有一端趋向 $s=0$ 的中心、另一端趋向侧边界的弧贡献净交数；两端落在中心的有向弧抵消。临界点处的横截性保证在 $s>0$ 时可局部延拓，而 \ref{A-sliceBoundary} 给这些弧在靠近临界点时边界参数的一致下界。结合原文的一般平凡化与 (6.39)，可在一般点读到同一有符号交数，再按分支求和即得原结论。没有用轨道双射预设交数。
+Apply SV Theorem 5.10 to the dimension filtration of (5.3)--(5.5) to obtain compatibility of weighted pushforward with deformation. Use \ref{A-componentOrbitClass} to reduce to the connected case and consider a nonzero complex nilpotent orbit. SV (6.16) computes the integer coefficient of (6.13) at a generic point as a signed intersection number with a normal slice. At the chosen critical point \ref{A-orbitCoreSlice} gives $+1$ or zero. Passing between the two slices still requires the comparison of finitely many curves in real analytic geometry in SV (6.30)--(6.40). In the family of moving normal slices, only arcs with one end approaching the center at $s=0$ and the other approaching the lateral boundary contribute to the net intersection number. When an oriented arc has both ends at the center, its endpoint contributions cancel. Transversality at the critical point allows local continuation for $s>0$. Near that point \ref{A-sliceBoundary} bounds the boundary parameters of these arcs uniformly away from zero. Together with the generic trivialization in SV and (6.39), this gives the same signed intersection number at a generic point. Summing over components proves the assertion. The orbit bijection was never used to prescribe the intersection number.
 \end{proofnote}
 
-\begin{theorem}[轨道纤维与泛点长度]\label{A-genericLength}
+\begin{theorem}[Orbit fibers and generic length]\label{A-genericLength}
 \uses{A-cycle,A-fiber}
-设 $C$ 为 $\mathrm{gr}\,V$ 支撑的一条顶维分支，$\mathcal O$ 为其稠密轨道，$\eta$ 为 $C$ 的泛点。在删去其余分支和边界的开集上，以 $\mathcal O$ 的约化理想 $\mathcal I$ 过滤 $\mathrm{gr}\,V$。支撑在该轨道上，故有限次幂 $\mathcal I^N$ 杀掉限制模。每一商层都是轨道上的等变向量丛。在 $\eta$ 处商层为剩余域上的向量空间，由长度可加性得
+Let $C$ be a top-dimensional component of the support of $\mathrm{gr}\,V$, let $\mathcal O$ be its dense orbit and let $\eta$ be the generic point of $C$. On the open set obtained by deleting the other components and the boundary, filter $\mathrm{gr}\,V$ by powers of the reduced ideal $\mathcal I$ of $\mathcal O$. Since the support lies on this orbit, some finite power $\mathcal I^N$ kills the restricted module. Each successive quotient is an equivariant vector bundle on the orbit. At $\eta$ each quotient is a vector space over the residue field. Additivity of length gives
 \[
  m_C=\sum_{j=0}^{N-1}\dim_{\mathbb C}
  \left(\mathcal I^j\mathrm{gr}\,V/\mathcal I^{j+1}\mathrm{gr}\,V\right)_x^{\mathrm{fib}}
  \qquad(x\in\mathcal O).
 \]
-此处右侧先分层再取几何纤维，符号 $\mathrm{fib}$ 表示与点的剩余域张量。
+The right side takes geometric fibers after forming the successive quotients. The superscript $\mathrm{fib}$ denotes tensoring with the residue field of the point.
 \record{A-genericLength}{BMSZ sections 4--5, orbit data; local length calculation}{cycles.fiberRankLength}
 \evidence{derived}
-\audit{取复代数齐性轨道和相干等变分次层；若等变群不连通，在同一轨道的每一不可约分支取其泛点。仅取模在点上的一次张量会漏掉横向幂零结构。}
+\audit{Work with a complex algebraic homogeneous orbit and a coherent equivariant graded sheaf. If the acting group is disconnected, use the generic point of each irreducible component of the same orbit. A single tensor product of the original module with the residue field misses transverse nilpotent structure.}
 \end{theorem}
 \begin{proofnote}{A-genericLength}{complete}
-令 $U$ 为删去其他支撑分支和所取轨道边界后的开邻域，$M$ 为分次相干层在 $U$ 的限制，$I$ 为约化轨道的理想。由支撑的定义 $I\subset\sqrt{\operatorname{Ann}M}$。在 Noether 仿射开集取有限个理想生成元，它们各有幂杀掉 $M$；取这些幂次之和即得 $I^N M=0$。取有限开覆盖可使 $N$ 一致。每层 $M_j=I^jM/I^{j+1}M$ 是轨道上的相干等变层。在轨道的每个不可约分支上它在稠密开集局部自由；群平移把一个这样的邻域搬到任一点。由等变性，所有几何纤维维数均等于该层在泛点的秩。
-在 $C$ 的泛点 $\eta$，$I_\eta$ 是环境局部环的极大理想，$(M_j)_\eta$ 是剩余域向量空间。其作为该局部环的模，长度恰为向量空间维数。逐层相加给出 $\operatorname{length}M_\eta$。在轨道代表 $x$ 取纤维则保留了稳定子作用；秩同态把纤维类的和送到刚才算得的长度。先分层再取纤维避免了把非平坦限制误当作正合函子。
+Let $U$ be the open neighborhood obtained by removing the other components of the support and the boundary of the chosen orbit. Let $M$ be the restriction of the graded coherent sheaf to $U$ and let $I$ be the ideal of the reduced orbit. By the definition of support, $I\subset\sqrt{\operatorname{Ann}M}$. On a Noetherian affine open choose finitely many generators of the ideal. Some power of each generator kills $M$. Taking the sum of these exponents gives $I^N M=0$. A finite open cover gives a uniform $N$. Each layer $M_j=I^jM/I^{j+1}M$ is a coherent equivariant sheaf on the orbit. It is locally free on a dense open subset of every irreducible component. Group translations carry such a neighborhood to any point. Equivariance therefore gives every geometric fiber the same dimension as the generic rank of that layer.
+At the generic point $\eta$ of $C$, the ideal $I_\eta$ is the maximal ideal of the ambient local ring, and $(M_j)_\eta$ is a vector space over its residue field. Its length as a module over that local ring equals its vector space dimension. Summing over the layers gives $\operatorname{length}M_\eta$. Taking fibers at an orbit representative $x$ retains the stabilizer action. The rank homomorphism sends the sum of the fiber classes to the length just computed. Passing to the layers before taking fibers avoids assuming exactness of a nonflat restriction.
 \end{proofnote}
 
-\begin{theorem}[覆盖核在等变系数中的传递]\label{A-kernelFiber}
+\begin{theorem}[The covering kernel in equivariant coefficients]\label{A-kernelFiber}
 \uses{A-fiber,G-cover}
-给定能代数作用于分次模的复化紧群 $\widetilde K_{\mathbb C}$，设中心子群 $D$ 在底空间平凡，在原模上按一个字符 $\epsilon$ 作用，且好滤过稳定。则每个相继商层及其在 $x$ 的纤维均按 $\epsilon$ 变换。因 $D\subset(\widetilde K_{\mathbb C})_x$，轨道系数属于该稳定子表示 Grothendieck 群中由 $\epsilon$ 型表示生成的子群。证明只需把标量作用依次传到子模、商模和纤维；忘却稳定子后各商层只留下秩。
+Let the complexified compact group $\widetilde K_{\mathbb C}$ act algebraically on the graded module. Suppose that a central subgroup $D$ acts trivially on the base and by a character $\epsilon$ on the original module, and that the good filtration is stable. Each successive quotient and its fiber at $x$ then transform by $\epsilon$. Since $D\subset(\widetilde K_{\mathbb C})_x$, the orbit coefficient belongs to the subgroup of the Grothendieck group of stabilizer representations generated by representations of type $\epsilon$. The proof passes the scalar action successively to submodules, quotients and fibers. Forgetting the stabilizer retains only the ranks of the successive quotients.
 \record{A-kernelFiber}{BMSZ sections 4--5; functoriality of equivariant fibers}{cycles.kernelOnFiber}
 \evidence{derived}
-\audit{该断言以代数等变模型和滤过存在为输入。任意无限中心 Lie 群覆盖的极大紧逆像及其复化须独立构造。若 $D$ 非平凡作用在底空间，这个纤维论证的稳定子前提须重查。}
+\audit{This assertion assumes an algebraic equivariant model and a filtration. For an arbitrary Lie group cover with infinite center the inverse image of a maximal compact subgroup and its complexification require separate constructions. If $D$ acts nontrivially on the base, one must recheck the stabilizer hypothesis of the fiber argument.}
 \end{theorem}
 \begin{proofnote}{A-kernelFiber}{complete}
-写 $d\in D$。$d$ 保持每个 $F_iV$ 且在其上为 $\epsilon(d)$，故在商 $F_iV/F_{i-1}V$ 上仍为此标量。核在底空间作用平凡，于是底环的局部化、轨道理想 $I$ 和 $I$ 的各次幂均无额外的核作用。对分次模 $M$ 作限制并取 $I^jM/I^{j+1}M$，这些模继承同一标量作用。因 $d$ 固定 $x$ 又固定其复剩余域，取纤维时张量积上的作用仍为 $\epsilon(d)$。在稳定子表示群中求和即得所述类别。本步骤不使用不可约性，也没有先对群取商。
+Take $d\in D$. The element $d$ preserves each $F_iV$ and acts there by $\epsilon(d)$, hence by the same scalar on $F_iV/F_{i-1}V$. The kernel acts trivially on the base. Localizing the base ring, taking the orbit ideal $I$ and taking powers of $I$ thus introduce no additional action of the kernel. Restrict the graded module $M$ and form $I^jM/I^{j+1}M$. These modules inherit the same scalar action. Since $d$ fixes $x$ and its complex residue field, it still acts by $\epsilon(d)$ on the tensor product defining the fiber. Summing in the representation group of the stabilizer gives the asserted class. This argument requires neither irreducibility nor passage to a quotient group.
 \end{proofnote}
 
-\begin{theorem}[遗忘次数后的滤过独立性]\label{A-filtrationClass}
+\begin{theorem}[Independence of the filtration after forgetting the grading]\label{A-filtrationClass}
 \uses{A-gradedCharacter,A-radicalInvariant}
-令 $V$ 为有限生成 HC 模，在同一复化紧群代数作用下取两个有下界的等变好 PBW 滤过 $F,F'$。则两种伴随分次给出同一等变相干 Grothendieck 类；范畴取 $S(\mathfrak g)$ 上支撑于 $\mathfrak k^\perp$ 内幂零锥的有限生成等变模，遗忘伸缩次数。具体地，两滤过相差有界，平移后可使 Rees 模满足 $t^nR_{F'}\subset R_F\subset R_{F'}$。令 $Q=R_{F'}/R_F$。模 $t$ 取商给出的核、余核分别是 $\ker(t:Q\to Q)$ 和 $Q/tQ$（忽略次数平移）。把 $Q$ 按 $t$ 的幂过滤，各层间的乘 $t$ 是满射，逐层取核的类并作望远镜求和，恰得 $[Q/tQ]$。故核与余核类相消。
+Let $V$ be a finitely generated Harish--Chandra module with two bounded-below equivariant good PBW filtrations $F,F'$ for the same algebraic action of the complexified compact group. The two associated graded modules have the same equivariant coherent Grothendieck class. Use the category of finitely generated equivariant $S(\mathfrak g)$-modules supported on the nilpotent cone in $\mathfrak k^\perp$, forgetting the dilation grading. Indeed, the filtrations differ by bounded shifts. After a shift the Rees modules satisfy $t^nR_{F'}\subset R_F\subset R_{F'}$. Set $Q=R_{F'}/R_F$. The map induced by the inclusion after reduction modulo $t$ has kernel $\ker(t:Q\to Q)$ and cokernel $Q/tQ$ up to grading shifts. Filter $Q$ by powers of $t$. Multiplication by $t$ maps each layer onto the next. Adding the kernel classes gives a telescoping sum equal to $[Q/tQ]$. The kernel and cokernel classes therefore cancel.
 \record{A-filtrationClass}{Adams--Vogan, Associated varieties for real reductive groups, (4.1d), p. 32; their ref. [21], Prop. 2.2}{cycles.goodFiltrationClass}
 \evidence{derived}
-\audit{所有出现的商层可在同一个带支撑范畴计算。次数平移对保留伸缩作用的 Grothendieck 群乘一个次数字符；本论证不消去该字符。}
+\audit{All successive quotients in the argument belong to the same category with prescribed support. In the Grothendieck group retaining dilations, a grading shift multiplies the class by a grading character. This argument does not remove that character.}
 \end{theorem}
 \begin{proofnote}{A-filtrationClass}{complete}
-两个好滤过各由有限个齐次初始生成元及其提升控制。把任一组提升逐个放入另一滤过，取有限个次数差的最大值，得到两个方向的有界移位包含。遗忘次数后移位不变，故可按陈述选 $R_F\subset R_{F'}$、$Q=R_{F'}/R_F$，且 $t^N Q=0$。两个 Rees 模上的 $t$ 均单射。对包含关系按 $t$ 作核余核正合列，得
+Each good filtration is controlled by a finite set of homogeneous generators of the associated graded module and their lifts. Place the lifts for each set in the other filtration. The largest of the finitely many degree differences gives a bounded shift for inclusion in each direction. Shifts do not affect the ungraded class. As in the statement, arrange $R_F\subset R_{F'}$, set $Q=R_{F'}/R_F$ and choose an exponent with $t^N Q=0$. Multiplication by $t$ is injective on both Rees modules. The kernel-cokernel sequence for multiplication by $t$ on the inclusion and its quotient gives
 \[
 0\longrightarrow Q[t]\longrightarrow\mathrm{gr}_F V
  \longrightarrow\mathrm{gr}_{F'}V\longrightarrow Q/tQ\longrightarrow0
 \]
-（忽略次数移位）。设 $B_j=t^jQ/t^{j+1}Q$，乘 $t$ 给出满射 $B_j\to B_{j+1}$。把 $Q[t]$ 按与 $t^jQ$ 的交过滤，其第 $j$ 层恰是这个满射的核：若 $ty\in t^{j+2}Q$，可写 $ty=tz$ 且 $z\in t^{j+1}Q$，则 $y-z$ 是同一层中被 $t$ 杀掉的代表。各 $B_j$ 均是 $Q/tQ$ 的商，故为相同支撑范畴的等变相干模。逐层相加得到 $[Q[t]]=\sum_j([B_j]-[B_{j+1}])=[Q/tQ]$；代回正合列即证。这条 Rees 论证直接处理等变类，保留伸缩次数时必须另计移位。
+up to grading shifts. Put $B_j=t^jQ/t^{j+1}Q$. Multiplication by $t$ gives surjections $B_j\to B_{j+1}$. Filter $Q[t]$ by intersection with $t^jQ$. The layer of index $j$ is precisely the kernel of the corresponding surjection. Indeed, if $ty\in t^{j+2}Q$, write $ty=tz$ with $z\in t^{j+1}Q$. Then $y-z$ represents the same element of the layer and is killed by $t$. Each $B_j$ is a quotient of $Q/tQ$, hence an equivariant coherent module in the same category with prescribed support. Adding the layers gives $[Q[t]]=\sum_j([B_j]-[B_{j+1}])=[Q/tQ]$. Substitution in the exact sequence proves the assertion. This Rees argument works directly with equivariant classes. Retaining the dilation grading requires separate bookkeeping of the shifts.
 \end{proofnote}
 
-\begin{theorem}[正合列的轨道系数加法]\label{A-exactCycle}
+\begin{theorem}[Additivity of orbit coefficients in exact sequences]\label{A-exactCycle}
 \uses{A-filtrationClass,A-genericLength}
-给定有限长度 HC 模的短正合列 $0\to V'\to V\to V''\to0$，在 $V$ 上取等变好滤过，子模取交、商模取像。Rees 代数的 Noether 性给出子模滤过的有限生成性，该构造使分次序列正合。于是无分级相干类满足 $[\mathrm{gr}\,V]=[\mathrm{gr}\,V']+[\mathrm{gr}\,V'']$。固定包含三者支撑的闭集，从其最大维轨道读出各自的等变系数，系数可加；支撑维数较小的一项在此维数层贡献零。
+Given a short exact sequence $0\to V'\to V\to V''\to0$ of finite-length Harish--Chandra modules, take an equivariant good filtration on $V$ and use intersections on the submodule and images on the quotient. The Noetherian property of the Rees algebra gives finite generation for the submodule filtration, and the construction makes the associated graded sequence exact. The ungraded coherent classes thus satisfy $[\mathrm{gr}\,V]=[\mathrm{gr}\,V']+[\mathrm{gr}\,V'']$. Fix a closed set containing all three supports. On its orbits of maximal dimension the equivariant coefficients are additive. A term with smaller support dimension contributes zero on that stratum.
 \record{A-exactCycle}{Adams--Vogan, (4.1d), (4.2d--h), pp. 32--33; induced good filtrations}{cycles.additivityAtFixedDimension}
 \evidence{derived}
-\audit{轨道系数用带支撑相干范畴到开层的限制及按轨道理想的有限过滤读取。若直接把每个模自身的最高维循环相加，会把不同维数混入同一等式。}
+\audit{Read the orbit coefficients by restricting the coherent category with prescribed support to the open stratum and applying a finite filtration by powers of the orbit ideal. Adding the top-dimensional cycle of each module in its own dimension would mix distinct dimensions in a single equality.}
 \end{theorem}
 \begin{proofnote}{A-exactCycle}{complete}
-给中项 $V$ 选好滤过。赋予 $V'$ 交滤过、$V''$ 像滤过，则每阶都正合。对应的 Rees 子模是 Noether Rees 代数上有限生成模的子模，因而有限生成；商同样如此。商的 Rees 模上的 $t$ 为单射，所以除以 $t$ 后仍正合，得三个伴随分次模的 Grothendieck 类等式。若改用别的好滤过，A-filtrationClass 表明各项不变。
-固定最高维轨道的开邻域。相干层限制到此开集是正合的。对中项作轨道理想幂滤过，子项逐层取交，商项取像。各层是轨道上等变向量丛的短正合列，取纤维仍正合。由有限过滤的公共加细，改变成三项各自的轨道理想幂滤过并不改变纤维类之和。故在固定的维数层上轨道系数相加。支撑没有遇到该开层的项限制为零。
+Choose a good filtration of the middle term $V$. Use the intersection filtration on $V'$ and the image filtration on $V''$. The sequence is exact at every step. The Rees submodule is a submodule of a finitely generated module over the Noetherian Rees algebra, hence finitely generated. The same holds for the quotient. Multiplication by $t$ is injective on the Rees module of the quotient, so reduction modulo $t$ preserves exactness. This gives the equality of Grothendieck classes of the three associated graded modules. By A-filtrationClass a different choice of good filtration leaves each term unchanged.
+Fix an open neighborhood of an orbit of maximal dimension. Restriction of coherent sheaves to this open set is exact. Filter the middle term by powers of the orbit ideal and use intersections in the subobject and images in the quotient. Each layer gives a short exact sequence of equivariant vector bundles on the orbit, which remains exact on fibers. A common refinement of finite filtrations shows that the sum of fiber classes is unchanged if each term uses its own filtration by powers of the orbit ideal. Orbit coefficients are therefore additive in the fixed dimension stratum. A term whose support misses the open stratum restricts to zero there.
 \end{proofnote}
 
-\begin{theorem}[紧型重数与分次的比较]\label{A-compactCharacter}
+\begin{theorem}[Comparison of compact type multiplicities with the associated graded]\label{A-compactCharacter}
 \uses{A-filtrationClass,H-pair}
-设 $V$ 是有限长度容许 HC 模，$F$ 为 $K_{\mathbb C}$ 稳定的有下界、穷尽的好滤过。对任何不可约紧型 $\tau$，分次后有
+Let $V$ be an admissible Harish--Chandra module of finite length with an exhaustive bounded-below good filtration $F$ stable under $K_{\mathbb C}$. For any irreducible compact type $\tau$, passage to the associated graded gives
 \[
 \dim\operatorname{Hom}_{K}(\tau,V)
    =\sum_j\dim\operatorname{Hom}_{K}(\tau,F_jV/F_{j-1}V).
 \]
-$K$ 紧保证有限维型的等型投影正合，左端有限保证右端仅有有限个非零项。因此遗忘次数后，完整的分次模和原模在紧型重数的直积群中有相同的像。
+Compactness of $K$ makes the isotypic projection for a finite-dimensional type exact. Finiteness of the left side implies that only finitely many terms on the right are nonzero. After forgetting the grading, the full associated graded module and the original module therefore have the same image in the product group of compact type multiplicities.
 \record{A-compactCharacter}{Adams--Vogan, (4.1d), (4.4a--g), pp. 32--34}{cycles.compactCharacterOfGraded}
 \evidence{source}
-\audit{本等式逐紧型成立；它涉及整个分次模的紧型谱，把开轨道纤维取维数得到的循环一般没有这些系数。有限覆盖若有相容代数模型，仍须取总群的紧型。}
+\audit{This equality holds one compact type at a time. It involves the compact type spectrum of the entire graded module. The numerical cycle obtained by taking the dimensions of open orbit fibers generally omits these coefficients. Even with a compatible algebraic model for a finite cover, one must take compact types of the covering group.}
 \end{theorem}
 \begin{proofnote}{A-compactCharacter}{complete}
-令 $W=\operatorname{Hom}_K(\tau,V)$。有限维 $\tau$ 的基的像同时落入某一 $F_jV$，故 $W$ 是 $\operatorname{Hom}_K(\tau,F_jV)$ 的递增并。$W$ 有限维，递增列最终等于 $W$。紧型函子在局部有限 $K$ 模上正合：任一待提升的拷贝可在有限维 $K$ 子模中选取提升，用紧群平均得到等变分裂。因此各层 Hom 的维数恰为两个相邻子空间的维数差。从滤过下界求和并在稳定处截断，得到公式。此计算对每个紧型分别进行，无需对所有紧型交换无穷求和。
+Put $W=\operatorname{Hom}_K(\tau,V)$. The images of the elements of a basis of the finite-dimensional space $\tau$ all lie in a common $F_jV$. Thus $W$ is the increasing union of the spaces $\operatorname{Hom}_K(\tau,F_jV)$. Since $W$ is finite-dimensional, this sequence eventually equals $W$. The compact type functor is exact on locally finite $K$-modules. For any copy to be lifted one can choose lifts in a finite-dimensional $K$-submodule and average over the compact group to get an equivariant splitting. Hence the dimension of Hom on each layer is the difference of the dimensions of the two adjacent subspaces. Sum from the lower bound of the filtration and stop when the sequence stabilizes. This proves the formula separately for each compact type without interchanging infinite sums over all types.
 \end{proofnote}
 
-\begin{theorem}[Lie 代数特征标的循环积分]\label{A-characterIntegral}
+\begin{theorem}[A cycle integral for the Lie algebra character]\label{A-characterIntegral}
 \uses{A-sheafMatsuki,A-characteristic}
-用 SV 的线性实形式、全旗簇 $X$ 和原文的复取向，记 $n=\dim_{\mathbb C}X$。给定 $\mathcal F\in D_G(X)_{-\lambda}$，令 $\theta(\mathcal F)$ 为其虚特征标按指数映射的半密度规范所得的 Lie 代数分布。对测试函数 $f\in C_c^\infty(\mathfrak g_0)$ 取
-$\widehat f(\xi)=\int_{\mathfrak g_0} e^{\langle\xi,Y\rangle} f(Y)\,dY$。
-设 $\mu_\lambda$ 为依赖紧实形式的扭曲矩映射，$\sigma$ 为全纯余切辛形式，$q:T^*X\to X$ 为投影，$\tau_\lambda$ 为 SV 的权二形式。则
+Use the linear real forms of SV, the full flag variety $X$ and the complex orientation of that paper. Write $n=\dim_{\mathbb C}X$. Given $\mathcal F\in D_G(X)_{-\lambda}$, let $\theta(\mathcal F)$ be the Lie algebra distribution obtained from its virtual character via the exponential map with the half-density normalization. For a test function $f\in C_c^\infty(\mathfrak g_0)$ set
+$\widehat f(\xi)=\int_{\mathfrak g_0} e^{\langle\xi,Y\rangle} f(Y)\,dY$.
+Let $\mu_\lambda$ denote the twisted moment map depending on the compact real form, $\sigma$ the holomorphic cotangent symplectic form, $q:T^*X\to X$ the projection and $\tau_\lambda$ the weight two-form of SV. Then
 \[
 \langle\theta(\mathcal F),f\rangle
 =\frac{1}{(2\pi i)^n n!}
  \int_{CC(\mathcal F)}(\widehat f\circ\mu_\lambda)
                     (-\sigma+q^*\tau_\lambda)^n .
 \]
-该积分绝对收敛。正则 $\lambda$ 时，括号中的形式是正则余轨道辛形式的拉回，故可沿 $\mu_\lambda(CC(\mathcal F))$ 在轨道上积分。
+The integral converges absolutely. For regular $\lambda$ the form in parentheses is the pullback of the symplectic form on the regular coadjoint orbit, so one can integrate along $\mu_\lambda(CC(\mathcal F))$ on that orbit.
 \record{A-characterIntegral}{Schmid--Vilonen, Two geometric character formulas, JAMS 11 (1998), (1.2--3), Props. 3.3, 3.7, Thm. 3.8 and (3.9)}{cycles.integralCharacter}
 \evidence{source}
-\audit{取 X 的复取向及 SV 的实余切识别；Fourier 指数中不再乘 $i$。定理 3.8 允许奇异 $\lambda$，正则轨道的改写有额外假设。常数及符号以 1998 版为规范，本轮读 PDF 文本层；与\ref{C-radial} 的径向规范和定点项的逐式对校仍属 A-geometric。}
+\audit{Use the complex orientation of X and the real cotangent identification of SV. No further factor of $i$ occurs in the Fourier exponent. Theorem 3.8 allows singular $\lambda$. Rewriting the integral on a regular orbit requires an additional hypothesis. The constants and signs follow the 1998 version. We consulted the text layer of the PDF. A-geometric still requires a term-by-term comparison with the radial normalization of \ref{C-radial} and the fixed point terms.}
 \end{theorem}
 \begin{proofnote}{A-characterIntegral}{reference}
-SV (1998) 先为实群等变的扭曲构造复形取 KS 的虚特征标，再经指数映射及规定的半密度得到 Lie 代数分布。对给定测试函数，命题 3.7 处理右端在余法循环上的绝对收敛及对参数的全纯依赖。分布相等是定理 3.8；§6 利用可加性把验证归约到标准层生成元，在各轨道的验证还需后文的计算。不能由全纯性或绝对收敛本身推出相等。对正则 $\lambda$，命题 3.3 将轨道辛形式沿 $\mu_\lambda$ 拉回并识别为 $-\sigma+q^*\tau_\lambda$，故可作 (3.9) 的改写。奇异参数保留原余切丛积分。SV §2 讨论了更广群类所需的增强旗丛，具体 genuine 类的系数范畴仍须构造。
+SV (1998) first take the Kashiwara--Schmid virtual character of the twisted constructible complex equivariant for the real group, then use the exponential map and the prescribed half-density to obtain a Lie algebra distribution. For a given test function, Proposition 3.7 gives absolute convergence of the right side on the conormal cycle and holomorphic dependence on the parameter. The distributional equality is Theorem 3.8. Section 6 uses additivity to reduce its verification to generators given by standard sheaves, and the individual orbits require calculations later in the paper. Neither holomorphy nor absolute convergence alone implies the equality. For regular $\lambda$, Proposition 3.3 identifies the pullback of the orbital symplectic form along $\mu_\lambda$ with $-\sigma+q^*\tau_\lambda$, giving the reformulation (3.9). For singular parameters retain the original cotangent bundle integral. SV, Section 2, discuss the enhanced flag bundle needed for a broader class of groups. The coefficient categories for specific genuine sectors still require construction.
 \end{proofnote}
 
-\begin{definition}[矩映射的带权分层推前]\label{A-weightedPush}
+\begin{definition}[Weighted pushforward by the moment map on a fixed stratum]\label{A-weightedPush}
 \uses{A-moment,A-characteristic}
-令 $X$ 为全旗簇，$n=\dim_{\mathbb C}X$，$\mu:T^*X\to\mathcal N$ 为通常的矩映射。把复幂零锥按轨道复维数 $2k$ 分层。一个顶维余法循环 $C$ 的像包含在维数至多 $2k$ 的各轨道之并，先限制到恰为 $2k$ 的层。对其中每条相关的 $K_{\mathbb C}$ 轨道（实侧则取实幂零轨道），在一般点 $\xi$ 的 Springer 纤维上读取带原重数和取向的顶维纤维循环 $C_\xi$。该纤维复维数为 $n-k$。以 SV (5.6) 中由线丛第一陈类线性延拓得到的 $c(\lambda)\in H^2(X,\mathbb C)$ 置
+Let $X$ be the full flag variety, $n=\dim_{\mathbb C}X$ and $\mu:T^*X\to\mathcal N$ the usual moment map. Stratify the complex nilpotent cone by complex orbit dimension $2k$. Suppose the image of a top-dimensional conormal cycle $C$ lies in the union of the orbits of dimension at most $2k$. First restrict to the stratum of dimension exactly $2k$. For each relevant $K_{\mathbb C}$-orbit in this stratum, or real nilpotent orbit on the real side, take the top-dimensional fiber cycle $C_\xi$ with its original multiplicities and orientations in the Springer fiber at a generic point $\xi$. This fiber has complex dimension $n-k$. Using the class $c(\lambda)\in H^2(X,\mathbb C)$ obtained by linear extension of the first Chern classes of line bundles in SV (5.6), set
 \[
  m_\xi(\lambda)=\int_{C_\xi}\frac{c(\lambda)^{n-k}}{(n-k)!}.
 \]
-这些数作该层基本循环的系数，给出文中 $(\mathrm{gr}\,\mu_*)_\lambda$。其对 $\lambda$ 是次数 $n-k$ 的齐次多项式，允许恒零。
+Use these numbers as the coefficients of the fundamental cycles on this stratum. This gives the map $(\mathrm{gr}\,\mu_*)_\lambda$ of the paper. The coefficients are homogeneous polynomials in $\lambda$ of degree $n-k$, possibly identically zero.
 \record{A-weightedPush}{Schmid--Vilonen, Ann. Math. 151 (2000), (5.1)--(5.8), pp. 1094--1096}{cycles.weightedMomentPush}
 \evidence{source}
-\audit{(5.8) 的 $k=k(C)$ 是容纳 $C$ 的最小过滤指标；若对整个循环群逐项选择此指标，所得运算不加法。固定一个层的限制及积分才是线性的，见 \ref{A-mixedDegreeTest}。}
+\audit{In (5.8), $k=k(C)$ is the smallest filtration index containing $C$. Choosing this index separately for each cycle in the entire cycle group gives a nonadditive operation. Restriction and integration on a fixed stratum are linear, as in \ref{A-mixedDegreeTest}.}
 \end{definition}
 
-\begin{theorem}[代数侧矩映射的重数公式]\label{A-chang}
+\begin{theorem}[The multiplicity formula for the algebraic moment map]\label{A-chang}
 \uses{A-weightedPush,A-cycle,X-simple}
-在 SV (2000) 的线性实形式范围，$\pi$ 不可约容许，选择给出其无穷小特征的参数 $\lambda$，使它对选定正根 integrally dominant，即正根余根与 $\lambda$ 的配对均不属严格负整数。令 $\mathcal M$ 是第 (7.4) 式中具有非零截面且截面为 $\pi_K$ 的唯一不可约等变扭曲微分模。取 SV 的 de Rham 函子。则
+For the linear real forms of SV (2000), let $\pi$ be irreducible and admissible. Choose a parameter $\lambda$ for its infinitesimal character that is integrally dominant for the chosen positive roots. This means that no positive coroot pairs with $\lambda$ to give a strictly negative integer. Let $\mathcal M$ be the unique irreducible equivariant twisted differential module of (7.4) having nonzero global sections with module of sections $\pi_K$. Use the de Rham functor of SV. Then the equality
 \[
  (\mathrm{gr}\,\mu_*)_\lambda\,CC(\mathrm{DR}\mathcal M)=AC(\pi_K)
 \]
-在幂零层的数值循环群中成立。
+holds in the numerical cycle group of the nilpotent stratum.
 \record{A-chang}{Schmid--Vilonen (2000), (7.2)--(7.4), Prop. 7.5, p. 1110, reformulating J.-T. Chang}{cycles.changMultiplicities}
 \evidence{source}
-\audit{奇异参数时须选有非零截面的简单对象。按 SV 规范选 $\lambda$ 的 Weyl 轨道代表；整占优条件不要求所有配对都是整数。结论是普通重数，未给稳定子纤维表示。}
+\audit{At a singular parameter one must select the simple object with nonzero sections. Choose the representative of the Weyl orbit of $\lambda$ according to SV. Integral dominance does not require all pairings to be integral. The formula gives ordinary multiplicities and does not determine the stabilizer representations on the fibers.}
 \end{theorem}
 \begin{proofnote}{A-chang}{reference}
-Schmid--Vilonen 的 (7.23) 首先把 $\mathrm{DR}\mathcal M$ 的特征循环和微分模的特征循环识别。在这个步骤比较复余切与实余切取向。对微分模用复取向展开为各余法分支的整数组合 (7.31)。固定顶维像轨道及其一般点，只对映到该轨道的分支求和；可能有多个分支贡献。每项是原分支重数乘以 $e^{c(\lambda)}$ 在其 Springer 纤维循环上的积分。依 Chang 的重数多项式恒等式（SV 重述为 (7.33)），在局部化参数取值即给此轨道在关联循环中的重数。(7.34) 将右边识别为 A-weightedPush。此处对 (7.23) 和 Chang 的恒等式使用文献结果，单凭 Springer 纤维的维数只能预言所积类的次数。
+Schmid--Vilonen (7.23) first identifies the characteristic cycle of $\mathrm{DR}\mathcal M$ with that of the differential module. This step compares the complex and real cotangent orientations. For the differential module use the complex orientation to expand the cycle as the integral combination of conormal components in (7.31). Fix an orbit of maximal dimension in the image and a generic point on it. Sum only over the components mapping to this orbit. Several components can contribute. Each term is the original component multiplicity times the integral of $e^{c(\lambda)}$ over its Springer fiber cycle. Chang's multiplicity polynomial identity, restated as SV (7.33), gives the multiplicity of this orbit in the associated cycle upon evaluation at the localization parameter. Formula (7.34) identifies the right side with A-weightedPush. We invoke (7.23) and Chang's identity from the literature. The dimension of a Springer fiber alone predicts only the degree of the class to integrate.
 \end{proofnote}
 
-\begin{theorem}[解析侧带权循环的两种可能]\label{A-analyticPush}
+\begin{theorem}[Two possibilities for the analytic weighted cycle]\label{A-analyticPush}
 \uses{A-weightedPush,A-characterIntegral,A-wave}
-对 SV 命题 7.6 的线性实形式和不可约 $\pi$，设实群等变的 $-\lambda$ 扭曲构造复形 $\mathcal F$ 经文中的整体化映射 $\beta$ 在无穷小等价意义下给出 $\pi$。则 $(\mathrm{gr}\,\mu_*)_\lambda CC(\mathcal F)$ 或为零，或为按该文归一化的 $WF_{\mathrm{cyc}}(\pi)$。推导先在 Lie 代数特征标积分中作尺度极限，并截取相应维数的项。
+For the linear real forms and irreducible $\pi$ of SV Proposition 7.6, suppose the $-\lambda$-twisted constructible complex $\mathcal F$ equivariant for the real group gives $\pi$ up to infinitesimal equivalence under the globalization map $\beta$ of that paper. Then $(\mathrm{gr}\,\mu_*)_\lambda CC(\mathcal F)$ is either zero or $WF_{\mathrm{cyc}}(\pi)$ in the normalization of SV. The argument first takes a scaling limit in the Lie algebra character integral and extracts the term of the appropriate dimension.
 \record{A-analyticPush}{Schmid--Vilonen (2000), Prop. 7.6 and (7.8)--(7.10), p. 1111}{cycles.analyticLeadingPush}
 \evidence{source}
-\audit{单独使用这一命题须保留零的情形。换成与 A-chang 的简单微分模对应的构造复形后，A-orbitTransport 及非零关联循环排除零，导出 A-sv。}
+\audit{Retain the zero alternative when using this proposition alone. For the constructible complex corresponding to the simple differential module of A-chang, A-orbitTransport and the nonvanishing of the associated cycle exclude zero and yield A-sv.}
 \end{theorem}
 \begin{proofnote}{A-analyticPush}{reference}
-SV 从 (7.8) 的绝对收敛积分出发，按 (7.10) 的 Fourier 符号缩放测试函数。其 (7.16)--(7.20) 将指定齐次项写为各实轨道规范测度的 Fourier 变换之和；(7.21)--(7.22) 识别每个系数为 A-weightedPush 定义的纤维积分。若这一系数向量非零，该齐次项就给定义波前循环的首项；如果全部为零，单凭这一层的计算不能判断实际首项所在的维数。尺度极限、项的交换以及轨道测度归一化使用原文命题 7.6 的论证；在此步骤先假定非零将会提前使用所欲建立的循环比较。
+SV start with the absolutely convergent integral (7.8) and scale the test function using the Fourier sign of (7.10). Equations (7.16)--(7.20) express the specified homogeneous term as a sum of Fourier transforms of canonically normalized measures on real orbits. Equations (7.21)--(7.22) identify each coefficient with the fiber integral defined in A-weightedPush. If the coefficient vector is nonzero, this homogeneous term is the leading term defining the wave front cycle. If all coefficients vanish, calculation on this stratum alone cannot determine the dimension of the actual leading term. The scaling limit, the interchanges of terms and the normalization of orbital measures use the argument of Proposition 7.6 in that paper. Assuming nonvanishing here would use the cycle comparison before establishing it.
 \end{proofnote}
 
-\begin{theorem}[旗簇零截面检验]\label{A-zeroSectionTest}
+\begin{theorem}[A test on the zero section of the flag variety]\label{A-zeroSectionTest}
 \uses{A-moment,A-cycle}
-取 $G=SL(2,\mathbb R)$，$X=\mathbb P^1_{\mathbb C}$ 及未扭曲的左 $\mathcal D_X$ 模 $\mathcal O_X$。整体截面是平凡一维表示。余切特征循环是重数一的零截面；矩映射把整条曲线送至 $0$。因此在通常 Chow 群的同维 proper 推前下该循环为零，而平凡模的关联循环是 $[0]$。
+Take $G=SL(2,\mathbb R)$, $X=\mathbb P^1_{\mathbb C}$ and the untwisted left $\mathcal D_X$-module $\mathcal O_X$. The global sections form the trivial one-dimensional representation. The cotangent characteristic cycle is the zero section with multiplicity one. The moment map sends the entire curve to $0$. Hence the usual proper pushforward that preserves the dimension of cycles in the Chow group sends this cycle to zero, whereas the associated cycle of the trivial module is $[0]$.
 \record{A-zeroSectionTest}{Direct calculation on the projective line; compare Schmid--Vilonen (2000), (5.6)--(5.8)}{cycles.zeroSectionTest}
 \evidence{derived}
-\audit{取零阶起常值的好滤过即可计算两侧。集合像确为原模的关联簇；维数下降时重数比较使用 A-weightedPush 所述的带权推前。}
+\audit{A good filtration constant from order zero onward suffices for both calculations. The set-theoretic image is indeed the associated variety of the original module. When dimension drops, the multiplicity comparison uses the weighted pushforward of A-weightedPush.}
 \end{theorem}
 \begin{proofnote}{A-zeroSectionTest}{complete}
-用阶数滤过 $\mathcal D_X$，给 $\mathcal O_X$ 取负阶为零、非负阶为 $\mathcal O_X$ 的滤过。一次向量场的符号作用从零阶去一次，而一次分次为零；所以局部坐标下分次模为 $\mathcal O_X[\xi]/(\xi)$。在零截面泛点局部化即剩余域，长度一。对余切向量 $(x,0)$，$\mu(x,0)$ 在每个无穷小生成元上取零。普通一维循环沿 proper 映射推前的定义在像维数小于一时赋零。另一方面射影直线的全局正则函数只有常数，微分作用为零，其 PBW 分次支撑在原点且长度一。两个计算的次数不同，说明比较公式中必须插入按维数分层的纤维权类。
+Give $\mathcal D_X$ the order filtration and give $\mathcal O_X$ the filtration that is zero in negative degrees and equals $\mathcal O_X$ in every nonnegative degree. The symbol of a first-order vector field maps degree zero to degree one, where the graded piece vanishes. Thus in local coordinates the graded module is $\mathcal O_X[\xi]/(\xi)$. Localization at the generic point of the zero section gives the residue field of length one. For a cotangent vector $(x,0)$, the value of $\mu(x,0)$ on every infinitesimal generator is zero. By definition the ordinary proper pushforward of a one-dimensional cycle is zero when its image has dimension less than one. On the other hand, global regular functions on the projective line are constant. The differential action vanishes, so the PBW graded module has support at the origin and length one. The two calculations have different degrees, explaining the need for a fiber weight class depending on the dimension stratum in the comparison formula.
 \end{proofnote}
 
-\begin{theorem}[约化纤维维数会随好滤过改变]\label{A-transverseTest}
+\begin{theorem}[The dimension of the reduced fiber can depend on the good filtration]\label{A-transverseTest}
 \uses{A-genericLength,A-filtrationClass}
-取裂环面 $\mathbb R_{>0}$ 的模 $V=\mathbb C e_1+\mathbb C e_2$，无穷小生成元 $T$ 满足 $Te_2=e_1$、$Te_1=0$，极大紧群平凡。取 $F_j=0$（$j<0$），$F_0=\mathbb C e_2$，$F_j=V$（$j\ge1$）。另取 $F'_j=V$（$j\ge0$），负次数为零。二者均是好滤过，分次模遗忘次数后分别是 $\mathbb C[t]/(t^2)$ 与 $(\mathbb C[t]/(t))^{\oplus 2}$，$t$ 为 $T$ 的符号。它们在原点的约化纤维维数分别为一和二，泛点长度均为二，关联循环均为 $2[0]$。
+Take a module $V=\mathbb C e_1+\mathbb C e_2$ of the split torus $\mathbb R_{>0}$ whose infinitesimal generator $T$ satisfies $Te_2=e_1$ and $Te_1=0$. Its maximal compact subgroup is trivial. Set $F_j=0$ for $j<0$, $F_0=\mathbb C e_2$ and $F_j=V$ for $j\ge1$. A second filtration has $F'_j=V$ for $j\ge0$ and vanishes in negative degrees. Both are good filtrations. After forgetting degrees their associated graded modules are $\mathbb C[t]/(t^2)$ and $(\mathbb C[t]/(t))^{\oplus 2}$, respectively, where $t$ is the symbol of $T$. Their reduced fibers at the origin have dimensions one and two, respectively. Their generic lengths are both two and both associated cycles are $2[0]$.
 \record{A-transverseTest}{Explicit PBW filtration computation; compare Adams--Vogan (4.1d), (4.2e--h)}{cycles.twoStepFiltrationTest}
 \evidence{derived}
-\audit{该有限维表示可用 $\exp((\log a)T)$ 积分到群。中心广义特征为零参数，作用有非零幂零部分；本例使用可约有限长度模。}
+\audit{This finite-dimensional representation integrates to the group by $\exp((\log a)T)$. The generalized central character has parameter zero and the action has a nonzero nilpotent part. The example uses a reducible module of finite length.}
 \end{theorem}
 \begin{proofnote}{A-transverseTest}{complete}
-$\mathfrak g=\mathbb C T$ 的包络代数是 $\mathbb C[T]$。第一种滤过由次数零的 $e_2$ 生成。置 $t$ 为 $T$ 的主符号，则 $te_2$ 是 $F_1/F_0$ 的基，$t^2e_2=0$。因此在每个次数上比较维数即得 $\mathrm{gr}_F V\simeq\mathbb C[t]/(t^2)$。在第二种滤过里 $T$ 升一次数的符号落在零空间 $F'_1/F'_0$，故 $\mathrm{gr}_{F'}V$ 是次数零的两个平凡副本。它们都是有限生成分次模，两种滤过穷尽、有下界并与 PBW 相容。
-张量剩余域 $\mathbb C[t]/(t)$ 得维数一和二。在原点局部化后第一模有子模 $(t)/(t^2)$，它和相应商都同构于剩余域；第二模已是两个剩余域的直和。两者长度为二。这里唯一支撑点就是其分支的泛点。选取不同滤过改变了单次张量的维数，分层后的长度给出相同循环。
+The enveloping algebra of $\mathfrak g=\mathbb C T$ is $\mathbb C[T]$. The first filtration is generated by $e_2$ in degree zero. Let $t$ be the principal symbol of $T$. Then $te_2$ is a basis of $F_1/F_0$ and $t^2e_2=0$. Comparing dimensions in every degree gives $\mathrm{gr}_F V\simeq\mathbb C[t]/(t^2)$. For the second filtration the symbol of $T$ raises degree by one and lands in the zero space $F'_1/F'_0$, so $\mathrm{gr}_{F'}V$ consists of two trivial copies in degree zero. Both graded modules are finitely generated. Both filtrations are exhaustive, bounded below and compatible with the PBW filtration.
+Tensoring with the residue field $\mathbb C[t]/(t)$ gives dimensions one and two. After localization at the origin the first module has a submodule $(t)/(t^2)$ isomorphic to the residue field, with quotient also isomorphic to it. The second module is already the direct sum of two copies of the residue field. Both have length two. Here the unique support point is the generic point of its component. Changing the filtration changes the dimension obtained from a single tensor product, while the lengths computed from the successive layers give the same cycle.
 \end{proofnote}
 
-\begin{theorem}[同一 genuine 扇区内的等维纤维]\label{A-equalRankTest}
+\begin{theorem}[Fibers of equal dimension in the same genuine sector]\label{A-equalRankTest}
 \uses{A-kernelFiber,A-cycle}
-令 $G=SL(2,\mathbb R)\times\{\pm1\}$，$E=G\times\{\pm1\}$ 向 $G$ 投影，指定最后一因子为覆盖核。取 $E$ 的两条一维表示 $(g,b,z)\mapsto z$ 与 $(g,b,z)\mapsto bz$。两者不可约、genuine，有同一核字符，同一零化理想，数值关联循环均为 $[0]$。在原点整个位于稳定子中的中间因子上，两条轨道纤维表示分别为平凡与符号；它们在稳定子表示环中的类不同。
+Let $G=SL(2,\mathbb R)\times\{\pm1\}$, let $E=G\times\{\pm1\}$ project to $G$ and specify the last factor as the covering kernel. Consider the two one-dimensional representations $(g,b,z)\mapsto z$ and $(g,b,z)\mapsto bz$ of $E$. Both are irreducible and genuine, with the same kernel character, the same annihilator ideal and numerical associated cycle $[0]$. The entire middle factor belongs to the stabilizer of the origin. On this factor the two orbit fiber representations are respectively trivial and sign, so their classes in the representation ring of the stabilizer differ.
 \record{A-equalRankTest}{Direct computation for a split finite cover; Adams--Vogan (4.2e--h) conventions}{cycles.sameCentralSectorDifferentFiber}
 \evidence{derived}
-\audit{采用可代数化的复紧群 $SO(2,\mathbb C)\times\{\pm1\}^2$。该例同时固定了覆盖核和其作用，区别来自基群分支。}
+\audit{Use the algebraic complexification $SO(2,\mathbb C)\times\{\pm1\}^2$ of the compact group. The example fixes both the covering kernel and its action. The distinction comes from components of the base group.}
 \end{theorem}
 \begin{proofnote}{A-equalRankTest}{complete}
-把两条一维表示分别记作 $V,W$。覆盖核生成元在两者上均为 $-1$，而两者的微分作用都为零，故零化理想同为包络代数的增广理想。取从零阶开始的常值好滤过，两个分次模在原点都有长度一。这一点的稳定子是整个 $\widetilde K_{\mathbb C}$，于是轨道系数正是 $V|_{\widetilde K_{\mathbb C}}$ 和 $W|_{\widetilde K_{\mathbb C}}$。将表示环类限制到中间的 $\{\pm1\}$ 并在元素 $-1$ 上取迹，得到 $1$ 与 $-1$。这些整可加泛函区分两类，即使忘掉群作用取秩时两者都给一。
+Denote the two one-dimensional representations by $V,W$. The generator of the covering kernel acts by $-1$ on both. Both differential actions vanish, so the annihilator in each case is the augmentation ideal of the enveloping algebra. With the good filtration constant from order zero onward, each graded module has length one at the origin. The stabilizer of that point is the whole of $\widetilde K_{\mathbb C}$, so the orbit coefficients are precisely $V|_{\widetilde K_{\mathbb C}}$ and $W|_{\widetilde K_{\mathbb C}}$. Restrict their representation ring classes to the middle factor $\{\pm1\}$ and evaluate the trace at $-1$. This gives $1$ and $-1$. These integral additive evaluations distinguish the classes even though both have rank one after forgetting the action.
 \end{proofnote}
 
-\begin{theorem}[正则元的定点系数]\label{A-fixedLocal}
+\begin{theorem}[Fixed point coefficients for a regular element]\label{A-fixedLocal}
 \uses{A-sheafMatsuki,X-flag}
-用 SV (1998) 的线性实群及扭曲范畴，给定 $\mathcal F\in D_G(X)_{-\lambda}$、正则半单元 $t$ 及其在全旗簇的一个不动点 $x$。令 $\mathcal G(x)$ 为 Verdier 对偶 $D\mathcal F$ 在 $x$ 的对胞腔上按 (5.19)--(5.21) 用局部平凡化消去增强环面坐标所得的复形。按 (5.14)--(5.17) 在该胞腔内选 $N',N''$，以根值模小于一与大于一的方向分别作收缩与扩张选择，等模方向须符合原文的根加法闭性。则群特征标的定点系数 $c_{t,x}$ 等于 $\mathrm{R}\Gamma_{N'}(\mathcal G(x))$ 在 $x$ 的茎上，等变态射诱导的分次交错迹；也等于 $\mathcal G(x)|_{N''}$ 在 $x$ 的余茎上相应的交错迹。用 (4.11) 的根分母将全部不动点的项求和，得到 $\Theta(\mathcal F)(t)$。
+Use the linear real groups and twisted categories of SV (1998). Take $\mathcal F\in D_G(X)_{-\lambda}$, a regular semisimple element $t$ and a fixed point $x$ of this element on the full flag variety. Let $\mathcal G(x)$ be the complex obtained from the Verdier dual $D\mathcal F$ on the opposite cell at $x$ by eliminating the enhanced torus coordinates in a local trivialization as in (5.19)--(5.21). Choose $N',N''$ in this cell according to (5.14)--(5.17). Use directions with root values of modulus less than one for contraction and those of modulus greater than one for expansion. Directions of modulus one must satisfy the closure under root addition required in the paper. Then the fixed point coefficient $c_{t,x}$ of the group character equals the alternating trace of the equivariance morphism on the graded cohomology of the stalk of $\mathrm{R}\Gamma_{N'}(\mathcal G(x))$ at $x$. It also equals the corresponding alternating trace on the costalk of $\mathcal G(x)|_{N''}$ at $x$. Summing the terms at all fixed points with the root denominator of (4.11) gives $\Theta(\mathcal F)(t)$.
 \record{A-fixedLocal}{Schmid--Vilonen, Two geometric character formulas, (4.11), Thms. 5.12 and 5.24, Prop. 6.2}{cycles.fixedPointLocalCharacter}
 \evidence{source}
-\audit{局部迹的值属于系数线在 $t$ 的纤维；选择局部截面后才写成数。5.24 中两个交错迹的等价与 5.12 的群特征标循环相连。要和本书径向分母比较还须核实 Cartan 坐标和取向。}
+\audit{The local trace takes values in the fiber of the coefficient line at $t$ and becomes a number only after a choice of local section. The two expressions by alternating traces in (5.24) are linked to the group character cycle in (5.12). Comparison with the radial denominator used here still requires verification of Cartan coordinates and orientations.}
 \end{theorem}
 \begin{proofnote}{A-fixedLocal}{reference}
-在群正则元 $t$ 上 (4.11) 把特征标写成有限个不动点贡献。局部问题是这些贡献中作为系数线截面的分子。SV (5.19)--(5.23) 把扭曲等变结构局部化为两个配有 $t$ 态射的有限维上同调复形。定理 5.24 给其交错迹的两种表示；命题 6.2 说明对所有 $(t,x)$ 的这一结论与 5.12 的群特征标循环断言等价。证明依赖源端标准层的生成与验证。若仅有 Lie 代数振荡积分公式 3.8，尚未从中得到每个不动点的系数。紧 $SU(2)$ 的两项算例只用来核对方向，不能代替这个局部定理。
+At a regular group element $t$, formula (4.11) writes the character as a finite sum of fixed point contributions. The local question concerns their numerators as sections of the coefficient line. SV (5.19)--(5.23) localize the twisted equivariance structure to two complexes with finite-dimensional cohomology and morphisms induced by $t$. Theorem 5.24 gives the two expressions by alternating traces. Proposition 6.2 shows that the assertion for all $(t,x)$ is equivalent to the group character cycle assertion in (5.12). The proof relies on generation by standard sheaves on the source side and verification on those generators. The Lie algebra oscillatory integral formula (3.8) alone does not determine the coefficient at each fixed point. The two-term example for compact $SU(2)$ serves only to check orientation and cannot replace the local theorem.
 \end{proofnote}
 
-\begin{theorem}[Lie 代数正则室上的局部 Euler 系数]\label{A-lieFixed}
+\begin{theorem}[Local Euler coefficients in a regular Lie algebra chamber]\label{A-lieFixed}
 \uses{A-fixedLocal}
-在同一原文范畴，取正则半单 $Y\in\mathfrak g_0$、含 $Y$ 的实 Cartan 子代数及其正则部分中含 $Y$ 的连通分支 $E$，在旗簇上选 $Y$ 的一个零点 $x$。取李代数版本的 $N'(Y,x),N''(Y,x)$ 及其 Verdier 对偶复形 $\mathcal G(x)$。在 SV (4.4) 的 Lie 代数特征标局部展开中，使用参数系数线的规范生成截面后，对应 $x$ 的常系数 $d_{E,x}$ 等于
+In the same category as in the paper, take a regular semisimple element $Y\in\mathfrak g_0$ and a real Cartan subalgebra containing $Y$. Let $E$ be the connected component of its regular part containing $Y$. Choose a zero $x$ of $Y$ on the flag variety. Take the Lie algebra versions $N'(Y,x),N''(Y,x)$ and the corresponding complex $\mathcal G(x)$ obtained by Verdier duality. In the local expansion of the Lie algebra character in SV (4.4), use the canonical generating section of the parameter coefficient line. Then the constant coefficient $d_{E,x}$ corresponding to $x$ equals
 \[
  \chi\big((\mathrm{R}\Gamma_{N'(Y,x)}\mathcal G(x))_x\big)
  =\chi\big(i_x^!(\mathcal G(x)|_{N''(Y,x)})\big).
 \]
 \record{A-lieFixed}{Schmid--Vilonen, Two geometric character formulas, (4.4), Thm. 5.27, p. 826}{cycles.lieFixedCoefficient}
 \evidence{source}
-\audit{群版本取扭曲作用的迹；在 Lie 代数局部展开的规范生成截面中取 Euler 数。此处常系数按正则连通室编号，跨墙要重新取局部数据。}
+\audit{The group formula takes the trace of the twisted action. The canonical generating section in the local Lie algebra expansion gives an Euler characteristic. The constants are indexed by connected regular chambers. Crossing a wall requires a fresh choice of local data.}
 \end{theorem}
 \begin{proofnote}{A-lieFixed}{reference}
-SV 第 5 节在 Lie 代数的参数空间选取系数线的规范生成截面，从 (4.4) 抽出室和固定点标号的常数。定理 5.27 将这个常数分别识别为收缩数据的局部支撑上同调 Euler 数和扩张数据的余茎 Euler 数；本条采用其 (5.27) 而非把正则室两侧的常数置为相等。对使用其他 $\rho$ 移位或切空间分母的公式，需要重新比较局部化参数与正根选择。
+SV, Section 5, choose a canonical generating section of the coefficient line on Lie algebra parameter space and extract from (4.4) the constants indexed by chambers and fixed points. Theorem 5.27 identifies each such constant both with the Euler characteristic of local cohomology with support for the contracting data and with the costalk Euler characteristic for the expanding data. We use (5.27) and make no identification between the constants on opposite sides of a wall. For formulas using a different $\rho$-shift or tangent space denominator, one must compare the localization parameters and choices of positive roots afresh.
 \end{proofnote}
 
-\begin{theorem}[紧秩一旗簇的两定点检验]\label{A-compactFlagTest}
+\begin{theorem}[Two fixed points on the compact rank-one flag variety]\label{A-compactFlagTest}
 \uses{X-flag}
-取 $SU(2)$ 作用在 $X=\mathbb P(\mathbb C^2)$ 上；令 $z\in S^1$ 且 $z^2\ne1$，取 $t=\mathrm{diag}(z,z^{-1})$。对 $m\ge0$，给 $\mathcal O(m)$ 以对偶于重言线丛的标准线性化。群在截面上的作用包括逆向拉回自变量。对两个定点 $[1:0],[0:1]$，分别取线丛纤维特征除以余切空间上的 $\det(1-t)$。两项之和为
+Let $SU(2)$ act on $X=\mathbb P(\mathbb C^2)$. For $z\in S^1$ with $z^2\ne1$ set $t=\mathrm{diag}(z,z^{-1})$. For $m\ge0$ give $\mathcal O(m)$ its standard linearization induced by the dual of the tautological line bundle. The group action on sections includes pullback of the argument by the inverse. At each of the two fixed points $[1:0],[0:1]$, divide the fiber character of the line bundle by $\det(1-t)$ on the cotangent space. The sum of the two terms is
 \[
  \frac{z^{-m}}{1-z^2}+\frac{z^m}{1-z^{-2}}
  =\sum_{j=0}^{m}z^{m-2j}
  =\operatorname{tr}(t\mid H^0(X,\mathcal O(m))).
 \]
-乘以有向分母 $D=z-z^{-1}$ 后得 $z^{m+1}-z^{-m-1}$。
+Multiplication by the oriented denominator $D=z-z^{-1}$ gives $z^{m+1}-z^{-m-1}$.
 \record{A-compactFlagTest}{Direct homogeneous polynomial and fixed tangent weight calculation; compare SV (1998), introduction and (4.11)}{cycles.compactFlagNormalizationTest}
 \evidence{derived}
-\audit{这里计算代数线丛的紧群特征标，既可在两个仿射图上取权，也可在齐次多项式基上求迹。将一般虚构造层换成该模型还需要明确扭曲与整体化；此例只固定可直接测试的分母和取向。}
+\audit{We compute the compact group character of an algebraic line bundle. One may take weights on the two affine charts or compute the trace in a basis of homogeneous polynomials. To replace a general virtual constructible sheaf by this model one must still specify the twist and globalization. This example fixes only the denominator and orientation that can be checked directly.}
 \end{theorem}
 \begin{proofnote}{A-compactFlagTest}{complete}
-记标准向量的对偶坐标为 $u,v$。全局截面是次数 $m$ 的齐次多项式：在两个标准仿射图平凡化 $\mathcal O(m)$ 后，过渡函数要求一个图中的多项式次数至多 $m$，恰可齐次化为此类多项式。因为是逆向拉回，$u,v$ 分别有权 $z^{-1},z$。任一截面在单项式基上展开便给出所列的有限特征和。
-在第一定点附近，仿射坐标的点值比 $v/u$ 变为 $z^{-2}v/u$，切空间特征是 $z^{-2}$，余切特征是 $z^2$。重言线的纤维是第一坐标轴，取其对偶的 $m$ 次幂得 $z^{-m}$。在第二点交换两坐标，余切特征与纤维特征分别为 $z^{-2}$ 和 $z^m$。故两定点比值之和为 $(z^{-m}-z^{m+2})/(1-z^2)$，分母非零，展开有限几何和恰是全局迹。再乘 $z-z^{-1}$，相邻幂相抵得所述交错分子。这个核算只用两张仿射图和有限几何级数，给定点分母留下独立于一般特征标公式的校准。与条目 \ref{C-radial} 比较时使用这里明确选取的 $D$。
+Write $u,v$ for the coordinates dual to the standard vectors. The global sections are homogeneous polynomials of degree $m$. Indeed, after trivializing $\mathcal O(m)$ on the two standard affine charts, the transition function requires the polynomial in one chart to have degree at most $m$, exactly the condition allowing homogenization to the required degree. Inverse pullback gives $u,v$ the respective weights $z^{-1},z$. Expanding in the monomial basis gives the finite character sum above.
+Near the first fixed point the affine coordinate ratio $v/u$ transforms on points to $z^{-2}v/u$. The tangent character is $z^{-2}$ and the cotangent character is $z^2$. The tautological fiber is the first coordinate axis. Taking the $m$-th power of its dual gives $z^{-m}$. At the second point interchange the coordinates to get cotangent and fiber characters $z^{-2}$ and $z^m$, respectively. Thus the sum of the two fixed point ratios is $(z^{-m}-z^{m+2})/(1-z^2)$. The denominator is nonzero, and expansion as a finite geometric sum gives precisely the global trace. Multiplication by $z-z^{-1}$ cancels adjacent powers and gives the asserted alternating numerator. This calculation uses only the two affine charts and a finite geometric series, so it calibrates the fixed point denominator independently of the general character formula. Use the explicit choice of $D$ here when comparing with \ref{C-radial}.
 \end{proofnote}
 
-\begin{theorem}[渐近紧型支撑给限制容许性的充分条件]\label{A-compactRestriction}
+\begin{theorem}[A sufficient condition for admissible restriction from the asymptotic support of compact types]\label{A-compactRestriction}
 \uses{A-asymptotic}
-令 $K$ 为连通紧 Lie 群、$J\subset K$ 为闭子群，$\pi$ 为酉 $K$ 表示，每个不可约紧型的重数有限。取正室并将最高权放在 $i\mathfrak t_0^*$ 内，用不变内积将其嵌入 $i\mathfrak k_0^*$。记 $\mathfrak j_0^\perp$ 为 $\mathfrak k_0^*$ 中消去 $\mathfrak j_0$ 的实泛函。若
+Let $K$ be a connected compact Lie group, $J\subset K$ a closed subgroup and $\pi$ a unitary representation of $K$ in which every irreducible compact type has finite multiplicity. Choose a positive chamber and place the highest weights in $i\mathfrak t_0^*$, embedding this space in $i\mathfrak k_0^*$ by an invariant inner product. Let $\mathfrak j_0^\perp$ consist of the real functionals in $\mathfrak k_0^*$ that vanish on $\mathfrak j_0$. If
 \[
  AS_K(\pi)\cap i\,\mathrm{Ad}^*(K)\mathfrak j_0^\perp=\{0\},
 \]
-则对每个不可约 $J$ 型 $\tau$，只有有限多个 $\pi$ 中出现的 $K$ 型在限制到 $J$ 后含 $\tau$，且 $\dim\operatorname{Hom}_J(\tau,\pi|_J)<\infty$。
+then for each irreducible $J$-type $\tau$ only finitely many $K$-types occurring in $\pi$ contain $\tau$ upon restriction to $J$, and $\dim\operatorname{Hom}_J(\tau,\pi|_J)<\infty$.
 \record{A-compactRestriction}{T. Kobayashi, Discrete decomposability II, Ann. Math. 147 (1998), (2.7.1), Thm. 2.8(1), pp. 715--717}{cycles.asymptoticCompactRestriction}
 \evidence{source}
-\audit{紧型有限性是输入；在 \ref{U-admissible} 的群类内它有独立来源。锥条件在此只作充分条件。它比较的是紧型的渐近支撑与子群的余法方向，没有产生带重数的波前或关联循环。}
+\audit{Finiteness of compact type multiplicities is a hypothesis. For the groups of \ref{U-admissible} it follows independently. We use the cone condition only as a sufficient condition. It compares the asymptotic support of compact types with conormal directions of the subgroup. It gives neither a wave front cycle nor an associated cycle with multiplicities.}
 \end{theorem}
 \begin{proofnote}{A-compactRestriction}{reference}
-固定 $\tau$，令 $B_\tau$ 为限制到 $J$ 后含 $\tau$ 的全部 $K$ 型的最高权。Frobenius 互反将它识别为齐性丛 $K\times_J\tau$ 的 $L^2$ 截面中出现的最高权。Kobayashi 在定理 2.8 的证明中使用齐性丛的余法方向和紧群的微局部谱估计，给出 (2.8.2)：在题设锥分离时 $B_\tau\cap\mathrm{Supp}_K(\pi)$ 是有限集。只凭最高权离散尚不足以给此交集有限，关键输入正是对齐性丛的方向控制。最后对这个有限集将每个 $K$ 型在 $\pi$ 中的重数乘以其限制中 $\tau$ 的重数并求和。前者按假设有限，后者因 $K$ 型本身有限维而有限，即得结论。
+Fix $\tau$ and let $B_\tau$ be the set of highest weights of all $K$-types whose restrictions to $J$ contain $\tau$. Frobenius reciprocity identifies it with the set of highest weights occurring in the $L^2$-sections of the homogeneous bundle $K\times_J\tau$. In the proof of Theorem 2.8 Kobayashi uses the conormal directions of the homogeneous bundle and a microlocal spectral estimate for compact groups to obtain (2.8.2). Under the stated cone separation, $B_\tau\cap\mathrm{Supp}_K(\pi)$ is finite. Discreteness of the highest weights alone does not give finiteness of this intersection. The essential input controls the directions for the homogeneous bundle. Finally sum over this finite set the product of each $K$-type's multiplicity in $\pi$ and the multiplicity of $\tau$ in its restriction. The first factor is finite by hypothesis, and the second is finite because the $K$-type itself is finite-dimensional. This proves the claim.
 \end{proofnote}
 
-\begin{theorem}[代数离散分解的投影障碍]\label{A-projectedNilpotence}
+\begin{theorem}[A projection obstruction to algebraic discrete decomposability]\label{A-projectedNilpotence}
 \uses{A-variety,A-exactCycle}
-设 $\mathfrak g$ 为复约化 Lie 代数，$\mathfrak h\subset\mathfrak g$ 是在 $\mathfrak g$ 中约化的子代数，$V$ 为有限长度的 $\mathfrak g$ 模。若其 $\mathfrak h$ 限制是有限长度 $\mathfrak h$ 子模的递增并，令 $p:\mathfrak g^*\to\mathfrak h^*$ 为限制泛函，则 $p(AV_{\mathfrak g}(V))\subset\mathcal N(\mathfrak h^*)$。
+Let $\mathfrak g$ be a complex reductive Lie algebra, $\mathfrak h\subset\mathfrak g$ a subalgebra reductive in $\mathfrak g$ and $V$ a $\mathfrak g$-module of finite length. Suppose its restriction to $\mathfrak h$ is an increasing union of finite-length $\mathfrak h$-submodules. For the restriction map $p:\mathfrak g^*\to\mathfrak h^*$ on functionals one then has $p(AV_{\mathfrak g}(V))\subset\mathcal N(\mathfrak h^*)$.
 \record{A-projectedNilpotence}{T. Kobayashi, Discrete decomposability III, Thm. 3.1, Cor. 3.4, pp. 239--241}{cycles.projectionObstruction}
 \evidence{source}
-\audit{这个必要条件讨论代数模的离散可分解性，不预设限制重数有限。结论为集合包含；投影不保证为闭映射，更不推送轨道重数。}
+\audit{This necessary condition concerns discrete decomposability of algebraic modules and assumes no finiteness of restriction multiplicities. The conclusion is a set inclusion. Projection need not be closed and the assertion does not push forward orbit multiplicities.}
 \end{theorem}
 \begin{proofnote}{A-projectedNilpotence}{complete}
-限制到 $\mathfrak h$ 后的递增有限长度过滤可在子模上取交、在商模上取像，故其性质传给各个 $\mathfrak g$ 组成因子。由诱导好滤过的分次正合性，短正合列的中项支撑为两端支撑的并，故只需验简单非零 $\mathfrak g$ 模 $X$。在过滤的一项非零有限长度 $\mathfrak h$ 子模中取一个简单子模 $Y$。由 Kobayashi III 定理 3.1，
-$p(AV_{\mathfrak g}(X))\subset AV_{\mathfrak h}(Y)$；此处所需的是 $Y$ 的实际嵌入，而非形式上的一个谱参数。不可约 $Y$ 有中心特征，中心元减其标量零化 $Y$，因而正次数中心符号在其支撑上为零。由 PBW 中心符号定理，这些齐次不变量的共同零点就是 $\mathfrak h^*$ 的幂零锥。对每个组成因子取并得到结论，即原文推论 3.4 的归约。
+An increasing filtration by finite-length modules after restriction to $\mathfrak h$ induces filtrations on submodules by intersection and on quotients by images. Hence the property passes to each $\mathfrak g$-composition factor. Exactness on the associated graded for induced good filtrations identifies the support of the middle term of a short exact sequence with the union of the two end supports. It suffices to consider a nonzero simple $\mathfrak g$-module $X$. Choose a simple submodule $Y$ of a nonzero finite-length $\mathfrak h$-submodule in the filtration. By Kobayashi III, Theorem 3.1,
+$p(AV_{\mathfrak g}(X))\subset AV_{\mathfrak h}(Y)$. The theorem requires an actual embedding of $Y$. A formal spectral parameter does not suffice. The irreducible module $Y$ has a central character. Each central element minus its scalar annihilates $Y$, so the positive-degree central symbols vanish on its support. By the PBW theorem for symbols of central elements, the common zero locus of these homogeneous invariants is the nilpotent cone in $\mathfrak h^*$. Taking the union over composition factors proves the assertion, as in the reduction of Corollary 3.4 of that paper.
 \end{proofnote}
 
 \section{Characters of closed real flag orbits}\label{sec:A-realFlagSigns}
 
-\begin{lemma}[全实根方向上局部迹的取向]\label{A-realFlagSigns}
+\begin{lemma}[Orientation of local traces when all root directions are real]\label{A-realFlagSigns}
 \uses{A-fixedLocal}
-取 SV 的闭实旗标准层，即从实分裂群的实全旗轨道 $j:S\hookrightarrow X$ 将指定扭曲的等变秩一局部系统按零次直接像作 $\mathcal F=Rj_*\mathcal L_\chi$。固定分裂 Cartan 上的 $t$ 及一个实固定旗 $x$，设其在实对胞腔切空间的特征值为 $r_1,\ldots,r_d\in\mathbb R^\times$，各 $|r_i|\ne1$。用 SV (9.43)--(9.50) 的参数线局部截面读取 $\chi_x(t)$。置 $U_-=\bigoplus_{|r_i|<1}U_i$，其中 $U_i$ 为实切根线。则 (4.11) 中对应项为
+Take the standard sheaf of SV on the closed real flag orbit. For a split real group and its real full flag orbit $j:S\hookrightarrow X$ in the complex flag variety, take the degree-zero direct image $\mathcal F=Rj_*\mathcal L_\chi$ of the equivariant rank-one local system with the prescribed twist. Fix an element $t$ in the split Cartan and a fixed real flag $x$. Let the eigenvalues on the tangent space of the real opposite cell be $r_1,\ldots,r_d\in\mathbb R^\times$, with $|r_i|\ne1$ for all indices. Read $\chi_x(t)$ using the local section of the parameter line in SV (9.43)--(9.50). Set $U_-=\bigoplus_{|r_i|<1}U_i$, where $U_i$ are the real tangent root lines. Then the corresponding term in (4.11) is
 \[
 \frac{\chi_x(t)(-1)^{\dim U_-}\operatorname{sgn}\det(t|_{U_-})}
      {\prod_i(1-r_i^{-1})}
@@ -388,61 +388,61 @@ $p(AV_{\mathfrak g}(X))\subset AV_{\mathfrak h}(Y)$；此处所需的是 $Y$ 的
 \]
 \record{A-realFlagSigns}{Schmid--Vilonen, JAMS 11 (1998), (4.11), Thm. 5.24, (9.41)--(9.53), pp.852--854}{cycles.splitFlagOrientation}
 \evidence{derived}
-\audit{切方向由相反 Borel 的根给出，分母用余切特征。参数线的取值包含半和修正；非实根的共轭对和模为一的方向另有选择。}
+\audit{The tangent directions correspond to roots of the opposite Borel and the denominator uses the cotangent characters. The parameter line value includes the half-sum correction. Conjugate pairs of nonreal roots and directions of modulus one require separate choices.}
 \end{lemma}
 \begin{proofnote}{A-realFlagSigns}{complete}
-按 SV 的局部平凡化，在对胞腔内 Verdier 对偶分解为对偶系数线与实胞腔的对偶化复形。对偶系数的反变及等变态射的方向一起给标量 $\chi_x(t)$（(9.45)--(9.50)）。胞腔为实 $d$ 维局部流形，故其对偶化复形为取向线移位 $[d]$。在收缩子空间 $U_-$ 取局部支撑上同调，法向的相对同调再贡献余维的度数，净余下 $U_-$ 的取向线在次数 $-\dim U_-$。因此其交错迹等于所列符号。单看每个实数 $r_i$，当 $0<r_i<1$ 时 $1-r_i^{-1}$ 为负；当 $r_i<0$ 时即使收缩也由取向反转抵消次数负号。因此符号正好是整个有向分母的符号。按 SV (2.17)，虚特征标使用 $\sum_p(-1)^p\Theta(\operatorname{Ext}^p(\mathbb D\mathcal F,\mathcal O_X(\lambda)))$；在 (9.14) 的闭轨道计算中，Verdier 对偶的实维移位与支撑在全实轨道上的超函数局部上同调的度数相抵，不再额外乘 $(-1)^d$。
+In the local trivialization of SV on the opposite cell, the Verdier dual splits into the dual coefficient line tensored with the dualizing complex of the real cell. Contravariance of the dual coefficients and the direction of the equivariance morphism combine to give the scalar $\chi_x(t)$ in (9.45)--(9.50). The cell is locally a real manifold of dimension $d$, so its dualizing complex is its orientation line shifted by $[d]$. Take local cohomology with support in the contracting subspace $U_-$. The relative homology in the normal directions contributes the codimension shift, leaving the orientation line of $U_-$ in degree $-\dim U_-$. Its alternating trace therefore gives the indicated sign. For each real eigenvalue $r_i$, the factor $1-r_i^{-1}$ is negative when $0<r_i<1$. If $r_i<0$, reversal of orientation cancels the cohomological minus sign even in the contracting case. The total sign is thus exactly that of the entire oriented denominator. By SV (2.17) the virtual character is $\sum_p(-1)^p\Theta(\operatorname{Ext}^p(\mathbb D\mathcal F,\mathcal O_X(\lambda)))$. In the closed orbit calculation (9.14) the real dimension shift of Verdier duality cancels the degree of the local cohomology defining hyperfunctions supported on the totally real orbit. There is no additional factor $(-1)^d$.
 \end{proofnote}
 
-\begin{proposition}[实分裂型 A 的每个固定旗贡献]\label{A-splitFlagInduction}
+\begin{proposition}[Contributions of individual fixed flags in split real type A]\label{A-splitFlagInduction}
 \uses{A-realFlagSigns,C-induced,L-induce}
-取 $G=SL_n(\mathbb R)$、上三角极小抛物 $P=MAN$、$M$ 为行列式一的对角符号群，$A$ 为正对角群。写 $t=m\exp H$，$H=\operatorname{diag}(h_1,\ldots,h_n)$，先设 $h_1>\cdots>h_n$。给 $M$ 字符 $\sigma$ 与 $\nu\in\mathfrak a_{\mathbb C}^*$，取归一化主系列 $I(\sigma,\nu)$。按 SV §9 选择闭实旗 $G/P$ 的零次标准层 $\mathcal F$，其标准旗处系数取 $\chi(m\exp H)=\sigma(m)\exp((\nu+\rho_P)(H))$，其中 $\rho_P(H)=\frac12\sum_{i<j}(h_i-h_j)$。则在每个置换旗 $x_w$，几何项与诱导特征标公式中的相应项逐项相等：
+Take $G=SL_n(\mathbb R)$ and the upper triangular minimal parabolic $P=MAN$. Let $M$ be the determinant-one diagonal sign group and $A$ the positive diagonal group. Write $t=m\exp H$ with $H=\operatorname{diag}(h_1,\ldots,h_n)$ and assume first that $h_1>\cdots>h_n$. Given a character $\sigma$ of $M$ and a parameter $\nu\in\mathfrak a_{\mathbb C}^*$, take the normalized principal series $I(\sigma,\nu)$. As in SV, Section 9, choose the degree-zero standard sheaf $\mathcal F$ on the closed real flag orbit $G/P$ with coefficient $\chi(m\exp H)=\sigma(m)\exp((\nu+\rho_P)(H))$ at the standard flag, where $\rho_P(H)=\frac12\sum_{i<j}(h_i-h_j)$. At each permutation flag $x_w$ the geometric term equals the corresponding term in the induced character formula, namely
 \[
  \frac{\sigma(w^{-1}mw)\exp(\nu(w^{-1}H))}
  {\displaystyle\prod_{i<j}|1-t_i/t_j|\,|t_i/t_j|^{-1/2}},
  \qquad w\in S_n .
 \]
-这里 $w^{-1}H$ 表示对角条目的相应重排，$t_i$ 为 $t$ 的对角元。不同置换的和就是在该开集上的实际群分布特征标函数。
+Here $w^{-1}H$ denotes the corresponding reordering of diagonal entries and $t_i$ are the diagonal entries of $t$. The sum over the distinct permutations is the function representing the group distribution character on this open set.
 \record{A-splitFlagInduction}{Schmid--Vilonen, JAMS 11 (1998), Props. 9.14, 9.25, (9.26)--(9.32), (9.43)--(9.53); principal series specialization}{cycles.splitFlagPrincipalSeries}
 \evidence{derived}
-\audit{任意复诱导参数均可使用虚特征标的文献等式。遇可约参数时所比较的是整标准表示。这里用的是线性群和实旗；真实覆盖的几何系数需另行构造。}
+\audit{The cited virtual character equality allows arbitrary complex inducing parameters. At a reducibility point the comparison concerns the entire standard representation. We use a linear group and real flags here. Geometric coefficients for genuine representations of covers require a separate construction.}
 \end{proposition}
 \begin{proofnote}{A-splitFlagInduction}{complete}
-$G/P$ 是全部实旗组成的闭轨道，所选 $t$ 的不变实旗由特征线的排列列尽。在标准旗，SV 的正切根属于相反的下三角，故 $\rho_x=-\rho_P$，原文的 $d\chi=\lambda_x-\rho_x$ 给 $\lambda_x=\nu$。SV 9.14 将上述零次标准层的虚特征标识别为归一化诱导的特征标；9.25 允许对其用局部迹。置换至 $x_w$ 后切根值为 $r_{ij}=t_{w(j)}/t_{w(i)}$，系数标量为 $\sigma(w^{-1}mw)\exp((\nu+\rho_P)(w^{-1}H))$。用前条除以 $\prod_{i<j}|1-r_{ij}^{-1}|$。每一正差之半在指数中的贡献是 $|r_{ij}|^{-1/2}$；移入分母所得每因子 $|1-r_{ij}^{-1}|\,|r_{ij}|^{1/2}$ 在交换两个指标时不变，遂得式中公共分母。
-解析侧直接用 SV (9.26) 的 Harish--Chandra 归一化诱导特征标公式。实固定旗给每个落入 Levi 的共轭项；Levi 是交换群，迹为 $\sigma(w^{-1}mw)\exp(\nu(w^{-1}H))$，归一化 Jacobian 为 $\prod_{i<j}|1-t_i/t_j|\,|t_i/t_j|^{-1/2}$，各项符号相同地由绝对值决定。等价地，在实旗图中右 $P$ 协变函数采用 $f(gp)=\delta_P(p)^{-1/2}(\sigma e^\nu)(p)^{-1}f(g)$；固定旗的左作用在纤维上的标量是 $\delta_P^{1/2}\sigma e^\nu$，逆向拉回的实固定点 Jacobian 分母是 $\prod|1-r_{ij}^{-1}|$。这也校准了半和的方向。
+The space $G/P$ is the closed orbit of all real flags. The invariant real flags of the chosen $t$ are exactly the orderings of its eigenlines. At the standard flag the tangent roots of SV belong to the opposite lower triangular subgroup, so $\rho_x=-\rho_P$. The identity $d\chi=\lambda_x-\rho_x$ in that paper gives $\lambda_x=\nu$. SV (9.14) identifies the virtual character of the degree-zero standard sheaf above with the character of normalized induction, and (9.25) permits the local trace calculation. After permutation to $x_w$ the tangent root values are $r_{ij}=t_{w(j)}/t_{w(i)}$ and the coefficient scalar is $\sigma(w^{-1}mw)\exp((\nu+\rho_P)(w^{-1}H))$. By the preceding entry divide by $\prod_{i<j}|1-r_{ij}^{-1}|$. Each half of a positive root difference contributes $|r_{ij}|^{-1/2}$ in the exponential. Moving it into the denominator gives the factor $|1-r_{ij}^{-1}|\,|r_{ij}|^{1/2}$, invariant under exchange of the two indices. This gives the common denominator displayed above.
+On the analytic side apply the Harish--Chandra character formula for normalized induction in SV (9.26). The real fixed flags index the conjugate terms lying in the Levi subgroup. Since the Levi is abelian the trace is $\sigma(w^{-1}mw)\exp(\nu(w^{-1}H))$, the normalized Jacobian is $\prod_{i<j}|1-t_i/t_j|\,|t_i/t_j|^{-1/2}$ and absolute values determine the signs by the same rule for every term. Equivalently, in the real flag chart use right $P$-covariant functions satisfying $f(gp)=\delta_P(p)^{-1/2}(\sigma e^\nu)(p)^{-1}f(g)$. At a fixed flag the left action has fiber scalar $\delta_P^{1/2}\sigma e^\nu$, and inverse pullback gives the real fixed point Jacobian denominator $\prod|1-r_{ij}^{-1}|$. This also checks the sign of the half-sum.
 \end{proofnote}
 
-\begin{example}[分裂 Cartan 的两个局部迹与一个异号室]\label{A-splitFlagTest}
+\begin{example}[Two local traces on a split Cartan and a chamber with mixed signs]\label{A-splitFlagTest}
 \uses{A-splitFlagInduction}
-在 $SL_2(\mathbb R)$ 取 $t=\epsilon\operatorname{diag}(e^u,e^{-u})$，$\epsilon=\pm1$，$u>0$，并以 $\nu u$ 记诱导参数配对。在两实固定点按 SV 参数线平凡化读出的分子分别为 $-\sigma(\epsilon I)e^{(\nu+1)u}$ 和 $+\sigma(\epsilon I)e^{-(\nu+1)u}$。对应有向分母为 $1-e^{2u}$ 和 $1-e^{-2u}$，故两项求和等于
+In $SL_2(\mathbb R)$ take $t=\epsilon\operatorname{diag}(e^u,e^{-u})$ with $\epsilon=\pm1$ and $u>0$. Write $\nu u$ for the pairing with the inducing parameter. The numerators at the two real fixed points in the SV trivialization of the parameter line are respectively $-\sigma(\epsilon I)e^{(\nu+1)u}$ and $+\sigma(\epsilon I)e^{-(\nu+1)u}$. Their oriented denominators are $1-e^{2u}$ and $1-e^{-2u}$, so the sum of the two terms is
 \[
  \Theta_{I(\sigma,\nu)}(t)
  =\sigma(\epsilon I)\frac{e^{\nu u}+e^{-\nu u}}{e^u-e^{-u}} .
 \]
-在 $SL_3(\mathbb R)$ 取 $t=\operatorname{diag}(-e^u,-1,e^{-u})$、$\nu=0$ 及 $\sigma(m)=m_1$，特征标则为
+In $SL_3(\mathbb R)$ take $t=\operatorname{diag}(-e^u,-1,e^{-u})$, $\nu=0$ and $\sigma(m)=m_1$. The character is then
 \[
  \frac{-2}{(2\sinh(u/2))(2\cosh u)(2\cosh(u/2))}.
 \]
 \record{A-splitFlagTest}{Direct evaluation of the real fixed-flag contributions of A-splitFlagInduction}{cycles.realSplitChamberTest}
 \evidence{derived}
-\audit{正分裂室 $u>0$ 上第一式的 $\rho_P(u)=u$。第二例的实际负分子来自有限 Levi 系数；反转单个切根方向时用 Verdier 取向迹补符号。}
+\audit{On the positive split chamber $u>0$ the first formula has $\rho_P(u)=u$. In the second example the negative numerator comes from the finite Levi coefficient. When one tangent root direction reverses orientation, the Verdier orientation trace supplies the sign.}
 \end{example}
 \begin{proofnote}{A-splitFlagTest}{complete}
-在第一条坐标轴处切根值 $e^{-2u}<1$，故收缩实线的取向迹带一个次数负号，系数字符则取 $e^{(\nu+1)u}\sigma(\epsilon I)$。在第二条轴切根值 $e^{2u}>1$，收缩空间为零，取向迹为一，参数配对反号。分别除以两个有向分母即得两个归一化诱导项。在秩二例中，每个对角位置恰两次成为排列旗的首轴，六个参数分子总和为 $2(-1-1+1)=-2$。三个根比分别为 $e^u,-e^{2u},-e^u$，逐一代入前条的公共分母即得所示数值。
+At the first coordinate axis the tangent root has value $e^{-2u}<1$, so the orientation trace on the contracting real line has one minus sign from the degree. The coefficient character is $e^{(\nu+1)u}\sigma(\epsilon I)$. At the second axis the tangent root value is $e^{2u}>1$, the contracting space is zero, the orientation trace is one and the parameter pairing changes sign. Division by the two oriented denominators gives the two normalized induction terms. In the rank-two example each diagonal position occurs exactly twice as the first axis of a permutation flag, so the six parameter numerators sum to $2(-1-1+1)=-2$. The three root ratios are $e^u,-e^{2u},-e^u$. Substitution in the common denominator of the preceding entry gives the displayed value.
 \end{proofnote}
 
 \section{From characteristic cycles to wave fronts and characters}\label{sec:A-comparison}
 
-\begin{theorem}[波前循环与关联循环]\label{A-sv}
+\begin{theorem}[The wave front cycle and the associated cycle]\label{A-sv}
 \uses{A-wave,A-cycle,A-sekiguchi,A-chang,A-analyticPush,A-sheafMatsuki,A-microMatsuki,A-orbitTransport}
-设 $G$ 是连通复线性约化群的实形式，$\pi$ 是不可约容许表示。按 Schmid--Vilonen 的轨道测度和 Fourier 规范，若 $\mathcal O_i$ 是 $AC(\pi)$ 的顶维轨道，$\Omega_i$ 是其在 $i\mathfrak g_0^*$ 中的 Sekiguchi 伙伴，则 $WF_{\mathrm{cyc}}(\pi)=\sum_i m_{\mathcal O_i}[\overline{\Omega_i}]$。特别地，原由 Fourier 首项提取的非零系数为正整数。
+Let $G$ be a real form of a connected complex linear reductive group and $\pi$ an irreducible admissible representation. Use the orbital measure and Fourier conventions of Schmid--Vilonen. If $\mathcal O_i$ are the top-dimensional orbits of $AC(\pi)$ and $\Omega_i$ are their Sekiguchi partners in $i\mathfrak g_0^*$, then $WF_{\mathrm{cyc}}(\pi)=\sum_i m_{\mathcal O_i}[\overline{\Omega_i}]$. In particular, the nonzero coefficients originally extracted from the leading Fourier term are positive integers.
 \record{A-sv}{Schmid--Vilonen, Ann. of Math. 151 (2000), (1.1)--(1.4), diagram (7.1)}{cycles.sv}
 \evidence{source}
-\audit{原文第 2 节给实形式假设。按维过滤才能分别比较不同维数的组成因子；首项在虚差中会抵消。该比较只输送数值重数。任意非线性覆盖仍缺等变几何模型。}
+\audit{Section 2 of that paper specifies the real form hypotheses. Use the dimension filtration to compare composition factors of different dimensions separately. Leading terms may cancel in virtual differences. The comparison transports only numerical multiplicities. An equivariant geometric model is still missing for arbitrary nonlinear covers.}
 \end{theorem}
 \begin{proofnote}{A-sv}{complete}
-在无穷小特征的 Weyl 轨道中把 $\operatorname{Re}\lambda$ 移入闭正室，则正根余根与 $\lambda$ 的配对不属严格负整数，满足 (7.2)。这里允许非整 $\lambda$。取 A-chang 的简单等变微分模并作 de Rham，得到源端对象 $\mathcal F_K$。A-chang 把 $CC(\mathcal F_K)$ 的规定层带权推前识别为 $AC(\pi_K)$；此循环非零，因为非零有限生成模的好分次支撑有顶维分支，且在其泛点有严格正的有限长度。
-令 $\mathcal F_R=\gamma\mathcal F_K$。A-sheafMatsuki 给出的虚整体化类是 $\pi$。A-microMatsuki 把源端 $CC$ 送到 $CC(\mathcal F_R)$。A-orbitTransport 的交换图使后者的带权分层推前等于前者推前的轨道变换。对每个顶维分支，变换把基本循环以系数一送到其不同的实伙伴。因此所得循环非零，其重数逐项等于源端泛点长度。最后 A-analyticPush 说明解析端这个推前或者为零或者正是按原文规范的波前循环；前一步排除了零。这个论证直接组合 (7.5)、(7.6) 所在交换图的两侧输入，不用已知波前循环的正性来选择定向。
+Within the Weyl orbit of the infinitesimal character move $\operatorname{Re}\lambda$ into the closed positive chamber. No positive coroot then pairs with $\lambda$ to give a strictly negative integer, as required by (7.2). Nonintegral $\lambda$ is allowed. Apply the de Rham functor to the simple equivariant differential module of A-chang to obtain the source object $\mathcal F_K$. A-chang identifies the weighted pushforward of $CC(\mathcal F_K)$ on the prescribed stratum with $AC(\pi_K)$. This cycle is nonzero. The support of the associated graded for a good filtration on a nonzero finitely generated module has a top-dimensional component, and the length at its generic point is finite and strictly positive.
+Put $\mathcal F_R=\gamma\mathcal F_K$. The virtual globalization class in A-sheafMatsuki is that of $\pi$. A-microMatsuki sends the source $CC$ to $CC(\mathcal F_R)$. The commutative diagram of A-orbitTransport identifies the weighted stratified pushforward of the latter with the orbit transform of the former pushforward. For each top-dimensional component this transform sends the fundamental cycle to its distinct real partner with coefficient one. The resulting cycle is therefore nonzero and its multiplicities agree term by term with the generic lengths on the source side. Finally A-analyticPush says that the pushforward on the analytic side is either zero or exactly the wave front cycle in the conventions of the paper. The preceding step excludes zero. This argument combines the inputs on the two sides of the commutative diagram containing (7.5) and (7.6), without assuming positivity of the wave front cycle to choose the orientations.
 \end{proofnote}
 
 \begin{problem}[Matching geometric local terms and Hodge refinements]\label{A-geometric}
@@ -453,48 +453,48 @@ Fix the real equivariant constructible complex, twist and regular parameter of \
 \audit{For the closed real flag standard on split linear $SL_n(\mathbb R)$, \ref{A-splitFlagInduction} compares the total Ext sign, local trace and analytic denominator flag by flag. Other orbits still require traceable realizations of the Ext groups and compatible radial normalizations. The Hodge question also requires a weight convention and a filtration. The enhanced flag choices of Schmid--Vilonen, section 2, do not by themselves specify a coefficient category and kernel action for each cover.}
 \end{problem}
 
-\begin{example}[在不同维数层取最高项的非加法性]\label{A-mixedDegreeTest}
+\begin{example}[Nonadditivity of taking the leading term across dimension strata]\label{A-mixedDegreeTest}
 \uses{A-weightedPush,A-zeroSectionTest}
-取 $SL(2,\mathbb R)$ 的复旗簇 $X=\mathbb P^1$，令 $x$ 为复化旋转环面的固定点，$C=[T_x^*X]$，$D=[0_X]$ 均取复取向。取 $c(\lambda)=c_1(\mathcal O(1))$。记 $M_\lambda$ 为 SV (5.8a) 对每个非零输入先选择其自身最高维像层、再取带权纤维积分的运算。则 $M_\lambda(D)=[0]$，而 $M_\lambda(C+D)=M_\lambda(C)\ne0$。所以在整条过滤群上 $M_\lambda$ 不加法。
+Take the complex flag variety $X=\mathbb P^1$ of $SL(2,\mathbb R)$. Let $x$ be a fixed point of the complexified rotation torus and give $C=[T_x^*X]$ and $D=[0_X]$ their complex orientations. Take $c(\lambda)=c_1(\mathcal O(1))$. Write $M_\lambda$ for the operation of SV (5.8a) that first chooses the top-dimensional image stratum of each nonzero input and then performs weighted fiber integration. We have $M_\lambda(D)=[0]$ but $M_\lambda(C+D)=M_\lambda(C)\ne0$. Consequently $M_\lambda$ is not additive on the whole filtered group.
 \record{A-mixedDegreeTest}{Schmid--Vilonen (2000), observation following (5.8), p.1096; explicit cotangent fiber of P1}{cycles.leadingPushNonadditive}
 \evidence{derived}
-\audit{每个固定层上积分依然线性。本例没有否定虚表示特征标的可加性。}
+\audit{Integration on each fixed stratum remains linear. This example is consistent with additivity of virtual representation characters.}
 \end{example}
 \begin{proofnote}{A-mixedDegreeTest}{complete}
-零截面的像是零点，纤维正是 $X$，故系数 $\int_Xc_1(\mathcal O(1))=1$。在 $x$ 上，无穷小作用 $\mathfrak{sl}_2\to T_xX$ 满射，其转置正是矩映射在该余切纤维的限制。因此 $T_x^*X$ 线性同构到一条幂零线，线上每个非零点的纤维是一个带正复取向的点。在该复幂零轨道层 $n=k=1$，纤维的权类为 $1$，故该线的非零部分有系数一。$C+D$ 的最高维像层与 $C$ 相同，限制到该层时零截面已经消失。这给断言中的两式；要同时保留不同维数的信息，必须说明所用分层方式。
+The zero section maps to the origin with fiber $X$, so its coefficient is $\int_Xc_1(\mathcal O(1))=1$. At $x$ the infinitesimal action $\mathfrak{sl}_2\to T_xX$ is surjective and its transpose is precisely the restriction of the moment map to that cotangent fiber. Thus $T_x^*X$ maps linearly and isomorphically to a nilpotent line. The fiber at each nonzero point of the line is a single point with positive complex orientation. On this complex nilpotent orbit stratum $n=k=1$, so the weight class on the fiber is $1$ and the nonzero part of the line has coefficient one. The top-dimensional image stratum of $C+D$ is the same as that of $C$. Restriction to this stratum has already removed the zero section. This proves both formulas. Retaining information in different dimensions at once requires a specified stratification.
 \end{proofnote}
 
 \section{Components and orbit invariants}\label{sec:A-componentRestriction}
 
-\begin{proposition}[限制与等变轨道系数]\label{A-componentRestriction}
+\begin{proposition}[Restriction and equivariant orbit coefficients]\label{A-componentRestriction}
 \uses{H-componentClifford,A-variety,A-filtrationClass,A-exactCycle,A-fiber,A-genericLength,H-componentData}
-设 $G$ 如 \ref{H-componentData}，$K$ 有相容的约化代数复化 $D$，$K_1$ 的复化为 $D_1=D^0$。假设各紧型作用延拓为相应的代数作用。对有限长度模 $V$，设其限制在 Grothendieck 群中为 $\sum_W n_W[W]$，其中 $W$ 为不同的单位分支简单模，$n_W>0$。则
+Let $G$ be as in \ref{H-componentData}. Suppose $K$ has a compatible reductive algebraic complexification $D$ and $K_1$ has complexification $D_1=D^0$. Assume that all compact type actions extend to the corresponding algebraic actions. For a module $V$ of finite length, write the class of its restriction in the Grothendieck group as $\sum_W n_W[W]$, where $W$ are distinct simple modules for the identity component and $n_W>0$. Then
 \[
  AV(V)=\bigcup_W AV(W),\qquad
  \operatorname{Res}^{D_e}_{D_{1,e}}\mu^D_e(V)
     =\sum_W n_W\,\mu^{D_1}_e(W).
 \]
-第二式在左侧支撑的一个顶维轨道上取点 $e$，$D_e,D_{1,e}$ 为稳定子，$\mu$ 为 \ref{A-fiber} 的表示环系数。不含 $e$ 的模记系数零。取维数便得每个不可约分支的重数。若 $V$ 简单，$W$ 遍历一个轨道，$n_W=\dim M$。
+In the second formula take a point $e$ on a top-dimensional orbit of the support on the left. The groups $D_e,D_{1,e}$ are the stabilizers and $\mu$ is the representation ring coefficient of \ref{A-fiber}. Give coefficient zero to modules whose support misses $e$. Taking dimensions gives the multiplicity of each irreducible component. If $V$ is simple, $W$ runs through a single orbit and $n_W=\dim M$.
 \record{A-componentRestriction}{Restriction of equivariant coherent classes and Adams--Vogan (4.1d), (4.2d--h) with finite-component descent}{cycles.componentRestriction}
 \evidence{derived}
-\audit{全轨道的每个连通分支各记一次，不额外乘轨道的分支数。遗忘到 $D_{1,e}$ 可丢掉 $D_e/D_{1,e}$ 对纤维的作用。}
+\audit{Count each connected component of a full orbit once, with no additional factor for the number of components. Restricting to $D_{1,e}$ can lose the action of $D_e/D_{1,e}$ on the fiber.}
 \end{proposition}
 \begin{proofnote}{A-componentRestriction}{complete}
-取 $D$ 稳定的有限维生成空间作 PBW 滤过。遗忘分支不改变分次模的底层相干层。对限制的组成列逐步取交、取像，得到分次正合列，所以支撑为各因子支撑的并，分次相干类为各项之和。滤过独立性允许在各因子上改用其自身的好滤过。取顶维开层。轨道 $De$ 为有限个互不相交的 $D_1$ 轨道之并，它们等维且各自开闭。限制到包含 $e$ 的分支附近，两个约化轨道的局部理想相同。各理想幂的商层及其在 $e$ 的纤维只需限制稳定子作用。由 \ref{A-exactCycle} 得类的等式，再用泛点长度公式取维数。简单模的重数来自 \ref{H-componentClifford}。
+Use a finite-dimensional $D$-stable generating subspace for the PBW filtration. Forgetting components leaves the coherent sheaf underlying the graded module unchanged. Take successive intersections and images along a composition series of the restriction. The resulting graded sequences are exact, so the support is the union of the supports of the factors and the graded coherent class is the sum of their classes. Filtration independence allows the use of each factor's own good filtration. Pass to the top-dimensional open stratum. The orbit $De$ is a disjoint union of finitely many $D_1$-orbits of equal dimension, each open and closed. Near the component containing $e$ the two reduced orbits have the same local ideal. On the successive quotients by powers of this ideal and on their fibers at $e$ one need only restrict the stabilizer action. Apply \ref{A-exactCycle} to obtain the class identity and the generic length formula to take dimensions. The multiplicity for a simple module comes from \ref{H-componentClifford}.
 \end{proofnote}
 
-\begin{theorem}[由单位元的特征标芽确定全群的顶维波前循环]\label{A-componentWave}
+\begin{theorem}[The top-dimensional wave front cycle of the full group from the character germ at the identity]\label{A-componentWave}
 \uses{A-componentRestriction,A-componentOrbitClass,A-wave,A-sv,C-cliffordTrace,C-crossedIndependence}
-沿用上条记号，假设每个 $W$ 适用 \ref{A-sv}，统一 Lie 代数、Fourier 变换和轨道测度。令 $d=\dim_{\mathbb C}AV(V)$，$V\ne0$。以单位分支的实轨道为基，则
+Retain the notation of the preceding entry. Suppose \ref{A-sv} applies to each $W$ with the same Lie algebra, Fourier transform and orbital measures. Set $d=\dim_{\mathbb C}AV(V)$ and suppose $V\ne0$. In the basis given by real orbits of the identity component we have
 \[
  WF_{\mathrm{cyc}}(V)
    =\sum_{\dim AV(W)=d} n_W\,WF_{\mathrm{cyc}}(W).
 \]
-若分支作用与 Sekiguchi 匹配相容，则按全轨道合并即把 $AC(V)$ 的数值重数原样送到实侧。
+If the action of components is compatible with the Sekiguchi correspondence, grouping terms by full orbits carries the numerical multiplicities of $AC(V)$ unchanged to the real side.
 \record{A-componentWave}{Additivity of the character germ and positivity of Schmid--Vilonen (2000), (1.1)--(1.4); component grouping in section 6}{cycles.componentWave}
 \evidence{derived}
-\audit{这里的波前循环来自单位元处特征标的首项。没有推出其他分支的扭曲波前、矩阵系数的全部波前或稳定子的等变表示。虚模首项可抵消。}
+\audit{This wave front cycle comes from the leading term of the character at the identity. The result does not determine twisted wave fronts on other components, the entire wave front set of the matrix coefficients or equivariant stabilizer representations. Leading terms can cancel in virtual modules.}
 \end{theorem}
 \begin{proofnote}{A-componentWave}{complete}
-用测试密度把单位分支视为开子群。由特征标的可加性和 \ref{C-cliffordTrace} 中 $f=1$ 的公式，单位元的分布芽等于限制的各组成因子分布芽按 $n_W$ 求和。由 \ref{A-sv}，最大维因子的首项对应实维 $2d$ 的轨道，轨道系数为正整数。在同一缩放下较低维项消失，而最大维项不可能相消，因为 Fourier 变换可逆且对应的正轨道测度之和非零。逐项读取即得第一式。用 \ref{A-componentRestriction} 取维数，再用 \ref{A-componentOrbitClass} 合并同一全轨道上的等系数各项。
+Use test densities on the identity component viewed as an open subgroup. By additivity of characters and the formula for $f=1$ in \ref{C-cliffordTrace}, the distribution germ at the identity is the sum of the germs of the composition factors of the restriction with multiplicities $n_W$. By \ref{A-sv} the leading terms of the factors of maximal dimension correspond to orbits of real dimension $2d$ with positive integral coefficients. Under the same scaling the lower-dimensional terms vanish. The maximal-dimensional terms cannot cancel because the Fourier transform is invertible and the corresponding sum of positive orbital measures is nonzero. Reading off the terms gives the first formula. Take dimensions using \ref{A-componentRestriction} and group terms of equal coefficient on the same full orbit using \ref{A-componentOrbitClass}.
 \end{proofnote}

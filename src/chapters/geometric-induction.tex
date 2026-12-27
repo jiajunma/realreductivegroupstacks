@@ -4,52 +4,22 @@ The full-flag calculation starts with an orbit coefficient. The partial-flag cal
 
 \section{Partial flags and one-dimensional inducing data}\label{sec:Q-partialGeometry}
 
-\begin{theorem}[FPP 左导函子的相反抛物换算]\label{Q-oppositeDictionary}
-\uses{Q-shift,HD-leviSupport}
-在 DM 的有限覆盖对中，固定 $\theta$ 稳定抛物 $P$ 及相容 Levi $L$。在本书 KV 记号中取 $\overline{\mathfrak q}=\mathfrak p$（此处 $\mathfrak p=\operatorname{Lie}P$），$\mathfrak u$ 为其相反幂零根。取同一复化紧群及 $J=K_L$。投影 $\mathfrak u\to\mathfrak g/\mathfrak p$ 是 $J$ 及 $\mathfrak l$ 等变同构，故 $\det(\mathfrak g/\mathfrak p)=\bigwedge^{\mathrm{top}}\mathfrak u$ 且 $\rho_P=\rho_{\mathfrak u}$。此外 $\mathfrak k/(\mathfrak k\cap\mathfrak p)\simeq\mathfrak k\cap\mathfrak u$，故 $\dim(K/K_P)=S$。在这些共同选择下，DM 的左导 $L_j$ 即 Q-directions 中的 $\mathcal L_j$。有限中心覆盖的核在行列式线上作用平凡；固定核字符的输入仍落在同一核字符分量。
-\record{Q-oppositeDictionary}{Davis--Mason-Brown 2411.01372v1, pp.3--4; Knapp--Vogan V.1; Levi-equivariant projection}{cohomology.oppositeDictionary}
-\evidence{derived}
-\audit{幂零根在行列式线上作用平凡，由其作用的迹为零。比较还需同一实际紧群和有限核的作用；只给 Lie 代数同构时不能认同两个函子。}
-\end{theorem}
-\begin{proofnote}{Q-oppositeDictionary}{complete}
-\uses{Q-directions,Q-shift}
-取 $J$ 稳定的 Levi 及相反分解 $\mathfrak g=\mathfrak u\oplus\mathfrak p$。对 $\mathfrak l$ 与 $J$ 该分解等变，故投影把 $\mathfrak u$ 的权（连同重数）与 $\mathfrak g/\mathfrak p$ 的权一一对应，得到半和与行列式线的识别。$\mathfrak p$ 的幂零根基在商上按幂零算子作用，在其行列式上微分为迹零，与两书使用的平凡幂零作用一致。$\theta$ 保持两直和项，取 $+1$ 特征空间得 $\mathfrak k=(\mathfrak k\cap\mathfrak u)\oplus(\mathfrak k\cap\mathfrak p)$，给出相同的中度数。在此识别下，两左导构造先对同一 Levi 输入张量同一行列式线，再沿 $U(\mathfrak p)\to U(\mathfrak g)$ 诱导，最后施同一限制函子的左伴随的左导函子。逐步自然同构给出函子同构。对于在 $J$ 内的有限中心核 $D$，它在 $\mathfrak g$ 和行列式上的伴随作用为恒等；中心元素在 Bernstein 函子前后的作用相容（由限制与左伴随的自然性）。在 $D$ 的字符 $\chi$ 对应的中心投影像中取分解后的分辨率，取导后仍在同一分量。这样仅用两种构造的定义，免去借分类间接比较的步骤。
-\end{proofnote}
+Apply the partial flag formula of \ref{Q-partialFlagComparison} to a line, compare it with the model on an orbit, and then address the inverse problem of recovering the Levi input.
 
-\begin{theorem}[从 Levi 旗簇直像计算各次左导模]\label{Q-partialFlagComparison}
-\uses{Q-geoSections,Q-oppositeDictionary,HD-coverpair}
-先取连通线性群，使用 Davis--Vilonen 的复群与左模记号。取 $P$ 满足 $\mathfrak p_P=\operatorname{Lie}P=\overline{\mathfrak q}$，在 $Y=G_{\mathbb C}/P$ 上取对应的 $\theta$ 不动点 $y$。令 $\pi:X\to Y$ 为全旗到部分旗的投影，$K_P=K\cap P$，$K_L=K\cap L_{\mathbb C}$。则 $O=Ky$ 闭，
-\[
- X_L=\pi^{-1}(y),\qquad
- i:K\times_{K_P}X_L=\pi^{-1}(O)\hookrightarrow X,\qquad
- \dim O=S.
-\]
-给定 $X_L$ 上 Levi 参数 $\xi_L$ 的 $K_L$ 等变 Harish--Chandra 层 $\mathcal M$，设 $\xi_L$ 对 Levi 整占优（在整根系上占优）。记 $\mathcal M_K$ 为在上述关联丛上由 $\mathcal M$ 诱导的等变层。令 $Z=\Gamma(X_L,\mathcal M)$。则 $i_*\mathcal M_K$ 的参数为 $\xi_L+\rho_{\mathfrak u}$，且
-\[
- \mathcal L_j(Z)\simeq H^{S-j}(X,i_*\mathcal M_K).
-\]
-\record{Q-partialFlagComparison}{Davis--Vilonen, arXiv:2309.13215, section 8.2, pp.58--59, Prop. 8.4; compare Milicic--Pandzic 5.3 and HMSW I 4.3}{cohomology.partialFlagComparison}
-\evidence{source}
-\audit{几何直像为左微分模的闭嵌入直像。此处取的是相反抛物。一般 Levi 纤维未由全旗簇上的点直像引理直接处理。若 Levi 高次截面不消失，必须保留导出对象。}
-\end{theorem}
-\begin{proofnote}{Q-partialFlagComparison}{reference}
-$K_P$ 是 $K$ 的抛物，故轨道完备且闭。沿 $K\to K/K_P$ 的下降给关联丛，其中 $K_P$ 的幺幂根基在 Levi 旗上通过平凡商作用。$T_yO=\mathfrak k/(\mathfrak k\cap\overline{\mathfrak q})$ 具有维数 $S$。$\mathfrak g/\mathfrak p_P$ 与 $\mathfrak u$ 作 Levi 模同构，故 DV 的行列式线与 KV 左导定义一致。几何截面同左导函子的交换及 $S-j$ 的次数是 DV 8.4 的文献输入。DV 指向 HMSW I 4.3 等来源，书中尚未从等变伴随逐步推出整个部分旗簇公式。
-\end{proofnote}
-
-\begin{corollary}[几何上何时得到实际的诱导模]\label{Q-AqLocalization}
+\begin{corollary}[When the geometric construction yields an actual induced module]\label{Q-AqLocalization}
 \uses{Q-AqDefinition,Q-partialFlagComparison,Q-weakGood,Q-fair,Q-AqGood}
-在前条几何范围内，若 $\xi_L+\rho_{\mathfrak u}$ 对全群亦整占优，则 $\mathcal L_j(Z)=0$ 对 $j\ne S$，且 $\mathcal L_S(Z)=\Gamma(X,i_*\mathcal M_K)$。若 $Z=\mathbb C_\lambda$，并另有 KV 弱好或一维弱公平定理的假设，则
+In the preceding geometric setting, if $\xi_L+\rho_{\mathfrak u}$ is also dominant on the integral root system of the full group, then $\mathcal L_j(Z)=0$ for $j\ne S$ and $\mathcal L_S(Z)=\Gamma(X,i_*\mathcal M_K)$. If $Z=\mathbb C_\lambda$ and the hypotheses of the KV weakly good theorem or the one-dimensional weakly fair theorem also hold, then
 \[
  A_{\mathfrak q}(\lambda)\simeq\Gamma(X,i_*\mathcal M_K),\qquad
  \xi_L=\lambda+\rho_{\mathfrak l}.
 \]
-尤其对可代数化的 Levi 线，在 DV 左模的占优约定中，可用该字符线张量 Levi 旗簇的平凡联络，扭曲参数同时平移 $\lambda$。
+In particular, for a Levi line admitting an algebraic realization, in the dominant convention for DV left modules one can tensor the trivial connection on the Levi flag variety by this character line while shifting the twisting parameter by $\lambda$.
 \record{Q-AqLocalization}{Davis--Vilonen 8.4 and following paragraph; KV 0.50, 0.53; character twist on the Levi flag variety}{cohomology.AqLocalization}
 \evidence{derived}
-\audit{一维线输入先在 Levi 旗上实现。若仅给李代数微分，应先核对积分性与等变结构。奇异占优参数下截面仍可能为零。不可把全旗点的纤维字符直接代入一般 Levi 公式。}
+\audit{Realize a line input on the Levi flag variety first. If given only the differential on the Lie algebra, first check integrability and the equivariant structure. Global sections can still vanish at singular dominant parameters. The fiber character at a point of the full flag variety cannot be substituted directly into the general Levi formula.}
 \end{corollary}
 \begin{proofnote}{Q-AqLocalization}{complete}
-全群整占优给高次截面消失，负次因直像是放在零次的层而消失，因此只留 $S-j=0$。可代数化时，来自整个 Levi 的字符给底层平凡而等变结构扭转的线丛，平凡联络的常数截面变为该一维模，微分作用增加 $\lambda$。由左、右导中度数比较，取回定义中的右导模。严格好时非零性另见 \ref{Q-AqGood}。
+Dominance on the integral root system of the full group gives vanishing of higher cohomology. Negative degrees vanish because the direct image is a sheaf placed in degree zero. Thus only $S-j=0$ survives. In the algebraic case a character of the entire Levi subgroup gives an underlying trivial line bundle with twisted equivariant structure. The constant sections of the trivial connection become the specified one-dimensional module and the differential action shifts by $\lambda$. Comparing the middle degrees of the left and right derived functors recovers the right derived module used in the definition. For nonvanishing in the strictly good range see \ref{Q-AqGood}.
 \end{proofnote}
 
 \begin{proposition}[A fixed central character model for the geometric comparison]\label{Q-geometricCenter}
@@ -92,80 +62,80 @@ For a radical root $\alpha$ the inequalities in \ref{Q-AqGood} imply $\operatorn
 By \ref{Q-geoToClassical}, the degree $j$ cohomology of $R\Gamma_X\mathcal G_\lambda$ is $\mathcal R^j(\mathbb C_\lambda)$. Good range vanishing leaves only degree $S$, with value $A_{\mathfrak q}(\lambda)$. Truncate to cycles in degree $S$ and then project to the cohomology object. The first subcomplex is stable under the degree $-1$ homotopies and the projection sends them to zero. Both maps are equivariant quasi-isomorphisms. This gives the first isomorphism. Applying inverse regular localization gives the second. In the reductive case apply these steps in the finite central summand of \ref{Q-geometricCenter} and use \ref{Q-centerReduction} to recover the original module.
 \end{proofnote}
 
-\begin{corollary}[与部分旗闭支撑模型的比较]\label{Q-AqCompareFlags}
+\begin{corollary}[Comparison with the closed support model over a partial flag variety]\label{Q-AqCompareFlags}
 \uses{Q-AqGeometricObject,Q-AqLocalization,Q-partialFlagComparison,Q-oppositeDictionary,Q-geoSections,Q-geometricCenter}
-在上条情形再满足 \ref{Q-AqLocalization} 的 Davis--Vilonen 假设，给定 Levi 层 $\mathcal M$ 实现同一实际字符，使用同一精确中心商与 $K$ 作用。令 $\mathcal F=i_*\mathcal M_K$ 为部分旗闭轨道逆像上的直像。则
+In the preceding setting assume also the Davis--Vilonen hypotheses of \ref{Q-AqLocalization}. Let a Levi sheaf $\mathcal M$ realize the same actual character, with the same exact central quotient and $K$-action. Let $\mathcal F=i_*\mathcal M_K$ be the direct image from the preimage of the closed orbit on the partial flag variety. Then
 \[
  R\Gamma_X^{\rm DV}\mathcal F
  \simeq \iota A_{\mathfrak q}(\lambda)
  \simeq R\Gamma_X^{\rm MP}\bigl(\mathcal G_\lambda[S]\bigr).
 \]
-经 $L\Delta_{\xi}^{\rm MP}R\Gamma_X^{\rm DV}$ 输送后，$\mathcal F$ 与 $\mathcal G_\lambda[S]$ 同构。若已经把两侧扭曲算子层、旗簇和等变作用识别为同一模型，此式直接给出
-$\mathcal F\simeq\mathcal G_\lambda[S]$。
+Transport by $L\Delta_{\xi}^{\rm MP}R\Gamma_X^{\rm DV}$ identifies $\mathcal F$ with $\mathcal G_\lambda[S]$. If the twisted sheaves of differential operators, flag varieties and equivariant actions on the two sides have already been identified in a common model, this gives directly
+$\mathcal F\simeq\mathcal G_\lambda[S]$.
 \record{Q-AqCompareFlags}{Comparison through common derived global sections; Davis--Vilonen 2309.13215 Prop. 8.4 and Milicic--Pandzic 4.6--4.7}{cohomology.AqCompareFlags}
 \evidence{derived}
-\audit{唯一需要的群侧输入是同一实际模的比较及相应消失。此法没有把点稳定子、部分旗抛物与紧 Levi 三个子群相等化，也没有从伴随单独重证 DV 8.4。奇异时不能从截面同构反推层同构。 For a connected reductive group the geometric comparison is taken on the semisimple factor in \ref{Q-geometricCenter}. To compare the two objects directly, the central character and the twist conventions must both agree.}
+\audit{The only group-side inputs required are the identification with the same actual module and the corresponding vanishing. This argument keeps the point stabilizer, the partial flag parabolic and the compact Levi subgroup distinct. It does not reprove DV, 8.4, from adjunction alone. At singular parameters isomorphism of sections need not imply isomorphism of sheaves. For a connected reductive group the geometric comparison is taken on the semisimple factor in \ref{Q-geometricCenter}. To compare the two objects directly, the central character and the twist conventions must both agree.}
 \end{corollary}
 \begin{proofnote}{Q-AqCompareFlags}{complete}
-取 $\mathrm{Lie}(P)=\overline{\mathfrak q}$。DV 左导公式给 $H^{S-j}(X,\mathcal F)=\mathcal L_j(\mathbb C_\lambda)$，全群整占优给全部正次截面消失。中度数由 KV 左右比较等于定义所用的 $\mathcal R^S$。因而第一个复形只在零次有此模。几何右伴随对象由 \ref{Q-AqGeometricObject} 向左移 $S$ 次后有同一导出截面。现在在共同模范畴上用 MP 正则定位。若两侧已经是同一模型，其单位与余单位给出最后的对象同构。
+Take $\mathrm{Lie}(P)=\overline{\mathfrak q}$. The DV left derived formula gives $H^{S-j}(X,\mathcal F)=\mathcal L_j(\mathbb C_\lambda)$ and dominance on the integral roots of the full group gives vanishing in every positive degree. By the KV comparison of left and right derived functors, the middle degree equals the functor $\mathcal R^S$ used in the definition. Thus the first complex has only this module in degree zero. By \ref{Q-AqGeometricObject}, shifting the geometric right adjoint object to the left by $S$ gives the same derived global sections. Now apply MP regular localization on the common module category. When the two sides are already in the same model, the unit and counit give the final isomorphism of objects.
 \end{proofnote}
 
-\begin{corollary}[几何输入给出的特征标及正型]\label{Q-AqGeometricTrace}
+\begin{corollary}[Character and positivity from geometric input]\label{Q-AqGeometricTrace}
 \uses{Q-AqGeometricObject,Q-reductiveCharacter,Q-AqFundamental,C-linearTrace,C-linearDictionary,C-positiveCone,H-unitaryCompletion}
-在 \ref{Q-AqGeometricObject} 的假设下，把等变复形的导出截面按上同调取实际分布迹，记
+Under the hypotheses of \ref{Q-AqGeometricObject} take the actual distribution traces on the cohomology of the derived sections of the equivariant complex and write
 \[
  \Theta_X(\mathcal G_\lambda)=
     \sum_j(-1)^j\Theta_{H^j(R\Gamma_X\mathcal G_\lambda)} .
 \]
-则 $(-1)^S\Theta_X(\mathcal G_\lambda)=\Theta_{A_{\mathfrak q}(\lambda)}$ 是非零正型分布。对半单因子的基本 Cartan，按 \ref{Q-AqFundamental} 的交错和分母写未校正的 $\Theta_X$ 时，总符号为 $(-1)^{S+R}$。连通约化群还须乘中心字符 $\zeta$。
+Then $(-1)^S\Theta_X(\mathcal G_\lambda)=\Theta_{A_{\mathfrak q}(\lambda)}$ is a nonzero distribution of positive type. On the fundamental Cartan of the semisimple factor, writing the uncorrected $\Theta_X$ with the alternating-sum denominator of \ref{Q-AqFundamental} gives overall sign $(-1)^{S+R}$. For a connected reductive group also multiply by the central character $\zeta$.
 \record{Q-AqGeometricTrace}{Cohomological shift, the Vogan--Zuckerman fundamental Cartan formula (6.4) and trace positivity}{cohomology.AqGeometricTrace}
 \evidence{derived}
-\audit{这是导出截面的分布迹。它不把旗簇上局部系统的纤维迹当作群特征标，也未由基本 Cartan 单独断言全群唯一性。 全部 Cartan 与标准基的比较见 \ref{AT-geometricAqComparison}。 To identify the label without a standard character matrix, use \ref{Q-geometricAqLabel}.}
+\audit{This is the distribution trace of the derived sections. The fiber trace of a local system on a flag variety does not serve as a group character here, and no uniqueness assertion for the whole group follows from the fundamental Cartan alone. For comparison on all Cartans and in the standard basis see \ref{AT-geometricAqComparison}. To identify the label without a standard character matrix, use \ref{Q-geometricAqLabel}.}
 \end{corollary}
 \begin{proofnote}{Q-AqGeometricTrace}{complete}
-截面集中于第 $S$ 次，故交错迹只差 $(-1)^S$。由非零不可约性和正定型的整体化得正型，由简单特征标的线性无关性得非零。基本 Cartan 的交错和已有 $(-1)^R$，二者相乘给总符号。中心因子按 \ref{Q-reductiveCharacter} 搬运。
+Sections are concentrated in degree $S$, so the alternating trace differs by the sign $(-1)^S$. Globalizing the positive definite form on the nonzero irreducible module gives positive type. Linear independence of simple characters gives nonvanishing. The alternating sum on a fundamental Cartan already has sign $(-1)^R$, so multiplying the two signs gives the stated total sign. Transport the central factor as in \ref{Q-reductiveCharacter}.
 \end{proofnote}
 
 \section{Opposite parabolics and the two duals}\label{sec:Q-normalizedDuals}
 
-\begin{theorem}[归一化左导模的两种对偶]\label{Q-normalizedDuals}
+\begin{theorem}[Two dualities for normalized left derived modules]\label{Q-normalizedDuals}
 \uses{Q-directions,Q-oppositeDictionary}
-取 KV 的相容约化对、抛物 $\mathfrak q=\mathfrak l+\mathfrak u$、共用 Levi 的相反抛物 $\mathfrak q^-=\mathfrak l+\mathfrak u^-$ 与实际紧组对 $J\subset K$。假定存在 $\mathfrak l$ 及全 $J$ 不变的非退化配对 $\mathfrak u\times\mathfrak u^-\to\mathbb C$。写 $\vee$ 为在相应紧群上取有限向量的复线性逆否。对每个 $j$ 和 Levi 模 $Z$ 有自然同构
+Take a compatible reductive pair as in KV, a parabolic $\mathfrak q=\mathfrak l+\mathfrak u$, its opposite $\mathfrak q^-=\mathfrak l+\mathfrak u^-$ with the same Levi factor and the actual compact group pair $J\subset K$. Assume a nondegenerate pairing $\mathfrak u\times\mathfrak u^-\to\mathbb C$ invariant under $\mathfrak l$ and the full group $J$. Write $\vee$ for the complex linear contragredient with finite vectors for the relevant compact group. For every $j$ and Levi module $Z$ there is a natural isomorphism
 \[
  (\mathcal L_{\mathfrak q,j}Z)^\vee \simeq \mathcal R_{\mathfrak q^-}^{\,j}(Z^\vee).
 \]
-若给定的实结构使实共轭交换 $\mathfrak q$、$\mathfrak q^-$，保持 Levi 并与紧群作用相容，则对同一度数的紧有限 Hermitian 对偶 $h$ 有
+If conjugation for the given real structure exchanges $\mathfrak q$ and $\mathfrak q^-$, preserves the Levi factor and is compatible with the compact action, then for the compact-finite Hermitian dual $h$ in the same degree we have
 \[
  (\mathcal L_{\mathfrak q,j}Z)^h \simeq \mathcal R_{\mathfrak q}^{\,j}(Z^h).
 \]
 \record{Q-normalizedDuals}{KV, Thm. 3.1, pp.181--182; V.1 (5.2)--(5.5); VI.3 (6.18)--(6.28), pp.409--412}{cohomology.normalizedDualParabolics}
 \evidence{derived}
-\audit{这里的 Levi 与分支作用均须实际辨认。两式比较相同度数，不涉及互补度数的定向线。在既有范畴另证同输入左右中度数相等时才可直接换用该比较。}
+\audit{The actual Levi and component actions must be identified here. Both formulas compare the same degree, without the orientation line for complementary degrees. One may directly use equality of the left and right middle degrees on the same input only when that comparison has been separately established in the category at hand.}
 \end{theorem}
 \begin{proofnote}{Q-normalizedDuals}{complete}
-第一步写 $D_{\mathfrak u}=\bigwedge^{\mathrm{top}}\mathfrak u$。受全 $J$ 保持的配对给 $D_{\mathfrak u}^\vee=D_{\mathfrak u}^{*}\simeq D_{\mathfrak u^-}$。标准诱导沿 $\mathfrak q^-$，其输入是将 $Z\otimes D_{\mathfrak u}$ 以平凡幂零作用延拓到 $\mathfrak q^-$ 所得的模。按 KV 3.1 的零次式，此代数诱导的 $J$ 有限逆否是沿同一 $\mathfrak q^-$ 余诱导上述输入的逆否。后者就是从 $Z^\vee\otimes D_{\mathfrak u^-}$ 平凡延拓的模，已具有相反抛物右导函子所需的顶外幂。对改变紧群的第二步再用 3.1，$(\Pi_j W)^\vee=\Gamma^j(W^\vee)$。零次证明是张量与 Hom 伴随并用转置变换作用，取导利用紧有限逆否正合且送投射到内射。两次同构合成即得第一式。在第一式中再取复共轭，根空间、余诱导及其微分按实结构搬运；共轭是正合等价，保内射，故也与各次导函子相容。它将 $\mathfrak q^-$ 送到 $\mathfrak q$，将有限线性逆否送到有限 Hermitian 对偶，得到第二式。
+First put $D_{\mathfrak u}=\bigwedge^{\mathrm{top}}\mathfrak u$. The pairing preserved by the full group $J$ gives $D_{\mathfrak u}^\vee=D_{\mathfrak u}^{*}\simeq D_{\mathfrak u^-}$. Standard induction is along $\mathfrak q^-$. Its input extends $Z\otimes D_{\mathfrak u}$ to $\mathfrak q^-$ by trivial nilradical action. By the degree-zero formula of KV, 3.1, the $J$-finite contragredient of this algebraic induction is coinduction along the same $\mathfrak q^-$ of the contragredient of the input. The latter is the module extended trivially from $Z^\vee\otimes D_{\mathfrak u^-}$, already carrying the top exterior power for right derived induction from the opposite parabolic. For the second step, changing the compact group, apply 3.1 again to get $(\Pi_j W)^\vee=\Gamma^j(W^\vee)$. In degree zero the argument uses tensor-Hom adjunction with the transposed action. Derivation uses exactness of the compact-finite contragredient and the fact that it sends projectives to injectives. Composing the two isomorphisms gives the first formula. Now conjugate the first formula. The real structure transports the root spaces, coinduction and its differential. Conjugation is an exact equivalence preserving injectives and hence commutes with the derived functors in every degree. It takes $\mathfrak q^-$ to $\mathfrak q$ and the finite linear contragredient to the finite Hermitian dual, giving the second formula.
 \end{proofnote}
 
-\begin{corollary}[给定覆盖核字符的对偶检验]\label{Q-sectorDualTest}
+\begin{corollary}[A duality test for a prescribed covering kernel character]\label{Q-sectorDualTest}
 \uses{Q-normalizedDuals,Q-oppositeDictionary,Q-weakGood}
-设 $D\subset J$ 是有限中心覆盖核，对 Lie 代数作用平凡。若 $Z$ 有指定核字符 $\eta$，则归一化诱导保持 $\eta$。其线性逆否位于 $\eta^{-1}$ 扇区，Hermitian 对偶位于 $\eta$ 扇区。若 $\eta^2\ne1$ 且输出非零，用线性逆否并保持原输入及核字符的识别不可能存在。若有 $Z\simeq Z^h$ 的实际不变非退化 Hermitian 配对诱导的相容同构，则上条第二式的右侧可换作 $\mathcal R_{\mathfrak q}^{\,j}(Z)$。
+Suppose $D\subset J$ is a finite central covering kernel acting trivially on the Lie algebra. If $Z$ has prescribed kernel character $\eta$, normalized induction preserves $\eta$. Its linear contragredient belongs to the $\eta^{-1}$-sector and its Hermitian dual to the $\eta$-sector. If $\eta^2\ne1$ and the output is nonzero, no identification using the linear contragredient can preserve the original input and kernel character. If an actual invariant nondegenerate Hermitian pairing gives a compatible isomorphism $Z\simeq Z^h$, the right side of the second formula above can be replaced by $\mathcal R_{\mathfrak q}^{\,j}(Z)$.
 \record{Q-sectorDualTest}{KV, VI.2--3; scalar calculation on finite central kernels}{cohomology.coverKernelUnderDuals}
 \evidence{derived}
-\audit{保留核字符是比较输入的必要检验。对阶二核，逆字符相同并不自动给出逆否同构；对一般有限覆盖也不预设弱好范围定理已移植。}
+\audit{Preservation of the kernel character is a necessary test when comparing inputs. For a kernel of order two, agreement with the inverse character does not automatically give an isomorphism with the contragredient. We do not presume that weakly good results extend to arbitrary finite covers.}
 \end{corollary}
 \begin{proofnote}{Q-sectorDualTest}{complete}
-两边行列式线均由伴随表示取得，$D$ 的作用平凡。归一化和换紧群保持输入标量，见 \ref{Q-oppositeDictionary}。在线性泛函的逆群作用中核元素给 $\eta(d)^{-1}$，共轭泛函则给 $\overline{\eta(d)^{-1}}=\eta(d)$，因 $D$ 有限而字符值为单位数。不同标量之间的相容线性映射只可能为零。最后沿 \ref{Q-normalizedDuals} 施函子于所给的输入同构即可；在弱好比较定理另行适用时，中度数同输入左右比较本身也可由 \ref{Q-weakGood} 获得。
+Both determinant lines come from the adjoint representation, so $D$ acts trivially on them. Normalization and change of compact group preserve the input scalar by \ref{Q-oppositeDictionary}. The inverse group action on linear functionals gives $\eta(d)^{-1}$ for a kernel element, while conjugate functionals give $\overline{\eta(d)^{-1}}=\eta(d)$ since $D$ is finite and its character values have absolute value one. Any compatible linear map between distinct scalar actions is zero. For the last assertion apply the functor in \ref{Q-normalizedDuals} to the given input isomorphism. When the weakly good comparison theorem is separately applicable, \ref{Q-weakGood} itself also supplies the middle-degree comparison on the same input.
 \end{proofnote}
 
-\begin{example}[四重覆盖上两种对偶的紧权检验]\label{Q-fourfoldDualWeights}
+\begin{example}[Compact weights test the two dualities on a fourfold cover]\label{Q-fourfoldDualWeights}
 \uses{Q-sectorDualTest,Q-directions}
-在 $SL(2,\mathbb R)$ 的连通四重覆盖上，用 $s\mapsto s^4$ 描述提升旋转群到原紧环面的映射。取紧 Cartan Borel 使 $\mathfrak u$ 的权为 $8$，以实际字符 $s\mapsto s$ 输入。在归一化左导模中紧权为 $9+8n$（$n\ge0$），线性逆否的权为 $-9-8n$，Hermitian 对偶为 $9+8n$。中心核生成元 $i$ 在两种对偶中分别作用为 $-i$ 与 $i$。
+On the connected fourfold cover of $SL(2,\mathbb R)$ write $s\mapsto s^4$ for the map from the lifted rotation group to the original compact torus. Choose a compact Cartan Borel with weight $8$ on $\mathfrak u$ and take the actual character $s\mapsto s$ as input. In the normalized left derived module the compact weights are $9+8n$ for $n\ge0$. The linear contragredient has weights $-9-8n$ and the Hermitian dual has weights $9+8n$. The central kernel generator $i$ acts on the two duals by $-i$ and $i$ respectively.
 \record{Q-fourfoldDualWeights}{Direct PBW calculation on the fourth rotation cover}{cohomology.fourfoldDualWeightTest}
 \evidence{derived}
-\audit{该计算直接在实际紧群与复 Lie 代数构成的 HC 对中进行，不假定任意覆盖有旗簇上的解析局部化。}
+\audit{The calculation takes place directly in the Harish--Chandra pair of the actual compact group and the complex Lie algebra. No analytic localization on a flag variety is assumed for arbitrary covers.}
 \end{example}
 \begin{proofnote}{Q-fourfoldDualWeights}{complete}
-紧群在两侧相同，$S=0$。底群的正根权为 $2$，提升到四重覆盖后变成 $8$。顶外幂把生成向量的输入权 $1$ 移到 $9$。沿相反 Borel 诱导，由 PBW，正根生成元的各个幂作用于该向量给一组基，每次增加 $8$。取旋转圈的有限线性逆否逐个使权变号，再取共轭又使这些权变号；同一基底上不同核标量因而不能由等变同构识别。
+The compact groups on the two sides coincide and $S=0$. The positive root has weight $2$ downstairs, becoming $8$ on the fourfold cover. The top exterior power shifts the input weight of the generating vector from $1$ to $9$. For induction along the opposite Borel, PBW gives a basis by applying successive powers of the positive root generator to this vector. Each step adds $8$. The finite linear contragredient for the rotation circle reverses every weight, and conjugation reverses these weights again. The different kernel scalars on the same underlying basis therefore preclude an equivariant identification.
 \end{proofnote}
 
 \section{Recognizing parabolic data by Borel homology}\label{sec:Q-borelRecognition}
@@ -371,80 +341,83 @@ The given exact equivalence sends the input to a nonzero simple module and is bi
 
 \section{Levi inputs and the limits of recovery}\label{sec:Q-reverse}
 
-\begin{theorem}[从支撑纤维恢复弱好范围的左标准模]\label{Q-fibreStandard}
-\uses{Q-oppositeDictionary,HD-leviSupport,Q-partialFlagComparison}
-在 DM 命题 2.2 的实占优 $\lambda$ 设置，设简单 $K$ 等变扭曲层 $\mathcal M$ 的整体截面 $M\ne0$，其支撑轨道向所选部分旗簇的投影含对应于 $P$ 的 $\theta$ 不动点 $x$。写 $\mathcal M=i_*\mathcal M_1$，其中 $i$ 为闭轨道 $Kx$ 的逆像的嵌入，取 $\mathcal M_L$ 为 $\mathcal M_1$ 到纤维 $B_L$ 的限制，$Z=\Gamma(B_L,\mathcal M_L)$。其 Levi 参数为 $\lambda-\rho_{\mathfrak u}$，归一化后逐根的弱好不等式是 $\langle\lambda,\alpha^\vee\rangle\ge0$（$\alpha\in\Delta(\mathfrak u)$）。按匹配的左导规范有 $\mathcal L_S(Z)\simeq M$，从而此输出非零。
-\record{Q-fibreStandard}{Davis--Mason-Brown 2411.01372v1, Prop. 2.2, p.6, using Davis--Vilonen Prop. 8.4}{cohomology.fibreStandard}
-\evidence{source}
-\audit{几何归纳与截面交换正是 DM 证明引用 DV 8.4 的输入；非零性来自已指定的非零截面。单凭弱好根不等式不能排除一般输入的输出为零。}
+\begin{theorem}[What is recovered from the closed support at a wall]\label{Q-fibreStandard}
+\uses{HD-leviSupport,Q-oppositeDictionary,Q-partialFlagComparison,X-operatorInputs,Q-middleComparison}
+In \ref{HD-leviSupport}, fix the parabolic point $y$ in the projected orbit. Write the inverse closed transfer of the simple ambient sheaf as $\mathcal S_1$ on $\pi^{-1}(Ky)$ and take the Levi coefficient $\mathcal M$ on $X_L$. Then $\mathcal S_1\simeq\mathcal M_K$. Its Levi sections $Z=\Gamma(X_L,\mathcal M)$ give
+\[
+ \mathcal L_j Z \simeq \mathcal R^j Z \simeq
+ \begin{cases}V&j=S,\\0&j\ne S.\end{cases}
+\]
+Here $S=\dim K/K_P$ and the two functors use the same $\theta$-stable $\mathfrak q$ opposite $\operatorname{Lie}P$.
+\record{Q-fibreStandard}{Closed fiber recovery in Davis--Mason-Brown 2.2, ambient dominant vanishing and Knapp--Vogan 5.99}{cohomology.fibreStandard}
+\evidence{derived}
+\audit{This is a nonzero induction because the actual simple ambient sheaf survives sections. The parabolic point alone cannot determine the inducing coefficient.}
 \end{theorem}
-\begin{proofnote}{Q-fibreStandard}{reference}
-\uses{HD-leviSupport,Q-oppositeDictionary}
-投影是 $K$ 等变；轨道的像含 $x$ 即等于 $Kx$，在 DM 的不动点条件下它为闭轨道。支撑包含在其逆像上，沿相应闭嵌入可写为 $i_*\mathcal M_1$。转到 $x$ 上的旗纤维时，两种扭曲微分算子参数的半和标签相差 $\rho_P$，故纤维层标为 $\lambda-\rho_P$。将几何直像的截面识别为左导 Bernstein 诱导，是 DM 2.2 在 p.6 使用的 Davis--Vilonen 8.4，不能从轨道闭性推出。使用这一步及 Q-oppositeDictionary 得 $M=\mathcal L_S(Z)$。对每一 $\mathfrak u$ 根，移位后检验的是实占优参数 $\lambda$ 本身，故为弱好；并且已给 $M\ne0$。这个论证需要实际纤维局部系统，知道中心特征不足以重建 $Z$。
+\begin{proofnote}{Q-fibreStandard}{complete}
+Use \ref{HD-leviSupport} to recover $Z$ in the weakly good range, with its actual equivariant structure. The normalization of \ref{Q-oppositeDictionary} and the formula of \ref{Q-partialFlagComparison} identify $\mathcal L_j Z$ with the $(S-j)$th sections of the given sheaf. Dominance and \ref{X-operatorInputs} eliminate all positive cohomology. Negative degrees vanish as well. Now use \ref{Q-middleComparison} to identify the right derived result and its bounds.
 \end{proofnote}
 
-\begin{proposition}[由一个实际支撑旗点枚举全部候选抛物]\label{Q-fixedParabolics}
+\begin{proposition}[Enumerating all candidate parabolics from a single flag in the supporting orbit]\label{Q-fixedParabolics}
 \uses{HD-coverpair,HD-leviSupport,X-flag}
-在 DM 命题 2.2 的群类及实占优参数范围，给定简单等变扭曲层 $\mathcal M$，$M=\Gamma(\mathcal M)\ne0$。设其支撑轨道为 $O=Kx$，给定具体旗点 $x$ 所代表的 Borel $B_x$。取 $T\subset B_x$ 极大环面及相应绝对简单根集 $\Delta_x$。对每个 $I\subsetneq\Delta_x$，构造包含 $B_x$ 的标准抛物 $P_I(x)$，只保留 $\theta(P_I(x))=P_I(x)$ 的项。每个保留项给出 $M$ 的一个弱好范围几何诱导表示；反过来，命题 2.2 中所有呈现此 $M$ 的真抛物均与一个保留项 $K$ 共轭。对于一个固定的部分旗种类至多保留一个代表。若 $M$ 酉且在 FPP 外，保留表非空。
+Under the group and real dominance hypotheses of DM, Proposition 2.2, take a simple equivariant twisted sheaf $\mathcal M$ with $M=\Gamma(\mathcal M)\ne0$. Let its supporting orbit be $O=Kx$ and fix a flag $x$ corresponding to the Borel $B_x$. Choose a maximal torus $T\subset B_x$ and the corresponding absolute simple roots $\Delta_x$. For each $I\subsetneq\Delta_x$ form the standard parabolic $P_I(x)$ containing $B_x$ and retain it exactly when $\theta(P_I(x))=P_I(x)$. Every retained parabolic gives a weakly good geometric induction realization of $M$. Conversely every proper parabolic presenting this $M$ in Proposition 2.2 is $K$-conjugate to a retained one. At most one representative is retained for each type of partial flag. If $M$ is unitary and outside the FPP, the retained list is nonempty.
 \record{Q-fixedParabolics}{Davis--Mason-Brown 2411.01372v1, Prop. 2.2 and Thm. 1.1; classification of parabolics above a Borel}{cohomology.enumerateFixedParabolics}
 \evidence{derived}
-\audit{这是一项有限判定：需有具体旗点、可构造的根空间和可检验的子空间等式。仅给不含旗点的抽象 Langlands 标号时，这些输入仍须构造。枚举对象是共轭下的抛物选择，不宣称不同选择的 Levi 输入两两不同。}
+\audit{This finite test requires a concrete flag, constructible root spaces and a subspace equality test. Given only an abstract Langlands label without a flag, one must still construct those inputs. The enumeration concerns choices of parabolics up to conjugacy. Different choices need not give pairwise distinct Levi inputs.}
 \end{proposition}
 \begin{proofnote}{Q-fixedParabolics}{complete}
-全部含 $B_x$ 的抛物由 $I\subseteq\Delta_x$ 唯一给出。在根分解中，其李代数为 $\mathfrak b_x$ 加上由 $I$ 张成的根系的负根空间。删去 $I=\Delta_x$ 即得真抛物；共检验至多 $2^{|\Delta_x|}-1$ 个李代数。因复抛物连通，$\theta(P_I)=P_I$ 等价于 $d\theta(\operatorname{Lie}P_I)=\operatorname{Lie}P_I$。后一测试无需 $T$ 对 $\theta$ 稳定；若稳定，也可直接比较两个根集。
+All parabolics containing $B_x$ are uniquely indexed by $I\subseteq\Delta_x$. In the root decomposition their Lie algebras consist of $\mathfrak b_x$ together with the negative root spaces of the subsystem spanned by $I$. Omit $I=\Delta_x$ to keep only proper parabolics, leaving at most $2^{|\Delta_x|}-1$ Lie algebras to test. Since complex parabolics are connected, $\theta(P_I)=P_I$ is equivalent to $d\theta(\operatorname{Lie}P_I)=\operatorname{Lie}P_I$. The latter test does not require $T$ to be stable under $\theta$. When it is stable one can also compare the root sets directly.
 
-对任一类型的投影 $\pi$，点 $\pi(x)$ 是该类型下唯一含 $B_x$ 的抛物。等变性给 $\pi(O)=K\cdot\pi(x)$。$K$ 在旗簇上的作用经 $G^\theta$，故 $\theta(k\cdot y)=k\cdot\theta(y)$。若此像有任一固定点，则 $\pi(x)$ 自己就是固定点；若固定，则它代表的抛物类自动 $\theta$ 稳定，$\pi(O)$ 是 DM 2.2 所述闭轨道。于是该命题的充要条件正是保留测试。在同一轨道中换旗点只将所有结果同时 $K$ 共轭。DM 1.1 的 FPP 外存在性与 2.2 的必要方向合用给非空。此论证以 2.2 为输入；单凭 $\pi(O)$ 是闭轨道而未验 $\theta$ 不动，不作为判据。
+For a projection $\pi$ of any fixed type, the point $\pi(x)$ is the unique parabolic of that type containing $B_x$. Equivariance gives $\pi(O)=K\cdot\pi(x)$. The action of $K$ on the flag variety factors through $G^\theta$, so $\theta(k\cdot y)=k\cdot\theta(y)$. If any point of this image is fixed then $\pi(x)$ itself is fixed. In that case the parabolic class it represents is automatically $\theta$-stable and $\pi(O)$ is the closed orbit in DM, 2.2. Thus the necessary and sufficient condition of that proposition is exactly the retention test. Changing the flag within its orbit simultaneously conjugates all the results by $K$. Existence outside the FPP in DM, 1.1, together with the necessary direction of 2.2, gives nonemptiness. This argument assumes 2.2. Closedness of $\pi(O)$ alone, without checking that the point is fixed by $\theta$, is not our criterion.
 \end{proofnote}
 
-\begin{corollary}[从保留抛物取回轨道与系数]\label{Q-fibreCoefficient}
+\begin{corollary}[Recovering orbit and coefficient data from a retained parabolic]\label{Q-fibreCoefficient}
 \uses{Q-fixedParabolics,Q-fibreStandard,Q-oppositeDictionary}
-给定上条保留的 $y=P$，并取与 DM 实群和 Cartan 对合相容的 Levi $L$，记 $K_P,K_L$ 为 $P,L$ 在 $K$ 的全逆像，$B_L=\pi^{-1}(y)$。Levi 旗簇中的支撑轨道为 $O_y=O\cap B_L=K_L x$。将 $\mathcal M=i_*\mathcal M_1$ 按闭嵌入 $i:\pi^{-1}(K y)\hookrightarrow X$ 的支撑等价还原。从 $\mathcal M_1$ 在 $O$ 的系数取其在 $O_y$ 的纤维限制及 $K_L$ 等变结构，按 $B_L$ 的扭曲标签 $\lambda-\rho_P$ 取简单延拓即得 $\mathcal M_L$。由此 $Z=\Gamma(B_L,\mathcal M_L)$ 给出 $\mathcal L_S(Z)\simeq M$，$S=\dim(K/K_P)$。
+For a retained point $y=P$ as above, take a Levi subgroup $L$ compatible with the real group and Cartan involution in DM. Write $K_P,K_L$ for the full preimages of $P,L$ in $K$ and set $B_L=\pi^{-1}(y)$. The supporting orbit in the Levi flag variety is $O_y=O\cap B_L=K_L x$. Recover the sheaf on the closed support from $\mathcal M=i_*\mathcal M_1$ by the support equivalence for the closed embedding $i:\pi^{-1}(K y)\hookrightarrow X$. Restrict the coefficient of $\mathcal M_1$ on $O$ to $O_y$ in the fiber, retaining its $K_L$-equivariant structure. Take the simple extension on $B_L$ with twisting label $\lambda-\rho_P$ to obtain $\mathcal M_L$. Then $Z=\Gamma(B_L,\mathcal M_L)$ gives $\mathcal L_S(Z)\simeq M$ with $S=\dim(K/K_P)$.
 \record{Q-fibreCoefficient}{Davis--Mason-Brown 2411.01372v1, Prop. 2.2 proof, p.6, with Davis--Vilonen Prop. 8.4; orbit stabilizers}{cohomology.restrictFibreCoefficient}
 \evidence{derived}
-\audit{输入可以是可实施中间延拓、闭支撑等价及纤维限制的具体等变几何参数。本条给几何参数与模的构造；对任意编码的局部系统求整体截面或列全部紧型的统一复杂度界仍缺。}
+\audit{One may start with concrete equivariant geometric parameters for which intermediate extension, closed support equivalence and fiber restriction can be carried out. This constructs geometric parameters and the module. We still lack a uniform complexity bound for taking global sections of arbitrarily encoded local systems or listing all compact types.}
 \end{corollary}
 \begin{proofnote}{Q-fibreCoefficient}{complete}
-若还给定相容的紧实形共轭 $\kappa$，可明确取 $L=P\cap\kappa(P)$。为验证它是 Levi，先对紧实形的极大环面复化取正根并取标准 Borel。紧实群在旗簇上传递：在此基点正、负根被 $\kappa$ 互换，故紧实 Lie 代数与 Borel Lie 代数作为实空间之和为全代数；其轨道开，由紧性又闭，旗簇连通即得传递性。这样可将给定 $B_x\subset P$ 同时紧共轭到标准位置。$\kappa$ 对换正负根，$P$ 与 $\kappa(P)$ 是相反抛物，交的根正好是 Levi 子系统。因 $\kappa$ 与 $\theta$ 交换，$\theta$ 保持 $P$，所得 Levi 同时受两者保持，亦受定义实形式的共轭 $\kappa\theta$ 保持。
+Given also a compatible compact real form conjugation $\kappa$, we can explicitly take $L=P\cap\kappa(P)$. To verify the Levi property, choose positive roots relative to the complexification of a maximal torus of the compact real form and take the standard Borel. The compact real group acts transitively on the flag variety. At this base point $\kappa$ interchanges positive and negative roots, so the compact real Lie algebra and the Borel Lie algebra span the full Lie algebra as real spaces. The orbit is open and by compactness also closed. Connectedness of the flag variety gives transitivity. Thus compact conjugation puts the given pair $B_x\subset P$ simultaneously in standard position. Since $\kappa$ interchanges positive and negative roots, $P$ and $\kappa(P)$ are opposite parabolics and the roots of their intersection are precisely the Levi subsystem. Since $\kappa$ commutes with $\theta$ and $\theta$ preserves $P$, both preserve the resulting Levi subgroup. It is therefore also preserved by the conjugation $\kappa\theta$ defining the real form.
 
-对 $kx\in O$，有 $\pi(kx)=y$ 当且仅当 $k\in K_P$，故 $O_y=K_Px$。在基群的 $\theta$ 稳定分解 $P=L N_P$ 中，任何 $\theta$ 不动元素的两个因子也不动。$(N_P)^\theta$ 由其不动幂零代数经指数参数化，连通且单连通，因而落在 $K$ 的基群像内并有单位提升。它在 $P$ 的全部 Borel 上作用平凡：每个这样的 Borel 都包含 $N_P$。于是 $K_P$ 在 $B_L$ 上的轨道等于 $K_L$ 的轨道；覆盖核本身属于 $K_L$。在 $x$ 处应把系数的等变作用限制给 $(K_L)_x$，保留分支和核的表示，不能只取系数的维数。
+For $kx\in O$ we have $\pi(kx)=y$ if and only if $k\in K_P$, so $O_y=K_Px$. In the $\theta$-stable factorization $P=L N_P$ of the base group both factors of any $\theta$-fixed element are fixed. The group $(N_P)^\theta$ is parametrized by exponentiation of its fixed nilpotent Lie algebra, hence connected and simply connected. It therefore lies in the image of $K$ in the base group and admits a lift through the identity. It acts trivially on all Borels of $P$ because every such Borel contains $N_P$. Thus the orbits of $K_P$ on $B_L$ are those of $K_L$. The covering kernel itself belongs to $K_L$. At $x$ restrict the equivariant action on the coefficient to $(K_L)_x$, retaining the component and kernel representations. The dimension alone would lose this information.
 
-DM 2.2 在闭支撑等价后，将 $\mathcal M_1$ 限到 $B_L$ 得简单层，比较两旗簇的扭曲标签得到 $\lambda-\rho_P$。它在稠密轨道的局部系统恰由同一限制给出，故由中间延拓唯一性恢复整个 $\mathcal M_L$。用闭支撑等价先取回内在系数，避免把左微分模直像的法向行列式再计入 Levi 输入；半和写在扭曲标签上，不假定存在可积的半行列式字符。套用 Q-fibreStandard 与 Q-oppositeDictionary 得最后的诱导等式及非零性。
+After the closed support equivalence, DM, 2.2, restricts $\mathcal M_1$ to $B_L$ to obtain a simple sheaf. Comparing the twisting labels on the two flag varieties gives $\lambda-\rho_P$. The local system on the dense orbit is given by this same restriction, so uniqueness of intermediate extension recovers all of $\mathcal M_L$. Applying the closed support equivalence first recovers the intrinsic coefficient without counting the normal determinant of left differential module direct image again in the Levi input. The half-sum belongs to the twisting label. No integrable half-determinant character is assumed. Apply Q-fibreStandard and Q-oppositeDictionary for the final induction identity and nonvanishing.
 \end{proofnote}
 
-\begin{corollary}[几何上同调诱导与 Langlands 标号的判等]\label{AT-geometricAqComparison}
+\begin{corollary}[Testing a Langlands label against geometric cohomological induction]\label{AT-geometricAqComparison}
 \uses{AT-characterCoordinates,Q-AqGeometricTrace,Q-AqCompareFlags,C-allCartanRecovery,AT-standardBasis,C-realPointsJets}
-取上条中实点群连通的情形，设 $\lambda$ 满足 \ref{Q-AqGeometricTrace}，取 $\chi=\chi_{\lambda+\rho}$。对候选 $\Psi\in\mathcal B(\chi)$，记 $d_{\rm geo}$ 为 $\Theta_X(\mathcal G_\lambda)$ 的导数坐标，则
+In the preceding situation with connected group of real points, suppose $\lambda$ satisfies \ref{Q-AqGeometricTrace} and put $\chi=\chi_{\lambda+\rho}$. For a candidate $\Psi\in\mathcal B(\chi)$ write $d_{\rm geo}$ for the derivative coordinates of $\Theta_X(\mathcal G_\lambda)$. Then
 \[
  A_{\mathfrak q}(\lambda)\simeq J(\Psi)
  \quad\Longleftrightarrow\quad
  (-1)^S d_{\rm geo}=D_I M_{-,\Psi}.
 \]
-若改用 \ref{Q-AqCompareFlags} 的闭支撑模型并满足其全部前提，取其导出截面的交错迹坐标时无须前面的 $(-1)^S$。两种判据也可逐个 Cartan 用对应的全部椭圆同调限制来检验。
+If one uses the closed support model of \ref{Q-AqCompareFlags} under all its hypotheses, the alternating trace coordinates of its derived sections require no prefactor $(-1)^S$. One can also test both criteria Cartan by Cartan using all the corresponding elliptic homology restrictions.
 \record{AT-geometricAqComparison}{Comparison via the common simple module, cohomological shifts and standard character coordinates}{atlas.geometricAqComparison}
 \evidence{derived}
-\audit{这是给定两侧数据后的充要条件。它依赖已有分类及标准展开，不作为 \ref{X-geometricClassification} 所求的独立几何分类证明。}
+\audit{This criterion is necessary and sufficient given the data on both sides. It depends on an existing classification and standard expansion and does not supply the independent geometric classification proof sought in \ref{X-geometricClassification}.}
 \end{corollary}
 \begin{proofnote}{AT-geometricAqComparison}{complete}
-几何右伴随给第 $S$ 次的非零简单模，乘符号后的列是该简单模的列。另一边是 $J(\Psi)$ 的标准展开所给的列。由上条，二者相等当且仅当简单类相等，此时即为模同构。闭支撑模型使用移位后的对象，截面只在零次非零，故省去符号。
+The geometric right adjoint gives a nonzero simple module in degree $S$, so the column after the sign correction is the column of that simple module. On the other side is the column from the standard expansion of $J(\Psi)$. By the preceding result the columns agree precisely when the simple classes agree, which here is equivalent to an isomorphism of modules. The closed support model uses the shifted object with nonzero sections only in degree zero, so the sign is omitted.
 \end{proofnote}
 
 \section{Recovering parameters at a wall}\label{sec:X-singularHead}
 
-\begin{theorem}[The unique simple quotient of ordinary localization]\label{X-singularHead}
-\uses{HD-coverpair,X-adjunction,X-simple,H-pair}
-Use the pair and twisted operator convention of Davis--Mason-Brown. Let $\lambda$ be integrally dominant, so no positive coroot has strictly negative integral pairing with $\lambda$. For a simple Harish--Chandra module $V$ with exact infinitesimal character $\chi_\lambda$, put
+\begin{theorem}[The radical at a wall as the maximal sectionless subobject]\label{X-singularHead}
+\uses{HD-localizedHead,X-adjunction}
+Use the notation and dominance hypotheses of \ref{HD-localizedHead}. Write $\Delta^{\rm DM}_\lambda V=\Delta_\lambda V$ for a simple module $V$. For any strongly equivariant subobject $\mathcal N\subset\Delta_\lambda V$,
 \[
- \Delta^{\rm DM}_\lambda V=\mathcal D_\lambda\otimes_{U_{\chi_\lambda}}V
+ \mathcal N\subset\ker(\Delta_\lambda V\to\mathcal F_\lambda(V))
+       \quad\Longleftrightarrow\quad\Gamma\mathcal N=0.
 \]
-with its actual equivariant structure. This object has a unique maximal proper equivariant submodule. Its simple quotient $\mathcal F_\lambda(V)$ has sections $V$ and is the unique simple equivariant sheaf with those sections. The statement includes singular $\lambda$.
-\record{X-singularHead}{Davis--Mason-Brown, arXiv:2411.01372v1, Theorem 2.1, p.5 and the orbit description on p.6, combined with localization adjunction}{geometry.singularLocalizationHead}
+For any equivariant presentation $\Gamma\mathcal A\simeq V$ the image of $\Delta_\lambda V\to\mathcal A$ is generated by sections, has the same unique simple head and has sectionless cokernel.
+\record{X-singularHead}{Localization counit and exact dominant sections, applied to arbitrary presentations}{geometry.singularLocalizationHead}
 \evidence{derived}
-\audit{The cited theorem supplies the bijection on simple objects with nonzero sections. The argument identifies its inverse as a head. It does not require that every simple sheaf survive or that ordinary localization be exact.}
+\audit{This strengthens the identification of the unique simple quotient. A general presentation need not be simple even if its sections are simple.}
 \end{theorem}
 \begin{proofnote}{X-singularHead}{complete}
-For any simple target $\mathcal E$, adjunction identifies maps from $\Delta^{\rm DM}_\lambda V$ to $\mathcal E$ with compatible maps $V\to\Gamma(X,\mathcal E)$. By Theorem 2.1 the latter section space is zero or simple, and exactly one isomorphism class of simple targets gives $V$. For that class the Hom space is one-dimensional by Schur's lemma and finite compact multiplicities. A nonzero map to a simple object is onto. Thus a maximal submodule exists, and any two such kernels agree after identifying their simple targets.
-
-For completeness $\Delta^{\rm DM}_\lambda V$ is coherent since finitely many module generators give a finite free sheaf surjection locally and the twisted operator sheaf is locally Noetherian by the order filtration. On the quasi-compact flag variety ascending chains of coherent submodules stabilize by using finitely many affine charts. In the equivariant category the same holds on forgetting equivariance. Hence every proper subobject is contained in the unique maximal one. The resulting simple head has exactly the claimed sections.
+The maximal subobject in \ref{HD-localizedHead} has zero sections and contains every proper subobject. This gives the equivalence since the localization itself has nonzero sections. The map to $\mathcal A$ supplied by \ref{X-adjunction} induces the specified isomorphism on sections, so its kernel and cokernel have zero sections by exactness. Its image is generated by the images of $1\otimes v$ for $v\in V$. The kernel lies in the maximal subobject, which therefore descends to the unique maximal subobject of the image. The simple quotient remains $\mathcal F_\lambda(V)$.
 \end{proofnote}
 
 \begin{theorem}[Two inverse comparisons between surviving orbit data and Langlands labels]\label{X-singularComparison}
@@ -558,24 +531,24 @@ Taking the contragredient compact type by compact type is an exact antiequivalen
 
 \section{Noncompact Levi modules from discrete series}\label{sec:HD-discreteClosedOrbit}
 
-\begin{proposition}[紧 Cartan 离散参数确定闭旗轨道和扭曲系数]\label{HD-discreteClosedOrbit}
+\begin{proposition}[A compact Cartan discrete series parameter determines a closed flag orbit and twisted coefficient]\label{HD-discreteClosedOrbit}
 \uses{Q-borelDiscreteSeries,Q-oppositeDictionary,HD-localizedHead}
-限于连通线性半单有限中心实群，其复化和 $K$ 在 DM、DV-L 的等变局部化范围，$K$ 连通。取紧 Cartan $T_0$，复化为 $T$。给定的是实际离散系列的 Langlands 数据 $P_{\mathbb R}=G_{\mathbb R}$、$\nu=0$、$\sigma=D_\lambda$，其中紧 Cartan 参数 $\lambda$ 给至 $W_K$ 共轭。选一代表，取使其严格占优的正系，假设 $\xi=\lambda-\rho$ 是可积的整权并取其实际代数字符。在 DV-L 的负 Borel 规范，令 $x$ 对应含 $T$、根基权为该系负根的 Borel $B^-$。则对应的简单扭曲层支撑在闭轨道 $Kx$。其内在轨道系数由环面点模 $\mathbb C_\xi$ 经 $K\times_{K\cap B^-}\{x\}$ 的等变搬运得到；这里取 DV-L 命题 8.4 的扭曲标号。
+Restrict to connected linear real semisimple groups with finite center whose complexification and group $K$ lie in the scope of equivariant localization in DM and DV-L. Assume $K$ is connected. Take a compact Cartan $T_0$ with complexification $T$. The data are actual discrete series Langlands data $P_{\mathbb R}=G_{\mathbb R}$, $\nu=0$ and $\sigma=D_\lambda$, with compact Cartan parameter $\lambda$ specified up to $W_K$-conjugacy. Choose a representative and the positive system for which it is strictly dominant. Assume $\xi=\lambda-\rho$ is an integrable weight and take its actual algebraic character. In the negative Borel convention of DV-L let $x$ correspond to the Borel $B^-$ containing $T$ with nilradical weights the negatives of the chosen positive roots. The corresponding simple twisted sheaf is supported on the closed orbit $Kx$. Its intrinsic orbit coefficient is obtained by equivariant transport of the torus point module $\mathbb C_\xi$ over $K\times_{K\cap B^-}\{x\}$, using the twisting label of DV-L, Proposition 8.4.
 \record{HD-discreteClosedOrbit}{KV XI.8, Thm. 11.178; Davis--Vilonen 2309.13215v3, Prop. 8.4, pp. 58--59; Davis--Mason-Brown 2411.01372v1, Thm. 2.1, p. 5}{hodge.discreteClosedOrbit}
 \evidence{derived}
-\audit{实际离散参数同时指定紧 Weyl 轨道与室。计算的是闭嵌入之前的内在系数，左微分模直像所得最低层另有法向行列式。此处不涉及一般非线性覆盖。}
+\audit{An actual discrete series parameter specifies both a compact Weyl orbit and a chamber. We compute the intrinsic coefficient before closed embedding. The bottom layer after direct image for left modules over differential operators has an additional normal determinant. This does not address general nonlinear covers.}
 \end{proposition}
 \begin{proofnote}{HD-discreteClosedOrbit}{complete}
-紧 Cartan 的对合固定其 Lie 代数，故保持相对于它的每一复根空间，因而 $B^-$ 对合稳定。取 $P=B^-$，Levi 旗纤维只是 $x$，$K\cap B^-$ 为 $K$ 的 Borel，$Kx$ 射影故闭。该稳定子的幺根不变部分在点系数上作用平凡，环面作用为所给的 $\xi$。由 DV-L 命题 8.4，把此系数等变搬运到 $Kx$ 再作闭直像，其整体截面是 $\mathcal L_S(\mathbb C_\xi)$，其中 $S=\dim(K/(K\cap B^-))$。扭曲标号由 $\xi$ 加上 $\mathfrak g/\mathfrak b^-$ 的半和 $\rho$ 得 $\lambda$。闭直像保持简单性；按 \ref{Q-borelDiscreteSeries} 及相反抛物换算，这些截面就是标签指定的非零 $D_\lambda$。DM 2.1 的唯一性辨认了几何层。改用紧 Weyl 共轭的参数，只是由紧正规化子的代表同时搬运 $x$ 与 $\xi$。此步使用离散系列的解析参数化，不把它反用于从几何重证分类。
+The involution fixes the Lie algebra of the compact Cartan pointwise and hence preserves each complex root space relative to it. Thus $B^-$ is stable under the involution. Take $P=B^-$. The Levi flag fiber consists of the single point $x$, the group $K\cap B^-$ is a Borel of $K$, and $Kx$ is projective and hence closed. The fixed part of the unipotent radical acts trivially on the point coefficient and the torus acts by the given $\xi$. By DV-L, Proposition 8.4, equivariant transport of this coefficient onto $Kx$ followed by closed direct image gives global sections $\mathcal L_S(\mathbb C_\xi)$, where $S=\dim(K/(K\cap B^-))$. The twisting label is obtained from $\xi$ by adding the half-sum $\rho$ of the weights of $\mathfrak g/\mathfrak b^-$, giving $\lambda$. Closed direct image preserves simplicity. By \ref{Q-borelDiscreteSeries} and the opposite parabolic comparison the sections are precisely the nonzero module $D_\lambda$ specified by the label. Uniqueness in DM, 2.1, identifies the geometric sheaf. A compact Weyl conjugate of the parameter simply transports $x$ and $\xi$ simultaneously by a representative in the compact normalizer. This step uses the analytic parametrization of discrete series and does not invoke it in reverse to reprove classification geometrically.
 \end{proofnote}
 
-\begin{proposition}[所有越界根给出同一好范围归约]\label{HD-prescribedLevi}
+\begin{proposition}[All roots beyond the bound yield a single good-range reduction]\label{HD-prescribedLevi}
 \uses{HD-fixedOutside,HD-leviSupport,Q-fibreStandard,Q-fibreCoefficient}
-在前引理的范围，设 $J=\{\alpha\in\Delta:\langle\lambda,\alpha^\vee\rangle>1\}$ 非空，取 $I=\Delta\setminus J$。则对给定 $x\in O$，$P_I(x)$ 为 $\theta$ 稳定的真抛物。在此抛物上按 DM 2.2 从纤维取回 $Z$，有 $\mathcal L_S(Z)\simeq V$，且处于严格好范围。$Z$ 的 Levi 参数 $\lambda_L=\lambda-\rho_P$ 在 Levi 的每个绝对简单余根上的配对都属于 $[0,1]$。若 $V$ 可酉化，按 DM §1.1 所用的非零好范围酉性定理，$Z$ 也可酉化。
+In the setting of the preceding lemma suppose $J=\{\alpha\in\Delta:\langle\lambda,\alpha^\vee\rangle>1\}$ is nonempty and put $I=\Delta\setminus J$. Then for the given $x\in O$ the group $P_I(x)$ is a proper $\theta$-stable parabolic. Apply DM, 2.2, to recover $Z$ from the fiber at this parabolic. Then $\mathcal L_S(Z)\simeq V$ and the induction is in the strictly good range. The Levi parameter $\lambda_L=\lambda-\rho_P$ of $Z$ pairs with every absolute simple coroot of the Levi subgroup to give a value in $[0,1]$. If $V$ is unitarizable, so is $Z$ by the unitarity theorem for nonzero good-range induction used in DM, Section 1.1.
 \record{HD-prescribedLevi}{Deduction from Davis--Mason-Brown 2411.01372v1, pp. 3--4, Prop. 2.2 p. 6, rootwise proof pp. 8--9}{hodge.prescribedGoodLevi}
 \evidence{derived}
-\audit{此类型由 $\lambda$ 唯一指定。取得实际几何旗点后，抛物表示元与纤维一起随 $K$ 共轭。可能还有其他类型的诱导呈现。从抽象 Langlands 标签计算支撑旗点与纤维系数仍需参数比较。}
+\audit{The parameter $\lambda$ uniquely specifies this type. Once an actual geometric flag is given, the parabolic representative and fiber move together under $K$-conjugacy. Other types of induction realizations may exist. Computing a flag in the supporting orbit and its fiber coefficient from an abstract Langlands label still requires a parameter comparison.}
 \end{proposition}
 \begin{proofnote}{HD-prescribedLevi}{complete}
-$J$ 是若干 $\delta$ 轨道 $D$ 的不交并。对每个 $D$，前引理给出 $\theta$ 稳定的 $P_{\Delta\setminus D}(x)$。这些抛物包含同一 Borel，按标准抛物的根群描述，其交正好是 $P_I(x)$：相反方向中只有支撑包含于每个 $\Delta\setminus D$ 的根仍保留。交仍 $\theta$ 稳定。于是相应投影点不动，DM 2.2 给出纤维构造、半和移位及取截面后的诱导等式；等式右端非零，故 $Z$ 也非零。这里固定 DM 的负 Borel 规范，$\rho_P$ 是 $\mathfrak g/\mathfrak p$ 中正根的半和。对其中每个根，正余根在简单余根基底中系数非负，它的支撑与该根相同，至少含一项属于 $J$。以 $\lambda_L+\rho_P=\lambda$ 配对时，此项严格正，其余项非负，故每项好范围检验均严格。Levi 的简单反射置换 $\mathfrak g/\mathfrak p$ 中的根，因而固定 $\rho_P$。它在 $I$ 中每个简单余根上的配对为零，$\lambda_L$ 在这些余根上的值即 $\lambda$ 的原值。由 $I$ 的定义和原参数占优性得到两端界。纤维给出简单 Levi 几何层，$\lambda_L$ 在 Levi 根上占优。其截面非零，由 Levi 的截面定理（DM 2.1）不可约。此时从非零输出的酉性向 Levi 反推使用 DM 第 4 页所引 Vogan 定理 1.3，单由根不等式不能推出任意给定 $Z$ 可酉化。
+The set $J$ is a disjoint union of $\delta$-orbits $D$. For each $D$ the preceding lemma gives a $\theta$-stable parabolic $P_{\Delta\setminus D}(x)$. They contain the same Borel. By the root subgroup description of standard parabolics their intersection is precisely $P_I(x)$, since in the opposite direction only roots with support in every $\Delta\setminus D$ remain. The intersection is still $\theta$-stable. Thus the corresponding projected point is fixed, and DM, 2.2, gives the fiber construction, half-sum shift and induction identity after global sections. The right side of the identity is nonzero, hence so is $Z$. Use the negative Borel convention of DM. Then $\rho_P$ is the half-sum of the positive roots in $\mathfrak g/\mathfrak p$. For each of these roots the positive coroot has nonnegative coefficients in the basis of simple coroots, with the same support as the root and at least one term from $J$. Pairing with $\lambda_L+\rho_P=\lambda$ gives a strictly positive contribution from that term and nonnegative contributions from the rest. Thus every good-range inequality is strict. The simple Levi reflections permute the roots in $\mathfrak g/\mathfrak p$, hence fix $\rho_P$. Its pairing with each simple coroot in $I$ is zero, so $\lambda_L$ takes the original values of $\lambda$ on those coroots. The definition of $I$ and dominance of the original parameter give the two bounds. The fiber gives a simple geometric Levi sheaf and $\lambda_L$ is dominant on the Levi roots. Its global sections are nonzero, hence irreducible by the Levi section theorem in DM, 2.1. Inferring unitarizability of the Levi module from a nonzero unitarizable output uses Vogan's Theorem 1.3 as cited on p. 4 of DM. The root inequalities alone do not imply that an arbitrary given $Z$ is unitarizable.
 \end{proofnote}

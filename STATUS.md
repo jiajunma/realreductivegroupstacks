@@ -1,19 +1,10 @@
-# 初次导出验收
+# Release history
 
-2026-12-27，HPC 上的 Blueprint 工作树快照。源库当时的 HEAD 为 e2072a1，书稿另含未提交改动。本版以保留的阅读页和 tags.json 中的摘要为准。
+## First export on 27 December 2026
 
-- `python3 export.py` 生成 18 章、117 节的目录及 796 个条目页。1,918 条依赖的正反向记录一致。
-- `python3 verify.py` 核对 798 个 HTML 文件、30,709 个链接及资源引用。796 条陈述与 698 份论证逐一比对文本和数学公式的 TeX 标注。
-- `node --check docs/search.js` 和 `node --check docs/index-data.js` 通过。
-- 暂存后再次运行 `python3 export.py`，`git diff --exit-code -- docs` 通过。
+The first HPC snapshot was based on upstream revision e2072a1 with additional working-tree changes. It contained 18 chapters, 117 sections, 796 entries, 698 proof notes and 1,918 direct dependencies. The verifier compared the text and TeX math annotations across 798 pages and checked 30,709 links and resource references. The search scripts passed syntax checks and a second export reproduced the staged output.
 
-本次仅验证静态转换和数据一致性。未做浏览器界面测试、数学证明审核或 Lean 构建。
-
-## TeX 原稿与网页
-
-已纳入同一版 TeX 原稿。Pandoc 2.19.2 从 TeX 重建后，原全书阅读页、目录、索引和 tags.json 与首次导出逐字节相同。796 个条目页新增可展开的 TeX 原文。check.py 检查依赖无环，verify.py 核对源码摘要、条目和论证原文、公式及站内链接，重复导出无差异。未编译印刷版 PDF。
-
-用户配置 Pages 后，正式域名的首页、G-lie 和检索数据返回 HTTP 200。
+A subsequent TeX rebuild with Pandoc 2.19.2 reproduced the original reader and indexes byte for byte and added source views for every entry. GitHub Pages returned HTTP 200 for the home page, tag G-lie and search data. These first checks covered static conversion only.
 
 ## English interface, bilingual TeX and Lean links
 
@@ -34,3 +25,21 @@ The final XeLaTeX log reports no missing glyphs. One line extends 3.71 pt into t
 The TeX snapshot was taken at 22:16 Asia/Shanghai from the upstream working tree based on ccd3527. It includes uncommitted material and excludes later edits to the Vogan chapter. The five parts contain 32 chapters, 207 sections, 1,155 tags, 1,028 proof notes and 3,559 direct dependencies. All 796 earlier tags remain available. The previous Chinese reader is preserved at docs/archive/book.html. Thirteen entries link to Lean sources, including two explicitly marked source snapshots. These links make no claim of Lean verification.
 
 Job 4867492 produced the PDFs. After correcting TeX conversion and a digest variable collision found during export and job 4868291, job 4868324 passed the export, verification and interface tests. Checks covered 1,160 HTML pages, 76,404 links and resource references, 2,183 statements and proofs, the 572-page book, all 32 chapter PDFs and 1,155 return links. The XeLaTeX log contains one 3.71 pt overfull line and no missing glyphs.
+
+## English edition and symmetric spaces on 28 December 2026
+
+The snapshot at 00:10:09 Asia/Shanghai uses the 57 registered chapters of the upstream working tree based on ccd3527. It includes uncommitted material. The publishing repository maintains the English TeX, the additional chapter on discrete series and the shared bibliography. No files in the concurrent upstream manuscript were replaced during export.
+
+The five parts now contain 58 chapters, 329 sections, 1,813 tags, 1,596 proof notes and 5,930 direct dependencies. Every tag and proof from f5174dc remains present. Of the 514 entries and 472 proof notes containing Chinese in that edition, the frozen upstream manuscript already supplied English versions for 31 entries and 26 proof notes. The remaining 483 entries and 446 proof notes matched the older TeX blocks exactly and received their reviewed English counterparts. The same tags, kinds, evidence, dependency lists, proposed names and proof statuses were checked against the frozen input. The two historical readers preserve Chinese originals for 835 different tags.
+
+Formula comparison in the 929 translated blocks covered 9,116 inline expressions and 194 displays. Four displays have translated labels. The text repairs a broken subscript at L-wallRGroup and spells out the compact component group and the hypotheses from H-componentClifford at J-componentExt and J-inertiaExt. All upstream English blocks in that snapshot were preserved verbatim. The language audit checks characters and punctuation. It cannot certify mathematical accuracy.
+
+[Chapter 27](src/chapters/symmetric-series.tex) has 41 entries with 18 direct proofs and 14 proofs by reference. It treats the rank theorem, square-integrable periods, closed boundary orbits, cohomological induction, finite descent, the hyperboloid calculation and the Plancherel decomposition. The projective plane distinguishes the connected stabilizer parameter convention from the global spherical weight condition. The final section separates the symmetric rank equivalence from the sufficient ellipticity criterion for real spherical spaces. The [reading links](src/reading.tex) identify 69 passages or references in 13 works, including all 22 source entries and 11 derived entries.
+
+There are 140 links on 42 tags to the named Lean declarations. The new links use four pinned source listings for symmetric pairs, linear quotient models, restricted weights and restricted triples. The two SX tags concern the pair and the quotient under a full inverse image. No Lean job or new formal proof is part of this release.
+
+Jobs 4870160 and 4870261 built and verified the first English version. The initial 843-page book had three overfull chapter headings. The revision below sets shorter title lines and prints the same literature links as the website.
+
+Job 4870297 produced the final 841-page book and 58 chapter downloads. Chapter 27 occupies printed pages 269–286. The last XeLaTeX pass has no overfull boxes, unresolved references or missing glyphs. The final verifier compared the reader and the individual pages for 3,409 statements and proof notes, checked 1,823 HTML files and 138,632 internal links and resource references, and confirmed 1,813 PDF return links. It checked all 45 distinct literature destinations in the chapter and book. The language audit found no Chinese text in the English TeX, search data, default pages, PDF text or bookmarks.
+
+Node syntax checks and the jsdom tests for language selection, author and tag search, source links, citations, archives and chapter downloads passed. A second export was byte-identical. Preparing a fresh candidate from the frozen manuscript reproduced the TeX source directory. Rebuilding the historical bilingual reader from f5174dc reproduced its checksum. The source and print layout digests are in [pages.json](docs/pdf/pages.json).

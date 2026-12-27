@@ -27,28 +27,28 @@ As $(g,v)$ tends to $(g_0,v_0)$, unitarity gives
 The first term tends to zero by norm convergence and the second by continuity of the orbit of $v_0$. For the converse fix the second variable.
 \end{proofnote}
 
-\begin{theorem}[闭不变子空间与交换子]\label{U-schur}
+\begin{theorem}[Closed invariant subspaces and the commutant]\label{U-schur}
 \uses{U-strong}
-酉作用的闭不变子空间和交换子中的正交投影一一对应。因此非零复 Hilbert 空间上的酉表示不可约当且仅当其有界交换子只含标量。对自伴交换子取谱投影，再分解任意算子的实部和虚部即得。
+Closed invariant subspaces of a unitary action correspond bijectively to orthogonal projections in its commutant. Thus a unitary representation on a nonzero complex Hilbert space is irreducible exactly when its bounded commutant consists of scalars. Use spectral projections for self-adjoint elements of the commutant and then take real and imaginary parts of an arbitrary element.
 \record{U-schur}{Wallach I, section 1.2; spectral projections}{unitary.commutant}
 \evidence{derived}
-\audit{此结论无需群线性或第二可数，使用有界算子的谱定理。}
+\audit{This uses the spectral theorem for bounded operators. Neither linearity nor second countability of the group is needed.}
 \end{theorem}
 \begin{proofnote}{U-schur}{complete}
-若 $W$ 闭且不变，则因所有逆元也作用在 $W$ 上，酉性给 $W^\perp$ 不变，故投影 $P_W$ 与群交换。反过来，交换投影的像闭且不变。不可约时任一自伴交换算子 $T$ 的谱投影都与群交换，只能是零或恒等。若谱含两个不同点，在它们之间截断谱即得非平凡投影，所以 $T$ 为实标量。把有界交换子分解为两个自伴部分可得复标量结论。反向用第一句。
+If $W$ is closed and invariant, all inverse elements also act on $W$. Unitarity makes $W^\perp$ invariant, so the projection $P_W$ commutes with the group. Conversely the range of a commuting projection is closed and invariant. For an irreducible action the spectral projections of a commuting self-adjoint operator $T$ commute with the group and hence are zero or the identity. If the spectrum contained two distinct points, a spectral cut between them would give a nontrivial projection. Thus $T$ is a real scalar. Decomposing an arbitrary bounded commuting operator into two self-adjoint parts gives the complex scalar assertion. The converse follows from the first observation.
 \end{proofnote}
 
-\begin{theorem}[群的循环 GNS]\label{U-gns}
+\begin{theorem}[The cyclic GNS construction for groups]\label{U-gns}
 \uses{U-action}
-每个连续正定函数 $f$（任意有限 Gram 矩阵 $(f(g_i^{-1}g_j))$ 半正定）唯一给出循环酉三元组至保循环向量的酉等价。用有限支撑函数上线性延拓的 Gram 型，商零空间再完备化；群左移给出作用。
+Each continuous positive definite function $f$, meaning that every finite Gram matrix $(f(g_i^{-1}g_j))$ is positive semidefinite, determines a cyclic unitary triple uniquely up to unitary equivalence preserving the cyclic vector. Extend the Gram form to finitely supported functions by sesquilinearity, quotient out its null space and complete. Left translation gives the group action.
 \record{U-gns}{Wallach II, 14.5.6 and 14.7}{unitary.gns}
 \evidence{source}
-\audit{零函数允许零空间；C 星代数版本需先桥接积分表示。}
+\audit{The zero function allows the zero space. The C-star algebra version requires a comparison with integrated representations first.}
 \end{theorem}
 \begin{proofnote}{U-gns}{complete}
 \uses{U-strong}
-在形式向量 $e_x$ 的有限复线性组合上取第一变量线性的型
-$\langle e_x,e_y\rangle=f(y^{-1}x)$。正定性保证此型半正定；Cauchy--Schwarz 不等式说明零范数向量与全空间正交。商去零空间再完备化得 $H$。左移 $e_x\mapsto e_{gx}$ 保型并有逆，故延为酉算子 $\pi(g)$。对 $\xi=[e_1]$ 有 $\langle\pi(g)\xi,\xi\rangle=f(g)$，其轨道张成稠密。由 $\|(\pi(g)-1)\xi\|^2=2f(1)-2\operatorname{Re}f(g)$ 得在单位处连续；对 $\pi(x)\xi$ 改用 $x^{-1}gx$，再以等距性从有限线性组合推广至 $H$。另一个循环三元组有完全相同的轨道 Gram 型，按 $[e_x]\mapsto\pi'(x)\xi'$ 得唯一保持循环向量的酉交织。
+On finite complex linear combinations of formal vectors $e_x$ take the form linear in the first variable given by
+$\langle e_x,e_y\rangle=f(y^{-1}x)$. Positive definiteness makes this form positive semidefinite, and Cauchy--Schwarz makes every vector of norm zero orthogonal to the whole space. Quotient by the null space and complete to obtain $H$. Left translation $e_x\mapsto e_{gx}$ preserves the form and has an inverse, hence extends to a unitary operator $\pi(g)$. For $\xi=[e_1]$ we have $\langle\pi(g)\xi,\xi\rangle=f(g)$, and its orbit spans a dense subspace. The identity $\|(\pi(g)-1)\xi\|^2=2f(1)-2\operatorname{Re}f(g)$ gives continuity at the identity. For $\pi(x)\xi$ use $x^{-1}gx$, then extend by isometry from finite linear combinations to $H$. Another cyclic triple has the same Gram form on the orbit. Thus $[e_x]\mapsto\pi'(x)\xi'$ gives the unique unitary intertwiner preserving the cyclic vector.
 \end{proofnote}
 
 \begin{definition}[The full and reduced group algebras]\label{U-groupAlgebra}
@@ -82,204 +82,204 @@ shows that the norm of each sum is unchanged. In particular zero sums stay zero,
 Integrating the reconstructed action against $h$ on $\rho(f)v$ gives $\rho(h*f)v$, recovering $\rho(h)$ on a dense subspace. Starting with a group action recovers it on the dense span of $\pi(f)v$ by left translation. Bounded group intertwiners commute with integration, and intertwiners of integrated representations commute with the reconstructed translations on that same dense span.
 \end{proofnote}
 
-\begin{definition}[弱包含与 Fell 拓扑]\label{U-fell}
+\begin{definition}[Weak containment and the Fell topology]\label{U-fell}
 \uses{U-action}
-$\pi\prec S$ 指 $\pi$ 的每个对角系数在每个紧集上一致可由 $S$ 的对角系数有限和逼近。酉对偶中 $S$ 的闭包由弱包含于 $S$ 的不可约类组成。
+Write $\pi\prec S$ if every diagonal coefficient of $\pi$ can be approximated uniformly on each compact set by finite sums of diagonal coefficients from $S$. The closure of $S$ in the unitary dual consists of the irreducible classes weakly contained in $S$.
 \record{U-fell}{Wallach II, sections 14.6--14.7}{unitary.fell}
 \evidence{source}
-\audit{以连续正定系数实现拓扑，覆盖核字符形成分层。}
+\audit{Continuous positive definite coefficients describe the topology. Characters of a covering kernel divide the dual into strata.}
 \end{definition}
 
-\begin{theorem}[弱包含的理想判据]\label{U-kernel}
+\begin{theorem}[The ideal criterion for weak containment]\label{U-kernel}
 \uses{U-fell,U-integrated,U-gns}
-对非空酉表示族 $S$，$\pi\prec S$ 等价于 $\bigcap_{\sigma\in S}\ker\sigma\subseteq\ker\pi$，亦等价于每个 $f\in C_c(G)$ 满足 $\|\pi(f)\|\leq\sup_{\sigma\in S}\|\sigma(f)\|$。商范数给后两条件等价，正泛函分离与循环系数给逼近判据。
+For a nonempty family $S$ of unitary representations, $\pi\prec S$ is equivalent to $\bigcap_{\sigma\in S}\ker\sigma\subseteq\ker\pi$ and also to the condition that every $f\in C_c(G)$ satisfy $\|\pi(f)\|\leq\sup_{\sigma\in S}\|\sigma(f)\|$. The quotient norm gives the equivalence of the last two conditions. Separation of positive functionals and cyclic coefficients give the approximation criterion.
 \record{U-kernel}{Wallach II, sections 14.6--14.7, pp. 301, 306--311}{unitary.weakContainmentKernel}
 \evidence{derived}
-\audit{核取在全群代数中，紧集上的逼近允许对角系数的有限和。}
+\audit{Take kernels in the full group algebra. Approximation on compact sets allows finite sums of diagonal coefficients.}
 \end{theorem}
 \begin{proofnote}{U-kernel}{complete}
-令 $A=C^*(G)$，$\rho=\bigoplus_{\sigma\in S}\sigma$；其核是族中所有核的交。商 $A/\ker\rho$ 忠实地作用于该直和，所以从它分解的每个表示都满足范数不等式。反向的范数不等式从稠密的 $C_c(G)$ 延至 $A$，立刻给出核包含。
+Put $A=C^*(G)$ and $\rho=\bigoplus_{\sigma\in S}\sigma$. Its kernel is the intersection of the kernels of the family. The quotient $A/\ker\rho$ acts faithfully on this direct sum, so every representation factoring through the quotient satisfies the norm inequality. Conversely the norm inequality extends from the dense subspace $C_c(G)$ to $A$ and immediately implies kernel inclusion.
 
-先设系数逼近成立。对 $f\in C_c(G)$ 与单位向量 $u$，在 $\operatorname{supp}(f^**f)\cup\{1\}$ 上逼近 $u$ 的对角系数。每个逼近和对应一列向量 $v_j$；由单位元处的值，$\sum_j\|v_j\|^2$ 趋于一。把逼近和对 $f^**f$ 积分，每次所得值至多为 $\sup_\sigma\|\sigma(f)\|^2\sum_j\|v_j\|^2$，极限为 $\|\pi(f)u\|^2$。取 $u$ 的上确界得所需范数不等式。
+First assume coefficient approximation. For $f\in C_c(G)$ and a unit vector $u$, on $\operatorname{supp}(f^**f)\cup\{1\}$ approximate the diagonal coefficient of $u$. Each approximating sum corresponds to a family of vectors $v_j$. The values at the identity show that $\sum_j\|v_j\|^2$ tends to one. Integrate the approximating sums against $f^**f$. The results are bounded above by $\sup_\sigma\|\sigma(f)\|^2\sum_j\|v_j\|^2$ and converge to $\|\pi(f)u\|^2$. Taking the supremum over $u$ gives the required norm inequality.
 
-反设核包含。$\pi$ 中单位向量 $u$ 的态 $\phi$ 降至 $B=A/\ker\rho$。来自各 $\sigma$ 的单位向量态的凸包在弱星闭包中包含 $\phi$：否则实 Hahn--Banach 分离给一个自伴 $b$，使 $\phi(b)$ 严格超过所有这些态在 $b$ 的上确界。将表示延至单位化代数，此上确界正是忠实直和算子 $\rho(b)$ 的谱上端，任何态均不能超过它。于是有范数为一的有限凸和弱星趋于 $\phi$。给定紧集 $C$，取 $h\in C_c(G)$ 使 $\pi(h)u$ 逼近 $u$。映射 $g\mapsto h^**L_g h$ 从 $C$ 到 $A$ 范数连续，像为紧集；由范数有限网，上述态的收敛在此像上一致。它们的取值正是各 $\sigma(h)v_j$ 的对角系数的有限加权和，权重可吸收进向量。极限是 $\pi(h)u$ 的系数，与 $u$ 的系数在全群上一致相差至多 $(\|u\|+\|\pi(h)u\|)\|u-\pi(h)u\|$。先选 $h$ 再选有限和即得紧集逼近。
+Conversely assume kernel inclusion. In $\pi$ the state of a unit vector $u$, denoted by $\phi$, descends to $B=A/\ker\rho$. The weak-star closure of the convex hull of unit vector states from the various $\sigma$ contains $\phi$. Otherwise real Hahn--Banach separation would give a self-adjoint $b$ such that $\phi(b)$ strictly exceeds the supremum of these states on $b$. Extending the representations to the unitization identifies this supremum with the top of the spectrum of the faithful direct sum operator $\rho(b)$, which no state can exceed. Thus finite convex combinations of norm one converge weak-star to $\phi$. For a given compact set $C$ choose $h\in C_c(G)$ making $\pi(h)u$ close to $u$. The map $g\mapsto h^**L_g h$ from $C$ to $A$ is norm continuous with compact image. Finite nets in norm make the convergence of the states uniform on this image. Their values are finite weighted sums of diagonal coefficients of the vectors $\sigma(h)v_j$. The weights can be absorbed into the vectors. The limit is the coefficient of $\pi(h)u$, which differs from that of $u$ by at most $(\|u\|+\|\pi(h)u\|)\|u-\pi(h)u\|$ uniformly on the whole group. Choosing $h$ first and then the finite sum gives compact approximation.
 \end{proofnote}
 
-\begin{theorem}[约化酉对偶]\label{U-reduced}
+\begin{theorem}[The reduced unitary dual]\label{U-reduced}
 \uses{U-kernel}
-$\pi$ 的积分表示通过 $C^*(G)\twoheadrightarrow C_r^*(G)$ 分解，当且仅当 $\pi\prec\lambda_G$。被左正则表示弱包含的不可约类构成酉对偶的闭子集，其理想是 $\ker\lambda_G$。
+The integrated representation of $\pi$ factors through $C^*(G)\twoheadrightarrow C_r^*(G)$ if and only if $\pi\prec\lambda_G$. The irreducible classes weakly contained in the left regular representation form a closed subset of the unitary dual with ideal $\ker\lambda_G$.
 \record{U-reduced}{Wallach II, sections 14.6--14.7; quotient norm criterion}{unitary.reducedDual}
 \evidence{derived}
-\audit{实约化群的解析比较另见 \ref{P-temperedSupport}。任意局部紧群的本条只涉及商范数。}
+\audit{For the analytic comparison for real reductive groups see \ref{P-temperedSupport}. The present result for locally compact groups concerns only the quotient norm.}
 \end{theorem}
 \begin{proofnote}{U-reduced}{complete}
-以左正则范数完备化等同于将 $A=C^*(G)$ 除以 $\ker\lambda_G$。星表示通过该商当且仅当其核包含 $\ker\lambda_G$。应用 U-kernel 即得弱包含；相应不可约类是该理想的 hull，按 Fell 闭包判据为闭集。
+Completion in the left regular norm is equivalent to taking the quotient of $A=C^*(G)$ by $\ker\lambda_G$. A star representation factors through this quotient exactly when its kernel contains $\ker\lambda_G$. Applying U-kernel gives weak containment. The corresponding irreducible classes form the hull of this ideal and hence a closed set by the Fell closure criterion.
 \end{proofnote}
 
-\begin{theorem}[有限中心核的谱投影]\label{U-centralSectors}
+\begin{theorem}[Spectral projections for a finite central kernel]\label{U-centralSectors}
 \uses{U-schur,G-cover}
-设 $p:E\to G$ 是中心 Lie 覆盖，核 $D$。每个非零不可约酉表示在 $D$ 上按一个酉字符作用。若 $D$ 有限，任意酉表示分解为 $\bigoplus_{\chi\in\widehat D}P_\chi H$，其中 $P_\chi=|D|^{-1}\sum_{d\in D}\overline{\chi(d)}\pi(d)$ 与 $E$ 交换。字符正交性给正交投影和恒等；第 $\chi$ 项上 $\pi(d)=\chi(d)I$。对任意离散中心核，核平凡作用的表示由 $p$ 是开商映射唯一下降至 $G$。
+Let $p:E\to G$ be a central Lie group covering with kernel $D$. In each nonzero irreducible unitary representation the kernel $D$ acts by a unitary character. If $D$ is finite, any unitary representation decomposes as $\bigoplus_{\chi\in\widehat D}P_\chi H$, where $P_\chi=|D|^{-1}\sum_{d\in D}\overline{\chi(d)}\pi(d)$ commutes with $E$. By character orthogonality these are mutually orthogonal projections summing to the identity. On the summand indexed by $\chi$ we have $\pi(d)=\chi(d)I$. For an arbitrary discrete central kernel, a representation trivial on the kernel descends uniquely, since $p$ is an open quotient map, to a representation of $G$.
 \record{U-centralSectors}{Wallach I, section 1.2; character orthogonality and descent}{unitary.centralSectors}
 \evidence{derived}
-\audit{二重覆盖的 genuine 部分取非平凡字符。无限核可能有连续谱。}
+\audit{The genuine part of a double cover corresponds to the nontrivial character. An infinite kernel may have continuous spectrum.}
 \end{theorem}
 \begin{proofnote}{U-centralSectors}{complete}
-中心元作用的酉算子属于交换子，不可约性与 U-schur 给酉标量；群律使这些标量组成 $D$ 的字符。有限 $D$ 为阿贝尔群，卷积正交关系分别给 $P_\chi^*=P_\chi$、$P_\chi P_\eta=\delta_{\chi\eta}P_\chi$ 和 $\sum_\chi P_\chi=1$。换指标得 $\pi(d)P_\chi=\chi(d)P_\chi$；中心性保证每个像在全群下不变。若核平凡作用，在 $G$ 每个点任选一个提升定义商作用，两个提升相差核元故值相同。每个向量的商轨道函数连续，因为与开商映射 $p$ 的复合连续；酉强连续性即给联合连续性。
+Each central element acts by a unitary operator in the commutant. Irreducibility and U-schur make it a unitary scalar, and the group law makes the scalars a character of $D$. For finite $D$ the group is abelian, and convolution orthogonality gives $P_\chi^*=P_\chi$, $P_\chi P_\eta=\delta_{\chi\eta}P_\chi$ and $\sum_\chi P_\chi=1$. Reindexing gives $\pi(d)P_\chi=\chi(d)P_\chi$, and centrality makes every range invariant under the whole group. If the kernel acts trivially, choose any lift of each point of $G$ to define the quotient action. Two lifts differ by a kernel element and hence give the same value. Each orbit map on the quotient is continuous since its composite with the open quotient map $p$ is continuous. Strong continuity of the unitary action then gives joint continuity.
 \end{proofnote}
 
-\begin{theorem}[中心字符扇区的拓扑]\label{U-sectorTopology}
+\begin{theorem}[The topology of central character sectors]\label{U-sectorTopology}
 \uses{U-centralSectors,U-fell,G-finite}
-对有限中心核 $D$，每个 $\chi$ 扇区在 $\widehat E$ 中既闭又开。若 $\pi$ 弱包含于该扇区，在紧集 $D$ 上逼近一个单位向量的对角系数。各逼近函数在 $D$ 上是非负常数乘 $\chi$（内积约定在第一项线性，系数取 $\langle\pi(g)v,v\rangle$），在 $1$ 处常数趋于 $1$。不可约 $\pi$ 的核字符遂为 $\chi$。余下有限多个扇区亦闭。平凡扇区与 $\widehat G$ 由拉回给出同胚：有限覆盖为 proper，两侧紧集可借像与全逆像检验同一组系数逼近。
+For a finite central kernel $D$ each $\chi$ sector is both closed and open in $\widehat E$. If $\pi$ is weakly contained in this sector, approximate the diagonal coefficient of a unit vector on the compact set $D$. On $D$ each approximating function is a nonnegative constant times $\chi$, using the inner product linear in its first variable and the coefficient $\langle\pi(g)v,v\rangle$. Evaluation at $1$ makes the constants tend to $1$. The kernel character of an irreducible $\pi$ is therefore $\chi$. The remaining finitely many sectors are also closed. Pullback gives a homeomorphism between the trivial sector and $\widehat G$. A finite covering is proper, so images and full inverse images of compact sets test the same coefficient approximations on both sides.
 \record{U-sectorTopology}{Wallach II, section 14.7; finite-cover corollary of the coefficient criterion}{unitary.fellCentralSector}
 \evidence{derived}
-\audit{无限离散核下，逐元取二点集仍给固定字符扇区闭性，开性会失效，例如 $\mathbb R\to S^1$。}
+\audit{For an infinite discrete kernel, two-point tests for each element still prove closedness of a fixed character sector. Openness can fail, as for $\mathbb R\to S^1$.}
 \end{theorem}
 \begin{proofnote}{U-sectorTopology}{complete}
-若不可约 $\tau$ 在固定扇区的闭包内，则其任一单位向量系数在有限集 $D$ 上由该扇区系数和一致逼近。逼近和在 $d$ 上等于 $b\chi(d)$，$b$ 是在单位处的值，趋于一；极限也必为 $\chi(d)$。故扇区闭，其余有限多个扇区之并为闭补集。对于平凡扇区，由 U-centralSectors 拉回给集合双射。基群系数在 $p(C)$ 上的逼近给拉回系数在紧集 $C$ 上的逼近；基群紧集 $C'$ 的全逆像在有限覆盖下紧，故反向的系数逼近也成立。于是双射双向保持闭包。无限核时只对每个 $d$ 使用紧集 $\{1,d\}$ 仍得闭性。对 $\mathbb R\to\mathbb R/\mathbb Z$，限制字符 $x\mapsto e^{itx}$ 到 $\mathbb Z$ 给 $e^{it}$，其每根纤维在实参数直线上闭而不开。
+Suppose an irreducible $\tau$ belongs to the closure of a given sector. On the finite set $D$ every unit vector coefficient of this representation is uniformly approximated by sums of coefficients from the sector. At $d$ each approximating sum equals $b\chi(d)$, where $b$ is its value at the identity and tends to one. Thus the limit at that element must be $\chi(d)$. The sector is closed, and its complement is a finite union of other closed sectors. For the trivial sector U-centralSectors gives a bijection by pullback. Approximation of coefficients on $p(C)$ in the base group gives approximation of their pullbacks on the compact set $C$. Conversely, for a compact set $C'$ in the base group the full inverse image under a finite covering is compact, so coefficient approximation holds in the other direction as well. Thus the bijection preserves closures both ways. For an infinite kernel, testing each $d$ on the compact set $\{1,d\}$ still gives closedness. For $\mathbb R\to\mathbb R/\mathbb Z$ the restriction of the character $x\mapsto e^{itx}$ to $\mathbb Z$ is determined by $e^{it}$. Each fiber of this map on the real parameter line is closed but fails to be open.
 \end{proofnote}
 
 \section{Measurable fields of Hilbert spaces}\label{sec:U-measurable}
 
-\begin{definition}[可测表示场与重数]\label{U-field}
+\begin{definition}[Measurable fields of representations and multiplicity]\label{U-field}
 \uses{U-strong}
-在标准 Borel 空间 $X$ 和 $\sigma$ 有限测度 $\mu$ 上，给可分 Hilbert 空间场 $H_x$，以一列逐纤维张成稠密子空间的基本截面及其可测内积确定可测结构。给强连续酉表示 $\pi_x$，要求固定群元作用后基本截面的矩阵系数可测。平方范数可积的可测截面模几乎处处相等构成 $\int_X^\oplus H_x\,d\mu(x)$。群在截面上逐点作用；重数函数 $m(x)$ 对应把 $H_x$ 换为 $H_x\otimes\mathbb C^{m(x)}$，$m=\infty$ 时取 $\ell^2$。
+On a standard Borel space $X$ with $\sigma$-finite measure $\mu$, equip a field of separable Hilbert spaces $H_x$ with the measurable structure determined by a sequence of fundamental sections spanning a dense subspace in each fiber and having measurable pairwise inner products. For strongly continuous unitary representations $\pi_x$ require measurability of the matrix coefficients between fundamental sections for each fixed group element. Measurable sections of integrable squared norm modulo equality almost everywhere form $\int_X^\oplus H_x\,d\mu(x)$. The group acts pointwise on sections. A multiplicity function $m(x)$ amounts to replacing $H_x$ by $H_x\otimes\mathbb C^{m(x)}$, using for $m=\infty$ the space $\ell^2$.
 \record{U-field}{Wallach II, sections 14.8--14.9}{unitary.measurableField}
 \evidence{derived}
-\audit{第二可数群时可用序列的支配收敛验证积分作用的强连续性。相同不可约类可能出现在不同纤维。}
+\audit{For second countable groups sequential dominated convergence proves strong continuity of the direct integral action on sections. Different fibers may represent the same irreducible class.}
 \end{definition}
 
 \section{Selecting irreducible models by norm coordinates}\label{sec:U-idealCode}
 
-\begin{lemma}[可分群代数的可测理想坐标]\label{U-idealCode}
+\begin{lemma}[Measurable coordinates for ideals of a separable group algebra]\label{U-idealCode}
 \uses{U-integrated,U-kernel}
-取可分 $C^*$ 代数 $A$，在其中选可数稠密的 $\mathbb Q(i)$ 星子代数 $A_0$。每个闭双边理想 $I$ 用 $(\|a+I\|)_{a\in A_0}$ 唯一标记；全体这样的码是可数个紧实区间之积的 Borel 子集。任给 $a\in A$，其商范数关于此码可测。对 $A=C^*(G)$，这些坐标在不可约表示空间按 $I=\ker\pi$ 拉回后仍可测。
+In a separable $C^*$-algebra $A$ choose a countable dense $\mathbb Q(i)$-star subalgebra $A_0$. Each closed two-sided ideal $I$ is uniquely encoded by $(\|a+I\|)_{a\in A_0}$. These codes form a Borel subset of a countable product of compact real intervals. For any $a\in A$ the quotient norm is measurable in this code. For $A=C^*(G)$ the coordinates remain measurable when pulled back to the space of irreducible representations by $I=\ker\pi$.
 \record{U-idealCode}{Direct coding by quotient norms and the isometry of injective C*-homomorphisms}{unitary.idealNormCode}
 \evidence{derived}
-\audit{这里只为理想编码，同核不可约表示的等价性要另外检验。}
+\audit{These coordinates encode ideals only. Equivalence of irreducible representations with the same kernel requires a separate argument.}
 \end{lemma}
 \begin{proofnote}{U-idealCode}{complete}
-令 $a$ 的坐标属于 $[0,\|a\|]$，要求各坐标满足半范数的三角不等式、绝对齐次性、次乘性、星等距和 $p(a^*a)=p(a)^2$。在 $A_0$ 上这些都是可数个闭条件。由 $|p(a)-p(b)|\le\|a-b\|$ 唯一延拓至 $A$，以零核 $I$ 除之并按 $p$ 完备化，得一个 $C^*$ 代数。从通常 Banach 商 $A/I$ 到此完备化是单射星同态，故等距，从而 $p$ 就是所求商范数。对任意 $a$ 用 $A_0$ 逼近并取极限得到其可测性。在具体可分 Hilbert 模型中 $\|a+\ker\pi\|=\|\pi(a)\|$ 可由可数稠密单位向量取上确界读出；对群表示，用 $L^1$ 测试函数先积分矩阵系数，再按 $C^*$ 范数逼近 $a$。
+For $a$ let its coordinate lie in $[0,\|a\|]$. Impose the triangle inequality and absolute homogeneity for a seminorm, submultiplicativity, isometry under the involution and $p(a^*a)=p(a)^2$. On $A_0$ these are countably many closed conditions. By $|p(a)-p(b)|\le\|a-b\|$ the seminorm extends uniquely to $A$. Quotient by its null ideal $I$ and complete in $p$ to obtain a $C^*$-algebra. The map from the ordinary Banach quotient $A/I$ to this completion is an injective star homomorphism and hence isometric. Thus $p$ is precisely the required quotient norm. For an arbitrary $a$ approximation from $A_0$ and passage to the limit give measurability. In a concrete separable Hilbert model one obtains $\|a+\ker\pi\|=\|\pi(a)\|$ as a supremum over a countable dense set of unit vectors. For group representations first integrate matrix coefficients against $L^1$ test functions and then approximate in the $C^*$-norm to reach $a$.
 \end{proofnote}
 
-\begin{proposition}[用最小角投影选取不可约代表]\label{U-minimalCornerSelector}
+\begin{proposition}[Selecting irreducible representatives by minimal projections]\label{U-minimalCornerSelector}
 \uses{U-idealCode,U-gns,U-field}
-在上述理想码中，考虑所有这样的 $I$：$A/I$ 有一个忠实不可约表示，其像包含该表示空间上的全体紧算子。该理想集是 Borel 集。其每个 $I$ 只有一个同核不可约类，并能在 $\mathbb C^n$ 或 $\ell^2$ 的标准模型上，关于 $I$ 作全局 Borel 的代表选取，包括空间维数的选择。
+Among the preceding ideal codes take those $I$ such that $A/I$ has a faithful irreducible representation whose image contains all compact operators on its representation space. This set of ideals is Borel. For each such $I$ there is just one irreducible class with that kernel. One can choose representatives on the standard models $\mathbb C^n$ or $\ell^2$ by a global Borel function of $I$, including the choice of dimension.
 \record{U-minimalCornerSelector}{Direct countable spectral-cut and GNS construction from quotient norm coordinates}{unitary.minimalCornerSelector}
 \evidence{derived}
-\audit{最小投影的存在通过从可数列选第一项处理，无须对任意 Borel 关系作截面选择。}
+\audit{Use the first successful test in a countable sequence to find a minimal projection. No selection theorem for arbitrary Borel relations is needed.}
 \end{proposition}
 \begin{proofnote}{U-minimalCornerSelector}{complete}
-取 $A$ 的自伴部分的稠密列 $h_j$，取实连续函数 $f$，在 $(-\infty,1/4]$ 上为零、在 $[3/4,\infty)$ 上为一，在中间线性。令 $b_j=f(h_j)$；因 $f(0)=0$，非幺代数中也属 $A$。对理想 $I$ 记 $B=A/I$，以横线记商像。在第 $j$ 项先测试 $p=\bar b_j$ 为非零投影：检验 $\|b_j^2-b_j+I\|=0$ 及 $\|b_j+I\|=1$。再对所有 $a\in A_0$ 检验
+In the self-adjoint part of $A$ take a dense sequence $h_j$. Choose a continuous real function $f$ equal to zero on $(-\infty,1/4]$ and one on $[3/4,\infty)$, linear in between. Put $b_j=f(h_j)$. Since $f(0)=0$, these elements belong to $A$ even in the nonunital case. For an ideal $I$ write $B=A/I$ and use a bar for the quotient map. At step $j$ test whether $p=\bar b_j$ is a nonzero projection by checking $\|b_j^2-b_j+I\|=0$ and $\|b_j+I\|=1$. Next test for every $a\in A_0$ that
 \[
  \inf_{z\in\mathbb Q(i)}\|b_j a b_j-z b_j+I\|=0 .
 \]
-前引理说明这些是 Borel 条件。它们等价于 $pBp=\mathbb C p$。此时 $p\bar a p=\varphi(a)p$ 定义范数一正泛函；其数值可测，因为对每个精度依次选第一个使该商范数小于此精度的有理复数，再取极限。对 $a\in A$ 用稠密逼近。
-取 $B p$ 完备化，内积以 $p y^*x p$ 的标量定义。左乘给表示 $T$，即上述泛函的 GNS 表示。左乘 $xpy^*$ 实现由 $xp,yp$ 构成的秩一算子，故表示不可约且像含紧算子。要使它忠实，再对每个 $a\in A_0$ 检验
+The preceding lemma makes these Borel conditions. They are equivalent to $pBp=\mathbb C p$. Then $p\bar a p=\varphi(a)p$ defines a positive functional of norm one. Its values are measurable because at each precision one can take the first rational complex number making the indicated quotient norm smaller than that precision and then pass to the limit. For $a\in A$ use dense approximation.
+Complete $B p$ for the inner product given by the scalar in $p y^*x p$. Left multiplication gives a representation $T$, the GNS representation of this functional. Left multiplication by $xpy^*$ realizes the rank-one operator formed from $xp,yp$. Hence the representation is irreducible and its image contains the compact operators. To ensure faithfulness, test further for each $a\in A_0$ that
 \[
  \|a+I\|^2=\sup_{u\in A_0,\ \varphi(u^*u)>0}
        \frac{\varphi(u^*a^*au)}{\varphi(u^*u)} .
 \]
-右边是 $T(\bar a)$ 的范数平方，因为 $\bar u p$ 稠密。这是可数的 Borel 测试，其成立等价于 $T$ 等距。
-若 $B$ 已有题设的忠实不可约表示，取像中的一个秩一正交投影，沿商映射选自伴提升，再由 $h_j$ 逼近。商中的近似元的谱最终落在 $0,1$ 的两个分开的邻域中；泛函演算使对应 $\bar b_j$ 成为趋近所给投影的投影。距离小于一的两个正交投影具有相同的秩，故这是秩一角。其单位像向量在给定表示中循环，产生的向量态正是 $\varphi$，故 $T$ 等价于忠实的原表示。反向已由测试构造出所需的忠实表示。因此欲取的理想集是各项通过测试的可数并，取首个通过的 $j$ 即是 Borel 选择。对任一同核不可约表示，$p$ 的像非零，取其像中的单位向量，仍得到相同的向量态 $\varphi$，由循环性和 GNS 唯一性得酉等价。
-最后逐个对稠密列 $\bar u p$ 作 Gram--Schmidt，删除剩余范数为零的项。所有 Gram 矩阵元素由 $\varphi(v^*u)$ 读出，每次选下一个非零剩余向量只作可数检验。能选出至少 $n$ 项是 Borel 条件，由此得到有限维数或无穷维的 Borel 分层。按顺序将所得正交基送至标准基，$T(\bar a)$ 的矩阵元由 $\varphi(v^*au)$ 作可测运算得到，给出所称的代表族。
+The right side is the squared norm of $T(\bar a)$ since the vectors $\bar u p$ are dense. This countable Borel test is equivalent to $T$ being isometric.
+Suppose $B$ already has a faithful irreducible representation as in the statement. Take a rank-one orthogonal projection in the image, choose a self-adjoint lift through the quotient and approximate it with the sequence $h_j$. The spectra of the approximants in the quotient eventually lie in two separated neighborhoods of $0,1$. Functional calculus then makes the corresponding $\bar b_j$ projections converging to the chosen one. Two orthogonal projections at distance less than one have the same rank, so this gives a rank-one corner. A unit vector in its range is cyclic in the given representation and has vector state $\varphi$. Thus $T$ is equivalent to the original faithful representation. Conversely the tests have already constructed the required faithful representation. The desired set of ideals is therefore the countable union of the sets passing the tests at each step. Taking the first successful $j$ gives a Borel choice. In any irreducible representation with that kernel, $p$ has nonzero image. A unit vector in its range gives the same vector state $\varphi$. Cyclicity and GNS uniqueness give unitary equivalence.
+Finally apply Gram--Schmidt successively to the dense sequence $\bar u p$, discarding terms with zero residual norm. All Gram matrix entries come from $\varphi(v^*u)$. Selecting the next nonzero residual vector uses only countably many tests. The existence of at least $n$ selected terms is a Borel condition, giving Borel strata for the finite dimensions and infinite dimension. Map the resulting orthonormal basis in order to the standard basis. The matrix entries of $T(\bar a)$ are measurable functions obtained from $\varphi(v^*au)$, giving the asserted family of representatives.
 \end{proofnote}
 
-\begin{corollary}[含紧算子的不可约层之 Mackey 商]\label{U-postliminalBorel}
+\begin{corollary}[The Mackey quotient on the stratum of irreducibles containing compact operators]\label{U-postliminalBorel}
 \uses{U-minimalCornerSelector,U-fell,U-integrated}
-对第二可数局部紧群 $G$，在 $\widehat G$ 中取所有满足 $\mathcal K(H_\pi)\subset\pi(C^*(G))$ 的类。该层的 Mackey 商可测结构是标准 Borel，等于 Fell 拓扑在该层的 Borel 结构。若所有不可约类均满足此包含关系（postliminal 条件），结论作用于全对偶。
+For a second countable locally compact group $G$ take the classes in $\widehat G$ satisfying $\mathcal K(H_\pi)\subset\pi(C^*(G))$. The Mackey quotient measurable structure on this stratum is standard Borel and agrees with the Borel structure of the Fell topology there. If every irreducible class satisfies this inclusion, the postliminal case, the result applies to the full dual.
 \record{U-postliminalBorel}{Kernel coding and minimal-corner selection; hull-kernel topology}{unitary.postliminalBorel}
 \evidence{derived}
-\audit{从本书的因子定义 \ref{U-factor} 到所有不可约像包含紧算子的定理须有独立依据。仅有原始理想的可数分离尚不提供 Borel 代表。}
+\audit{Passing from the factor definition in \ref{U-factor} to a theorem that every irreducible image contains the compact operators requires an independent justification. Countable separation of primitive ideals alone does not give Borel representatives.}
 \end{corollary}
 \begin{proofnote}{U-postliminalBorel}{complete}
-前命题给理想码与本层不可约类的双射。由群的积分表示取核是 Borel 映射；从所选的非退化代数表示取回群算子也是可测的：对每个 $g$，将可数近似单位 $e_n$ 左移至 $g e_n$（群代数乘子作用），选定的算子 $T(g e_n)$ 强趋于对应的群算子。对可数稠密群元的系数即能检验标准模型的群表示场可测性。故具体表示到理想码有 Borel 的右逆，理想码的 Borel 集拉回正好给商结构。此层在具体不可约模型中的原像是好理想码的 Borel 原像；同核唯一性使它饱和，故在层上取商与限制全商的可测结构一致。另一方面 Fell 的闭包由核包含关系给出。任一 hull-kernel 开集由某理想 $J$ 给定，形如 $J\not\subset I$，它可用 $J$ 中可数稠密列的商范数是否非零检验。反向对 $r\ge0$，条件 $\|a+I\|>r$ 等价于 $(a^*a-r^2)_+\notin I$，给出 hull-kernel 开集（在幺化中作正部运算，结果仍属 $A$）。故两种 Borel 结构相等。
+The preceding proposition gives a bijection between the selected ideal codes and irreducible classes in this stratum. Taking the kernel of the integrated representation is Borel. Recovering the group operators from the chosen nondegenerate algebra representations is also measurable. For each $g$ left translate a sequential approximate identity $e_n$ to $g e_n$ by the multiplier action on the group algebra. The chosen operators $T(g e_n)$ converge strongly to the corresponding group operator. Matrix coefficients at a countable dense set of group elements suffice to check measurability of the field of group representations in standard models. Thus the map from concrete representations to ideal codes has a Borel right inverse, so the pullbacks of the Borel sets of codes give exactly the quotient structure. The preimage of this stratum in the concrete irreducible models is the Borel preimage of the selected codes. Uniqueness at fixed kernel makes it saturated, so taking the quotient on this stratum agrees with restricting the measurable structure of the full quotient. On the other hand Fell closure is given by kernel inclusion. Each hull-kernel open set is specified by an ideal $J$ and has the form $J\not\subset I$. Test this condition by nonvanishing of some quotient norm along a countable dense sequence in $J$. Conversely for $r\ge0$ the condition $\|a+I\|>r$ is equivalent to $(a^*a-r^2)_+\notin I$. This gives a hull-kernel open set, since the positive part taken in the unitization still belongs to $A$. Thus the two Borel structures coincide.
 \end{proofnote}
 
 \section{Direct integrals and the unitary dual}\label{sec:U-field}
 
-\begin{theorem}[不可约分解的存在]\label{U-disintegrate}
+\begin{theorem}[Existence of irreducible decompositions]\label{U-disintegrate}
 \uses{U-field,U-integrated}
-每个第二可数局部紧群在可分 Hilbert 空间上的强连续酉表示，可实现为某标准测度空间上的可测不可约表示场的直积分。对可分群代数的表示，从交换子选极大交换 von Neumann 子代数作对角化，纤维上交换子几乎处处只剩标量。
+Every strongly continuous unitary representation of a second countable locally compact group on a separable Hilbert space can be realized as the direct integral of a measurable field of irreducible representations over a standard measure space. Diagonalize the representation of the separable group algebra using a maximal abelian von Neumann subalgebra of the commutant. The fiber commutants then consist of scalars almost everywhere.
 \record{U-disintegrate}{Wallach II, Thm. 14.9.4 and Cor. 14.9.5, pp. 327--329}{unitary.irreducibleDisintegration}
 \evidence{source}
-\audit{该结论只给某个标准空间和分解。按不可约等价类统一测度类及重数另须 type I 条件。}
+\audit{This result provides a decomposition on some standard space. Uniqueness of the measure class and multiplicities indexed by irreducible equivalence classes needs a type I hypothesis.}
 \end{theorem}
 \begin{proofnote}{U-disintegrate}{reference}
 \uses{U-schur}
-把表示先按 U-integrated 看作可分群 $C^*$ 代数的非退化表示。Wallach II 14.9.4 在交换子中选极大交换 von Neumann 代数，沿其可测谱表示作直积分；证明的实质是从极大性推出纤维交换子几乎处处为标量，需要可分性和可测选择。14.9.5 将结果送回群表示。所选极大交换代数不唯一，这一步尚未在对偶上建立唯一分解。
+First use U-integrated to regard the representation as a nondegenerate representation of the separable group $C^*$-algebra. Wallach II, 14.9.4 chooses a maximal abelian von Neumann algebra in the commutant and forms the direct integral over its measurable spectral realization. The substance of the proof is the deduction from maximality that almost every fiber commutant is scalar. It uses separability and measurable selection. Corollary 14.9.5 returns to group representations. The maximal abelian algebra chosen is not unique, and this step leaves uniqueness of decomposition on the dual open.
 \end{proofnote}
 
-\begin{theorem}[直积分算子的本质上确界]\label{U-essentialNorm}
+\begin{theorem}[The essential supremum norm of a direct integral operator]\label{U-essentialNorm}
 \uses{U-field,U-integrated}
-设 $A$ 为可分 $C^*$ 代数，$\Pi=\int_X^\oplus\pi_x\,d\mu(x)$ 为可测表示场在标准 $\sigma$ 有限测度空间上的直积分，各纤维可分。对每个 $a\in A$ 有
+Let $A$ be a separable $C^*$-algebra and $\Pi=\int_X^\oplus\pi_x\,d\mu(x)$ the direct integral of a measurable field of representations over a standard $\sigma$-finite measure space with separable fibers. For every $a\in A$ we have
 \[
  \|\Pi(a)\|=\operatorname*{ess\,sup}_x\|\pi_x(a)\|.
 \]
-特别地，$\ker\Pi$ 是使 $\pi_x(a)=0$ 几乎处处成立的 $a$ 所成的理想。存在一个共同零测集 $N$，使 $x\notin N$ 时 $\ker\Pi\subseteq\ker\pi_x$。
+In particular, $\ker\Pi$ is the ideal of those elements for which $\pi_x(a)=0$ almost everywhere, with $a$ ranging over the algebra. There is a common null set $N$ such that for $x\notin N$ one has $\ker\Pi\subseteq\ker\pi_x$.
 \record{U-essentialNorm}{Wallach II, 14.8.6--7, pp.316--318; consequence for operator fields}{unitary.essentialFiberNorm}
 \evidence{derived}
-\audit{直积分范数公式用可测基本截面；共同例外集用核理想可分。末句只给包含关系，每个纤维的核可以更大。}
+\audit{The norm formula uses measurable fundamental sections. The common exceptional set uses separability of the kernel ideal. The final inclusion allows individual fibers to have larger kernels.}
 \end{theorem}
 \begin{proofnote}{U-essentialNorm}{complete}
-记 $T_x=\pi_x(a)$，$M=\operatorname*{ess\,sup}\|T_x\|$。逐纤维不等式平方后积分给 $\|\Pi(a)\|\le M$。若 $0<t<M$，由可分可测场的基本截面取归一化的可数有理复线性组合，在每个非零纤维的单位球面稠密；在零值处令截面为零。集合 $\{x:\|T_x\|>t\}$ 有正测度，是可数个某一上述截面 $u_n$ 满足 $\|T_xu_n(x)\|>t$ 的集合的并。其中至少一个含正有限测度可测子集 $E$。以 $\mu(E)^{-1/2}1_Eu_n$ 作单位测试向量，得 $\|\Pi(a)\|\ge t$。令 $t$ 趋于 $M$ 得范数等式，$M=0$ 时上界即足够。对核理想中可数稠密子集的各元素去掉例外集，取这些零测集的并；余下每个纤维由星表示的压缩性消掉整个理想。
+Write $T_x=\pi_x(a)$ and $M=\operatorname*{ess\,sup}\|T_x\|$. Squaring and integrating the norm inequality in each fiber gives $\|\Pi(a)\|\le M$. For $0<t<M$ take the countably many normalized rational complex linear combinations of fundamental sections of the separable measurable field. These are dense in the unit sphere of each nonzero fiber. Set a normalized section to zero wherever the combination vanishes. The set $\{x:\|T_x\|>t\}$ has positive measure and is the countable union of the sets on which one of these sections $u_n$ satisfies $\|T_xu_n(x)\|>t$. At least one contains a measurable subset $E$ of finite positive measure. Testing on the unit vector $\mu(E)^{-1/2}1_Eu_n$ gives $\|\Pi(a)\|\ge t$. Let $t$ tend to $M$ to obtain equality of norms. If $M=0$ the upper bound suffices. For each member of a countable dense subset of the kernel ideal remove the exceptional set, taking the union of these null sets. In every remaining fiber contractivity of star representations gives vanishing on the entire ideal.
 \end{proofnote}
 
-\begin{theorem}[闭理想的开集与分解测度]\label{U-openIdeal}
+\begin{theorem}[Open sets of closed ideals and decomposition measures]\label{U-openIdeal}
 \uses{U-essentialNorm,U-kernel}
-对第二可数的局部紧 CCR 群，令 $A=C^*(G)$。设 $\Pi$ 已按不可约类 $\omega\in\widehat G$ 分解，删去零重数，记其测度为 $\mu$。对每个闭双边理想 $I\subset A$，
+For a second countable locally compact CCR group put $A=C^*(G)$. Suppose $\Pi$ has been decomposed over irreducible classes $\omega\in\widehat G$ with zero multiplicities removed and write $\mu$ for the measure. For each closed two-sided ideal $I\subset A$,
 \[
  O_I=\{\omega:I\not\subseteq\ker\omega\},
  \qquad \mu(O_I)=0\quad\Longleftrightarrow\quad I\subseteq\ker\Pi .
 \]
-这些 $O_I$ 是理想核拓扑的开集，故 $\mu$ 的闭支撑恰是弱含于 $\Pi$ 的不可约类。此结论只涉及测度类。
+These $O_I$ are the open sets for the hull-kernel topology, so the closed support of $\mu$ consists precisely of the irreducible classes weakly contained in $\Pi$. Only the measure class matters here.
 \record{U-openIdeal}{Wallach II, 14.6, 14.10.6--7, pp.336--338; open-ideal criterion}{unitary.openIdealSupport}
 \evidence{derived}
-\audit{Wallach 14.10.7 证明弱包含支撑的补集为零测；反向由 $I$ 的可数稠密子集与本质范数判据得出。多重纤维的非零性不可省。}
+\audit{Wallach 14.10.7 proves that the complement of the weak containment support is null. The converse follows from a countable dense subset of $I$ and the essential norm criterion. Nonzero multiplicity in the fibers is essential.}
 \end{theorem}
 \begin{proofnote}{U-openIdeal}{complete}
-写 $I$ 的可数稠密子集为 $a_j$。则 $O_I$ 是 $\{\omega:\|\omega(a_j)\|>0\}$ 的可数并。若 $I$ 被 $\Pi$ 杀掉，U-essentialNorm 使每个这样的集合为零测；反之若该并为零测，则每个 $a\in I$ 的算子场几乎处处为零，故 $I\subseteq\ker\Pi$。这里 $\omega(a)$ 非零时，张量非零重数空间上的恒等仍非零。所有 $O_I$ 构成理想核拓扑的开集。它们中最大的零测开集为 $O_{\ker\Pi}$；其补集由 U-kernel 恰为弱包含于 $\Pi$ 的不可约类。
+Denote a countable dense subset of $I$ by $a_j$. Then $O_I$ is the countable union of the sets $\{\omega:\|\omega(a_j)\|>0\}$. If $I$ is annihilated by $\Pi$, U-essentialNorm makes each of these sets null. Conversely if the union is null, the operator field of every $a\in I$ vanishes almost everywhere, giving $I\subseteq\ker\Pi$. Indeed a nonzero $\omega(a)$ remains nonzero after tensoring with the identity of a nonzero multiplicity space. The sets $O_I$ give all opens of the hull-kernel topology. The largest null open among them is $O_{\ker\Pi}$, whose complement by U-kernel consists precisely of the irreducible classes weakly contained in $\Pi$.
 \end{proofnote}
 
-\begin{definition}[因子表示与 type I]\label{U-factor}
+\begin{definition}[Factor representations and type I]\label{U-factor}
 \uses{U-integrated,U-schur}
-令 $M_\pi=\pi(G)''$。称 $\pi$ 为因子表示若 $Z(M_\pi)=\mathbb C I$。称第二可数局部紧群为 type I 若每个非零因子表示生成的因子是 I 型，即抽象同构于某个 $B(H_0)$。type I 因子的表示形式由下一条刻画。
+Put $M_\pi=\pi(G)''$. Call $\pi$ a factor representation if $Z(M_\pi)=\mathbb C I$. A second countable locally compact group is of type I if each nonzero factor representation generates a type I factor, that is, one abstractly isomorphic to some $B(H_0)$. The next result describes the form of a representation generating a type I factor.
 \record{U-factor}{Wallach II, sections 14.4, 14.10; type I factor structure}{unitary.typeI}
 \evidence{source}
-\audit{因子性只检查代数的中心。CCR 的条件更强，要求每个不可约积分表示的像等于紧算子。}
+\audit{The factor condition tests only the center of the algebra. The stronger CCR condition requires the image of each irreducible integrated representation to equal the compact operators.}
 \end{definition}
 
-\begin{proposition}[单个 I 型因子表示的放大]\label{U-primaryAmplification}
+\begin{proposition}[Amplification for a single type I factor representation]\label{U-primaryAmplification}
 \uses{U-factor,U-schur}
-令 $T$ 为星代数 $A$ 在非零 Hilbert 空间 $H$ 上的非退化有界星表示。$T(A)''$ 为 I 型因子当且仅当存在不可约星表示 $S$ 和非零 Hilbert 空间 $V$，使 $T$ 酉等价于 $a\mapsto S(a)\otimes I_V$。可分性与 CCR 性在此单纤维结论中均可省。
+Let $T$ be a nondegenerate bounded star representation of the star algebra $A$ on a nonzero Hilbert space $H$. Then $T(A)''$ is a type I factor exactly when there exist an irreducible star representation $S$ and a nonzero Hilbert space $V$ such that $T$ is unitarily equivalent to $a\mapsto S(a)\otimes I_V$. This assertion for a single fiber requires neither separability nor the CCR condition.
 \record{U-primaryAmplification}{Fell--Doran I, VI.24.10--11, pp.511--512}{unitary.primaryAmplification}
 \evidence{source}
-\audit{原文以交换子或其交换子为 I 型因子表述；VI.24.11 给这两种约定的等价。VI.24.13 后的 remark（p.513）谈及可分 I 型代数不可约类的光滑性，未在此构造跨纤维的可测选择。}
+\audit{The source expresses the type I factor condition in terms of the commutant or its commutant. VI.24.11 gives the equivalence of the two conventions. The remark after VI.24.13 on p. 513 concerns smoothness of the equivalence relation on irreducibles of separable type I algebras. No measurable selection across fibers is constructed here.}
 \end{proposition}
 \begin{proofnote}{U-primaryAmplification}{complete}
-取星同构 $B(H_0)\to T(A)''$ 和 $H_0$ 的一组正交基 $(u_j)_{j\in J}$。记标准矩阵单位的像为 $E_{ij}$。该同构保持投影的序及上确界，故各 $E_{jj}$ 正交而上确界为恒等。固定 $j_0$，令 $V=E_{j_0j_0}H$。由矩阵单位关系，$u_j\otimes v\mapsto E_{j j_0}v$ 在代数张量积上给等距映射，像包含所有 $E_{jj}H$，延拓后为酉同构。在这些坐标中 $E_{ij}$ 是标准矩阵单位张量 $I_V$。任意 $b\in T(A)''$ 的角 $E_{ii}bE_{jj}$ 是 $E_{ij}$ 的标量倍，由全部角确定 $b$；于是整个代数恰为 $B(H_0)\otimes I_V$。因此 $T(a)=S(a)\otimes I_V$，且 $S(A)''=B(H_0)$，故 $S$ 不可约。反过来，若 $S$ 不可约，由 Schur 引理与双交换子定理，所得放大表示的双交换子是 $B(H_0)\otimes I_V$，为 I 型因子。此矩阵单位论证给出一个纤维的重数空间；其基向量随谱点是否可测还需另证。
+Choose a star isomorphism $B(H_0)\to T(A)''$ and an orthonormal basis of $H_0$ indexed as $(u_j)_{j\in J}$. Write $E_{ij}$ for the images of the standard matrix units. The isomorphism preserves order and suprema of projections, so the $E_{jj}$ are mutually orthogonal with supremum the identity. Fix $j_0$ and put $V=E_{j_0j_0}H$. By the matrix unit relations, $u_j\otimes v\mapsto E_{j j_0}v$ defines an isometry on the algebraic tensor product. The image contains all $E_{jj}H$, so the extension is unitary. In these coordinates $E_{ij}$ is the standard matrix unit tensored with $I_V$. For each $b\in T(A)''$ the corner $E_{ii}bE_{jj}$ is a scalar multiple of $E_{ij}$, and all the corners together determine $b$. Thus the full algebra is precisely $B(H_0)\otimes I_V$. It follows that $T(a)=S(a)\otimes I_V$ with $S(A)''=B(H_0)$, so $S$ is irreducible. Conversely for irreducible $S$, Schur's lemma and the bicommutant theorem identify the bicommutant of the amplification with $B(H_0)\otimes I_V$, a type I factor. The matrix units give the multiplicity space of one fiber. Measurability of its basis vectors in the spectral parameter requires a separate proof.
 \end{proofnote}
 
-\begin{theorem}[中心分解与因子纤维]\label{U-centerDecomp}
+\begin{theorem}[Central decomposition and factor fibers]\label{U-centerDecomp}
 \uses{U-field,U-primaryAmplification}
-在可分 Hilbert 空间上，第二可数局部紧群的每个非零酉表示可沿 $Z(M_\pi)$ 对角化；所得标准测度空间的乘法算子恰实现此中心，纤维表示几乎处处为因子。若群是 type I，纤维遂可写成一个不可约表示带重数。选中心的优点是基底对应全表示的中心谱，可以随整个表示的酉等价搬运。
+On a separable Hilbert space every nonzero unitary representation of a second countable locally compact group can be diagonalized over $Z(M_\pi)$. Multiplication operators on the resulting standard measure space realize exactly this center, and almost every fiber representation is a factor representation. For a type I group each such fiber is a single irreducible representation with multiplicity. Choosing the center makes the base correspond to the central spectrum of the full representation, so it can be transported under unitary equivalence of that representation.
 \record{U-centerDecomp}{Wallach II, Thm. 14.10.2 and section 14.10, pp. 330--337}{unitary.factorDisintegration}
 \evidence{source}
-\audit{中心分解与从极大交换子代数得到的不可约分解是两种对角化。Wallach 此节随后对 CCR 证明重数模型。}
+\audit{Central decomposition and irreducible decomposition by a maximal abelian subalgebra of the commutant use different diagonalizations. Wallach goes on in this section to prove the multiplicity model for CCR groups.}
 \end{theorem}
 \begin{proofnote}{U-centerDecomp}{reference}
 \uses{U-integrated}
-Wallach II 14.10.2 将表示生成的 von Neumann 代数按自身的中心写成可测因子场，使中心在基空间上成为乘法算子。把可分群代数随同沿该场分解并用 U-integrated 恢复群作用，即得因子纤维。在 type I 条件下，各因子表示可写为单个不可约表示的放大；若还要以可测方式选取这些不可约等价类及重数，需要进一步的分解定理。
+Wallach II, 14.10.2 decomposes the von Neumann algebra generated by the representation over its own center into a measurable field of factors, with the center acting by multiplication on the base. Decomposing the separable group algebra along this field and recovering the group action by U-integrated gives factor fibers. In the type I case each factor representation is an amplification of one irreducible representation. Measurable selection of these irreducible classes and their multiplicities requires a further decomposition theorem.
 \end{proofnote}
 
-\begin{theorem}[I 型群在拓扑对偶上的测度类与重数]\label{U-kirillovMeasure}
+\begin{theorem}[Measure class and multiplicity on the topological dual of a type I group]\label{U-kirillovMeasure}
 \uses{U-disintegrate,U-factor,U-fell}
-设 $G$ 是第二可数的 I 型局部紧群，$\Pi$ 是可分 Hilbert 空间上的非零强连续酉表示。给不可约酉等价类集合 $\widehat G$ 赋对偶拓扑的 Borel 结构。存在这个对偶上的 Borel 测度 $\mu$ 和 Borel 可测函数 $m:\widehat G\to\{1,2,\ldots,\infty\}$，使 $\Pi$ 酉等价于按 $\mu$ 对重数为 $m(\omega)$ 的不可约类 $\omega$ 作直积分。此即在该积分的表示场中，$\omega$ 处的纤维为某一 $\sigma_\omega\in\omega$ 的 $m(\omega)$ 重放大。$\Pi$ 确定 $\mu$ 的测度类，亦确定 $m$ 的几乎处处等价类。
+Let $G$ be a second countable locally compact group of type I, and let $\Pi$ be a nonzero strongly continuous unitary representation on a separable Hilbert space. Give the set $\widehat G$ of irreducible unitary equivalence classes the Borel structure of the dual topology. There are a Borel measure $\mu$ on this dual and a Borel measurable function $m:\widehat G\to\{1,2,\ldots,\infty\}$ such that $\Pi$ is unitarily equivalent to a direct integral with respect to $\mu$, with multiplicity $m(\omega)$ for each irreducible class $\omega$. In the field of representations for this integral the fiber at $\omega$ is an amplification of a representative $\sigma_\omega\in\omega$ with multiplicity $m(\omega)$. The representation $\Pi$ determines the measure class of $\mu$ and the almost everywhere equivalence class of $m$.
 \record{U-kirillovMeasure}{A. A. Kirillov, Lectures on the Orbit Method, GSM 64, Appendix IV, pp. 354--355, Thm. 5 and Prop. 7; Ch. 3, 4.5, Def. 3, p. 106}{unitary.typeIDualMultiplicity}
 \evidence{source}
-\audit{此处仅对给定表示及其分解测度断言直积分公式。要识别具体不可约表示空间的 Mackey 商，或另取独立于测度的全局 Borel 代表选择，须增加可测结构的比较。}
+\audit{The direct integral formula here concerns a given representation and its decomposition measure. Identification of the Mackey quotient of the concrete space of irreducible representations, or a global Borel choice of representatives independent of the measure, requires an additional comparison of measurable structures.}
 \end{theorem}
 \begin{proofnote}{U-kirillovMeasure}{reference}
-Kirillov 附录 IV 印刷 p.354 定理 5 给可分酉表示分解成不可约纤维的存在性，并在该页约定 tame 指 I 型。p.355 命题 7 将这一情形的积分写在酉对偶上，纤维写作所属不可约类的重数倍，断言 Borel 测度的等价类唯一及 Borel 重数几乎处处唯一。该页将对偶上的邻域指回第三章第 4.5 节印刷 p.106 的定义 3。这里直接采用该命题。在公式中选用 $\sigma_\omega$ 来表达积分，不给出从整个商空间到一套固定 Hilbert 模型的全局 Borel 截面构造。
+Kirillov, Appendix IV, Theorem 5 on printed p. 354 gives existence of a decomposition of a separable unitary representation into irreducible fibers. The same page uses tame to mean type I. Proposition 7 on p. 355 writes the integral in this case over the unitary dual, with each fiber a multiple of its irreducible class. It asserts uniqueness of the equivalence class of the Borel measure and almost everywhere uniqueness of the Borel multiplicity. For neighborhoods in the dual that page refers to Chapter III, Section 4.5, Definition 3 on printed p. 106. We invoke the proposition directly. The use of $\sigma_\omega$ to express the integral gives no construction of a global Borel section from the full quotient into a fixed family of Hilbert models.
 \end{proofnote}
 
 \begin{theorem}[Direct integrals on the Mackey dual and uniqueness of multiplicities]\label{U-integral}
@@ -307,135 +307,135 @@ Once such a labeling is established, Mackey II, 2.1, p.200 applies to a unitary 
 Fell--Doran I, VI.24.10 covers the factor step. VII.9.12 constructs a projection-valued spectral measure and VII.9.22 leaves the general multiplicity theory outside its scope. Duflo's algebraic Lie group setting also has narrower hypotheses. The earlier source inventory did not locate independent copies of Dixmier, \emph{Les C*-algèbres et leurs représentations} (1969), Mackey, \emph{Borel Structure in Groups and Their Duals}, or Glimm, \emph{Type I C*-Algebras}. They remain leads for the comparison.
 \end{proofnote}
 
-\begin{theorem}[不可约酉表示的紧型有限性]\label{U-admissible}
+\begin{theorem}[Finite compact-type multiplicities in irreducible unitary representations]\label{U-admissible}
 \uses{U-schur,G-lie}
-依 Wallach I 2.1.1，取由实方程定义、对共轭转置封闭的仿射代数子群 $\mathbf G\subseteq GL_n(\mathbb C)$。设 $G$ 是 $\mathbf G(\mathbb R)$ 的某个开子群 $G_0$ 的有限 Lie 覆盖，$K$ 为 $G_0\cap O(n)$ 的全逆像。每个不可约强连续酉表示 $(\pi,H)$ 都是 $K$ 容许的，即对每个 $\tau\in\widehat K$ 有 $\dim\operatorname{Hom}_K(\tau,H)<\infty$。
+As in Wallach I, 2.1.1 take an affine algebraic subgroup $\mathbf G\subseteq GL_n(\mathbb C)$ defined by real equations and closed under conjugate transpose. Let $G$ be a finite cover of an open subgroup of $\mathbf G(\mathbb R)$, denoted by $G_0$, in the category of Lie groups, and let $K$ be the full inverse image of $G_0\cap O(n)$. Every irreducible strongly continuous unitary representation $(\pi,H)$ is $K$-admissible, meaning that for each $\tau\in\widehat K$ one has $\dim\operatorname{Hom}_K(\tau,H)<\infty$.
 \record{U-admissible}{Wallach I, 2.1.1 and Thm. 3.4.10; basic theorem of Harish-Chandra}{unitary.admissible}
 \evidence{source}
-\audit{量词包括该模型的非连通群和非线性有限覆盖；对无限覆盖，指定紧子群的全逆像可能非紧。此处的容许性是实质性的分析输入。}
+\audit{This includes disconnected groups and nonlinear finite covers in the specified model. For an infinite cover the full inverse image of the indicated compact subgroup can be noncompact. Admissibility here is a substantive analytic input.}
 \end{theorem}
 \begin{proofnote}{U-admissible}{reference}
-使用 Wallach I 3.4.10 的 Harish-Chandra 容许性定理，群类按同卷 2.1.1。取不可约酉表示的紧有限向量，把定理中逐紧型的有限重数转成 $\operatorname{Hom}_K(\tau,H)$ 的有限维性：$K$ 的任一不可约型有限维，其任一交织映射的像已经是紧有限向量。反向，从紧有限向量得到的交织映射写入 Hilbert 空间仍是原交织映射。由此两种重数一致。单靠不可约酉表示的 Schur 引理只知道全群交换子，不控制 $K$ 的各重数空间。
+Use Harish--Chandra's admissibility theorem in Wallach I, 3.4.10 for the group class of 2.1.1 in the same volume. On the compact-finite vectors of an irreducible unitary representation the theorem gives finite multiplicity for each compact type. This means precisely finite dimension of $\operatorname{Hom}_K(\tau,H)$. Indeed, each irreducible type of $K$ is finite-dimensional, so every intertwiner from it already has compact-finite image. Conversely an intertwiner into the compact-finite vectors remains an intertwiner upon inclusion into the Hilbert space. Thus the two multiplicities agree. Schur's lemma for an irreducible unitary representation alone describes the full group commutant and gives no control over the individual $K$-multiplicity spaces.
 \end{proofnote}
 
-\begin{theorem}[容许性推出群代数的 CCR 性]\label{U-ccr}
+\begin{theorem}[Admissibility implies the CCR property of the group algebra]\label{U-ccr}
 \uses{U-admissible,U-integrated,U-factor}
-对上述 Wallach 群类，每个不可约酉表示均满足 $\pi(C^*(G))=\mathcal K(H_\pi)$，故群是 CCR 并且是 type I。在更一般的局部紧群上，只要某紧子群使给定不可约 $\pi$ 容许，同样能得到该表示的紧算子像：左 $K$ 有限函数 $f$ 的平移只张成有限维 $K$ 模，故 $\pi(f)$ 的像位于有限多个紧型的等型分量中；容许性使这些空间有限维。Peter--Weyl 逼近给这类函数在 $L^1(G)$ 中稠密。像是不可约作用的紧算子闭星子代数，因而为全部紧算子。
+For the above class of Wallach groups every irreducible unitary representation satisfies $\pi(C^*(G))=\mathcal K(H_\pi)$. Hence the group is CCR and of type I. More generally, for a locally compact group the same compact operator image follows for any given irreducible $\pi$ admissible for some compact subgroup. Indeed, for a left $K$-finite function $f$ the translates span a finite-dimensional $K$-module. The image of $\pi(f)$ therefore lies in the sum of finitely many isotypic components, each finite-dimensional by admissibility. Peter--Weyl approximation makes such functions dense in $L^1(G)$. The image is a closed star subalgebra of the compact operators acting irreducibly, so it consists of all the compact operators.
 \record{U-ccr}{Wallach II, Thm. 14.6.10 and 14.12.1; Wallach I, Thm. 3.4.10}{unitary.ccr}
 \evidence{source}
-\audit{证明只对给定表示使用紧型有限性。要断言全群 CCR，必须对每个不可约酉表示检验。该条件把本章抽象分解接到了有限覆盖上的谱论。}
+\audit{The proof requires finite compact-type multiplicities only for the representation in question. For the entire group to be CCR one must check every irreducible unitary representation. This condition connects the abstract decomposition in this chapter to spectral theory on finite covers.}
 \end{theorem}
 \begin{proofnote}{U-ccr}{complete}
-先固定一个对紧 $K$ 容许的不可约酉表示 $\pi$。由 $K$ 上 Peter--Weyl 逼近，存在左 $K$ 有限的卷积近似核，使左 $K$ 有限函数稠密于 $L^1(G)$（先用 $K$ 上单位邻域近似恒等，再在 $L^1(K)$ 中以有限矩阵系数和逼近）。若 $f$ 左 $K$ 有限，则 $k\mapsto L_k f$ 的张成只含有限种紧型。对任意 $v$，映射 $L_k f\mapsto\pi(L_k f)v$ 与 $K$ 作用相容，故 $\pi(f)v$ 位于这几种固定等型分量之和。容许性使该和有限维，故 $\pi(f)$ 有限秩；闭包给 $B=\pi(C^*(G))\subseteq\mathcal K(H)$。
+Fix a compact subgroup $K$ and an irreducible unitary representation $\pi$ admissible for it. By Peter--Weyl approximation on $K$ there are left $K$-finite approximate convolution kernels making left $K$-finite functions dense in $L^1(G)$. First use an approximate identity supported in shrinking identity neighborhoods in $K$, then approximate in $L^1(K)$ by finite sums of matrix coefficients. If $f$ is left $K$-finite, the span of the translates $k\mapsto L_k f$ involves only finitely many compact types. For every $v$ the map $L_k f\mapsto\pi(L_k f)v$ respects the $K$-action, so $\pi(f)v$ belongs to the sum of these fixed isotypic components. This sum is finite-dimensional by admissibility, giving finite rank for $\pi(f)$. Taking the closure gives $B=\pi(C^*(G))\subseteq\mathcal K(H)$.
 
-$B$ 非零且不可约作用。取其非零正紧算子的一个非零孤立本征值，连续泛函演算给非零有限秩投影 $p\in B$。有限维 $pBp$ 中取极小投影 $q$，则 $qBq=\mathbb C q$。若 $u\in qH$ 是单位向量，$Bu$ 稠密于 $H$；故 $qBq u$ 在 $qH$ 稠密，从而 $qH=\mathbb C u$。现在 $bqc^*$ 是由 $bu,cu$ 给出的秩一算子；以 $Bu$ 的稠密性取极限，$B$ 包含全部秩一算子及其闭线性张成 $\mathcal K(H)$。U-admissible 保证对当前群类的每个不可约表示均能这样做，得到 CCR。最后用 CCR 蕴含 type I 的标准 $C^*$ 代数结构定理（Wallach II §14.10）。
+The algebra $B$ is nonzero and acts irreducibly. Choose an isolated nonzero eigenvalue of a nonzero positive compact operator in this algebra. Continuous functional calculus gives a nonzero finite-rank projection $p\in B$. In the finite-dimensional algebra $pBp$ take a minimal projection $q$, so $qBq=\mathbb C q$. For a unit vector $u\in qH$ the space $Bu$ is dense in $H$. Thus $qBq u$ is dense in $qH$, so $qH=\mathbb C u$. Now $bqc^*$ is the rank-one operator formed from $bu,cu$. Taking limits by density of $Bu$ shows that $B$ contains all rank-one operators and their closed linear span $\mathcal K(H)$. By U-admissible this works for each irreducible representation of the indicated groups, proving CCR. Finally apply the standard $C^*$-algebra structure theorem that CCR implies type I, as in Wallach II, Section 14.10.
 \end{proofnote}
 
-\begin{theorem}[CCR 群的分解及测度类唯一性]\label{U-ccrDecomposition}
+\begin{theorem}[Decomposition and uniqueness of measure class for CCR groups]\label{U-ccrDecomposition}
 \uses{U-integrated,U-field,U-centerDecomp,U-primaryAmplification}
-设 $G$ 为第二可数局部紧群，$C^*(G)$ 为 CCR，即每个不可约表示的像是全体紧算子。任一非零可分酉表示可在 $\widehat G$ 上写成可测表示场的直积分。除零测集外，指标 $\omega$ 处的表示是 $\omega$ 类中的不可约表示按 $m(\omega)$ 重放大；重数为可测的正整数或无穷。只保留非零重数后，所得测度类及几乎处处重数唯一。
+Let $G$ be a second countable locally compact group with $C^*(G)$ CCR, meaning that every irreducible representation has image all compact operators. Every nonzero separable unitary representation can be written as a direct integral of a measurable field of representations over $\widehat G$. Outside a null set the representation at $\omega$ is an amplification of an irreducible representation in the class $\omega$ with multiplicity $m(\omega)$. The multiplicity is a measurable positive integer or infinity. Retaining only nonzero multiplicities gives a unique measure class and almost everywhere unique multiplicities.
 \record{U-ccrDecomposition}{Wallach II, 14.6.9, 14.10.3--4 (pp. 333--334 for 14.10.4), 14.13.8}{unitary.ccrDecomposition}
 \evidence{source}
-\audit{这里可由原始理想标记谱点。一般 type I 情形的可测标记与查证情况见 \ref{U-integral}。}
+\audit{Primitive ideals can label the spectral points here. For measurable parametrization and its verification in the general type I case see \ref{U-integral}.}
 \end{theorem}
 \begin{proofnote}{U-ccrDecomposition}{reference}
-把酉表示积分成可分群代数的非退化表示。Wallach 14.10.2 先作中心分解，14.10.3 说明 CCR 因子纤维是单个不可约类的放大。14.10.4 的证明取纤维表示的核，用 14.6.9 将原始理想识别为不可约类，再将测度推到对偶；定理的 (ii)、(iii) 分别给出按类放大及其维数可测。14.13.8 在同样的 (ii)、(iii) 下给出第二个测度的绝对连续及重数比较。互换两个分解得到互相绝对连续，零重数部分先删除。由积分表示恢复群作用，所得结论沿酉等价回到群。
+Integrate the unitary representation to a nondegenerate representation of the separable group algebra. Wallach 14.10.2 gives the central decomposition, and 14.10.3 shows that each CCR factor fiber is an amplification of a single irreducible class. The proof of 14.10.4 takes the kernels of the fiber representations, identifies primitive ideals with irreducible classes by 14.6.9 and pushes the measure to the dual. Parts (ii) and (iii) give amplification by class and measurability of the multiplicity dimension respectively. Under the same conditions (ii) and (iii), 14.13.8 gives absolute continuity of a second measure and comparison of multiplicities. Removing zero multiplicities and interchanging the two decompositions gives mutual absolute continuity. Recovering the group action from the integrated representation transports the result back to the group under unitary equivalence.
 \end{proofnote}
 
-\begin{proposition}[给定覆盖与中心型的射影乘子]\label{U-coverMultiplier}
+\begin{proposition}[Projective multipliers for a fixed covering and central type]\label{U-coverMultiplier}
 \uses{G-cover,U-action,U-centralSectors}
-设 $q:E\to G$ 为离散中心核 $D$ 的 Lie 覆盖，$\chi:D\to U(1)$。取集合截面 $s(1)=1$，在单位邻域连续，令 $d(x,y)=s(x)s(y)s(xy)^{-1}$。连续酉表示 $\Pi$ 在 $D$ 上按 $\chi$ 作用，等价于同一 Hilbert 空间上的酉算子族 $U(x)$，满足 $U(1)=I$、单位处强连续及 $U(x)U(y)=\chi(d(x,y))U(xy)$；有界等变映射亦对应。截面在其他点可以不连续。
+Let $q:E\to G$ be a Lie group covering with discrete central kernel $D$, and fix $\chi:D\to U(1)$. Take a set-theoretic section with $s(1)=1$, continuous on an identity neighborhood, and put $d(x,y)=s(x)s(y)s(xy)^{-1}$. Continuous unitary representations $\Pi$ on which $D$ acts by $\chi$ correspond to families of unitary operators $U(x)$ on the same Hilbert space satisfying $U(1)=I$, strong continuity at the identity and $U(x)U(y)=\chi(d(x,y))U(xy)$. Bounded intertwiners correspond as well. The section may be discontinuous elsewhere.
 \record{U-coverMultiplier}{Direct factor-set calculation for a locally split central Lie cover}{unitary.coverMultiplier}
 \evidence{derived}
-\audit{覆盖和中心型固定。一个任意射影表示所属的上层不能凭底群决定。这里允许无限离散核。}
+\audit{The covering and central type are fixed. The base group alone does not determine the covering group for an arbitrary projective representation. Infinite discrete kernels are allowed here.}
 \end{proposition}
 \begin{proofnote}{U-coverMultiplier}{complete}
-比较 $s(x)s(y)s(z)$ 的两种结合顺序，中心性给 $d(x,y)d(xy,z)=d(y,z)d(x,yz)$。对真实 $\Pi$ 取 $U(x)=\Pi(s(x))$。反向将唯一表达为 $a s(x)$ 的元素送到 $\chi(a)U(x)$，用乘子等式验乘法。在单位点取 $s$ 连续且 $s(1)=1$ 的覆盖小片，像包含上层的单位邻域；同态在单位处强连续，平移使之处处连续。两构造互逆，交织一个算子族等价于交织另一个。若 $s_1(x)=b(x)s(x)$，则 $U_1(x)=\chi(b(x))U(x)$，新乘子为旧乘子乘以 $\chi(b(x)b(y)b(xy)^{-1})$。
+Comparing the two associations of $s(x)s(y)s(z)$ and using centrality gives $d(x,y)d(xy,z)=d(y,z)d(x,yz)$. From an ordinary representation $\Pi$ take $U(x)=\Pi(s(x))$. Conversely send an element written uniquely as $a s(x)$ to $\chi(a)U(x)$. The multiplier identity gives multiplicativity. Choose a covering chart at the identity where $s$ is continuous with $s(1)=1$. Its image contains a neighborhood of the identity upstairs. The homomorphism is therefore strongly continuous at the identity and hence everywhere by translation. These constructions are inverse, and intertwining one family of operators is equivalent to intertwining the other. If $s_1(x)=b(x)s(x)$, then $U_1(x)=\chi(b(x))U(x)$ and the new multiplier is the old multiplier times $\chi(b(x)b(y)b(xy)^{-1})$.
 \end{proofnote}
 
 \section{Factors of connected reductive groups}\label{sec:U-hcSemisimpleFactor}
 
-\begin{theorem}[连通半单 Lie 群的酉因子表示]\label{U-hcSemisimpleFactor}
+\begin{theorem}[Unitary factor representations of connected semisimple Lie groups]\label{U-hcSemisimpleFactor}
 \uses{U-factor,U-primaryAmplification}
-设 $S$ 为连通实半单 Lie 群，$\Pi$ 为其非零因子酉表示。则 $\Pi(S)''$ 为 I 型因子，$\Pi$ 等价于单个不可约酉表示的放大。这里不要求中心有限。
+Let $S$ be a connected real semisimple Lie group and $\Pi$ a nonzero unitary factor representation. Then $\Pi(S)''$ is a type I factor and $\Pi$ is equivalent to an amplification of one irreducible unitary representation. No finiteness assumption on the center is needed.
 \record{U-hcSemisimpleFactor}{Harish-Chandra, Representations of a Semisimple Lie Group on a Banach Space I, pp. 185--186, sec. 9 pp. 222--223, sec. 11 p. 230 after Thm. 7}{unitary.semisimpleFactors}
 \evidence{source}
-\audit{原文从连通半单群拉回其通用覆盖，并处理提升后的非紧旋转方向。Duflo 的 Mackey 论文印刷 p.174 第14段则用幺幂子群 $U$ 已是 I 型来做稳定子的诱导，不是这里的全半单群因子定理。}
+\audit{The source pulls back from the connected semisimple group to its universal cover and treats the resulting noncompact rotation directions. Paragraph 14 on printed p. 174 of Duflo's Mackey paper uses the known type I property of a unipotent subgroup $U$ in induction from stabilizers. It does not supply the present factor theorem for the full semisimple group.}
 \end{theorem}
 \begin{proofnote}{U-hcSemisimpleFactor}{reference}
-群的满覆盖不改变拉回表示的算子像。Harish-Chandra 在印刷 pp.222--223 作这一归约，在 p.225 用中心在 Gårding 空间上按一个无穷小特征作用及 permissible 条件定义 quasi-simple。p.230 定理 7 断言非零 quasi-simple 酉表示含极小非零闭不变子空间。紧接定理，原文以因子表示的 quasi-simplicity 应用此结论，并据 Murray--von Neumann 的因子判据得到 I 型。等价地，极小不变子空间的正交投影在交换子因子中是极小投影；含有极小投影的因子为 I 型，其交换子亦为 I 型。最后用 \ref{U-primaryAmplification}。因子表示的 quasi-simplicity 仍由原文的解析输入承担。
+Pullback along a surjective covering leaves the operator image of the representation unchanged. Harish--Chandra makes this reduction on printed pp. 222--223. On p. 225 he defines quasi-simplicity by the permissible condition and the action of the center of the enveloping algebra on the Gårding space through one infinitesimal character. Theorem 7 on p. 230 states that a nonzero quasi-simple unitary representation contains a minimal nonzero closed invariant subspace. Immediately after the theorem the source applies this result to factor representations using their quasi-simplicity and obtains type I by the Murray--von Neumann factor criterion. Equivalently, the orthogonal projection onto a minimal invariant subspace is minimal in the commutant factor. A factor with a minimal projection is of type I, as is its commutant. Finally apply \ref{U-primaryAmplification}. Quasi-simplicity of factor representations still relies on the analytic input of the source.
 \end{proofnote}
 
-\begin{theorem}[连通约化 Lie 代数的实际群为 I 型且为 CCR]\label{U-connectedReductiveCCR}
+\begin{theorem}[Connected Lie groups with reductive Lie algebra are of type I and CCR]\label{U-connectedReductiveCCR}
 \uses{G-class,U-hcSemisimpleFactor,U-ccr}
-设 $G$ 为连通实 Lie 群，实 Lie 代数是中心与半单理想的直和。则每个非零酉因子表示生成 I 型因子；对每个不可约酉表示 $\pi$，有 $\pi(C^*(G))=\mathcal K(H_\pi)$。任意连通 Lie 群覆盖仍满足这两个结论，包括离散无限核情形。
+Let $G$ be a connected real Lie group whose real Lie algebra is the direct sum of its center and a semisimple ideal. Every nonzero unitary factor representation generates a type I factor, and for every irreducible unitary representation $\pi$ one has $\pi(C^*(G))=\mathcal K(H_\pi)$. Both assertions hold for any connected Lie group covering, including those with infinite discrete kernel.
 \record{U-connectedReductiveCCR}{Harish-Chandra, Banach Space I, sec. 9 pp. 222--224 and sec. 11 p. 230 Thms. 6--7; central-factor and norm-continuity arguments here}{unitary.connectedReductiveCCR}
 \evidence{derived}
-\audit{此处约化性是 Lie 代数条件，并使用群连通性。非连通总群的分支作用须另行处理。紧型有限性施用于扭转后的紧商，不把提升旋转群当作紧群。}
+\audit{Reductivity here is a condition on the Lie algebra, and the proof uses connectedness of the group. For a disconnected total group the component action needs separate treatment. The finite multiplicity argument uses the twisted action on a compact quotient. The lifted rotation group itself can be noncompact.}
 \end{theorem}
 \begin{proofnote}{U-connectedReductiveCCR}{complete}
-由 Lie 代数直和及单连通积分的唯一性，$G$ 的通用覆盖是 $\mathbb R^r\times S$，其中 $S$ 单连通半单。记满覆盖为 $q$。若 $\Pi$ 是因子表示，$\Pi\circ q$ 的中心向量因子位于所生成代数的中心，按标量作用，故限制到 $S$ 得到同一个因子。上条遂给 I 型。若 $\pi$ 不可约，同样由 Schur 引理知限制到 $S$ 不可约，因为 $S$ 的闭不变子空间也对其余标量算子不变。
+By the Lie algebra direct sum and uniqueness of simply connected integration, the universal cover of $G$ is $\mathbb R^r\times S$ with $S$ simply connected and semisimple. Write $q$ for the surjective covering. For a factor representation $\Pi$ the central vector group in $\Pi\circ q$ has image in the center of the generated algebra and acts by scalars. Restriction to $S$ thus gives the same factor, of type I by the preceding result. For irreducible $\pi$ the same scalar assertion follows by Schur's lemma. Restriction to $S$ is irreducible since each closed $S$-invariant subspace is also invariant under the remaining scalar operators.
 
-在 $S$ 中取 Cartan 对合的紧子代数所生成的解析子群 $K_s$，按 Harish-Chandra §9 它可写为其导出紧群与中心向量群 $D$ 的直积，且 $K^*=K_s/(D\cap Z(S))$ 紧。$D\cap Z(S)$ 在此不可约表示上按一个酉字符作用。它是 $D$ 中的离散格子群，选格子的基并为各字符值选一个实相位，在 $D$ 的实张成上线性延拓，故该字符延拓为 $D$ 上的酉字符 $\chi$；使其在导出紧群上为一，便得 $K_s$ 的字符。将原作用除以 $\chi$ 得 $K^*$ 的酉作用 $\pi^*$。每个 $\pi^*$ 等型分量在乘回 $\chi$ 后是原 $K_s$ 的有限维型的等型分量。原文 §11 定理 6 说明每个这样的等型分量维数有限。
+In $S$ take the analytic subgroup generated by the compact subalgebra of a Cartan involution and denote it by $K_s$. By Harish--Chandra, Section 9, it is the direct product of its compact derived group and a central vector group $D$, with $K^*=K_s/(D\cap Z(S))$ compact. The subgroup $D\cap Z(S)$ acts in this irreducible representation by a unitary character. It is a discrete lattice in $D$. Choose a lattice basis and a real phase for each character value on that basis. Linear extension on the real span in $D$ gives an extension of the character to $D$ as a unitary character $\chi$. Taking it trivial on the compact derived group gives a character of $K_s$. Dividing the original action by $\chi$ gives a unitary action of $K^*$, denoted by $\pi^*$. Each $\pi^*$-isotypic component, on twisting back by $\chi$, is the isotypic component of a finite-dimensional type of $K_s$. Theorem 6 in Section 11 of the source gives finite dimension of each such component.
 
-令 $B=\pi(C^*(G))$。对 $T\in B$，$k\mapsto\pi(q(k))T$ 在 $K_s$ 上范数连续：先在 $T=\pi(f)$、$f\in L^1(G)$ 时用 $L^1$ 左移的范数连续性，再按算子范数取极限。除以连续标量 $\chi(k)$ 后，所得连续映射通过紧商 $K^*$，成为 $u\mapsto\pi^*(u)T$。以支撑趋近单位且积分为一的非负紧群测试函数平滑此映射，在范数下逼近 $T$。由 Peter--Weyl 可在 $L^1(K^*)$ 中把每个测试函数逼近为有限矩阵系数和，算子积分的误差至多为该 $L^1$ 误差乘 $\|T\|$。积分每个有限和所得到的算子像只在有限多个 $\pi^*$ 等型分量内，因而有限秩。于是 $B\subseteq\mathcal K(H_\pi)$；由 \ref{U-ccr} 证明中不可约紧算子代数的秩一角论证，取等号。连通覆盖的 Lie 代数相同，可对覆盖群本身重作以上证明。
+Put $B=\pi(C^*(G))$. For $T\in B$ the map $k\mapsto\pi(q(k))T$ is norm continuous on $K_s$. First for $T=\pi(f)$ with $f\in L^1(G)$ use norm continuity of left translation in $L^1$, then take limits in operator norm. Dividing by the continuous scalar $\chi(k)$ gives a continuous map factoring through the compact quotient $K^*$ as $u\mapsto\pi^*(u)T$. Smooth this map by nonnegative test functions on the compact group of integral one with supports shrinking to the identity to approximate $T$ in norm. By Peter--Weyl each test function can be approximated in $L^1(K^*)$ by finite sums of matrix coefficients. The error in the operator integral is at most the $L^1$ error times $\|T\|$. Integrating against each finite sum gives an operator whose range lies in finitely many $\pi^*$-isotypic components, hence an operator of finite rank. Thus $B\subseteq\mathcal K(H_\pi)$, and the rank-one corner argument for irreducible algebras of compact operators in the proof of \ref{U-ccr} gives equality. Connected coverings have the same Lie algebra, so the proof applies to the covering group itself.
 \end{proofnote}
 
-\begin{corollary}[连通约化群的 Mackey 商上重数]\label{U-connectedDualMultiplicity}
+\begin{corollary}[Multiplicity on the Mackey quotient for connected reductive groups]\label{U-connectedDualMultiplicity}
 \uses{U-connectedReductiveCCR,U-postliminalBorel,U-minimalCornerSelector,U-kirillovMeasure}
-对上一条的 $G$，全体不可约酉类的 Mackey 商是标准 Borel 空间，取对偶拓扑的 Borel 结构相同。每个非零可分酉表示的分解可在该商上写成可测不可约代表的重数直积分，测度类与几乎处处的重数唯一。
+For $G$ in the preceding result, the Mackey quotient of all irreducible unitary classes is standard Borel with the same Borel structure as the dual topology. Every nonzero separable unitary representation decomposes over this quotient as a direct integral of measurable irreducible representatives with multiplicities. The measure class is unique, and the multiplicities are unique almost everywhere.
 \record{U-connectedDualMultiplicity}{Harish-Chandra's connected group theorem, kernel coding and Kirillov, App. IV Prop. 7}{unitary.connectedDualMultiplicity}
 \evidence{derived}
-\audit{此推论直接验出目标群 CCR，并独立验出 I 型。本书未由此证明任意 I 型局部紧群皆 postliminal。}
+\audit{This corollary verifies the CCR property directly for the groups in question and checks the type I property independently. The implication from type I to postliminal for arbitrary locally compact groups has not been proved here.}
 \end{corollary}
 \begin{proofnote}{U-connectedDualMultiplicity}{complete}
-对于 $G$ 的每个不可约类，紧算子包含关系已由前定理证明，所以 \ref{U-postliminalBorel} 的层是整个对偶，其最小角构造给出标准 Hilbert 模型中的 Borel 代表。$G$ 的每个因子是 I 型，故可应用 \ref{U-kirillovMeasure}。在两种结构相同的 Borel 基底上，测度与重数无需变换。为把命题中的放大表示场 $T_\omega$ 写到选定代表上，取 \ref{U-minimalCornerSelector} 中随核可测的首个成功测试元 $b_j$。投影 $T_\omega(b_j)$ 在给定放大场中可测，秩为该处的重数。在它的像中投影可数基本截面并作 Gram--Schmidt，得可测正交基 $(v_l)$。设 $p$ 为 $b_j$ 的商像；选定的 GNS 空间是 $(A/I)p$ 的完备化。规定 $\bar a p\otimes e_l\mapsto T_\omega(a)v_l$，最小角等式使此映射保持内积，像稠密，因为这些角向量在不可约表示的所有重数份中循环张成。对稠密可数列 $a$，右侧是可测截面，故此逐纤维酉同构可测，恢复所述直积分。
+The preceding theorem proves the compact operator inclusion for each irreducible class of $G$. Thus the stratum in \ref{U-postliminalBorel} is the full dual and its minimal corner construction supplies Borel representatives in standard Hilbert models. Every factor representation of $G$ is of type I, so \ref{U-kirillovMeasure} applies. Since the two Borel structures on the base agree, the measure and multiplicities carry over unchanged. To express the field of amplifications $T_\omega$ in terms of the selected representatives, use \ref{U-minimalCornerSelector} to choose the first successful test element $b_j$ measurably in the kernel. The projections $T_\omega(b_j)$ are measurable in the given field and their ranks are the corresponding multiplicities. Project countably many fundamental sections into their ranges and apply Gram--Schmidt to obtain measurable orthonormal bases $(v_l)$. Let $p$ be the quotient image of $b_j$. The selected GNS space is the completion of $(A/I)p$. Define the map $\bar a p\otimes e_l\mapsto T_\omega(a)v_l$. The minimal corner identity makes it preserve inner products, and it has dense range because the orbits of these corner vectors span densely across all copies of the irreducible representation. For $a$ in a countable dense set the right side gives measurable sections, so this fiberwise unitary isomorphism is measurable and realizes the claimed direct integral.
 \end{proofnote}
 
 \section{Finite components and compact operators}\label{sec:U-finiteOrbitCommutant}
 
-\begin{lemma}[限制到有限指标正规子群的不可约分量]\label{U-finiteOrbitCommutant}
+\begin{lemma}[Irreducible constituents on restriction to a normal subgroup of finite index]\label{U-finiteOrbitCommutant}
 \uses{U-schur,U-factor}
-设 $L$ 为第二可数局部紧群，$N$ 为开正规子群，$d=[L:N]<\infty$。若 $\pi$ 是 $L$ 的不可约酉表示，则 $\pi|_N$ 为有限个不可约酉表示之有限直和。在合并相同分量以后，各重数的和至多为 $d$。
+Let $L$ be a second countable locally compact group and $N$ an open normal subgroup of index $d=[L:N]<\infty$. If $\pi$ is an irreducible unitary representation of $L$, its restriction $\pi|_N$ is a finite direct sum of irreducible unitary representations. After grouping equivalent constituents the sum of their multiplicities is at most $d$.
 \record{U-finiteOrbitCommutant}{Finite averaging on the commutant; direct argument}{unitary.finiteIndexRestriction}
 \evidence{derived}
-\audit{不预设 $N$ 是 type I。}
+\audit{No type I assumption on $N$ is required.}
 \end{lemma}
 \begin{proofnote}{U-finiteOrbitCommutant}{complete}
-记 $A=\pi(N)'$。由共轭得到 $L/N$ 在 $A$ 上的作用，固定点为 $\pi(L)'=\mathbb CI$。对非零正交投影 $e\in A$，按有限群平均得标量 $\lambda_e I$；由恒等元一项知 $\lambda_e I\ge e/d$，故 $\lambda_e\ge1/d$。互相正交的非零投影至多 $d$ 个。将恒等投影逐次分成极小投影：每分裂一次总数增一，至多分成 $d$ 份。极小投影 $p$ 的角 $pAp$ 只有标量，因为自伴元素的谱投影仍在该角。于是 $pH$ 上的 $N$ 作用不可约；这些子空间给所求分解和重数界。
+Put $A=\pi(N)'$. Conjugation induces an action of $L/N$ on $A$ whose fixed points are $\pi(L)'=\mathbb CI$. Averaging a nonzero orthogonal projection $e\in A$ over this finite group gives a scalar $\lambda_e I$. The identity term gives $\lambda_e I\ge e/d$, so $\lambda_e\ge1/d$. Hence at most $d$ nonzero projections can be mutually orthogonal. Split the identity successively into minimal projections. Each split increases the count by one, and there can be at most $d$ pieces. For a minimal projection $p$ the corner $pAp$ contains only scalars since the spectral projections of its self-adjoint elements still belong to that corner. Thus on $pH$ the action of $N$ is irreducible. These spaces give the decomposition and multiplicity bound.
 \end{proofnote}
 
-\begin{proposition}[开正规有限扩张保 CCR]\label{U-finiteIndexCCR}
+\begin{proposition}[Finite extensions by an open normal subgroup preserve the CCR property]\label{U-finiteIndexCCR}
 \uses{U-finiteOrbitCommutant,U-integrated,U-ccr,U-connectedReductiveCCR}
-在前项设置中，若 $N$ 是 CCR，则 $L$ 也是 CCR。特别是 Lie 代数约化且只有有限分支的实 Lie 群，全部不可约酉表示的积分像为紧算子。
+In the preceding setting, if $N$ is CCR then so is $L$. In particular, for a real Lie group with reductive Lie algebra and finitely many components, every irreducible unitary representation has integrated image all compact operators.
 \record{U-finiteIndexCCR}{Finite-coset integration and connected reductive CCR}{unitary.finiteIndexCCR}
 \evidence{derived}
-\audit{允许分支对单位分支有外作用。}
+\audit{Components may act on the identity component by outer automorphisms.}
 \end{proposition}
 \begin{proofnote}{U-finiteIndexCCR}{complete}
-对不可约 $\pi$，限制到 $N$ 的有限直和分解使每个 $h\in C_c(N)$ 的积分算子紧。把 $f\in C_c(L)$ 按 $N$ 的左陪集分开，左 Haar 换元得 $\pi(f)$ 是有限个 $\pi(g_j)\pi(h_j)$ 之和，每项都紧。稠密性给 $\pi(C^*(L))\subset\mathcal K(H_\pi)$；不可约的紧算子闭星代数是全体紧算子。取 $N=L^0$ 时单位分支的前提见 \ref{U-connectedReductiveCCR}。
+For irreducible $\pi$ the finite direct sum decomposition on restriction to $N$ makes the integrated operator of each $h\in C_c(N)$ compact. Split $f\in C_c(L)$ over the left cosets of $N$. A change of variables in left Haar measure expresses $\pi(f)$ as a finite sum of terms $\pi(g_j)\pi(h_j)$, all compact. Density gives $\pi(C^*(L))\subset\mathcal K(H_\pi)$. A closed star algebra of compact operators acting irreducibly is the algebra of all compact operators. For $N=L^0$ the hypothesis on the identity component follows from \ref{U-connectedReductiveCCR}.
 \end{proofnote}
 
-\begin{corollary}[有限分支基群的全部离散中心覆盖]\label{U-centralCoverCCR}
+\begin{corollary}[Discrete central coverings of groups with finitely many components]\label{U-centralCoverCCR}
 \uses{U-finiteIndexCCR,U-connectedReductiveCCR,G-components,U-ccrDecomposition,U-postliminalBorel}
-令 $p:E\to G$ 为第二可数实 Lie 群的覆盖同态，离散核 $D$ 在 $E$ 中居中。若 $G$ 的 Lie 代数约化、$\pi_0(G)$ 有限，则 $E$ 为 CCR，因而其非零可分酉表示有按标准 Borel 对偶、可测重数及测度类唯一的直积分分解。允许 $D$ 及 $\pi_0(E)$ 同时无限。
+Let $p:E\to G$ be a covering homomorphism of second countable real Lie groups with discrete kernel $D$ central in $E$. If $G$ has reductive Lie algebra and $\pi_0(G)$ is finite, then $E$ is CCR. Thus each nonzero separable unitary representation has a direct integral decomposition over the standard Borel dual with measurable multiplicity, unique up to measure class and almost everywhere equality of multiplicities. Both $D$ and $\pi_0(E)$ may be infinite.
 \record{U-centralCoverCCR}{Reduction to the identity component with scalar deck action; finite index and CCR decomposition}{unitary.allDiscreteCentralCoversCCR}
 \evidence{derived}
-\audit{紧型有限性只在单位分支上使用。对偶分解容许不同中心字符；单个不可约上才固定一个核字符。}
+\audit{Finite compact-type multiplicities are used only on the identity component. The decomposition on the dual allows different central characters. A single irreducible representation fixes one kernel character.}
 \end{corollary}
 \begin{proofnote}{U-centralCoverCCR}{complete}
-置 $N=p^{-1}(G^0)=E^0D$，由路径提升得等号，并有 $[E:N]=|\pi_0(G)|$。在 $N$ 的不可约酉表示 $\sigma$ 中，$D$ 按标量作用。故 $\sigma(E^0)'=\sigma(N)'=\mathbb C$，单位分支的限制不可约，由连通结果其积分像为紧算子。每个 $N$ 上紧支撑函数仅遇有限个开闭的 $E^0$ 陪集，因为其支撑到离散群 $N/E^0$ 的像紧。逐陪集积分，得到 $\sigma$ 的像由紧算子组成，闭包如前为全体紧算子。有限指标引理给 $E$ 的 CCR 性。最后按 \ref{U-ccrDecomposition} 的分解和 \ref{U-postliminalBorel} 的标准可测代表，即得结论。
+Put $N=p^{-1}(G^0)=E^0D$, where the second equality follows by path lifting. Then $[E:N]=|\pi_0(G)|$. In an irreducible unitary representation of $N$, say $\sigma$, the subgroup $D$ acts by scalars. Hence $\sigma(E^0)'=\sigma(N)'=\mathbb C$. The restriction to the identity component is irreducible and has integrated image the compact operators by the connected case. The support of a compactly supported function on $N$ meets only finitely many open and closed cosets of $E^0$, since the image of its support in the discrete group $N/E^0$ is compact. Integration coset by coset shows that the integrated image for $\sigma$ consists of compact operators and its closure as before is all compact operators. The finite-index lemma gives CCR for $E$. Finally use the decomposition of \ref{U-ccrDecomposition} and the standard measurable representatives of \ref{U-postliminalBorel}.
 \end{proofnote}
 
-\begin{example}[无限分支时约化 Lie 代数不足以给 I 型]\label{U-infiniteComponentFactor}
+\begin{example}[Reductivity of the Lie algebra need not imply type I for infinitely many components]\label{U-infiniteComponentFactor}
 \uses{U-factor,U-centralCoverCCR}
-取可数离散群 $\Gamma=F(a,b)$ 的离散 Lie 群结构。其 Lie 代数为零，左正则表示却生成一个无限维有限因子，故 $\Gamma$ 不为 I 型。
+Give the countable discrete group $\Gamma=F(a,b)$ its discrete Lie group structure. Its Lie algebra is zero, yet the left regular representation generates an infinite-dimensional finite factor. Hence $\Gamma$ is not of type I.
 \record{U-infiniteComponentFactor}{Direct regular representation and conjugacy calculation}{unitary.discreteComponentCounterexample}
 \evidence{derived}
-\audit{这里无限的是基群分支群。前条允许有限分支基群的中心覆盖总群有无限分支；其中额外离散方向来自中心核。}
+\audit{Here the base group has infinitely many components. The preceding result allows infinitely many components in a central covering of a base with finitely many components, where the additional discrete directions come from the central kernel.}
 \end{example}
 \begin{proofnote}{U-infiniteComponentFactor}{complete}
-每个非平凡约化字有无限个共轭元：单个生成元 $a$ 的非零幂在自由群中的中心化子是 $\langle a\rangle$（直接约化字的首尾），$b$ 也同样。给定非平凡字，选一个生成元使该字不在其循环子群中，则被此生成元的各正整数次幂共轭互不相同。设 $M=\lambda(\Gamma)''$。中心算子 $T$ 与左、右平移均交换，所以 $T\delta_e$ 的系数在共轭类上恒定。平方可和性迫使非单位共轭类上的系数全为零。右平移生成所有基向量，故 $T$ 为标量。向量态 $\tau(T)=\langle T\delta_e,\delta_e\rangle$ 为忠实正规迹：在群代数中乘积的单位系数不随两因子交换而变，用有界强星逼近推广；若 $\tau(T^*T)=0$，则 $T$ 杀掉被右平移的全部基向量。算子 $\lambda(g)$ 线性无关，故 $M$ 无限维。若 $M=B(H_0)$，有限维 $H_0$ 与无限维矛盾；无限维 $H_0$ 中可取任意多个等价正交的秩一投影，忠实有限迹在这些投影上应有同一个正值，亦矛盾。故此因子非 I 型。
+Every nontrivial reduced word has infinitely many conjugates. The centralizer of a nonzero power of the generator $a$ in the free group is $\langle a\rangle$, by cancellation at the two ends of a reduced word. The same holds for $b$. Given a nontrivial word, choose a generator whose cyclic subgroup does not contain that word. Conjugating by distinct positive powers of this generator gives distinct conjugates. Put $M=\lambda(\Gamma)''$. A central operator $T$ commutes with both left and right translations, so the coefficients of $T\delta_e$ are constant on conjugacy classes. Square summability makes every coefficient away from the identity zero. Right translations generate all basis vectors, so $T$ is scalar. The vector state $\tau(T)=\langle T\delta_e,\delta_e\rangle$ is a faithful normal trace. On the group algebra the identity coefficient of a product is unchanged by interchanging the factors. Bounded strong-star approximation extends this equality. If $\tau(T^*T)=0$, then $T$ kills every basis vector obtained by right translation. The operators $\lambda(g)$ are linearly independent, so $M$ is infinite-dimensional. If $M=B(H_0)$, finite dimension of $H_0$ would contradict this. In an infinite-dimensional $H_0$ one can find arbitrarily many mutually orthogonal equivalent rank-one projections. A faithful finite trace would take the same positive value on all of them, again a contradiction. Thus this factor is not of type I.
 \end{proofnote}
 
 \section{Temperedness and central descent}\label{sec:U-temperedDescent}

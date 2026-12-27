@@ -1,23 +1,23 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{hyperref}
-\newtheorem{theorem}{定理}[chapter]
-\newtheorem{lemma}[theorem]{引理}
-\newtheorem{proposition}[theorem]{命题}
-\newtheorem{corollary}[theorem]{推论}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{definition}
-\newtheorem{example}[theorem]{例}
-\newtheorem{remark}[theorem]{注记}
-\newtheorem{definition}[theorem]{定义}
-\newtheorem{problem}[theorem]{比较问题}
-\newcommand{\prooflink}[1]{\ifcsname r@proof:#1\endcsname\quad\hyperref[proof:#1]{论证}\fi}
-\newcommand{\record}[3]{\par\smallskip\noindent{\small 编号 \texttt{#1}\quad 来源 \textnormal{\detokenize{#2}}\quad 拟用名 \texttt{\detokenize{#3}}\prooflink{#1}}}
-\newcommand{\audit}[1]{\par\noindent{\small 适用边界与待核项：#1}}
-\newcommand{\evidence}[1]{\par\noindent{\small 证据标记：\texttt{#1}}}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}[theorem]{Comparison problem}
+\newcommand{\prooflink}[1]{\ifcsname r@proof:#1\endcsname\quad\hyperref[proof:#1]{Proof}\fi}
+\newcommand{\record}[3]{\par\smallskip\noindent{\small Tag \texttt{#1}\quad Source \textnormal{\detokenize{#2}}\quad Proposed name \texttt{\detokenize{#3}}\prooflink{#1}}}
+\newcommand{\audit}[1]{\par\noindent{\small Scope and open checks\enspace #1}}
+\newcommand{\evidence}[1]{\par\noindent{\small Evidence\enspace \texttt{#1}}}
 \newenvironment{proofnote}[2]
-  {\par\medskip\phantomsection\label{proof:#1}\noindent\textbf{\hyperref[#1]{\texttt{#1}} 的论证}\quad\texttt{#2}\par\nobreak}
+  {\par\medskip\phantomsection\label{proof:#1}\noindent\textbf{Proof of \hyperref[#1]{\texttt{#1}}}\quad\texttt{#2}\par\nobreak}
   {\par\smallskip}
-\title{实约化群的结构、特征标与表示}
-\author{项目 Blueprint}
+\title{Structure, Characters and Representations of Real Reductive Groups}
+\author{Real Reductive Groups Project}
 \date{}
 % Inline paired text. Print English unless the Chinese edition is requested.
 \newcommand{\bilingual}[2]{\ifdefined\ChineseEdition #2\else #1\fi}

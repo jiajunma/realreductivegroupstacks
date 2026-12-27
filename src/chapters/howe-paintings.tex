@@ -1,0 +1,473 @@
+\chapter{Painted bipartitions and the inverse to descent}
+
+We need a parameter that determines, at every lift, the real
+form of the smaller group and the character twists. A second
+requirement is to recover the parameter from the actual
+representation. A classical partition alone does neither job.
+We give the painted data of the construction paper with one-based
+indices. The choices of primitive pairs here label a fixed pair
+of shapes. In the counting paper the same choices can change the
+shapes. These are different models for a parameter set.
+
+\section{From rows to shapes}\label{sec:Tpt-shape}
+
+\begin{definition}[Special shapes and the choice of pairs]\label{Tpt-shape}
+\uses{Tic-neutral,Tdes-signature}
+Write $X=(r_1,r_2,\ldots)$ for a good-parity dual partition,
+extended by zeros. Form pairs $(i,i+1)$ starting at odd $i$
+for $C,\widetilde C,C^*$ and at even $i$ for $B,D,D^*$.
+A pair is vacant if both lengths are zero, balanced if they
+are equal and positive, tailed if their difference is odd,
+and primitive if their difference is positive and even. A
+tailed pair thus ends with zero. Write $\operatorname{PP}_\star(X)$
+for the primitive pairs. Call $X$ quasi-distinguished if it
+has no balanced pair.
+
+Write $P_j,Q_j$ for the column heights of the left and right
+shapes. Set $h_+(r)=\lceil r/2\rceil$ and
+$h_-(r)=\lfloor r/2\rfloor$. For $j\ge1$ use the following
+table.
+\[
+\begin{array}{c|c|c|c}
+ \star &\text{unpaired column}&\text{two indices}&\text{heights}\\ \hline
+ B & Q_1=r_1/2 &(P_j,Q_{j+1}) &(r_{2j}/2,r_{2j+1}/2)\\
+ \widetilde C & - &(P_j,Q_j)&(r_{2j-1}/2,r_{2j}/2)\\
+ C,C^* & - &(Q_j,P_j)&(h_-(r_{2j-1}),h_+(r_{2j}))\\
+ D,D^* & P_1=h_+(r_1)&(Q_j,P_{j+1})&
+                           (h_-(r_{2j}),h_+(r_{2j+1}))
+\end{array}
+\]
+An extended parameter has a subset $\wp\subseteq
+\operatorname{PP}_\star(X)$, required to be empty for $C^*,D^*$.
+We keep the shapes above for every choice. Put
+$\epsilon_\wp=\mathbf 1_{(1,2)\in\wp}$.
+\record{Tpt-shape}{BMSZ, JAMS, Definition 3.5, (3.7)--(3.8), Definition 4.8. Adapted from unipotentrepn, pbp, Dual partitions and shape derivation}{howePaintings.shape}
+\evidence{source}
+\audit{Conventions include a primitive pair ending in zero when its first row is positive and even. The beginning of the pairing depends on the group label.}
+\end{definition}
+
+\begin{definition}[The painting, signature and outer bit]\label{Tpt-paint}
+\uses{Tpt-shape,Tdes-signature}
+Let $P,Q$ denote the paintings on the two shapes. Cells
+$(i,j)$ have row $i$ counted from the top and column $j$
+from the left, both starting at one. The order
+$\bullet<s<r<c<d$ is weakly increasing down columns and along
+rows. In a row, $s$ and $r$ each occur at most once. In a
+column, $c$ and $d$ each occur at most once. The sets of actual
+dot cells of $P,Q$ coincide. Use the following permissions,
+where $\gamma=B^+$ or $B^-$ refines the label $B$ and
+$\gamma=\star$ otherwise.
+\[
+\begin{array}{c|cc}
+\gamma &P&Q\\ \hline
+ B^\pm&\bullet,c&\bullet,s,r,d\\
+ C&\bullet,r,c,d&\bullet,s\\
+ D&\bullet,s,r,c,d&\bullet\\
+ \widetilde C&\bullet,s,c&\bullet,r,d\\
+ C^*&\bullet&\bullet,s,r\\
+ D^*&\bullet,s&\bullet,r
+\end{array}
+\]
+For $\tau=(P,Q,\gamma)$ let $|\tau|=\sum_j(P_j+Q_j)$.
+For $B,D,C^*$ sum the contributions of all cells
+\[
+ w(\bullet)=w(c)=w(d)=(1,1),\qquad
+ w(r)=(2,0),\qquad w(s)=(0,2)
+\]
+and add $v(B^+)=(1,0)$ or $v(B^-)=(0,1)$ for the $B$ label.
+For $C,\widetilde C,D^*$ use $(|\tau|,|\tau|)$ instead.
+Write $(p_\tau,q_\tau)$ for this signature,
+$s_\tau=(\star,p_\tau,q_\tau)$ and $\dim\tau=p_\tau+q_\tau$.
+Put $\epsilon_\tau=0$ if a $d$ occurs in the first column
+of either side, and $\epsilon_\tau=1$ otherwise. We use
+$\widehat\tau=(\tau,\wp)$ for an extended painting, and
+$\operatorname{PBP}^{\rm ext}_s(X)$ for their set at fixed $s$.
+\record{Tpt-paint}{BMSZ, JAMS, Definitions 3.1 and 3.3, (3.1)--(3.6) and (4.21). unipotentrepn, pbp and quaternionic}{howePaintings.paint}
+\evidence{source}
+\audit{The letters $r,s$ are colors. In coordinates $P(i,j)$ no value outside the actual shape is used unless explicitly declared. The bit for the outer twist is the complement of the first-column $d$ count.}
+\end{definition}
+
+\begin{lemma}[Size and the quaternionic restriction]\label{Tpt-size}
+\uses{Tpt-shape,Tpt-paint,Tic-neutral,Tdes-signature}
+The shapes have nonincreasing nonnegative column lengths.
+Every painting gives a valid signature with $\dim\tau=N$ of
+\ref{Tic-neutral}. In types $C^*,D^*$ existence implies that
+$X$ is quasi-distinguished.
+\record{Tpt-size}{BMSZ (3.5), Lemma 4.9. Column and parity calculation}{howePaintings.size}
+\evidence{derived}
+\audit{For $C^*$ the two signature entries count complex dimensions of quaternionic spaces, hence must be even separately.}
+\end{lemma}
+\begin{proofnote}{Tpt-size}{complete}
+Monotonicity follows from monotonicity of the two half functions.
+The even-row types use half the size of $X$ in boxes. For
+$D,D^*$ there are evenly many odd rows, and the extra halves
+from the odd positions cancel the missing halves at the even
+positions. For $C,C^*$ there are oddly many odd rows, leaving
+one missing half. Thus $2|\tau|+\mathbf 1_{\star=B}=N$.
+The two entries in $C^*$ are even since dots are matched,
+there are no $c,d$, and $r,s$ contribute even entries.
+
+In $C^*$ all left cells are dots, so $P_j\le Q_j$. A balanced
+pair would give $P_j=Q_j+1$. In $D^*$ every right column has
+only dots followed by $r$'s. A left cell in column $j+1$ is
+a dot or $s$, so there is a dot to its left by monotonicity
+and row uniqueness. Consequently $P_{j+1}\le Q_j$, again
+ruling out a balanced pair.
+\end{proofnote}
+
+\begin{definition}[Column form of the dual orbit]\label{Tpt-bv}
+\uses{Tpt-shape,Tic-orbit}
+In the good-parity case the columns $c_i$ of
+$O=d^\star_{\rm BV}(X)$ are read from the same pairs.
+Use
+\[
+(c_i,c_{i+1})=
+\begin{cases}
+ (r_i,r_{i+1}),&\text{vacant or balanced},\\
+ (r_i-1,0),&\text{tailed},\\
+ (r_i-1,r_{i+1}+1),&\text{primitive}.
+\end{cases}
+\]
+For the unpaired first column take $c_1=r_1+1$ for $B$ and
+nonempty $D,D^*$, and $c_1=0$ for empty $D,D^*$.
+\record{Tpt-bv}{BMSZ, JAMS, Definition 4.5 and Lemma 4.6, p.28. Barbasch--Vogan and metaplectic duality as in Tic-orbit}{howePaintings.dualOrbit}
+\evidence{source}
+\audit{Only a tailed pair drops one box in its two columns together. The unpaired first column in type $B$ is one even when the dual partition is empty.}
+\end{definition}
+
+\begin{lemma}[The descent is good at every positive depth]\label{Tpt-good}
+\uses{Tpt-bv,Tpt-size,Tdes-good,Tdes-realize,Tic-neutral}
+For $X\ne\varnothing$ put $X'=(r_2,r_3,\ldots)$ on the
+partner tower $s'$ of the prescribed size. Suppose there is
+a painting. Then
+\[
+             \nabla^s_{s'} d^\star_{\rm BV}(X)
+                            =d^{\star'}_{\rm BV}(X')
+\]
+and this is a good descent. The defect is one for a balanced
+initial pair in $C,\widetilde C$ and zero otherwise.
+\record{Tpt-good}{BMSZ, JAMS, Lemmas 4.7 and 10.10. Direct check of every row of Definition 10.1}{howePaintings.good}
+\evidence{derived}
+\audit{The assertion concerns the full complex moment. Existence for a fixed real form requires the separate signed calculation below.}
+\end{lemma}
+\begin{proofnote}{Tpt-good}{complete}
+The pairing shifts by one position after the deletion.
+For $B,D,D^*$ one has $N-N'=r_1+1=c_1$ and the remaining
+columns are precisely those for $X'$. Also $c_2\le r_2<c_1$.
+For $C,\widetilde C,C^*$ one has $N-N'=r_1-1$.
+If $r_1>r_2$, the first column equals this difference.
+The second is $r_2+1$ for a primitive pair, including a
+zero second row in $\widetilde C$, and zero for a tailed
+pair. It is the unpaired column prescribed on the source.
+When $r_1=r_2>0$ the first two columns are equal to $r_1$.
+There is one unit of defect, so the first source column
+becomes $r_2+1$. The balanced case cannot occur in $C^*$
+by \ref{Tpt-size}. All remaining columns agree. The dimensions
+and the inequalities are exactly those of \ref{Tdes-good},
+and \ref{Tdes-realize} supplies the moment assertion.
+\end{proofnote}
+
+\section{The forward map and the two color tests}\label{sec:Tpt-naive}
+
+\begin{lemma}[Redistributing dots and the letter s]\label{Tpt-naive}
+\uses{Tpt-shape,Tpt-paint,Tpt-size,Tdes-signature}
+Let $U$ be the side allowing $s$, and $V$ the other side.
+Delete the first column of $U$, move its later columns one
+step to the left, and turn all its surviving $s$ into dots.
+On $V$ keep the dots opposite these new dot cells and change
+the remaining dots to $s$. Preserve all $r,c,d$ in the
+retained cells. The unique painting with the prescribed higher
+letters is obtained this way. Its label is $\star'$ except
+that $\widetilde C$ goes to $B^-$ if a $c$ is deleted and to
+$B^+$ otherwise. The new shapes are those of $X'$. For the
+auxiliary operation on an empty $D,D^*$ use $X'=(1)$.
+\record{Tpt-naive}{BMSZ, JAMS, (3.10)--(3.11) and Lemma 3.7. unipotentrepn, descent, lem:redistribute and thm:naive_unique, quaternionic, lem:qnaive_unique}{howePaintings.naive}
+\evidence{derived}
+\audit{We delete on the right for $B,C,C^*$ and on the left for $D,\widetilde C,D^*$. Descent at an empty input is auxiliary to the tail calculation. Representation recursion stops there.}
+\end{lemma}
+\begin{proofnote}{Tpt-naive}{complete}
+Deletion gives the stated shapes by the table in \ref{Tpt-shape}.
+In any row with $h$ dots on each side the segment of dots
+and $s$ on $U$ has length $h$ or $h+1$. After deletion its
+length is $h$ or $\max(h-1,0)$. This gives the same dots on
+both sides and at most one new $s$ on $V$. The new dot layer
+is a lower set since the old two lowest layers on $U$ formed
+one. The remaining layer boundaries either stay fixed or
+shift rigidly with the columns. The higher letters keep their
+uniqueness and precisely the permissions of the next label.
+Conversely the new side forbidding $s$ has all its lowest
+cells prescribed as dots. Dot matching then fixes every cell
+on the other side. The assertion follows also for empty sides.
+\end{proofnote}
+
+\begin{definition}[Corrected descent and the selected subset]\label{Tpt-correct}
+\uses{Tpt-naive,Tpt-shape,Tpt-paint}
+Start with \ref{Tpt-naive} and put $a=P_1$, $b=Q_1$, $m=P_2$
+on the original shapes. Change only the following cells of the
+new left painting when the corresponding test holds on the
+original painting.
+\begin{itemize}
+\item For $B^+$ with $a>0$ and $Q(a,1)\in\{r,d\}$, put
+$s$ at $(a,1)$.
+\item For $D$ with $m=b+1$, $P(m,2)=c$ and
+$P(i,1)\in\{r,d\}$ for \emph{every} $m\le i\le a$, put
+$r$ at $(m,1)$.
+\end{itemize}
+Write $\tau'=\nabla\tau$ and
+\[
+ \wp'=\{(i-1,i):(i,i+1)\in\wp,\ i\ge2\},\qquad
+ \nabla\widehat\tau=(\tau',\wp').
+\]
+\record{Tpt-correct}{BMSZ, JAMS, Lemmas 3.10, 3.12 and Definition 3.14, (3.15). Interval condition from Counting, Section 10.4(a) and unipotentrepn, papers/BMSZ_correction.tex}{howePaintings.correct}
+\evidence{derived}
+\audit{The printed last-cell test of Lemma 3.12 does not enforce the whole interval. The interval is needed for the inverse and the tail. The cell to be recolored is unchanged.}
+\end{definition}
+
+\begin{proposition}[Well-definedness of the corrected map]\label{Tpt-exists}
+\uses{Tpt-correct,Tpt-naive,Tpt-shape}
+The output is an extended painting of the prescribed new
+shapes. The original subset is recovered from $\wp'$ and
+$\epsilon_\wp$.
+\record{Tpt-exists}{unipotentrepn, descent, lem:d_interval and thm:descent_colors. Proof of BMSZ, Lemmas 3.10 and 3.12 with the interval test}{howePaintings.exists}
+\evidence{derived}
+\audit{Well-definedness alone would not detect the endpoint collision.}
+\end{proposition}
+\begin{proofnote}{Tpt-exists}{complete}
+In $B^+$ the opposite $r$ or $d$ excludes a dot, forcing
+$P(a,1)=c$. Hence there is no dot farther right in its row
+to create an $s$. The new cell is bottommost, no $c$ repeats
+above it, and $s$ is the highest allowed letter below $c$ in
+the new left alphabet. In $D$ the height test is equivalent
+to $r_2=r_3>0$ by the table. The first column at row $m$
+must have $r$ since it cannot exceed its neighbor $c$.
+Thus another $r$ is impossible to the right. The bottom
+$c$ in the new first column can be lowered to $r$, since
+there is no $c$ above it and the new left alphabet forbids
+$s$. Both changes preserve dot matching, order and all row
+and column bounds. Finally deletion of the first dual row
+shifts each retained primitive pair down in index by one and
+loses only the possible pair $(1,2)$.
+\end{proofnote}
+
+\begin{example}[An endpoint collision in dimension eight]\label{Tpt-collision}
+\uses{Tpt-correct,Tpt-paint,Tpt-shape}
+For $D$ and $X=(5,1,1,1)$ take the two left paintings with
+columns $(rcd,c)$ and $(srd,r)$ read downwards, with empty
+right diagrams and $\wp=\varnothing$. The printed endpoint
+test identifies their descents despite equal signatures and
+equal bits. The interval test separates them.
+\record{Tpt-collision}{unipotentrepn, tail, prop:d_endpoint, recovery, lem:endpoint_companion. Test against BMSZ, JAMS, pp.19--20 and 76}{howePaintings.collision}
+\evidence{derived}
+\audit{The failure is in the use of the color change for parameter recovery. Even the first painting has a legal target under the endpoint test.}
+\end{example}
+\begin{proofnote}{Tpt-collision}{complete}
+The heights are $a=3,b=0,m=1$. The two signatures are
+$(2,0)+2(1,1)+(1,1)=(5,3)$ and
+$(0,2)+2(2,0)+(1,1)=(5,3)$. Both first columns end in $d$.
+The uncorrected outputs are respectively the single cells
+$c,r$. Testing only $P(1,1)=r$ and $P(3,1)\in\{r,d\}$
+with $P(1,2)=c$ changes the first output to $r$. In the
+interval test the intermediate $P(2,1)=c$ blocks this change.
+The corresponding replacement of the initial $r$ by $c$ in
+the deleted column under the endpoint rule would even give
+the illegal column $ccd$.
+\end{proofnote}
+
+\begin{lemma}[All shapes with a spurious endpoint change]\label{Tpt-obstruction}
+\uses{Tpt-collision,Tpt-correct,Tpt-shape,Tpt-paint,Tpt-naive}
+In type $D$ the endpoint test acts outside the interval rule on
+some painting of $X$ exactly when
+\[
+            r_2=r_3>0,\qquad r_1\ge r_2+4 .
+\]
+Such a painting always has a companion of the same signature
+and bit with the same printed descent but different corrected
+descent.
+\record{Tpt-obstruction}{unipotentrepn, recovery, companion and shape criteria. unipotentrepn, papers/BMSZ_combinatorial_corrections.md, Section 2}{howePaintings.obstruction}
+\evidence{derived}
+\audit{These are the fixed special shapes of the construction. For a selected shape in Counting the column cut is a separate issue.}
+\end{lemma}
+\begin{proofnote}{Tpt-obstruction}{complete}
+A spurious change requires $m=b+1$ and a first-column segment
+beginning with $r$, containing $c$, and ending with $d$.
+Thus $a\ge m+2$, giving the two displayed tests. Conversely
+take all $Q$ dots, put matching dots on $P$, and examine the
+left cells left over. In column $j\ge2$ these start below
+$Q_j$ and end at $P_j$. Their predecessor column has dots
+through at least row $P_j-1$ since $P_j\le Q_{j-1}+1$.
+Fill each such interval with $r$ except that at its last
+row use $c$ if this is row $Q_{j-1}+1$. In column one fill
+the excess with $r$ except for the last two letters $c,d$.
+The second column ends in $c$ at $m$. At any fixed row its
+non-dot part in $P$ consists of an initial $r$ or $c,d$
+in a single cell, followed only by $c$'s. Indeed a cell
+to the right of a non-dot must be at its own column end
+$Q_{j-1}+1$. No cell lies to the right of the exceptional
+first-column $c,d$ below row $m$. This verifies all conditions
+and gives the spurious change.
+
+For any such painting let $k$ be the row of the first-column
+$c$. Replace the cells at $(m,1),(m,2),(k,1)$ from
+$(r,c,c)$ to $(s,r,r)$. All earlier first-column cells are
+dots. The second column has lost its only $c$, all its
+predecessors are at most $r$, and the unique $r$ of row
+$m$ moves to the right. Row $k$ has length one. This is
+therefore a valid painting. Both triples contribute $(4,2)$,
+the $d$ remains, and the second painting needs no exceptional
+change. The retained columns have identical dot-and-$s$
+positions. Their sole disagreement in the higher letters is
+exactly erased by the printed change on the first painting.
+The corrected outputs retain it.
+\end{proofnote}
+
+\section{Tails and reconstruction}\label{sec:Tpt-tail}
+
+\begin{definition}[The orthogonal tail]\label{Tpt-tail}
+\uses{Tpt-correct,Tpt-paint,Tpt-shape}
+Take type $B$ or nonempty type $D$. Continue using
+$a=P_1$, $b=Q_1$, $m=P_2$. The tail $U_t$ is the following
+multiset sorted in layer order.
+\begin{itemize}
+\item In $D$ take $P(i,1)$ for $b<i\le a$. If the color
+change of \ref{Tpt-correct} occurs, replace its first $r$ by $c$.
+\item In $B$ take $Q(i,1)$ for $a<i\le b$ and one extra
+letter $e$. Put $y=Q(a,1)$ for $a>0$ and take a virtual dot
+for $a=0$. If $y=r,d$, take $e=y$. For a dot or $s$ take
+$e=c$ at $B^+$ and $e=s$ at $B^-$.
+\end{itemize}
+Let $x_\tau$ be its last letter and
+$t=(p_t,q_t)=\sum_{z\in U_t}w(z)$.
+\record{Tpt-tail}{BMSZ, JAMS, Section 11.2, (11.4)--(11.6). unipotentrepn, tail, def:paperTail with the interval test}{howePaintings.tail}
+\evidence{derived}
+\audit{The type $B$ virtual dot also covers the two empty paintings. The letter $e$ is included before sorting.}
+\end{definition}
+
+\begin{lemma}[The tail tests and inverse counts]\label{Tpt-tailCounts}
+\uses{Tpt-tail,Tpt-paint,Tpt-correct}
+The tail is a legal single left column for a $D$ painting with
+empty right side. Its height is
+$k=(r_1-r_2)/2+1$. It is determined by $t$ and $\epsilon_\tau$.
+Moreover
+\[
+ \epsilon_\tau=0\iff x_\tau=d,\qquad
+ p_t=0\iff x_\tau=s,\qquad
+ q_t=0\iff U_t\text{ consists entirely of }r.
+\]
+\record{Tpt-tailCounts}{unipotentrepn, tail, lem:tailSignFull and algorithm_tail, lem:algorithm_tail. BMSZ, JAMS, Lemma 11.3}{howePaintings.tailCounts}
+\evidence{derived}
+\audit{The single bottom letter $r$ does not imply $q_t=0$. For $X=(3,1)$ in type $D$ the column $sr$ has signature $(2,2)$.}
+\end{lemma}
+\begin{proofnote}{Tpt-tailCounts}{complete}
+In nonempty $D$ the number of odd rows is even. Hence
+$r_2>0$ and $k=a-b$; in $B$ one has $k=b-a+1$.
+No excess cell can be a dot. In $D$ the added $c$ is
+inserted only when there was none in that interval. In $B$
+only the extra letter can be $c$. A $d$ in either type is
+unique and occurs exactly when the original first column
+has a $d$. Indeed in $B$ the first $a-1$ cells on the right
+are dots when $a>0$, since all but possibly the last cell on
+the left are dots. A boundary $d$ is carried into the tail
+as $e$. Thus $n_d=1-\epsilon_\tau$ for the numbers of
+occurrences $n_z$ of the letters. The equations
+\[
+         p_t=2n_r+n_c+n_d,\qquad q_t=2n_s+n_c+n_d
+\]
+determine $n_c\in\{0,1\}$ by parity and then $n_r,n_s$.
+They also prove both coordinate tests since $k>0$.
+\end{proofnote}
+
+\begin{lemma}[The signature after two steps]\label{Tpt-tailSum}
+\uses{Tpt-tail,Tpt-naive,Tpt-exists,Tpt-size,Tpt-tailCounts}
+Let $\tau\to\upsilon\to\rho$ be two successive painting
+descents starting as in \ref{Tpt-tail}, including the
+auxiliary empty descents. Write $(p,q)$ for the signature of
+$\tau$, $(n,n)$ for that of $\upsilon$ and $(u,v)$ for that
+of $\rho$. Then
+\[
+ (p,q)=(u,v)+(r_2-1,r_2-1)+t,\qquad
+ 2n=u+v+r_2-1,\qquad
+ t=(p-2n+v,q-2n+u).
+\]
+\record{Tpt-tailSum}{unipotentrepn, algorithm_tail, thm:algorithm_double_D and thm:algorithm_double_B. BMSZ, JAMS, (11.7) and (11.9)}{howePaintings.tailSum}
+\evidence{derived}
+\audit{The diagonal contribution is $-1$ in both slots when $r_2=0$ in type $B$. This is the contribution of the virtual boundary convention.}
+\end{lemma}
+\begin{proofnote}{Tpt-tailSum}{complete}
+Both first columns disappear. The surviving letters $r,c,d$
+are unaltered except for the stated correction in $D$.
+In $D$ the right diagram again consists of dots, which
+fixes the dots on the left and then the remaining $s$.
+Thus a correction changes the surviving $c$ to $r$ and
+the original excess $r$ to $c$ in the tail, with opposite
+weight changes. The first $b$ matched dots on both sides
+give $(2b,2b)$ with $2b=r_2-1$.
+
+In $B$ the left diagram after two steps can contain only
+dots and $c$'s, hence the retained $c$'s fix the dots on
+both sides, and the retained $r,d$ fix all remaining letters.
+The first correction was on a column that is then deleted.
+For $a>0$ the first left column contributes $(a,a)$ and the
+first $a-1$ right dots contribute $(a-1,a-1)$. If the boundary
+$y$ is a dot or $s$, the new label of $\rho$ is respectively
+$B^+$ or $B^-$, as the surviving first left column of
+$\upsilon$ has no $c$ or has one. For $y=r,d$ the new label
+equals the original by the $B^+$ correction. In every case
+\[
+                  w(y)+v(\gamma_\tau)=w(e)+v(\gamma_\rho),
+\]
+where here $v(\gamma)$ denotes the label contribution.
+For $a=0$ the same identity uses the virtual dot, so subtract
+$(1,1)$. In either case the diagonal term is $2a-1=r_2-1$.
+Finally the dimension formula for $\upsilon,\rho$ gives
+$2n=u+v+r_2-1$ including the empty $\widetilde C$ descent
+to $B^+$. Elimination gives the last formula.
+\end{proofnote}
+
+\begin{proposition}[Recovery of an orthogonal painting]\label{Tpt-inverse}
+\uses{Tpt-tailCounts,Tpt-tailSum,Tpt-correct,Tpt-exists,Tpt-naive,Tpt-obstruction}
+For fixed $X$ in $B,D$ any of
+\[
+ (\nabla^2\tau,U_t),\qquad
+ (\nabla^2\tau,p_\tau,q_\tau,\epsilon_\tau),\qquad
+ (\nabla\tau,p_\tau,q_\tau,\epsilon_\tau)
+\]
+determines the painting, including the $B$ label. Use the
+empty tail at empty $D$. For the printed endpoint rule the
+last map has fibres of size at most two, with a double fibre
+for some signature and bit exactly under the row condition of
+\ref{Tpt-obstruction}.
+\record{Tpt-inverse}{BMSZ, JAMS, Propositions 3.15(b) and 11.4, corrected. unipotentrepn, recovery, lem:undo_D, lem:undo_B, thm:bd_inverse and thm:endpoint_rows}{howePaintings.inverse}
+\evidence{derived}
+\audit{Recovery here is of the ordinary painting. To recover a selected pair one also records the bit lost by the first-row deletion.}
+\end{proposition}
+\begin{proofnote}{Tpt-inverse}{complete}
+The empty $D$ case is unique. In nonempty $D$ a correction
+occurred exactly if $m=b+1$, $P_\rho(m,1)=r$ and the tail
+contains no $s$. Necessity follows from the interval test.
+Without a correction such an $r$ came from the second column.
+Its left neighbor cannot be a dot below the right shape, and
+cannot be a second $r$. The only possibility is $s$, which
+would be in the tail. If changed, restore the second-column
+$c$ and replace the added tail $c$ by $r$. The remaining
+column below $b$ dots is the sorted raw tail.
+
+For $B$ the extra letter is $c$ if that occurs, otherwise
+it is the least tail letter by monotonicity. For $e=c,s$
+recover the original label $B^+,B^-$ respectively, and use
+$\gamma_\rho$ to distinguish a boundary dot from $s$.
+For $e=r,d$ use $y=e$ and keep $\gamma_\rho$. If $a=0$
+use the virtual dot. Removing $e$ gives the right excess,
+and the first left column is determined by matching dots
+and the only remaining possibility $c$. The retained columns
+in both types are those accounted for in \ref{Tpt-tailSum}.
+
+This proves the first assertion. For the second use
+\ref{Tpt-tailSum} to compute $t$ and \ref{Tpt-tailCounts}
+to recover the tail. The third follows by applying one more
+descent. Finally, a printed first descent can lift to at most
+two corrected ones, since it is either unchanged or has
+one specified $r$ restored to $c$. Each has at most one
+preimage for fixed signature and bit. The companion
+construction of \ref{Tpt-obstruction} is necessary and
+sufficient for a collision.
+\end{proofnote}

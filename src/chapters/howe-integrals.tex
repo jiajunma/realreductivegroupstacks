@@ -1,0 +1,1984 @@
+\chapter{Matrix coefficient integrals, positivity and double theta lifts}
+
+The Hausdorff coinvariants of the oscillator with a tensor input
+have a canonical quotient whenever the matrix coefficient pairing
+converges. Positivity pertains to this quotient. The growth of its
+coefficients matters again if it is used as the input for a second
+lift. In particular the two group variables in an oscillator
+coefficient can grow together.
+
+We use the notation of Barbasch--Ma--Sun--Zhu, \emph{Construction
+and unitarity}, abbreviated BMSZ. The references are to the JAMS
+electronic article of 21 September 2026. The changes explicitly
+identified as project corrections come from the estimates and
+proofs in \texttt{unipotentrepn} at revision \texttt{6081241e}.
+Their proofs and counterexamples below separate the statements
+of that printing from the conclusions used here.
+
+\section{Signatures and the direction of a lift}\label{sec:Tint-data}
+
+\begin{definition}[Signature notation for the integrals]\label{Tint-data}
+\uses{Tdes-signature,Tdes-spaces,Tmod-coinvariants}
+Use the six signatures and classical spaces of
+\ref{Tdes-signature} and \ref{Tdes-spaces}. Write
+$s=(\star,p,q)$, $N=|s|=p+q$ and similarly $s',N'$ and
+$s'',N''$. The source for the first lift is $G_{s'}$.
+The target $G_s$ is the source for a second lift to $G_{s''}$.
+Here $K_s$ denotes the real maximal compact, on the cover
+when indicated. Put $S_{s,s'}=\omega_{s,s'}$. With $\pi'$
+a Casselman--Wallach tensor input, genuine at a metaplectic
+source, write
+\[
+ \check\Theta_{s'}^s(\pi')
+ =(\pi'\widehat\otimes S_{s,s'})_{G_{s'},\mathrm{Haus}}.
+\]
+Thus the corresponding irreducible quotient label is
+$(\pi')^\vee$. Completed tensors below are projective unless
+marked as Hilbert tensors. Contragredient pairings are bilinear.
+\record{Tint-data}{BMSZ, pp.22--23, (4.1)--(4.7), and pp.32--33, section 6.1. Tensor convention of Tmod-coinvariants}{howeIntegrals.data}
+\evidence{source}
+\audit{The letter $D$ will also denote a real convergence parameter outside a type label. A quaternionic signature of size $N$ has quaternionic dimension $N/2$.}
+\end{definition}
+
+\begin{lemma}[Schrödinger normalization and transport]\label{Tint-polarization}
+\uses{Tint-data,Tdes-moment,Tdes-vacuum,T-oscillator}
+In the real symplectic space of \ref{Tdes-moment} choose
+orthonormal symplectic pairs $e_j,f_j=-L_W e_j$. In these
+coordinates the action with central character $e^{iz}$ is
+\[
+ \rho(x,y,z)u(t)=
+    e^{i(z+\sqrt2\,y\cdot t+y\cdot x)}u(t+\sqrt2\,x).
+\]
+The normalized Gaussian spans the vacuum line with the
+characters of \ref{Tdes-vacuum}. Let $s'^{-}=(\star',q',p')$
+and choose $\iota:V_{s'}\to V_{s'^{-}}$ transporting the
+negated form, $J_{s'}$ and $-L_{s'}$ to the corresponding
+data. With $g'^{-}$ the transported element, the map
+\[
+ (g,g',f,z)\longmapsto (g'^{-},g,f^*\iota^{-1},z)
+\]
+identifies $S_{s,s'}$ with $S_{s'^{-},s}$, isometrically
+after matching the normalized vacua.
+\record{Tint-polarization}{BMSZ, pp.24--27 and 32--33, (4.10)--(4.13), Lemmas 6.1--6.2 and (6.1)--(6.3). Project correction in BMSZ\_correction, sections 4.2--4.3}{howeIntegrals.polarization}
+\evidence{derived}
+\audit{The printed bilinear adjoint and central character are fixed. The corrected alternating form has factor $d$, and the target vacuum exponent is inverted as in Tdes-vacuum.}
+\end{lemma}
+\begin{proofnote}{Tint-polarization}{complete}
+Multiplication gives cocycle $x\cdot y'-y\cdot x'$, the
+entire $\Omega$ in these coordinates. Thus the half-form
+convention uses $2\Omega$. The differential of $e_j-i f_j$
+is $\sqrt2(\partial_j+t_j)$, annihilating the Gaussian.
+These vectors span the $-i$ eigenspace of $L_W$.
+Apply \ref{Tdes-vacuum} and compose its reversal with $\iota$.
+Explicitly $\iota^*=-\iota^{-1}$, so
+$(f^*\iota^{-1})^*=\iota f$. This is the same map on the
+two polarized Heisenberg spaces. It preserves the positive
+metric $\Omega(L_W\cdot,\cdot)$, hence carries an orthonormal
+frame and its Schrödinger coordinates to such a frame and
+coordinates. The corresponding identification preserves the
+$L^2$ norm and the vacuum.
+\end{proofnote}
+
+\begin{lemma}[A smooth quotient detected by a pairing]\label{Tint-dual}
+\uses{Tfun-pairing,Tpf-wallach,H-contragredient,H-frechetClosure,H-compactDetect}
+Let $H$ be one of these full groups and $K$ its maximal compact
+subgroup. Let $A$ be a smooth Fréchet representation of moderate
+growth, $E$ a Casselman--Wallach representation of $H$, and
+$B:A\times E^\vee\to\mathbb C$ an invariant continuous bilinear
+form. Put $R$ equal to its left radical. The form induces a
+continuous closed embedding $A/R\hookrightarrow E$. If the
+right radical is zero the embedding is onto.
+\record{Tint-dual}{Compact-type proof of the smooth pairing argument. Compare BMSZ, p.44, Lemma 7.8, and p.36, Proposition 6.12}{howeIntegrals.dualDetection}
+\evidence{derived}
+\audit{This version uses moderate growth of $A$. The argument establishes admissibility for its separated quotient before applying globalization.}
+\end{lemma}
+\begin{proofnote}{Tint-dual}{complete}
+Extend the argument of \ref{Tfun-pairing} to finite length.
+The radical is closed and stable. On a $K$-finite vector of
+$A/R$ the pairing kills every type of $E^\vee$ outside finitely
+many dual types. By admissibility and restricted duality it
+defines a vector of $E_K$. Equivariance and differentiation
+give an injection $(A/R)_K\hookrightarrow E_K$, since the
+compact-finite vectors of $E^\vee$ are dense. The submodule has
+finite length. The quotient is smooth of moderate growth by
+\ref{H-frechetClosure}, hence is Casselman--Wallach.
+Globalize the injection by \ref{Tpf-wallach}. Density on both
+sides identifies the resulting pairing with $B$. A proper
+image would miss part of a finite-dimensional isotypic space,
+giving a nonzero vector of $(E^\vee)_K$ in the right radical.
+The inverse on the image is continuous by the open mapping
+theorem.
+\end{proofnote}
+
+\begin{corollary}[Transport to the signature groups]\label{Tint-full}
+\uses{Tint-data,Tint-polarization,Tmod-transport,Tfun-smooth,Tfun-dense}
+For every Casselman--Wallach input $\pi'$ the full lift
+$\check\Theta_{s'}^s(\pi')$ is Casselman--Wallach, allowing
+zero. Polynomial coinvariants on $\pi'_{K'}$ surject onto
+its compact-finite module. For irreducible $\pi'$ one has
+$\check\Theta_{s'}^s(\pi')\simeq\Theta((\pi')^\vee)$ in the
+same oscillator convention.
+\record{Tint-full}{BMSZ, p.33, end of section 6.1. Transport of Tfun-smooth and Tfun-dense}{howeIntegrals.full}
+\evidence{derived}
+\audit{This is a finiteness assertion before imposing any convergence hypothesis. The integral quotient below may be smaller.}
+\end{corollary}
+\begin{proofnote}{Tint-full}{complete}
+Transport the oscillator and the inverse character on the tensor
+input simultaneously along the pullback or splitting of
+\ref{Tint-polarization}. Their diagonal source action factors
+through the same group because the two central characters cancel.
+The relation spans in polynomials agree, as do their smooth
+closures by \ref{Tmod-transport}. The compact projectors match
+on the output, with the chosen character twist. Apply
+\ref{Tfun-dense} to the transported input and \ref{Tfun-smooth}
+in the simple case. For a zero space this reduces to compact
+averaging or the finite-dimensional trivial oscillator and
+the invariant quotient of the other input.
+\end{proofnote}
+
+\section{Radial bounds with the defining dimension fixed}\label{sec:Tint-growth}
+
+\begin{lemma}[Cartan variables and the root counts]\label{Tint-cartan}
+\uses{Tint-data,S-cartanProjection,S-kakHaar,S-coverKakHaar}
+Set $c=1$ for $B,D,C,\widetilde C$ and $c=2$ for
+$C^*,D^*$. Put
+\[
+ a=c/2,\qquad b=c^2,\qquad \delta=b/a=2c.
+\]
+These numbers are constant across the dual pair. In decreasing
+Cartan coordinates $t_0\ge\cdots\ge t_{n-1}\ge0$ write
+$T=\sum_i t_i$, $I(t)=\sum_i i t_i$, with indices starting at
+zero. Use the following table.
+\[
+\begin{array}{c|c|c|c|c}
+ \star&n&\nu_s&\nu_s^+&v\\ \hline
+ B&\min(p,q)&N-2&N-1&0\\
+ D&\min(p,q)&N-2&N-2&0\\
+ C,\widetilde C&p&N&N&1\\
+ C^*&\min(p/2,q/2)&N-1&N&3\\
+ D^*&\lfloor p/2\rfloor&N-3&N-2&1
+\end{array}
+\]
+The defining spectrum of the positive representative $a_t$
+consists of $e^{t_i},e^{-t_i}$ each $c$ times per coordinate
+and $N-2cn$ copies of $1$. The multiplicities at
+$e_i\pm e_j$ for $i<j$, $e_i$ and $2e_i$ are respectively
+$b,c(N-2cn),v$, where $e_i(t)=t_i$. Omit weights of zero
+multiplicity. In particular
+\[
+ \rho_s(t)=a\nu_s T-bI(t),\qquad
+ J_s(t)=C_s e^{2\rho_s(t)}j_s(t),\qquad
+ j_s(t)=\prod_{\alpha>0}(1-e^{-2\alpha(t)})^{m_\alpha}.
+\]
+Here $\rho_s$ is the half-sum and $J_s(t)\,dt$ is the radial
+Haar measure with angular probabilities. The constant $C_s>0$
+absorbs choices of Haar measures and finite component factors.
+\record{Tint-cartan}{BMSZ, pp.34 and 37, (6.4) and (6.10). Root calculation in classical\_estimates and weak\_containment at 6081241e}{howeIntegrals.cartan}
+\evidence{derived}
+\audit{For $O(p,p)$ the full group folds the two signs of the last coordinate. An empty sum is zero and an empty product is one, including the radial factor on the split orthogonal plane.}
+\end{lemma}
+\begin{proofnote}{Tint-cartan}{complete}
+Take a Witt basis compatible with the positive form. A split
+block is a hyperbolic plane over $\mathbb R$ for the ordinary
+families and over $\mathbb H$ for the quaternionic families.
+The split torus scales the two lines by inverse positive real
+numbers. The signatures give the number of planes for symmetric
+and quaternionic Hermitian forms. A symplectic space has no
+residual block. For a quaternionic skew Hermitian form one can
+scale every orthogonal diagonal entry to the same imaginary
+unit. Two such lines contain a null line by conjugating the
+second entry to its negative. A single line is anisotropic.
+This proves the rank and spectral assertions. In fact every
+positive weight space for an ordered split torus pairs only
+with its opposite, so the sum of the positive spaces is
+isotropic, and maximizing the number of independent scales
+exhausts the indicated planes.
+
+Complexification computes the real root dimensions. The Lie
+algebra is the exterior square of the defining space in the
+orthogonal cases including $D^*$, and the symmetric square
+in the symplectic cases including $C^*$. Adding weights gives
+$c^2$ for a pair of distinct blocks, $c(N-2cn)$ for a block
+paired with the residual space, and $\binom c2$ or
+$\binom{c+1}2$ for twice a weight. Thus the coefficient of $t_i$
+in $\rho_s$ is
+\[
+ b(n-1-i)+c(N-2cn)/2+v=a\nu_s-bi.
+\]
+Apply \ref{S-kakHaar} componentwise and
+\ref{S-coverKakHaar} on the cover. Multiplying by compact
+representatives of components averages over the full compact
+groups. In split even orthogonal type a compact reflection
+exchanges the two signs of the last coordinate and permutes
+the positive roots. For $O(1,1)$ use ordinary Lebesgue measure
+on the logarithmic line and fold by inversion. Expanding each
+hyperbolic sine gives the displayed form of $J_s$.
+\end{proofnote}
+
+\begin{lemma}[The two radial functions]\label{Tint-xi}
+\uses{Tint-cartan,S-fullIwasawa,L-openCellDensity,L-induce,S-bruhat}
+Take the probability spherical matrix coefficient $\Xi_s$ of
+normalized induction from the trivial character of a minimal
+parabolic. On the cover pull this function back. Put
+\[
+ \Psi_s(a_t)=\prod_{\lambda}
+ \left(\frac{1+\lambda}{2}\right)^{-1/2}
+ =\prod_i\cosh(t_i/2)^{-c},
+\]
+using all defining eigenvalues, and extend by compact double
+invariance. For some $A,C$ depending on the group,
+\[
+ \Psi_s(a_t)\asymp e^{-aT},\qquad
+ e^{-\rho_s(t)}\le\Xi_s(a_t)\le C(1+T)^A e^{-\rho_s(t)}.
+\]
+Also $\Xi_s(g)=\Xi_s(g^{-1})$ and
+$\int_{K_s}\Xi_s(gkh)\,dk=\Xi_s(g)\Xi_s(h)$.
+\record{Tint-xi}{BMSZ, pp.34--35, Lemmas 6.3--6.4. Rank one proof following weak\_containment at 6081241e. Compare Wallach I, Theorem 4.5.3}{howeIntegrals.radial}
+\evidence{derived}
+\audit{The proof uses ordinary spherical induction also for estimating genuine coefficients. No spherical vector in a genuine representation is required.}
+\end{lemma}
+\begin{proofnote}{Tint-xi}{complete}
+Pair inverse eigenvalues for $\Psi_s$. For $\Xi_s$ work first
+on the identity component downstairs. The compact case and
+a split central line have $\Xi_s=1$. In minimal Iwasawa
+coordinates $x=\beta(x)\kappa(x)$, with $\beta(x)\in AN$,
+write $H(x)=\log a(\beta(x))$ and $j(x)=e^{\rho_s(H(x))}$.
+Then $\Xi_s(g)=\int_Kj(kg)\,dk$ is the coefficient at the
+constant compact section. Unitarity and reality give the inverse
+identity. Compact averaging projects onto the line of that
+section, giving the product identity.
+
+Use the invariant positive Cartan metric on the Lie algebra
+and a unit volume element of the positive root spaces.
+Applying $\operatorname{Ad}(x^{-1})$ to it multiplies its
+norm by $j(x)^{-2}$, by the Iwasawa decomposition. For
+$x=ka_t^{\pm1}$ the product of all expanding singular values
+is $e^{2\rho_s(t)}$, and that of the contracting ones is
+its reciprocal. Hence
+$e^{-\rho_s(t)}\le j(ka_t^{\pm1})\le e^{\rho_s(t)}$.
+For $x\in\bar N$ the minor on the positive root spaces has
+determinant one by triangularity in root height, so $j(x)\le1$.
+
+We give the integral estimate used for the other inequality.
+For $0<\eta\le1$,
+\[
+ \int_{\bar N}j(x)^{1+\eta}\,dx\ll \eta^{-\ell},
+\]
+where $\ell$ is the number of positive indivisible roots.
+To see this, take a reduced word of the longest Weyl element.
+For a simple root $\alpha$ denote its coroot by $v_\alpha$,
+write $m=m_\alpha$, $l=m_{2\alpha}$, and set $d_0=m+2l$.
+Reflection permutes the other positive roots, giving
+$\rho_s(v_\alpha)=d_0$. A compact representative $w$ and
+the subgroup $u(z)$ of $N$ in these root spaces, with real
+coordinates $z=(X,Y)$ of dimensions $m,l$, give
+\[
+ H(wu(z))=-h(z)v_\alpha,\qquad
+ h(z)=\tfrac14\log\big((1+\|X\|^2)^2+\|Y\|^2\big)
+\]
+after constant linear scalings of the coordinates.
+
+Here are the matrix details behind this formula. For a
+difference of adjacent weights use the two by two unit
+upper triangular block over $\mathbb R$ or $\mathbb H$ and
+its inverse adjoint on the paired lines. Interchanging the
+rows makes the last row have length
+$(1+\|X\|^2)^{1/2}$, the inverse first diagonal scale in
+upper triangular times compact coordinates. A sum at the end
+of a split orthogonal diagram is conjugate to a difference by
+the last sign change. For a simple root twice the last weight,
+use the same row in the last hyperbolic plane with $X$
+restricted by the adjoint symmetry. In each of these cases
+$l=0$. For a short last simple root use the three blocks
+line, anisotropic space, paired line. The first row of the
+unipotent has entries $1$, a row of norm $\|Z\|$ and
+$-Q(Z)/2+Y$ up to a unit factor. Indeed the off-diagonal
+pairings force the middle row's last column to be the negative
+adjoint of the row and the isotropy equation fixes the indicated
+part of its last entry. For real symmetric and quaternionic
+Hermitian forms $Q(Z)=\pm\|Z\|^2$ and $Y$ is zero or purely
+imaginary. For quaternionic skew Hermitian type there is one
+residual line, $Q(Z)=\bar Z i Z$ up to sign and $Y$ is real.
+Thus $\|Q(Z)\|=\|Z\|^2$ and $Q(Z)\perp Y$. The squared row
+length after reflection is
+$(1+\|Z\|^2/2)^2+\|Y\|^2$. Its logarithmic inverse length is
+the last torus coordinate, where $v_\alpha$ has entry two.
+This proves the formula. The unipotent coordinates have
+Lebesgue Haar density up to a constant, since row addition
+changes $Y$ only by a translation depending on $X$.
+
+For a real linear form $\xi$ let
+$F_\xi(x)=e^{(\rho_s+\eta\xi)(H(x))}$. The simple integral is
+\[
+ \int F_\xi(wu(z)x)\,dz
+ =F_{s_\alpha\xi}(x)
+   \int e^{-(d_0+\eta\xi(v_\alpha))h(z)}\,dz .
+\]
+Indeed move $\beta(x)$ to the left. The other positive
+root spaces form a normal subgroup of $N$ carried into $N$
+by the reflection. In the quotient the new coordinates are
+dilated by $e^{-\alpha(H(x))}$ and its square, followed by a
+translation. The resulting measure factor cancels the change
+$s_\alpha\rho_s-\rho_s=-d_0\alpha$. When $\xi(v_\alpha)>0$
+the scalar integral is $O(\eta^{-1})$, since
+$k\le h<k+1$ has volume at most $C e^{d_0(k+1)}$.
+Start at $\xi=\rho_s$ and integrate successive letters from
+the left. The coroot tested at every step is positive after
+transport by the preceding letters, by reducedness. Finally
+moving all compact representatives to the right in the product
+of the $wu(z)$ gives the negative root groups, each indivisible
+root with its multiples once. Multiplication in this order
+has constant Haar Jacobian by triangularity in root height.
+Right compact invariance now proves the integral estimate.
+
+By \ref{L-openCellDensity}, $\Xi_s(a_t^{-1})$ is a constant
+times the integral of $j(x)^2 u(x)$ on $\bar N$, where
+$u(x)=j(\kappa(x)a_t^{-1})$. We have $u\le e^{\rho_s(t)}$
+and
+\[
+ j(x)u(x)=e^{-\rho_s(t)}j(a_t x a_t^{-1})\le e^{-\rho_s(t)}.
+\]
+Use the second bound with exponent $1-\eta$ and the first
+with exponent $\eta$. The integral is bounded by
+$C e^{(-1+2\eta)\rho_s(t)}\eta^{-\ell}$. Choose
+$\eta=(1+T)^{-1}$. On full orthogonal groups each compact
+component has a representative preserving the chosen positive
+root system, by composing with a connected compact Weyl
+representative. It preserves $j$ on the left, so the same
+calculation computes the full average. Pullback through a
+finite cover preserves compact probabilities.
+\end{proofnote}
+
+\begin{definition}[Bounds for smooth coefficients]\label{Tint-growth}
+\uses{Tint-cartan,Tint-xi,H-contragredient}
+Say that a Casselman--Wallach representation $\pi$ has
+\emph{order $\mu$}, or is $\mu$-bounded, if continuous seminorms
+$P,Q$ on $\pi,\pi^\vee$ and a positive compact bi-invariant
+function $f$ with polynomial pullback along the exponential on
+the real noncompact tangent space give
+\[
+ |\langle\pi(g)u,v\rangle|
+ \le P(u) Q(v) f(g)\Psi_s(g)^\mu\Xi_s(g).
+\]
+It is equivalent to use the weight
+$C(1+T)^d e^{-a\mu T-\rho_s(t)}$, by \ref{Tint-xi}
+and domination of a radial polynomial bound by a power of
+$1+\sum_i t_i^2$. The latter is the restriction of a polynomial
+by the defining trace norm. Order $\mu$ implies every smaller
+order.
+\record{Tint-growth}{BMSZ, pp.34--35, Definition 6.5. Equivalent envelope in BMSZ\_estimate\_proofs, p.2}{howeIntegrals.growth}
+\evidence{derived}
+\audit{The exponent refers to all smooth vectors with two fixed seminorms. A single pair of compact-finite vectors can disprove an exponent. Compact groups allow every exponent.}
+\end{definition}
+
+\begin{lemma}[Three uses of the radial estimate]\label{Tint-radial}
+\uses{Tint-growth,Tint-cartan,Tint-xi}
+For $\eta>0$ and any polynomial radial envelope $f$ one has
+\[
+ \Psi_s^{\nu_s}\ll\Xi_s,\qquad
+ \int_{G_s}|f|\Psi_s^\eta\Xi_s^2<\infty .
+\]
+The trivial representation has order $-\nu_s$. For a block
+inclusion $G_{s'^{-}}\subset G_{\dot s}$ with complement
+of size $N''$ of the same form type, the restriction of
+$\Xi_{\dot s}$ is bounded by a polynomial times
+$\Psi_{s'}^{N''}\Xi_{s'}$. Thus a coefficient estimate of
+order $\lambda$ restricts to one of order $\lambda+N''$.
+\record{Tint-radial}{BMSZ, p.34, Lemmas 6.3--6.4, p.36, Example 6.10, p.39, Lemma 7.1}{howeIntegrals.radialConsequences}
+\evidence{derived}
+\audit{Restriction is an estimate on functions. It need not preserve admissibility. Block inclusions of covering groups use the corresponding compact preimages.}
+\end{lemma}
+\begin{proofnote}{Tint-radial}{complete}
+Since $I(t)\ge0$, $e^{-a\nu_sT}\le e^{-\rho_s(t)}$.
+For integrability the two powers of $e^{-\rho_s(t)}$
+cancel the upper bound on the Haar density. A polynomial
+times $e^{-a\eta T}$ is integrable on the full positive
+orthant. The first inequality gives the trivial bound.
+In the block inclusion append zeros to the decreasing list
+$r$ of the first block. The multiset of defining singular
+values gives this assertion even when the rank of the sum
+exceeds the sum of the ranks. Neither $R=\sum_j r_j$ nor
+$I(r)$ changes and $\nu_{\dot s}=\nu_{s'}+N''$, proving
+the last assertion by \ref{Tint-xi}.
+\end{proofnote}
+
+\begin{lemma}[A compact supremum estimate for the Siegel series]\label{Tint-siegel}
+\uses{Tint-growth,Tint-cartan,Tint-xi,L-induce,L-compactTypes,L-stageModulus}
+Let $\dot s$ be split, so its space is the sum of opposite
+maximal isotropic spaces $X,Y$, both stable under the real
+or quaternionic structure. Use the parabolic $\dot P$
+stabilizing $X$. Let $\dot\chi$ be a Levi character, inflated
+to $\dot P$, with
+$|\dot\chi|=|\det_{\mathbb C}(\cdot|_X)|^{\nu_{\dot\chi}}$.
+Then the normalized Siegel series $I(\dot\chi)$ has order
+\[
+ \lambda=c-2|\nu_{\dot\chi}|-|\dot s|/2
+\]
+using compact supremum seminorms on $I(\dot\chi)$ and
+$I(\dot\chi^{-1})$. Their invariant pairing is integration
+of the product on $\dot K$.
+\record{Tint-siegel}{BMSZ, p.35, (6.5)--(6.6), Definition 6.6 and Lemma 6.7. Direct weight proof}{howeIntegrals.siegel}
+\evidence{derived}
+\audit{For a quaternionic block the complex determinant already counts both eigenvalues. No derivatives of either section enter this estimate.}
+\end{lemma}
+\begin{proofnote}{Tint-siegel}{complete}
+The two covariance factors multiply to $\delta_{\dot P}$,
+so the compact integral is invariant by the induced density
+formula. Compact dual types pair perfectly by integration.
+In the compact picture absolute values are bounded by the two
+suprema times
+$\int_{\dot K}(\delta_{\dot P}^{1/2}|\dot\chi|)(\beta(kg))\,dk$,
+with a compatible minimal triangular decomposition. Write
+$m=\dim_{\mathbb C}X/c$, so $|\dot s|=2cm$. The minimal
+half-sum inside the linear Levi has coordinates
+$b(m-1-2i)/2$. By \ref{L-stageModulus} the integrand is
+\[
+ j(kg)\exp\!\left(\sum_{i=0}^{m-1}
+ (c\nu_{\dot\chi}-b(m-1-2i)/2)H_i(kg)\right).
+\]
+Indeed on a full split line the complex determinant contributes
+$cH_i$ and the only positive roots of the Levi are differences.
+
+For $x=kg=\beta(x)\kappa(x)$, the triangular matrix
+$\beta(x)$ has eigenvalues $e^{\pm H_i(x)}$ with multiplicity
+$c$. On the $cm$-th exterior power its spectral radius
+$e^{c\sum_i|H_i(x)|}$ is at most its operator norm $e^{cT}$
+by the singular values of $g$. Thus the integral is at most
+$e^{(c|\nu_{\dot\chi}|+b(m-1)/2)T}\Xi_{\dot s}(g)$.
+Dividing the exponent by $-a$ gives the stated order.
+For a zero block all determinants are one and the estimate
+is immediate.
+\end{proofnote}
+
+\section{A single oscillator integral}\label{sec:Tint-single}
+
+\begin{theorem}[The simultaneous oscillator bound]\label{Tint-oscillator}
+\uses{Tint-polarization,Tint-cartan,Tint-xi,T-oscillator}
+Use $(t,T)$ on $G_s$ and $(r,R)$ on $G_{s'}$. Write
+\[
+ M(t,r)=\sum_{i,j}\min(t_i,r_j),\qquad
+ B_{s,s'}(t,r)=\exp(-aN'T-aNR+bM(t,r)).
+\]
+There are continuous seminorms on $S_{s,s'}$ and its smooth
+contragredient such that
+\[
+ |\langle S_{s,s'}(g,x)u,v\rangle|
+ \le P(u)Q(v) B_{s,s'}(t,r).
+\]
+The coefficient of the normalized vacuum has modulus at least
+$B_{s,s'}(t,r)$. It is positive on the positive Cartan
+representatives lifted by exponentials.
+\record{Tint-oscillator}{Project correction to BMSZ, p.36, Lemma 6.8, in BMSZ\_estimates and BMSZ\_estimate\_proofs, p.1, at 6081241e}{howeIntegrals.oscillator}
+\evidence{derived}
+\audit{The printed product of two powers of $\Psi$ works for one varying group. For two varying noncompact groups the vacuum already forces the mixed exponential.}
+\end{theorem}
+\begin{proofnote}{Tint-oscillator}{complete}
+The two positive representatives act on the real symplectic
+space by a positive self-adjoint symplectic operator. The
+metric is the one from the compatible complex structure in
+\ref{Tint-polarization}. This can also be seen on the
+complexified Hom space with its Hilbert--Schmidt metric.
+The complex structure sends each eigenspace to the reciprocal
+one. Choose paired orthonormal frames, using an orthonormal
+complex frame in the fixed space, and write the symplectic
+eigenvalue pairs as $e^{\pm w_\ell}$ with $w_\ell\ge0$.
+The Hom action multiplies a weight by the inverse of the
+other. With $n,n'$ the two ranks, the sum of positive
+logarithms with multiplicities is therefore
+\[
+ \sum_\ell w_\ell=
+ b\sum_{i,j}\bigl(|t_i+r_j|+|t_i-r_j|\bigr)
+ +c(N'-2cn')T+c(N-2cn)R .
+\]
+The last terms count pairings with zero weights.
+Since $|u+v|+|u-v|=2(u+v-\min(u,v))$ for $u,v\ge0$,
+$e^{-\sum w_\ell/2}=B_{s,s'}(t,r)$.
+
+In these frames the Schrödinger action is a dilation. Up to
+phase its coefficient is
+\[
+ e^{-\sum w_\ell/2}\int u(e^{-w}y)\overline{v(y)}\,dy .
+\]
+Use $\|u\|_\infty\|v\|_1$ for the integral. Compact changes
+of frames, including the two angular factors, have compact
+lifts. Taking suprema of the transformed Schwartz seminorms
+is continuous by continuity of the action and compactness.
+The unit Gaussian instead gives modulus
+$\prod_\ell(\cosh w_\ell)^{-1/2}\ge e^{-\sum w_\ell/2}$
+by one-dimensional integration. Every compact factor acts on
+the vacuum line by a phase. Conjugation by the two compact
+operators $L_s,L_{s'}$ reverses the positive Cartan path,
+also on its exponential lift. The vacuum coefficient there
+equals the coefficient at the inverse, hence is real.
+It cannot vanish and it is positive at the identity.
+
+Finally the product in the printing is comparable to
+$\exp(-aN'T-aNR)$. If either rank is zero, $M=0$.
+Otherwise let both leading coordinates go to infinity
+together, keeping the rest zero. No fixed constant on the
+vacuum pair can absorb $e^{bM}$.
+\end{proofnote}
+
+\begin{theorem}[The strict single integral test]\label{Tint-convergence}
+\uses{Tint-growth,Tint-radial,Tint-oscillator,Tint-cartan}
+Abbreviate $\nu=\nu_s$, $\nu'=\nu_{s'}$. For an order
+$\mu$ of $\pi'$ put
+\[
+ D=\mu+N-\nu'.
+\]
+The input is called convergent if some such $D>0$, and
+overconvergent if some $D>\nu_{s'}^+-\nu'$. Under the first
+condition put
+\[
+ A=\pi'\widehat\otimes S_{s,s'},\qquad
+ A^\natural=(\pi')^\vee\widehat\otimes S_{s,s'}^\vee .
+\]
+The oscillator dual here is the conjugate Schwartz model with
+its Heisenberg action. The integral
+\[
+ \mathcal B(u\otimes w,v\otimes z)
+ =\int_{G_{s'}} \langle\pi'(x)u,v\rangle
+     \langle S_{s,s'}(1,x)w,z\rangle\,dx
+\]
+converges absolutely and gives a continuous bilinear form on
+$A\times A^\natural$. It is invariant independently under the
+two source actions and under the diagonal target action.
+\record{Tint-convergence}{BMSZ, pp.36--37, Definitions 6.9 and 6.14, Lemma 6.11, (6.7)--(6.10). One-variable use of the corrected Lemma 6.8}{howeIntegrals.convergence}
+\evidence{derived}
+\audit{The inequalities are strict. They are tests with an available order and need not characterize convergence of each particular coefficient.}
+\end{theorem}
+\begin{proofnote}{Tint-convergence}{complete}
+At $t=0$ the mixed term vanishes. After radial integration
+the absolute majorant, apart from the four seminorms, is
+\[
+ C(1+R)^d e^{-a(\mu+N)R-\rho_{s'}(r)+2\rho_{s'}(r)}
+ =C(1+R)^d e^{-aDR-bI(r)} .
+\]
+This is integrable for $D>0$. For finite sums take the
+infimum of sums of products of seminorms in each tensor. This
+gives the same scalar majorant times projective seminorms,
+both for the integrand before integration and for its integral.
+Completing preserves the estimates. Pointwise convergence
+against the continuous tensor pairing and dominated convergence
+identify the extension with integration of the completed
+coefficients. Translation of $x$ on the right and on the left
+gives the separate invariances by unimodularity. The target
+commutes with the source and preserves the pairing.
+\end{proofnote}
+
+\begin{proposition}[The two quotients of the integral pairing]\label{Tint-quotient}
+\uses{Tint-full,Tint-dual,Tint-convergence,Tmod-test,Tpf-topology,H-frechetClosure}
+For a convergent input define
+$\bar\Theta_{s'}^s(\pi')=A/\operatorname{rad}_L\mathcal B$.
+There is a continuous open surjection
+\[
+ \check\Theta_{s'}^s(\pi')\longrightarrow\bar\Theta_{s'}^s(\pi').
+\]
+Both are Casselman--Wallach and
+$A^\natural/\operatorname{rad}_R\mathcal B$ is the smooth
+contragredient of the integral quotient, by this very form.
+\record{Tint-quotient}{BMSZ, p.36, (6.8)--(6.9) and first assertion of Proposition 6.12}{howeIntegrals.quotient}
+\evidence{derived}
+\audit{The left radical can contain more than the closure of the source relations. The conclusion includes both quotients being zero.}
+\end{proposition}
+\begin{proofnote}{Tint-quotient}{complete}
+The radicals are closed, and the source relations lie in them
+by separate invariance. The left projection therefore factors
+through the full lift as asserted, and is open by the Fréchet
+open mapping theorem. The full lift is Casselman--Wallach by
+\ref{Tint-full}, hence so is its closed-subspace quotient.
+Switch the two entries of the pairing and apply \ref{Tint-dual}
+to $A^\natural$ and the dual of the left quotient, using
+smooth biduality. This target action on $A^\natural$ is smooth
+of moderate growth by the oscillator and tensor estimates.
+After passage to the left quotient the radical on that side
+is zero, so the resulting map from $A^\natural$ is onto.
+\end{proofnote}
+
+\begin{theorem}[Growth after one integration]\label{Tint-liftGrowth}
+\uses{Tint-quotient,Tint-convergence,Tint-growth,Tint-oscillator,Tint-cartan}
+For the chosen $D>0$ set $L(D)=(\delta-D)_+$, where
+$x_+=\max(x,0)$. An order of $\bar\Theta_{s'}^s(\pi')$ is
+\[
+                      H=N'-\nu-L(D).
+\]
+In particular $D\ge\delta$ suffices for the order $N'-\nu$.
+\record{Tint-liftGrowth}{Project correction to BMSZ, p.36, second assertion of Proposition 6.12. BMSZ\_estimate\_proofs, p.2, and classical\_estimates at 6081241e}{howeIntegrals.liftGrowth}
+\evidence{derived}
+\audit{The bound includes the polynomial permitted by Definition 6.5 at $D=\delta$. The two orders are equal on the whole range $D\ge\delta$.}
+\end{theorem}
+\begin{proofnote}{Tint-liftGrowth}{complete}
+Keep the first group element $g$ in the oscillator coefficient.
+The exponential part of the absolute majorant with radial
+source density is
+\[
+ \exp(-aN'T-aDR-bI(r)+bM(t,r)).
+\]
+Pad the lists by zeros. Terms of $M$ with $i>j$ add up to
+at most $I(t)$, and those with $i<j$ to at most $I(r)$.
+On the diagonal,
+\[
+ b\min(t_i,r_i)\le aL(D)t_i+aD\min(r_i,T).
+\]
+For $D<\delta$ split $b=a(\delta-D)+aD$. For $D\ge\delta$
+the second term suffices. This leaves the upper bound
+\[
+ \exp\!\left(-a(N'-L(D))T+bI(t)
+                 -aD\sum_j(r_j-T)_+\right).
+\]
+Replace the polynomial by $C\prod_j(1+r_j)^d$ and extend to
+the positive orthant. On $[0,T]$ each integral costs at most
+$(1+T)^{d+1}$, and on the tail the substitution $r_j=T+y$
+costs at most $(1+T)^d\int_0^\infty(1+y)^d e^{-aDy}\,dy$.
+Thus the bound is a polynomial times
+$e^{-aHT-\rho_s(t)}$. As in \ref{Tint-convergence}, the
+seminorms extend to the two completed tensors. For each pair
+of classes take the infimum over representatives separately.
+The resulting quotient seminorms are continuous since the
+projections are open. By \ref{Tint-quotient} this is the bound
+on the representation paired with its smooth contragredient.
+\end{proofnote}
+
+\begin{example}[A split plane detects the loss]\label{Tint-plane}
+\uses{Tint-oscillator,Tint-polarization,Tint-liftGrowth,Tint-growth,Tint-cartan}
+Take $G_{s'}=O(1,1)$ and $G_s=Sp(2,\mathbb R)$.
+For $0\le\lambda<1$ use the two-dimensional source on which
+the split torus $a_u$ acts by $e^{\lambda u},e^{-\lambda u}$,
+the reflection interchanges the coordinates and $-1$ acts
+trivially. This has order $\mu=-2\lambda$. The integral lift
+has optimal order $-2\lambda$. At $\lambda=0$ even the
+spherical coefficient requires a polynomial factor.
+\record{Tint-plane}{Rank one calculation with the corrected BMSZ 6.8 and 6.12, following BMSZ\_estimate\_proofs at 6081241e}{howeIntegrals.plane}
+\evidence{derived}
+\audit{For positive $\lambda$ the printed order $N'-\nu=0$ fails. The input here is a finite-dimensional smooth test, with no unitarity assertion.}
+\end{example}
+\begin{proofnote}{Tint-plane}{complete}
+The source is the semidirect product described by these
+relations. Its compact-fixed sum vector and dual give
+$\cosh(\lambda r)$. Both vacuum characters are trivial by
+\ref{Tint-polarization}. The two symplectic logarithms are
+$t+r,|t-r|$ and hence the integral coefficient at these classes
+is a positive constant times
+\[
+ \int_0^\infty
+ \frac{\cosh(\lambda r)}
+      {\sqrt{\cosh(t+r)\cosh(t-r)}}\,dr
+ \asymp\int_0^\infty e^{\lambda r-\max(t,r)}\,dr .
+\]
+Splitting at $t$ gives order of magnitude $e^{-(1-\lambda)t}$
+for $\lambda>0$ and $(1+t)e^{-t}$ at zero. Here
+$\rho_s(t)=t$, $D=2-2\lambda$ and $H=-2\lambda$.
+No polynomial saves a larger exponent. At zero the pure
+exponential majorant with the same exponent fails.
+\end{proofnote}
+
+\section{Positivity and the zero-dimensional oscillator}\label{sec:Tint-positive}
+
+\begin{lemma}[A criterion for weak containment]\label{Tint-weak}
+\uses{U-action,U-groupAlgebra,U-reduced,U-integrated}
+Let $H$ be a second countable unimodular Lie group with left
+regular representation $\lambda$. Suppose a unitary $\tau$
+has a dense subspace on which all diagonal coefficients are
+in $L^p(H)$ for every $p>2$. Then $\tau\prec\lambda$.
+For any $\tau\prec\lambda$ and vectors $v_1,\ldots,v_k$,
+the whole matrix $(\langle\tau(x)v_i,v_j\rangle)_{ij}$
+is a limit, uniformly on compact sets, of matrices
+\[
+             \left(\sum_d
+             \langle\lambda(x)f_{di},f_{dj}\rangle\right)_{ij},
+             \qquad f_{di}\in C_c(H),
+\]
+with a finite sum at each stage.
+\record{Tint-weak}{Direct proof of the Cowling--Haagerup--Howe criterion used in BMSZ, p.37, Lemma 6.13. Matrix approximation as in Harris--Li--Sun, Appendix A, pp.36--38 of the preprint}{howeIntegrals.weak}
+\evidence{derived}
+\audit{Inner products are linear in the first variable. Approximation is simultaneous with the same index $d$ for all entries.}
+\end{lemma}
+\begin{proofnote}{Tint-weak}{complete}
+For $f\in C_c(H)$ write $F=f^*\ast f$ for the convolution of
+$f^*$ and $f$. Choose a compact identity neighborhood $C$
+containing its support. Cover $C^2$ by $B$ left translates of
+$C$. Induction bounds the volume of $C^n$ by $A B^n$. For a
+unit vector in the dense subspace set
+$c_v(x)=\langle\tau(x)v,v\rangle$. Positivity of $\tau(F)$
+and the scalar moment inequality for its spectral measure give
+\[
+ \langle\tau(F)v,v\rangle^n
+ \le\langle\tau(F)^n v,v\rangle
+ \le \|c_v\|_p(AB^n)^{1/2-1/p}
+       \|\lambda(F)\|^{n-1}\|F\|_2.
+\]
+Indeed the convolution power is supported on $C^n$ and equals
+$\lambda(F)^{n-1}F$ in $L^2$. Take $n$-th roots and let $n$
+increase, then let $p$ decrease to two. Density gives
+$\|\tau(f)\|\le\|\lambda(f)\|$, which is weak containment
+by \ref{U-reduced}.
+
+For the second assertion use this norm inequality. If the
+target matrix lay outside the closure of the indicated
+convex cone, real Hahn--Banach separation for compact
+convergence would give a functional nonpositive on the cone
+and positive on the target. A bound by a compact supremum
+and the representation of continuous functionals on continuous
+functions on that compact set write it as the real part of a
+matrix of compactly supported measures. Taking the self-adjoint
+part under inversion, conjugation and transpose preserves its
+values on these matrices. In operator notation this gives a
+self-adjoint matrix $M$ of measures with
+$\lambda(M)\le0$ on $L^2(H)^k$, by density of compactly
+supported functions, and a positive value of $\tau(M)$
+on the tuple of the $v_i$.
+
+Sandwich $M$ by a scalar $C_c$ approximate identity $e$ and
+its adjoint. The entries of $e^*\ast M\ast e$ belong to $C_c$ and
+its regular image is nonpositive. The representation of
+$C_r^*(H)$ provided by weak containment preserves this order
+also on matrices. Indeed the negative of the regular matrix
+has a square root in the matrix algebra by uniform polynomial
+approximation with zero constant term. Applying the amplified
+star representation preserves that square. Let $e$ tend to the
+identity strongly in $\tau$. The limit gives $\tau(M)\le0$,
+a contradiction. A compact exhaustion gives a sequence.
+\end{proofnote}
+
+\begin{lemma}[Integrating a matrix against a weakly contained factor]\label{Tint-gram}
+\uses{Tint-weak,Tint-xi,H-isotype}
+Let $H=G_{s'}$, $K=K_{s'}$, $\Xi=\Xi_{s'}$. Let $\rho,\tau$
+be unitary with $\tau\prec\lambda_H$. Take vectors $u_i$ of
+$\rho$ and $K$-finite $v_i$ of $\tau$, $1\le i\le k$.
+If $b_{ij}(x)=\langle\rho(x)u_i,u_j\rangle$ satisfies
+$b_{ij}\Xi\in L^1(H)$ for all $i,j$, then
+\[
+ \int_H\sum_{i,j} b_{ij}(x)
+              \langle\tau(x)v_i,v_j\rangle\,dx\ge0
+\]
+with absolute convergence term by term.
+\record{Tint-gram}{BMSZ, p.37, Lemma 6.16. Harris--Li--Sun, Theorem A.5, (A.6)--(A.7), pp.36--39 of the preprint, in the case of identical groups}{howeIntegrals.gram}
+\evidence{derived}
+\audit{Compact finiteness is imposed on the second factor. Pointwise approximation without an integrable majorant would not suffice.}
+\end{lemma}
+\begin{proofnote}{Tint-gram}{complete}
+Project the approximations in \ref{Tint-weak} to the union
+of the compact types of the $v_i$, using the same bounded
+character kernel $\kappa$ on each regular vector. Matrix
+coefficients then involve averages over $K\times K$, so
+compact convergence is preserved, the limit is unchanged and
+the new functions are still compactly supported. For an
+unprojected regular vector $f$ write
+\[
+ J(f,x)=\int_H |f(y)|^2\frac{\Xi(xy)}{\Xi(y)}\,dy .
+\]
+The weighted arithmetic-geometric mean inequality after
+$z=xy$ gives
+$2|\langle\lambda(x)f,h\rangle|
+ \le J(f,x)+J(h,x^{-1})$.
+The double compact average of $J(f,k_1 x k_2)$ is
+$\Xi(x)\|f\|_2^2$ by \ref{Tint-xi}, and inversion gives the
+same result for the second term. Thus every projected matrix
+entry is bounded by
+\[
+ \frac{\|\kappa\|_\infty^2}{2}\Xi(x)
+     \sum_d(\|f_{di}\|_2^2+\|f_{dj}\|_2^2),
+\]
+where the norms on the right precede projection. These sums
+are uniformly bounded by convergence at the identity.
+
+Call the projected functions $h_{di}$. For them the integral
+equals
+\[
+ \sum_d\left\|\sum_i\int_H
+          h_{di}(y)\rho(y^{-1})u_i\,dy\right\|^2 .
+\]
+To check this, expand a regular coefficient as the integral of
+$h_{di}(y)\overline{h_{dj}(xy)}$ and substitute $z=xy$.
+Unimodularity and compact support justify the two integrations.
+The matrix majorant permits dominated convergence to the
+claimed nonnegative integral.
+\end{proofnote}
+
+\begin{proposition}[Weak containment of the oscillator on the source]\label{Tint-weakOsc}
+\uses{Tint-cartan,Tint-oscillator,Tint-weak,U-reduced}
+Assume $N\ge\nu'$. The unitary completion of $S_{s,s'}$
+restricted to $G_{s'}$ is weakly contained in the regular
+representation. The same conclusion holds on pulling back
+along a finite covering map.
+\record{Tint-weakOsc}{BMSZ, p.37, Lemma 6.13. Project repair of the proof on the split plane in BMSZ\_estimate\_proofs, pp.1--2, and open\_integrals at 6081241e}{howeIntegrals.weakOscillator}
+\evidence{derived}
+\audit{The split plane with $N=0$ is an exception to the dense $L^p$ argument. The weak containment conclusion still holds there.}
+\end{proposition}
+\begin{proofnote}{Tint-weakOsc}{complete}
+On the dense Schwartz space the $p$-th powers of diagonal
+coefficients have radial integrands bounded by a constant
+times $e^{-a(pN-2\nu')R-2bI(r)}$. For $p>2$ this suffices
+by \ref{Tint-weak} unless $N=\nu'=0$. Compact groups already
+have finite measure. In positive rank the exceptional case
+is precisely $G_{s'}=O(1,1)$ by \ref{Tint-cartan}.
+
+Write the action in null coordinates as
+$(x,y)\mapsto(ux,u^{-1}y)$ or $(uy,u^{-1}x)$ and set
+$t(g)=\log|u|$. This is a line with a finite set of sheets,
+and Haar measure pushes to a constant times Lebesgue measure.
+Here $|t(g^{-1}x)|=|t(x)-t(g)|$. Normalize
+$(R-|t(x)|)_+$ in $L^2$ and let $R$ tend to infinity.
+Rescaling to the unit interval proves almost invariance
+uniformly on compact $g$ by continuity of translation in
+$L^2(\mathbb R)$. The oscillator is a unitary character
+$\chi$. Multiply these functions by $\chi(x)^{-1}$ to
+approximate its coefficient by regular coefficients. Integration
+against $f^*\ast f$ gives the regular norm inequality. A nonzero
+coefficient on this line has constant modulus and belongs to
+no finite $L^p$. Finally a pulled back regular representation
+is the subspace of functions constant along the finite fibers,
+after normalizing the measures. Pull back the approximating
+regular matrices in \ref{Tint-weak} to conclude for covers.
+\end{proofnote}
+
+\begin{theorem}[Positivity on the integral quotient]\label{Tint-positivity}
+\uses{Tint-data,Tint-polarization,Tint-dual,Tint-quotient,Tint-convergence,Tint-gram,Tint-weakOsc,Tint-oscillator,Tint-cartan,Tint-xi,Tpf-positive,Tint-full,H-isotype}
+Assume $N\ge\nu_{s'}^+$ and let $\pi'$ be unitarizable and
+overconvergent. The integral quotient $\bar\Theta_{s'}^s(\pi')$
+admits a continuous invariant positive definite Hermitian form.
+If $\pi'$ is irreducible and the quotient is nonzero, the
+quotient is $\theta((\pi')^\vee)$ in the chosen splitting.
+\record{Tint-positivity}{BMSZ, pp.37--38, Theorem 6.15. All signature decompositions in open\_integrals, and positivity estimates in weak\_containment, at 6081241e}{howeIntegrals.positivity}
+\evidence{derived}
+\audit{The integral may vanish. Irreducibility of a nonzero positive quotient uses the smooth Howe theorem in addition to positivity.}
+\end{theorem}
+\begin{proofnote}{Tint-positivity}{complete}
+Use an invariant positive definite form on $\pi'$. Its conjugate
+space identifies with $(\pi')^\vee$ by \ref{Tint-dual}.
+Together with the conjugate Schwartz model this gives the
+Hermitian version of $\mathcal B$ on $A$. Write
+$m=\max(0,\nu_{s'}^+)$. This even integer lies in $[0,N]$.
+Split the target signature as $s_1+s_2$ of sizes $N-m,m$.
+In balanced types give $s_2$ dimensions $(m/2,m/2)$.
+Otherwise give it $(\min(p,m),m-\min(p,m))$. For $C^*$
+these are even, for $D$ the size is even, and for $B$ the
+residual type is $B$ and the second type is $D$.
+In this last case the second oscillator uses the linear
+symplectic source pulled back to the metaplectic group.
+
+The real symplectic sum gives the tensor product of the two
+Schwartz models. Indeed separate Schrödinger variables, with
+finite products dense by Hermite expansion. The vacuum weights
+multiply by \ref{Tint-polarization}, so the source actions
+agree as well. Use the Hilbert completions. Take $\tau$ equal
+to the second oscillator on the source, weakly contained by
+\ref{Tint-weakOsc} since $m\ge\nu'$. Take $\rho$ equal to
+the input tensored with the first oscillator. For smooth pure
+tensors in $\rho$, multiplication of the coefficient by
+$\Xi_{s'}$ and inclusion of the Haar density leave at most a
+polynomial times
+\[
+                    e^{-a(\mu+N-m)R}.
+\]
+This is integrable by overconvergence when $m=\nu_{s'}^+$.
+If $\nu_{s'}^+<0$ the source is compact. Thus
+\ref{Tint-gram} gives nonnegativity on finite sums with the
+second Schwartz factors compact-finite for the source. These
+are dense in the smooth projective tensor space by compact
+approximation and the separated-variable description, and
+\ref{Tint-convergence} gives continuity there.
+
+By Cauchy--Schwarz the vectors of zero length are exactly the
+radical. The open quotient map gives a continuous positive
+definite invariant form on the quotient. Completion gives a
+unitary action by density and the isometry property. Since
+the quotient is admissible, compact projections in the Hilbert
+completion have the same finite-dimensional images as on the
+quotient. For simple input apply \ref{Tint-full} and
+\ref{Tpf-positive} to the nonzero case.
+\end{proofnote}
+
+\section{The two orders of integration}\label{sec:Tint-double}
+
+\begin{lemma}[Tensoring open projections]\label{Tint-projective}
+\uses{Tmod-coinvariants}
+If $A_i:E_i\to F_i$ are continuous linear surjections of
+Fréchet spaces, their completed projective tensor product is
+an open surjection. If a bilinear form is pulled back along
+two such projections, the quotient by its left radical is
+canonically unchanged by pullback.
+\record{Tint-projective}{The quotient seminorm and completion arguments of double\_integrals at 6081241e, applied to BMSZ, p.40, (7.8)}{howeIntegrals.projective}
+\evidence{derived}
+\audit{This uses surjectivity on the completed right as well as the completed left space.}
+\end{lemma}
+\begin{proofnote}{Tint-projective}{complete}
+For a seminorm $p_i$ on $E_i$ put
+$q_i(y)=\inf_{A_i x=y}p_i(x)$. On algebraic tensors the
+quotient of $p_1\otimes_{\rm proj}p_2$ equals
+$q_1\otimes_{\rm proj}q_2$. One inequality follows by
+projection of every decomposition and the other by lifting
+each factor in a finite decomposition with cost arbitrarily
+close to its infimum. The $q_i$ generate the given topologies
+by openness of $A_i$, so the algebraic tensor map is an open
+surjection. Divide its completed domain by the closure of
+the algebraic kernel. This is a complete Fréchet space with
+the algebraic range as a dense subspace in its original
+topology, by the same seminorm equality and density in that
+closure. Uniqueness of completion proves the assertion. For
+the radical, surjectivity on the right makes the pulled back
+left radical exactly the inverse image of the original one.
+Openness on the left gives the quotient topology.
+\end{proofnote}
+
+\begin{definition}[The star operation]\label{Tint-star}
+\uses{Tint-polarization,Tint-growth,Tint-radial,Tint-convergence,Tpf-topology,H-frechetClosure}
+Let $V_{\dot s}=V_{s'^{-}}\oplus V_{s''}$ be an orthogonal
+sum, so $(\dot p,\dot q)=(q'+p'',p'+q'')$. For the moment
+$s'$ and $s''$ have the same form type, allowing either
+orthogonal parity. Use commuting block inclusions in
+$\dot G=G_{\dot s}$. On a metaplectic group use the natural
+map from the product of the block covers, with their common
+central kernel identified. Write $\pi'^{-}$ for transport by
+$x\mapsto x^-$ in \ref{Tint-polarization}.
+
+Given a Casselman--Wallach $\dot\pi$ of order $\lambda$ on
+$\dot G$ and $\pi'$ of order $\mu$, assume
+\[
+                     \mu+\lambda+N''>0.
+\]
+Define $\pi'^{-}*\dot\pi$ as the quotient of
+$\pi'^{-}\widehat\otimes\dot\pi$ by the left radical of
+\[
+ (u\otimes w,v\otimes z)\longmapsto
+  \int_{G_{s'}}\langle\pi'(x)u,v\rangle
+              \langle\dot\pi(x^-)w,z\rangle\,dx ,
+\]
+where the right tensor uses the two smooth contragredients.
+This is a smooth Fréchet representation of moderate growth
+of $G_{s''}$.
+\record{Tint-star}{BMSZ, pp.38--39, (7.1)--(7.5), Definition 7.2 and Lemmas 7.1--7.3}{howeIntegrals.star}
+\evidence{derived}
+\audit{The minus superscript is transport of the source group. Duality is specified separately by $\vee$. No general exactness of this quotient is assumed.}
+\end{definition}
+
+The integral defining \ref{Tint-star} is justified as follows.
+By \ref{Tint-radial} restriction of the second weight gains
+$N''$. Multiplication of the weights then leaves a positive
+power of $\Psi_{s'}$ times a polynomial and $\Xi_{s'}^2$.
+Apply \ref{Tint-radial} and the projective argument of
+\ref{Tint-convergence}. The commuting other block preserves
+the resulting closed radical. Smoothness and moderate growth
+descend from the tensor to the quotient.
+
+\begin{theorem}[Margins for absolute double integration]\label{Tint-double}
+\uses{Tint-convergence,Tint-liftGrowth,Tint-radial,Tint-oscillator,Tint-star,Tint-cartan}
+Take $s'$ and $s''$ both Howe dual in type to $s$. Write
+$[s]=s$ except that $\widetilde C$ becomes $C$. Assume $\pi'$
+has order $\mu$ and
+\[
+ D=\mu+N-\nu'>0,\qquad E=N'+N''-2\nu>0,\qquad D+E>\delta .
+\]
+Both of the following successive constructions are defined
+with the displayed orders:
+\[
+\begin{array}{c|c|c}
+ \text{first integral}&\text{order obtained}
+      &\text{margin for next integral}\\ \hline
+ \bar\Theta_{s'}^s(\pi')&H=N'-\nu-L(D)&E-L(D)\\
+ \bar\Theta_{[s]}^{\dot s}(1)&H_0=N-\nu'-N''-L(E)&D-L(E)
+\end{array}
+\]
+The next operations are respectively $\bar\Theta_s^{s''}$
+and $\pi'^{-}*(-)$. On the triple tensor and its paired
+tensor the following integral of coefficients is absolutely
+convergent and continuous:
+\[
+ \int_{G_s\times G_{s'}}
+   \langle\pi'(x)u,v\rangle
+   \langle S_{s,s'}(g,x)w,z\rangle
+   \langle S_{s'',s}(1,g)y,h\rangle\,dg\,dx .
+\]
+\record{Tint-double}{Project correction to BMSZ, pp.39--40, Proposition 7.4 and (7.8). BMSZ\_estimate\_proofs, p.3, and double\_integrals at 6081241e}{howeIntegrals.double}
+\evidence{derived}
+\audit{Here $E$ is even. The third test is automatic in the ordinary families. In the quaternionic ones it adds $D>2$ exactly when $E=2$.}
+\end{theorem}
+\begin{proofnote}{Tint-double}{complete}
+The first line follows from \ref{Tint-liftGrowth}, since
+$H+N''-\nu=E-L(D)$. In the second line the trivial input
+has order $-\nu$, so its first margin is $E$. The doubled
+target has parameter $\nu'+N''$. Use \ref{Tint-liftGrowth}
+and add $\mu+N''$ to its output order as required by
+\ref{Tint-star}. The assumptions are equivalent to positivity
+of $D,E,E-L(D),D-L(E)$. Equality at a zero margin is excluded.
+Parity follows from the equal parity of $N',N''$.
+
+For absolute integration repeat the proof of
+\ref{Tint-liftGrowth} in $x$ before the final comparison with
+$\Xi_s$. Multiply the resulting bound by $e^{-aN''T}$
+from \ref{Tint-oscillator} and the remaining Haar density.
+Up to a polynomial the result is
+\[
+              e^{-a(E-L(D))T-bI(t)}.
+\]
+It is integrable. At either fixed group element the other
+integral converges also by the individual positive margins,
+since $M$ is bounded as a function of either variable with
+the other fixed. The same estimates with projective seminorms
+on the triple tensors prove continuity and justify Fubini
+for the completions.
+\end{proofnote}
+
+\begin{theorem}[The integral double lift as a star quotient]\label{Tint-model}
+\uses{Tint-double,Tint-star,Tint-projective,Tint-quotient,Tint-polarization,Tint-data}
+Under the hypotheses of \ref{Tint-double} there is a
+topological $G_{s''}$-isomorphism
+\[
+ \bar\Theta_s^{s''}\bigl(\bar\Theta_{s'}^s(\pi')\bigr)
+ \simeq \pi'^{-}*\bar\Theta_{[s]}^{\dot s}(1).
+\]
+In the full Hausdorff version there is, without numerical
+hypotheses, the corresponding isomorphism
+\[
+ \check\Theta_s^{s''}\bigl(\check\Theta_{s'}^s(\pi')\bigr)
+ \simeq
+ \left(\pi'^{-}\widehat\otimes
+         \check\Theta_{[s]}^{\dot s}(1)\right)_{G_{s'^{-}},\mathrm{Haus}} .
+\]
+\record{Tint-model}{BMSZ, p.40, (7.7)--(7.9), with the corrected margins. Hausdorff variant used on p.47 in Theorem 7.12(d)}{howeIntegrals.model}
+\evidence{derived}
+\audit{The second formula permits residual terms for which no comparison of the full and integral lifts has been proved.}
+\end{theorem}
+\begin{proofnote}{Tint-model}{complete}
+On $\pi'\widehat\otimes S_{s,s'}\widehat\otimes S_{s'',s}$
+integrate first in $x$. By \ref{Tint-quotient} the first
+two factors on the left and right project onto the first
+integral lift and its smooth dual. Tensoring with the remaining
+oscillator preserves these projections by \ref{Tint-projective}.
+The pulled back second pairing is the double integral.
+
+For the opposite order, \ref{Tint-polarization} followed by
+the direct sum of the two Hom spaces gives
+\[
+        S_{s,s'}\widehat\otimes S_{s'',s}
+                  \simeq S_{\dot s,[s]}.
+\]
+Indeed the real structures, symplectic forms and positive
+polarizations add. The Schrödinger variables separate, and
+the compact characters multiply, including the reversed sign
+on the transported block. If $s$ has type $\widetilde C$
+the two genuine middle actions multiply to an action downstairs.
+If the other two factors are metaplectic, the two central
+involutions on their tensor each act by $-1$, so their
+product acts trivially as required for the block map.
+Choose the Haar measures compatibly under descent, or absorb
+the positive constant into the pairing. Integration first in
+$g$ therefore gives the second line of \ref{Tint-double}
+and the star operation. Both pulled back forms coincide by
+Fubini. Apply \ref{Tint-projective} to their left radicals.
+
+For the full version either order divides the same completed
+tensor by the closure of the sum of both relation spaces.
+Indeed the algebraic tensor of a quotient has just the
+corresponding algebraic tensor kernel, whose closure is the
+completed kernel by the proof of \ref{Tint-projective}.
+The closure of the remaining relations pulls back to the
+closure of the sum by openness. This proves the second
+isomorphism with the same action of the last group.
+\end{proofnote}
+
+\begin{proposition}[When the inequalities are necessary]\label{Tint-necessary}
+\uses{Tint-double,Tint-oscillator,Tint-cartan,Tint-growth}
+Let $B(g,x),C(1,g)$ be the two unit vacuum coefficients in
+\ref{Tint-double}. Suppose a measurable function $\phi$ on
+$G_{s'}$ has the upper bound of order $\mu$ and, for some
+$\varepsilon>0$, satisfies
+\[
+             |\phi(x)|\gg e^{-a\mu R-\rho_{s'}(r)}
+                         \quad\text{when }I(r)<\varepsilon .
+\]
+Then $\phi(x)B(g,x)C(1,g)$ is absolutely integrable precisely
+under the following tests. Require $D>0$ in positive source
+rank, $E>0$ in positive middle rank, and $D+E>\delta$ if
+both ranks are positive. The statement remains true with
+$e^{-aWT}$ replacing $C(1,g)$ and $W\in\mathbb R$ replacing
+$N''$ in $E$.
+\record{Tint-necessary}{Absolute convergence test of BMSZ\_estimate\_proofs, p.4, at 6081241e. Disjoint box proof at the boundary}{howeIntegrals.necessary}
+\evidence{derived}
+\audit{The lower bound includes all angular variables. No assertion of necessity for an arbitrary matrix coefficient is intended.}
+\end{proposition}
+\begin{proofnote}{Tint-necessary}{complete}
+By the two-sided vacuum bound the radial integrand is at
+most a polynomial multiplier of
+\[
+ j_s(t)j_{s'}(r)
+ \exp\bigl(-aET-2bI(t)-aDR-bI(r)+bM(t,r)\bigr)
+\]
+and on the specified region it is at least a positive constant
+times this expression. The off-diagonal count and the sum of
+the diagonal minima give
+$M\le I(t)+I(r)+\min(T,R)$.
+When both ranks are positive the exponential is bounded by
+$e^{-\xi(T+R)}$ for
+$\xi=\min(aE,aD,(aE+aD-b)/2)>0$, by considering $T\le R$
+and $R\le T$. In rank zero discard the missing variable.
+
+For necessity take a small closed box of positive volume in
+the interior of each available chamber, near zero with
+$I(r)<\varepsilon$. For a zero rank use a point of mass one.
+Translate the first available coordinates $t_0,r_0$ by
+$u,v\ge0$, respectively, a missing shift being zero. The
+moments are unchanged, the two $j$ factors are nondecreasing
+and $M$ increases by at least $\min(u,v)$. Hence the lower
+bound on a translate gains a factor at least
+$e^{-a(Eu+Dv)+b\min(u,v)}$. If any applicable test fails,
+take disjoint translates by large integer multiples of the
+corresponding axis or the diagonal. Each has a common positive
+lower bound for its integral, even in the equality case.
+\end{proofnote}
+
+\begin{corollary}[Optimal orders for coefficients with constant phase]\label{Tint-optimal}
+\uses{Tint-necessary,Tint-double,Tint-liftGrowth,Tint-radial,Tint-quotient,Tint-star,Tint-model,Tint-cartan}
+Assume both ranks are positive and $D,E>0$. Let $\phi$ be
+an actual source coefficient as in \ref{Tint-necessary}
+of an input of order $\mu$.
+\begin{enumerate}
+\item If for each $g$ the phase of $B(g,x)\phi(x)$ is
+independent of $x$ wherever nonzero, $H$ in
+\ref{Tint-double} is the greatest order of the first integral
+lift.
+\item If for each $x$ the phase of $B(g,x)C(1,g)$ is
+independent of $g$ wherever nonzero, $H_0$ is the greatest
+order of the doubled lift of the trivial input. Under this
+condition the existence of orders for the star test is
+equivalent to $D+E>\delta$.
+\end{enumerate}
+\record{Tint-optimal}{First and reverse order tests of BMSZ\_estimate\_proofs, p.5, at 6081241e}{howeIntegrals.optimal}
+\evidence{derived}
+\audit{The two phase hypotheses are separate. They can be checked on the compact characters because the radial vacuum coefficients are positive.}
+\end{corollary}
+\begin{proofnote}{Tint-optimal}{complete}
+The two orders are attained by \ref{Tint-liftGrowth} applied
+separately, without a double integral. In the first case
+\ref{Tint-quotient} gives a quotient coefficient of modulus
+$\int |B(g,x)\phi(x)|\,dx$. An order $\eta>H$ would make
+its product with $e^{-a(\nu-H)T}$ integrable in $g$, since
+the remaining radial weight is at most a polynomial times
+$e^{-a(\eta-H)T-bI(t)}$. But with $W=\nu-H$ the new
+$E$ equals $L(D)$, contrary to \ref{Tint-necessary}.
+
+In the second case use the oscillator identification in
+\ref{Tint-model} alone. The analogous coefficient has modulus
+$\int|B(g,x)C(1,g)|\,dg$ on the transported block. A greater
+ambient order $\eta>H_0$ restricts to order $\eta+N''$.
+Multiply by $e^{-a\mu_0 R-\rho_{s'}(r)}$ with
+$\mu_0=-H_0-N''$. The sum of the orders is positive, so the
+product is integrable by the Haar estimate. The new $D$ is
+$L(E)$, again impossible. Finally any witnesses for the star
+test would give integrability on this block against the
+original $|\phi|$, forcing $D+E>\delta$. Sufficiency is
+\ref{Tint-double}.
+\end{proofnote}
+
+\begin{example}[The exceptional quaternionic dimensions]\label{Tint-exception}
+\uses{Tint-necessary,Tint-optimal,Tint-radial,Tint-polarization,Tint-cartan,Tint-oscillator}
+For the trivial source where allowed, take $\mu=-\nu'$ and
+suppose $D,E>0$. The absolute vacuum integral fails exactly
+when both ranks are positive and the middle type and sizes
+satisfy one of the rows
+\[
+ \begin{array}{c|cc}
+ C^*&N+4=2N'&N''+8=3N'\\
+ D^*&N=2N'&N''+4=3N'
+ \end{array}
+\]
+In particular $s=(C^*,2,2)$, $s'=s''=(D^*,2,2)$ has
+$D=E=2$ with $\delta=4$. Both orders of iterated vacuum
+integration diverge although every fixed-variable slice is finite.
+\record{Tint-exception}{BMSZ\_estimate\_proofs, pp.6--8, at 6081241e. Counterexample to the second and fourth convergence assertions in BMSZ, pp.39--40, Proposition 7.4}{howeIntegrals.exception}
+\evidence{derived}
+\audit{This obstructs the convergence assertions and the printed Fubini proof. It does not decide possible module comparisons defined by other means at the excluded endpoint.}
+\end{example}
+\begin{proofnote}{Tint-exception}{complete}
+The reference lower weight for $1$ is $e^{bI(r)}$, bounded
+on the specified region. The only failures of the third test
+for positive margins occur at $E=2$ in quaternionic type
+and then $D=N-2\nu'$ is positive even, so $D=2$. Substituting
+the two values of $\nu,\nu'$ gives the rows.
+
+In the displayed rank one example both vacuum characters
+are trivial by balance. Put
+$\mathcal L(t,r)=(\cosh(t+r)\cosh(t-r))^{-1/2}$.
+The coefficient product on the chamber is
+$\mathcal L(t,r)^4\mathcal L(t,0)^4$. The Haar densities
+are multiples of $\sinh(2t)^3$ and $\sinh(2r)$. Thus for
+$t,r\ge1$ the positive integrand with densities is comparable
+to $e^{-2|t-r|}$. The positive margins give finite slices,
+while the diagonal strip forces both iterated integrals to
+diverge. Here $\nu=3$, $\nu'=1$ and the optimal orders
+by \ref{Tint-optimal} are $H=-1$ and $H_0=-3$. The first
+is precisely the excluded endpoint $\nu-N''$, and the
+second makes the star test impossible. The uncorrected
+Proposition 6.12 would give $H=1$.
+\end{proofnote}
+
+\section{Star quotients of Siegel series}\label{sec:Tint-open}
+
+\begin{lemma}[Induced sections and strict tensor sequences]\label{Tint-induced}
+\uses{Tpf-wallach,L-subrepresentation,L-induce,L-compactTypes,L-exact,L-stageInduction,L-quotientHalfDensity,H-contragredient,Tint-projective}
+In the real classical groups and covers above, normalized
+smooth parabolic induction of a Casselman--Wallach module
+is Casselman--Wallach. Its dual is the normalized induction
+of the smooth dual via compact integration. A Casselman--Wallach
+input $E$ here is nuclear and $E\widehat\otimes(-)$ preserves
+strict short exact sequences of Fréchet spaces.
+\record{Tint-induced}{Wallach I, Proposition 4.2.3, p.113, Lemma 5.2.2, pp.140--141, and Proposition 5.5.5, p.155. Compact section and tensor deductions for BMSZ, pp.41--47}{howeIntegrals.induced}
+\evidence{source}
+\audit{Finite generation for arbitrary minimal parameters is the external input in addition to the globalization and subrepresentation theorems. The proof gives the topological exactness needed in Theorem 7.12(d).}
+\end{lemma}
+\begin{proofnote}{Tint-induced}{reference}
+On compact-finite modules embed the Levi input in a minimal
+principal series with finite-dimensional inducing module by
+\ref{L-subrepresentation}, in the finite-cover class specified
+in \ref{Tpf-wallach}. By the compact restriction formula
+\ref{L-compactTypes}, induction preserves the injection, and
+\ref{L-stageInduction} puts the result in a minimal induction
+for the large group. Equivalently for this algebraic use of
+stages, evaluate the inner section at $1$ and recover it by
+the formula at $mg$ for $m$ in the Levi. Compact-finite
+sections have values in a fixed finite-dimensional span on
+the compact by evaluation of their finite translate space.
+A finite-dimensional minimal parabolic module has a filtration
+with simple factors trivial on the unipotent radical and scalar
+on the split torus. Indeed the radical invariants are nonzero
+by positive root shifts on the finite weight set and are stable,
+and the split torus is then central in the Levi. Apply
+\ref{L-exact} to this filtration. Admissibility is immediate
+for its minimal factors from the compact formula, and finite
+generation for the compact Levi representation and arbitrary
+split parameter is Wallach I, 5.5.5. The finite-length assertion
+of \ref{Tpf-wallach} passes to the original embedding.
+
+In the smooth compact picture orbit differentiation is the
+chain rule with the smooth parabolic decomposition in local
+coordinates. The action is moderate. To see the bounds, move
+$kg$ to $p k'$ and use compact seminorms given by finitely
+many right infinitesimal derivatives on the full group
+restricted to $K$. They include the compact derivatives and
+are continuous by the induction formula. Under right translation
+the differential words change by $\operatorname{Ad}(g^{-1})$,
+then covariance at $pk'$ uses only $\delta_P(p)^{1/2}$ and
+the Levi action. The norms of $p,p^{-1}$ are bounded by
+the defining norms of $g,g^{-1}$ up to compact constants.
+Its diagonal Levi blocks and their inverses obey the same
+bounds in an adapted flag basis. This gives polynomial bounds
+also for character powers, and on covers by pullback of the
+norm. Thus the smooth induction is in the claimed category.
+The compact pairing is invariant by \ref{L-quotientHalfDensity}
+and perfect on dual compact types by the compact formula.
+Restricted duality and globalization give the asserted dual.
+
+For the tensor assertion apply the minimal embedding to $E$
+itself. By \ref{Tpf-wallach} the embedding is closed in
+smooth sections, hence $E$ is a closed subspace of a finite
+sum of smooth function spaces on a compact manifold. Localization
+by a finite smooth partition and extension inside coordinate
+cubes realize this in a finite sum of smooth function spaces
+on tori, with continuous reconstruction. Use their Fourier
+Sobolev norms $p_j$ restricted to $E$. For each $j$ the
+Hilbert completions have a trace class inclusion
+$E_{j+d}\to E_j$ for $d$ greater than the largest torus
+dimension. Indeed the ambient Fourier multipliers
+$(1+\|m\|^2)^{-d/2}$ are summable, and restriction followed
+by orthogonal projection preserves the trace class bound.
+This gives the nuclear seminorm criterion directly.
+
+More explicitly, for a continuous seminorm $q$ on a Fréchet
+space $U$ and $z\in E\otimes U$ that inclusion yields
+\[
+ (p_j\otimes_{\rm proj}q)(z)\le C_j
+       \sup_{|\alpha|\le p_{j+d},\,|\beta|\le q}
+                       |(\alpha\otimes\beta)(z)|.
+\]
+Expand the inclusion in unit rank one terms with summable
+coefficients and apply each domain functional to the first
+factor. The remaining $q$-norm is the supremum over the
+indicated $\beta$. Passing to normed completions preserves
+the projective seminorm on finite tensors since bounded
+bilinear forms extend. If $U\subset V$ is a closed Fréchet
+subspace, choose $q$ dominated by the restriction of a
+seminorm on $V$. Hahn--Banach extends the functionals in
+this supremum with the same domination. The resulting
+bound proves that the tensor inclusion has the subspace
+topology before completion, hence closed image afterwards.
+The description of the completed kernel in
+\ref{Tint-projective} finishes the proof.
+\end{proofnote}
+
+\begin{definition}[The open orbit data]\label{Tint-graph}
+\uses{Tint-polarization,Tint-star,Tint-siegel,Tint-induced}
+Assume $\dot s$ split, $p''=p'+\kappa$, $q''=q'+\kappa$
+and $\kappa\ge0$. Write $H=G_{s'}$, $G=G_{s''}$, and
+$V_{s''}=V_{s'}\oplus V_0$ with $V_0=X_0\oplus Y_0$
+split of signature $s_0=(\star_0,\kappa,\kappa)$.
+Use $\star_0=\star''$ except that $B$ becomes $D$. In $V_{\dot s}$ use
+\[
+ X=\{(\iota v,v):v\in V_{s'}\}\oplus X_0,\qquad
+ Y=\{(\iota v,-v):v\in V_{s'}\}\oplus Y_0 .
+\]
+Write $\dot P$ for the stabilizer of $X$ and $P_0$ in $G$
+for the stabilizer of $X_0$. With $R_0$ the Siegel Levi on
+the split piece and $N_0$ the unipotent radical of $P_0$,
+its Levi is the image of $H\times R_0$. Put
+$Q=R_0N_0\subset G$ and $Z=H\cap Q$. We write $h$ also
+for the copy in $G$ and $h^-$ for the other block in $\dot G$.
+For a character $\dot\chi$ as in \ref{Tint-siegel} put
+\[
+ \chi_0=\dot\chi|_{R_0},\qquad
+ \chi'(h)=\dot\chi(h^-h),\qquad
+ J(\dot\chi)=\operatorname{Ind}_{P_0}^G
+        ((\pi'\otimes\chi')\boxtimes\chi_0).
+\]
+Impose genuineness of $\pi'$ and $\dot\chi$ in the metaplectic
+case. The character of the diagonal is quadratic, allowing
+the trivial character. Indeed in the linear cases Levi
+characters factor through the determinant on a real linear
+group, or through the positive norm on a quaternionic one.
+The diagonal determinant is a sign in the real orthogonal
+case and one otherwise. In the covered case the connected
+symplectic diagonal has trivial character by its perfect
+Lie algebra, and the two kernel factors cancel. The kernel
+of the Levi block map is trivial in the linear case and is
+the diagonal pair of kernel involutions on the cover. Thus
+$Z$ is trivial or this common order two subgroup and the
+inducing representation descends. In dimension zero retain
+the kernel of the pulled back cover.
+\record{Tint-graph}{BMSZ, pp.40--41, (7.9)--(7.13). Block notation for the open integral}{howeIntegrals.graph}
+\evidence{derived}
+\audit{The Levi with its kernel is needed even for $\kappa=0$. For $B$ and $D$ the split piece has orthogonal type $D$ irrespective of the parity of the first block.}
+\end{definition}
+
+\begin{lemma}[The open graph and its measure]\label{Tint-openOrbit}
+\uses{Tint-graph,Tint-data,L-quotientHalfDensity,L-parabolicHaar}
+The $G$-orbit of $\dot P$ in $\dot P\backslash\dot G$
+is open, conull for compact probability and isomorphic to
+$Q\backslash G$. On $Q$,
+\[
+                   \delta_{\dot P}=\delta_Q=\delta_{P_0},
+\]
+where $\delta_Q$ is the absolute determinant of the adjoint
+action on $\mathfrak q$. For sections $f,f'$ of the two
+opposite Siegel characters with product supported compactly
+in this orbit,
+\[
+ \int_{\dot K} f(k)f'(k)\,dk
+       =C\int_{K_{s''}}\int_H f(hk)f'(hk)\,dh\,dk
+\]
+for a fixed $C>0$ depending only on Haar normalizations.
+\record{Tint-openOrbit}{BMSZ, pp.41--43, (7.15)--(7.16). Open orbit, compact measure and multiplier calculations in classical\_estimates at 6081241e}{howeIntegrals.openOrbit}
+\evidence{derived}
+\audit{The complement has measure zero on every component. The formula integrates sections of a density, so no unweighted invariant probability on the noncompact open orbit is asserted.}
+\end{lemma}
+\begin{proofnote}{Tint-openOrbit}{complete}
+Represent a flag by the maximal isotropic subspace
+$\dot g^{-1}X$. The open condition is that projection to
+$V_{s'^{-}}$ is onto. Its kernel $U$ in $V_{s''}$ has
+dimension $\kappa$. Isotropy then makes the induced map from
+$V_{s'^{-}}$ to $U^\perp/U$ an isometry after reversing
+the first form. Both spaces have dimension $N'$. Complete
+a basis of $U$ to hyperbolic pairs, respecting the real or
+quaternionic structure. This is done by choosing dual vectors
+and subtracting half their mutual Gram matrix in the original
+isotropic directions. The orthogonal complement of these
+pairs realizes $U^\perp/U$. Hence an isometry of the second
+space carries this graph to the stated one, using the given
+isometry on the complement and a paired basis on the hyperbolic
+part. Conversely stabilizing the graph requires fixing $X_0$
+as a subspace and acting trivially on $X_0^\perp/X_0$. This
+is $Q$ including the kernel on the cover. The orbit map of
+Lie homogeneous spaces gives the asserted diffeomorphism.
+
+In compact coordinates failure of the projection forces the
+vanishing of the minor obtained by projecting the graph
+summand of $\dot k^{-1}X$. It is one at the identity in the
+fixed bases. For the disconnected real orthogonal compact
+group each component has a representative preserving the
+two block spaces, by sign changes in the positive and negative
+spaces. The same minor is invertible there. The determinant
+is real analytic on each component, so its zero set has
+measure zero. Indeed at a zero some derivative of least
+positive order is nonzero by analyticity. The zero belongs
+to a regular level hypersurface of a derivative one order
+lower. Countably many charts and derivatives suffice.
+Finite preimages preserve this conclusion.
+
+At the base point the orbit diffeomorphism identifies the
+tangent quotients with their actions of $Q$. Their absolute
+adjoint determinants are the inverses of the two modulus
+characters by unimodularity upstairs, proving the first
+equality. For the second, $Q$ is normal in $P_0$ with quotient
+$H/Z$, and $Q$ acts trivially on this quotient. Finally
+$F=ff'$ transforms by $\delta_Q$. Integration of $F(hg)$
+in $h$ gives a section transforming by $\delta_{P_0}$,
+since $H$ is unimodular and normalizes $Q$ preserving
+its modulus. This is integration of the density in local
+product coordinates for $Q\backslash G\to P_0\backslash G$
+with fiber $H/Z$. Compact integration over the base gives a
+right translation invariant functional on compactly supported
+densities. The two smooth positive normalizations have a
+constant ratio by transitivity, proving the formula. The
+finite covering degree is absorbed in $C$.
+\end{proofnote}
+
+\begin{lemma}[The integral on compactly supported graph sections]\label{Tint-open}
+\uses{Tint-graph,Tint-openOrbit,Tint-induced,Tint-star,L-compactTypes}
+Inside $\pi'\widehat\otimes I(\dot\chi)$ use smooth
+$\pi'$-valued sections supported in a compact subset of
+$Q\backslash G$ and extended by zero. On this subspace the map
+\[
+        \xi(F)(z)=\int_H\chi'(h)\pi'(h)F(h^{-1}z)\,dh
+\]
+is $G$-equivariant and onto $J(\dot\chi)$. There is a continuous
+linear right inverse with image supported in one fixed compact
+subset of the open orbit. The analogous map $\xi^\vee$ using
+the inverse character and the dual input is onto
+$J(\dot\chi)^\vee$. On the indicated subspaces the star
+integral equals
+$C\langle\xi(F),\xi^\vee(F')\rangle$ with $C$ as in
+\ref{Tint-openOrbit}.
+\record{Tint-open}{BMSZ, pp.42--43, (7.17) and Lemma 7.6. Compact support version of the comparison in open\_integrals and classical\_estimates at 6081241e}{howeIntegrals.open}
+\evidence{derived}
+\audit{Compact supports inside the open orbit suffice for this argument. The right inverse is linear and continuous and need not intertwine the group.}
+\end{lemma}
+\begin{proofnote}{Tint-open}{complete}
+For a compact base $B$ and a line bundle $\mathcal L$, smooth
+$E$-valued sections of $E\otimes\mathcal L$ with $E$ Fréchet
+identify with $E\widehat\otimes C^\infty(B,\mathcal L)$.
+To check the inverse, localize by a finite partition in bundle
+charts and extend to periodic smooth functions inside cubes.
+The Fourier coefficients decay faster than every power in
+each seminorm of $E$ by integration by parts. Multiplying by
+the Fourier modes and chart cutoffs costs at most a fixed power
+in any chosen smooth seminorm. The series therefore converges
+in every projective seminorm and defines a continuous inverse
+by local Fourier inversion and density of elementary tensors.
+Apply this on the ambient compact flag.
+
+The integrand of $\xi$ has compact support in $h$ locally
+uniformly for $z$ in a compact set. Indeed this is ordinary
+fiber integration over $H/Z$ with $Z$ finite. In local
+trivializations a compact set on the open orbit has compact
+fiber coordinates over smaller compact charts. This proves
+smoothness and continuity for fixed support by differentiating
+the integral. Right $G$-equivariance is immediate. Replacing
+$z$ by $h_0z$ gives the factor $\chi'(h_0)\pi'(h_0)$.
+For $q\in Q$ commute it past $h^{-1}$ using normality,
+the shared modulus and the fact that its $R_0$ character
+is unchanged. This gives exactly the normalized $P_0$
+covariance.
+
+For surjectivity choose smooth local representatives $z_y$
+of $P_0\backslash G$, use a finite partition of unity and
+treat a section $u$ supported inside one chart. Choose a
+smooth compactly supported $Z$-invariant bump $\beta$ on $H$
+of integral one. In the orbit line bundle specify
+\[
+ F(h^{-1}z_y)=
+       \beta(h)\chi'(h)^{-1}\pi'(h)^{-1}u(z_y).
+\]
+The only ambiguity on the fiber is $Z$. The descent condition
+of \ref{Tint-graph} gives exactly the required line character
+under a change by $Z$. Extend by covariance and by zero.
+The resulting section has fixed compact support inside the
+orbit. This construction is continuous in the smooth section
+topology by compact support, the chain rule and continuity of
+the smooth action and its derivatives on compact sets.
+It reproduces $u$ under $\xi$. Sum over the partition,
+and do the same for the dual.
+
+For the pairing take $F=v\otimes f$, $F'=v'\otimes f'$.
+The right translate by $x^-$ on $f$ at $hk$ equals
+$\chi'(x) f(x^{-1}hk)$, since $x^-x$ lies in $\dot P$ with
+unit modulus. By \ref{Tint-openOrbit} the integrand after
+the compact pairing, up to the constant, is
+\[
+  \chi'(x)\langle\pi'(x)v,v'\rangle
+                   f(x^{-1}hk)f'(hk)\,dx\,dh\,dk .
+\]
+Put $b=h^{-1}$ and $a=h^{-1}x$. Haar measure becomes
+$da\,db$, and $x=b^{-1}a$. This is exactly the compact
+pairing of $\xi$ with $\xi^\vee$, using the inverse character
+on the second integral. The fiber coordinates of the supports
+are compact for $k$ in the compact group. Fubini and the
+same computation for vector-valued sections are justified
+there, either directly or by the Fourier approximation with
+a fixed cutoff.
+\end{proofnote}
+
+\begin{lemma}[Cutoff tests of both radicals]\label{Tint-cutoff}
+\uses{Tint-siegel,Tint-star,Tint-graph,Tint-openOrbit,Tint-open,Tint-radial}
+Suppose $\mu>2|\nu_{\dot\chi}|-\kappa-c$ for an order $\mu$
+of $\pi'$. A left tensor in the full star integral annihilates
+all right tensors exactly when it annihilates the right tensors
+supported compactly in the open orbit. The same assertion holds
+with the roles exchanged.
+\record{Tint-cutoff}{BMSZ, p.43, Lemma 7.7 and (7.18). Projective seminorm extension of the compact supremum argument}{howeIntegrals.cutoff}
+\evidence{derived}
+\audit{The cutoff functions need not tend to one in the smooth topology. Uniform control uses the compact supremum in (6.6).}
+\end{lemma}
+\begin{proofnote}{Tint-cutoff}{complete}
+Take increasing compact subsets exhausting the open orbit
+with each contained in the next interior. Pick smooth bumps
+$\beta_i$ supported there, valued in $[0,1]$ and equal to one
+on the $i$-th compact set. The functions
+$\eta_j=1-\prod_{i\le j}(1-\beta_i)$ have compact support in
+the orbit and increase to one almost everywhere on the flag
+by \ref{Tint-openOrbit}. For elementary tensors multiply the
+right section by $\eta_j$. At fixed $x$ the compact integral
+converges by bounded convergence. Its absolute majorant is the
+one in \ref{Tint-siegel} with the original section suprema.
+Combined with the source coefficient the margin is
+\[
+   \mu+\lambda+N''=\mu+c-2|\nu_{\dot\chi}|+\kappa>0,
+\]
+since $|\dot s|=N'+N''$ and $N''=N'+2\kappa$.
+This gives an integrable majorant independent of $j$ by
+\ref{Tint-radial}. For cutoffs in the left section the
+pointwise statement is unchanged since translation of the
+compact flag preserves null sets.
+
+For a completed tensor multiplication by each fixed cutoff
+is continuous and its support lies in the same compact set
+as the cutoff, by the section description in \ref{Tint-open}.
+The forms obtained by inserting any one of these operators
+satisfy the same estimate by fixed projective seminorms.
+Convergence on finite sums therefore passes by approximation
+to each pair of completed tensors. Vanishing against the
+indicated tests implies vanishing against every tensor.
+\end{proofnote}
+
+\begin{theorem}[Star operation gives normalized induction]\label{Tint-starInduction}
+\uses{Tint-graph,Tint-induced,Tint-star,Tint-siegel,Tint-open,Tint-cutoff,Tint-dual}
+If $\pi'$ has order $\mu>2|\nu_{\dot\chi}|-\kappa-c$, then
+the star operation converges and
+\[
+ \pi'^{-}* I(\dot\chi)\ \simeq\
+ \operatorname{Ind}_{P_0}^{G}
+             ((\pi'\otimes\chi')\boxtimes\chi_0)
+\]
+as smooth topological $G$-representations.
+\record{Tint-starInduction}{BMSZ, pp.41--44, Theorem 7.5, (7.14), Lemmas 7.6--7.8. Compact support proof with the smooth pairing criterion}{howeIntegrals.starInduction}
+\evidence{derived}
+\audit{The constant comparing the two Haar normalizations affects the pairing by a positive scalar only. The order requirement uses $c=2$ for both quaternionic cases.}
+\end{theorem}
+\begin{proofnote}{Tint-starInduction}{complete}
+Convergence is the margin calculation in \ref{Tint-cutoff}.
+Write $A=\pi'\widehat\otimes I(\dot\chi)$ with the output
+action and $J=J(\dot\chi)$. Use the continuous right inverse
+of $\xi^\vee$ from \ref{Tint-open} to pair $A$ with $J^\vee$,
+dividing the star pairing by $C$. This pairing is independent
+of the right inverse. Indeed a compactly supported section in
+$\ker\xi^\vee$ is killed by every compactly supported left
+section by \ref{Tint-open}, hence by every left tensor by
+\ref{Tint-cutoff}. The same argument proves invariance since
+translation preserves compact support in the orbit. Its left
+radical is the full star radical by the other cutoff assertion.
+Its right radical is zero by surjectivity of $\xi$ and the
+nondegenerate induced pairing. Since $J$ is Casselman--Wallach
+by \ref{Tint-induced}, apply \ref{Tint-dual} to obtain the
+topological isomorphism.
+\end{proofnote}
+
+\section{The critical ranks and the four branches}\label{sec:Tint-critical}
+
+\begin{lemma}[The two numerical tests at critical size]\label{Tint-margins}
+\uses{Tint-graph,Tint-double,Tint-liftGrowth,Tint-convergence,Tint-cartan,Tint-exception}
+Let $s$ have type $\star$ and size $k\ge2$, odd for $B$
+and even otherwise. Assume $s',s''$ of dual type as in
+\ref{Tint-double}, and the split setup of \ref{Tint-graph}
+with
+\[
+ \dot p=\dot q=N'+\kappa=
+ \begin{cases}
+ k-1&\star=B,D,\\
+ k+1&\star=C,\widetilde C,\\
+ k&\star=C^*,D^* .
+ \end{cases}
+\]
+Unitary character twists of the input preserve its orders.
+For each middle signature of this size, test $D>0$ for
+the first integral. With the order supplied by
+\ref{Tint-liftGrowth} the tests for the second are
+\[
+\begin{array}{c|cc|cc}
+ \star&D&E&\text{convergence}&\text{overconvergence}\\ \hline
+ B&\mu+\kappa+1&2&\mu>-\kappa-1&\mu>-\kappa\\
+ C,\widetilde C,D&\mu+\kappa+1&2&\mu>-\kappa-1&\mu>-\kappa-1\\
+ C^*&\mu+\kappa+3&2&\mu>-\kappa-1&\mu>-\kappa\\
+ D^*&\mu+\kappa+1&6&\mu>-\kappa-1&\mu>-\kappa-1
+\end{array}
+\]
+In particular $\mu>-\kappa-1$ suffices for \ref{Tint-double}.
+For a middle signature of type $C^*$ and size $k-2$ instead,
+the two margins are $D-2=\mu+\kappa+1$ and $6$.
+\record{Tint-margins}{BMSZ, pp.44--46, (7.19)--(7.22), Lemma 7.11 and Theorem 7.12. Project correction in BMSZ\_estimate\_proofs, p.3, at 6081241e}{howeIntegrals.margins}
+\evidence{derived}
+\audit{The last two columns test the available exponent. In type $C^*$ the printed hypothesis of Lemma 7.11 allows $\mu>-\kappa-3$, which alone need not even give the second ordinary convergence.}
+\end{lemma}
+\begin{proofnote}{Tint-margins}{complete}
+Use $N''=N'+2\kappa$ and substitute the dual type's
+$\nu'$ from \ref{Tint-cartan}. This gives the displayed
+$D$ and $E=2(\dot p-\nu)$. The two tests on the second
+margin are
+\[
+                 E>L(D),\qquad E>L(D)+\nu_s^+-\nu.
+\]
+For $B$ they say $D>0$ and $D>1$, respectively. In the
+other ordinary rows both say $D>0$. For $C^*$ they say
+$D>2$ and $D>3$. For $D^*$ both follow from $D>0$ since
+$L(D)<4$. Reducing $k$ by two at fixed ends subtracts two
+from $D$ and adds four to $E$. A unitary twist changes a
+coefficient by a factor of absolute value one.
+For the failure of the weaker printed hypothesis use
+\ref{Tint-exception} with $\kappa=0$, $\mu=-1>-3$.
+This endpoint is excluded by the strict hypothesis of
+Theorem 7.12.
+\end{proofnote}
+
+\begin{lemma}[Identification of the trivial-input terms]\label{Tint-trivial}
+\uses{Tint-margins,Tint-radial,Tint-polarization,Tint-oscillator,Tint-quotient,Tint-convergence,Tsi-criticalRallis}
+For every middle signature $u$ of size $k$ in
+\ref{Tint-margins} the trivial input on $G_{[u]}$ is
+overconvergent for the lift to $G_{\dot s}$. The projection
+\[
+ Q_u=\check\Theta_{[u]}^{\dot s}(1)
+     \longrightarrow\bar\Theta_{[u]}^{\dot s}(1)
+\]
+is an isomorphism. This holds also for the size $k-2$
+terms of type $C^*$.
+\record{Tint-trivial}{BMSZ, p.45, Lemmas 7.9(e) and 7.10. Quaternionic count of Schrödinger coordinates as in quaternion\_doubling at 6081241e}{howeIntegrals.trivial}
+\evidence{derived}
+\audit{The mixed term plays no role because only the middle group is integrated. The trivial input in the $\widetilde C$ case belongs to the linear group $G_{[u]}$.}
+\end{lemma}
+\begin{proofnote}{Tint-trivial}{complete}
+The trivial order $-\nu_u$ gives margin $|\dot s|-2\nu_u$,
+equal to $2$ or $6$ by \ref{Tint-margins}. Both exceed
+$\nu_u^+-\nu_u$. The middle compact group fixes the Gaussian
+by \ref{Tint-polarization}, since the other signature is
+balanced. Hence \ref{Tint-oscillator} gives an everywhere
+positive diagonal coefficient. Its integral is finite and
+nonzero. Equivalently, in the polarization on the split
+space the real configuration space is the sum of $\dot p$
+copies of the real defining space in the ordinary rows,
+and $\dot p/2$ copies of the underlying real space of
+$V_u$ in the quaternionic rows. Indeed $\dim_{\mathbb H}X=
+\dot p/2$ there, so the real dimension is
+$(\dot p/2)(2|u|)=\dot p|u|$ in agreement with half the
+real symplectic dimension. The Gaussian is positive under
+the natural change of variables. Now the full terms are
+irreducible by \ref{Tsi-criticalRallis}, so the nonzero
+projections are isomorphisms.
+\end{proofnote}
+
+\begin{lemma}[The tests under an ambient inclusion]\label{Tint-tests}
+\uses{Tint-star,Tint-induced,Tint-projective,Tpf-wallach,H-contragredient,Tsi-residualCokernel}
+Let $V_1\hookrightarrow V_2$ be an injection in the ambient
+Casselman--Wallach category for which both star tests with
+$\pi'^{-}$ converge. Then the inverse image of the second
+star radical is exactly the first. The induced arrow on star
+quotients is injective. A finite direct sum gives a direct sum
+of quotients. Given an ambient quotient $V_3=V_2/V_1$, if
+the first two star quotients are Casselman--Wallach on $G$,
+the cokernel of the induced arrow is a quotient of
+\[
+       (\pi'^{-}\widehat\otimes V_3)_{G_{s'^{-}},\mathrm{Haus}} .
+\]
+\record{Tint-tests}{BMSZ, pp.46--47, proof of Theorem 7.12(d). Test comparison in star\_functor at 6081241e, specialized to smooth duals of ambient Casselman--Wallach modules}{howeIntegrals.tests}
+\evidence{derived}
+\audit{The final ambient term need not satisfy a star test. This proves the annihilator equality required for Tsi-residualCokernel.}
+\end{lemma}
+\begin{proofnote}{Tint-tests}{complete}
+The ambient inclusion has closed image. Its smooth dual is
+onto by compact-finite restricted duality and the exact
+globalization equivalence \ref{Tpf-wallach}. In particular a
+test on $V_1$ lifts to a smooth test on $V_2$, and every
+test on $V_2$ restricts to the corresponding smooth one on
+$V_1$. This uses the module inclusion, avoiding any assertion
+that an arbitrary distribution extends as a smooth vector.
+The two star integrals for these paired tests agree pointwise
+on elementary tensors and hence agree after integration and
+completion. Tensoring the dual projection stays onto by
+\ref{Tint-projective}. This proves the radical equality.
+Finite sums follow by taking tests supported in each summand.
+Finally \ref{Tint-induced} gives strict exactness after
+tensoring with the input. Apply \ref{Tsi-residualCokernel}
+to these invariant test families. Closedness of the first
+arrow uses the two specified output finiteness conditions.
+\end{proofnote}
+
+\begin{theorem}[Double integral lifts and normalized parabolic induction]\label{Tint-branches}
+\uses{Tint-margins,Tint-trivial,Tint-starInduction,Tint-tests,Tint-model,Tint-graph,Tint-quotient,Tint-induced,Tsi-criticalRallis,Tsi-residualCokernel}
+Keep \ref{Tint-margins} and take $\mu>-\kappa-1$. Let
+$\mathcal S_{\star,j}$ denote all signatures of type $\star$
+and size $j$. Write
+\[
+ A_u(\sigma)=\bar\Theta_{u}^{s''}
+                 \bigl(\bar\Theta_{s'}^{u}(\sigma)\bigr),
+ \qquad
+ F_u(\sigma)=\check\Theta_{u}^{s''}
+                 \bigl(\check\Theta_{s'}^{u}(\sigma)\bigr).
+\]
+Use $J_\gamma=\operatorname{Ind}_{P_0}^G
+(\pi'\boxtimes\gamma)$ and the following Siegel characters
+$\dot\chi$, with $\chi_0=\dot\chi|_{R_0}$. For $B,D$ take
+the two genuine fourth-root characters, respectively the
+two characters of square one, denoting the second restriction
+by $\chi_0'$. For $C,\widetilde C$ use the trivial character.
+For $C^*,D^*$ use the positive square root of the complex
+determinant on $X,Y$, respectively. Then
+\begin{enumerate}
+\item For $B,D$,
+\[
+           \bigoplus_{u\in\mathcal S_{\star,k}} A_u(\pi')
+                        \simeq J_{\chi_0}\oplus J_{\chi_0'} .
+\]
+\item For $C,\widetilde C$, $u=(\star,k/2,k/2)$,
+\[
+ A_u(\pi')\oplus
+      \bigl(A_u(\pi'\otimes\det_{s'})\otimes\det_{s''}\bigr)
+                         \simeq J_{\chi_0}.
+\]
+\item For $D^*$, $u=(D^*,k/2,k/2)$,
+$A_u(\pi')\simeq J_{\chi_0}$.
+\item For $C^*$ there is a strict exact sequence
+\[
+ 0\longrightarrow\bigoplus_{u\in\mathcal S_{C^*,k}} A_u(\pi')
+ \longrightarrow J_{\chi_0}\longrightarrow\mathcal J
+ \longrightarrow0,\qquad
+ \bigoplus_{u\in\mathcal S_{C^*,k-2}} F_u(\pi')
+                    \twoheadrightarrow\mathcal J .
+\]
+\end{enumerate}
+\record{Tint-branches}{BMSZ, pp.44--47, (7.19)--(7.22), Lemma 7.9 and Theorem 7.12. Corrected estimates and tests in BMSZ\_estimate\_proofs and star\_functor at 6081241e}{howeIntegrals.branches}
+\evidence{derived}
+\audit{Part (d) uses a quotient of a sum of double full lifts. There is no claim that the small terms can be replaced by their integral quotients, or that this last surjection is an isomorphism.}
+\end{theorem}
+\begin{proofnote}{Tint-branches}{complete}
+For these characters $\chi'$ on the graph in
+\ref{Tint-graph} is trivial. In the ordinary rows
+$\nu_{\dot\chi}=0$. In the quaternionic rows
+$\nu_{\dot\chi}=1/2,-1/2$, since the determinant on $Y$
+is the inverse of that on $X$. In the real Jacobian notation
+of \ref{Tsi-criticalRallis} these exponents become
+$1/4,-1/4$. Thus the hypothesis of \ref{Tint-starInduction}
+is exactly $\mu>-\kappa-1$ in every row.
+
+Apply $\pi'^{-}*(-)$ to the isomorphisms and the first arrow
+of the sequence in \ref{Tsi-criticalRallis}. The principal
+series terms become the indicated inductions. Each size $k$
+term $Q_u$ is the corresponding integral lift of the trivial
+input by \ref{Tint-trivial}. Its star test converges by
+\ref{Tint-margins} and \ref{Tint-model} identifies the result
+with $A_u(\pi')$. For a twist of $Q_u$ by the ambient determinant,
+move its character on the transported block into the input
+coefficient in the integral. On the other block the action
+retains its determinant. This gives exactly the two twists in
+the second formula. The determinant is unitary and so preserves
+the numerical margin. The finite sum and isomorphism assertions
+now follow by \ref{Tint-tests}.
+
+In the last case the size $k$ star quotient and the induction
+are Casselman--Wallach by \ref{Tint-quotient} and
+\ref{Tint-induced}. The last assertion of \ref{Tint-tests}
+makes the cokernel a quotient of the full Hausdorff
+coinvariants of the size $k-2$ terms tensored with $\pi'^{-}$.
+Apply the full version of \ref{Tint-model} to each. This is
+precisely the displayed surjection. No second integral through
+size $k-2$ is used.
+\end{proofnote}
+
+\section{What the cycle comparison and the induction use}\label{sec:Tint-induction}
+
+\begin{example}[Convergence and overconvergence separate]\label{Tint-spherical}
+\uses{Tint-margins,Tint-xi,Tint-cartan,Tint-induced,Tint-growth,Tint-polarization,Tint-optimal,Tint-necessary,Tint-double}
+In \ref{Tint-margins} take a balanced $C^*$ middle
+signature and both ranks positive. For $\nu'>0$ take
+$0\le\tau<3$ with $\kappa+\tau\le\nu'$. There is a
+spherical minimal principal series on $G_{s'}$ of order
+$\mu=-\kappa-\tau$ for which the largest order of the
+first integral lift is
+\[
+                      H=\nu+1-\tau-N''.
+\]
+The second lift is convergent exactly for $\tau<1$, and
+is never overconvergent. The same strict test $\tau<1$
+governs the reverse star test and absolute convergence on
+the selected vacuum tensors.
+\record{Tint-spherical}{Spherical family in BMSZ\_estimate\_proofs, p.6, at 6081241e. Comparison with BMSZ, pp.45--46, Lemma 7.11}{howeIntegrals.spherical}
+\evidence{derived}
+\audit{Here $\tau$ is a real parameter. Below, $\tau$ in the notation of BMSZ section 10 denotes a painted parameter.}
+\end{example}
+\begin{proofnote}{Tint-spherical}{complete}
+Write $j$ for the positive Iwasawa half-modulus on $G_{s'}$
+as in \ref{Tint-xi}, and use the spherical induction with
+total covariance $j^\sigma$, where
+$\sigma=1+\mu/\nu'\in[0,1]$. The dual covariance is
+$j^{2-\sigma}$. Constant compact sections give the positive
+bi-invariant coefficient $\phi(x)=\int_{K_{s'}}j(kx)^\sigma\,dk$.
+Every smooth coefficient is bounded by $\phi$ times the two
+compact suprema. By the pointwise lower bound in
+\ref{Tint-xi} and $\rho_{s'}(r)\le a\nu' R$,
+\[
+ e^{-a(\nu'+\mu)R}\le j(kx)^\sigma
+                \le j(kx)e^{-a\mu R}.
+\]
+This proves the order and the required lower bound when
+$I(r)$ remains small. The compact characters give both phase
+conditions in \ref{Tint-optimal}. Now $D=3-\tau$,
+$E=2$ and $L(D)=1+\tau$. The optimal order follows on
+substitution. Its second margin $1-\tau$ must be positive
+for convergence and greater than one for overconvergence.
+The two absolute integration tests follow from
+\ref{Tint-necessary} and \ref{Tint-optimal}.
+\end{proofnote}
+
+\begin{example}[A good descent on the boundary of the stronger test]\label{Tint-goodExample}
+\uses{Tint-spherical,Tint-induced,Tint-margins,Tint-cartan,Tint-oscillator,Tdes-good,Tcy-annihilator,A-variety}
+Take $s'=(D^*,3,3)$, $s=(C^*,4,4)$ and $s''=(D^*,5,5)$.
+On $G_{s'}=O^*(6)$ take normalized induction from the
+isotropic quaternionic line parabolic, with character
+$|\det_{\mathbb C}|^{-1}$ on $GL_1(\mathbb H)$ and trivial
+on $O^*(2)$. For the good descent of the row partition
+$O=(4,4)$ to $O'=(3,3)$, this is $O'$-bounded and has
+order $-2>-\kappa-1=-3$. The first integral lift is convergent
+for the second lift and fails overconvergence there.
+\record{Tint-goodExample}{BMSZ, pp.67--70, (9.33)--(9.35), Proposition 9.5 and Definitions 8.6 and 10.1. Correction at p.72 before (10.4) in BMSZ\_estimate\_proofs, p.9, at 6081241e}{howeIntegrals.goodExample}
+\evidence{derived}
+\audit{The weaker convergence suffices for the projection onto the second integral quotient used in (10.4). The example verifies the orbit hypothesis in addition to the numerical ones.}
+\end{example}
+\begin{proofnote}{Tint-goodExample}{complete}
+Deleting the first column gives size six and $\Delta=0$
+in \ref{Tdes-good}. One way to check the source orbit is
+to induce from the zero orbit $(1,1)$ of $O^*(2)$ with
+$\kappa=2$. Its second column is zero and the first has
+height two, so $\delta_0=0$ and the three induced columns
+are $(2,2,2)$ in BMSZ (9.35) and the following table.
+We can verify the support directly. By \ref{Tint-induced}
+the source has finite length, so by \ref{A-variety} and
+\ref{Tcy-annihilator} it suffices to check nilpotents in
+the complex noncompact tangent space. These are off-diagonal
+matrices with skew three by three blocks $A,B$, by the two
+paired eigenspaces of $L_{s'}$. Write the blocks as complex
+cross product matrices of $a,b$. Then
+$AB=ba^t-(a^tb)1$. Nilpotence forces $a^tb=0$ by trace.
+When both vectors are nonzero, the whole matrix has rank
+four, its square has rank two and its cube is zero because
+$ABA=BAB=0$. This is the partition $(3,3)$. Cases with
+a zero vector are limits of such orthogonal nonzero pairs.
+The complex saturation therefore lies in $\overline{O'}$.
+
+Here the rank one positive roots have multiplicities $4,1$.
+On the torus with line scale $e^h$ the half-modulus is
+$e^{3h}$ and the character is $e^{-2h}$. Thus the compact
+picture has covariance $e^h=j^{1/3}$, giving exactly
+\ref{Tint-spherical} with $\nu'=3$, $\kappa=2$, $\tau=0$.
+The margins are $D=3$, $E=2$ and the greatest first-lift
+order is $H=-2$. For a direct check at the middle Cartan
+point $(t,0)$ the vacuum factor is
+\[
+  (\cosh(t+r)\cosh(t-r))^{-2}
+                  \cosh(t)^{-2}\cosh(r)^{-4}.
+\]
+The two extra factors come from the two zero weights of the
+source and the second middle coordinate. For $t\ge1$ and
+$t\le r\le t+1$ this is at least $e^{-10r}$, the spherical
+coefficient is at least $e^{-r}$, and the source density
+is comparable to $e^{6r}$. The positive average is at least
+a constant times $e^{-5t}$. Since $\rho_s(t,0)=7t$, no
+order greater than $-2$ is possible. This is a pointwise test
+on a wall of the target with integration in the source alone.
+The two second thresholds are $-3$ and $-2$, respectively.
+\end{proofnote}
+
+\begin{theorem}[The growth step for the painted parameters]\label{Tint-finalGrowth}
+\uses{Tint-cartan,Tint-liftGrowth,Tint-positivity,Tint-margins,Tint-convergence,Tdes-good}
+Let $\tau$ be an extended painted parameter of good parity
+as in BMSZ (3.8), with nonempty dual diagram of size $M_0$.
+Let $\tau'$ denote its descent, and when there are two rows
+let $\tau''$ denote the next descent. Put
+\[
+ N=\dim\tau,\qquad N'=d'_\tau=\dim\tau',
+ \qquad N_2=d'_{\tau'}=\dim\tau''.
+\]
+For two rows or more, assume the input on $G_{s'}$ has order
+$\mu=N_2-\nu'$. If $R_1\ge R_2>0$ are the first two row
+lengths, then
+\[
+ D=R_1-R_2+\delta,\qquad
+ N\ge\nu_{s'}^+,\qquad
+ \mu>\max(\nu_{s'}^+-N,-\kappa-1)
+\]
+with $\kappa$ from \ref{Tdes-good}. Consequently the first
+integral lift has order $d'_\tau-\nu_s$, including $R_1=R_2$,
+and is unitarizable for a unitarizable input. At the critical
+size of \ref{Tint-margins} the second margin even gives
+overconvergence. With only one row the compact source gives
+the same conclusions by choosing its input order sufficiently
+large. These conclusions allow all unitary character twists
+in BMSZ (3.16).
+\record{Tint-finalGrowth}{BMSZ, pp.13--17, (3.3)--(3.10), p.21, (3.16), and pp.73--74, growth step of Theorem 10.9. Corrected argument in integration and BMSZ\_estimate\_proofs, p.3, at 6081241e}{howeIntegrals.finalGrowth}
+\evidence{derived}
+\audit{This proves the numerical and integral assertions used in the induction. To transfer the growth assertion to the full lift one still needs equality with the integral quotient, using the cycle and annihilator arguments.}
+\end{theorem}
+\begin{proofnote}{Tint-finalGrowth}{complete}
+For a good-parity dual diagram of size $M$ the dimension is
+$M+\sigma_\star$, with
+\[
+ \begin{array}{c|rrrrrr}
+ \star&B&D&C&\widetilde C&C^*&D^*\\ \hline
+ \sigma_\star&1&0&-1&0&-1&0\\
+ \sigma_{\star'}&0&-1&0&1&0&-1\\
+ \kappa-R_1&0&0&0&0&-1&1\\
+ N-\nu_{s'}^+-R_1&1&1&1&0&1&1
+ \end{array}
+\]
+For the dimension formula count the boxes of the bipartition
+in BMSZ (3.7). In the even-row families the halves add to
+$M/2$, and type $B$ has one extra defining dimension.
+For $C,C^*$ the odd rows come in pairs contributing half
+their combined length, with a last unpaired row contributing
+its length minus one divided by two. For $D,D^*$ the first
+row contributes its length plus one divided by two and the
+last unpaired row compensates by subtracting one before
+halving. The empty even orthogonal diagram contributes zero.
+This proves the first row of the table with (3.5). The type
+involution gives the second. In type $C^*$ with two rows
+the first column of the left diagram contains only common
+dots. Its height $(R_2+1)/2$ is therefore at most the height
+$(R_1-1)/2$ on the right. This also checks $\kappa>0$
+in this application.
+
+Each descent of a nonempty diagram removes its first row by
+(3.10). The exceptional operation on an already empty
+orthogonal diagram is never applied in the two-row calculation.
+Hence
+\[
+ N=M_0+\sigma_\star,\quad
+ N'=M_0-R_1+\sigma_{\star'},\quad
+ N_2=M_0-R_1-R_2+\sigma_\star .
+\]
+Now \ref{Tint-cartan} and \ref{Tdes-good} give the last two
+table rows. In particular
+\[
+ N+N_2-2\nu'
+  =R_1-R_2+
+     2(\sigma_\star-\sigma_{\star'}+N'-\nu')
+  =R_1-R_2+\delta .
+\]
+Since $\nu_{s'}^+-\nu'\le1<\delta$ this proves the strict
+overconvergence test. The other strict test is $D>2$ in
+type $C^*$ and $D>0$ in the remaining rows. Both follow.
+Thus $L(D)=0$. Apply \ref{Tint-liftGrowth} and
+\ref{Tint-positivity}. For the second lift the remaining
+margin is $E=2$ or $6$, exceeding $\nu_s^+-\nu_s$.
+
+For one row the source diagram is empty and its group is
+compact, with defining size zero or one. The characters at
+the base of (3.16) have every order. The lower bound on $N$
+follows from the same last table row and we can choose
+$D\ge\delta$ and the strict tests at will. The output
+characters, as well as the input determinant twists, are
+unitary. They preserve both the invariant positive form and
+the absolute coefficient estimates.
+\end{proofnote}
+

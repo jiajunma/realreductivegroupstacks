@@ -1,0 +1,1178 @@
+\chapter{Associated cycles of full theta lifts}
+
+Fix an irreducible real type I pair and take the source first. The
+symbol of the oscillator action gives two maps from one complex
+vector space. We first construct a surjection onto a graded lift.
+In the stable range a calculation in the relative complex proves
+that it is an isomorphism. A separate calculation on the open
+moment fibres then recovers the stabilizer representations, hence
+the multiplicities. The two steps explain both the scope and the
+limitations of the associated cycle formula.
+
+\section{Which cycle is being lifted?}\label{sec:Tcy-coefficients}
+
+\begin{definition}[Three levels of information on one orbit]\label{Tcy-coefficients}
+\uses{A-variety,A-cycle,A-fiber,A-genericLength,A-kernelFiber}
+Write $\mathfrak g=\mathfrak k\oplus\mathfrak p$,
+$\mathbf K=K_{\mathbb C}$ and $\widetilde{\mathbf K}$ for the
+algebraic compact cover in the chosen model, and use primes on
+the partner. For a Harish-Chandra module $M$ put
+$A=\operatorname{gr}M$ for a good compact-stable filtration and
+$\operatorname{AV}(M)=\operatorname{Supp}A\subset\mathfrak p^*$.
+At an orbit $\mathcal O=\mathbf Kx$ open in this support remove
+the other components and the boundary. With $\mathcal I$ the
+reduced ideal of $\mathcal O$ on this neighborhood, set
+\[
+ c_x(M)=\sum_{j\ge0}
+   [(\mathcal I^j A/\mathcal I^{j+1}A)(x)]
+       \quad\text{in }R(\widetilde{\mathbf K}_x).
+\]
+Here $(x)$ denotes a geometric fibre. Use the representation
+Grothendieck group of finite-dimensional algebraic modules, with
+positive cone given by actual modules. Denote the collection of
+these coefficients on a specified top stratum by
+$\operatorname{AC}^{\rm eq}(M)$, and put
+\[
+ \operatorname{AC}(M)=
+    \sum_{\dim\mathcal O=\dim\operatorname{AV}(M)}
+         \dim c_x(M)\,[\overline{\mathcal O}].
+\]
+A possibly disconnected orbit denotes the sum of its irreducible
+components, once each. A cycle at a fixed dimension includes zero
+for modules supported strictly below it.
+\record{Tcy-coefficients}{Loke--Ma, Compos. Math. 151 (2015), section 1.2. BMSZ Construction, sections 4.1 and 8.1. Adams--Vogan, (4.2)}{howeCycles.coefficients}
+\evidence{derived}
+\audit{Our numerical cycle is the weak cycle in the equivariant terminology. A single reduced fibre can lose generic length. The orbit in $\mathfrak p^*$ is different from its complex group saturation in $\mathfrak g^*$.}
+\end{definition}
+
+\begin{lemma}[Opposite filtrations and exact sequences]\label{Tcy-compare}
+\uses{Tcy-coefficients,A-filtrationClass,A-exactCycle}
+The support and the coefficients at a common top stratum are
+independent of good filtration. At this stratum the coefficients
+are additive on short exact sequences of modules bounded by the
+same closed invariant set. In particular a quotient has no larger
+coefficient in the effective order.
+\record{Tcy-compare}{Adapted from unipotentrepn 6081241e, filtration, thm:compare_values, thm:compare_power, prop:compare_exact. Alternative Rees argument in A-filtrationClass}{howeCycles.compare}
+\evidence{derived}
+\audit{Use one support bound throughout. Giving each term of an exact sequence its own top dimension can destroy additivity.}
+\end{lemma}
+\begin{proofnote}{Tcy-compare}{complete}
+For good filtrations $F,G$ there is an integer $b$ such that
+$F_i\subset G_{i+b}$ and $G_i\subset F_{i+b}$. Choose finite
+homogeneous generators of each graded module, lift them and bound
+their degrees in the other filtration. Induction on the degree
+gives the inclusions. Filter $\operatorname{gr}_F M$ by
+\[
+ (P_k)_i=\operatorname{im}(F_i\cap G_{i+k}\longrightarrow F_i/F_{i-1})
+\]
+and define $Q$ with $F,G$ exchanged. They run from zero to everything
+as $k$ runs from $-b-1$ to $b$. The degree $i$ part of $P_k/P_{k-1}$
+is
+\[
+ \frac{F_i\cap G_{i+k}}
+ {(F_{i-1}\cap G_{i+k})+(F_i\cap G_{i+k-1})}.
+\]
+The same quotient occurs in $Q_{-k}/Q_{-k-1}$ at degree $i+k$.
+The identifications respect multiplication by symbols and all
+compact components. Thus the two graded modules have the same
+support and the same class after forgetting degree, even within
+the category with this support bound.
+
+On the open stratum, filter equivariantly by powers of its ideal.
+There are finitely many layers since the support is contained in
+the stratum there. Any two finite filtrations by coherent submodules
+with layers killed by the ideal have common isomorphic successive
+refinements by the intersection and sum construction just used.
+Equivariant coherent modules on the reduced orbit are locally free
+by generic freeness and transitivity. Fibre classes are therefore
+additive on the layers. Intersecting a filtration with a submodule
+and projecting it to a quotient proves additivity on the original
+modules. Indeed the induced graded sequence is exact, its end
+modules are good by Noetherianity, and each contribution from the
+kernel is effective. This also proves independence for the stated
+coefficients. Taking dimensions gives generic length by
+\ref{A-genericLength}.
+\end{proofnote}
+
+\begin{example}[A normal direction with multiplicity two]\label{Tcy-thickening}
+\uses{Tcy-compare}
+Let $R=\mathbb C[t]$ and let a torus act on the function $t$ by
+$\xi$. If $A=R/(t^2)$ with constant generator of weight $\eta$,
+its coefficient at zero is $[\eta]+[\eta\xi]$. Its numerical
+multiplicity is two. Its ordinary fibre has dimension one.
+\record{Tcy-thickening}{Calculation with the ideal of the reduced point. Compare unipotentrepn, IntegralCycleThickening}{howeCycles.thickening}
+\evidence{derived}
+\audit{This model tests the operation on coherent modules. No realization of this example by an irreducible Harish-Chandra module is required.}
+\end{example}
+\begin{proofnote}{Tcy-thickening}{complete}
+The two layers are spanned by the classes of $1$ and $t$. Reducing
+modulo $t$ retains only the first. The chain $0\subset tA\subset A$
+has both factors simple over the local ring, verifying the length.
+\end{proofnote}
+
+\section{Symbols and the filtration of the quotient}\label{sec:Tcy-maps}
+
+\begin{definition}[The Fock moment maps]\label{Tcy-maps}
+\uses{Tmod-actions,Tmod-vacuum,Tpf-fock,Tpf-projection}
+Use $E=\mathcal X^*$ for the creation space of \ref{Tpf-fock} and
+$R=\mathbb C[\mathcal X]$. The symbols of the degree-raising parts
+of the two infinitesimal actions define
+\[
+ \mathfrak p^*\ \xleftarrow{\ \mu\ }\ \mathcal X\
+             \xrightarrow{\ \mu'\ }\ (\mathfrak p')^*,\qquad
+ \mu^* X=(d\omega(X))^{+},\quad
+ (\mu')^* Y=(d\omega(Y))^{+}.
+\]
+The right sides are multiplication by quadratics. Write
+$\theta_{\rm geom}(Z)=\mu'(\mu^{-1}Z)$ for a closed
+$\mathbf K$-stable $Z$. In the following matrix bases $J_{2a}$
+is the standard nonsingular alternating matrix. The bases on the
+two targets absorb the scalar factors of the trace pairings.
+\[
+\begin{array}{c|c|c}
+ (G,G')&\mu&\mu'\\ \hline
+ Sp(2n,\mathbb R),O(p,q)&
+  (A^t A,B^t B)&AB^t\\
+ U(a,b),U(p,q)&
+  (A^t B,D^t C)&(AC^t,DB^t)\\
+ O^*(2n),Sp(p,q)&
+  (A^t J_{2p}A,B^t J_{2q}B)&AB^t\\
+ Sp(2n,\mathbb C),O(m,\mathbb C)&
+  A^t A&AJ_{2n}A^t
+\end{array}
+\]
+In rows one and three $A,B$ have $n$ columns and respectively
+$p,q$ or $2p,2q$ rows. In row two the sizes are
+$p\times a,p\times b,q\times a,q\times b$ in alphabetical
+order. In row four $A$ is $m\times 2n$. Reverse the arrows' roles
+for a reversed pair, retaining the same space and polarization.
+\record{Tcy-maps}{Loke--Ma 2015, section 3.3 and Appendix A.2, Table 2, p.200. Symbol convention compared with Tpf-fockBlocks}{howeCycles.momentMaps}
+\evidence{source}
+\audit{Identify the compact and dual blocks before transposing a matrix. The table concerns the holomorphic Fock coordinates. The two complex moment maps on the full complexified symplectic space have a different domain.}
+\end{definition}
+
+\begin{lemma}[Contractions, quotients and closed images]\label{Tcy-quotient}
+\uses{Tcy-maps,Tpf-fft,Tpf-fockBlocks}
+The entries of $\mu'$ generate $R^{\mathbf K}$ and the entries of
+$\mu$ generate $R^{\mathbf K'}$. Thus $\theta_{\rm geom}(Z)$
+is closed. For any finitely generated equivariant $S(\mathfrak p)$-module
+$A$ on which the action factors through $\mathbf K$, the covariants
+\[
+        (R\otimes_{S(\mathfrak p)} A)^{\mathbf K}
+\]
+are finitely generated over $S(\mathfrak p')$, with support contained
+in $\theta_{\rm geom}(\operatorname{Supp} A)$.
+\record{Tcy-quotient}{First fundamental theorem and the Reynolds operator. Loke--Ma 2015, pp.190--191 and 199--200. BMSZ, Lemma 8.3}{howeCycles.quotient}
+\evidence{derived}
+\audit{The affine quotient lands in its image in $(\mathfrak p')^*$. Surjectivity onto that whole ambient space is unnecessary.}
+\end{lemma}
+\begin{proofnote}{Tcy-quotient}{complete}
+The raising symbol pairs the two coordinates in the invariant
+quadratic. In the first row the two orthogonal contractions give
+the two symmetric matrices and the $GL_n$ vector--covector contraction
+gives $AB^t$. Replacing the orthogonal forms by alternating forms
+gives row three. In row two contract the two $p$-blocks and the two
+$q$-blocks for the source symbols, the two $a$-blocks and the two
+$b$-blocks for the partner. For the complex row the orthogonal
+and symplectic contractions are $A^t A$ and $AJ_{2n}A^t$.
+The classical first fundamental theorem applied to the full groups
+gives precisely the asserted generators. In particular no additional
+orientation generator is allowed.
+
+For a closed $\mathbf K$-stable subset with ideal $I$, averaging
+over the compact form lifts invariants of $R/I$ to $R$. Every
+maximal ideal $\mathfrak m$ of $(R/I)^{\mathbf K}$ extends to a
+proper ideal of $R/I$ since averaging an expression for $1$ would
+put $1$ in $\mathfrak m$. The Nullstellensatz gives surjectivity on
+closed points and hence closedness of the image. Apply this to
+$\mu^{-1} Z$. For a finite equivariant $R$-module $B$ the submodule
+generated over $R$ by $B^{\mathbf K}$ has a finite set of invariant
+generators, by Noetherianity. Averaging the coefficients of a
+presentation of any invariant gives generation over $R^{\mathbf K}$.
+Take $B=R\otimes_{S(\mathfrak p)} A$. A function vanishing on the
+closed image pulls back to one whose power kills $B$, which proves
+the support assertion.
+\end{proofnote}
+
+\begin{definition}[The commutative lift]\label{Tcy-commutative}
+\uses{Tcy-quotient,Tmod-vacuum,Tcy-coefficients}
+For a genuine equivariant coherent module $A$ on $\mathfrak p^*$
+put
+\[
+ \mathcal L(A)=
+ \varsigma_{G'}\otimes
+  \bigl(R\otimes_{S(\mathfrak p)}
+           (\varsigma_G\otimes A)\bigr)^{\mathbf K}.
+\]
+The source action on $\varsigma_G\otimes A$ descends through
+$\widetilde{\mathbf K}\to\mathbf K$ and the output is genuine.
+Use $\mu^*$ for the tensor product and $(\mu')^*$ for the action
+on the output.
+\record{Tcy-commutative}{Loke--Ma 2015, (15)--(16), p.190. BMSZ Construction, (8.2), with the two roles named by source and target}{howeCycles.commutative}
+\evidence{derived}
+\audit{This functor uses the tensor input. To lift a quotient label $V$, feed it $\operatorname{gr}(V^\vee)$. In a twisted linear model use the actual restricted vacuum characters.}
+\end{definition}
+
+\begin{proposition}[The symbol surjection and its sign]\label{Tcy-symbol}
+\uses{Tcy-commutative,Tmod-coinvariants,Tfun-dense,Tpf-fock,Tcy-quotient}
+Let $M$ be a genuine finite-length source Harish-Chandra module
+with good filtration $F$. Give $\mathcal P_b$ (homogeneous degree
+$b$) weight $b$ and $F_a M$ weight $2a$. The image filtration $D$
+on $L=\check\Theta_{\rm alg}(M)$ satisfies
+\[
+                 \mathcal L(\operatorname{gr}_F M)
+                    \twoheadrightarrow \operatorname{gr}_D L.
+\]
+Here partner symbols have weight two. Compressing to $D_{2j}$
+gives a good ordinary filtration with the same ungraded class.
+Consequently every quotient $B$ of $L$, including the compact-finite
+vectors of a separated smooth lift with tensor input globalizing $M$,
+satisfies
+\[
+ \operatorname{AV}(B)\ \subset\
+ \operatorname{AV}(L)\ \subset\ \theta_{\rm geom}(\operatorname{AV}(M)).
+\]
+\record{Tcy-symbol}{Loke--Ma, Theorem B and (15)--(16). Ma, Errata, item 4. BMSZ, Lemma 8.4. Adapted from unipotentrepn, moment_boundary, sections 2, 4 and 12}{howeCycles.symbolSurjection}
+\evidence{derived}
+\audit{Taking symbols of generators always gives these relations. Additional leading terms can arise from cancellation, so injectivity is a new assertion.}
+\end{proposition}
+\begin{proofnote}{Tcy-symbol}{complete}
+Translate the filtration so it starts in nonnegative degree. Give
+$\mathcal P\otimes M$ the sum filtration with $b+2a\le j$.
+Every piece is finite dimensional and compact-stable. A partner
+noncompact operator increases weight by at most two. On symbols
+only its creation part survives. The source compact coinvariant
+space is the invariant summand by averaging. For $X\in\mathfrak p$
+the diagonal infinitesimal relation has top part
+\[
+     \mu^*X\cdot f\otimes m+f\otimes Xm .
+\]
+Multiplying the degree $a$ piece of $\operatorname{gr}M$ by
+$(-1)^a$ changes this sum into a difference, up to overall sign.
+This is an intertwiner between the original and sign-twisted
+symbol actions. After the change the relations give the tensor
+product over $S(\mathfrak p)$. Compact averaging is exact and
+commutes with taking associated graded here. Factoring the
+surjection to the graded quotient through these relations proves
+the displayed map, with the two vacuum factors from the Fock model.
+
+The invariant finiteness lemma gives finite generation. Inside the
+ordinary graded piece $D_{2j}/D_{2j-2}$ the subspace
+$D_{2j-1}/D_{2j-2}$ and the quotient $D_{2j}/D_{2j-1}$ form
+the odd and even parts as $j$ varies, with the ordinary symbol
+action. They are finite graded modules after reindexing, and
+their classes add to that of the compressed filtration. Thus
+compression is good and does not alter support or the coefficient
+calculation. Apply \ref{Tcy-quotient}, use the induced filtration
+on $B$, and use \ref{Tfun-dense} for the indicated smooth example.
+\end{proofnote}
+
+\begin{lemma}[The precise shift in the lowest-type filtration]\label{Tcy-natural}
+\uses{Tcy-symbol,Tpf-single,Tpf-survival,Tpf-projection,Tmod-algebraic}
+Let $\Theta_{\rm alg}(V)\ne0$. Choose a lowest polynomial degree
+type $\sigma$ of $V$, of degree $b_0$, and a copy
+$F_0\simeq\sigma^\vee$ in $V^\vee$. Use
+$F_a=U_a(\mathfrak g)F_0$ in \ref{Tcy-symbol}. If $L_0$ is
+the image of $\mathcal P_{b_0}\otimes F_0$ in the lift, then
+$L_0$ is one copy of the matched type and
+\[
+       D_{b_0+2j}=D_{b_0+2j+1}=U_j(\mathfrak g')L_0
+       \qquad(j\ge0).
+\]
+All steps below $b_0$ vanish.
+\record{Tcy-natural}{Loke--Ma, Lemma 3.1, p.189, corrected by Ma, Errata, item 3. Loke--Ma--Tang, arXiv:1207.6451v2, section 2}{howeCycles.natural}
+\evidence{derived}
+\audit{The odd step has $b_0$ once. The sign change after (15) on p.190 is implemented separately in Tcy-symbol.}
+\end{lemma}
+\begin{proofnote}{Tcy-natural}{complete}
+Move an enveloping algebra monomial of degree $a$ on the dual
+factor across the coinvariant relation. The reversed monomial on
+the oscillator raises degree by at most $2a$. Thus $D_k$ is the
+image of $\mathcal P_{\le k}\otimes F_0$. By compact averaging
+only the $\sigma$-isotype in the first factor matters. By
+\ref{Tpf-single} this isotype is generated by creation operators
+of degree two from its degree $b_0$ piece. A product of $j$
+such operators is the highest degree part of a product of $j$
+partner operators by \ref{Tpf-projection}. Subtract the product
+of the actual operators and induct on the lower degrees. The
+reverse inclusion follows from the same degree bound.
+
+In the maximal source quotient only the matched block in degree
+$b_0$ survives on this isotype by \ref{Tpf-survival}. Its
+contraction with $F_0$ is zero or a single copy of the matched
+type. If zero, all $D_k$ vanish by the preceding argument,
+contrary to nonvanishing since $F_0$ generates the simple dual.
+This proves the assertion for the chosen copy without requiring
+an extra multiplicity hypothesis.
+\end{proofnote}
+
+\begin{theorem}[Flatness removes the possible extra relations]\label{Tcy-Koszul}
+\uses{Tcy-symbol,Tcy-commutative}
+If $R$ is flat over $S(\mathfrak p)$ via $\mu^*$ then the
+symbol map of \ref{Tcy-symbol} is an isomorphism. Moreover
+\[
+ H_j(\mathfrak g,\widetilde K;\mathcal P\otimes M)=0
+ \quad (j>0).
+\]
+Thus the algebraic tensor-input functor is exact on these modules.
+\record{Tcy-Koszul}{Filtered relative Lie algebra complex and the Koszul resolution of the diagonal. An alternative derivation of Loke--Ma, Lemma 3.2}{howeCycles.koszul}
+\evidence{derived}
+\audit{The vanishing concerns the algebraic relative complex. Replacing polynomial vectors by a larger smooth space changes the complex.}
+\end{theorem}
+\begin{proofnote}{Tcy-Koszul}{complete}
+Use the relative chains
+\[
+ C_i=(\textstyle\bigwedge^i\mathfrak p\otimes
+                   \mathcal P\otimes M)_{\widetilde K}.
+\]
+The compact coinvariants are exact on locally finite modules.
+The $\mathfrak p$ component of $[\mathfrak p,\mathfrak p]$ is
+zero, so the differential is the alternating action differential.
+Give a wedge of length $i$ extra weight $2i$. Deleting a wedge
+factor allows the action to increase the other weight by two.
+On associated graded, after the sign change in \ref{Tcy-symbol},
+the differential is contraction by the differences
+$\mu^*X\otimes1-1\otimes X$, followed by compact coinvariants.
+
+Put $P=S(\mathfrak p)$. In two independent sets of polynomial
+variables $X_j,Y_j$ the differences $X_j-Y_j$ form a regular
+sequence by a linear change of coordinates. Their Koszul resolution
+of the diagonal $P$ over $P\otimes P$ is split exact as a resolution
+of right $P$-modules since the final module and the terms are free.
+Tensoring on the right with $\operatorname{gr}M$ therefore gives
+a resolution of $\operatorname{gr}M$ by free left $P$-modules.
+After tensoring on the left with $R$ it remains exact in positive
+degrees by flatness. Degree zero is the balanced tensor product.
+The vacuum twist and compact averaging preserve these conclusions.
+
+For a cycle of positive chain degree its highest nonzero symbol
+is a graded boundary. Lift a primitive of that symbol and subtract
+its differential. The weight drops, hence this process terminates.
+For strictness in degree zero suppose a boundary has weight at
+most $d$ but its chosen primitive has weight $e>d$. The primitive's
+degree $e$ symbol is a cycle in degree one. Subtract a lifted
+boundary as above until the primitive has weight at most $d$.
+There are therefore no additional graded relations. Finally the
+long exact relative homology sequence gives exactness in degree zero.
+\end{proofnote}
+
+\section{Stable range in both directions}\label{sec:Tcy-range}
+
+\begin{definition}[The geometric stable range with the source small]\label{Tcy-range}
+\uses{Tcy-maps}
+Use the following inequalities, with the source displayed first.
+\[
+\begin{array}{c|c|c}
+G&G'&\text{condition}\\ \hline
+Sp(2n,\mathbb R)& O(p,q)&2n\le\min(p,q)\\
+O(p,q)&Sp(2n,\mathbb R)&p+q\le n\\
+U(a,b)&U(p,q)&a+b\le\min(p,q)\\
+O^*(2n)&Sp(p,q)&n\le\min(p,q)\\
+Sp(p,q)&O^*(2n)&2(p+q)\le n\\
+Sp(2n,\mathbb C)&O(m,\mathbb C)&4n\le m\\
+O(m,\mathbb C)&Sp(2n,\mathbb C)&m\le n
+\end{array}
+\]
+Write $\mathcal X^\circ$ for the open locus where each basic
+matrix block of \ref{Tcy-maps} has its maximal rank in the
+indicated direction.
+\record{Tcy-range}{Loke--Ma, Compos. Math. 151 (2015), Table 1 on p.185 and Lemma A.2}{howeCycles.stableRange}
+\evidence{source}
+\audit{These are sufficient conditions for the geometry below. A nonvanishing theorem or a single good orbit can have weaker inequalities.}
+\end{definition}
+
+\begin{lemma}[Full rank and flatness of the Gram maps]\label{Tcy-gram}
+\uses{Tcy-range}
+Let $B$ be a nonsingular symmetric or alternating form on
+$\mathbb C^m$, $m\ge2d$. The map $A\mapsto A^t B A$ from
+$m$ by $d$ matrices onto forms of the same symmetry is faithfully
+flat. Each fibre is a reduced complete intersection of dimension
+$md-r(d)$, where $r(d)=d(d+\epsilon)/2$ with $\epsilon=1$
+in the symmetric and $-1$ in the alternating case. The full column
+rank part is dense, smooth and one orbit of the full isometry group.
+\record{Tcy-gram}{Rank calculation for the maps of Loke--Ma, Appendix A. The commutative algebra inputs are the height theorem, the complete-intersection criterion and miracle flatness}{howeCycles.gram}
+\evidence{derived}
+\audit{A full orthogonal orbit can have several connected components. Irreducibility of the zero fibre is unnecessary.}
+\end{lemma}
+\begin{proofnote}{Tcy-gram}{complete}
+In a pair of opposite isotropic $d$-planes, the graph of a linear
+map into the second plane realizes a prescribed form $x$ by using
+$x/2$ for its matrix in dual bases (transpose the choice if the
+pairing order requires it). At a full rank $A$, $A^t B H$ is an
+arbitrary matrix as $H$ varies. The differential sends this matrix
+$C$ to $C+\epsilon C^t$, hence is onto. An isometry of the two
+column spans determined by two full rank solutions extends by
+Witt's lemma, also for degenerate restricted forms.
+
+On a rank $k=d-j$ chart choose the $k$ independent columns.
+Their Gram matrix is prescribed, giving dimension $mk-r(k)$
+by the preceding differential calculation. The other columns
+cost at most $kj$ parameters. The deficit from $md-r(d)$ is
+at least
+\[
+ j(m-2d)+(3j^2-\epsilon j)/2>0\qquad(j>0).
+\]
+Every irreducible component has at least the expected dimension
+by the height theorem. Thus all meet the smooth locus, the fibre
+has the expected codimension, and its defining equations form a
+complete intersection in the polynomial ring locally along the
+fibre. It is Cohen--Macaulay, with no embedded associated primes,
+and generically reduced, hence reduced. Equidimensionality with
+the expected dimensions, smooth target and Cohen--Macaulay source
+give flatness by miracle flatness. Surjectivity gives faithful
+flatness.
+\end{proofnote}
+
+\begin{lemma}[Full rank and flatness of the contraction maps]\label{Tcy-contract}
+\uses{Tcy-range,Tcy-gram}
+For $A:\mathbb C^d\to\mathbb C^m$ and $B:\mathbb C^m\to\mathbb C^e$
+with $m\ge d+e$, the map $(A,B)\mapsto BA$ is faithfully flat.
+Each fibre is reduced of dimension $m(d+e)-de$ and contains a dense
+smooth orbit of $GL_m$ on which $A$ is injective and $B$ surjective.
+\record{Tcy-contract}{Vector--covector counterpart to Tcy-gram. Compare Loke--Ma, Appendix A.3--A.5}{howeCycles.contraction}
+\evidence{derived}
+\audit{The two full rank conditions are imposed simultaneously. The case of a zero block uses the unique map of rank zero.}
+\end{lemma}
+\begin{proofnote}{Tcy-contract}{complete}
+Embed the domain as a direct summand and extend the prescribed
+product on it by a surjection from a complement. Full rank of $A$
+alone makes the differential in $B$ onto. For two full rank
+solutions first identify the embedded domains. They meet the two
+kernels in the same copy of $\ker(BA)$. Extend this identification
+to the kernels and their sums with the domains. Then lift a common
+basis of a complement of $\operatorname{im}(BA)$ in $\mathbb C^e$.
+The resulting change of basis intertwines both maps.
+
+Rank $d-j$ for $A$ allows at most $(d-j)(m+j)$ parameters for
+$A$ and $e(m-d+j)$ for $B$. The deficit is
+$j(m-d-e+j)>0$ when $j>0$. Transposing both maps gives the other
+rank estimate. The height, complete-intersection and flatness
+arguments of \ref{Tcy-gram} apply with $de$ equations.
+\end{proofnote}
+
+\begin{proposition}[A free action over the open image]\label{Tcy-open}
+\uses{Tcy-gram,Tcy-contract,Tcy-quotient}
+In the stable range $\mu$ is faithfully flat. For every $x$ its
+fibre meets $\mathcal X^\circ$ in a dense smooth $\mathbf K'$-orbit.
+Put $Y=\mu'(\mathcal X)$, with its reduced structure, and
+$Y^\circ=\mu'(\mathcal X^\circ)$. Then $Y^\circ$ is open in $Y$,
+$(\mu')^{-1}Y^\circ=\mathcal X^\circ$, and
+$\mathcal X^\circ\to Y^\circ$ is a principal $\mathbf K$-bundle
+in the étale topology.
+\record{Tcy-open}{Matrix proof of the open-locus statements in Loke--Ma, Lemma A.2 and Theorem A.3. Compare unipotentrepn, moment_boundary, regular joint fibres}{howeCycles.openBundle}
+\evidence{derived}
+\audit{The group acting freely is the linear complex compact group. Its metaplectic preimage has an ineffective central kernel.}
+\end{proposition}
+\begin{proofnote}{Tcy-open}{complete}
+For the source map in the first and third rows of \ref{Tcy-maps}
+use two Gram maps, and for their reverses use one contraction.
+For the unitary row use two independent contractions, with middle
+dimensions $p,q$. For the complex row use one Gram map, symmetric
+in the displayed direction and alternating in reverse. The
+inequalities of \ref{Tcy-range} are exactly the size hypotheses
+used in \ref{Tcy-gram} and \ref{Tcy-contract}. Products preserve
+these conclusions over $\mathbb C$.
+
+For the partner map there are two kinds of blocks. In a
+factorization $Y_0=AB$ through dimension $d$ the open condition
+is $\operatorname{rank}Y_0=d$. It forces injectivity of $A$ and
+surjectivity of $B$. Two such factorizations differ by a unique
+change of middle basis. A nonsingular $d$-minor furnishes a regular
+choice by taking the corresponding columns of $Y_0$ as $A$ and
+solving for $B$. For $Y_0=A^t J A$ with $J$ a fixed nonsingular
+form on the middle space the open condition is again rank $d$,
+now forcing $A$ onto. Two solutions differ by the unique isometry
+of the middle space determined by the images of the columns.
+On a chart with an invertible principal $d$-block choose a frame
+identifying that block with $J$. This can be done étale locally
+by symmetric elimination and adjoining square roots of units,
+or by alternating elimination. In the symmetric case a constant
+basis change may first be used to get nonzero pivots. The other
+columns are uniquely determined by their pairings with that frame.
+These constructions and their inverse basis changes are regular on
+the indicated covers. They give local products with the group,
+including its components. The two-block cases take products of
+these trivializations. This proves the scheme assertion as well as
+the description on points.
+\end{proofnote}
+
+\begin{lemma}[Orbits, dimensions and transport of stabilizers]\label{Tcy-alpha}
+\uses{Tcy-open,Tcy-quotient}
+Let $\mathcal O=\mathbf Kx$ be a nilpotent orbit. Choose
+$w\in\mathcal X^\circ$ over $x$ and set
+$y=\mu'(w)$, $\mathcal O'=\mathbf K'y$.
+In the stable range
+\[
+ \overline{\mathcal O'}=\theta_{\rm geom}(\overline{\mathcal O}),
+ \qquad
+ \dim\mathcal O'=\dim\mathcal O+\dim\mathcal X-
+                         \dim\mathfrak p-\dim\mathbf K.
+\]
+The construction is injective on orbits and preserves closure
+inclusions. There is an algebraic surjection
+$\alpha_w:\mathbf K'_y\to\mathbf K_x$ determined by
+$(\alpha_w(k'),k')w=w$.
+\record{Tcy-alpha}{Loke--Ma, Proposition 4.1, Lemma 4.4 and Appendix A.3--A.4. Dimension computed from the two open fibres}{howeCycles.stabilizerMap}
+\evidence{derived}
+\audit{The source and partner stabilizers need not be connected. Do not remove the inverse implicit in the equation fixing $w$.}
+\end{lemma}
+\begin{proofnote}{Tcy-alpha}{complete}
+Over $\mathcal O$ the full-rank locus is one product orbit by
+\ref{Tcy-open}. Its dimensions can be computed first over
+$\mathcal O$ using fibre dimension $\dim\mathcal X-\dim\mathfrak p$,
+then over $\mathcal O'$ using fibre dimension $\dim\mathbf K$.
+The nilpotence assertion follows also from invariant polynomials.
+An invariant of positive degree on the partner space pulls back
+to a polynomial invariant for both groups, hence factors through
+$\mu$ by \ref{Tcy-quotient}. One may choose the factor invariant
+by averaging over $K$ and with zero constant. It therefore vanishes
+at $x$. Here we use the null-cone characterization of nilpotence
+in a symmetric space.
+
+Flatness and finite presentation make $\mu$ open, also after
+base change to the closure of $\mathcal O$. Hence the preimage
+of the dense orbit is dense there. Within each fibre the full-rank
+locus is dense. Apply continuity of $\mu'$ to that density and
+closedness from \ref{Tcy-quotient} to obtain the closure formula.
+It implies preservation of closure inclusions. Two points over
+the same $y$ differ by $\mathbf K$, proving injectivity on orbits.
+
+For $k'\in\mathbf K'_y$ the point $(k')^{-1}w$ is in the free
+$\mathbf K$-fibre of $w$. Write it uniquely as $\alpha_w(k')w$.
+The two actions commute, so this defines a homomorphism into the
+stabilizer of $x$. The inverse in a bundle trivialization proves
+regularity. For $k\in\mathbf K_x$, $kw$ is in the same full-rank
+$\mu$-fibre as $w$, so some $k'$ takes $kw$ to $w$. This $k'$
+fixes $y$ and maps to $k$.
+\end{proofnote}
+
+\section{The stable associated cycle theorem}\label{sec:Tcy-fibre}
+
+\begin{lemma}[The coefficient of a lifted orbit]\label{Tcy-fibre}
+\uses{Tcy-alpha,Tcy-commutative,Tcy-compare}
+Let $\mathcal O$ be an open orbit of the support of a genuine
+equivariant coherent module $A$ supported on the nilpotent cone.
+Suppose the stable range holds. On $\mathcal O'$ its commutative
+lift has coefficient
+\[
+ c_y(\mathcal L(A))=
+ \varsigma_{G'}|_{\widetilde{\mathbf K}'_y}\otimes
+ \alpha_w^*\bigl(\varsigma_G|_{\widetilde{\mathbf K}_x}
+                         \otimes c_x(A)\bigr).
+\]
+In this expression the inner tensor descends to $\mathbf K_x$.
+Pullback includes projection from $\widetilde{\mathbf K}'_y$.
+The dimension of the coefficient is unchanged.
+\record{Tcy-fibre}{Loke--Ma, Lemma 4.2 and (17)--(19), pp.191--193. Layer argument from unipotentrepn, moment_boundary and filtration}{howeCycles.fibre}
+\evidence{derived}
+\audit{The equality is in a representation group. It neither chooses a splitting of a nonsemisimple stabilizer representation nor collapses all transverse layers to the reduced fibre.}
+\end{lemma}
+\begin{proofnote}{Tcy-fibre}{complete}
+Remove the source vacuum sign by setting $A_0=\varsigma_G\otimes A$.
+On $\mathcal X^\circ$ the pullback $\mu^*A_0$ descends through the
+principal bundle of \ref{Tcy-open}. The descended sheaf is precisely
+the restriction of $(R\otimes_{S(\mathfrak p)} A_0)^{\mathbf K}$.
+To see this, localization by invariant functions commutes with
+averaging. On a trivialization of the bundle a $\mathbf K$-equivariant
+sheaf on $\mathbf K\times U$ is pulled back from its restriction
+to $\{1\}\times U$, by using the action to translate each point
+to the identity. The invariant sections recover that restriction.
+Flat base change for the equalizer defining invariants gives the
+same calculation on an étale cover. Descent is exact there.
+
+Remove the images of the other closed pieces of the support and
+the boundary of $\mathcal O$. Their images miss $y$, since the
+entire fibre over $y$ is one $\mathbf K$-orbit. Filter the remaining
+source sheaf by the reduced ideal of $\mathcal O$. Pulling to
+$\mathcal X^\circ$ is exact by flatness. Each layer pulls back to
+a bundle on the reduced product orbit because $\mu$ is smooth on
+this open set. Descending gives a filtration by bundles on
+$\mathcal O'$. It computes the same coefficient as the ideal
+filtration by \ref{Tcy-compare}. For a layer with fibre $D_x$ the
+descended fibre is its pullback fibre at $w$. The element of the
+stabilizer of $w$ lying above $k'$ is $(\alpha_w(k'),k')$, acting
+on $D_x$ through $\alpha_w(k')$. Sum the classes and restore the
+partner vacuum character. Both character factors are lines and
+pullback preserves vector space dimension.
+\end{proofnote}
+
+\begin{theorem}[Loke--Ma formulas for the full lift]\label{Tcy-stable}
+\uses{Tcy-Koszul,Tcy-fibre,Tcy-alpha,Tmod-algebraic,Tcy-symbol,Tcy-open}
+Let $V$ be an irreducible genuine source Harish-Chandra module
+in the stable range of \ref{Tcy-range}. If
+$\operatorname{AC}(V^\vee)=\sum_j m_j[\overline{\mathcal O_j}]$,
+then
+\[
+ \begin{aligned}
+ \operatorname{AV}(\Theta_{\rm alg}(V))
+   &=\theta_{\rm geom}(\operatorname{AV}(V^\vee)),\\
+ \operatorname{AC}(\Theta_{\rm alg}(V))
+   &=\sum_j m_j[\overline{\theta_{\rm orb}(\mathcal O_j)}],
+       \qquad \theta_{\rm orb}(\mathcal O_j)=\mathcal O'_j .
+ \end{aligned}
+\]
+The equivariant refinement is \ref{Tcy-fibre} applied to
+$\operatorname{gr}(V^\vee)$. In particular the algebraic full
+lift is nonzero. No unitarity hypothesis is used.
+\record{Tcy-stable}{Loke--Ma 2015, Theorems C and D, p.182. Proof through the relative complex and full-rank descent}{howeCycles.stableFormula}
+\evidence{source}
+\audit{This is an assertion about the entire algebraic lift. Passage to the head, or to a smooth quotient with the same cycles, is an additional step.}
+\end{theorem}
+\begin{proofnote}{Tcy-stable}{complete}
+By \ref{Tmod-algebraic} the tensor input is $V^\vee$.
+By \ref{Tcy-open} and \ref{Tcy-Koszul} the weighted graded module
+is the commutative lift, and compression preserves the class.
+The support of $V^\vee$ is a finite union of nilpotent orbit
+closures, by the nilpotent support theorem and finiteness of
+nilpotent orbits for a complex symmetric pair. Its maximal orbits
+have effective nonzero coefficients. Each remains nonzero by
+\ref{Tcy-fibre}. Their lifts have closures equal to the images of
+the closures by \ref{Tcy-alpha}. Conversely \ref{Tcy-symbol}
+bounds the entire support by the union of these images.
+Distinct maximal orbits remain incomparable. Indeed a full-rank
+point over a lifted orbit has source image in a given orbit
+closure exactly when its partner image belongs to the lifted
+closure, by the one-orbit fibre property. The dimension shift
+in \ref{Tcy-alpha} is independent of the orbit, so taking the top
+dimension selects exactly the displayed terms. Applying the rank
+map to the equivariant formula proves the numerical identity.
+\end{proofnote}
+
+\begin{corollary}[The size of a defect for a quotient]\label{Tcy-defect}
+\uses{Tcy-stable,Tcy-compare,Tfun-dense}
+For a quotient $B$ of the algebraic full lift let $D$ be its kernel
+and $d$ the dimension of the full associated variety. Along every
+$d$-dimensional orbit the discrepancy between the formula of
+\ref{Tcy-stable} and the coefficient of $B$ is exactly $c_y(D)$.
+All such coefficients agree if and only if $\dim\operatorname{AV}(D)<d$,
+where zero has empty support. This applies to the simple head and
+to the compact-finite smooth lift.
+\record{Tcy-defect}{Additivity with a common dimension bound}{howeCycles.defect}
+\evidence{derived}
+\audit{A kernel supported on smaller orbits can be nonzero. Equality of top cycles does not imply an isomorphism.}
+\end{corollary}
+\begin{proofnote}{Tcy-defect}{complete}
+Use the induced filtrations in the exact sequence with kernel $D$.
+Subtract the classes at the fixed stratum. A nonzero coherent
+module of dimension $d$ has positive length at some generic point
+of that dimension, whereas a smaller support has zero restriction
+there. This gives both directions.
+\end{proofnote}
+
+\section{A boundary test for irreducibility}\label{sec:Tcy-plane}
+
+\begin{lemma}[One invariant functional for each isotropic plane]\label{Tcy-plane}
+\uses{Tmod-parity,Tmod-quotients,Tmod-vacuum,T-restrict}
+Let $F=\mathbb R$ or $\mathbb C$, $V=M_2(F)$,
+$q(x)=\det x$, and take $SL_2(F)=Sp(2,F)$ with $O(V,q)$.
+Write $x=(u;v)$ in rows. For every $t\in F$,
+\[
+ T_t(f)=\int_{F^2} f(u;tu)\,du\qquad(f\in\mathcal S(V))
+\]
+is a continuous functional invariant by the split copy of $SL_2(F)$.
+They are linearly independent, even on the polynomial oscillator.
+On the inverse image of the source these maps have the same
+one-dimensional genuine quotient label $\epsilon$, trivial on
+the split copy.
+\record{Tcy-plane}{Direct Schrödinger calculation for the two split four-dimensional spaces. Test against Loke--Ma 2015, p.180, Theorem A, and p.185, Table 1}{howeCycles.plane}
+\evidence{derived}
+\audit{The symplectic member has defining dimension two over $F$. The complex group here is a real Lie group. The oscillator uses a nontrivial real additive character composed with a nonzero real functional on $F$.}
+\end{lemma}
+\begin{proofnote}{Tcy-plane}{complete}
+The real cover splits on the source by \ref{Tmod-parity} for
+signature $(2,2)$. In the complex case $SL_2(\mathbb C)$ is
+simply connected since it retracts to $SU(2)$. A Lie-group double
+cover there splits by lifting the identity from the base, and
+uniqueness of lifts gives multiplicativity. In either case
+$\epsilon$ is the sign of the central factor in this splitting.
+
+Write $u\wedge v=u_1v_2-u_2v_1$. In the Schrödinger model the
+upper unipotent with parameter $b$ acts by multiplication by
+$\psi(bq)$, and the Weyl element acts up to a scalar by Fourier
+transform for the pairing polarizing $q$. The formula for the
+upper unipotent is unchanged by the splitting, since its additive
+group is connected. The plane $L_t=\{(u;tu)\}$ is totally
+isotropic. The pairing of $(u;tu)$ with $(a;c)$ is
+$u\wedge(c-ta)$. Thus its annihilator is precisely $L_t$, also
+for a complex field with the real character. Fourier inversion
+in the variable $c-ta$ sends Haar measure on $L_t$ to a nonzero
+scalar multiple of that same measure. In particular $T_t$ and
+its Fourier transform are both fixed by the upper unipotents.
+Conjugation gives invariance under the lower unipotents and these
+two subgroups generate the source. No choice of Fourier phase
+enters the argument.
+
+Restriction to the plane followed by integration is bounded by a
+Schwartz seminorm. Distinct planes intersect only at zero. In a
+finite linear relation use a nonnegative test function near a
+nonzero point of one plane missing all the others. Each coefficient
+vanishes. For a direct polynomial test at $t_i$ take the
+Gaussian times the product, over $j\ne i$, of
+$(v_1-t_ju_1)\overline{u_1}$. Its integral on $L_{t_i}$ is
+a nonzero scalar times a strictly positive moment, and all
+other plane integrals in the relation vanish.
+Polynomial times Gaussian vectors for a compatible
+positive majorant are dense in the Schwartz space by the Hermite
+expansion, so the same holds on the polynomial model. Restriction
+of the invariant continuous functionals gives Lie algebra and
+compact intertwining maps there.
+\end{proofnote}
+
+\begin{lemma}[The cone measure as a convergent average]\label{Tcy-average}
+\uses{Tcy-plane,Tmod-vacuum}
+The functional $T(f)=\int_F T_t(f)\,dt$ converges absolutely,
+is nonzero and transforms by a genuine line $\eta$ of the partner.
+After the scalar factor in the action on the Schrödinger space
+is removed, it is invariant by the full orthogonal group.
+\record{Tcy-average}{Direct calculation of the invariant density on the punctured determinant cone}{howeCycles.cone}
+\evidence{derived}
+\audit{The density is integrated only on the smooth locus and has no extra mass at the vertex. A plane functional by itself need not transform by the full partner.}
+\end{lemma}
+\begin{proofnote}{Tcy-average}{complete}
+Put $e=[F:\mathbb R]$ and use ordinary Euclidean absolute values.
+The change $u\mapsto(1+|t|^2)^{1/2}u$ bounds
+$\int|f(u;tu)|\,du$ by a Schwartz seminorm times
+$(1+|t|^2)^{-e}$, integrable on $\mathbb R^e$. A positive
+Gaussian gives a strictly positive value.
+
+For $u\ne0$ choose locally $z=z(u)$ with $u\wedge z=1$ and
+write $v=tu+sz$. In these coordinates the Jacobian over $F$
+is one in absolute value, as is the real Jacobian, and $q=s$.
+The quotient of Lebesgue density by the density in the variable
+$q$ on the smooth level $q=0$ is therefore $du\,dt$ with compatible
+normalizations. The omitted locus $u=0$, $v\ne0$ has smaller
+dimension in that level, hence measure zero. Every isometry has
+absolute determinant one and fixes $q$, so preserves the quotient
+density. Integrability at the vertex proved above extends the
+invariance to all Schwartz functions.
+
+The orthogonal group preserves the Schrödinger polarization.
+Its action upstairs is inverse substitution times a scalar of
+modulus one. Those scalars form a character $\eta$ since the
+substitutions form a representation. The central kernel acts by
+sign. This proves the claimed transformation law, including on
+the nonidentity component.
+\end{proofnote}
+
+\begin{proposition}[A rank-one boundary obstruction over both fields]\label{Tcy-counterexample}
+\uses{Tcy-plane,Tcy-average,Tpf-algebraic,Tpf-smooth,Tfun-smooth,Tcy-stable,Tcy-defect,Tcy-alpha,Tcy-range}
+With the labels of \ref{Tcy-plane} and \ref{Tcy-average}, both
+full lifts of $\epsilon$ are infinite dimensional and both have
+simple head $\eta$. For the algebraic full lift the unique top
+orbit for the full compact group has multiplicity one and dimension
+one over the real-field pair, two over the complex-field pair.
+The head has only the zero orbit.
+\record{Tcy-counterexample}{Independent boundary check of Loke--Ma, Theorem A and Table 1. The real-field case is the excluded rank-one case there. The complex-field pair was added in Ma, Errata, item 1}{howeCycles.boundary}
+\evidence{derived}
+\audit{The additional complex-field obstruction concerns the irreducibility assertion. The full-lift formula of Theorems C and D is consistent with the computation. Use the author correction to the scope of Theorem A.}
+\end{proposition}
+\begin{proofnote}{Tcy-counterexample}{complete}
+Each functional of \ref{Tcy-plane} factors through the maximal
+$\epsilon$-quotient, in the continuous case also through its
+Hausdorff separation. An infinite independent family cannot factor
+through a finite-dimensional space. The nonzero average gives a
+quotient onto $\epsilon\boxtimes\eta$ in both categories. Apply
+\ref{Tpf-algebraic}, \ref{Tpf-smooth} and \ref{Tfun-smooth} to
+identify the simple heads. This argument for reducibility is
+independent of the geometry of the lift.
+
+For the geometric check the source cycle is one copy of the origin.
+The dimension shift of \ref{Tcy-alpha} is $4-2-1=1$ for
+$Sp(2,\mathbb R),O(2,2)$ and $8-3-3=2$ for
+$Sp(2,\mathbb C),O(4,\mathbb C)$. In the latter case take a
+full-rank $4$ by $2$ matrix $A$ with totally isotropic columns.
+Then $AJ_2 A^t$ has rank two and square zero. Both pairs satisfy
+\ref{Tcy-range}. Now \ref{Tcy-stable} gives multiplicity one on
+the indicated orbit, and \ref{Tcy-defect} puts all that multiplicity
+in the kernel of the quotient onto the head.
+
+One can locate an analytic obstruction independently. For a unit
+Gaussian in $L^2(F^4)$ the split diagonal element with entries
+$e^s,e^{-s}$ acts by unitary dilation up to phase. The absolute
+Gaussian overlap is $(\cosh s)^{-2e}$, by a product of $4e$
+one-variable Gaussian integrals. The Gaussian can be chosen for a
+majorant compatible with the compact groups and is then a vacuum
+line. The Cartan density is proportional to $(\sinh 2s)^e$ since
+the unique positive restricted root has multiplicity $e$. Their
+product has a nonzero limit as $s$ tends to infinity. With the
+source line the absolute matrix-coefficient integral diverges.
+\end{proofnote}
+
+\section{Compact spectra and admissible data}\label{sec:Tcy-harmonic}
+
+\begin{proposition}[Separation of the compact harmonics]\label{Tcy-harmonic}
+\uses{Tcy-open,Tcy-quotient,Tcy-Koszul,Tcy-commutative,Tmod-algebraic}
+In the stable range put $P=S(\mathfrak p)$ with its linear
+generators in degree two and $\mathcal H=R/(P_+R)$.
+Choose the graded orthogonal complement of $P_+R$ in the Fock
+metric as representatives. Multiplication and restriction to the
+partner compact group give respectively
+\[
+ P\otimes\mathcal H\simeq R,\qquad
+ \Theta_{\rm alg}(V)|_{\widetilde K'}\simeq
+ \varsigma_{G'}\otimes
+  (\mathcal H\otimes\varsigma_G\otimes V^\vee)^{\widetilde K}.
+\]
+The first is an isomorphism of graded $P$-modules with both
+compact actions. The second holds for a genuine irreducible
+source quotient label. The representatives are killed by all
+adjoints of multiplication by $\mu^*X$, $X\in\mathfrak p$.
+\record{Tcy-harmonic}{Loke--Ma, Proposition 2.1 and Theorem A.4(i). Graded proof from flatness}{howeCycles.harmonic}
+\evidence{derived}
+\audit{Only harmonics for the partner compact group are used. Joint harmonics impose a second family of annihilation equations.}
+\end{proposition}
+\begin{proofnote}{Tcy-harmonic}{complete}
+Multiplication by the chosen representatives is surjective by
+induction on degree. Tensor its kernel sequence over $P$ with
+$P/P_+$. The $\operatorname{Tor}_1$ term vanishes by flatness,
+and the map after tensoring is the identity on $\mathcal H$.
+The graded kernel thus equals its product with $P_+$ and vanishes
+by its lower degree bound. Orthogonality to each space of
+multiples is precisely the adjoint equation.
+Apply the isomorphism to the balanced tensor product in
+\ref{Tcy-commutative} with $A=\operatorname{gr}V^\vee$.
+Use \ref{Tcy-Koszul}. Passing from a compact-stable exhaustive
+filtration to its associated graded preserves each compact
+multiplicity, since all finite stages split over the compact group.
+This proves the second formula.
+\end{proofnote}
+
+\begin{lemma}[When rank loss has codimension at least two]\label{Tcy-codim}
+\uses{Tcy-gram,Tcy-contract,Tcy-open}
+For a source orbit $\mathcal O$ put
+$Z=\mu^{-1}\mathcal O$ and $Z^\circ=Z\cap\mathcal X^\circ$.
+The complement has codimension at least two in $Z$ under the
+following sufficient conditions on each nonempty source block.
+For symmetric Gram blocks take $m>2d$. For alternating Gram
+blocks retain $m\ge2d$. For a product block through dimension
+$m$ take $m>d+e$. More precisely, one can also allow equality
+$m=d+e$ when the prescribed product has positive rank.
+\record{Tcy-codim}{Fibre rank counts in Tcy-gram and Tcy-contract. Compare the codimension assertion of Loke--Ma, Theorem A.4(iii), p.202}{howeCycles.codimension}
+\evidence{derived}
+\audit{In the seven rows of Tcy-range the uniform exclusions are $p=2n$ or $q=2n$ in row one, $n=p+q$ in row two, $p=a+b$ or $q=a+b$ in row three, $n=2(p+q)$ in row five, and $m=4n$ in row six. A contraction at equality and product zero can lose only one dimension. This affects the use of Hartogs extension, even if the entire fibre is normal.}
+\end{lemma}
+\begin{proofnote}{Tcy-codim}{complete}
+The Gram estimate at $j=1$ gives $m-2d+1$ for symmetric
+forms and $m-2d+2$ for alternating forms. It increases with $j$.
+In the product case the bound is $j(m-d-e+j)$. For prescribed
+product $x$ of rank $r$, the $j$-plane $\ker A$ must lie in
+$\ker x$, reducing its Grassmannian dimension by $jr$. The
+remainder of the count for $A$ and the extension to $B$ is
+unchanged. The transpose gives the corresponding other bound.
+These estimates hold on every fibre and the orbit is homogeneous.
+For a product of blocks the union of the bad loci has codimension
+at least the minimum of their bounds.
+\end{proofnote}
+
+\begin{theorem}[Global sections with an extension hypothesis]\label{Tcy-sections}
+\uses{Tcy-harmonic,Tcy-codim,Tcy-open,Tcy-alpha,Tcy-fibre}
+Keep the stable range. Let $\mathcal D$ be a genuine equivariant
+algebraic vector bundle on $\mathcal O$ with fibre $D_x$ and
+suppose $V^\vee|_{\widetilde K}\simeq\Gamma(\mathcal O,\mathcal D)$
+as locally finite compact modules. Let $\mathcal D'$ on
+$\mathcal O'$ have fibre
+\[
+ \varsigma_{G'}|_{\widetilde{\mathbf K}'_y}
+   \otimes\alpha_w^*(\varsigma_G|_{\widetilde{\mathbf K}_x}\otimes D_x)
+\]
+with the inner tensor descended before pullback. For
+$Q=\mu|_Z^*(\varsigma_G\otimes\mathcal D)$ there is an inclusion
+\[
+ \Theta_{\rm alg}(V)|_{\widetilde K'}
+    \hookrightarrow\Gamma(\mathcal O',\mathcal D')
+\]
+after choosing the compact isomorphism and harmonic representatives.
+Its image consists exactly of the sections whose pullbacks after
+the partner twist is removed extend regularly across
+$Z\setminus Z^\circ$. In particular it is an isomorphism under
+the codimension hypothesis of \ref{Tcy-codim}.
+\record{Tcy-sections}{Flat base change and descent as in Loke--Ma, section 5. Use the enlarged exclusion list in Ma, Errata, item 2, or the more local codimension test here. See Tcy-divisor for the boundary}{howeCycles.sections}
+\evidence{derived}
+\audit{An isomorphism of compact modules suffices. It does not identify the action of the noncompact operators with multiplication by orbit coordinates.}
+\end{theorem}
+\begin{proofnote}{Tcy-sections}{complete}
+Tensor $\Gamma(\mathcal O,\varsigma_G\otimes\mathcal D)$
+over $P$ with $R$. This is $\Gamma(Z,Q)$, by flat base change.
+Indeed a finite affine open cover of the orbit computes global
+sections by an equalizer. Intersections are affine by separatedness,
+their inverse images are affine, and flatness preserves the
+equalizer. As compact modules the result before taking invariants
+is $\mathcal H\otimes\varsigma_G\otimes V^\vee$, by the first
+isomorphism of \ref{Tcy-harmonic}. The second therefore identifies
+the full spectrum with
+$\varsigma_{G'}\otimes\Gamma(Z,Q)^{\mathbf K}$.
+
+The variety $Z$ is reduced and Cohen--Macaulay. Indeed it is the
+base change of a smooth locally closed subvariety of a vector
+space along a flat map from a smooth variety. A regular sequence
+locally cutting out the orbit stays regular by flatness. The
+smooth full-rank part is dense in every component, giving
+reducedness. Restriction to $Z^\circ$ is injective, also for a
+bundle. The torsor over $\mathcal O'$ of \ref{Tcy-open} identifies
+invariant sections there with sections of the descended bundle,
+whose fibre was computed in \ref{Tcy-fibre}. An extension, if
+it exists, is invariant by uniqueness. In codimension at least
+two a locally free sheaf on this Cohen--Macaulay space has depth
+at least two along the omitted set. The local cohomology groups
+in degrees zero and one vanish, giving existence and uniqueness.
+This proves the criterion.
+\end{proofnote}
+
+\begin{example}[A pole on an additional excluded wall]\label{Tcy-divisor}
+\uses{Tcy-sections,Tcy-contract,Tcy-harmonic,Tmod-vacuum}
+For $O(1,1)$ lifting to $Sp(4,\mathbb R)$, the compact spectrum
+can be strictly smaller than all sections on the open lifted orbit.
+The pair satisfies the stable inequalities and lies outside the
+two exceptions printed before Theorem F of Loke--Ma. It lies
+inside the corrected exclusion list.
+\record{Tcy-divisor}{Direct rank and weight check against Loke--Ma, pp.183, 196--197 and 202, Theorem F, Lemma 5.2 and Theorem A.4(iii)}{howeCycles.divisor}
+\evidence{derived}
+\audit{Even a globally generated bundle on the source orbit does not rule out a pole on the target. This example has source orbit a point.}
+\end{example}
+\begin{proofnote}{Tcy-divisor}{complete}
+Here $\mathbf K=O_1\times O_1$ acts by independent signs and
+$\mathbf K'=GL_2$ acts by $(a,b)\mapsto(ga,g^{-t}b)$ on two
+columns of height two. Choose the source line with compact
+restriction $\varsigma_G$ and zero differential on $\mathfrak g$.
+This is a genuine irreducible Harish-Chandra module since
+$\mathfrak k=0$. Its dual is the space of sections of the line
+$\varsigma_G^{-1}$ on the zero orbit. After removing the partner
+vacuum, \ref{Tcy-harmonic} gives
+\[
+     \mathbb C[Z]^{\mathbf K},\qquad
+     Z=\{(a,b):b^ta=0\}.
+\]
+Here $Z^\circ$ requires $a,b\ne0$. The locus $a=0$ has
+dimension two inside the three-dimensional hypersurface.
+
+Fix $J=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$.
+On $Z^\circ$ there is a unique $c\in\mathbb C^\times$ with
+$b=cJa$. This function is regular, by division on either chart
+where a coordinate of $a$ is invertible. Its square is invariant
+under both signs and defines a descended section after restoring
+the vacuum. It has a pole on $(a,b)=(t a_0,Ja_0)$ at $t=0$.
+To see the difference even as abstract compact modules, take
+$SL_2$ invariants before restoring the vacuum. The relation
+$g^{-t}J=Jg$ for $g\in SL_2$ shows that all the $c^{2j}$,
+$j\in\mathbb Z$, are invariant on $Z^\circ$. In contrast an
+invariant regular function on $Z$ is constant. At fixed $c$
+the group is transitive on $a\ne0$ and the closure of every
+such orbit contains $(0,0)$. Density gives the assertion on $Z$.
+Thus even multiplicities differ.
+\end{proofnote}
+
+\begin{proposition}[The half-canonical condition on stabilizers]\label{Tcy-admissible}
+\uses{Tcy-open,Tcy-alpha,Tcy-fibre,Tmod-vacuum}
+Let $\gamma_x=\det(T_x^*\mathcal O)$ as a stabilizer character.
+An admissible datum here means a finite-dimensional genuine
+representation $D_x$ satisfying
+$dD_x=\tfrac12 d\gamma_x\,\operatorname{id}$ on the stabilizer
+Lie algebra. The transported representation of \ref{Tcy-fibre}
+satisfies the corresponding condition at $y$.
+\record{Tcy-admissible}{Loke--Ma, Proposition G, Proposition 6.1, Lemma 6.2 and (22)--(24), pp.197--198. Ma, Errata, items 5 and 6}{howeCycles.admissible}
+\evidence{derived}
+\audit{The submersion in (23) is needed only at the selected full-rank point. If $\mathfrak p\ne0$, a quadratic map has zero differential at the origin. The infinitesimal condition does not specify the component character.}
+\end{proposition}
+\begin{proofnote}{Tcy-admissible}{complete}
+Write $D=\mathbf K\mathbf K'w$. At the graph stabilizer of
+$\alpha_w$ the two tangent maps on $D$ have kernels
+$\ker d_w\mu$ and $\mathfrak k$ respectively. The first assertion
+uses the open orbit in the smooth part of the fibre, the second
+uses the principal bundle. The map
+$d_w\mu:\mathcal X\to\mathfrak p^*$ is onto by the full-rank
+calculations. Taking determinants gives
+\[
+ \det T_y\mathcal O'=
+    (\det T_x\mathcal O\circ\alpha_w)\,
+    \frac{\det\mathcal X}
+         {\det\mathfrak k\,\det\mathfrak p^*}
+\]
+on this graph. The latter two denominator characters have zero
+differential by reductivity and the invariant nondegenerate
+forms on the two spaces. By \ref{Tmod-vacuum} the numerator
+$\det\mathcal X$ is
+$\varsigma_{G'}^{-2}(\varsigma_G^{-2}\circ\alpha_w)$.
+Dualize, differentiate and divide by two. The result is exactly
+the sum of the three differentials in the transported tensor product.
+\end{proofnote}
+
+\section{Annihilators and the two complex moment maps}\label{sec:Tcy-annihilator}
+
+\begin{lemma}[Saturation at finite length]\label{Tcy-annihilator}
+\uses{A-annihilator,A-variety,Tcy-compare,H-length,H-contragredient}
+Write $G_c^0$ for the connected complex adjoint action of
+$\mathfrak g$ and
+$\mathcal V_{\rm ann}(M)=\mathcal V(\operatorname{gr}\operatorname{Ann}_{U(\mathfrak g)} M)$.
+For a finite-length Harish-Chandra module,
+\[
+  \mathcal V_{\rm ann}(M^\vee)=\mathcal V_{\rm ann}(M)
+            =\overline{G_c^0\operatorname{AV}(M)}.
+\]
+The union on the right contains the translates contributed by
+the actual compact components.
+\record{Tcy-annihilator}{Connected input A-annihilator. Loke--Ma, section 4.6 and Proposition B.1. Finite component reduction}{howeCycles.annihilator}
+\evidence{derived}
+\audit{An extra orientation reversal in just one complex simple factor need not be contributed by any real group element.}
+\end{lemma}
+\begin{proofnote}{Tcy-annihilator}{complete}
+The anti-involution $X\mapsto-X$ exchanges the two annihilators,
+as the compact-finite dual separates the vectors of $M$ and has
+bidual $M$. The graded ideal is homogeneous, hence unchanged by
+negation. For an exact sequence with submodule $A$, middle term
+$B$ and quotient $C$ the product of the annihilators of $A,C$
+kills $B$ and the annihilator of $B$ lies in their intersection.
+Symbols of products are products of symbols by PBW, so the
+associated zero sets give the union formula. The same formula
+for module support follows by induced filtrations.
+
+Restrict to the identity component upstairs. Compact admissibility
+persists by compact induction across finite index. Finite generation
+is unchanged, so \ref{H-length} applies. On a simple factor for the connected pair
+in a composition series the hypotheses on inner actions in
+\ref{A-annihilator} hold. Apply it there and take the finite union.
+Forgetting the finite compact component action has not changed
+the filtration or its underlying support.
+\end{proofnote}
+
+\begin{lemma}[The column added on the full complex space]\label{Tcy-column}
+\uses{Tmod-table,Tcy-gram,Tcy-contract,Tcy-range,Tcy-maps,Tpf-fft,Tcy-quotient}
+Let $\Phi,\Phi'$ denote the two complexified moment maps on
+$W_{\mathbb C}=W\otimes_{\mathbb R}\mathbb C$. Identify their
+restrictions to the holomorphic Lagrangian $\mathcal X$ with
+$\mu,\mu'$ in $\mathfrak k^\perp,(\mathfrak k')^\perp$, using
+the symbol normalization. In a classical block let $d,d'$ be
+the two defining complex dimensions. In the stable range $d'\ge2d$.
+If $\Phi(w)$ has nilpotent partition $\lambda$ of $d$, at full
+rank $\Phi'(w)$ has partition
+\[
+ \lambda^+=(\lambda_1+1,\ldots,\lambda_\ell+1,
+                    1^{\,d'-d-\ell}).
+\]
+Over a closure of a source orbit for the full complex isometry
+groups the full-rank images are dense in the image and form the
+full orbit with this partition. Use independent blocks for a
+complex bilinear pair regarded as real.
+\record{Tcy-column}{Matrix calculation for the column rule in Loke--Ma, Lemma 4.4 and section 4.6. Full classical groups in the partition classification}{howeCycles.column}
+\evidence{derived}
+\audit{For a symmetric space of even dimension a very even partition corresponds to two orbits for the connected special orthogonal group. A full orbit in this lemma retains both.}
+\end{lemma}
+\begin{proofnote}{Tcy-column}{complete}
+In an orthogonal--symplectic block the tensor space identifies
+with $\operatorname{Hom}(U,U')$. For a map $A$ its two moments are
+$A^*A$ and $AA^*$ up to the nonzero constants of the invariant
+pairings. This follows by pairing the infinitesimal tensor action
+with the tensor using the symplectic form. In a general linear
+block there are two independent maps $A:U\to U'$, $B:U'\to U$,
+with products $BA,AB$. The first description
+applies to the real orthogonal and quaternionic rows, with
+quaternionic dimensions doubled. The second applies to the
+unitary row. For a complex
+bilinear pair scalar extension splits the two embeddings of
+$\mathbb C$, giving two orthogonal--symplectic blocks. On the
+Lagrangian the compact operators preserve the Lagrangian so their
+quadratics vanish. The remaining quadratics are exactly the
+creation symbols. In the two-signature orthogonal--symplectic
+model the full map on this subspace uses the two matrix blocks
+on complementary summands. In the unitary model one map uses
+$A,D$ of \ref{Tcy-maps} on complementary summands and the reverse
+map uses $B^t,C^t$. In the complex bilinear model the second
+copy is identified with the first by the compact involution
+up to an invertible scalar and fixed changes of bases. Thus
+$\mathcal X^\circ$ gives full rank in these descriptions.
+
+Put $B=A^*$ in the first case. If $A$ is injective and $B$
+surjective, then
+$\operatorname{rank}(AB)^j=\operatorname{rank}(BA)^{j-1}$
+for every $j\ge1$. Taking successive rank differences gives the
+stated first column of height $d'-d$ followed by the old columns.
+The full complex source map is a Gram or a product map as in
+\ref{Tcy-gram} or \ref{Tcy-contract}. The full-rank locus is
+dense over each orbit and over its closure by flatness. The image
+of the preimage of a closed invariant set is closed by the same
+quotient argument as in \ref{Tcy-quotient}. The classification
+of nilpotent matrices by partitions for the full groups proves
+the orbit assertion. Equivalently, in a Jordan decomposition of
+a skew-adjoint map the multiplicity spaces have fixed symmetry
+according to string length, and over $\mathbb C$ each
+nondegenerate form of that symmetry is unique up to full isometry.
+\end{proofnote}
+
+\begin{proposition}[Component-sensitive version of the annihilator formula]\label{Tcy-complex}
+\uses{Tcy-stable,Tcy-annihilator,Tcy-column,Tcy-alpha}
+Let $V$ be as in \ref{Tcy-stable}, and let $\mathcal O_j$ be
+the maximal compact-complex orbits in $\operatorname{AV}(V^\vee)$.
+Write $H'$ for the product of the full classical complex groups
+of the partner blocks, including independent orthogonal
+components when there are two blocks. Then
+\[
+ \begin{aligned}
+ \mathcal V_{\rm ann}(\Theta_{\rm alg}(V))
+    &=\bigcup_j \overline{(G'_c)^0\theta_{\rm orb}(\mathcal O_j)},\\
+ H'\mathcal V_{\rm ann}(\Theta_{\rm alg}(V))
+    &=\Phi'(\Phi^{-1}\mathcal V_{\rm ann}(V)).
+ \end{aligned}
+\]
+The second formula needs no extra saturation when the real
+components and the connected complex group already sweep out
+each full partner orbit. This holds, in particular, if no
+partner block has a very even partition.
+\record{Tcy-complex}{Component check for Loke--Ma, Corollary E and (2). The first formula uses the actual annihilator. The second compares with the full moment image}{howeCycles.complex}
+\evidence{derived}
+\audit{The equality without the leading $H'$ requires checking components. It is automatic for an orthogonal target $O(p,q)$ with all components, but can fail for a complex orthogonal target regarded as real.}
+\end{proposition}
+\begin{proofnote}{Tcy-complex}{complete}
+The first line follows by saturation of the stable variety formula.
+For the second, the source annihilator is the closure of the
+connected saturations of the $\mathcal O_j$ by \ref{Tcy-annihilator}.
+The full-rank locus maps to the partitions of \ref{Tcy-column}
+and meets $\mathcal X$ above each $\mathcal O_j$. The full partner
+group acts without changing the source moment. Thus the whole
+full partner orbit of each selected point occurs. Conversely
+flatness gives density over the specified connected saturations,
+and all full-rank images there have the indicated partitions.
+Closedness of the full moment image follows by taking the
+affine quotient by the full source group, which fixes the
+partner moment. The preimage in question is stable under the
+full source group when the source set is invariant under it.
+In the remaining case first saturate the source set by its
+finite group of missing components. This has exactly the same
+partner image, since these components commute with the partner
+and leave its moment fixed. The closures therefore coincide.
+Finally the two very even orbits are interchanged by one
+orientation reversal. Such a reversal is present on the real
+orthogonal target with all components.
+\end{proofnote}
+
+\begin{example}[Two independent complex blocks and only one component choice]\label{Tcy-veryEven}
+\uses{Tcy-complex,Tcy-counterexample,Tcy-column}
+For the complex-field pair of \ref{Tcy-counterexample} the
+unrestricted moment image in the second line of \ref{Tcy-complex}
+is strictly larger than the annihilator variety in the first.
+\record{Tcy-veryEven}{Direct calculation in $\mathfrak{so}_4=\mathfrak{sl}_2\oplus\mathfrak{sl}_2$, testing the unrestricted reading of Loke--Ma (2), pp.182--183}{howeCycles.veryEven}
+\evidence{derived}
+\audit{One connected saturation and two independent full orthogonal actions give different answers even after taking Zariski closures.}
+\end{example}
+\begin{proofnote}{Tcy-veryEven}{complete}
+Use the compact real form to identify the complexified Lie
+algebra of the partner with two copies of $\mathfrak{so}_4$,
+compact part diagonal and noncompact part antidiagonal. The
+partition $(2,2)$ has the two connected orbits
+$\mathcal N_1^\times,\mathcal N_2^\times$ supported on the
+first and second simple summands of $\mathfrak{so}_4$. Indeed
+the defining module is the tensor of the two standard planes.
+A nonzero nilpotent in one summand has two strings of length two,
+whereas the sum of nonzero nilpotents in both has nonzero square.
+Write $\mathcal N_i$ for the closure. The compact-complex orbit
+upstairs in $\mathfrak p'^*$ consists of $(y,-y)$ with $y$
+in either punctured cone. The first line of \ref{Tcy-complex}
+gives exactly
+\[
+       (\mathcal N_1\times\mathcal N_1)
+        \ \cup\  (\mathcal N_2\times\mathcal N_2).
+\]
+The source is a line, so on $W_{\mathbb C}$ both source moments
+are zero independently. Choose a full-rank solution in each block
+and reverse orientation in just one. This gives also both mixed
+products in the unrestricted image. A point with two nonzero
+entries in different summands is outside the displayed closed set.
+\end{proofnote}

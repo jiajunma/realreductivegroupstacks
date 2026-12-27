@@ -1,0 +1,226 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RestrictedWeights.lean · Lean source snapshot</title><link rel="stylesheet" href="../style.css">
+<style>pre span:target {background:#ffebad} pre span {scroll-margin-top:5rem}</style></head>
+<body><a href="../index.html">Real Reductive Groups</a><h1>RestrictedWeights.lean</h1>
+<p>Lean source snapshot from the upstream working tree. This listing does not certify a proof of the linked entry.</p>
+<p>SHA-256 <code>dcbd957ac3a03b2421579150b4dacf67f753d8158ef77bf2d0644dceeb11dac6</code></p><pre><span id="L1"><a href="#L1">   1</a> module</span>
+<span id="L2"><a href="#L2">   2</a> </span>
+<span id="L3"><a href="#L3">   3</a> public import RealCoveringGroup.Groups.CartanInvolution</span>
+<span id="L4"><a href="#L4">   4</a> public import Mathlib.Algebra.Lie.Normalizer</span>
+<span id="L5"><a href="#L5">   5</a> public import Mathlib.Algebra.Lie.Weights.Basic</span>
+<span id="L6"><a href="#L6">   6</a> public import Mathlib.Analysis.InnerProductSpace.JointEigenspace</span>
+<span id="L7"><a href="#L7">   7</a> </span>
+<span id="L8"><a href="#L8">   8</a> /-!</span>
+<span id="L9"><a href="#L9">   9</a> # Real restricted weights</span>
+<span id="L10"><a href="#L10">  10</a> </span>
+<span id="L11"><a href="#L11">  11</a> S-ordinaryWeights through S-realSpectral. We use ordinary real weight spaces of the</span>
+<span id="L12"><a href="#L12">  12</a> adjoint module, allowing the zero weight and subalgebras that are not maximal. The</span>
+<span id="L13"><a href="#L13">  13</a> simultaneous spectral theorem supplies exhaustion. The bracket rule, independence</span>
+<span id="L14"><a href="#L14">  14</a> and the isomorphism between opposite weight spaces do not require that theorem.</span>
+<span id="L15"><a href="#L15">  15</a> -/</span>
+<span id="L16"><a href="#L16">  16</a> </span>
+<span id="L17"><a href="#L17">  17</a> @[expose] public section</span>
+<span id="L18"><a href="#L18">  18</a> </span>
+<span id="L19"><a href="#L19">  19</a> noncomputable section</span>
+<span id="L20"><a href="#L20">  20</a> </span>
+<span id="L21"><a href="#L21">  21</a> namespace RealCoveringGroup.Groups.RealLieGroup</span>
+<span id="L22"><a href="#L22">  22</a> </span>
+<span id="L23"><a href="#L23">  23</a> open scoped Classical</span>
+<span id="L24"><a href="#L24">  24</a> </span>
+<span id="L25"><a href="#L25">  25</a> section LieModule</span>
+<span id="L26"><a href="#L26">  26</a> </span>
+<span id="L27"><a href="#L27">  27</a> variable {A M : Type*} [LieRing A] [LieAlgebra ℝ A] [AddCommGroup M] [Module ℝ M]</span>
+<span id="L28"><a href="#L28">  28</a>   [LieRingModule A M] [LieModule ℝ A M]</span>
+<span id="L29"><a href="#L29">  29</a> </span>
+<span id="L30"><a href="#L30">  30</a> /-- A joint eigenvalue function is linear as soon as its ordinary weight space is nonzero. -/</span>
+<span id="L31"><a href="#L31">  31</a> theorem linear_of_mem_weightSpace {χ : A → ℝ} {X : M} (hX : X ∈ LieModule.weightSpace M χ)</span>
+<span id="L32"><a href="#L32">  32</a>     (hne : X ≠ 0) : ∃ α : A →ₗ[ℝ] ℝ, (α : A → ℝ) = χ := by</span>
+<span id="L33"><a href="#L33">  33</a>   have h := (LieModule.mem_weightSpace χ X).mp hX</span>
+<span id="L34"><a href="#L34">  34</a>   refine ⟨{ toFun := χ, map_add&#x27; := ?_, map_smul&#x27; := ?_ }, rfl⟩</span>
+<span id="L35"><a href="#L35">  35</a>   · intro Y Z</span>
+<span id="L36"><a href="#L36">  36</a>     apply smul_left_injective ℝ hne</span>
+<span id="L37"><a href="#L37">  37</a>     change χ (Y + Z) • X = (χ Y + χ Z) • X</span>
+<span id="L38"><a href="#L38">  38</a>     rw [← h, add_lie, h, h, add_smul]</span>
+<span id="L39"><a href="#L39">  39</a>   · intro r Y</span>
+<span id="L40"><a href="#L40">  40</a>     apply smul_left_injective ℝ hne</span>
+<span id="L41"><a href="#L41">  41</a>     change χ (r • Y) • X = (r * χ Y) • X</span>
+<span id="L42"><a href="#L42">  42</a>     rw [← h, smul_lie, h, mul_smul]</span>
+<span id="L43"><a href="#L43">  43</a> </span>
+<span id="L44"><a href="#L44">  44</a> /-- Give a finite-dimensional real vector space the norm of the specified form only</span>
+<span id="L45"><a href="#L45">  45</a> inside this proof. Neither a norm nor an inner product is installed on the tangent bundle. -/</span>
+<span id="L46"><a href="#L46">  46</a> theorem iSup_weightSpace_eq_top [FiniteDimensional ℝ M] [IsLieAbelian A]</span>
+<span id="L47"><a href="#L47">  47</a>     (B : LinearMap.BilinForm ℝ M) (hs : B.IsSymm) (hp : B.toQuadraticMap.PosDef)</span>
+<span id="L48"><a href="#L48">  48</a>     (hB : ∀ (H : A) (X Y : M), B ⁅H, X⁆ Y = B X ⁅H, Y⁆) :</span>
+<span id="L49"><a href="#L49">  49</a>     (⨆ α : A →ₗ[ℝ] ℝ, (LieModule.weightSpace M α).toSubmodule) = ⊤ := by</span>
+<span id="L50"><a href="#L50">  50</a>   let core : InnerProductSpace.Core ℝ M :=</span>
+<span id="L51"><a href="#L51">  51</a>     { inner := fun X Y ↦ B X Y</span>
+<span id="L52"><a href="#L52">  52</a>       conj_inner_symm := fun X Y ↦ hs.eq Y X</span>
+<span id="L53"><a href="#L53">  53</a>       re_inner_nonneg := hp.nonneg</span>
+<span id="L54"><a href="#L54">  54</a>       add_left := fun X Y Z ↦ by rw [map_add, LinearMap.add_apply]</span>
+<span id="L55"><a href="#L55">  55</a>       smul_left := fun X Y r ↦ by rw [map_smul, LinearMap.smul_apply]; rfl</span>
+<span id="L56"><a href="#L56">  56</a>       definite := hp.anisotropic }</span>
+<span id="L57"><a href="#L57">  57</a>   let : NormedAddCommGroup M := core.toNormedAddCommGroup</span>
+<span id="L58"><a href="#L58">  58</a>   let : InnerProductSpace ℝ M := .ofCore _</span>
+<span id="L59"><a href="#L59">  59</a>   let D := LieModule.toEnd ℝ A M</span>
+<span id="L60"><a href="#L60">  60</a>   have hsym : ∀ H, (D H).IsSymmetric := hB</span>
+<span id="L61"><a href="#L61">  61</a>   have hspan := LinearMap.IsSymmetric.iSup_iInf_eq_top_of_commute hsym</span>
+<span id="L62"><a href="#L62">  62</a>     (fun H K _ ↦ LieModule.commute_toEnd_of_mem_center_left M</span>
+<span id="L63"><a href="#L63">  63</a>       (R := ℝ) (x := H) (fun Y ↦ trivial_lie_zero A A Y H) K)</span>
+<span id="L64"><a href="#L64">  64</a>   apply top_unique</span>
+<span id="L65"><a href="#L65">  65</a>   rw [← hspan]</span>
+<span id="L66"><a href="#L66">  66</a>   refine iSup_le fun χ ↦ ?_</span>
+<span id="L67"><a href="#L67">  67</a>   change (LieModule.weightSpace M χ).toSubmodule ≤ _</span>
+<span id="L68"><a href="#L68">  68</a>   intro X hX</span>
+<span id="L69"><a href="#L69">  69</a>   by_cases hzero : X = 0</span>
+<span id="L70"><a href="#L70">  70</a>   · exact hzero.symm ▸ Submodule.zero_mem _</span>
+<span id="L71"><a href="#L71">  71</a>   obtain ⟨α, rfl⟩ := linear_of_mem_weightSpace (χ := χ) hX hzero</span>
+<span id="L72"><a href="#L72">  72</a>   exact (le_iSup (fun β : A →ₗ[ℝ] ℝ ↦ (LieModule.weightSpace M β).toSubmodule) α) hX</span>
+<span id="L73"><a href="#L73">  73</a> </span>
+<span id="L74"><a href="#L74">  74</a> end LieModule</span>
+<span id="L75"><a href="#L75">  75</a> </span>
+<span id="L76"><a href="#L76">  76</a> variable {G : RealLieGroup} {A : LieSubalgebra ℝ G.Lie}</span>
+<span id="L77"><a href="#L77">  77</a>   {α β : A →ₗ[ℝ] ℝ} {X Y : G.Lie}</span>
+<span id="L78"><a href="#L78">  78</a> </span>
+<span id="L79"><a href="#L79">  79</a> /-- Ordinary real joint eigenspace of the adjoint action. -/</span>
+<span id="L80"><a href="#L80">  80</a> abbrev restrictedWeightSpace (A : LieSubalgebra ℝ G.Lie) (α : A →ₗ[ℝ] ℝ) :</span>
+<span id="L81"><a href="#L81">  81</a>     Submodule ℝ G.Lie :=</span>
+<span id="L82"><a href="#L82">  82</a>   (LieModule.weightSpace G.Lie α).toSubmodule</span>
+<span id="L83"><a href="#L83">  83</a> </span>
+<span id="L84"><a href="#L84">  84</a> theorem mem_restrictedWeightSpace :</span>
+<span id="L85"><a href="#L85">  85</a>     X ∈ restrictedWeightSpace A α ↔ ∀ H : A, ⁅(H : G.Lie), X⁆ = α H • X :=</span>
+<span id="L86"><a href="#L86">  86</a>   LieModule.mem_weightSpace α X</span>
+<span id="L87"><a href="#L87">  87</a> </span>
+<span id="L88"><a href="#L88">  88</a> theorem mem_zeroWeight :</span>
+<span id="L89"><a href="#L89">  89</a>     X ∈ restrictedWeightSpace A 0 ↔ ∀ H : A, ⁅(H : G.Lie), X⁆ = 0 := by</span>
+<span id="L90"><a href="#L90">  90</a>   simp only [mem_restrictedWeightSpace, LinearMap.zero_apply, zero_smul]</span>
+<span id="L91"><a href="#L91">  91</a> </span>
+<span id="L92"><a href="#L92">  92</a> theorem lie_mem_weight_add (hX : X ∈ restrictedWeightSpace A α)</span>
+<span id="L93"><a href="#L93">  93</a>     (hY : Y ∈ restrictedWeightSpace A β) : ⁅X, Y⁆ ∈ restrictedWeightSpace A (α + β) := by</span>
+<span id="L94"><a href="#L94">  94</a>   rw [mem_restrictedWeightSpace] at hX hY ⊢</span>
+<span id="L95"><a href="#L95">  95</a>   intro H</span>
+<span id="L96"><a href="#L96">  96</a>   rw [leibniz_lie, hX, hY, smul_lie, lie_smul, LinearMap.add_apply, add_smul]</span>
+<span id="L97"><a href="#L97">  97</a> </span>
+<span id="L98"><a href="#L98">  98</a> /-- Independence holds for any acting Lie subalgebra. -/</span>
+<span id="L99"><a href="#L99">  99</a> theorem restrictedWeightSpace_iSupIndep (A : LieSubalgebra ℝ G.Lie) :</span>
+<span id="L100"><a href="#L100"> 100</a>     iSupIndep (restrictedWeightSpace A) := by</span>
+<span id="L101"><a href="#L101"> 101</a>   have h := iSupIndep.iInf (κ := fun _ : A ↦ ℝ)</span>
+<span id="L102"><a href="#L102"> 102</a>     (fun H : A ↦ (LieModule.toEnd ℝ A G.Lie H).eigenspace)</span>
+<span id="L103"><a href="#L103"> 103</a>     (fun _ ↦ Module.End.eigenspaces_iSupIndep _)</span>
+<span id="L104"><a href="#L104"> 104</a>   exact h.comp (f := fun α : A →ₗ[ℝ] ℝ ↦ (α : A → ℝ)) DFunLike.coe_injective</span>
+<span id="L105"><a href="#L105"> 105</a> </span>
+<span id="L106"><a href="#L106"> 106</a> theorem finite_restrictedWeights (A : LieSubalgebra ℝ G.Lie) :</span>
+<span id="L107"><a href="#L107"> 107</a>     {α : A →ₗ[ℝ] ℝ | restrictedWeightSpace A α ≠ ⊥}.Finite :=</span>
+<span id="L108"><a href="#L108"> 108</a>   WellFoundedGT.finite_ne_bot_of_iSupIndep (restrictedWeightSpace_iSupIndep A)</span>
+<span id="L109"><a href="#L109"> 109</a> </span>
+<span id="L110"><a href="#L110"> 110</a> namespace SmoothInvolution</span>
+<span id="L111"><a href="#L111"> 111</a> </span>
+<span id="L112"><a href="#L112"> 112</a> variable (Θ : SmoothInvolution G)</span>
+<span id="L113"><a href="#L113"> 113</a> </span>
+<span id="L114"><a href="#L114"> 114</a> /-- Maximality among Lie subalgebras contained in the negative tangent space.</span>
+<span id="L115"><a href="#L115"> 115</a> Each is abelian by the bracket grading. -/</span>
+<span id="L116"><a href="#L116"> 116</a> def IsMaximalFlat (A : LieSubalgebra ℝ G.Lie) : Prop :=</span>
+<span id="L117"><a href="#L117"> 117</a>   Maximal (fun C : LieSubalgebra ℝ G.Lie ↦ C.toSubmodule ≤ Θ.minus) A</span>
+<span id="L118"><a href="#L118"> 118</a> </span>
+<span id="L119"><a href="#L119"> 119</a> /-- The nonzero weights in the maximal case. This definition imposes no reducedness. -/</span>
+<span id="L120"><a href="#L120"> 120</a> def IsRestrictedRoot (A : LieSubalgebra ℝ G.Lie) (α : A →ₗ[ℝ] ℝ) : Prop :=</span>
+<span id="L121"><a href="#L121"> 121</a>   Θ.IsMaximalFlat A ∧ α ≠ 0 ∧ restrictedWeightSpace A α ≠ ⊥</span>
+<span id="L122"><a href="#L122"> 122</a> </span>
+<span id="L123"><a href="#L123"> 123</a> theorem exists_isMaximalFlat : ∃ A, Θ.IsMaximalFlat A :=</span>
+<span id="L124"><a href="#L124"> 124</a>   exists_maximal_of_wellFoundedGT _ ⟨⊥, by simpa only [LieSubalgebra.bot_toSubmodule] using</span>
+<span id="L125"><a href="#L125"> 125</a>     (bot_le : (⊥ : Submodule ℝ G.Lie) ≤ Θ.minus)⟩</span>
+<span id="L126"><a href="#L126"> 126</a> </span>
+<span id="L127"><a href="#L127"> 127</a> theorem abelian_of_le_minus (hA : A.toSubmodule ≤ Θ.minus) : IsLieAbelian A := by</span>
+<span id="L128"><a href="#L128"> 128</a>   constructor</span>
+<span id="L129"><a href="#L129"> 129</a>   intro H K</span>
+<span id="L130"><a href="#L130"> 130</a>   apply Subtype.ext</span>
+<span id="L131"><a href="#L131"> 131</a>   exact Θ.lie_eq_zero_of_mem_minus (hA H.2) (hA K.2) (hA (A.lie_mem H.2 K.2))</span>
+<span id="L132"><a href="#L132"> 132</a> </span>
+<span id="L133"><a href="#L133"> 133</a> /-- The negative part of the centralizer is precisely the chosen maximal abelian space. -/</span>
+<span id="L134"><a href="#L134"> 134</a> theorem minus_inf_zeroWeight (hA : Θ.IsMaximalFlat A) :</span>
+<span id="L135"><a href="#L135"> 135</a>     Θ.minus ⊓ restrictedWeightSpace A 0 = A.toSubmodule := by</span>
+<span id="L136"><a href="#L136"> 136</a>   refine le_antisymm ?_ (le_inf hA.1 ?_)</span>
+<span id="L137"><a href="#L137"> 137</a>   · rintro X ⟨hX, hX&#x27;⟩</span>
+<span id="L138"><a href="#L138"> 138</a>     have hN : X ∈ A.normalizer := by</span>
+<span id="L139"><a href="#L139"> 139</a>       rw [A.mem_normalizer_iff&#x27;]</span>
+<span id="L140"><a href="#L140"> 140</a>       intro H hH</span>
+<span id="L141"><a href="#L141"> 141</a>       rw [mem_zeroWeight.mp hX&#x27; ⟨H, hH⟩]</span>
+<span id="L142"><a href="#L142"> 142</a>       exact A.zero_mem</span>
+<span id="L143"><a href="#L143"> 143</a>     let C : LieSubalgebra ℝ G.Lie :=</span>
+<span id="L144"><a href="#L144"> 144</a>       { (Submodule.span ℝ {X} ⊔ A.toSubmodule) with</span>
+<span id="L145"><a href="#L145"> 145</a>         lie_mem&#x27; := fun hY hZ ↦ LieSubalgebra.lie_mem_sup_of_mem_normalizer hN hY hZ }</span>
+<span id="L146"><a href="#L146"> 146</a>     have hC : C.toSubmodule ≤ Θ.minus :=</span>
+<span id="L147"><a href="#L147"> 147</a>       sup_le ((Submodule.span_singleton_le_iff_mem _ _).mpr hX) hA.1</span>
+<span id="L148"><a href="#L148"> 148</a>     have hac : A ≤ C := (le_sup_right : A.toSubmodule ≤ Submodule.span ℝ {X} ⊔ A.toSubmodule)</span>
+<span id="L149"><a href="#L149"> 149</a>     exact hA.2 hC hac (Submodule.mem_sup_left (Submodule.mem_span_singleton_self X))</span>
+<span id="L150"><a href="#L150"> 150</a>   · intro X hX</span>
+<span id="L151"><a href="#L151"> 151</a>     apply mem_zeroWeight.mpr</span>
+<span id="L152"><a href="#L152"> 152</a>     intro H</span>
+<span id="L153"><a href="#L153"> 153</a>     exact Θ.lie_eq_zero_of_mem_minus (hA.1 H.2) (hA.1 hX) (hA.1 (A.lie_mem H.2 hX))</span>
+<span id="L154"><a href="#L154"> 154</a> </span>
+<span id="L155"><a href="#L155"> 155</a> theorem tangent_mem_neg_weight (hA : A.toSubmodule ≤ Θ.minus)</span>
+<span id="L156"><a href="#L156"> 156</a>     (hX : X ∈ restrictedWeightSpace A α) : Θ.tangent X ∈ restrictedWeightSpace A (-α) := by</span>
+<span id="L157"><a href="#L157"> 157</a>   apply mem_restrictedWeightSpace.mpr</span>
+<span id="L158"><a href="#L158"> 158</a>   intro H</span>
+<span id="L159"><a href="#L159"> 159</a>   have h := congrArg Θ.tangent (mem_restrictedWeightSpace.mp hX H)</span>
+<span id="L160"><a href="#L160"> 160</a>   rw [Θ.tangent_lie, (Θ.mem_minus _).mp (hA H.2), neg_lie, map_smul] at h</span>
+<span id="L161"><a href="#L161"> 161</a>   rw [LinearMap.neg_apply, neg_smul, ← h, neg_neg]</span>
+<span id="L162"><a href="#L162"> 162</a> </span>
+<span id="L163"><a href="#L163"> 163</a> /-- Restrict the actual differential to the two opposite weight spaces. -/</span>
+<span id="L164"><a href="#L164"> 164</a> def oppositeWeightEquiv (hA : A.toSubmodule ≤ Θ.minus) (α : A →ₗ[ℝ] ℝ) :</span>
+<span id="L165"><a href="#L165"> 165</a>     restrictedWeightSpace A α ≃ₗ[ℝ] restrictedWeightSpace A (-α) where</span>
+<span id="L166"><a href="#L166"> 166</a>   toFun X := ⟨Θ.tangent X, Θ.tangent_mem_neg_weight hA X.2⟩</span>
+<span id="L167"><a href="#L167"> 167</a>   invFun X := ⟨Θ.tangent X, by simpa only [neg_neg] using Θ.tangent_mem_neg_weight hA X.2⟩</span>
+<span id="L168"><a href="#L168"> 168</a>   left_inv X := Subtype.ext (Θ.tangent_involutive X)</span>
+<span id="L169"><a href="#L169"> 169</a>   right_inv X := Subtype.ext (Θ.tangent_involutive X)</span>
+<span id="L170"><a href="#L170"> 170</a>   map_add&#x27; X Y := Subtype.ext (map_add Θ.tangent _ _)</span>
+<span id="L171"><a href="#L171"> 171</a>   map_smul&#x27; r X := Subtype.ext (map_smul Θ.tangent r _)</span>
+<span id="L172"><a href="#L172"> 172</a> </span>
+<span id="L173"><a href="#L173"> 173</a> theorem multiplicity_neg (hA : A.toSubmodule ≤ Θ.minus) (α : A →ₗ[ℝ] ℝ) :</span>
+<span id="L174"><a href="#L174"> 174</a>     Module.finrank ℝ (restrictedWeightSpace A (-α)) =</span>
+<span id="L175"><a href="#L175"> 175</a>       Module.finrank ℝ (restrictedWeightSpace A α) :=</span>
+<span id="L176"><a href="#L176"> 176</a>   (Θ.oppositeWeightEquiv hA α).finrank_eq.symm</span>
+<span id="L177"><a href="#L177"> 177</a> </span>
+<span id="L178"><a href="#L178"> 178</a> theorem neg_isRestrictedRoot (hα : Θ.IsRestrictedRoot A α) : Θ.IsRestrictedRoot A (-α) := by</span>
+<span id="L179"><a href="#L179"> 179</a>   obtain ⟨X, hX, hne⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hα.2.2</span>
+<span id="L180"><a href="#L180"> 180</a>   refine ⟨hα.1, neg_ne_zero.mpr hα.2.1, (Submodule.ne_bot_iff _).mpr</span>
+<span id="L181"><a href="#L181"> 181</a>     ⟨_, Θ.tangent_mem_neg_weight hα.1.1 hX, ?_⟩⟩</span>
+<span id="L182"><a href="#L182"> 182</a>   exact fun h ↦ hne (Θ.tangent_involutive.injective (h.trans (map_zero Θ.tangent).symm))</span>
+<span id="L183"><a href="#L183"> 183</a> </span>
+<span id="L184"><a href="#L184"> 184</a> variable {B : LinearMap.BilinForm ℝ G.Lie}</span>
+<span id="L185"><a href="#L185"> 185</a> </span>
+<span id="L186"><a href="#L186"> 186</a> theorem twist_lie_of_mem_minus (hi : B.lieInvariant G.Lie) {H : G.Lie}</span>
+<span id="L187"><a href="#L187"> 187</a>     (hH : H ∈ Θ.minus) (X Y : G.Lie) : Θ.twist B ⁅H, X⁆ Y = Θ.twist B X ⁅H, Y⁆ := by</span>
+<span id="L188"><a href="#L188"> 188</a>   rw [Θ.twist_lie hi, (Θ.mem_minus _).mp hH, neg_lie, map_neg, neg_neg]</span>
+<span id="L189"><a href="#L189"> 189</a> </span>
+<span id="L190"><a href="#L190"> 190</a> /-- Orthogonality of distinct weight spaces requires only infinitesimal invariance. -/</span>
+<span id="L191"><a href="#L191"> 191</a> theorem twist_weight_orthogonal (hi : B.lieInvariant G.Lie) (hA : A.toSubmodule ≤ Θ.minus)</span>
+<span id="L192"><a href="#L192"> 192</a>     (hne : α ≠ β) (hX : X ∈ restrictedWeightSpace A α) (hY : Y ∈ restrictedWeightSpace A β) :</span>
+<span id="L193"><a href="#L193"> 193</a>     Θ.twist B X Y = 0 := by</span>
+<span id="L194"><a href="#L194"> 194</a>   obtain ⟨H, hH⟩ := Function.ne_iff.mp (show (α : A → ℝ) ≠ β from</span>
+<span id="L195"><a href="#L195"> 195</a>     fun h ↦ hne (DFunLike.coe_injective h))</span>
+<span id="L196"><a href="#L196"> 196</a>   have he := Θ.twist_lie_of_mem_minus hi (hA H.2) X Y</span>
+<span id="L197"><a href="#L197"> 197</a>   rw [mem_restrictedWeightSpace.mp hX H, mem_restrictedWeightSpace.mp hY H, map_smul,</span>
+<span id="L198"><a href="#L198"> 198</a>     LinearMap.smul_apply, map_smul, smul_eq_mul, smul_eq_mul] at he</span>
+<span id="L199"><a href="#L199"> 199</a>   exact (mul_eq_mul_right_iff.mp he).resolve_left hH</span>
+<span id="L200"><a href="#L200"> 200</a> </span>
+<span id="L201"><a href="#L201"> 201</a> /-- Real orthogonal weight decomposition for any Lie subalgebra in the negative space. -/</span>
+<span id="L202"><a href="#L202"> 202</a> theorem restrictedWeightDecomposition (hB : Θ.CompatibleForm B) (hi : B.lieInvariant G.Lie)</span>
+<span id="L203"><a href="#L203"> 203</a>     (hA : A.toSubmodule ≤ Θ.minus) : DirectSum.IsInternal (restrictedWeightSpace A) := by</span>
+<span id="L204"><a href="#L204"> 204</a>   have := Θ.abelian_of_le_minus hA</span>
+<span id="L205"><a href="#L205"> 205</a>   apply DirectSum.isInternal_submodule_of_iSupIndep_of_iSup_eq_top</span>
+<span id="L206"><a href="#L206"> 206</a>     (restrictedWeightSpace_iSupIndep A)</span>
+<span id="L207"><a href="#L207"> 207</a>   exact iSup_weightSpace_eq_top (A := A) (Θ.twist B) hB.twist_isSymm hB.positive</span>
+<span id="L208"><a href="#L208"> 208</a>     (fun H ↦ Θ.twist_lie_of_mem_minus hi (hA H.2))</span>
+<span id="L209"><a href="#L209"> 209</a> </span>
+<span id="L210"><a href="#L210"> 210</a> /-- In the semisimple Cartan case there is no additional hypothesis on a bilinear form. -/</span>
+<span id="L211"><a href="#L211"> 211</a> theorem IsSemisimpleCartan.restrictedWeightDecomposition {Θ : SmoothInvolution G}</span>
+<span id="L212"><a href="#L212"> 212</a>     (h : Θ.IsSemisimpleCartan) (hA : A.toSubmodule ≤ Θ.minus) :</span>
+<span id="L213"><a href="#L213"> 213</a>     DirectSum.IsInternal (restrictedWeightSpace A) :=</span>
+<span id="L214"><a href="#L214"> 214</a>   Θ.restrictedWeightDecomposition h.compatibleForm (LieModule.traceForm_lieInvariant ℝ G.Lie G.Lie)</span>
+<span id="L215"><a href="#L215"> 215</a>     hA</span>
+<span id="L216"><a href="#L216"> 216</a> </span>
+<span id="L217"><a href="#L217"> 217</a> end SmoothInvolution</span>
+<span id="L218"><a href="#L218"> 218</a> end RealCoveringGroup.Groups.RealLieGroup</span>
+<span id="L219"><a href="#L219"> 219</a> end</span>
+</pre></body></html>

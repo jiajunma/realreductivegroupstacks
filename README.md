@@ -1,45 +1,61 @@
 # Real Reductive Groups
 
-[Contents](https://jiajunma.github.io/realreductivegroupstacks/) · [Download PDF](https://jiajunma.github.io/realreductivegroupstacks/pdf/book.pdf) · [Read online](https://jiajunma.github.io/realreductivegroupstacks/book.html) · [TeX chapters](src/chapters) · [Export rules](AGETNGS.md)
+[Contents and search](https://jiajunma.github.io/realreductivegroupstacks/) · [Read online](https://jiajunma.github.io/realreductivegroupstacks/book.html) · [Download the book](https://jiajunma.github.io/realreductivegroupstacks/pdf/book.pdf) · [TeX chapters](src/chapters) · [Release notes](STATUS.md)
 
-The current edition has five parts, 32 chapters and 1,155 stable entries. Start with [real groups](https://jiajunma.github.io/realreductivegroupstacks/tag/G-lie.html), [reductivity](https://jiajunma.github.io/realreductivegroupstacks/tag/G-class.html) and [central coverings](https://jiajunma.github.io/realreductivegroupstacks/tag/G-cover.html). The [previous Chinese reader](https://jiajunma.github.io/realreductivegroupstacks/archive/book.html) preserves the 796-tag edition from commit 81a5c06. Earlier proofs and section numbers may differ.
+The English edition contains five parts, 58 chapters and 1,813 stable entries. Begin with [real Lie groups](https://jiajunma.github.io/realreductivegroupstacks/tag/G-lie.html), [reductivity](https://jiajunma.github.io/realreductivegroupstacks/tag/G-class.html) and [central coverings](https://jiajunma.github.io/realreductivegroupstacks/tag/G-cover.html). Search by permanent tag, author, phrase in a proof or proposed Lean name. Each entry links to its prerequisites, later uses, source and TeX. The **Cite** button gives a permanent link and BibTeX record.
 
-Use the search box to find a tag, author, proposed Lean identifier, or phrase in a proof. Each entry provides its permanent tag, prerequisites, reverse references, source, chapter history and BibTeX citation. For example, [G-cover](https://jiajunma.github.io/realreductivegroupstacks/tag/G-cover.html) links to the algebraic double cover declarations in Lean. The links cover only the named declarations.
+## Discrete series for real symmetric spaces
 
-## Languages
+[Read Chapter 27](https://jiajunma.github.io/realreductivegroupstacks/book.html#reader-chapter-symmetric-series) · [Chapter PDF](https://jiajunma.github.io/realreductivegroupstacks/pdf/symmetric-series.pdf) · [TeX](src/chapters/symmetric-series.tex)
 
-The interface opens in English and remembers a reader's choice of English or Chinese in local storage when available. The manuscript combines English chapters and remaining Chinese material. The site preserves source text where English prose is unavailable. Proposed identifiers aid lookup and do not certify formalization.
+* Start with [square-integrable periods](https://jiajunma.github.io/realreductivegroupstacks/tag/SX-evaluation.html) and the [compact Cartan and rank criterion](https://jiajunma.github.io/realreductivegroupstacks/tag/SX-rank.html).
+* Follow the [boundary construction](https://jiajunma.github.io/realreductivegroupstacks/tag/SX-boundary.html), [global weight conditions](https://jiajunma.github.io/realreductivegroupstacks/tag/SX-orbitWeights.html) and [cohomological induction](https://jiajunma.github.io/realreductivegroupstacks/tag/SX-classification.html).
+* Compare the [real projective plane](https://jiajunma.github.io/realreductivegroupstacks/tag/SX-projective.html) with the [one-sheeted hyperboloid](https://jiajunma.github.io/realreductivegroupstacks/tag/SX-hyperboloidSpectrum.html). In both cases the stabilizer determines which representations descend.
+* Locate the ordinary discrete summands in the [Plancherel formula](https://jiajunma.github.io/realreductivegroupstacks/tag/SX-plancherel.html), then study [boundary degenerations](https://jiajunma.github.io/realreductivegroupstacks/tag/SX-bernstein.html) and the [ellipticity criterion of Delorme, Knop, Krötz and Schlichtkrull](https://jiajunma.github.io/realreductivegroupstacks/tag/SX-dkks.html).
 
-Write new material in English. In a paragraph with parallel versions use `\bilingual{English text}{Chinese text}` for inline prose, including inline mathematics. Keep labels, proof environments, source metadata and dependencies outside the macro. Use separate pairs for separate paragraphs. The print edition selects English unless `\ChineseEdition` is defined before loading [print.tex](src/print.tex). The site never auto-translates entries.
+## Languages and historical texts
 
-## PDF editions
+The TeX manuscript, HTML, search index and all PDFs are in English. The interface defaults to English and remembers a reader's choice of English or Chinese when local storage is available. **Earlier Chinese text** on a tag page opens the corresponding historical entry. The [previous bilingual edition](https://jiajunma.github.io/realreductivegroupstacks/archive/mixed.html) and [earlier Chinese edition](https://jiajunma.github.io/realreductivegroupstacks/archive/book.html) preserve the Chinese texts for 835 distinct tags. Historical section numbers, hypotheses and proofs may differ from the current edition.
 
-The contents page pairs every chapter with its PDF. The PDF button on a tag page opens the corresponding page of its chapter. The printed number follows the full book. PDF viewers that ignore URL fragments may open at the start of the chapter. Within a chapter, links stay local. References to other chapters open the full PDF online. Each printed tag links back to its web page.
-
-The PDF and HTML editions share the same TeX source. The PDF uses the original Chinese prose where no English version is available. Print formatting is in [print.tex](src/print.tex). The [page map](docs/pdf/pages.json) records the source digest, PDF checksums, chapter boundaries and local page numbers.
+Write in English in [src](src). For optional parallel inline text, use `\bilingual{English}{Chinese}`. Keep labels, proof environments, source metadata and dependencies outside this macro.
 
 ## Rebuild from TeX
 
-The [upstream Blueprint](https://github.com/jiajunma/realreductivegroups/tree/main/blueprint) supplied the original TeX snapshot. Synchronize the chapter files and content.tex when updating the manuscript. Preserve the bilingual macro in src/common.tex. Review changes to notation and shared macros before rebuilding.
-
-The tested environment uses Python 3.9, lxml 4.8.0, Pandoc 2.19.2, PyMuPDF 1.24.14, and TeX Live 2026. Install XeLaTeX with ctex, Fandol, Droid Sans Fallback, rsfs, adjustbox, fancyhdr and the standard LaTeX packages. Set PANDOC to the executable path if needed.
+The site is static. Generate it on an HPC compute node with dependencies already installed. The tested tools include Python 3.9, lxml 4.8.0, PyMuPDF 1.24.14, Pandoc 2.19.2, Node with jsdom 26, and TeX Live 2026. Install XeLaTeX with ctex, Fandol, Droid Sans Fallback, rsfs, adjustbox and fancyhdr. Set `PANDOC` if the executable is outside the standard path.
 
 ```sh
-python3 -B check.py
+python3 -B check.py --require-evidence
+python3 -B english_audit.py
 python3 -B build_pdf.py
 python3 -B export.py
 python3 -B verify.py
+python3 -B english_audit.py --docs docs
 node --check docs/search.js
 node --check docs/index-data.js
 node --check docs/language.js
 node --check reader.js
+node test_ui.cjs
 ```
 
-Build on a compute node with the dependencies already installed. For a web-only update with unchanged TeX, reuse the checked-in PDFs and skip build_pdf.py. With jsdom 26 installed, run `node test_ui.cjs` to check the language switch, search, citation, and source links. After staging generated files, run the export again and check `git diff --exit-code -- docs`. Open docs/index.html locally or use the GitHub Pages site configured by the repository owner from main and docs/. The repository contains no Actions workflow.
+The language audit exits with status 1 for residual Chinese characters or punctuation. It reports the block or page in CSV and checks the default edition, PDF text and bookmarks. Review mathematics separately. The verifier compares the reader with the permanent tag pages, including mathematical annotations, proofs, source listings, archive anchors and chapter PDF destinations. After staging, rerun `python3 -B export.py` and check `git diff --exit-code -- docs`.
 
-## Lean links
+The [page map](docs/pdf/pages.json) records the source and layout digests, file checksums, chapter ranges and local page numbers. Skip the PDF build only if the manuscript and print layout are unchanged. Page labels follow the book throughout. Each tag opens its page in the chapter PDF. Cross-chapter references open the complete book and printed tags return to the website.
 
-Maintain the explicit tag-to-declaration map and pinned upstream revision in [site_ui.py](site_ui.py). Check each declaration against its file and line in the pinned commit. Do not infer links from proposed names. The [manifest](docs/tags.json) includes these links and both the TeX and reader digests.
+## Refresh the manuscript
 
+The [upstream Blueprint](https://github.com/jiajunma/realreductivegroups/tree/main/blueprint) can change while a release is being prepared. Stage an update in a new directory with the Git history of this repository available locally.
 
-For the two group foundations files that were only available in the upstream working tree, [source snapshots](source-snapshots/) preserve the exact text used by the site. The generator checks the mapped declaration names and line numbers, then writes a content-addressed page for each file. The site does not build these listings. Recheck their scope against the upstream definitions when refreshing them.
+```sh
+python3 -B prepare_snapshot.py ../realreductivegroups/blueprint/src .work/candidate
+diff -ru src .work/candidate
+```
+
+The tool reads the registered upstream chapters, carries forward reviewed English TeX only for exact matches to the historical block with the same stable tag, and retains the symmetric spaces chapter if missing upstream. Changed Chinese passages, missing entries or proofs, and changes to evidence or dependencies during conversion require review. Inspect all differences before adopting the candidate as the next TeX source. The HTML exporter reads the checked-in source directory directly. It performs no translation. The archived bilingual reader can be reconstructed separately with `python3 -B archive_snapshot.py` from commit `f5174dc`.
+
+## Lean and literature links
+
+The [site map](site_ui.py) and [symmetric space and restricted root map](lean_sym.py) point to specific Lean declarations. Check names and lines against each pinned commit or [source snapshot](source-snapshots). For uncommitted upstream files, the generator builds listings named by their content hashes. A link documents the scope of a related declaration. Written proof labels describe the manuscript and confer no Lean verification.
+
+[Chapter references](src/reading.tex) identify theorem numbers and source pages. PDF fragments count from the first sheet of the linked edition, including any front matter.
+
+Follow the [export rules](AGETNGS.md). GitHub Pages serves `main` from `docs/`. This repository uses no GitHub Actions workflow.

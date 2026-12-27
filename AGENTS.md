@@ -2,8 +2,9 @@
 
 ## Knowledge base language
 
-- Write all new knowledge base content in English. English is the default for the TeX manuscript, Blueprint, book, statements, proofs, examples, notes, references, roadmap, indexes, search, navigation, and published pages.
-- Existing Chinese content may be kept alongside its English counterpart. Both languages must share the same stable tags, hypotheses, proof status, sources, and dependencies. Do not discard the Chinese originals. Clearly mark any remaining Chinese-only material as a fallback until its English version is available.
+- Write the entire knowledge base in English in the canonical TeX source. This applies to existing and new entries, the Blueprint, book, headings, statements, proofs, examples, captions, notes, scope and evidence descriptions, references, roadmap, indexes, search and navigation.
+- Publish the default HTML edition, the full-book PDF and every individual chapter PDF entirely in English from the same TeX. Include English front matter, contents, headers and PDF bookmarks. A Chinese-only passage in any of these outputs blocks an English release. Before publication, check the English TeX, rendered pages, extracted PDF text and bookmarks for residual Chinese and verify that all tags and proofs remain present.
+- Preserve existing Chinese originals in the optional Chinese edition or a clearly identified archive. Keep matching versions aligned on stable tags, hypotheses, proof status, sources and dependencies. Never hide, drop or replace an untranslated entry with a placeholder to pass the English checks.
 - Write the mathematical content in TeX. Build the static site programmatically. Do not use an LLM to generate, rewrite, or translate knowledge entries during export. Do not add GitHub Actions workflows.
 - The site defaults to English and lets readers switch to Chinese. Keep discussion with the user in Chinese.
 

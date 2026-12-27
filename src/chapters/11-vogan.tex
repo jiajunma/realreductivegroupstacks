@@ -1419,24 +1419,24 @@ The connected kernel maps to the center of $\mathbf G$, and is central upstairs.
 Choose a positive integer $m$ killing the component group of the image and set $K_*=\ker(f^m)$. For any $k$ the element $f(k)^m$ has the form $f(c)^m$ with $c\in C$ by surjectivity of the power map on a complex torus. Hence $kc^{-1}\in K_*$. This works also in $\widehat T_c$. The intersection $F$ is finite. The Lie algebra of $K_*$ is $\mathfrak k\cap\mathfrak g_s$, and the kernel on $\mathfrak g_s$ has zero Lie algebra. Normality in the reductive group excludes a nontrivial connected unipotent radical. The torus $C$ fixes the flag variety pointwise. As $f$ kills unipotents and $\widehat S_x=\widehat T_c\ltimes\widehat U_x$, the stabilizer is the asserted semidirect product. The factor $J_*$ is reductive, being a finite extension of a torus.
 \end{proofnote}
 
-\begin{proposition}[Derived compact adjunction with the center restored]\label{V-centralAdjunction}
-\uses{V-compactReduction,Q-directions,Q-hardOrientation}
+\begin{proposition}[The derived compact functors with the center restored]\label{V-centralAdjunction}
+\uses{V-compactReduction,Q-sectorFunctor,Q-hardOrientation}
 Fix a character $\zeta$ of $C$ in \ref{V-compactReduction}. For a compatible $(\mathfrak g,\widehat T_c)$-module $M$ on which $C$ acts through $\zeta$, restriction to the semisimple algebra and $K_*$ gives
 \[
  (R^a\Gamma_{\widehat K_c,\widehat T_c}M)|_{\mathfrak g_s,K_*}
  \simeq R^a\Gamma_{K_*,J_*}(M|_{\mathfrak g_s,J_*}).
 \]
-The action of $C$ on the result is $\zeta$. The remaining central Lie algebra acts by functoriality in $M$. The same formula holds for the left derived compact adjoint. No scalar or semisimplicity condition on the noncompact central Lie algebra is required.
+The action of $C$ on the result is $\zeta$. The remaining central Lie algebra acts by functoriality in $M$. The same formula holds for the Bernstein functor $L_a\Pi$. No scalar or semisimplicity condition on the noncompact central Lie algebra is required.
 \record{V-centralAdjunction}{Exact character summands and restriction of scalars along a free polynomial extension. Compact adjunction for a central product}{vogan.centralAdjunction}
 \evidence{derived}
 \audit{This compares ordinary derived functors on categories of compatible modules. It avoids removing an ineffective connected stabilizer from an equivariant derived category of sheaves.}
 \end{proposition}
 \begin{proofnote}{V-centralAdjunction}{complete}
-The rational action of $C$ decomposes into character spaces, each stable under the whole pair. Projection to a fixed character is exact and commutes with restriction. By adjunction the compact adjoints preserve these summands. They may be derived inside a summand since its inclusion and projection are exact adjoints in both orders.
+By \ref{Q-sectorFunctor}, both compact functors preserve the prescribed sector and can be derived there. In this sector either source or target pair is equivalent to its smaller pair with $F$ acting by $\zeta|_F$ and with an additional commuting action of $A=\operatorname{Sym}(\mathfrak z\cap\mathfrak p)$. Indeed the missing compact factor acts by $\zeta$, prescribing also the differential on $\mathfrak z\cap\mathfrak k$. The finite intersection is exactly the descent condition. The remaining central directions are independent.
 
-On either side of restriction, a module in the $\zeta$-summand is equivalently a module for the smaller pair with $F$ acting by $\zeta|_F$ and with an additional commuting action of $A=\operatorname{Sym}(\mathfrak z\cap\mathfrak p)$. Indeed the missing group factor acts by $\zeta$, its differential prescribes $\mathfrak z\cap\mathfrak k$, and the finite intersection is exactly the descent condition. The other central directions are independent. On the smaller pairs give the compact adjoint the $A$-action induced by its functoriality. The ordinary adjunction is natural in endomorphisms, so it restricts to $A$-linear morphisms. This identifies both underived adjoints in the enlarged categories.
+For $\Gamma$, ordinary restriction on the smaller pairs commutes with the $A$-action, and its right adjunction is natural in both variables. Give the right adjoint the $A$-action induced by functoriality. Its adjunction now restricts to $A$-linear maps. Forgetting $A$ preserves injectives since $A\otimes_{\mathbb C}-$ is an exact left adjoint. The fixed $F$-sector is again a direct summand. Apply this comparison to an injective resolution.
 
-For the right adjoint, forgetting $A$ preserves injectives since $A\otimes_{\mathbb C}-$ is an exact left adjoint. Apply this to an injective resolution before taking cohomology. Finite $F$-character projection is again an exact direct summand. For the left adjoint one can use \ref{Q-hardOrientation}: the quotient of compact Lie algebras is unchanged, $C$ acts trivially on its determinant and complementary degrees agree. In particular an element acting by a scalar on the input still acts by that scalar on the output.
+For $L_a\Pi$ use \ref{Q-hardOrientation}. The quotient of compact Lie algebras is unchanged, $C$ acts trivially on its determinant and complementary degrees agree. Naturality transports the commuting central action in this identification too.
 \end{proofnote}
 
 \begin{theorem}[Point induction for a reductive real form and its compact lift]\label{V-reductivePoint}
@@ -1923,28 +1923,28 @@ It has nonnegative integer coefficients. On the same orbit it equals one for ide
 Lusztig--Vogan construct the duality operator in Theorem 1.10 and the canonical basis in Theorem 1.11. Theorem 1.12 identifies the coefficients with the indicated even multiplicities and gives odd vanishing. This uses the Frobenius and weight calculation and the rank-one operators in the cited work. Each coefficient is a multiplicity in an actual restriction. On its own orbit the normalized complex restricts to the single simple system in degree zero, giving the last assertion.
 \end{proofnote}
 
-\begin{theorem}[同一开轨道上的两种一维系数]\label{V-rankOneSystems}
+\begin{theorem}[Two rank-one coefficient systems on the same open orbit]\label{V-rankOneSystems}
 \uses{V-icDegrees}
-取 $SL(2,\overline{\mathbb F}_p)$ 与对角环面 $K$，在旗簇 $\mathbb P^1$ 的仿射坐标中作用为 $z\mapsto a^2z$。零点和无穷远点无非平凡等变不可约局部系统。开轨道的稳定子为 $\{\pm1\}$，故有平凡与符号两个等变不可约局部系统。全旗簇共有四个参数；仅记录三个轨道会漏掉一个标准基向量。
+Take $SL(2,\overline{\mathbb F}_p)$ with diagonal torus $K$, acting on an affine coordinate of the flag variety $\mathbb P^1$ by $z\mapsto a^2z$. At zero and infinity the only irreducible equivariant local system is trivial. The stabilizer of an open orbit point is $\{\pm1\}$, giving two irreducible equivariant local systems, trivial and sign. There are four parameters on the full flag variety. Recording just the three orbits would omit one standard basis vector.
 \record{V-rankOneSystems}{Lusztig--Vogan, Invent. Math. 71 (1983), Ex. 1.3, pp. 365--366}{vogan.rankOneLocalSystems}
 \evidence{source}
-\audit{这里符号来自开轨道的稳定子，基群与覆盖核须另行辨别。特征二会改变稳定子群概形。}
+\audit{The sign comes from the stabilizer on the open orbit. One must distinguish the base group and the covering kernel separately. Characteristic two changes the stabilizer group scheme.}
 \end{theorem}
 \begin{proofnote}{V-rankOneSystems}{complete}
 \uses{V-icDegrees}
-对角元 $\mathrm{diag}(a,a^{-1})$ 在坐标 $z=x/y$ 上作 $a^2z$。域代数闭，开集 $z\ne0,\infty$ 是一个轨道；其余两个点各自固定。齐性空间上等变局部系统由稳定子在纤维的作用确定，其单位分支作用平凡。两端的稳定子是连通环面，各有一个不可约类型。开轨道在 $z=1$ 处的稳定子满足 $a^2=1$，在奇特征下是常二阶群。在特征零的系数域中，生成元的最小多项式整除 $(X-1)(X+1)$，故不可约类型恰为两个一维特征。总数为 $1+1+2=4$。
+The diagonal element $\mathrm{diag}(a,a^{-1})$ acts on the coordinate $z=x/y$ by sending it to $a^2z$. Since the field is algebraically closed, the open set $z\ne0,\infty$ is one orbit. The two remaining points are individually fixed. An equivariant local system on a homogeneous space is determined by the action of the stabilizer on the fiber, with its identity component acting trivially. The stabilizer at either endpoint is a connected torus and gives one irreducible type. On the open orbit the stabilizer at $z=1$ satisfies $a^2=1$. In odd characteristic this is the constant group of order two. Over the characteristic-zero coefficient field the minimal polynomial of a generator divides $(X-1)(X+1)$, so the irreducible types are precisely the two one-dimensional characters. The total is $1+1+2=4$.
 \end{proofnote}
 
-\begin{example}[秩一开轨道的两列 IC 系数]\label{V-rankOneColumns}
+\begin{example}[Two columns of IC coefficients for the rank-one open orbit]\label{V-rankOneColumns}
 \uses{V-rankOneSystems,V-icDegrees}
-在上述环面作用的 $\mathbb P^1$ 中，设 $\eta_+,\eta_-$ 为开轨道的平凡和符号局部系统。在第零次归一化下，$I(Q,\eta_+)$ 在两边界点各有一维第零次茎，$I(Q,\eta_-)$ 在两点的全部茎均为零。两者在开轨道上的高次普通上同调层均为零。因此每个边界点对应的多项式在开轨道平凡列为 $1$，在符号列为 $0$。
+For the above torus action on $\mathbb P^1$, let $\eta_+,\eta_-$ denote the trivial and sign local systems on the open orbit. In degree-zero normalization, $I(Q,\eta_+)$ has a one-dimensional degree-zero stalk at each boundary point, whereas all stalk cohomology groups of $I(Q,\eta_-)$ vanish at both points. Both complexes have vanishing higher ordinary cohomology sheaves on the open orbit. Thus the polynomial for each boundary point is $1$ in the trivial open orbit column and $0$ in the sign column.
 \record{V-rankOneColumns}{Lusztig--Vogan, Ex. 1.3, Def. 1.5 and Thm. 1.12; direct finite square map calculation}{vogan.rankOneStalkColumns}
 \evidence{derived}
-\audit{这是 V-parity 在几何一侧的显式检验。两列仅相差稳定子特征；此计算没有用到实群模上幂零代数的上同调。}
+\audit{This explicitly checks the geometric side of V-parity. The columns differ only by the stabilizer character. The calculation uses no nilpotent Lie algebra cohomology of real group modules.}
 \end{example}
 \begin{proofnote}{V-rankOneColumns}{complete}
 \uses{V-rankOneSystems,V-icDegrees,X-intermediateImage}
-取有限平方映射 $\nu:\mathbb P^1\to\mathbb P^1$，$w\mapsto w^2$。源取 $w\mapsto aw$ 的环面作用，使 $\nu$ 等变。对合 $w\mapsto-w$ 与环面作用交换。开轨道上 $\nu_*\overline{\mathbb Q}_\ell$ 的纤维为两张片的置换表示，按对合的两个特征值分裂为 $\eta_+$ 与 $\eta_-$。每个边界点只余一个几何点，由固有基变换定理，推前在该点只有第零次一维茎，对合在其上平凡。须检查这个推前确实算中间延拓：源曲线光滑，常层移位 $[1]$ 是 perverse；有限映射的推前对 perverse 次数正合。边界点的普通茎集中在 $-1$ 次，故到支撑在该点的 perverse 层（零次向量空间）的态射全为零。由光滑曲线的对偶及固有推前与对偶交换，对偶对象有同一性质（允许 Tate 扭转）；这也排除支撑在边界的子对象。于是推前的两个直和因子都是各自的中间延拓。移回 $[-1]$ 得所述边界茎，再按偶次系数定义读取两列。球面上的有限映射足以算本例，省去一般 IC 多项式递推。
+Consider the finite squaring map $\nu:\mathbb P^1\to\mathbb P^1$ given by $w\mapsto w^2$. Give the source the torus action $w\mapsto aw$ so that $\nu$ is equivariant. The involution $w\mapsto-w$ commutes with this action. Over the open orbit the fiber of $\nu_*\overline{\mathbb Q}_\ell$ is the permutation representation on the two sheets. It splits according to the two eigenvalues of the involution into $\eta_+$ and $\eta_-$. Over each boundary point just one geometric point remains. By proper base change the pushforward has there only a one-dimensional stalk in degree zero, with trivial involution. To check that this pushforward computes the intermediate extension, note that on the smooth source curve the constant sheaf shifted by $[1]$ is perverse, and finite pushforward is perverse exact. At a boundary point the ordinary stalk of the shifted pushforward is concentrated in degree $-1$. Thus all maps to a perverse sheaf supported at that point, a vector space in degree zero, vanish. Duality on the smooth curve and commutation of duality with proper pushforward give the same property for the dual object up to Tate twist. This also excludes subobjects supported on the boundary. Both summands of the pushforward are therefore their respective intermediate extensions. Shifting back by $[-1]$ gives the asserted boundary stalks. The definition by even-degree coefficients then yields the two columns. The finite map on the projective line suffices for this calculation without a general recursion for IC polynomials.
 \end{proofnote}
 
 \begin{theorem}[The integral irreducible character formula in the flag convention]\label{V-ic}
@@ -2123,16 +2123,16 @@ Let $G$ be connected linear semisimple with finite center, $K$ maximal compact a
 Vogan II Corollary 4.3 gives the Levi finiteness needed for these traces. Theorem 8.1 proves the character comparison for the stable nilradical. The alternating exterior trace on the cochain factor equals the determinant displayed, by triangularizing the induced linear map. This last identity fixes the convention but cannot replace the analytic comparison, since the individual cochain terms need not have trace-class Levi realizations.
 \end{proofnote}
 
-\begin{theorem}[几何推拉的分次 Grothendieck 模]\label{V-geometricModule}
+\begin{theorem}[The graded Grothendieck module of geometric push-pull]\label{V-geometricModule}
 \uses{V-icDegrees,X-simple}
-改取复连通约化代数群、全纯对合及固定群的有限指标代数子群 $K$。在有理系数的 $K$ 等变导出范畴中，取所有轨道简单 IC 对象的有限直和、直和因子及整数移位生成的加性范畴。沿极小抛物投影作推拉，得到几何 Hecke 范畴的右作用；取按直和关系定义的分裂 Grothendieck 群，连同由移位给出的参数，所得右 Hecke 模同构于 Lusztig--Vogan 模。
+Now take a connected complex reductive algebraic group, a holomorphic involution and an algebraic subgroup $K$ of finite index in the fixed group. In the $K$-equivariant derived category with rational coefficients, take the additive category generated by all simple orbit IC objects under finite direct sums, direct summands and integer shifts. Push-pull along minimal parabolic projections gives a right action of the geometric Hecke category. The split Grothendieck group defined by direct sum relations, with parameter given by shifts, is a right Hecke module isomorphic to the Lusztig--Vogan module.
 \record{V-geometricModule}{Larson--Romanov, arXiv 2203.09007v2, Thms. 1.2.1, 4.1.3, secs. 1.1--1.2, 4.1--4.3}{vogan.geometricHeckeModule}
 \evidence{source}
-\audit{文献定理。这一步在复旗簇上解释分次系数。文中关于等变超上同调全忠实的定理 1.3.1 另限平凡块；整个加性范畴的分裂 Grothendieck 群不记录 HC 范畴内的扩张类。}
+\audit{This cited theorem interprets graded coefficients on the complex flag variety. Theorem 1.3.1 of the paper on full faithfulness of equivariant hypercohomology is separately restricted to the trivial block. The split Grothendieck group of the entire additive category does not record extension classes in the Harish--Chandra category.}
 \end{theorem}
 \begin{proofnote}{V-geometricModule}{reference}
 \uses{V-icDegrees,X-simple}
-在复旗簇上，沿 $G/B\to G/P_s$ 作推拉给每个简单反射的卷积作用。Larson--Romanov 定理 4.1.3 按稳定子局部系统的根型检验其分次特征标满足 Hecke 模的规则，对轨道顺序用 IC 限制的三角性识别基。由源范畴的直和及移位分别读出加法及分次变量，即得所述分裂 Grothendieck 群。本条引用分解定理和根型检验；推拉的几何定义独自还不能断言所有分解重数。
+On the complex flag variety, push-pull along $G/B\to G/P_s$ gives convolution for each simple reflection. In Theorem 4.1.3 Larson--Romanov check the Hecke module rules for its graded character by root type for the stabilizer local systems. Triangularity of IC restrictions in the orbit order identifies the bases. Direct sums and shifts in the source category give addition and the grading variable respectively, yielding the asserted split Grothendieck group. We invoke the decomposition theorem and the root type checks. The geometric definition of push-pull alone does not determine all decomposition multiplicities.
 \end{proofnote}
 
 \begin{theorem}[A sufficient extension test for the middle object]\label{V-splittingTest}
@@ -2146,16 +2146,16 @@ In a finite-length abelian category let $\mathcal S$ be the set of simple factor
 Induct on the length of an object with factors in $\mathcal S$. If it is nonzero, take a simple quotient $S$ with kernel $N$. Induction gives $N=\bigoplus_j T_j$. The class of the extension belongs to $\operatorname{Ext}^1(S,N)=\bigoplus_j\operatorname{Ext}^1(S,T_j)$, a finite direct sum of zero groups. A section splits off $S$. This proves the result for $U$. The class identity alone cannot give such a section. For instance, on the regular module of $\mathbb C[t]/(t^2)$ the operator $t$ has rank one, whereas it vanishes on the sum of the two simple factors.
 \end{proofnote}
 
-\begin{theorem}[条件的 Levi 上同调半单性]\label{V-leviCohomology}
+\begin{theorem}[Conditional semisimplicity of Levi cohomology]\label{V-leviCohomology}
 \uses{V-headSocle}
-在 II 定理 7.2 的线性群、正则伪字符及 $\theta$ 稳定抛物 $\mathfrak q=\mathfrak l+\mathfrak u$ 的设置中，假设墙半单性对 $G$ 和有关的所有 $\theta$ 稳定抛物 Levi 因子成立，则 $H^i(\mathfrak u,J_\gamma)$ 作为原文 Levi 模完全可约。对该定理 (d) 准许的简单整根，若 $J_\delta$ 出现在 $U_\alpha(J_\gamma)$，则 $\ell_I(\delta)-\ell_I(\gamma)$ 为奇数。
+In the setting of II, Theorem 7.2, take the specified linear group, a regular pseudocharacter and a $\theta$-stable parabolic $\mathfrak q=\mathfrak l+\mathfrak u$. Assume wall semisimplicity for $G$ and for all the relevant Levi factors of $\theta$-stable parabolics. Then $H^i(\mathfrak u,J_\gamma)$ is completely reducible as a Levi module in the sense of that paper. For the simple integral roots allowed by part (d) of that theorem, if $J_\delta$ occurs in $U_\alpha(J_\gamma)$, then $\ell_I(\delta)-\ell_I(\gamma)$ is odd.
 \record{V-leviCohomology}{Vogan II, Conj. 2.5, Def. 7.1 and Thm. 7.2(c,e), p. 840}{vogan.conditionalLeviCohomology}
 \evidence{conditional}
-\audit{条件命题。对非线性群，II 第七节开头明确指出所用的奇偶规范存在障碍。组成因子的奇偶性缺少自扩张信息，不能单独给出 V-splittingTest 的假设。}
+\audit{This is conditional. The beginning of Section 7 of II identifies an obstruction to the parity convention for nonlinear groups. Parity of composition factors gives no information about self-extensions and cannot by itself supply the hypotheses of V-splittingTest.}
 \end{theorem}
 \begin{proofnote}{V-leviCohomology}{reference}
 \uses{V-headSocle}
-II 定理 7.2 先固定 $\theta$ 稳定抛物，然后按群维数及参数长度进行双重归纳。可分裂的墙子商允许将一个不可约直和项从整个墙对象的上同调中分离。(c) 给各阶 Levi 模完全可约，(e) 在 (d) 的适用根型下给中间子商组成因子的奇偶条件。对有限长度模随意取组成列只会给 Euler 和，故本条实际调用原文的半单性及归纳前提。
+The proof of II, Theorem 7.2, fixes a $\theta$-stable parabolic and proceeds by double induction on group dimension and parameter length. Splitting of the wall subquotient allows the cohomology contribution of an irreducible summand to be separated from that of the full wall object. Part (c) gives complete reducibility of the Levi modules in each degree, and (e) gives the parity condition on composition factors of the middle subquotient for the root types allowed in (d). An arbitrary composition series of a finite-length module would give only an Euler sum. The argument uses the precise semisimplicity and induction hypotheses of the paper.
 \end{proofnote}
 
 \begin{lemma}[Transporting a splitting through comparison of wall complexes]\label{V-wallTransport}
@@ -2187,132 +2187,132 @@ For a semisimple layer, its composition multiplicity of $B$ equals the dimension
 
 \section{Parabolic and Borel homology}\label{sec:V-nestedHomology}
 
-\begin{lemma}[抛物根基的分次比较]\label{V-nestedHomology}
+\begin{lemma}[A graded comparison for parabolic nilradicals]\label{V-nestedHomology}
 \uses{L-coinvariants}
-在复约化 Lie 代数中取抛物 $\mathfrak q=\mathfrak l\oplus\mathfrak u$ 和 Levi 的 Borel 根基 $\mathfrak v$。则 $\mathfrak n=\mathfrak v\ltimes\mathfrak u$ 为全代数的 Borel 根基。对任一 $\mathfrak q$ 模 $M$ 有同调谱序列
+In a complex reductive Lie algebra take a parabolic $\mathfrak q=\mathfrak l\oplus\mathfrak u$ and the nilradical $\mathfrak v$ of a Borel subalgebra in its Levi factor. Then $\mathfrak n=\mathfrak v\ltimes\mathfrak u$ is the nilradical of a Borel subalgebra in the full algebra. For any $\mathfrak q$-module $M$ there is a homological spectral sequence
 \[
  E^2_{p,q}=H_p(\mathfrak v,H_q(\mathfrak u,M))\Longrightarrow H_{p+q}(\mathfrak n,M),
  \qquad d_r:E^r_{p,q}\longrightarrow E^r_{p-r,q+r-1}.
 \]
-保持分解且与系数相容的群等变地作用于此谱序列。
+Any group preserving the decomposition and acting compatibly on the coefficients acts equivariantly on this spectral sequence.
 \record{V-nestedHomology}{Hochschild--Serre homology sequence; filtration of Chevalley--Eilenberg chains}{vogan.nestedHomology}
 \evidence{derived}
-\audit{比较 III 定理 7.3 还须使用该定理的旗、有限维模与相容 Cartan 型。双复形的存在不足以保证第二页退化。}
+\audit{Comparison with III, Theorem 7.3, also requires the flag, finite-dimensional module and compatible Cartan type of that theorem. Existence of the double complex does not ensure degeneration at the second page.}
 \end{lemma}
 \begin{proofnote}{V-nestedHomology}{complete}
-用至多含 $p$ 个 $\mathfrak v$ 因子的外积过滤 $\bigwedge^k\mathfrak n\otimes M$。根基 $\mathfrak u$ 是理想，$\mathfrak v$ 是子代数，微分分成保持 $p$ 和降 $p$ 一步的两项。前者是 $\mathfrak u$ 的链微分，差外积排序的符号，故第一页为 $\bigwedge^p\mathfrak v\otimes H_q(\mathfrak u,M)$。后者含 $\mathfrak v$ 对 $M$ 的作用与混合括号在外幂上的导子作用，正是商代数同调微分，再取同调得第二页。每个总次数上过滤有限，极限页给出总同调的关联分次。相容等变性由链构造的自然性成立。
+Filter $\bigwedge^k\mathfrak n\otimes M$ by exterior products containing at most $p$ factors from $\mathfrak v$. The nilradical $\mathfrak u$ is an ideal and $\mathfrak v$ is a subalgebra, so the differential splits into a term preserving $p$ and one lowering $p$ by one. The first is the $\mathfrak u$-chain differential up to the sign from ordering the exterior factors. The first page is therefore $\bigwedge^p\mathfrak v\otimes H_q(\mathfrak u,M)$. The second term includes the action of $\mathfrak v$ on $M$ and the derivation on exterior powers given by the mixed brackets. This is exactly the homology differential of the quotient algebra. Taking homology again gives the second page. The filtration is finite in each total degree, so the limiting page gives the associated graded of the total homology. Compatible equivariance follows from naturality of the chain construction.
 \end{proofnote}
 
-\begin{lemma}[同调改作上同调的行列式字符]\label{V-parabolicDualDegree}
+\begin{lemma}[The determinant character in passage from homology to cohomology]\label{V-parabolicDualDegree}
 \uses{V-nestedHomology}
-置 $a=\dim_{\mathbb C}\mathfrak u$。有 Levi 等变同构
+Put $a=\dim_{\mathbb C}\mathfrak u$. There are Levi-equivariant isomorphisms
 \[
  H_j(\mathfrak u,M)\simeq H^{a-j}(\mathfrak u,M\otimes\det\mathfrak u)
  \simeq H^{a-j}(\mathfrak u,M)\otimes\det\mathfrak u .
 \]
-行列式线为 $\bigwedge^a\mathfrak u$，Levi 在其上按伴随作用的行列式作用。
+The determinant line is $\bigwedge^a\mathfrak u$, on which the Levi factor acts by the determinant of the adjoint action.
 \record{V-parabolicDualDegree}{Chevalley--Eilenberg exterior pairing for a finite-dimensional nilpotent radical}{vogan.parabolicDualDegree}
 \evidence{derived}
-\audit{根基在自己的顶外幂上平凡，Levi 的中心在同一条线上可有非平凡字符。若只给 Lie 代数模，等变性仅对 Levi 代数断言。}
+\audit{The nilradical acts trivially on its own top exterior power, while the Levi center can act on this line by a nontrivial character. For a Lie algebra module alone we assert equivariance only for the Levi algebra.}
 \end{lemma}
 \begin{proofnote}{V-parabolicDualDegree}{complete}
-完美外积配对将 $A\otimes m\in\bigwedge^j\mathfrak u\otimes M$ 送至 $B\mapsto m\otimes(B\wedge A)$，其中 $B\in\bigwedge^{a-j}\mathfrak u$。取一组基，在上链微分中展开系数作用与输入括号。作用于 $m$ 的项给链微分中删去一个因子的项；将伴随作用沿外积按导子展开，两两括号项与链微分的括号项对应，作用于顶外幂的迹项为 $\operatorname{tr}(\operatorname{ad}X|\mathfrak u)=0$，因为 $X\in\mathfrak u$ 的作用幂零。外积排序使两个微分至多差只依次数的整体符号，可从端点逐次调整配对的符号。配对自然，故诱导的同构保留给定的 Levi 作用。第二个同构逐项将根基作用平凡的行列式线提出。
+The perfect exterior pairing sends $A\otimes m\in\bigwedge^j\mathfrak u\otimes M$ to $B\mapsto m\otimes(B\wedge A)$, where $B\in\bigwedge^{a-j}\mathfrak u$. Choose a basis and expand the coefficient action and input brackets in the cochain differential. The terms acting on $m$ give the terms deleting one factor in the chain differential. Expand the adjoint action on the exterior product as a derivation. The pairwise brackets match the bracket terms of the chain differential. The trace term from the action on the top exterior power is $\operatorname{tr}(\operatorname{ad}X|\mathfrak u)=0$ because $X\in\mathfrak u$ acts nilpotently. Ordering the exterior factors leaves at most an overall sign depending on degree between the two differentials. Adjust the pairing signs successively from one endpoint. Naturality of the pairing preserves the given Levi action in the induced isomorphism. The second isomorphism factors out the determinant line term by term since the nilradical acts trivially on it.
 \end{proofnote}
 
-\begin{proposition}[秩一 Levi 的两个边项]\label{V-twoColumnHomology}
+\begin{proposition}[The two edge terms for a rank-one Levi factor]\label{V-twoColumnHomology}
 \uses{V-nestedHomology,V-parabolicDualDegree}
-设 $\mathfrak v=\mathbb C e_\alpha$，记 $M_i=H_i(\mathfrak u,M)$，$M_{-1}=0$。有保持上述数据的 Cartan 等变短正合列
+Suppose $\mathfrak v=\mathbb C e_\alpha$ and write $M_i=H_i(\mathfrak u,M)$ with $M_{-1}=0$. There is a short exact sequence equivariant for the Cartan action preserving the above data,
 \[
 0\longrightarrow M_i/e_\alpha M_i\longrightarrow H_i(\mathfrak n,M)
 \longrightarrow\mathfrak v\otimes\ker(e_\alpha|M_{i-1})\longrightarrow0 .
 \]
-如以 $\mathfrak u$ 上同调表达，$M_i$ 应换成 $H^{a-i}(\mathfrak u,M)\otimes\det\mathfrak u$。
+In terms of $\mathfrak u$-cohomology replace $M_i$ by $H^{a-i}(\mathfrak u,M)\otimes\det\mathfrak u$.
 \record{V-twoColumnHomology}{Two-column Hochschild--Serre filtration; one-dimensional Lie algebra homology}{vogan.twoColumnHomology}
 \evidence{derived}
-\audit{右端保留一维根线及其完整的 Cartan 作用。短正合列的存在不指定自然分裂。}
+\audit{The right side retains the one-dimensional root line with its full Cartan action. The short exact sequence gives no preferred splitting.}
 \end{proposition}
 \begin{proofnote}{V-twoColumnHomology}{complete}
-第二页仅有 $p=0,1$ 两列。一维代数的链微分为 $e_\alpha\otimes m\mapsto e_\alpha m$，两列分别为余核和带根线的核。对 $r\ge2$ 每个微分的源或目标越界，极限页等于第二页。总次数 $i$ 的零列是过滤的子空间，第一列是商空间。应用行列式配对得上同调写法。
+The second page has only the two columns $p=0,1$. The chain differential for the one-dimensional algebra is $e_\alpha\otimes m\mapsto e_\alpha m$, so the columns give the cokernel and the kernel tensored with the root line, respectively. For $r\ge2$ the source or target of every differential lies out of range. Thus the limiting page equals the second page. In total degree $i$, column zero gives the subspace of the filtration and column one its quotient. Apply the determinant pairing to obtain the cohomological expression.
 \end{proofnote}
 
-\begin{corollary}[秩一 Levi 的 KLV 边项公式]\label{V-rankOneLeviParity}
+\begin{corollary}[A KLV formula for the edge terms of a rank-one Levi factor]\label{V-rankOneLeviParity}
 \uses{V-twoColumnHomology,V-borelMultiplicity}
-兼取 III 定理 7.3 的整特征数据，令 $M=X(\delta)$、$L=L_{\gamma,x}$、$d=\operatorname{codim}Q_\delta$。要求其 Borel 细化上述抛物，$\dim\mathfrak v=1$，指定 Cartan 对保持分解，且在前条短正合列上 $\operatorname{Hom}_{(\mathfrak h,H\cap K)}(-,L)$ 正合。记 $h_L(B)$ 为此 Hom 的维数。则
+Assume in addition the integral character data of III, Theorem 7.3, and set $M=X(\delta)$, $L=L_{\gamma,x}$ and $d=\operatorname{codim}Q_\delta$. Require that the given Borel refine the above parabolic, that $\dim\mathfrak v=1$, that the specified Cartan pair preserve the decomposition and that $\operatorname{Hom}_{(\mathfrak h,H\cap K)}(-,L)$ be exact on the preceding short exact sequence. Write $h_L(B)$ for the dimension of this Hom space. Then
 \[
 h_L(M_i/e_\alpha M_i)+h_{L\otimes\mathfrak v^*}(\ker(e_\alpha|M_{i-1}))
    =[u^{(i-d)/2}]P_{\gamma,\delta}(u).
 \]
-若该系数为零，两个边项的指定重数分别为零。
+When this coefficient vanishes, the specified multiplicity in each edge term vanishes.
 \record{V-rankOneLeviParity}{Vogan III, Thm. 7.3, pp.407--408; two-column comparison here}{vogan.rankOneLeviParity}
 \evidence{conditional}
-\audit{相应 Cartan 范畴半单是这里 Hom 正合的充分条件。广义权空间可能有非平凡扩张。公式检验根算子的余不变量和原向量，未直接给任意简单 Levi 模的组成重数。}
+\audit{Semisimplicity of the relevant Cartan category suffices for exactness of Hom here. Generalized weight spaces can have nontrivial extensions. The formula tests coinvariants and primitive vectors for the root operator. It does not directly give composition multiplicities of arbitrary simple Levi modules.}
 \end{corollary}
 \begin{proofnote}{V-rankOneLeviParity}{complete}
-对两列短正合列取给定的商向 Hom。因假设正合，两端维数之和给中项维数。将一维根线从定义域移到目标后需张它的对偶。中项维数由 III 定理 7.3 给出，指数非整数或为负时系数取零。两项非负，系数消失使二者同时消失。
+Apply the given contravariant Hom functor to the two-column short exact sequence. By the assumed exactness the two end dimensions sum to the middle dimension. Moving the one-dimensional root line from the domain to the target requires tensoring with its dual. III, Theorem 7.3, gives the middle dimension, with coefficient zero for a nonintegral or negative exponent. Nonnegativity of the two terms forces both to vanish whenever the coefficient vanishes.
 \end{proofnote}
 
-\begin{example}[紧型 $A_2$ 的两列计算]\label{V-suThreeBorelTest}
+\begin{example}[A two-column calculation in compact type $A_2$]\label{V-suThreeBorelTest}
 \uses{V-twoColumnHomology}
-取紧群 $SU(3)$ 的复化、平凡系数及上三角 Borel，记 $\alpha=e_1-e_2$、$\beta=e_2-e_3$。对块 $(2,1)$ 的标准抛物，$H_i(\mathfrak n,\mathbb C)$ 在 $i=0,1,2,3$ 的权集依次为 $\{0\},\{\alpha,\beta\},\{2\alpha+\beta,\alpha+2\beta\},\{2\alpha+2\beta\}$，各权重数一。
+Take the complexification of the compact group $SU(3)$, trivial coefficients and the upper triangular Borel. Write $\alpha=e_1-e_2$ and $\beta=e_2-e_3$. For the standard parabolic of block type $(2,1)$, the weight sets of $H_i(\mathfrak n,\mathbb C)$ for $i=0,1,2,3$ are respectively $\{0\},\{\alpha,\beta\},\{2\alpha+\beta,\alpha+2\beta\},\{2\alpha+2\beta\}$, each weight occurring once.
 \record{V-suThreeBorelTest}{Direct matrix-unit computation in type A2}{vogan.suThreeBorelTest}
 \evidence{derived}
-\audit{抛物根基第一同调的权 $\alpha+\beta$ 在 Borel 第一同调中不出现。这里紧环面作用可分解为权空间。}
+\audit{The weight $\alpha+\beta$ in first homology of the parabolic nilradical does not occur in first homology of the Borel nilradical. Here the compact torus action splits into weight spaces.}
 \end{example}
 \begin{proofnote}{V-suThreeBorelTest}{complete}
-$\mathfrak u$ 是 $E_{23},E_{13}$ 张成的交换理想，其同调即外幂。$E_{12}$ 将 $E_{23}$ 送至 $E_{13}$，在 $1,E_{13},E_{23}\wedge E_{13}$ 上为零。故零列在总次数 $0,1,2$ 分别贡献权 $0,\beta,\alpha+2\beta$；第一列在总次数 $1,2,3$ 分别贡献权 $\alpha,2\alpha+\beta,2\alpha+2\beta$。按总次数合并即得结果。
+The abelian ideal $\mathfrak u$ is spanned by $E_{23},E_{13}$, so its homology is its exterior algebra. The operator $E_{12}$ sends $E_{23}$ to $E_{13}$ and vanishes on $1,E_{13},E_{23}\wedge E_{13}$. Thus column zero in total degrees $0,1,2$ contributes weights $0,\beta,\alpha+2\beta$, respectively. Column one in total degrees $1,2,3$ contributes weights $\alpha,2\alpha+\beta,2\alpha+2\beta$, respectively. Grouping by total degree gives the result.
 \end{proofnote}
 
 \section{Levi multiplicities at antidominant weights}\label{sec:V-antidominantKostant}
 
-\begin{lemma}[有限维 Levi 模的 Borel 同调权]\label{V-antidominantKostant}
+\begin{lemma}[Borel homology weights of a finite-dimensional Levi module]\label{V-antidominantKostant}
 \uses{V-nestedHomology}
-取连通复约化 Levi 群 $L$，取 Borel 正系、极大环面 $T$、正幂零根基 $\mathfrak v$，记 $w_0^L$ 为最长元、$\rho_L$ 为正根半和。若 $E_\lambda$ 为最高权 $\lambda$ 的有限维简单有理 $L$ 模，置 $\lambda^\star=-w_0^L\lambda$。则在 $H_p(\mathfrak v,E_\lambda)$ 中，权为 $\rho_L-w(\lambda^\star+\rho_L)$，每个长度 $p$ 的 $w\in W_L$ 各贡献一个一维权空间。在闭反占优室中，只有 $p=0$ 的最低权 $w_0^L\lambda$ 可以出现。
+Take a connected complex reductive Levi group $L$ with a positive system defined by a Borel subgroup, maximal torus $T$ and positive nilradical $\mathfrak v$. Write $w_0^L$ for the longest element and $\rho_L$ for the half-sum of positive roots. For a finite-dimensional simple rational $L$-module $E_\lambda$ of highest weight $\lambda$, put $\lambda^\star=-w_0^L\lambda$. The weights in $H_p(\mathfrak v,E_\lambda)$ are $\rho_L-w(\lambda^\star+\rho_L)$, with each $w\in W_L$ of length $p$ contributing a one-dimensional weight space. In the closed antidominant chamber only the lowest weight $w_0^L\lambda$ in degree $p=0$ can occur.
 \record{V-antidominantKostant}{Kostant, Lie Algebra Cohomology and the Generalized Borel-Weil Theorem, Thm. 5.14, pp.362--363, Cor. 5.15, p.364; dualized here}{vogan.kostantHomologyTest}
 \evidence{source}
-\audit{这是 $\mathfrak v$ 同调，正负号按所选正 Borel。$L$ 的中心在公式中仍按原中心字符作用。若系数是无限维不可约 Levi 模，须另行分析。}
+\audit{This is homology of $\mathfrak v$, with signs determined by the chosen positive Borel. The center of $L$ still acts by the original central character in this formula. Infinite-dimensional irreducible Levi coefficients require a separate analysis.}
 \end{lemma}
 \begin{proofnote}{V-antidominantKostant}{complete}
-对有限维链复形逐项取线性对偶，得到系数为 $E_\lambda^*$ 的 $\mathfrak v$ 上链复形，作用按逆否规范。该系数最高权为 $\lambda^\star$。Kostant 的定理 5.14 与推论 5.15 在 Borel 情形给第 $p$ 次上同调权 $w(\lambda^\star+\rho_L)-\rho_L$，重数一。此处引用该有限维公式；约化中心的字符沿两次对偶保留。再取对偶即得同调权。若 $w\ne1$，严格占优的 $\lambda^\star+\rho_L$ 被送出占优室，至少在一个简单余根上有负配对。因此 $\rho_L-w(\lambda^\star+\rho_L)$ 在该余根上取正值，与反占优不容。$w=1$ 时所得权恰为 $-\lambda^\star$。
+Taking the linear dual term by term in the finite-dimensional chain complex gives the $\mathfrak v$-cochain complex with coefficients in $E_\lambda^*$ and the contragredient action. This coefficient module has highest weight $\lambda^\star$. For a Borel, Kostant's Theorem 5.14 and Corollary 5.15 give the cohomology weights $w(\lambda^\star+\rho_L)-\rho_L$ in degree $p$, each of multiplicity one. We invoke this finite-dimensional formula. The character of the reductive center is preserved through the two dualizations. Dualizing again gives the homology weights. If $w\ne1$, the strictly dominant weight $\lambda^\star+\rho_L$ moves out of the dominant chamber and has negative pairing with at least one simple coroot after this action. Thus $\rho_L-w(\lambda^\star+\rho_L)$ takes a positive value on that coroot and cannot be antidominant. For $w=1$ the resulting weight is exactly $-\lambda^\star$.
 \end{proofnote}
 
-\begin{proposition}[单个权上的谱序列退化]\label{V-antidominantEdge}
+\begin{proposition}[Degeneration of the spectral sequence at a single weight]\label{V-antidominantEdge}
 \uses{V-antidominantKostant,V-nestedHomology}
-在根基分次比较的设置中，设 $T$ 在全部链项上按有理权分解且行动相容，每个 $M_q=H_q(\mathfrak u,M)$ 都是有限维有理简单 $L$ 模的代数直和。在 $T$ 的任一整反占优权 $\mu$ 上，谱序列从第二页起只余零列。设所问重数有限，则对任意 $i$，
+In the setting of the graded comparison of nilradicals, suppose $T$ acts compatibly on all chain terms with a rational weight decomposition, and each $M_q=H_q(\mathfrak u,M)$ is an algebraic direct sum of finite-dimensional rational simple $L$-modules. At any integral antidominant weight $\mu$ of $T$ only column zero survives from the second page onward. Assuming finiteness of the multiplicities in question, for every $i$ we have
 \[
  \dim H_i(\mathfrak n,M)_\mu=[H_i(\mathfrak u,M):E_{w_0^L\mu}].
 \]
 \record{V-antidominantEdge}{Kostant, Cor. 5.15, and Hochschild--Serre filtration; one-weight edge argument}{vogan.antidominantLeviEdge}
 \evidence{derived}
-\audit{只要求各行同调有上述 Levi 分解。一个充分条件是整个 $\mathfrak u$ 链复形带相容的局部有限有理 $L$ 作用，例如紧 Levi 作用能在这些链项上按其复化积分。其他权的高次微分由本条不能判定。}
+\audit{Only the indicated Levi decomposition of the homology of each row is required. It suffices for the entire $\mathfrak u$-chain complex to have a compatible locally finite rational $L$-action, for instance when a compact Levi action integrates on those chain terms to its complexification. This assertion does not determine higher differentials at other weights.}
 \end{proposition}
 \begin{proofnote}{V-antidominantEdge}{complete}
-$\mathfrak v$ 同调与代数直和交换，因为外幂链复形逐项对直和分配，直和取核及取像均逐项计算。对 $M_q$ 的各简单项使用前条。取 $\mu$ 时，第 $p>0$ 列全为零；零列上每一份最低权为 $\mu$ 的简单项恰给一维。该项只能是 $E_{w_0^L\mu}$。取权算子在 $T$ 权分解范畴中正合，故每页都能先取 $\mu$ 权再计算同调。此权没有高次微分的源或目标可与零列相连；每个总次数的过滤只余一个非零商，所以无需给整个谱序列或整个 $L$ 模作分裂。
+Homology of $\mathfrak v$ commutes with algebraic direct sums. The exterior chain complex distributes over direct sums term by term, and kernels and images in a direct sum are computed componentwise. Apply the preceding entry to each simple summand of $M_q$. At weight $\mu$ all columns $p>0$ vanish. In column zero each copy of a simple module of lowest weight $\mu$ contributes exactly one dimension. This module can only be $E_{w_0^L\mu}$. Taking a weight space is exact in the category with $T$-weight decompositions, so on each page we may take the $\mu$-weight space before computing homology. At this weight no higher differential can connect another source or target to column zero. In each total degree the filtration has at most one nonzero quotient. No splitting of the full spectral sequence or of the full $L$-module is required.
 \end{proofnote}
 
-\begin{corollary}[由 III 的测试型抽取一个 Levi 上同调重数]\label{V-antidominantLeviKlv}
+\begin{corollary}[Extracting one Levi cohomology multiplicity from the test type of III]\label{V-antidominantLeviKlv}
 \uses{V-antidominantEdge,V-parabolicDualDegree,V-borelMultiplicity}
-取 III 定理 7.3 的整特征参数、旗 $x$、简单系数 $M=X(\delta)$，并令其 Borel 细化满足前条假设的 $\theta$ 稳定抛物。设 $H=H\cap K$ 是连通紧 Cartan，复化为所用 $T$，令 III 指定的一维 $L_{\gamma,x}$ 的整权 $\mu$ 对 Levi 正系反占优。记 $a=\dim\mathfrak u$、$d=\operatorname{codim}Q_\delta$。对 $0\le i\le a$ 有
+Take the integral character parameters, flag $x$ and simple coefficient module $M=X(\delta)$ of III, Theorem 7.3. Let the corresponding Borel refine a $\theta$-stable parabolic satisfying the preceding hypotheses. Suppose $H=H\cap K$ is a connected compact Cartan with complexification $T$, and the integral weight $\mu$ of the one-dimensional $L_{\gamma,x}$ specified in III is antidominant for the Levi positive system. Put $a=\dim\mathfrak u$ and $d=\operatorname{codim}Q_\delta$. For $0\le i\le a$ we have
 \[
  [H^{a-i}(\mathfrak u,M):E_{w_0^L\mu}\otimes(\det\mathfrak u)^*]
        =[u^{(i-d)/2}]P_{\gamma,\delta}(u).
 \]
 \record{V-antidominantLeviKlv}{Vogan III, Thm. 7.3, pp.407--408; Kostant, Cor. 5.15; homology-to-cohomology degree reversal}{vogan.antidominantLeviKlv}
 \evidence{conditional}
-\audit{对一般 Levi 的无限维简单模，此纯有限维类型的退化论证可能失效。更换 $\mu$ 为其他反占优权可使用零列公式，但不能沿用 7.3 的同一多项式。非连通 Cartan 还要按分支作用匹配纤维。}
+\audit{This degeneration argument with finite-dimensional types can fail for infinite-dimensional simple modules of a general Levi factor. Replacing $\mu$ by another antidominant weight still permits the column-zero formula but does not justify using the same polynomial from Theorem 7.3. For a disconnected Cartan one must also match the component action on the fiber.}
 \end{corollary}
 \begin{proofnote}{V-antidominantLeviKlv}{complete}
-紧 Cartan 的有理权分解使商向 Hom 的维数等于指定权的维数。7.3 给出 $H_i(\mathfrak n,M)_\mu$ 的维数；零列公式将它换成 $M_i$ 中最低权为 $\mu$ 的 Levi 重数。再用行列式同构 $M_i=H^{a-i}(\mathfrak u,M)\otimes\det\mathfrak u$，将行列式移到被测试的简单类型即得公式。指数负或非整数时系数取零。
+The rational weight decomposition for the compact Cartan identifies the dimension of Hom into the test line with the dimension of the specified weight space. Theorem 7.3 gives the dimension of $H_i(\mathfrak n,M)_\mu$. The column-zero formula expresses it as the Levi multiplicity in $M_i$ with lowest weight $\mu$. Using the determinant isomorphism $M_i=H^{a-i}(\mathfrak u,M)\otimes\det\mathfrak u$ and moving the determinant to the simple type being tested gives the formula. The coefficient is zero when the exponent is negative or nonintegral.
 \end{proofnote}
 
-\begin{example}[紧群 $SU(4)$ 中一个 KLV 测试型的边界]\label{V-suFourLeviTest}
+\begin{example}[The limits of a single KLV test type for compact $SU(4)$]\label{V-suFourLeviTest}
 \uses{V-antidominantLeviKlv,V-antidominantEdge}
-取 $SU(4)$、上三角 Borel 与块 $(2,2)$ 的标准抛物，Levi 的半单根系为 $A_1\times A_1$。令 $\alpha=e_1-e_2$、$\beta=e_2-e_3$、$\xi=e_3-e_4$。对平凡系数 $F=M$，III 的块只有一个参数，$P_{\gamma,\gamma}=1$，其测试权为 $0$，在 $H_i(\mathfrak u,M)$ 中抽到的平凡 Levi 类型仅在 $i=0$ 出现一次。另一个反占优 Levi 权 $\beta$ 对应的简单类型却在 $H_1(\mathfrak u,M)$ 出现一次，换成该类型后无法从同一多项式按同一度数抽系数。
+Take $SU(4)$, the upper triangular Borel and the standard parabolic of block type $(2,2)$. The semisimple root system of its Levi subgroup is $A_1\times A_1$. Put $\alpha=e_1-e_2$, $\beta=e_2-e_3$ and $\xi=e_3-e_4$. For trivial coefficients $F=M$ the block of III has one parameter, $P_{\gamma,\gamma}=1$, and its test weight is $0$. The trivial Levi type detected in $H_i(\mathfrak u,M)$ occurs once in degree $i=0$ and nowhere else. But the simple type corresponding to another antidominant Levi weight $\beta$ occurs once in $H_1(\mathfrak u,M)$. After changing to that type one cannot extract the coefficient in the same degree from the same polynomial.
 \record{V-suFourLeviTest}{Direct compact A3 computation with the (2,2) parabolic; Vogan III, Thm. 7.3 applied only to its specified type}{vogan.suFourLeviTest}
 \evidence{derived}
-\audit{此例有两条简单 Levi 根，紧群的 Cartan 连通。比较的是指定测试权与另一个反占优权，不能据此否定含更多参数数据的 Levi 重数公式。}
+\audit{There are two simple Levi roots and the compact Cartan is connected. The example compares the specified test weight with another antidominant weight. It does not rule out Levi multiplicity formulas using more parameter data.}
 \end{example}
 \begin{proofnote}{V-suFourLeviTest}{complete}
-紧群的复化在旗簇上传递，Borel 稳定子连通。平凡有限维 $F$ 的商向 $\mathfrak n$ 余不变量和局部系统皆平凡，故 $d=0$，$\mu=0$。紧群代数模中平凡无穷小特征仅给平凡简单模；几何多项式的对角项为一。此抛物根基为右上二乘二矩阵块，是交换代数，所以 $H_i(\mathfrak u,\mathbb C)=\bigwedge^i\mathfrak u$。Levi 中心元 $\operatorname{diag}(1,1,-1,-1)/2$ 在该外幂上以 $i$ 作用，故平凡类型只在零次出现。一次的根基本身是左标准二阶模张右标准二阶模的对偶，是简单 Levi 模，最低权为 $e_2-e_3$，最高权为 $e_1-e_4=w_0^L\beta$。它由 $H_1(\mathfrak n,\mathbb C)=\mathfrak n/[\mathfrak n,\mathfrak n]$ 中的 $\beta$ 根线检出，而 III 指定测试型取 $[u^{1/2}]1=0$。由此直接区分两个次数相同的测试。
+The complexification of the compact group acts transitively on the flag variety and the Borel stabilizer is connected. For the trivial finite-dimensional module $F$ both the quotient of $\mathfrak n$-coinvariants and the local system are trivial. Thus $d=0$ and $\mu=0$. Among algebraic modules for the compact group the trivial infinitesimal character gives only the trivial simple module. The diagonal entry of the geometric polynomial matrix is one. The parabolic nilradical is the upper right two-by-two matrix block, an abelian Lie algebra, so $H_i(\mathfrak u,\mathbb C)=\bigwedge^i\mathfrak u$. The central Levi element $\operatorname{diag}(1,1,-1,-1)/2$ acts on this exterior power by $i$. Hence the trivial type occurs only in degree zero. In degree one the nilradical itself is the tensor product of the standard two-dimensional module on the left with the dual of the standard two-dimensional module on the right. It is a simple Levi module with lowest weight $e_2-e_3$ and highest weight $e_1-e_4=w_0^L\beta$. The $\beta$-root line in $H_1(\mathfrak n,\mathbb C)=\mathfrak n/[\mathfrak n,\mathfrak n]$ detects it, whereas the test type prescribed in III gives $[u^{1/2}]1=0$. This directly distinguishes two tests in the same degree.
 \end{proofnote}
 
 \section{Dual parameters and the canonical basis}\label{sec:V-parameters}
@@ -2334,6 +2334,245 @@ For a nonsingular block $B$ of \ref{V-weakRealForm}, the simply connected comple
 \end{theorem}
 \begin{proofnote}{V-dualParameters}{reference}
 Start at the nearly minimal parameter of IV. Proposition 4.11 and Theorems 10.1 and 11.1 supply the lattice and real-form reconstruction. The extension across cross actions and Cayley transforms, including the ambiguity for multivalued operations, is the content of Theorem 11.9. The length comparison used in the signed pairing is that of section 13. Retaining all neighbors in a multivalued transform is necessary for comparing the generator matrices.
+\end{proofnote}
+
+\begin{definition}[The ordered integral system at a regular character]\label{V-integralLength}
+\uses{V-weakRealForm,V-block,V-imaginaryConvention}
+In a finite standard incidence block $B$ of IV write a representative of a label $x$ as $(H,\Gamma,\mu)$, where $H=TA$ is stable under $\theta$, $\mu$ is the transported nonsingular infinitesimal parameter and $\Gamma$ is a character of the full Cartan. Use
+\[
+ R_x=\{\alpha:\langle\mu,\alpha^\vee\rangle\in\mathbb Z\},\qquad
+ R_x^+=\{\alpha\in R_x:\langle\mu,\alpha^\vee\rangle>0\}.
+\]
+Mark this ordered root system by the abstract ordered integral system of the infinitesimal character. A simple reflection $s$ below always uses the corresponding simple root of $R_x^+$. With $\delta_x$ equal to the imaginary half sum minus the compact imaginary sum for this ordering, the regular character convention is $d\Gamma=\mu+\delta_x$. Put
+\[
+ L(x)=\tfrac12\#\{\alpha\in R_x^+:\theta\alpha\notin R_x^+\}
+        +\tfrac12\dim A,\qquad \ell_I(x)=L(x)-c_B.
+\]
+Choose $c_B=L(x_0)$ for any $x_0\in B$, or change this choice by an integer.
+\record{V-integralLength}{Vogan IV, (2.5)--(2.12), Def. 12.1, pp.1038--1039}{vogan.integralLength}
+\evidence{source}
+\audit{The paper uses $R^+(\bar\gamma)$, with $\mu=\bar\gamma$. Imaginary roots are integral here by the Cartan character condition. Simplicity in the integral subsystem can differ from simplicity in the full root system.}
+\end{definition}
+
+\begin{lemma}[Normalization of integral length on a block]\label{V-lengthShift}
+\uses{V-integralLength}
+The differences $L(x)-L(y)$ are integers on $B$. In particular $\ell_I$ is integer valued, and all its differences are independent of $c_B$.
+\record{V-lengthShift}{Vogan IV, p.1039 after Def. 12.1, citing Vogan (1981), Lem. 8.6.13 and Thm. 9.2.11}{vogan.lengthShift}
+\evidence{source}
+\audit{IV corrects the prescription in the monograph, Definition 8.1.4. Half the split dimension of a fundamental Cartan need not give integral lengths at nonintegral character.}
+\end{lemma}
+\begin{proofnote}{V-lengthShift}{reference}
+Use the congruence modulo $\mathbb Z$ for labels in the same block recalled immediately after Definition 12.1 of IV. Subtract the value at $x_0$. Changing that label subtracts a common integer.
+\end{proofnote}
+
+\begin{definition}[Real parity from the component character]\label{V-realParityDatum}
+\uses{V-integralLength}
+For a real integral root $\alpha$ let $\Phi_\alpha$ be the real rank one homomorphism of the root construction and $m_\alpha=\Phi_\alpha(-I)$. Put $A_\alpha=(\ker(\alpha|_A))^0$, write $Z_G(A_\alpha)=M_\alpha A_\alpha$ in Langlands notation, and set
+\[
+ b_\alpha=\tfrac12\dim_{\mathbb C}
+ (\mathfrak m_\alpha\cap\mathfrak k)^{\operatorname{Ad}(m_\alpha)=-1},
+ \qquad n_\alpha=\langle\mu,\alpha^\vee\rangle.
+\]
+The parity condition is
+\[
+ \Gamma(m_\alpha)=(-1)^{b_\alpha+1+n_\alpha}.
+\]
+Equivalently define $\widetilde\delta_x(\alpha)\in\mathbb Z/2$ by
+$(-1)^{\widetilde\delta_x(\alpha)}=(-1)^{b_\alpha}\Gamma(m_\alpha)(-1)^{n_\alpha}$.
+The successful value is $1$. For imaginary roots put $\epsilon_x(\alpha)=0$ on compact and $1$ on noncompact roots. The $\tau$-set consists of the simple integral roots which are compact imaginary, complex with $\theta\alpha\in-R_x^+$, or real satisfying parity.
+\record{V-realParityDatum}{Vogan (1981), Def. 8.3.8, Lem. 8.3.9, Def. 8.3.11, pp.554--558. Vogan IV, Defs. 4.5, 4.7, 12.2, pp.970,1039}{vogan.realParityDatum}
+\evidence{source}
+\audit{Use a root homomorphism defined on $\mathrm{SL}_2(\mathbb R)$ as in these sources. A lift only to a covering group changes the meaning of $-I$. The test uses the actual Cartan character, including its components.}
+\end{definition}
+
+\begin{lemma}[Reconciling the two signs in the parity test]\label{V-cogradingSign}
+\uses{V-realParityDatum}
+The sign multiplying $(-1)^{n_\alpha}$ in the monograph's successful parity equation is $(-1)^{b_\alpha+1}$. The sign multiplying $\Gamma(m_\alpha)(-1)^{n_\alpha}$ in the cograding of IV must consequently be $(-1)^{b_\alpha}$ to give the same successful roots.
+\record{V-cogradingSign}{Comparison of Vogan (1981), Def. 8.3.11 and Lem. 8.3.12 with IV, Def. 4.5, (4.6) and Def. 4.7}{vogan.cogradingSign}
+\evidence{derived}
+\audit{Both texts refer to an epsilon with subscript $\alpha$. We specify the two roles separately. Equation (4.6)(c) of IV gives $+1$ for the cograding factor in the split Levi.}
+\end{lemma}
+\begin{proofnote}{V-cogradingSign}{complete}
+Lemma 8.3.9 gives the integer $b_\alpha$ as its $d_1$ and identifies the parity of all the possible choices. In Definition 8.3.11 the factor is $(-1)^{d_1+1}$. Multiply the successful equation by $(-1)^{b_\alpha+n_\alpha}$ to obtain $-1$, as required for cograding $1$. For an unsuccessful root the product is $+1$. In the Levi centralizing the connected compact torus the same lemma gives $b_\alpha$ even, since one may take the nilradical inside that Levi to be zero. There the test becomes $\Gamma(m_\alpha)=(-1)^{n_\alpha+1}$, in agreement with (4.6) and Definition 4.7 of IV.
+\end{proofnote}
+
+\begin{proposition}[Matching the two cross actions on regular labels]\label{V-regularCross}
+\uses{V-integralLength,V-familyCross}
+On the common linear group domain of \ref{V-familyCross} and IV take a regular evaluation point $\nu$ with $\mu=\xi\nu$ and with the positive imaginary roots of the marking positive on $\mu$. For $w$ in the integral Weyl group let $w_x$ denote its realization through $\xi$. Changing the marking to $\xi w^{-1}$ gives the abstract cross action of IV at $\nu$. Its new differential parameter is $\mu'=w_x^{-1}\mu$, and the new character is
+\[
+ \Gamma'=\Gamma\,e^{\mu'-\mu+\delta_{x'}-\delta_x}.
+\]
+Here one uses a marking identifying the ordered integral systems.
+\record{V-regularCross}{Vogan IV, Defs. 4.1--4.2, pp.968--969. BMSZ before (4.5)}{vogan.regularCross}
+\evidence{derived}
+\audit{The comparison is on parameter classes. A Weyl group operator on a vector space of characters also has coefficients to determine.}
+\end{proposition}
+\begin{proofnote}{V-regularCross}{complete}
+An integral reflection changes $\nu$ by an integral multiple of its root, so the integral Weyl group preserves the family coset. For a product the same conclusion follows by adding the transported changes. The positive imaginary system at the new parameter is the imaginary part of the new marking because the marking orders all integral roots and imaginary coroot pairings are integral. Definition 4.1 writes $\mu'-\mu$ and $\delta_{x'}-\delta_x$ as sums of roots and twists by their product as characters. Definition 4.2 uses the inverse of the realized element. These are exactly the two terms and the inverse in \ref{V-familyCross}. Using root characters makes the identity valid on the components of $H$ as well.
+\end{proofnote}
+
+\begin{lemma}[Replacing a split direction by a circle]\label{V-cayleyCircle}
+\uses{V-realParityDatum}
+Let $\alpha$ be a positive real simple root of the integral system. In the root homomorphism put
+\[
+ Z_\alpha=d\Phi_\alpha\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right),
+ \quad B_\alpha=\exp(\mathbb R Z_\alpha),\quad T'=\ker(\alpha|_T).
+\]
+The Cayley Cartan with Lie algebra $\ker(\alpha|_{\mathfrak h_0})+\mathbb R Z_\alpha$ is $H_\alpha=T' B_\alpha A_\alpha$. Moreover $T'\cap B_\alpha=\{1,m_\alpha\}$. The index $[T:T']$ is one in real type I and two in real type II.
+\record{V-cayleyCircle}{Vogan (1981), Def. 8.3.8 and Lem. 8.3.13, pp.554,559--560}{vogan.cayleyCircle}
+\evidence{source}
+\audit{The notation $T^0$ in Lemma 8.3.13 denotes a kernel. Replacing it by the identity component discards information. The set $\{1,m_\alpha\}$ can have just one element.}
+\end{lemma}
+\begin{proofnote}{V-cayleyCircle}{complete}
+The kernel $T'$ centralizes the root subgroup since it fixes the two root vectors. Together with $A_\alpha$ and $B_\alpha$ it centralizes the new Cartan algebra. The compact part of the new Cartan acts by a unit scalar on the new imaginary root line. The circle acts there through $r\mapsto e^{2ir}$ for the choice of root taking $Z_\alpha$ to $2i$. Divide an element of this compact part by a circle element to remove its scalar. The resulting element fixes the opposite root line pointwise as well, hence centralizes the rank one Lie algebra and the old Cartan algebra. It therefore lies in $T'$. An element of the circle centralizing the old split direction has $r\in\pi\mathbb Z$ by the rank one adjoint action. These are exactly $1,m_\alpha$. Finally $\alpha(T)\subset\{1,-1\}$ since $\alpha$ is real on the real Cartan and $T$ is compact. Surjectivity is the definition of real type II.
+\end{proofnote}
+
+\begin{lemma}[Parity is the character gluing condition]\label{V-cayleyExtension}
+\uses{V-cayleyCircle,V-cogradingSign}
+Choose the imaginary root $\widetilde\alpha$ taking $Z_\alpha$ to $2i$. Transfer $\mu$ unchanged on the common Cartan algebra and give its transfer $\mu_\alpha$ pairing $n_\alpha$ with $\widetilde\alpha^\vee$. In $\mathfrak m_\alpha$ take the positive system ordered by $\mu_\alpha$ as in the simple integral root construction. Write $\rho_\alpha$ and $\rho_{\alpha,c}$ for the half sums of its positive roots and positive compact roots. Set
+\[
+ d_\alpha=\langle\rho_\alpha-2\rho_{\alpha,c},\widetilde\alpha^\vee\rangle.
+\]
+There is a character of $H_\alpha$ restricting to $\Gamma$ on $T'A_\alpha$ and to $\exp(i(n_\alpha+d_\alpha)r)$ on $\exp(r Z_\alpha)$ if and only if $\alpha$ satisfies parity. It is then unique for this choice of orientation.
+\record{V-cayleyExtension}{Vogan (1981), Lem. 8.3.9, Def. 8.3.14 and Lem. 8.3.15, pp.555,561--563}{vogan.cayleyExtension}
+\evidence{derived}
+\audit{This constructs the character on the entire new Cartan. The two orientations can yield different conjugacy classes.}
+\end{lemma}
+\begin{proofnote}{V-cayleyExtension}{complete}
+In the ordered root system of $\mathfrak m_\alpha$ the transferred root is simple by the construction in Definition 8.3.14. Thus $\langle\rho_\alpha,\widetilde\alpha^\vee\rangle=1$. The parity comparison $d_2\equiv d_1$ of Lemma 8.3.9 gives $d_\alpha\equiv1+b_\alpha\bmod 2$. On the product of $T'A_\alpha$ with the rotation group before applying $\Phi_\alpha$, multiply the two prescribed characters. Its kernel must contain the kernel of the multiplication map to $H_\alpha$. By \ref{V-cayleyCircle} that kernel is generated by $(m_\alpha^{-1},-I)$. The test is exactly $\Gamma(m_\alpha)=(-1)^{n_\alpha+d_\alpha}$. This argument also imposes the period $\pi$ when $m_\alpha=1$. The multiplication map is a surjective Lie group homomorphism with finite kernel, so the resulting character is continuous and unique.
+\end{proofnote}
+
+\begin{proposition}[The one and two valued Cayley relations]\label{V-crossCayleyTypes}
+\uses{V-cayleyExtension,V-regularCross,V-lengthShift}
+For a simple integral reflection $s$, write $s\times x$ on conjugacy classes. For a successful real label $y$ take both root orientations in \ref{V-cayleyExtension} and retain the distinct classes. Denote this set by $c_\alpha(y)$ and the reverse relation on noncompact imaginary labels by $c^\alpha(x)$. The roots on the two Cartans are identified by their abstract simple reflection. Every such incidence raises $\ell_I$ by one from the imaginary to the real label. The possibilities are as follows.
+\begin{itemize}
+\item In type I, $x'=s\times x\ne x$, and $c^\alpha(x)=c^\alpha(x')=\{y\}$. The real label $y$ is fixed by cross action and $c_\alpha(y)=\{x,x'\}$.
+\item In type II the imaginary label $x$ is fixed, $c^\alpha(x)=\{y,y'\}$ with $y'=s\times y\ne y$, and $c_\alpha(y)=c_\alpha(y')=\{x\}$.
+\end{itemize}
+For a complex root with $\theta\alpha\in R_x^+$ the cross action gives a complex label $y$ with negative $\theta$-image and $\ell_I(y)=\ell_I(x)+1$. Compact imaginary and unsuccessful real labels are cross fixed.
+\record{V-crossCayleyTypes}{Vogan (1981), Lem. 8.3.15, Prop. 8.3.18, pp.562--566. Vogan III, Def. 6.3. IV, Prop. 4.11, (12.8) and (12.8')}{vogan.crossCayleyTypes}
+\evidence{source}
+\audit{On a real root the test for type II in the successful case is $s\notin W_1^{\mathbb R}(y)$. In IV, p.1040, case (c*) prints membership in the imaginary subgroup. We read the explicit type II description there using III, Definition 6.4(c2), and the monograph, Proposition 8.3.18(e).}
+\end{proposition}
+\begin{proofnote}{V-crossCayleyTypes}{reference}
+Lemma 8.3.15 verifies regularity of the glued character, including the shift on the common Lie algebra. Reversing the root embedding takes it to its imaginary cross transform. Proposition 8.3.18 compares those two classes and the reverse transform. Its parts (b) and (d) give the first triple and (c) and (e) the second. For a real root the ordinary reflection is represented in the real normalizer. Regularity makes it the only possible Weyl element conjugating the initial differential parameter to the reflected one. Proposition 4.11 of IV therefore tests equality on classes by membership in $W_1^{\mathbb R}$. The compact and failed cases follow from parts (a) and (f) of Proposition 8.3.18. The direction of the one-step changes is the length convention of IV, (12.8) and (12.8').
+\end{proofnote}
+
+\begin{definition}[Columns of the integral Hecke generators]\label{V-heckeColumns}
+\uses{V-crossCayleyTypes}
+Write $\mathcal A=\mathbb Z[u,u^{-1}]$ and $\mathcal M(B)=\bigoplus_{x\in B}\mathcal A x$. All operators act on columns. For one simple integral reflection set $T=T_s$ and use the labels of \ref{V-crossCayleyTypes}.
+\begin{itemize}
+\item For a compact imaginary root $Tx=ux$. For an unsuccessful real root $Tx=-x$.
+\item For a complex pair in increasing length order $Tx=y$ and $Ty=ux+(u-1)y$.
+\item For type I,
+\[
+ Tx=x'+y,\qquad Tx'=x+y,\qquad Ty=(u-2)y+(u-1)(x+x').
+\]
+\item For type II,
+\[
+ Tx=x+y+y',\qquad Ty=(u-1)y-y'+(u-1)x,\qquad
+ Ty'=(u-1)y'-y+(u-1)x.
+\]
+\end{itemize}
+\record{V-heckeColumns}{Vogan III, Def. 6.4 and Lem. 6.5, pp.402--403. IV, Def. 12.3, pp.1039--1040}{vogan.heckeColumns}
+\evidence{source}
+\audit{These are standard basis labels. The displayed matrices in III, Lemma 6.5 list the images by rows. Transpose them for multiplication on columns. Here $u$ is the quadratic parameter, with eigenvalues $u,-1$.}
+\end{definition}
+
+\begin{lemma}[Quadratic relation without diagonalization]\label{V-quadratic}
+\uses{V-heckeColumns}
+For every generator $(T_s+I)(T_s-uI)=0$ over $\mathcal A$. The same identity holds under every specialization at a unit.
+\record{V-quadratic}{Direct proof of Vogan III, Lem. 6.5, in column convention}{vogan.quadratic}
+\evidence{derived}
+\audit{The calculation does not divide by $u+1$. At $u=-1$ a square-zero shifted operator can be nonzero.}
+\end{lemma}
+\begin{proofnote}{V-quadratic}{complete}
+Let $F=T_s+I$. It suffices to show that $F$ multiplies each of its image columns by $u+1$. For a singleton $F$ is $u+1$ or zero. On the complex pair its columns are $x+y$ and $u(x+y)$. On the type I triple they are $v,v,(u-1)v$ for $v=x+x'+y$. In each case their indicated sum has the required eigenvalue. On the type II triple write the three columns as
+\[
+ a=2x+y+y',\quad b=(u-1)x+uy-y',\quad b'=(u-1)x+uy'-y.
+\]
+Since $b+b'=(u-1)a$, we get $Fa=2a+b+b'=(u+1)a$ and $Fb=(u-1)a+ub-b'=(u+1)b$. Interchanging the two real labels treats $b'$. This proves $F^2=(u+1)F$ on the entire basis.
+\end{proofnote}
+
+\begin{theorem}[Reducing the braid relations to an integral block]\label{V-integralProxy}
+\uses{V-dualParameters,V-heckeColumns,V-quadratic}
+There exists a block $B^{(2)}$ at regular integral character, possibly on another group, with full ordered root system identified with the ordered integral system of $B$. There is a bijection $i:B\to B^{(2)}$ intertwining the simple generators and preserving integral length differences. Thus the generators in \ref{V-heckeColumns} satisfy the braid relations and give the Hecke algebra action with quadratic parameter $u$.
+\record{V-integralProxy}{Vogan IV, Thm. 11.9, Prop. 12.5 and Lem. 12.6, pp.1040--1041}{vogan.integralProxy}
+\evidence{source}
+\audit{The conclusion transports operator identities. Equality of actual composition matrices across this bijection would require a separate character theorem.}
+\end{theorem}
+\begin{proofnote}{V-integralProxy}{reference}
+Apply \ref{V-dualParameters} twice. Dualizing the ordered system twice restores it, and the two reversals of length differences cancel. Lemma 12.6 gives a bijection respecting the strong bigrading, cross actions and all branches of the Cayley relation. Thus every column is preserved. The integral geometric Hecke action cited in Proposition 12.5 satisfies the braid relations. Transport those identities by $i$ and use \ref{V-quadratic} for the remaining relation.
+\end{proofnote}
+
+\begin{definition}[Bruhat support and the two packet preorders]\label{V-bruhatSupport}
+\uses{V-block,V-integralLength,V-crossCayleyTypes}
+On $B$ let $\le_B$ be the reflexive transitive closure of the edges $y\to x$ with $[I_x:J_y]\ne0$. For a simple integral $s$, adjoin both directions of $x\leftrightarrow s\times x$ when the root at $x$ is real and close transitively to obtain $\le_r$. For $\le_c$ use the imaginary roots instead. The equivalence classes generated just by the chosen cross edges are the corresponding simple packets.
+\record{V-bruhatSupport}{Vogan IV, Defs. 12.9 and 12.12, pp.1041--1042}{vogan.bruhatSupport}
+\evidence{source}
+\audit{The simple real packet can be smaller than the orbit using all real reflections. The relations on individual labels allow ties. An order on packets does not identify the corresponding basis vectors.}
+\end{definition}
+
+\begin{lemma}[Which support information survives inversion]\label{V-supportOrders}
+\uses{V-bruhatSupport,V-lengthShift,V-crossCayleyTypes}
+The relation $\le_B$ is a partial order strictly increasing in integral length away from the diagonal. It is unchanged if its generating edges are taken from the inverse transition matrix. Either packet preorder is nondecreasing in length and relates two equal-length labels only inside one packet. In particular
+\[
+ y\triangleleft x\quad\Longleftrightarrow\quad y\le_r x
+                   \quad\text{and}\quad \ell_I(y)<\ell_I(x)
+\]
+is a strict partial order on individual labels.
+\record{V-supportOrders}{Vogan IV, Lemmas 12.10--12.11. Matrix and packet deductions here}{vogan.supportOrders}
+\evidence{derived}
+\audit{The input about composition factors is the strict increase in IV, Lemma 12.10, citing Vogan (1981), Proposition 8.6.19. No equality of individual zero patterns of inverse matrices is asserted.}
+\end{lemma}
+\begin{proofnote}{V-supportOrders}{complete}
+Use the cited length inequality and its equality clause on each incidence edge. They exclude cycles through distinct labels. The standard matrix has diagonal one. Write it $I+N$ in a linear extension. Each entry of $N^k$ is a sum over strict paths of $k$ edges, so $N^{|B|}=0$. Thus the support of $(I+N)^{-1}$ lies in the transitive closure. Applying the same argument to that inverse proves the reverse inclusion for closures. The added cross edges preserve length by the singletons and triples in \ref{V-crossCayleyTypes}. A path with equal endpoint lengths can only use these edges and diagonal steps. Transitivity and irreflexivity of $\triangleleft$ follow at once.
+\end{proofnote}
+
+\begin{theorem}[The semilinear operator on standard labels]\label{V-dualityExpansion}
+\uses{V-integralProxy,V-supportOrders}
+Let $\bar u=u^{-1}$ and put $F_s=T_s+I$. There is a unique additive map $D$ with
+\[
+ D(av)=\bar a Dv,\qquad D F_s=u^{-1}F_sD,\qquad
+ Dx=u^{-\ell_I(x)}\sum_y A_{yx}(u)y,
+ \quad A_{xx}=1,\quad A_{yx}=0\ \text{unless }y\le_r x .
+\]
+Its coefficients are polynomials in $\mathbb Z[u]$ of degree at most $\ell_I(x)-\ell_I(y)$ on the support. Also $D^2=1$ and $D|_{u=1}=I$. Here
+\[
+ A_{yx}=(-1)^{\ell_I(y)-\ell_I(x)}R^{\rm IV}_{yx}.
+\]
+\record{V-dualityExpansion}{Vogan III, Lem. 6.8, p.404. Vogan IV, Lem. 12.14(a--g), p.1043}{vogan.dualityExpansion}
+\evidence{source}
+\audit{III states at most one and then analyzes a solution. IV supplies existence in the indicated weak real form setting. The expansion of III, Lemma 6.8 uses the coefficient itself. IV extracts the length sign.}
+\end{theorem}
+\begin{proofnote}{V-dualityExpansion}{reference}
+Invoke IV, Lemma 12.14. Its first four conditions characterize $D$ and its last three conclusions give the degree estimate, involutivity and specialization. The integral comparison of \ref{V-integralProxy} is how IV makes the integral results available for the operators. The displayed formula for $A$ is obtained by reading the coefficient of $y$ in $u^{\ell_I(x)}Dx$. This sign is already present before any substitution $u=1$.
+\end{proofnote}
+
+\begin{lemma}[Resolving tied lengths and changing the origin]\label{V-strictBar}
+\uses{V-dualityExpansion,V-supportOrders}
+Every off-diagonal coefficient $A_{yx}$ of \ref{V-dualityExpansion} is divisible by $u-1$ and vanishes unless $y\triangleleft x$. If lengths are increased by the same integer $a$, the new operator is $u^{-a}D$ and the matrix $A$ does not change.
+\record{V-strictBar}{Deduction from Vogan IV, Lem. 12.14}{vogan.strictBar}
+\evidence{derived}
+\audit{This supplies triangularity on labels even when real packets have more than one element. The support clause by itself would allow off-diagonal constant terms at equal length.}
+\end{lemma}
+\begin{proofnote}{V-strictBar}{complete}
+Specialization at one makes the coefficient zero off the diagonal. Divide the integral polynomial by the monic polynomial $u-1$. At equal length its degree is at most zero, so its zero value forces it to vanish. The support order now gives the strict inequality. Multiplication by $u^{-a}$ preserves the intertwining identity and changes the leading terms as required. Uniqueness gives the last assertion.
+\end{proofnote}
+
+\begin{proposition}[Finite coefficient equations for the standard duality]\label{V-barComputation}
+\uses{V-strictBar,V-heckeColumns,V-dualityExpansion}
+Given the generator columns, lengths and real packet preorder, the matrix $A$ is determined by a finite linear system over $\mathbb Q$ with integral output. One may first allow every position of strictly smaller length. If that enlarged system has full column rank, this first computation already gives $A$ without the preorder.
+\record{V-barComputation}{Coefficient algorithm derived from Vogan IV, Lem. 12.14. Compare Vogan III, pp.404--405}{vogan.barComputation}
+\evidence{derived}
+\audit{A rank defect in the enlarged system calls for more support information. For the exact system one needs the order or a proof of an equivalent restriction. The incidence definition would be circular as an algorithm for unknown composition factors.}
+\end{proposition}
+\begin{proofnote}{V-barComputation}{complete}
+Put $U=\operatorname{diag}(u^{-\ell_I(x)})$ and $B_0=AU$. For each allowed strict position take an unknown coefficient of $u^j$ for $0\le j\le\ell_I(x)-\ell_I(y)$. Fix the diagonal to one and other positions to zero. Equate Laurent coefficients in
+\[
+ B_0\overline{F_s}=u^{-1}F_sB_0,\qquad A(1)=I .
+\]
+There are finitely many entries and finitely many exponents in each equation. The actual $D(v)=B_0\bar v$ is an integral solution. For the exact order, a nonzero homogeneous rational solution would give a nonzero integral one by clearing denominators. Adding it to the known integral solution contradicts uniqueness in \ref{V-dualityExpansion}. Thus elimination has unique output and no test of a nonlinear involution equation is needed to select it. For the first computation existence persists under enlargement, so full column rank suffices. Both rank and consistency are decided by ordinary finite elimination.
 \end{proofnote}
 
 \begin{lemma}[Uniqueness from the strict half-degree bound]\label{V-barUniqueness}
@@ -2390,24 +2629,25 @@ The half-degree bound on $h$ makes every exponent nonnegative. Its contribution 
 Since $B(Bv-v)=-(Bv-v)$ and all larger error coefficients are zero, $u^d e(u^{-1})=-e(u)$. Apply \ref{V-singleCorrection} to find $h$ and add $h\delta$ to $v$. Its change in the error at $\delta$ is $u^dh(u^{-1})-h(u)=-e(u)$. No earlier label changes. After finitely many steps the error vanishes and the strict degree bound holds at every lower label. Uniqueness in \ref{V-barUniqueness} removes any dependence on the order.
 \end{proofnote}
 
-\begin{theorem}[Canonical polynomials for a normalized block duality]\label{V-canonicalPolynomial}
-\uses{V-weakRealForm,V-block,V-barUniqueness,V-triangularCorrection}
-Fix a block of \ref{V-weakRealForm}, a shift making the integral lengths integer valued and the Hecke module with duality $D$ of Vogan IV, Lemma 12.14. Assume the triangularity, involution and degree properties of \ref{V-triangularCorrection} in the variable $u$. For each $\gamma$ there is a unique
+\begin{theorem}[Canonical polynomials of a nonsingular block]\label{V-canonicalPolynomial}
+\uses{V-supportOrders,V-dualityExpansion,V-strictBar,V-barComputation,V-triangularCorrection}
+For every $x\in B$ there is a unique column
 \[
- C_\gamma=\sum_\delta P_{\delta,\gamma}(u)\delta,\qquad
- DC_\gamma=u^{-\ell_I(\gamma)}C_\gamma,\qquad P_{\gamma,\gamma}=1.
+ C_x=\sum_y P_{yx}(u)y,\qquad DC_x=u^{-\ell_I(x)}C_x,\qquad P_{xx}=1
 \]
-Every other nonzero coefficient lies at $\delta<\gamma$ and is integral polynomial of degree at most $(\ell_I(\gamma)-\ell_I(\delta)-1)/2$.
-\record{V-canonicalPolynomial}{Vogan III, Cor. 6.12 and Thm. 7.1 as cited in IV, Lem. 12.15}{vogan.canonicalBlockPolynomials}
-\evidence{conditional}
-\audit{Vogan III, Corollary 6.12, p.405, addresses uniqueness and computation. Theorem 7.1, p.407, supplies existence in its setting. The sign translation of the source operator still needs a separate check. The deduction here is conditional on the stated normalization.}
+whose other nonzero coefficients are supported on $y\triangleleft x$ and are ordinary integral polynomials with
+$2\deg P_{yx}\le\ell_I(x)-\ell_I(y)-1$.
+The column is independent of the common length origin and of the descending linear extension used to construct it.
+\record{V-canonicalPolynomial}{Vogan IV, Lem. 12.15, p.1043. Compare III, Cor. 6.12 and Thm. 7.1}{vogan.canonicalBlockPolynomials}
+\evidence{derived}
+\audit{The polynomial calculation uses only the operator and its degree estimate. Its interpretation by actual characters is a separate issue even though both use a length sign.}
 \end{theorem}
 \begin{proofnote}{V-canonicalPolynomial}{complete}
-Use the finite block order of \ref{V-block}. Absorb any length sign into the coefficient $R_{\epsilon,\delta}$ of the normalized duality expansion. The assumed identities are exactly the input of \ref{V-triangularCorrection}. Its fixed column for $u^{\ell_I(\gamma)}D$ has the displayed eigenvalue and the desired coefficients. The uniqueness argument of \ref{V-barUniqueness} also applies among Laurent polynomials with this upper bound.
+Apply \ref{V-triangularCorrection} to the strict order of \ref{V-supportOrders}. The coefficient called $R$ in that argument is $A$ of \ref{V-dualityExpansion}, including the sign already extracted there from the notation of IV. The involution and degree bound come from that theorem. The missing strict support at tied lengths follows from \ref{V-strictBar}. Thus each correction is integral and the result is unique. A common shift by $a$ multiplies both sides of the eigenvector equation by $u^{-a}$ and leaves every degree bound unchanged.
 \end{proofnote}
 
 \begin{lemma}[The dual action of a simple Hecke generator]\label{V-dualGenerator}
-\uses{V-dualParameters}
+\uses{V-dualParameters,V-heckeColumns,V-quadratic}
 Use the matching $d$ of \ref{V-dualParameters} to order both standard bases. For $\gamma_0$ in the block put $S_{\gamma\gamma}=(-1)^{\ell_I(\gamma)-\ell_I(\gamma_0)}$ and other entries zero. Let $T_s$ be the operator of IV, Definition 12.3, acting on columns over $\mathbb Z[u,u^{-1}]$. In the corresponding dual block
 \[
  T_s^\vee=(u-1)I-ST_s^{\mathsf T}S.
@@ -2484,18 +2724,73 @@ Here $M$ expands simples in the standard basis of IV.
 In the integral case \ref{V-ic} gives the signed specialization in the flag convention. Vogan IV, Theorem 12.17 states the corresponding comparison for the rational-span range and refers to the reduction to integral parameters. That reduction includes identification of the two kinds of basis elements. An isomorphism of abstract Hecke modules without that identification would not transport the representation coefficients.
 \end{proofnote}
 
+\begin{lemma}[Second support and reversal of packets]\label{V-secondSupport}
+\uses{V-integralProxy,V-dualityExpansion,V-canonicalPolynomial,V-rationalSpan,V-dualParameters,V-bruhatSupport,V-supportOrders}
+Both $A_{yx}$ of \ref{V-dualityExpansion} and $P_{yx}$ of \ref{V-canonicalPolynomial} vanish unless $y\le_c x$. Under the dual matching $d$, $y\le_c x$ is equivalent to $d(x)\le_r d(y)$ in the other block.
+\record{V-secondSupport}{Vogan IV, Lem. 13.1, pp.1045--1046, and Prop. 13.10(c), p.1049}{vogan.secondSupport}
+\evidence{source}
+\audit{The integral character theorem is used on the auxiliary block only. The statement on the original block concerns polynomial support.}
+\end{lemma}
+\begin{proofnote}{V-secondSupport}{reference}
+IV, Lemma 12.13 makes the packet orders invariant under the block comparison of Lemma 12.6. Lemma 13.1 therefore works on the integral block. There \ref{V-rationalSpan} identifies the support of $P$ with that of the signed specialization, since a polynomial with nonnegative coefficients cannot vanish at one unless it is zero. The inverse transition argument of \ref{V-supportOrders} puts this support inside the Bruhat order, hence inside $\le_c$. Writing $D(v)=B_0\bar v$ gives
+\[
+ B_0=P\operatorname{diag}(u^{-\ell_I(x)})\,\overline{P^{-1}} .
+\]
+Inversion of a strict length triangular matrix with diagonal one uses a finite series. Thus the same support restriction holds for $B_0$ by transitivity. Transport back. Proposition 13.10(c) exchanges real and imaginary packets and reverses the one-step moves, giving the stated reversal.
+\end{proofnote}
+
+\begin{corollary}[Polynomial positivity by transport to the integral system]\label{V-proxyPositivity}
+\uses{V-integralProxy,V-dualityExpansion,V-strictBar,V-canonicalPolynomial,V-rationalSpan,V-secondSupport}
+The polynomial table of \ref{V-canonicalPolynomial} agrees with the table on the integral block of \ref{V-integralProxy} under the matching of labels. All its coefficients are nonnegative.
+\record{V-proxyPositivity}{Vogan IV, Lemmas 12.6, 12.13--15 and proof of Lem. 13.1 on p.1045}{vogan.proxyPositivity}
+\evidence{derived}
+\audit{This compares canonical polynomials. It does not use the character expansion at the original infinitesimal character. The distinction matters outside the rational-span hypothesis of IV.}
+\end{corollary}
+\begin{proofnote}{V-proxyPositivity}{complete}
+Choose length origins so the two lengths agree. The comparison respects the generator columns and the real packet order, using the combinatorial invariance of IV, Lemma 12.13 as in \ref{V-secondSupport}. The transported semilinear map satisfies the uniqueness conditions of \ref{V-dualityExpansion}. The transported canonical columns therefore agree by \ref{V-canonicalPolynomial}. A change of length origin has no effect by \ref{V-strictBar}. Apply the positive integral case of \ref{V-rationalSpan} on the auxiliary group.
+\end{proofnote}
+
+\begin{lemma}[Duality of the two semilinear maps]\label{V-dualBar}
+\uses{V-dualGenerator,V-secondSupport,V-strictBar,V-dualityExpansion}
+Order the dual basis by $d$, take $\ell_I^\vee(d(x))=-\ell_I(x)$ and use $S$ of \ref{V-dualGenerator}. For $[v,w]=v^{\mathsf T}S w$ we have
+\[
+ [Dv,D^\vee w]=\overline{[v,w]} .
+\]
+\record{V-dualBar}{Matrix argument for Vogan IV, Def. 13.3(e) and Prop. 13.12(a)}{vogan.dualBar}
+\evidence{derived}
+\audit{The pairing is bilinear over Laurent polynomials. The bar applies to the entire value only after both arguments have undergone semilinear duality.}
+\end{lemma}
+\begin{proofnote}{V-dualBar}{complete}
+Write $D(v)=B_0\bar v$ and $C=S(B_0^{-1})^{\mathsf T}S$. The inverse exists by $D^2=1$. Its diagonal is $u^{\ell_I(x)}$, and inversion preserves the support restriction in $\le_c$ because the nondiagonal part strictly lowers length. Transposition and \ref{V-secondSupport} place $C$ in the required dual real packet order. Put $F=T_s+I$. From $B_0\bar F=u^{-1}F B_0$ obtain $\bar F B_0^{-1}=u^{-1} B_0^{-1}F$. Transpose and conjugate by $S$. Since $F^\vee=(u+1)I-SF^{\mathsf T}S$ and $\overline{u+1}=u^{-1}(u+1)$, this gives
+\[
+ C\overline{F^\vee}=u^{-1}F^\vee C .
+\]
+The map $w\mapsto C\bar w$ meets the uniqueness conditions of \ref{V-dualityExpansion} for the dual block. Hence it is $D^\vee$. Now $B_0^{\mathsf T}SC=S$ proves the identity.
+\end{proofnote}
+
+\begin{lemma}[Orthogonality from two strict degree bounds]\label{V-dualEigenbasis}
+\uses{V-dualBar,V-canonicalPolynomial}
+For the canonical columns of the two blocks one has $[C_x,C^\vee_{d(y)}]=\mathbf1_{x=y}S_{xx}$.
+\record{V-dualEigenbasis}{Direct degree argument for Vogan IV, Prop. 13.12(b) and Thm. 13.13(a)}{vogan.dualEigenbasis}
+\evidence{derived}
+\audit{This test needs no formula for entries of the inverse matrix. It will also apply to paired bases indexed by different spaces once their semilinear maps have been compared.}
+\end{lemma}
+\begin{proofnote}{V-dualEigenbasis}{complete}
+A term indexed by $z$ can contribute only if $\ell_I(y)\le\ell_I(z)\le\ell_I(x)$. Equality at either end forces equality of the corresponding labels. This proves the diagonal assertion and removes the case of ties. For $x\ne y$ put $h=\ell_I(x)-\ell_I(y)>0$ whenever there is a term. The two polynomial degrees sum to strictly less than $h/2$, since at least one term comes from a strict coefficient. Thus $f=[C_x,C^\vee_{d(y)}]$ has only powers $j$ with $2j<h$. By \ref{V-dualBar} and the eigenvalues, $\bar f=u^{-h}f$. A nonzero coefficient at $j$ would force one at $h-j>h/2$, which is impossible.
+\end{proofnote}
+
 \begin{theorem}[The signed inverse transpose before specialization]\label{V-dualHecke}
-\uses{V-dualParameters,V-canonicalPolynomial,V-dualGenerator}
+\uses{V-dualParameters,V-canonicalPolynomial,V-dualGenerator,V-secondSupport,V-dualEigenbasis}
 In \ref{V-dualParameters} reindex the dual block by $d$. Write $P,P^\vee$ with standard rows and canonical columns. Let $S_{xx}=(-1)^{\ell_I(x)-\ell_I(x_0)}$ for a reference label $x_0$, with zero off-diagonal entries. In the common Laurent polynomial coefficient ring,
 \[
  P^{-1}=S(P^\vee)^{\mathsf T}S.
 \]
 \record{V-dualHecke}{Vogan IV, Prop. 13.12, Lem. 13.7(3), Thm. 13.13(a), pp. 1050--1051}{vogan.dualPolynomialInverse}
-\evidence{source}
+\evidence{derived}
 \audit{The reference label only changes all diagonal signs together. To obtain character coefficients one also needs a specialization theorem on the side where those coefficients are used.}
 \end{theorem}
-\begin{proofnote}{V-dualHecke}{reference}
-Proposition 13.12 of IV identifies the signed contragredient of one operator module with the other parameter module. The root-by-root checks, including Lemma 13.7(3), intertwine the generators as in \ref{V-dualGenerator}. The dual basis transformation is the inverse transpose. The triangular degree bounds and the normalized diagonal identify the canonical elements under this comparison. Restoring the two diagonal signs gives the formula of Theorem 13.13(a). This argument imports the operator comparison. It is independent of any numerical specialization of either block.
+\begin{proofnote}{V-dualHecke}{complete}
+In matrix notation \ref{V-dualEigenbasis} is $P^{\mathsf T}SP^\vee=S$. Transpose and multiply on the left by $S$. Both canonical matrices are invertible by strict length triangularity. The result is the displayed inverse. The proof used a specialization on an auxiliary integral block for the support assertion of \ref{V-secondSupport}. It did not assume the character formula at the original infinitesimal character.
 \end{proofnote}
 
 \begin{corollary}[Reading the value at one from a single integral side]\label{V-oneSidedDuality}
@@ -2546,32 +2841,32 @@ Write $S$ for the diagonal sign matrix computed from lengths relative to any fix
 
 \section{Dual Hecke operators and coherent continuation}\label{sec:V-dualGenerator}
 
-\begin{proposition}[标准到简单基的配对与群元逆序]\label{V-coherentDualPairing}
+\begin{proposition}[The pairing in the standard and simple bases and inversion of group elements]\label{V-coherentDualPairing}
 \uses{V-dualGenerator,V-dualHecke,V-rationalSpan}
-仍取上述配对，假设 IV 的表示论公式 12.16 在两端均成立，例如两端均在定理 12.17 的范围内。记 $Z(B)$ 为以简单类或标准类为整基的块 Grothendieck 群，$t_B$ 为 IV 定义 14.4 的整 Weyl 群相干延拓作用。在标准基上以 $S$ 为配对矩阵，在简单基上同样有 $\langle J_\gamma,J^\vee_{d\delta}\rangle=S_{\gamma\gamma}\mathbf1_{\gamma=\delta}$。对每个整 Weyl 群元 $w$，有
+Retain the pairing above and assume the representation-theoretic formula (12.16) of IV holds on both sides, for example when both are in the range of Theorem 12.17. Write $Z(B)$ for the Grothendieck group of the block, with integral basis given by either the simple or the standard classes. Let $t_B$ be the coherent continuation action of the integral Weyl group in IV, Definition 14.4. If the pairing matrix in the standard bases is $S$, then in the simple bases we likewise have $\langle J_\gamma,J^\vee_{d\delta}\rangle=S_{\gamma\gamma}\mathbf1_{\gamma=\delta}$. For each integral Weyl group element $w$,
 \[
  \langle t_B(w)x,y\rangle=\operatorname{sgn}(w)\langle x,t_{B^\vee}(w^{-1})y\rangle.
 \]
 \record{V-coherentDualPairing}{Vogan IV, Lem. 14.5(a--b), p.1052, Cor. 14.9(b), p.1054; verification in standard coordinates}{vogan.coherentDualPairing}
 \evidence{conditional}
-\audit{整长度 $\ell_I$ 标记块参数，$\operatorname{sgn}(w)$ 是 Weyl 群的符号。配对是双线性配对。群元的逆来自对一串简单反射依次转置。}
+\audit{The integral length $\ell_I$ labels block parameters and $\operatorname{sgn}(w)$ is the Weyl group sign. The pairing is bilinear. Inversion of the group element comes from successively transposing a string of simple reflections.}
 \end{proposition}
 \begin{proofnote}{V-coherentDualPairing}{complete}
-两侧都按标准模为行、简单模为列，写 $P=P^B(1)$、$P'=P^{B^\vee}(1)$。12.16 给两侧换基分别为 $SPS,SP'S$。因 $P^{-1}=S(P')^tS$，新配对矩阵 $(SPS)^tS(SP'S)=S$。IV 引理 14.5(a) 在标准基上的特殊化映射将 $\gamma$ 乘长度符号送至其标准类，并将 $-T_s$ 换成 $t_B(s)$；故 $t_B(s)=-ST_s(1)S$，对偶端亦然。代入前条得 $t_{B^\vee}(s)=-S t_B(s)^t S$，即任意一端的简单反射转移至另一端时产生负号。对一个既约表达式逐因子转移，阅读次序反转即 $w^{-1}$，符号相乘为 $\operatorname{sgn}(w)$。
+On both sides index rows by standard modules and columns by simple modules. Write $P=P^B(1)$ and $P'=P^{B^\vee}(1)$. By (12.16) the changes of basis on the two sides are $SPS,SP'S$, respectively. Since $P^{-1}=S(P')^tS$, the new pairing matrix satisfies $(SPS)^tS(SP'S)=S$. The specialization map in IV, Lemma 14.5(a), sends $\gamma$ to its standard class multiplied by the length sign and converts $-T_s$ into $t_B(s)$. Hence $t_B(s)=-ST_s(1)S$, with the analogous formula on the dual side. Substitution into the preceding result gives $t_{B^\vee}(s)=-S t_B(s)^t S$. Thus moving a simple reflection from either side to the other introduces a minus sign. Move the factors of a reduced expression one at a time. Reversing the order gives $w^{-1}$ and multiplying the signs gives $\operatorname{sgn}(w)$.
 \end{proofnote}
 
-\begin{corollary}[双胞腔的逆序与逆否表示]\label{V-cellOpposition}
+\begin{corollary}[Order reversal and contragredients for double cells]\label{V-cellOpposition}
 \uses{V-coherentDualPairing}
-保留前条的两侧假设。在简单基上，若某简单反射作用于 $J_\gamma$ 的展开中 $J_\delta$ 有非零系数，规定 $\delta\preceq\gamma$，并取传递自反闭包。双胞腔是互有此关系的等价类。则 $\delta\preceq_B\gamma$ 当且仅当 $d\gamma\preceq_{B^\vee}d\delta$。对每个胞腔 $\mathcal C$，以其下闭包的整线性包除以严格在它之下的胞腔之包，得表示 $V_{\mathcal C}$，且
+Retain the hypotheses on both sides from the preceding entry. In the simple basis declare $\delta\preceq\gamma$ if $J_\delta$ has nonzero coefficient in the expansion of a simple reflection acting on $J_\gamma$, and take the reflexive transitive closure. The double cells are the equivalence classes for mutual comparability in both directions. Then $\delta\preceq_B\gamma$ if and only if $d\gamma\preceq_{B^\vee}d\delta$. For each cell $\mathcal C$, divide the integral span of its downward closure by the span of the cells strictly below it to obtain a representation $V_{\mathcal C}$ satisfying
 \[
  V_{\mathcal C}\simeq (V_{d\mathcal C})^*\otimes\operatorname{sgn}.
 \]
 \record{V-cellOpposition}{Vogan IV, Def. 14.6, pp.1052--1053 and Cor. 14.9(a--c), p.1054}{vogan.doubleCellOpposition}
 \evidence{conditional}
-\audit{此处的胞腔序由相干延拓的简单基系数生成。它与用于规范多项式的参数三角序各有定义。}
+\audit{The cell order here is generated by the coefficients of coherent continuation in the simple basis. The triangular order on parameters used for the canonical polynomials has a separate definition.}
 \end{corollary}
 \begin{proofnote}{V-cellOpposition}{complete}
-以简单反射代替定义 14.6 中的所有群元得到同一传递闭包：积的一个矩阵元非零，就至少有一串非零简单反射矩阵元相连。相干配对在简单基上逐项对角且对角项为单位，前条的简单反射公式将每个非零系数对应到对偶端交换下标的非零系数。故每条边及其有向路径均反转，得到逆序双射。下闭包及其严格下部均为不变子群，商以胞腔自身为自由基。把本胞腔的下闭包与对偶胞腔的下闭包相配，指标能相遇处恰为本胞腔；两端的严格下部均配为零。所诱导的整配对有单位对角，因而完美。在商上再用前条的群元公式便得带符号的逆否表示。
+Replacing all group elements in Definition 14.6 by the simple reflections gives the same transitive closure. A nonzero matrix entry of a product requires at least one chain of nonzero simple reflection matrix entries. In the simple bases the coherent pairing is diagonal with units on the diagonal. The simple reflection formula of the preceding entry therefore matches each nonzero coefficient with a nonzero coefficient on the dual side with the indices interchanged. This reverses every edge and directed path, giving an order-reversing bijection. The spans of the downward closure and of its strict lower part are invariant subgroups, and the quotient has the cell itself as a free basis. Pair the downward closure of the cell with the downward closure of its dual cell. The indices can match only on the given cell, and both strict lower parts pair to zero. The induced integral pairing is diagonal with unit entries, hence perfect. Applying the preceding group element formula on the quotients gives the sign-twisted contragredient.
 \end{proofnote}
 
 \section{Coherent continuation on virtual characters}\label{sec:V-characterContinuation}
@@ -2650,27 +2945,27 @@ The reindexing proof of \ref{V-familyAction} works over the integers. By uniquen
 
 \section{Generalized central characters across components}\label{sec:V-centralTransport}
 
-\begin{proposition}[带幂零中心作用的惯性群等价]\label{V-generalizedInertia}
+\begin{proposition}[Inertia group equivalence with nilpotent central action]\label{V-generalizedInertia}
 \uses{H-center,H-componentCategory,H-length,X-centralInertia}
-设 $K$ 的单位分支为 $K_1$，$F=K/K_1$ 有限，$\Xi=F\chi$ 为无穷小特征轨道，$K_\chi$ 为稳定子原像。令 $\mathcal C_K(\Xi)$ 为组成因子的中心支撑包含于 $\Xi$ 的有限长度 Harish--Chandra 模范畴。令 $V_{(\chi)}$ 为广义 $\chi$ 分量。有正合等价
+Let $K_1$ be the identity component of $K$, with $F=K/K_1$ finite. Let $\Xi=F\chi$ be an orbit of infinitesimal characters and $K_\chi$ the inverse image of the stabilizer. Write $\mathcal C_K(\Xi)$ for the category of finite-length Harish--Chandra modules whose composition factors have central support in $\Xi$. Let $V_{(\chi)}$ denote the generalized $\chi$-summand. There is an exact equivalence
 \[
  \mathcal C_K(\Xi)\ \simeq\ \mathcal C_{K_\chi}(\{\chi\}),\qquad
  V\mapsto V_{(\chi)},\qquad
  U\mapsto\operatorname{Ind}_{K_\chi}^{K}U .
 \]
-对每个 $d\ge1$，它也把被 $\bigcap_{\xi\in\Xi}\mathfrak m_\xi^d$ 消去的全群对象与被 $\mathfrak m_\chi^d$ 消去的稳定子对象对应。
+For every $d\ge1$ it also matches full group objects killed by $\bigcap_{\xi\in\Xi}\mathfrak m_\xi^d$ with stabilizer objects killed by $\mathfrak m_\chi^d$.
 \record{V-generalizedInertia}{Primary decomposition over a finite orbit and exact compact induction, extending the exact-character comparison}{vogan.generalizedInertia}
 \evidence{derived}
-\audit{不固定幂次的广义特征范畴对扩张封闭。固定 $d$ 的子范畴适合比较幂零阶数，通常不对扩张封闭。}
+\audit{The generalized character category with no fixed exponent is closed under extensions. The subcategory for fixed $d$ is useful for comparing nilpotence orders but is generally not closed under extensions.}
 \end{proposition}
 \begin{proofnote}{V-generalizedInertia}{complete}
-限制至 $K_1$ 后取有限组成列，每个简单因子的中心湮灭理想为某个 $\mathfrak m_\xi$，这些理想之积杀掉整模。因不同极大理想的幂两两互素，取足够大的共同 $d$ 得到正交的主分量投影，且增大 $d$ 不改变像。对每个短正合列可取同一 $d$，故投影正合。$K$ 置换这些投影。诱导中标为 $rK_\chi$ 的份映到 $rV_{(\chi)}=V_{(r\chi)}$，逐份同构，反向只保留单位陪集。共轭把 $\mathfrak m_\chi^d$ 送到 $\mathfrak m_{r\chi}^d$，故保留同一幂次。$d=1$ 即 \ref{X-centralInertia} 的代数部分。
+After restricting to $K_1$ take a finite composition series. The central annihilator of each simple factor is some $\mathfrak m_\xi$. The product of these ideals kills the entire module. Powers of distinct maximal ideals are pairwise comaximal, so a sufficiently large common $d$ gives orthogonal primary projections. Increasing $d$ preserves their images. One can take a common $d$ in any short exact sequence, so the projections are exact. The group $K$ permutes the projections. The summand of the induced module labeled by $rK_\chi$ maps isomorphically to $rV_{(\chi)}=V_{(r\chi)}$. Conversely, taking the designated primary summand of the induced module retains only the identity coset. Conjugation takes $\mathfrak m_\chi^d$ to $\mathfrak m_{r\chi}^d$, preserving the exponent. The case $d=1$ recovers the algebraic part of \ref{X-centralInertia}.
 \end{proofnote}
 
-\begin{theorem}[张量平移在两个惯性群之间的双陪集公式]\label{V-orbitTranslation}
+\begin{theorem}[A double coset formula for tensor translation between two inertia groups]\label{V-orbitTranslation}
 \uses{V-generalizedInertia,V-translate,H-noetherianTensor,H-componentData}
-固定两个轨道 $\Xi=F\chi$、$\Xi'=F\chi'$。设 $E$ 为有限维全群相容模，$U$ 为 $K_\chi$ 上的广义 $\chi$ 模，取
-$D=K_{\chi'}\backslash K/K_\chi$ 的代表，$J_r=K_{\chi'}\cap rK_\chi r^{-1}$。则
+Fix two orbits $\Xi=F\chi$ and $\Xi'=F\chi'$. Let $E$ be a finite-dimensional compatible module for the full group and $U$ a generalized $\chi$-module for $K_\chi$. Choose representatives for
+$D=K_{\chi'}\backslash K/K_\chi$ and set $J_r=K_{\chi'}\cap rK_\chi r^{-1}$. Then
 \[
  \left(E\otimes\operatorname{Ind}_{K_\chi}^{K}U\right)_{(\chi')}
  \simeq
@@ -2678,31 +2973,31 @@ $D=K_{\chi'}\backslash K/K_\chi$ 的代表，$J_r=K_{\chi'}\cap rK_\chi r^{-1}$�
  \operatorname{Ind}_{J_r}^{K_{\chi'}}
        \left[\left(E|_{J_r}\otimes{}^rU|_{J_r}\right)_{(\chi')}\right].
 \]
-右侧括号内先取广义分量再作有限诱导，$ {}^rU$ 的 Lie 代数和群作用都经 $r^{-1}$ 共轭拉回。沿 $K_{\chi'}$ 诱导回 $K$ 即得到整个 $\Xi'$ 的投影。
+Inside the brackets on the right first take the generalized summand and then apply finite induction. Both the Lie algebra and group actions on $ {}^rU$ are pulled back by conjugation by $r^{-1}$. Inducing from $K_{\chi'}$ back to $K$ gives the projection onto the whole of $\Xi'$.
 \record{V-orbitTranslation}{Finite Mackey decomposition for compatible pairs and commutation of primary projections with stabilizer induction}{vogan.orbitTranslation}
 \evidence{derived}
-\audit{连续参数改变时稳定子可能改变。不对 $K$ 不变的单个中心特征，不能把单点投影当作全群自函子。若只有单位分支的有限维模，应先给出跨分支作用。}
+\audit{Stabilizers can change as continuous parameters vary. Projection to a single central character that is not $K$-invariant cannot serve as a full group endofunctor. If the finite-dimensional module is given only for the identity component, first provide an action across components.}
 \end{theorem}
 \begin{proofnote}{V-orbitTranslation}{complete}
-把诱导写成 $K/K_\chi$ 上的共轭份，在 $K_{\chi'}$ 下按轨道分组。代表 $r$ 所在份的稳定子为 $J_r$，故该组为从 $J_r$ 的有限诱导。张量 $E$ 后，每份仍由相同集合标记，从单位份搬运时在 $E$ 上同步施群元给出张量恒等式。$K_{\chi'}$ 固定 $\chi'$，所以搬运保持每一份的广义 $\chi'$ 空间，投影可在诱导之前作。最后应用 \ref{V-generalizedInertia}。全部操作正合，故也给 Grothendieck 群上的公式。
+Write the induced module as conjugate summands indexed by $K/K_\chi$ and group them by orbits under $K_{\chi'}$. The summand of a representative $r$ has stabilizer $J_r$, so the corresponding group of summands is a finite induction from $J_r$. After tensoring with $E$ the same set indexes the summands. When transporting from the identity summand, act simultaneously on $E$ by the group element to obtain the tensor identity. Since $K_{\chi'}$ fixes $\chi'$, transport preserves the generalized $\chi'$-space in each summand. Thus projection can precede induction. Finally apply \ref{V-generalizedInertia}. All operations are exact, so the formula also holds on Grothendieck groups.
 \end{proofnote}
 
 \section{Blocks under restriction to the identity component}\label{sec:V-componentBlocks}
 
-\begin{proposition}[全群的块不能跨越连通块的轨道]\label{V-componentBlocks}
+\begin{proposition}[Each full group block lies over one orbit of identity component blocks]\label{V-componentBlocks}
 \uses{V-block,J-inertiaExt,H-componentClifford,H-center}
-设 $G$ 为有限分支线性实约化群，$N=G^0$，$F=G/N$。单位分支在广义无穷小特征范畴按双向一次扩张连通性分块。全群若不保持单个特征，则同时保留该特征的整个 $F$ 轨道。将每个全群简单模送到其限制的任意简单因子所在连通块的 $F$ 轨道。此映射定义良好，并在全群每个块上恒定。
+Let $G$ be a linear real reductive group with finitely many components, $N=G^0$ and $F=G/N$. Form blocks in the generalized infinitesimal character category of the identity component using connectivity by first extensions in either direction. If the full group does not preserve an individual character, retain the entire $F$-orbit of that character. Map a simple module of the full group to the $F$-orbit of the identity component block containing any simple factor of its restriction. This map is well defined and constant on each full group block.
 
-在给定的连通块轨道上，全群的块恰是如下无向图的连通分量。顶点为 \ref{H-componentClifford} 的射影重数参数。两个顶点间连边，当且仅当某一方向上至少一对单位分支简单因子的
+Over a fixed orbit of identity component blocks, the blocks of the full group are precisely the connected components of the following undirected graph. Its vertices are the projective multiplicity parameters of \ref{H-componentClifford}. Join two vertices exactly when, in at least one direction and for some pair of identity component simple factors, the space
 \[
  \operatorname{Ext}^1_{(\mathfrak g,K_1)}(U,T)
        \otimes\operatorname{Hom}(M_U,N_T)
 \]
-含有非零的共同稳定子不变量。
+has a nonzero vector invariant under the common stabilizer.
 \record{V-componentBlocks}{First extensions in the generalized-character category and the component inertia formula}{vogan.componentBlocks}
 \evidence{derived}
-\audit{这给出全群分块所需的额外数据。连通块的轨道本身可能细分。仅记录 Ext 维数不能恢复稳定子表示。}
+\audit{This specifies the additional data needed for the block decomposition of the full group. An orbit of identity component blocks can split further. Ext dimensions alone do not recover stabilizer representations.}
 \end{proposition}
 \begin{proofnote}{V-componentBlocks}{complete}
-共轭为正合自等价，保持双向一次扩张图。简单模限制后的所有因子属于同一轨道，故像唯一。由 \ref{J-inertiaExt}，若全群存在一次扩张，限制后至少一对因子有非零扩张，因此它们在同一连通块中。一次扩张的中项仍在所考虑的广义特征轨道内，因为两端的中心湮灭理想之积消灭中项。故在整个相容模范畴算出的边不因限制到广义特征范畴而丢失。再用稳定子不变量的充要条件逐边恢复全图，取传递闭包即得。
+Conjugation is an exact autoequivalence preserving the graph of first extensions in either direction. All factors in the restriction of a simple module belong to one orbit, so the image is well defined. By \ref{J-inertiaExt} a nonzero first extension for the full group yields a nonzero extension for at least one pair of factors after restriction. They therefore belong to the same identity component block. The middle term of a first extension stays within the generalized character orbit in question, since the product of the central annihilators of the two ends kills the middle term. Thus the edges computed in the full category of compatible modules persist on restricting to the generalized character category. The criterion in terms of stabilizer invariants recovers the full graph edge by edge. Taking the transitive closure gives the assertion.
 \end{proofnote}

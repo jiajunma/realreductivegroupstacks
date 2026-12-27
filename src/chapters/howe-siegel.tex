@@ -1,0 +1,1624 @@
+\chapter{Siegel induction and the full Howe quotient}
+
+A Siegel parabolic fixes a Lagrangian. In a suitable oscillator
+model the corresponding functional is evaluation at the origin.
+Its translates give a map to a degenerate principal series. The
+main questions are whether the translates detect the entire
+quotient by the other group, which part of the induced module
+they produce, and how the complementary part detects occurrence.
+One must distinguish the two arrows
+\[
+ \Theta(\mathbf 1)\ \twoheadrightarrow\ Q_\sigma\
+                       \lhook\joinrel\longrightarrow\ I_\sigma .
+\]
+Even when the first is an isomorphism, the second can have a
+nonzero cokernel and $Q_\sigma$ can itself be reducible.
+
+\section{The evaluation functional and its kernel}\label{sec:Tsi-map}
+
+\begin{definition}[The split member and the inducing character]\label{Tsi-data}
+\uses{T-heisenberg,Tmod-real,Tmod-actions,Tmod-parity,L-induce}
+Use Sun--Zhu's type I notation over a local field $F$ of
+characteristic zero. A right $\epsilon$-Hermitian space $U$ over
+$D$ and a left $(-\epsilon)$-Hermitian space $V$ give the
+symplectic space $W=U\otimes_D V$. Here $D$ is $F$, a quadratic
+field extension, or a quaternion division algebra, with the usual
+involution. Write $E=Z(D)$, $\delta_D^2=[D:E]$,
+$m=\dim_D U$, $n=\dim_D V$. For $F=\mathbb C$ use restriction of
+scalars for the real oscillator. Keep the half-form law of
+\ref{T-heisenberg}. To use Sun--Zhu's law with the same form send
+$(w,t)$ to $(w,2t)$ and take $\psi_{\rm SZ}(t)=\psi(t/2)$.
+
+Write $\bar G(U)$ for the full isometry group, with the
+metaplectic double cover in the symplectic case $D=F$,
+$\epsilon=-1$. This cover splits for $F=\mathbb C$ and for
+$U=0$. An enhancement $\sigma=(V,\omega)$ specifies the action
+on the Heisenberg representation $S=\omega_\psi$, with covering
+kernel generator acting by $(-1)^n$ in the symplectic case.
+Define $\bar G(V)$ by the analogous rule. Passage from the two
+pullbacks in \ref{Tmod-actions} uses the corresponding central
+characters and choices of splitting. We specify the action of
+$H=\bar G(V)$ below.
+
+First suppose $U=X\oplus Y$ is split with opposite Lagrangians
+of dimension $r$, so $m=2r$. Put $\bar P=\bar P(X)$, the
+preimage of the stabilizer of $X$. For $a=p|_X$ put
+\[
+ j_X(p)=|\operatorname{Nrd}_{\operatorname{End}_D(X)/E}a|_E^{\delta_D}.
+\]
+The normalized complex absolute value is $|z|_{\mathbb C}=z\bar z$.
+Use right translations on smooth functions with
+\[
+ I_X(\kappa,s)=
+ \{f:f(pg)=\delta_P(p)^{1/2}\kappa(p)j_X(p)^s f(g)\}.
+\]
+Here $\delta_P$ is the absolute determinant of the adjoint
+action on the unipotent radical's Lie algebra. A character of
+$\bar P$ in this formula includes its value on the kernel.
+\record{Tsi-data}{Sun--Zhu, JAMS 28 (2015), Definitions 1.1 and 1.3, (38), (57). Right translation convention of L-induce}{howeSiegel.data}
+\evidence{source}
+\audit{In the Siegel image calculation the source label is on $H$ and the output group is $\bar G(U)$. In the occurrence test below $U$ becomes the source.}
+\end{definition}
+
+\begin{lemma}[The modulus and the two complementary dimensions]\label{Tsi-modulus}
+\uses{Tsi-data}
+For the five rows respectively set
+\[
+\begin{array}{c|ccccc}
+ U &\text{orthogonal}&\text{symplectic}&\text{unitary}&
+     \text{quaternionic Hermitian}&\text{quaternionic skew-Hermitian}\\ \hline
+ d=d_{D,\epsilon} &0&4&2&3&1
+\end{array}
+\]
+and put $\rho_r=(2r+d-2)/4$. Then
+\[
+ \delta_P=j_X^{2\rho_r},\qquad
+ \kappa j_X^{n/2}=\delta_P^{1/2}\kappa j_X^{s_n},
+ \qquad s_n=n/2-\rho_r .
+\]
+Thus $s_N=-s_n$ precisely for $N+n=2r+d-2$.
+\record{Tsi-modulus}{Direct Levi calculation. Compare Sun--Zhu, pp.963--964, (38), (57), (59), and BMSZ, JAMS, Lemma 7.9}{howeSiegel.modulus}
+\evidence{derived}
+\audit{The entries $d$ here are exponents in a uniform formula. They do not bound all real anisotropic dimensions. Reduced norm and real Jacobian differ for quaternionic matrices.}
+\end{lemma}
+\begin{proofnote}{Tsi-modulus}{complete}
+The determinant over $F$ of $a$ acting on $X$ has absolute value
+$j_X(a)$. After splitting the central simple algebra, left
+multiplication acts on $\delta_D$ columns of the defining matrix
+space. Restriction of scalars then takes the field norm. In
+opposite isotropic bases the radical consists of matrices $B$
+with $B^*=-\epsilon B$, on which the Levi acts by $aBa^*$.
+For one diagonal entry $t\in F^\times$ of $a$ the $r-1$ free
+off-diagonal entries in its row scale by $t$. Its diagonal entry
+scales by $t^2$ on a space of $F$-dimension
+$e=0,1,1,3,1$, respectively. Dividing the resulting exponent by
+$[D:F]$ gives
+\[
+ r-1+\frac{2e}{[D:F]}=\frac{2r+d-2}{2}.
+\]
+For a general diagonal entry in $D^\times$ the same ratio follows
+by taking absolute determinants. Equivalently the two rational
+modulus characters, after taking common integral powers, agree
+on a maximal split torus, which determines their absolute values.
+For $r=0$ the characters are trivial. Subtracting $\rho_r$ gives
+the last two assertions.
+\end{proofnote}
+
+\begin{proposition}[The local Siegel--Weil map and its exact kernel test]\label{Tsi-siegelMap}
+\uses{Tsi-modulus,T-stone,Tmod-test,Tmod-vacuum}
+In $S=\mathcal S(Y\otimes_D V)$ let $\lambda(f)=f(0)$.
+Normalize the action of $H$ to fix $\lambda$. Then
+\[
+ \lambda(\omega(p)f)=\chi_{\sigma,X}(p)\lambda(f),\qquad
+ \chi_{\sigma,X}=\kappa_{\sigma,X}j_X^{n/2},\qquad
+ I_\sigma=I_X(\kappa_{\sigma,X},s_n).
+\]
+The map
+\[
+ \Phi_\sigma:S\longrightarrow I_\sigma,\qquad
+       \Phi_\sigma(f)(g)=\lambda(\omega(g)f)
+\]
+has nonzero image $Q_\sigma$. Put
+$D_H=\operatorname{span}\{\omega(h)f-f:h\in H,\ f\in S\}$,
+taking its closure at infinity. There is an exact sequence
+\[
+ 0\longrightarrow
+ \frac{\bigcap_g\ker(\lambda\circ\omega(g))}{D_H}
+ \longrightarrow \Theta_H(\mathbf 1)=S/D_H
+ \longrightarrow Q_\sigma\longrightarrow0 .
+\]
+The last arrow is an isomorphism precisely when the translates of
+$\lambda$ span a weakly dense subspace of $(S')^H$. Use the
+continuous dual and the weak topology of pointwise convergence
+on $S$ at infinity, and the algebraic dual with the same weak
+test in the non-archimedean case.
+
+Under addition of enhancements the dimension and the character
+$\kappa$ are additive and multiplicative respectively. The
+hyperbolic plane with its usual function model has $\kappa=1$.
+Extend $\chi$ to the group completion by multiplication and
+inversion. Set $Q_\sigma=0$ if $\sigma$ has no actual representative.
+\record{Tsi-siegelMap}{Sun--Zhu, Lemmas 2.1, 3.4--3.5, (38)--(39), (57)--(58), pp.963--964. Kernel criterion by annihilators}{howeSiegel.siegelMap}
+\evidence{derived}
+\audit{The trivial input uses the specified extension on $H$. Without this choice the input is the character on the functional line in the displayed covariance convention. There is no oscillator attached to a formal negative plane.}
+\end{proposition}
+\begin{proofnote}{Tsi-siegelMap}{complete}
+The subgroup $X\otimes_D V$ acts by modulations. Fourier
+transformation identifies its invariant functionals with
+translation-invariant distributions, hence with Haar integrals.
+In the given model the line is therefore spanned by evaluation
+at zero. Over a non-archimedean field this also follows by
+subdividing compact open sets into cosets of a common lattice.
+The stabilizer of the line contains $\bar P$ and $H$. Use the
+commuting Jacobi extensions of Sun--Zhu, Lemmas 3.4--3.5. In
+the chosen model $H$ can act by $f(y)\mapsto f(h^{-1}y)$.
+Its kernel sign when $V$ is symplectic is $(-1)^{2r}=1$.
+Equivalently remove the scalar character on the evaluation line.
+The radical multiplies by a quadratic phase equal to one at
+zero. A Levi element has change-of-variables factor $j_X^{n/2}$
+because $X\otimes_D V$ consists of $n$ copies of $X$ as a
+Levi module. The remaining character is $\kappa_{\sigma,X}$.
+These assertions also follow by comparing implementers with the
+Schrödinger translations and modulations.
+
+Covariance gives the required transformation law, and the action
+on the right intertwines. At infinity the seminorms on a compact
+picture are controlled by Schwartz seminorms by differentiation
+of the oscillator action on compact sets. A test function
+nonvanishing at zero gives nonzero image. Commutation puts $D_H$
+in the kernel, so \ref{Tmod-test} gives the sequence. The two
+annihilators agree exactly under the stated weak density
+condition by separation of a closed subspace, or by linear
+duality. Initially give the image the quotient topology.
+
+Orthogonal sum gives the tensor product of the two models and
+of their evaluation functionals. For a hyperbolic plane use
+$\mathcal S(U)$ with the ordinary pullback action. The functional
+is integration over $X$ with Haar measure, invariant under
+translations by $X$ and modulations trivial there. Substitution
+gives the factor $j_X$, as required for $n=2$.
+\end{proofnote}
+
+\begin{theorem}[The non-archimedean Rallis image theorem]\label{Tsi-rallis}
+\uses{Tsi-siegelMap}
+Over a non-archimedean local field of characteristic zero, for
+every actual $\sigma$ the displayed evaluation map induces
+\[
+                   \Theta_H(\mathbf1)\simeq Q_\sigma .
+\]
+\record{Tsi-rallis}{Sun--Zhu, p.963, Proposition 5.1. Rallis, On the Howe duality conjecture, Theorem II.1.1. MVW, Chapter 3, Theorem IV.7}{howeSiegel.rallis}
+\evidence{source}
+\audit{This is the full-quotient assertion in section 5.1 of Sun--Zhu. It has no restriction to the stable range. Its archimedean counterparts are treated separately below.}
+\end{theorem}
+\begin{proofnote}{Tsi-rallis}{reference}
+Apply Proposition 5.1 to the Jacobi extension fixing the
+$X\otimes_D V$-invariant functional. Its (58) is $\Phi_\sigma$,
+including the unnormalized character in (39). Its assertion
+identifies the maximal trivial quotient with the image. This
+external theorem supplies precisely the reverse inclusion
+$\ker\Phi_\sigma\subset D_H$. The transformation law alone gives
+only $D_H\subset\ker\Phi_\sigma$.
+\end{proofnote}
+
+\begin{theorem}[The two non-archimedean images]\label{Tsi-nonarchSequence}
+\uses{Tsi-rallis,T-enhancedTower,Tsi-modulus}
+Over a non-archimedean field as in \ref{Tsi-rallis}, let
+$\sigma_1,\sigma_2$ be enhanced classes in the group completion
+for the split $U$ above. Suppose that
+\[
+ n_1+n_2=2r+d-2,\qquad n_1\ge n_2,
+ \qquad [\sigma_1-\sigma_2]=t_U^\circ .
+\]
+Here brackets take the tower modulo hyperbolic planes and
+$t_U^\circ$ is the anti-split tower, obtained from the nonidentity
+element of the kernel of the universal Kudla homomorphism by
+restriction to $U$. Then
+\[
+       0\longrightarrow Q_{\sigma_1}
+       \longrightarrow I_{\sigma_1}
+       \longrightarrow Q_{\sigma_2}\longrightarrow0 .
+\]
+In particular $Q_\sigma=I_\sigma$ when the Witt index of the
+actual $V$ is at least $r$.
+\record{Tsi-nonarchSequence}{Sun--Zhu, Proposition 1.7, Corollary 4.8 and Proposition 5.2 with remarks (a)--(c), pp.963--964. Their inputs are Kudla--Rallis, Kudla--Sweet and Yamana}{howeSiegel.nonarchSequence}
+\evidence{source}
+\audit{The orientation of the dimension inequality matters. A virtual class below its anisotropic bottom gives zero image even if its dimension is nonnegative. No splitting is asserted.}
+\end{theorem}
+\begin{proofnote}{Tsi-nonarchSequence}{reference}
+The anti-split condition matches the two Kudla characters on
+the Siegel Levi. The exponents are opposite by \ref{Tsi-modulus}.
+The substantive image calculation is Sun--Zhu, Proposition 5.2,
+including quaternion division algebras. It gives the quotient
+by the larger-dimensional image. For the last assertion write
+$n_1=b+2j$ with $b$ the anisotropic dimension. By Proposition 1.7
+the opposite bottom has dimension $d-b$, so
+$n_2=(d-b)+2(r-1-j)$. When $j\ge r$ this is below its bottom.
+If necessary to apply the displayed inequality, note that
+$n_1\ge 2r$ implies $n_1\ge(2r+d-2)/2$ for $r\ge1$. For $r=0$
+the image of the nonzero functional is the entire character.
+\end{proofnote}
+
+\section{Doubling and the boundary}\label{sec:Tsi-doubling}
+
+\begin{lemma}[From the doubled image to occurrence at one end]\label{Tsi-doubling}
+\uses{Tsi-siegelMap,Tmod-quotients}
+Now $U$ need not be split. On $U^-$ change the sign of the form.
+Put $U^\square=U\oplus U^-$ and
+$X=\Delta U=\{(u,u):u\in U\}$. Apply the preceding constructions
+to $U^\square$, so $r=m=\dim_D U$. Pull back along the natural
+map
+\[
+ \bar G(U)\times\bar G(U^-)\longrightarrow\bar G(U^\square).
+\]
+Let $\sigma^\square$ restrict to $\sigma$ at the first end.
+For every irreducible admissible label $\pi$ on $\bar G(U)$,
+in the Casselman--Wallach category at infinity,
+\[
+ \operatorname{Hom}_{\bar G(U)}(Q_{\sigma^\square},\pi)\ne0
+ \quad\Longrightarrow\quad
+ \pi\in R_\sigma:=
+ \{\tau:\operatorname{Hom}_{\bar G(U)}(\omega,\tau)\ne0\}.
+\]
+For formal classes below their bottom take $R_\sigma=\varnothing$.
+All maps at infinity are continuous.
+\record{Tsi-doubling}{Sun--Zhu, (32)--(35), Lemma 3.12 and Lemma 5.4, pp.964--965. Density argument for the completed tensor product}{howeSiegel.doubling}
+\evidence{derived}
+\audit{Only the first group is retained in this Hom space. The second factor need not be identified with the contragredient for this implication.}
+\end{lemma}
+\begin{proofnote}{Tsi-doubling}{complete}
+The diagonal is isotropic of half the dimension. The two
+Heisenberg factors have orthogonal underlying symplectic spaces,
+so the oscillator of an actual doubled enhancement restricts to
+$\omega\otimes\omega^-$, with the projective completion at
+infinity. The action on the first factor defines the restriction
+of enhancements. In the symplectic case the two kernel generators
+map to the same generator upstairs, as in Sun--Zhu (32). If
+$Q_{\sigma^\square}=0$ the antecedent is impossible. Otherwise
+pull a nonzero map back along the surjection from the oscillator.
+There are $f,f^-$ on which the resulting map is nonzero, since
+simple tensors span a dense subspace. Fix $f^-$ and vary $f$.
+This is the required nonzero intertwiner.
+\end{proofnote}
+
+\begin{theorem}[The one-sided local doubling input]\label{Tsi-doublingHom}
+\uses{Tsi-doubling}
+Let $\chi$ be a smooth character of $\bar P(\Delta U)$ and
+write $I(\chi)$ for induction with the entire transformation
+factor $\chi$, including the modulus. For every $\pi$ as in
+\ref{Tsi-doubling} one has
+\[
+               \operatorname{Hom}_{\bar G(U)}(I(\chi),\pi)\ne0
+\]
+provided, in the symplectic case, the kernel acts on $\pi$ by
+$\chi(\varepsilon_{U^\square})$. In particular this applies to
+$\chi_{\sigma^\square,X}$ at the matching parity.
+\record{Tsi-doublingHom}{Sun--Zhu, p.964, Lemma 5.3 and section 7.2. Compare arXiv 1204.2969v1, Lemmas 2.3 and 5.3. Local zeta integrals of Piatetski-Shapiro--Rallis and Lapid--Rallis}{howeSiegel.doublingHom}
+\evidence{source}
+\audit{The analytic continuation and existence of a smooth intertwiner are external inputs. A nonzero map from the whole induced module may vanish on an embedded image.}
+\end{theorem}
+\begin{proofnote}{Tsi-doublingHom}{reference}
+Use the local doubling theorem in the form of Lemma 5.3,
+with its archimedean use in section 7.2. The necessity of the
+central sign follows by applying a putative map to the action
+of the kernel. Here is the role of continuation. On the open
+orbit the two groups act on graphs of isometries. In a
+trivialization at the diagonal the integrals pair a section
+$f_z$, with inducing character $\chi j_X^z$, against a matrix
+coefficient on this orbit. In a convergence half-plane they are
+nonzero for suitable data supported in the orbit, by a test near
+the identity. The covering signs cancel in the product. In a
+fixed compact realization the family has a meromorphic
+continuation. Its first nonzero Laurent coefficient as a family
+of operators intertwines at the given point, by taking lowest
+coefficients in the equivariance identity. This uses a common
+pole bound and the smooth target in the local zeta theorem.
+Taking the first coefficient separately for each vector would
+not define a linear operator. A map to a two-factor target also
+gives the asserted map by contraction on the second factor.
+\end{proofnote}
+
+\begin{lemma}[Open graphs and boundary layers]\label{Tsi-boundary}
+\uses{Tsi-doubling}
+In this lemma $F$ is non-archimedean, $U$ is symplectic of
+dimension $m=2h$ and $G=Sp(U)$ is linear. Pull back normalized
+Siegel induction by $\chi(\det)|\det|^s$ on $Sp(U^\square)$
+to $G\times G$, writing the result as $I_{U,U}(\chi,s)$.
+There is a filtration
+\[
+ 0=I_{-1}\subset I_0\subset\cdots\subset I_h=I_{U,U}(\chi,s).
+\]
+Writing $P_t$ for the stabilizer of a $t$-dimensional isotropic
+subspace and $U_t$ for its symplectic reduction, one has
+\[
+ I_t/I_{t-1}\simeq
+ \operatorname{Ind}_{P_t\times P_t}^{G\times G}
+ \left((\chi\nu_t^{s+t/2}\boxtimes\chi\nu_t^{s+t/2})
+              \otimes C_c^\infty(Sp(U_t))\right),
+ \qquad \nu_t(a)=|\det a| .
+\]
+Here $\chi$ on $GL_t$ means $\chi\circ\det$, induction is
+normalized, and the two smaller groups act by left and right
+translations. In particular $I_0=C_c^\infty(G)$.
+\record{Tsi-boundary}{Kudla--Rallis, On first occurrence in the local theta correspondence, section 1. Droschl, Adv. Math. 464 (2025), pp.26--28, Lemma 3.1.1}{howeSiegel.boundary}
+\evidence{derived}
+\audit{A boundary layer is a subquotient of a restriction. Twists for unitary or orthogonal determinants are suppressed here by restricting to the symplectic case.}
+\end{lemma}
+\begin{proofnote}{Tsi-boundary}{complete}
+For a Lagrangian $L$ in $U^\square$ write $A,B$ for its
+intersections with the two summands. Its projections are
+$A^\perp,B^\perp$, by orthogonality and $L=L^\perp$.
+Rank-nullity gives $\dim A=\dim B=t$. Modulo $A\oplus B$
+the remaining datum is a graph of an isometry of the reduced
+spaces. Witt extension proves transitivity for each $t$.
+The condition $\dim A\le t$ is open. Compactly supported smooth
+sections on these increasing open sets give the filtration.
+Restriction onto the newly added closed stratum is surjective
+by compact open trivializations and extension of locally
+constant functions.
+
+On a fixed pair $(A,B)$ the fiber is the group of graphs on
+$U_t$. The determinant on the Lagrangian at the stabilizer
+is the product of the two $GL_t$ determinants, since the
+remaining symplectic determinant is one. Its exponent before
+normalizing $P_t$ is $s+(2h+1)/2$. The unipotent radical of
+$P_t$ has layers $A\otimes U_t$ and $\operatorname{Sym}^2 A$,
+so its half modulus has exponent
+$(2h-2t+t+1)/2$. Subtraction gives $s+t/2$ on each factor.
+\end{proofnote}
+
+\begin{theorem}[Multiplicity one for the prescribed doubled target]\label{Tsi-droschl}
+\uses{Tsi-boundary,Tsi-doublingHom,Tsi-nonarchSequence}
+Here one can allow a non-archimedean local field $F$ of
+characteristic different from two. Take $E=F$ or a quadratic
+field extension, and $G=G(U)$ a linear symplectic, full
+orthogonal or unitary group. Let $\chi$ be a unitary character
+of $E^\times$, $s\in\mathbb C$, and $\pi$ irreducible smooth.
+Use normalized induction with $\chi(\det)|\det|_E^s$ on the
+doubled group, pulled back to $G\times G$. Then
+\[
+ \dim\operatorname{Hom}_{G\times G}
+ \bigl(I_{U,U}(\chi,s),
+      \pi\boxtimes((\chi\circ\det)\otimes\pi^\vee)\bigr)=1 .
+\]
+\record{Tsi-droschl}{Droschl, A proof of a conjecture of Kudla and Rallis, Adv. Math. 464 (2025), 110145, Proposition 4.1.1, Proposition 5.1.1 and Theorem 5.2.1, pp.45--50}{howeSiegel.droschl}
+\evidence{source}
+\audit{This statement fixes both factors. It does not classify all two-factor quotients. The 2025 Advances paper excludes the metaplectic cover and quaternion division algebras.}
+\end{theorem}
+\begin{proofnote}{Tsi-droschl}{reference}
+Use the same intersection filtration in each classical group,
+with the determinant twist of Droschl's Lemma 3.1.1. Proposition
+5.1.1 supplies existence. Two further inputs from that paper
+give the upper bound. Proposition 4.1.1 bounds the dimension on
+each single layer by one. The proof of Theorem 5.2.1 on
+pp.46--50 shows that the first index $t$ of nonzero restriction
+is the same for every nonzero map with this target. This second
+input uses the additional Jacquet filtration of Theorem 3.2.1,
+including the exceptional self-dual inducing character. It
+cannot be deduced from the single-layer bound. Indeed two maps
+then vanish on $I_{t-1}$ and give proportional maps on
+$I_t/I_{t-1}$. Subtract the corresponding multiple. The
+difference vanishes on $I_t$ and so must be zero.
+
+For an explicit boundary issue take $h=1$ in characteristic
+zero. Let $V$ be the norm plane of a quadratic field and
+$V'=cV$ for $c$ outside its norm group. The form $V\oplus(-V')$
+is anisotropic of dimension four, so these are opposite towers
+with the same inducing character $\chi$ at dimension two
+(Sun--Zhu, Corollary 4.8, or the discriminant formula).
+By \ref{Tsi-nonarchSequence} the normalized rank-one Siegel
+induction $I_X(\chi,0)$ has two nonzero pieces. At $s=-1/2$
+the last layer of \ref{Tsi-boundary} is its external tensor
+square and is reducible. This illustrates Remark 3.1.2 without
+requiring reducibility for every $\chi$.
+\end{proofnote}
+
+\section{How to read a real image from compact types}\label{sec:Tsi-compact}
+
+\begin{lemma}[A test for the full smooth quotient]\label{Tsi-compactTest}
+\uses{Tsi-siegelMap,Tmod-algebraic,Tpf-smooth,Tpf-wallach,L-compactTypes,L-quotientHalfDensity,H-exactTypes}
+Work over $\mathbb R$ or $\mathbb C$. Let $K$ and $K_H$ be the
+maximal compact groups in the two actions. If a functional
+transforms under $H$ by a character $\eta$, its map to a
+Siegel series factors on $K$-finite vectors through
+\[
+ (\mathcal P\otimes\eta^{-1})_{\mathfrak h,K_H}
+ \twoheadrightarrow \Theta_H(\eta)_K
+ \twoheadrightarrow (\operatorname{im}\Phi)_K ,
+\]
+where $\mathfrak h$ is complexified and $\mathcal P$ includes
+the vacuum. If an upper bound on the first multiplicities is
+attained in the last space, both arrows are isomorphisms and
+the smooth map identifies the full lift with a closed submodule.
+In a degree filtration an upper bound is obtained by first
+killing the multiplication symbols of the noncompact Lie
+algebra of $H$, then taking the $\eta|_{K_H}$ multiplicity.
+
+There is a nondegenerate invariant pairing
+\[
+ I_X(\kappa,s)_K\times I_X(\kappa^{-1},-s)_K\longrightarrow
+ \mathbb C,\qquad (f,f')\longmapsto \int_K f(k)f'(k)\,dk .
+\]
+For unitary $\kappa$ and real $s$ this gives a Hermitian pairing
+of the two series with character $\kappa$ and exponents $s,-s$.
+\record{Tsi-compactTest}{Tpf-smooth and Tpf-wallach. Compact picture and density from L-compactTypes and L-quotientHalfDensity. Wallach I, sections 4.1--4.2 and 5.2}{howeSiegel.compactTest}
+\evidence{derived}
+\audit{This test establishes comparison for the particular character under study. It requires no general automatic continuity assertion for quaternionic pairs.}
+\end{lemma}
+\begin{proofnote}{Tsi-compactTest}{complete}
+The first arrow is the comparison surjection for a full smooth
+lift. A twist transports it between the pullback and modified
+cover conventions. The Siegel series is Casselman--Wallach by
+the real parabolic induction theorem for finite-length data.
+In this character case its compact multiplicities are finite by
+\ref{L-compactTypes}, and its compact-finite module embeds in
+a minimal principal series by imposing only the transformation
+law for a minimal parabolic inside $\bar P$. Use the finite
+length of the latter and the smooth compact picture, also
+for the full inverse images of the compact groups. Thus the map
+out of the full lift has closed image, and taking compact-finite
+vectors is exact. Equality of multiplicities kills both kernels
+type by type. Faithfulness of globalization then kills the
+smooth kernel. These statements also apply to zero spaces of
+variables, for which the oscillator is a line.
+
+In the polynomial model the degree-two part of the infinitesimal
+action of $Z\in\mathfrak h$ is multiplication by a quadratic
+$q_Z$. The highest part of $(Z-d\eta(Z))P$ is $q_ZP$ if
+$q_ZP\ne0$. The associated graded relations therefore contain
+the ideal generated by the $q_Z$. Compact averaging is exact
+on each filtered piece. This proves the bound without assuming
+that the leading terms exhaust the relations. Finally the
+product of the two transformation factors is $\delta_P$, so
+the integral of the resulting density is invariant. Compact
+orthogonality pairs dual types perfectly. Conjugation gives the
+Hermitian form in the indicated case.
+\end{proofnote}
+
+\begin{lemma}[Compact fixed vectors and mixed contractions]\label{Tsi-polynomialTypes}
+\uses{Tpf-fft}
+For a partition $\lambda$ write $\ell(\lambda)$ for its number
+of nonzero rows, and $\mathbb S_\lambda$ for the Schur functor.
+In $\mathbb S_\lambda\mathbb C^a$ the $O(a)$-fixed multiplicity
+is one if every row is even and zero otherwise. The determinant
+multiplicity is one if all $a$ rows are odd and zero otherwise.
+In $\mathbb S_\lambda\mathbb C^{2a}$ the $Sp(a)$-fixed
+multiplicity is one if $\lambda_{2i-1}=\lambda_{2i}$ for all
+$i$, and zero otherwise.
+
+For $E_0=\mathbb C^R$ consider
+\[
+ \operatorname{Sym}(A\otimes E_0\oplus B\otimes E_0^*)
+      \big/\bigl(\textstyle\sum_i z_{ai}w_{bi}:a,b\bigr).
+\]
+In row shapes $\lambda,\beta$ on $A,B$ respectively, the
+multiplicity space for $GL(E_0)$ is zero unless
+$\ell(\lambda)+\ell(\beta)\le R$. Otherwise it is simple of
+highest weight
+$(\lambda_1,\ldots,\lambda_{\ell(\lambda)},0,\ldots,0,
+  -\beta_{\ell(\beta)},\ldots,-\beta_1)$.
+\record{Tsi-polynomialTypes}{Goodman--Wallach, Symmetry, Representations, and Invariants, sections 3.2--3.3, 5.2, 9.1--9.2. Mixed contraction proof by the quadratic Casimir}{howeSiegel.polynomialTypes}
+\evidence{derived}
+\audit{Use the disconnected orthogonal group and pad partitions by zero rows. Equal consecutive pairs of rows mean that every column has even length.}
+\end{lemma}
+\begin{proofnote}{Tsi-polynomialTypes}{complete}
+Use Schur--Weyl duality in the two tensor powers and take diagonal
+symmetric group invariants. This gives the Cauchy decomposition
+$\operatorname{Sym}(A\otimes E_0)=
+\bigoplus_\lambda\mathbb S_\lambda A\otimes\mathbb S_\lambda E_0$,
+where only shapes fitting both dimensions occur. These and the
+highest-weight theorem are the finite-dimensional inputs from
+Goodman--Wallach.
+
+Realize the multiplicities as column highest vectors on square
+matrices with the prescribed left action. On real invertible
+matrices, orthogonal transformations and upper unipotent column
+operations reduce to diagonal form. A torus weight then determines
+the vector up to scalar, and independent sign changes impose
+exactly the stated parities. Real invertible matrices are
+Zariski dense. Products of leading Gram determinants realize
+the even weights. One additional determinant realizes the odd
+weights. For the symplectic group complexify and reduce the
+alternating Gram matrix on the open set where all leading even
+Pfaffians are nonzero. Successive upper unipotent column
+operations give two-by-two alternating blocks. Scaling the two
+columns in a block inversely preserves the block and forces
+equal weights there. The diagonal torus is transitive on the
+nonzero block parameters, proving uniqueness. Leading Pfaffians
+realize all these weights. Shifting by a determinant power gives
+the corresponding rational weight tests.
+
+For the mixed quotient take the Fischer orthogonal complement
+of its ideal in each bidegree. Adjoint differentiation kills
+all contractions between a standard and a dual slot. Indeed
+after symmetrization the derivatives with free row indices
+are the contractions in any one chosen pair of slots, times
+the two degrees multiplied together. On the corresponding
+tensor powers the operator
+\[
+ \Omega=\sum_{i,j} E_{ij}\otimes E_{ji}
+        =-\sum_{a,b} C_{ab}^* C_{ab}
+\]
+uses the total actions on standard and dual slots on the left,
+and individual slot contractions on the right. The minus sign
+comes from the dual action. The quadratic Casimir has value
+$c(\gamma)=\sum_i\gamma_i(\gamma_i+R+1-2i)$, by commuting
+raising operators past lowering operators on the highest line.
+On a component of weight $\gamma$ in
+$\mathbb S_\lambda E_0\otimes\mathbb S_\beta E_0^*$
+the eigenvalue of $\Omega$ is
+$(c(\gamma)-c(\lambda)-c(\beta^\vee))/2$, with
+$\beta^\vee=-\operatorname{rev}\beta$. It is largest on the
+multiplicity-one highest sum $\lambda+\beta^\vee$. Indeed
+the difference of Casimir values at strictly ordered dominant
+weights of the same total is positive by pairing their
+difference with their sum plus twice the half-sum of positive
+roots. The largest eigenvalue is
+$\langle\lambda,\beta^\vee\rangle\le0$, with equality precisely
+for disjoint supports. This proves the assertion.
+\end{proofnote}
+
+\begin{lemma}[Traceless tensors and the determinant twist]\label{Tsi-harmonicTypes}
+\uses{Tsi-polynomialTypes,Tpf-fft}
+For $C=O(d_0)$ the traceless tensor labels are partitions
+with first two column lengths $c_1+c_2\le d_0$. For $C=Sp(a)$
+the corresponding condition is $c_1\le a$. Each label gives
+one simple $C$-module, and the labels are distinct and exhaustive.
+The types in $\operatorname{Sym}(E_C\otimes\mathbb C^b)$
+for the defining module $E_C$ are precisely those with
+$c_1\le b$. For $O(d_0)$ tensoring with the determinant replaces
+$c_1$ by $d_0-c_1$ and leaves the other columns unchanged.
+\record{Tsi-harmonicTypes}{Goodman--Wallach, Symmetry, Representations, and Invariants, section 10.2, especially pp.435--449. Exterior contraction calculation}{howeSiegel.harmonicTypes}
+\evidence{derived}
+\audit{For $2c_1=d_0$ the full orthogonal label is unchanged. No choice of one of its special orthogonal constituents is needed.}
+\end{lemma}
+\begin{proofnote}{Tsi-harmonicTypes}{complete}
+Let $D_j\subset E_C^{\otimes j}$ be the common kernel of pair
+contractions. By \ref{Tpf-fft} intertwiners between tensor
+powers are spanned by pairings of the slots. On restriction
+to $D_j$ and orthogonal projection to $D_k$ a pairing internal
+to either end gives zero. Only permutations survive, and only
+for $j=k$. As every compact intertwiner extends by orthogonal
+projection, double centralizers give a distinct simple compact
+multiplicity space for each surviving symmetric group shape.
+All types occur in some tensor power by density of matrix
+coefficients of the faithful self-dual defining module.
+Removing traces reduces this to the $D_j$.
+
+For a symmetric form, antisymmetrize the first two columns.
+On exterior bidegree $(u,v)$ contraction $C_0$ and its adjoint
+insertion $L_0$ satisfy $[C_0,L_0]=d_0-u-v$ by the exterior
+multiplication rules. Thus the kernel is zero for $u+v>d_0$
+by positivity. For a symplectic form use contraction within
+the first exterior power column, for which the commutator is
+$a-u$ on degree $u$. Conversely wedge the first $c_i$ vectors
+of a nested isotropic flag in each column. These nested wedges
+give the extremal tensor of the specified Schur functor
+by the column construction. In the orthogonal case
+$c_1>d_0/2$ use the orthogonal complement of the isotropic
+$(d_0-c_1)$-space for the first column, extending the same
+ordered flag. The shorter columns remain orthogonal to the
+first, and antisymmetry kills internal symmetric contractions.
+The Hodge map on the first column replaces its space by the
+orthogonal complement and brings the determinant twist. In
+the column realization the two nested wedge vectors are
+therefore carried to one another, proving the label rule by
+irreducibility.
+
+Finally, a pairing from a symmetric tensor power with auxiliary
+space $\mathbb C^b$ to a traceless tensor must send each
+output slot to a different input slot. Alternation in the
+first column forces the corresponding auxiliary alternation
+and hence $c_1\le b$. The Cauchy decomposition realizes every
+allowed label already in its traceless degree.
+\end{proofnote}
+
+\section{Orthogonal input and the real metaplectic group}\label{sec:Tsi-metaplectic}
+
+\begin{theorem}[The image for a real orthogonal signature]\label{Tsi-symplecticImage}
+\uses{Tsi-compactTest,Tsi-polynomialTypes,Tpf-fockBlocks,Tmod-vacuum,Tsi-siegelMap}
+Let $\bar G(U)=Mp(2r,\mathbb R)$, $H=O(p,q)$, $n=p+q$,
+$u=(p-q)/2$. Use the positive Fock convention with positive
+variables standard for $U(r)$ and negative variables dual.
+In Lee--Zhu coordinates on the lifted Levi put
+\[
+ \zeta(m_a,\varepsilon)=
+ \begin{cases}
+ \varepsilon&\det a>0,\\
+ i\varepsilon&\det a<0,
+ \end{cases}
+ \qquad I^\alpha(s)=I_X(\zeta^\alpha,s).
+\]
+For $r>0$ the character $\zeta$ has order four. The map
+of \ref{Tsi-siegelMap} identifies
+\[
+ \Theta_H(\mathbf 1)\simeq Q_{p,q}\ \subset\
+ I^\alpha\bigl((n-r-1)/2\bigr),\qquad
+ \alpha\equiv p-q\pmod4 .
+\]
+The induced series has multiplicity one on every decreasing
+weight $\mu\in(u+2\mathbb Z)^r$ of the compact cover of $U(r)$.
+In the image keep exactly the weights with
+\[
+ \#\{i:\mu_i>u\}\le p,\qquad
+ \#\{i:\mu_i<u\}\le q .
+\]
+Here and below decreasing permits equality.
+\record{Tsi-symplecticImage}{Kudla--Rallis, degenerate principal series. Lee--Zhu II, pp.35--39, and Lee--Zhu, arXiv 1207.5308v1, (3.1)--(3.2), Theorem 3.3, (4.1). Direct Hermite proof of the image}{howeSiegel.symplecticImage}
+\evidence{derived}
+\audit{The congruence uses the stated section and positive oscillator. Conjugating the oscillator dualizes the weights. Even $\alpha$ descends to the linear group.}
+\end{theorem}
+\begin{proofnote}{Tsi-symplecticImage}{complete}
+Use the real matrix model on $n$ rows and $r$ columns. The
+one-row vacuum for a positive row has compact character
+$\det^{1/2}$ on the compact cover, restricting to $\zeta$ on
+the lifted $O(r)$ in Lee--Zhu's section. A negative row has
+the inverse character. On the connected positive determinant
+Levi the remaining factor is the change of variables from
+\ref{Tsi-siegelMap}. This gives $\alpha$ and the stated
+exponent. The compact stabilizer is the lifted $O(r)$.
+Removing the vacuum character $\det^u$ reduces the compact
+picture to the even-row test in \ref{Tsi-polynomialTypes}.
+
+After a positive rescaling of the real variables put
+$C=(x-\partial_x)/\sqrt 2$, $A=(x+\partial_x)/\sqrt 2$,
+and $\phi_0(x)=e^{-\|x\|^2/2}$. A boost between a positive
+row and a negative row has, up to a common sign, operators
+$x_i\partial_{y_i}+y_i\partial_{x_i}
+=A_{x_i}A_{y_i}-C_{x_i}C_{y_i}$ summed over columns.
+Thus the symbols give precisely the mixed contractions of
+\ref{Tsi-polynomialTypes}. Taking $O(p)\times O(q)$ invariants
+requires even rows in both shapes. Their lengths give the
+two inequalities and multiplicity at most one after the
+vacuum shift.
+
+For the reverse bound write the positive and negative
+creation arrays as $Z,W_0$. For the positive part of
+$\mu-u\mathbf1$ take products of the leading Gram determinants
+of $Z$, and for the negative part take trailing Gram
+determinants of $W_0$. A determinant of size $j$ contributes
+$2$ to the first $j$ entries or $-2$ to the last $j$ entries.
+The multiplicities of the factors are the successive differences
+of the corresponding partitions divided by two. Each exists
+by the row bounds. The resulting polynomial $P$ is a highest
+vector, since the indicated column flags are stable under the
+raising triangular group. The elementary identity
+\[
+ e^{t\cdot C}\phi_0(x)=e^{\sqrt2\,t\cdot x-t\cdot t/2}\phi_0(x)
+ \quad\Longrightarrow\quad
+ (P(C)\phi_0)(0)=\mathbb E[P(iX_0)]
+\]
+uses a standard real Gaussian matrix $X_0$. On real matrices
+$P$ is nonnegative and positive on a nonempty open set.
+Homogeneity makes the last expectation a nonzero constant
+phase times a positive number. Evaluation therefore sees the
+entire list, proving equality by \ref{Tsi-compactTest}.
+\end{proofnote}
+
+\begin{proposition}[The determinant and its first nonzero jet]\label{Tsi-determinant}
+\uses{Tsi-symplecticImage,Tsi-polynomialTypes,Tsi-compactTest}
+For $O(p,q)$ the determinant occurs as a quotient of the
+oscillator for $Mp(2r,\mathbb R)$ precisely for $r\ge n=p+q$.
+At $r=n$ the functional
+\[
+       \lambda_{\det}(f)=
+       \left.\det\left(\frac{\partial}{\partial x_{ij}}\right)
+                     f(x)\right|_{x=0}
+\]
+and its translates give an embedding of the full lift into
+$I^{\alpha+2}(1/2)$, with $\alpha\equiv p-q\bmod4$. Its
+multiplicity-one weights are the decreasing $\mu$ in
+$(u+1+2\mathbb Z)^n$ with exactly $p$ entries above $u$ and
+$q$ below $u$.
+\record{Tsi-determinant}{Lee--Zhu II, Israel J. Math. 100 (1997), Theorems 2.1--2.2, Propositions 2.3--2.4 and Theorem 3.1. Independent degree and jet calculation}{howeSiegel.determinant}
+\evidence{derived}
+\audit{The index is symplectic rank, so the first symplectic dimension is $2n$. This proof uses neither a conservation equality nor automatic continuity.}
+\end{proposition}
+\begin{proofnote}{Tsi-determinant}{complete}
+In the mixed contraction quotient the compact character
+$\det\boxtimes\det$ requires all $p$ and all $q$ rows to be
+odd. Their combined length is $n$, forcing $r\ge n$ by
+\ref{Tsi-polynomialTypes}. For $r\ge n$ the determinant of
+derivatives in the first $n$ columns is a nonzero functional
+transforming under $O(p,q)$ by $\det^{-1}=\det$.
+
+At equality the change of variables on columns gives the extra
+factor $\det a$ on the Levi. Its sign is $\zeta^2$ and its
+absolute value raises the exponent from $-1/2$ to $1/2$.
+The unipotent phase leaves this jet unchanged. Indeed terms
+with derivatives on the quadratic phase have lower order on
+$f$ and still transform by the row determinant. No such jet
+exists, since the two row alternations require at least $p+q$
+slots. Thus the claimed map to induction is defined.
+
+In the highest polynomial of \ref{Tsi-symplecticImage}
+include one determinant on the first $p$ positive columns
+and one on the last $q$ negative columns, followed by the
+even Gram factors for the remaining row lengths. Write $P$
+for this product. It uses just the two diagonal blocks of
+the square matrix. Applying the jet to the coherent exponential
+gives $2^{n/2}\det(t)e^{-t\cdot t/2}$. Equivalently its
+pairing with $P$ is a nonzero scalar times
+$\mathbb E[\det(X_0)P(X_0)]$, by Gaussian differentiation
+in distinct entries. Terms of the determinant using an
+off-block entry integrate to zero by independence. The others
+give the two determinant squares times the nonnegative Gram
+factors. This has positive integral. The compact test now
+proves the full embedding. Empty determinants are one,
+including at $n=0$.
+\end{proofnote}
+
+\section{Split groups with two compact factors}\label{sec:Tsi-twoFactors}
+
+\begin{lemma}[Evaluation as the pairing across a compact pair]\label{Tsi-compactPair}
+\uses{Tsi-compactTest,Tpf-algebraic,Tpf-wallach,H-contragredient,Tsi-siegelMap}
+Suppose $U=U_c\oplus U_c^-$ with $C=G(U_c)$ compact and
+$K=C\times C$ maximal compact in $G(U)$. Take $X=\Delta U_c$.
+Before any common character twist choose the compact lifts so
+that the two oscillator factors are contragredient. If the
+polynomial oscillator for $U_c\otimes_D V$ contains the compact
+labels $\tau$, then the full trivial lift on the split group
+is $Q_\sigma$ and its compact module is
+\[
+                \bigoplus_{\tau}\tau\boxtimes\tau^\vee .
+\]
+A twist of the split action twists these labels accordingly.
+\record{Tsi-compactPair}{Compact dual pair argument using Tpf-algebraic. Compare Lee--Zhu I, Propositions 2.1, 3.4--3.5 and Yamana, Proposition 10.2}{howeSiegel.compactPair}
+\evidence{derived}
+\audit{The sum counts compact labels in a single factor without their multiplicities. Use the matched lifts on the two factors before descending to the linear compact group.}
+\end{lemma}
+\begin{proofnote}{Tsi-compactPair}{complete}
+On the first polynomial factor write
+$\mathcal P_c=\bigoplus_\tau \tau\otimes M_\tau$.
+Taking a compact multiplicity module is the full algebraic
+lift because projection to an isotype splits. The oscillator's
+positive invariant form induces one on each $M_\tau$.
+Admissibility makes the orthogonal complement of any submodule
+a complementary submodule, by taking orthogonal complements on
+each finite-dimensional compact isotype. Hence the unique-head
+assertion of \ref{Tpf-algebraic} makes $M_\tau$ simple.
+The graph assertion makes these modules pairwise inequivalent.
+
+Changing the sign of the form conjugates the unitary oscillator.
+On the polynomial part it replaces $M_\tau$ by its restricted
+dual, since the compact multiplicities of $M_\tau$ are finite.
+The doubled polynomial module is the tensor product of these
+two polynomial factors. The dual of the trivial
+$(\mathfrak h,K_H)$-coinvariant of
+$M_\tau\otimes M_{\tau'}^\vee$ consists of invariant bilinear
+forms, hence of maps $M_\tau\to M_{\tau'}$ by compact finiteness.
+It has dimension $\mathbf1_{\tau=\tau'}$.
+
+The original unitary pairing between the two factors is
+invariant under the diagonal Heisenberg translations along
+$X\otimes_D V$. Uniqueness of the functional in
+\ref{Tsi-siegelMap} identifies it up to scalar with evaluation
+in the split polarization. The pairing is nonzero on each
+matching label. Apply \ref{Tsi-compactTest}.
+\end{proofnote}
+
+\begin{proposition}[Real orthogonal and quaternionic Hermitian output]\label{Tsi-compactImages}
+\uses{Tsi-compactPair,Tsi-harmonicTypes,Tpf-fockBlocks,L-compactTypes}
+In the following two cases $\Theta_H(\mathbf1)=Q_\sigma$.
+The induced module has compact labels
+$\tau\boxtimes\tau^\vee$ with multiplicity one for every
+irreducible $\tau$ of $C$. The image keeps exactly the labels
+indicated in the last column.
+\[
+\begin{array}{c|c|c|c}
+ G(U)& H &C&\text{bound on the first column of }\tau\\ \hline
+ O(r,r) & Sp(2a,\mathbb R)&O(r)&c_1\le a\\
+ Sp(r,r)& O^*(2n)&Sp(r)&c_1\le n
+\end{array}
+\]
+In the first row $\dim_D V=2a$ and the symplectic action
+descends. In the second row $\dim_{\mathbb H}V=n$.
+Here the inducing character $\kappa$ is trivial. A simultaneous
+twist of $G(U)$ changes the whole table by restriction.
+\record{Tsi-compactImages}{Compact-pair computation. Compare Sun--Zhu, section 7.2, Cases 1--2, and Yamana, Theorems 9.2, 10.3, Corollary 10.5(2), pp.118--121}{howeSiegel.compactImages}
+\evidence{derived}
+\audit{The orthogonal group is the full group on both components of the split Grassmannian. In the second row $O^*(2n)$ has defining quaternionic dimension $n$.}
+\end{proposition}
+\begin{proofnote}{Tsi-compactImages}{complete}
+Take $U_c$ positive definite of dimension $r$. In the first
+row choose the ordinary orthogonal pullback on functions.
+The first polynomial factor has creation space
+$\mathbb C^r\otimes\mathbb C^a$. In the second it has
+$\mathbb C^{2r}\otimes\mathbb C^n$. In both cases the vacuum
+on $C$ is trivial. Thus \ref{Tsi-harmonicTypes} gives precisely
+the two bounds. The compact stabilizer of the diagonal is the
+diagonal $C$, acting trivially on the pairing. In the two
+matrix models the Levi acts on the evaluation line by the
+positive Jacobian factor alone, so $\kappa=1$. The full list in
+induction follows from compact reciprocity and Schur's lemma.
+\end{proofnote}
+
+\begin{proposition}[Unitary signatures and the central shift]\label{Tsi-unitaryImage}
+\uses{Tsi-compactPair,Tsi-polynomialTypes,Tpf-fockBlocks,Tmod-vacuum}
+Let $G(U)=U(r,r)$, $H=U(p,q)$, $n=p+q$ and $u=(p-q)/2$.
+For $\ell\equiv n\bmod 2$ take the extension with
+\[
+ \kappa_\ell(a)=(\det a/|\det a|)^\ell,\qquad
+                    s=(n-r)/2 ,
+\]
+where $|\cdot|$ is the ordinary complex modulus.
+The compact types in $I_X(\kappa_\ell,s)$ are, once each,
+\[
+ V_\lambda\boxtimes V_{\ell\mathbf 1-\operatorname{rev}\lambda},
+ \qquad \lambda_1\ge\cdots\ge\lambda_r,\quad\lambda_i\in\mathbb Z.
+\]
+With $\mu=\lambda-\ell\mathbf1/2$, the full trivial lift equals
+$Q_{p,q}$ and keeps precisely the types with
+$\#\{\mu_i>u\}\le p$ and $\#\{\mu_i<u\}\le q$.
+\record{Tsi-unitaryImage}{Lee--Zhu I, Trans. AMS 350 (1998), Propositions 2.1, 3.5, Corollary 3.6, (4.1)--(4.4), Theorem 4.1, pp.5029--5031. Compact-pair derivation}{howeSiegel.unitaryImage}
+\evidence{derived}
+\audit{The parameter of Lee--Zhu is $2s$ because they use the ordinary complex modulus. The angular exponent changes by two under a determinant twist of the split group.}
+\end{proposition}
+\begin{proofnote}{Tsi-unitaryImage}{complete}
+On the diagonal compact stabilizer the character is $\det^\ell$,
+which gives the compact labels by reciprocity. Before the common
+twist, the first compact factor in \ref{Tsi-compactPair} has
+vacuum shift $u$ and creation space
+$E_0\otimes\mathbb C^p\oplus E_0^*\otimes\mathbb C^q$
+up to dualizing the auxiliary factors, with $E_0=\mathbb C^r$.
+Twist both compact factors by $\det^{\ell/2}$ on their covers.
+The parity assumption makes their weights integral and gives
+the asserted linear action. The determinant on the split group
+restricts on the Levi to $(\det a/|\det a|)^2$.
+
+The positive polynomial summand alone has shapes of length at
+most $p$ by Cauchy decomposition. Tensoring by any number of
+dual defining modules can only subtract unit coordinates in a
+dominant weight. This last form of the one-box rule follows by
+multiplying the Weyl character numerator by $\sum_i x_i^{-1}$,
+discarding repeated exponents. Hence at most $p$ entries remain
+positive before the vacuum shift. Duality bounds the number
+of negative entries by $q$. Conversely products of leading
+and trailing minors on disjoint column sets give a highest
+vector of every allowed weight, or one may use the mixed
+quotient of \ref{Tsi-polynomialTypes}. The compact-pair lemma
+proves the claim.
+\end{proofnote}
+
+\begin{theorem}[A unitary determinant input at equal dimensions]\label{Tsi-unitaryJet}
+\uses{Tsi-unitaryImage,Tsi-compactTest}
+In Lee--Zhu's splitting put $\ell_0=0$ for even $n$ and
+$\ell_0=-n$ for odd $n$. If $r=n$ and the quotient label on
+$H$ is $\det^j$, $j\in\mathbb Z$, their twisted full lift
+embeds in $I_X(\kappa_{\ell_0-j},|j|/2)$.
+\record{Tsi-unitaryJet}{Lee--Zhu I, pp.5029--5031, (4.1)--(4.4) and Theorem 4.1}{howeSiegel.unitaryJet}
+\evidence{source}
+\audit{For $j\ne0$ the embedding here requires $r=n$. The new inducing character is furnished by a jet, not by an enhancement with the old evaluation functional.}
+\end{theorem}
+\begin{proofnote}{Tsi-unitaryJet}{reference}
+In their coordinates trivializing the cover uses the inverse
+of the character in (4.1). On the jet, the holomorphic or
+antiholomorphic determinant derivative contributes an ordinary
+absolute-value factor of exponent $|j|$ and angular exponent
+$-j$ in their convention. The covariance formulas (4.3)--(4.4)
+therefore give the displayed parameters. The nonvanishing on
+every allowed compact type is the substantive part of their
+Theorem 4.1. Passage from the polynomial embedding to the
+smooth image uses \ref{Tsi-compactTest}.
+\end{proofnote}
+
+\section{Complex groups and a quaternionic skew-Hermitian group}\label{sec:Tsi-complex}
+
+\begin{theorem}[The two complex type I images]\label{Tsi-complexImages}
+\uses{Tsi-compactTest,Tsi-harmonicTypes,Tsi-polynomialTypes,Tpf-fockBlocks,Tpf-projection,Tsi-symplecticImage}
+Over $\mathbb C$ use the split orthogonal or symplectic output
+of dimension $2r$. Suppress the split central kernel with its
+specified sign, and use the untwisted action. In the following
+table $K$ is maximal compact in the output. Each indicated
+$K$-type occurs once in the full trivial lift $Q_\sigma$.
+\[
+ \begin{array}{c|c|c|c}
+ G(U)&H& K &\text{traceless labels in }Q_\sigma\\ \hline
+ O(2r,\mathbb C)&Sp(2a,\mathbb C)&O(2r)&
+        \text{all columns even},\quad c_1\le2a\\
+ Sp(2r,\mathbb C)&O(n,\mathbb C)&Sp(r)&
+        \text{all rows even},\quad c_1\le n
+ \end{array}
+\]
+For induction drop the last bound in each row. The angular
+Levi character is trivial. In particular the first row includes
+$2r\equiv2\bmod4$.
+\record{Tsi-complexImages}{Direct compact-orbit proof. Compare Lee--Zhu III, Theorem 1, Cases I and III, and the qualification on Case III prime on pp.1--2 of the author version. Sun--Zhu, pp.975--976}{howeSiegel.complexImages}
+\evidence{derived}
+\audit{Lee--Zhu III restricts Case III to orthogonal output of dimension divisible by four. The argument here uses no classification of the complex degenerate principal series.}
+\end{theorem}
+\begin{proofnote}{Tsi-complexImages}{complete}
+Write $E_C$ for the defining module of $K$, and $B$ for the
+defining module of $K_H=Sp(a)$ or $O(n)$ respectively. The
+creation space is $E_C\otimes B$. The compact actions have
+trivial vacuum on the linear groups in the indicated splitting.
+Indeed the continuous determinant shifts vanish on the
+semisimple factors, and for an orthogonal reflection the
+untwisted action in a real Schrödinger polarization fixes
+the Gaussian. The connected complex Siegel Levi has no
+remaining phase in this normalization, as is also seen from
+its compact $U(r)$ stabilizer below.
+
+The symbols for $\mathfrak h$ are the contractions in two
+$E_C$ slots, with free $B$ indices. They span
+$\operatorname{Sym}^2 B$ in the first row and $\bigwedge^2 B$
+in the second by \ref{Tpf-projection}, or by identifying the
+noncompact part with $i\mathfrak k_H$ before complexifying.
+Thus the orthogonal complement of their ideal in each degree
+is the traceless part in $E_C$. By Schur--Weyl and
+\ref{Tsi-harmonicTypes} its label $\lambda$ is paired with
+$\mathbb S_\lambda B$. Taking $K_H$-invariants gives exactly
+the stated upper bounds by \ref{Tsi-polynomialTypes}.
+
+We describe the compact orbit of the evaluation functional
+to prove sharpness. A real Lagrangian in positive Fock
+coordinates is the fixed space of an antiunitary involution
+$C_0$. With $h_0$ the positive Hermitian form, linear in
+the second slot, set $b(v,w)=h_0(C_0v,w)$. On coherent
+exponentials the invariant functional, divided by its
+nonzero vacuum value, is $\exp(c\,b(z,z))$ for a fixed
+$c\ne0$. To see this, carry the Lagrangian to a coordinate
+one by a unitary matrix and apply the exponential identity
+of \ref{Tsi-symplecticImage}. For the translation polarization
+one integrates the same Gaussian, which reverses the sign of
+$c$. The vacuum value cancels the implementing scalar. Here
+the vacuum is fixed by $K$, so the division is by a constant
+on the orbit. The following coordinates specify the resulting
+quadratics.
+
+In the first row write the underlying real symplectic space
+as $\mathbb R^{2r}\otimes_{\mathbb R}V_{\mathbb R}$. Denote
+multiplication by the original $i$ on $V$ by $I_0$. Choose
+a compatible positive quaternionic operator $J_0$ on $V$
+anticommuting with $I_0$, and use $1\otimes J_0$ as Fock
+complex structure. Such coordinates are obtained on each
+standard symplectic pair by composing the symplectic matrix
+with complex conjugation, with the phase chosen for $\psi$.
+For an orthogonal complex structure $J$ on $\mathbb R^{2r}$
+let $X$ be its $i$-eigenspace. The fixed space of
+$-J\otimes I_0$ is $X\otimes_{\mathbb C} V$, as follows
+by moving $i$ between tensor factors. The compact orbit of
+$X$ is $O(2r)/U(r)$, including both components. In a
+symplectic basis of $B$ the quadratic is a nonzero multiple of
+\[
+               \sum_{j=1}^a z_{2j-1}^{\,t}J z_{2j}.
+\]
+Indeed $I_0$ is antiunitary of square $-1$ for the Fock
+structure and gives the alternating form on $B$.
+
+In the second row write the real space as
+$U_{\mathbb R}\otimes_{\mathbb R}\mathbb R^n$, now choosing
+$I_0,J_0$ on $U$. The involution on the first factor is
+$+1$ on $X$ and $-1$ on $J_0 X$. These are orthogonal
+real summands for the compatible metric since $X$ is complex
+Lagrangian. The involution is $J_0$-antilinear and commutes
+with $I_0$. Write $b_X$ for its symmetric bilinear form in
+the Fock structure. The orbit is $Sp(r)/U(r)$ and the
+quadratic is $\sum_{j=1}^n b_X(z_j,z_j)$.
+
+Consequently in the first row the compact image contains
+all polynomials in the entries $v_i^tJv_j$ on any list of
+at most $2a$ fixed vectors. Indeed any alternating matrix on
+that list is a sum of at most $a$ decomposable alternating
+matrices. Varying the $z_j$ among linear combinations of the
+list therefore gives every linear combination of the entries.
+Taking homogeneous parts of the exponential gives all powers,
+and polarization gives all products. The same reasoning with
+symmetric matrices gives all polynomials in $b_X(v_i,v_j)$
+on at most $n$ vectors in the second row.
+
+To see each label, in the first row use the nested column
+vectors of \ref{Tsi-harmonicTypes}. Form the product, over
+columns, of the leading Pfaffians of sizes $c_i$ in
+$(v_i^tJv_j)$. It is the evaluation of the traceless column
+tensor against the corresponding exterior powers of the
+alternating form. It is nonzero somewhere. In fact for
+$d_1=\min(c_1,2r-c_1)$ take
+$v_j=x_j+i y_j$ for $j\le d_1$ with $x_j,y_j$ real
+orthonormal. For each consecutive pair of indices rotate
+the two $x$ vectors and the two $y$ vectors through opposite
+right angles. All leading even Pfaffians up to $d_1$ are
+then nonzero. If $c_1>r$, complete the first column by the
+remaining real orthonormal basis vectors and take any
+orthogonal complex structure on that even-dimensional
+remainder. This gives the required nonzero large Pfaffian too.
+In the second row take an orthonormal complex basis of $X$
+for the original complex structure $I_0$. These vectors are
+mutually isotropic in the Fock alternating form
+$h_0(I_0v,w)$ and $b_X$ has identity Gram matrix on them.
+Pair the equal columns of the even-row partition and take
+one leading Gram determinant per pair. This again evaluates
+the traceless column tensor and is nonzero. Equivariance and
+simplicity of each traceless label prove sharpness by
+\ref{Tsi-compactTest}.
+
+Finally when $2a\ge2r$ in the first row, or $n\ge 2r$ in
+the second, the argument gives every polynomial in the orbit
+coordinates. The coordinates separate points and are closed
+under conjugation. In the second case use
+$b_X(I_0v,I_0w)=\overline{b_X(v,w)}$. Uniform density and
+compact projections therefore detect every multiplicity
+in the compact picture. These multiplicities are independent
+of the real inducing exponent, with the central sign suppressed.
+This gives the asserted complete list for induction. In the
+second row $c_1\le r$ already, so equality of image and
+induction holds as soon as $n\ge r$.
+\end{proofnote}
+
+\begin{theorem}[The quaternionic transition coefficients]\label{Tsi-transitions}
+\uses{Tsi-modulus,Tsi-polynomialTypes,L-compactTypes}
+Let $G(U)=O^*(4r)$ and $I_n=I_X(1,(n-r+1/2)/2)$.
+Write $W_\lambda$ for the $U(2r)$-type of weight
+$(\lambda_1,\lambda_1,\ldots,\lambda_r,\lambda_r)$, where
+$\lambda$ is a decreasing integral $r$-tuple. The compact
+types in $I_n$ are all $W_\lambda$, each once. For a dominant
+neighbor the projection of the complexified Lie algebra action
+from $W_\lambda$ to $W_{\lambda\pm e_j}$ is nonzero precisely
+under the respective conditions
+\[
+       n+\lambda_j-2(j-1)\ne0,\qquad
+       n-\lambda_j-2(r-j)\ne0 .
+\]
+\record{Tsi-transitions}{Yamana, Israel J. Math. 185 (2011), pp.115--116, proof of Theorem 9.1, quoting Sahi, Lemma 3}{howeSiegel.transitions}
+\evidence{source}
+\audit{Yamana's rank is $r$ and his dimension parameter is $n$ here. His reduced norm exponent is twice our exponent on $j_X$. The inequalities are nonvanishing conditions.}
+\end{theorem}
+\begin{proofnote}{Tsi-transitions}{reference}
+The compact stabilizer is $Sp(r)\subset U(2r)$, so the
+fixed-vector criterion gives exactly these doubled weights.
+In Yamana's parameter the induced representation has exponent
+$n-r+1/2$ on the reduced norm because $j_X$ is its square.
+Substitute $m=n$ and rank $r$ into the two transitions on
+p.116. This Lie algebra input determines the direction in
+which a neighboring type can be reached.
+\end{proofnote}
+
+\begin{proposition}[The image for a quaternionic Hermitian signature]\label{Tsi-quaternionImage}
+\uses{Tsi-transitions,Tsi-compactTest,Tsi-polynomialTypes,Tpf-fockBlocks,Tpf-projection}
+Let $H=Sp(p,q)$, $n=p+q$, $u=p-q$. For $G(U)=O^*(4r)$
+the full trivial lift equals $Q_{p,q}\subset I_n$. It has
+exactly the compact labels
+\[
+        \#\{\lambda_i>u\}\le p,\qquad
+        \#\{\lambda_i<u\}\le q
+\]
+in the notation of \ref{Tsi-transitions}.
+\record{Tsi-quaternionImage}{Yamana, Propositions 10.1--10.2, Theorem 10.3 and Corollary 10.5, pp.119--121. Derivation by contraction and transitions}{howeSiegel.quaternionImage}
+\evidence{derived}
+\audit{The comparison is for the trivial source. Constituents or compact labels in the large image need not form a direct sum as modules of $O^*(4r)$.}
+\end{proposition}
+\begin{proofnote}{Tsi-quaternionImage}{complete}
+Use the mixed calculation with $E_0=\mathbb C^{2r}$ and
+row spaces of dimensions $2p,2q$. Indeed the noncompact
+symbols of $Sp(p,q)$ are all the mixed contractions of the
+two creation blocks by \ref{Tpf-projection}. The compact
+source $Sp(p)\times Sp(q)$ forces both shapes to have paired
+rows. The vacuum shift on $U(2r)$ is $p-q$ in each coordinate.
+These facts give the asserted upper bound, including
+multiplicity one. The quaternionic Levi acts on the evaluation
+line by the positive Jacobian factor, as in Yamana's (6.1).
+
+Evaluation is nonzero on the vacuum, so the flat label
+$(u,\ldots,u)$ occurs. Raise the desired positive entries in
+order starting at the first. For $j\le p$ the raising
+coefficient starts at $2p-2(j-1)>0$ and only increases.
+Lower the desired negative entries starting at the last.
+For $j\ge r-q+1$ the lowering coefficient starts at
+$2q-2(r-j)>0$ and increases during lowering. These steps
+stay dominant and use disjoint sets of entries. Since the
+compact types have multiplicity one, a nonzero transition
+puts the entire neighbor in the submodule. Thus every
+allowed type occurs. Apply \ref{Tsi-compactTest}.
+\end{proofnote}
+
+\section{Positive forms and the direction of the exact sequences}\label{sec:Tsi-sequences}
+
+\begin{lemma}[Positivity in the smaller dimensions]\label{Tsi-small}
+\uses{Tsi-symplecticImage,Tsi-compactImages,Tsi-unitaryImage,Tsi-complexImages,Tsi-quaternionImage,S-kakHaar,Tpf-positive,L-unitary}
+In the archimedean models just computed suppose $n\le r$,
+and require $n<r$ if $H$ is symplectic over $\mathbb R$ or
+$\mathbb C$. Then $Q_\sigma=\Theta_H(\mathbf1)$ is irreducible
+and unitarizable. The same conclusion holds whenever $s_n=0$
+and the inducing character is unitary.
+\record{Tsi-small}{Orbital averaging argument using S-kakHaar and the full image calculations above. Compare BMSZ, Lemma 7.9, and Lee--Zhu III, Theorem 1}{howeSiegel.small}
+\evidence{derived}
+\audit{This proof uses the oscillator matrix coefficient on the trivial source. No absolute convergence for a further tensor input is inferred.}
+\end{lemma}
+\begin{proofnote}{Tsi-small}{complete}
+At exponent zero restrict the positive compact norm of
+normalized induction to the image and apply \ref{Tpf-positive}.
+Otherwise use the model on $V^r$ with the geometric $H$ action
+and integrate over its linear isometry group. We claim that
+\[
+ B(f,g)=\int_H\!\int_{V^r} f(h^{-1}y)\overline{g(y)}\,dy\,dh
+\]
+converges absolutely and continuously. For a compact $H$ this
+is immediate. Put $b=\dim_{\mathbb R}D$ and let $t_i\ge0$
+be the decreasing logarithms of the expanding Cartan entries,
+one per hyperbolic pair. The full orthogonal group permits the
+nonnegative last coordinate, or one can split the chamber by
+its sign. Each hyperbolic pair contributes $br$ real coordinates
+expanded by $e^{t_i}$ in $h^{-1}y$. Bound $f$ by rapid decay
+in those coordinates and $g$ in the complementary coordinates.
+Integration gives a bound by continuous Schwartz seminorms
+times $e^{-br\sum_i t_i}$, uniformly in both compact factors.
+
+The exponential upper bound on Haar density is
+$\exp(\sum_i c_i t_i)$ with
+$c_i=b(n-2i)+2e_H$, where $e_H$ is the real dimension of
+the allowed diagonal entries of the Siegel radical for $H$.
+Indeed with $a$ hyperbolic pairs the roots $t_i\pm t_j$
+have multiplicity $b$, the roots $t_i$ multiplicity $b(n-2a)$,
+and $2t_i$ multiplicity $e_H$, by the matrix blocks of the
+infinitesimal isometry equation. Sum the positive roots with
+these multiplicities and apply \ref{S-kakHaar}. Here
+$e_H=0,b,1,3,1$ respectively for orthogonal, symplectic,
+unitary, quaternionic Hermitian and quaternionic skew-Hermitian
+$H$. Thus $br>c_1$ in the indicated range. A finite cover
+only changes the measure constant.
+
+The tuples spanning $V$ form a conull open set since $r\ge n$.
+The $H$ action there is free and proper. In a chart with
+$n$ chosen independent columns it is left translation on
+the frame matrix and trivial on the coordinates of the other
+columns in that frame. Local sections for the quotient of
+the frame group by the closed subgroup $H$ and invariance
+of Lebesgue measure therefore give a disintegration
+$dy=dh\,d\dot y$, with $d\dot y$ positive on the orbit space.
+Unimodularity and absolute convergence give
+\[
+ B(f,g)=\int_{H\backslash (V^r)_{\rm span}}
+             \left(\int_H f(hy)\,dh\right)
+             \overline{\left(\int_H g(hy)\,dh\right)}\,d\dot y .
+\]
+In particular $B$ is positive semidefinite. Its radical
+contains the closed span of the $H$ differences. Conversely
+if $f$ is in the radical, its orbital averages vanish almost
+everywhere, so $\int f=0$. The radical is stable under the
+output group by unitarity and commutation. Thus every translate
+of $f$ has integral zero. The element interchanging $X$ and
+$Y$ acts by a Fourier transform up to scalar, so every
+translate has value zero at the origin. The full image
+calculation now identifies the radical with the closed span
+of the differences. The induced form is positive definite on
+the nonzero full quotient. Apply \ref{Tpf-positive}.
+\end{proofnote}
+
+\begin{lemma}[Identifying a quotient by annihilators]\label{Tsi-dualQuotient}
+\uses{Tsi-compactTest,Tpf-wallach,H-contragredient}
+Suppose the compact picture of $I_X(\kappa,s)$ is multiplicity
+free, $\kappa$ unitary and $s$ real. Let $A$ be a finite sum of
+closed submodules and $B_0$ a closed unitarizable submodule of
+$I_X(\kappa,-s)$. If their compact labels are complementary,
+there is an exact sequence
+\[
+         0\longrightarrow A\longrightarrow I_X(\kappa,s)
+                    \longrightarrow B_0\longrightarrow0 .
+\]
+\record{Tsi-dualQuotient}{Dual compact pairing in Tsi-compactTest and the exact globalization of Tpf-wallach}{howeSiegel.dualQuotient}
+\evidence{derived}
+\audit{Equality of compact labels alone would not identify an extension or the output action on the quotient.}
+\end{lemma}
+\begin{proofnote}{Tsi-dualQuotient}{complete}
+A finite sum is the closed image of the addition morphism.
+Use the Hermitian compact pairing with the opposite parameter.
+Its restriction against $B_0$ gives on compact-finite vectors
+a map to the restricted Hermitian dual of $B_0$. Compact
+orthogonality and multiplicity one make the kernel precisely
+$A_K$ and give surjectivity on every type. The positive
+invariant form identifies this dual with $(B_0)_K$. Exact
+globalization gives the smooth sequence.
+\end{proofnote}
+
+\begin{theorem}[The orthogonal sequence over the reals and complexes]\label{Tsi-realSequence}
+\uses{Tsi-compactImages,Tsi-complexImages,Tsi-harmonicTypes,Tsi-small,Tsi-dualQuotient}
+Let $G(U)=O(r,r)$ over $\mathbb R$ or $O(2r,\mathbb C)$
+over $\mathbb C$, and let $l,b$ be even integers with
+$l+b=2r-2$ and $l\ge b$. Write $Q_j$ for the untwisted
+image for symplectic input of dimension $j$, with $Q_j=0$
+for $j<0$. Then
+\[
+ 0\longrightarrow Q_l\longrightarrow I_X(1,s_l)
+      \longrightarrow Q_b\otimes\det\longrightarrow0 .
+\]
+The entire sequence can be twisted by any common character of
+$G(U)$. In enhanced notation the last term is the image for
+the opposite tower, since the anti-split difference is the
+determinant. At $l=b$ the sequence splits.
+\record{Tsi-realSequence}{Sun--Zhu, p.975, section 7.2, Case 1. Compare arXiv 1204.2969v1, Lemma 5.4. Proof by complementary compact labels}{howeSiegel.realSequence}
+\evidence{derived}
+\audit{The input dimensions are symplectic dimensions, hence even. The determinant on a split orthogonal group restricts trivially to the Siegel parabolic.}
+\end{theorem}
+\begin{proofnote}{Tsi-realSequence}{complete}
+Over $\mathbb R$ the determinant twists both compact factors
+by the determinant of $O(r)$. A label of height $c_1$ is in
+the first image precisely when $c_1\le l/2$. In the twisted
+smaller image its height satisfies $r-c_1\le b/2$. These
+conditions are complementary since $l/2+b/2=r-1$. Over
+$\mathbb C$ the labels have even column lengths. The analogous
+tests are $c_1\le l$ and $2r-c_1\le b$, complementary among
+even integers. The column replacement leaves the other
+conditions unchanged. For $b<0$ all labels are already in
+the larger image.
+
+The opposite series contains the determinant twist because
+a Siegel Levi element has total determinant one. For $b\ge0$
+the smaller term is unitarizable by \ref{Tsi-small} since
+$b\le r-1$. Apply \ref{Tsi-dualQuotient}. At equality both
+terms are submodules of the same series with disjoint exhaustive
+compact labels, giving the splitting.
+\end{proofnote}
+
+\begin{corollary}[The two parity families]\label{Tsi-paritySequence}
+\uses{Tsi-compactImages,Tsi-complexImages}
+If $U$ is split complex symplectic or real quaternionic
+Hermitian of dimension $2r$, then $Q_\sigma=I_\sigma$ for
+every enhanced class of dimension $n\ge r$.
+\record{Tsi-paritySequence}{Sun--Zhu, p.976, Proposition 7.2. Lee--Zhu III, Theorem 1, Case I. Yamana, Corollary 10.5(2)}{howeSiegel.paritySequence}
+\evidence{derived}
+\audit{In a doubling application $r$ is the entire dimension of the original space. The bound pertains to the indicated parity in each tower.}
+\end{corollary}
+\begin{proofnote}{Tsi-paritySequence}{complete}
+Each compact label is a symplectic partition with at most $r$
+rows. Both image tests require only that there be at most $n$
+rows in addition to the compact conditions for the induced
+series. For $n\ge r$ the tests are therefore vacuous.
+\end{proofnote}
+
+\begin{proposition}[The real and complex orthogonal wall]\label{Tsi-wall}
+\uses{Tsi-realSequence,Tsi-small,Tsi-compactImages,Tsi-complexImages,Tpf-smooth}
+Let $a\ge1$ and take the source $Sp(2a,F)$ for
+$F=\mathbb R,\mathbb C$ with output $O(2a,2a)$ or
+$O(4a,\mathbb C)$ respectively. Use the trivial line in the
+linear symplectic action, equivalently the corresponding
+genuine line after transport to the pullback. Put $r=2a$.
+Inside $I_X(1,1/2)$ let $Q=Q_{2a}$ and let $Q'$ be its
+determinant translate, obtained by multiplying functions by
+$\det(g)$. Then
+\[
+ 0\longrightarrow Q\cap Q'\longrightarrow Q
+         \longrightarrow Q_{2a-2}\longrightarrow0
+\]
+is nonsplit, the first term is nonzero and the last is the
+simple head. Thus the full lift is reducible. Its kernel
+has precisely the compact labels of first column length $a$
+on the real compact factor, respectively $2a$ on the complex
+group's maximal compact.
+\record{Tsi-wall}{Intersection of two copies of Tsi-realSequence. Loke--Ma, Theorem A, with Ma's published erratum of March 5, 2023 on the exception on p.180}{howeSiegel.wall}
+\evidence{derived}
+\audit{The complex case includes $Sp(2,\mathbb C)\to O(4,\mathbb C)$. A statement identifying the full unitary lift with its simple head at this wall would contradict the displayed intersection.}
+\end{proposition}
+\begin{proofnote}{Tsi-wall}{complete}
+Twist \ref{Tsi-realSequence} by $\det$ and use
+$\det|_{P(X)}=1$. This gives a surjection of the same series
+onto $Q_{2a-2}$ with kernel $Q'$. By the two height tests
+$Q+Q'$ exhausts the series, while their intersection has
+exactly the stated boundary height. It contains the real
+label $\bigwedge^a\mathbb C^{2a}$ paired with its dual, or
+the complex-case label $\bigwedge^{2a}\mathbb C^{4a}$.
+The compact trivial type is in $Q$ and absent from $Q'$.
+Restriction gives the sequence with both end terms nonzero.
+The last term is simple by \ref{Tsi-small}. The full lift
+has a unique maximal proper closed subrepresentation by
+\ref{Tpf-smooth}, which identifies its head and rules out a
+splitting.
+\end{proofnote}
+
+\begin{theorem}[The sum in one Kudla coset]\label{Tsi-cosetSequence}
+\uses{Tsi-symplecticImage,Tsi-unitaryImage,Tsi-quaternionImage,Tsi-small,Tsi-dualQuotient}
+Assume $U$ split of dimension $2r$ at infinity. Group enhancements
+of equal dimension by their common inducing character $\kappa$.
+Write $I_N(\kappa)=I_X(\kappa,s_N)$.
+
+For $Mp(2r,\mathbb R)$ or $U(r,r)$ take respectively $h=2$
+or $h=1$ and put $C=r+h-1$. Fix a possibly formal signature
+$(p,q)$ of dimension $n=p+q\le C$. Use its $\kappa$ as in
+\ref{Tsi-symplecticImage} or \ref{Tsi-unitaryImage}. For
+$N=2C-n$ set
+\[
+ P_j=C-q+hj,\qquad Q_j=C-p-hj \qquad(j\in\mathbb Z).
+\]
+In this formula only, $Q_j$ is a signature coordinate. Write
+$R_j$ for the large image of signature $(P_j,Q_j)$, and take
+any image with a negative coordinate to be zero. Then
+\[
+ I_N(\kappa)=\sum_{j\in\mathbb Z}R_j,\qquad
+ 0\longrightarrow\sum_{j\ne0}R_j
+ \longrightarrow I_N(\kappa)
+ \longrightarrow Q_{p,q}\longrightarrow0 .
+\]
+The omitted index is the same tower as the smaller signature.
+In Sun--Zhu's notation the other indices have nonzero tower
+difference in $\mathcal K_U$, the image of the kernel of
+the universal Kudla homomorphism. At $N=n=C$ the sum of all
+images is direct.
+
+For $O^*(4r)$ take integers $N+b=2r-1$ and $N\ge b$.
+There is an exact sequence
+\[
+ 0\longrightarrow\sum_{P+Q=N}Q_{P,Q}
+ \longrightarrow I_N(1)
+ \longrightarrow\bigoplus_{p+q=b} Q_{p,q}\longrightarrow0 ,
+\]
+where sums may be taken over nonnegative coordinates. The left
+sum is direct for $N=r$. The sum on the right is zero for $b<0$.
+\record{Tsi-cosetSequence}{Sun--Zhu, pp.976--977, (82)--(83), Propositions 7.4--7.5. Direct proof with compact labels and duality}{howeSiegel.cosetSequence}
+\evidence{derived}
+\audit{There are finitely many actual signatures at a fixed dimension. General sums inside the larger series can have intersections. The quaternionic right side is a sum of all smaller signatures.}
+\end{theorem}
+\begin{proofnote}{Tsi-cosetSequence}{complete}
+First consider the first two families. The common character
+leaves the difference of the two signature coordinates fixed
+modulo four in the symplectic case. For unitary output fix
+the angular exponent and let every signature of the indicated
+dimension occur. Thus the common-character list is exactly
+the list indexed by $j$, also by Sun--Zhu (82). The index zero
+adds $C-n$ hyperbolic planes to the smaller signature.
+
+Put $u=p-n/2$ and use $\mu$ for the compact coordinates
+in the two image tests. The lattice is $u+h\mathbb Z$ in
+each coordinate. Set $\mu_i=+\infty$ for $i\le0$ and
+$\mu_i=-\infty$ for $i>r$. For an actual smaller signature
+its test and the large test are
+\[
+\begin{array}{rcl}
+ \mu_{p+1}&\le u\le&\mu_{r-q},\\
+ \mu_{P_j+1}&\le u+hj\le&\mu_{p+1+h(j-1)} .
+\end{array}
+\]
+For $j>0$ the second test forces $\mu_{p+1}>u$. Conversely
+if $\mu_{p+1}>u$, choose the largest $j\ge1$ satisfying its
+right inequality. This exists by integrality and the conventions
+at the ends. Failure for $j+1$ gives
+$\mu_{p+1+hj}\le u+hj$. Since $P_j\ge p+hj$, the left
+inequality follows. The right inequality ensures $Q_j\ge0$.
+Reversing and negating $\mu$ and exchanging the coordinates
+proves the analogous equivalence for $j<0$. Hence the sum
+excluding $j=0$ has exactly the complementary labels.
+
+To prove generation for every $N\ge C$, choose the least
+admissible first coordinate $P$ in $[0,N]$ in its residue
+class for which $\mu_{P+1}\le P-N/2$. Such a coordinate
+exists since the largest one is at least $r$. If $P-h\ge0$
+failure at $P-h$ gives $\mu_{P-h+1}\ge P-N/2$. The required
+lower bound holds at $P-(N-r)\le P-h+1$. If $P<h$ that
+lower index is nonpositive and the bound is automatic.
+When $p<0$, any actual $R_0$ is already contained in $R_1$,
+whose lower test is vacuous and upper test weaker. The case
+$q<0$ is symmetric. This proves the assertion also for
+formal smaller signatures. For $n=C$ the complementary
+description applies with each actual image in turn, giving
+directness. The actual smaller images are unitarizable by
+\ref{Tsi-small}. Apply \ref{Tsi-dualQuotient}.
+
+For quaternionic skew-Hermitian output write $t=N-r\ge0$,
+so $b=r-1-t$. The large test from
+\ref{Tsi-quaternionImage} at first coordinate $P$ is
+\[
+         \lambda_{P+1}\le 2P-N\le\lambda_{P-t}.
+\]
+Use the same end conventions as before. Take the least
+$0\le P\le N$ satisfying the left inequality, which exists
+since $N\ge r$. If the right inequality fails it fails for
+all larger $P$. In this case $P\ge t+1$, and minimality
+gives $\lambda_P\ge2P-N-1$. Thus failure is equivalent to
+\[
+           \lambda_{P-t}=\cdots=\lambda_P=2P-N-1 .
+\]
+In particular $P\le r$. Put $p=P-t-1$. Then $0\le p\le b$
+and the block is precisely the smaller test
+$\lambda_{p+1}\le 2p-b\le\lambda_{r-(b-p)}$. Conversely
+that test implies the block, failure of the upper test for
+every smaller $P$ and failure of the lower test from this
+$P$ onwards. The smaller lists are disjoint by uniqueness
+of the least $P$. They are empty for $b<0$. For $N=r$,
+two different large coordinates $P<P'$ would require
+$\lambda_{P+1}\le2P-N<2P'-N\le\lambda_{P'}$, which is
+impossible. Unitarity of the smaller images and
+\ref{Tsi-dualQuotient} finish the proof.
+\end{proofnote}
+
+\begin{example}[A full lift larger than its head]\label{Tsi-SpFour}
+\uses{Tsi-cosetSequence,Tsi-symplecticImage,Tsi-small,Tpf-smooth}
+For $Sp(4,\mathbb R)$ one has
+\[
+ 0\longrightarrow Q_{4,0}\oplus Q_{0,4}
+ \longrightarrow Q_{2,2}= I^0(1/2)
+ \longrightarrow Q_{1,1}\longrightarrow0 .
+\]
+Consequently $\theta_{O(2,2)}(\mathbf1)=Q_{1,1}$, whereas
+$\Theta_{O(2,2)}(\mathbf1)$ is the entire indicated series.
+\record{Tsi-SpFour}{Substitution into Tsi-symplecticImage and Tsi-cosetSequence}{howeSiegel.spFour}
+\evidence{derived}
+\audit{At dimension four only the three signatures of even first coordinate have this inducing character.}
+\end{example}
+\begin{proofnote}{Tsi-SpFour}{complete}
+Here $r=2$, $C=3$ and the smaller signature is $(1,1)$.
+Both inequalities for $(2,2)$ are vacuous. The two extreme
+signatures require respectively $\mu_2\ge2$ and $\mu_1\le-2$
+and thus have disjoint nonempty lists. The remaining labels
+satisfy $\mu_1\ge0\ge\mu_2$. Their quotient is $Q_{1,1}$,
+simple by \ref{Tsi-small}. Uniqueness of the head identifies
+the small lift.
+\end{proofnote}
+
+\begin{theorem}[Lengths on the two split orthogonal groups]\label{Tsi-orthogonalSeries}
+\uses{Tsi-wall,Tsi-realSequence,Tsi-compactImages,Tsi-complexImages,Tsi-small}
+For $H=Sp(2a,F)$ let the output be $O(r,r)$ for $F=\mathbb R$,
+or $O(2r,\mathbb C)$ for $F=\mathbb C$ with $r$ even. Take
+$r\ge2$. For $Q_{2a}$ the composition length is
+\[
+ \begin{cases}
+  1 & 2a\le r-1,\\
+  \lfloor r/2\rfloor-(r-a)+2 & r\le2a,\quad a<r,\\
+  \lfloor r/2\rfloor+1 & a\ge r .
+ \end{cases}
+\]
+In the middle interval the simple head is $Q_{2(r-1-a)}$.
+In particular the intersection in \ref{Tsi-wall} is simple.
+\record{Tsi-orthogonalSeries}{Soo Teck Lee, Appendix A to Loke, Theorem A.2.2, author version p.27. Lee--Zhu III, Theorem 1 and Theorem 1.3.2, author version pp.4, 10--11}{howeSiegel.orthogonalSeries}
+\evidence{source}
+\audit{Only the length assertion uses the indicated module diagrams. The complex case of dimension congruent to two modulo four is outside these diagrams.}
+\end{theorem}
+\begin{proofnote}{Tsi-orthogonalSeries}{reference}
+The first range follows from \ref{Tsi-small}. In the middle
+interval twist \ref{Tsi-realSequence} by the determinant.
+The original and twisted images span induction by the height
+tests, so the original image surjects onto the stated smaller
+simple image exactly as in \ref{Tsi-wall}. For real output put
+$n=r$, $p=a$ in Lee's Theorem A.2.2. Part (ii) has one
+spherical quotient followed by the indices $r-a$ through
+$\lfloor r/2\rfloor$. Part (iii) has all indices from zero
+through $\lfloor r/2\rfloor$.
+
+For complex output put $n=r/2$ in Lee--Zhu III. Their ordinary
+absolute-value exponent is $2a-(r-1)$, twice ours. In the
+middle interval their lower index in Theorem 1.3.2 is
+$r-1-a$. There are two quotients at that index and one
+factor at each subsequent index through $r/2$. Theorem 1,
+Case III(c), removes the nonspherical quotient. Above this
+interval the image is the whole series, with indices zero
+through $r/2$. Counting gives the displayed lengths. At
+$r=2a$ the length is two, so the nonzero kernel in
+\ref{Tsi-wall} has length one.
+\end{proofnote}
+
+\section{Critical series in double theta lifting}\label{sec:Tsi-critical}
+
+\begin{theorem}[The four branches of the Rallis calculation]\label{Tsi-criticalRallis}
+\uses{Tsi-realSequence,Tsi-paritySequence,Tsi-cosetSequence,Tsi-small,Tsi-transitions}
+Use BMSZ's signature size $k\ge2$, odd for $B$ and even
+otherwise. The symbol in this list names the \emph{input}
+family. The labels $Q$ are full lifts of the trivial input
+in the corresponding splittings. The series are on the
+split output. All individual $Q$ terms in this list are
+irreducible and unitarizable.
+\begin{enumerate}
+\item For $B,D$ take $r=k-1$ and use the genuine, respectively
+linear, symplectic output. Then
+\[
+ \bigoplus_{\substack{0\le\alpha<4\\ \alpha\equiv k\bmod 2}}
+ I^\alpha(0)
+ \simeq \bigoplus_{p+q=k} Q_{p,q}.
+\]
+A given $\alpha$ receives just $p-q\equiv\alpha\bmod4$.
+\item For $C,\widetilde C$ let $r=k+1$. With linear
+symplectic input of dimension $k$ and split orthogonal
+output,
+\[
+                 I_X(1,0)=Q_k\oplus(Q_k\otimes\det).
+\]
+\item For $D^*$ let $r=k/2$. With input $O^*(k)$ and
+output $Sp(r,r)$,
+\[
+                       I_X(1,-1/4)=Q_r .
+\]
+\item For $C^*$ let $r=k/2$. With inputs $Sp(p,q)$ and
+output $O^*(4r)$ there is a nonsplit sequence
+\[
+ 0\longrightarrow\bigoplus_{p+q=r}Q_{p,q}
+ \longrightarrow I_X(1,1/4)
+ \longrightarrow\bigoplus_{p+q=r-1}Q_{p,q}
+ \longrightarrow0 .
+\]
+The source families on the two ends have signature sizes
+$k$ and $k-2$ in BMSZ notation.
+\end{enumerate}
+\record{Tsi-criticalRallis}{Barbasch--Ma--Sun--Zhu, Special unipotent representations of real classical groups, JAMS printing, pp.44--45, (7.19)--(7.21), Lemma 7.9(a)--(e). Nonsplitting from Yamana, p.116}{howeSiegel.criticalRallis}
+\evidence{derived}
+\audit{These are Rallis images before the further tensor input in BMSZ Theorem 7.12. In quaternionic coordinates the number of columns of the Schrödinger array is $r=k/2$.}
+\end{theorem}
+\begin{proofnote}{Tsi-criticalRallis}{complete}
+For $B,D$, $k=r+1$ is the common middle dimension of
+\ref{Tsi-cosetSequence}. The two angular characters are the
+two genuine fourth-root choices for odd $k$ and the two
+characters of square one for even $k$. For $C,\widetilde C$
+the middle dimension in \ref{Tsi-realSequence} is $r-1=k$.
+For $D^*$ the dimension $r$ reaches the bound in
+\ref{Tsi-paritySequence}. For $C^*$ substitute $N=r$ and
+$b=r-1$ in the quaternionic part of \ref{Tsi-cosetSequence}.
+Each individual image is covered by \ref{Tsi-small}.
+
+For a quaternionic Levi matrix $a$ the positive determinant
+on the complex realization of $X$ is $\operatorname{Nrd}(a)$.
+The determinant on the opposite space $Y$ is its inverse.
+Thus the characters in BMSZ (7.21) with squares the respective
+determinants on $X,Y$ are $j_X^{1/4},j_X^{-1/4}$ because
+$j_X=\operatorname{Nrd}(a)^2$. This recovers both signs.
+For nonsplitting take the compact label
+$\lambda=(r,\ldots,r,r-1)$, with just the last entry $r-1$.
+It belongs to the short image of signature $(r-1,0)$.
+Raising the last entry puts it in the large image of signature
+$(r,0)$, with coefficient test
+$r+(r-1)-2(r-1)=1$ in \ref{Tsi-transitions}. A complement
+would have to contain the first type and exclude the second
+by multiplicity one, contradicting this transition.
+\end{proofnote}
+
+\begin{example}[Two different moduli in the group $O^*(8)$]\label{Tsi-quarterExample}
+\uses{Tsi-criticalRallis,Tsi-modulus}
+Take $r=2$ and $a=\operatorname{diag}(e^t,e^u)$ in the
+quaternionic Levi of $O^*(8)$. Then
+\[
+ j_X=e^{4(t+u)},\qquad \delta_P=e^{6(t+u)},\qquad
+ \delta_{\rm min}=e^{10t+2u}.
+\]
+The critical sequence has three terms in the left sum of
+signatures and two in the right sum.
+\record{Tsi-quarterExample}{Direct root calculation. Compare unipotentrepn 6081241e, quaternion\_doubling, the triangular modular character, and BMSZ (7.21)}{howeSiegel.quarterExample}
+\evidence{derived}
+\audit{The minimal parabolic also contains the upper triangular shear of the Siegel Levi. Its modulus cannot replace $\delta_P$ in the evaluation map.}
+\end{example}
+\begin{proofnote}{Tsi-quarterExample}{complete}
+The Siegel radical is a quaternionic Hermitian two-by-two
+matrix. Its real diagonal entries have weights $2t,2u$ and
+its free quaternion has weight $t+u$ four times. For the
+minimal parabolic add four copies of $t-u$. This gives both
+moduli. On $X$ each scalar has real multiplicity four, so
+$\delta_P^{1/2}j_X^{1/4}=e^{4(t+u)}=j_X^{2/2}$.
+The signatures are $(2,0),(1,1),(0,2)$ and $(1,0),(0,1)$.
+\end{proofnote}
+
+\begin{proposition}[What survives on passing to an integral quotient]\label{Tsi-residualCokernel}
+\uses{Tsi-criticalRallis,Tmod-coinvariants,Tpf-wallach}
+Let $0\to V_1\to V_2\to V_3\to0$ be the last sequence of
+\ref{Tsi-criticalRallis}, restricted to commuting actions of
+groups $L$ and $M$. Let $E_1$ be a nuclear Fréchet $L$-module
+and write $F_i=E_1\widehat\otimes V_i$. Assume the tensored
+sequence $0\to F_1\xrightarrow{u}F_2\xrightarrow{v}F_3\to0$
+is strict exact. For $i=1,2$ let $\mathcal T_i\subset(F_i')^L$
+be $M$-stable test families defining Fréchet quotients
+$A_i=F_i/\mathcal T_i^\perp$. Suppose that
+\[
+        (u^*\mathcal T_2)^\perp=\mathcal T_1^\perp .
+\]
+Then $d:A_1\to A_2$ induced by $u$ is injective, and for
+$S_1=\overline{d(A_1)}$ there is an open equivariant surjection
+\[
+             (F_3)_{L,\mathrm{Haus}}\twoheadrightarrow A_2/S_1 .
+\]
+If $A_1,A_2$ are Casselman--Wallach for the output group $M$,
+the first arrow is a closed embedding and $S_1=d(A_1)$.
+\record{Tsi-residualCokernel}{BMSZ, Theorem 7.12(d), pp.46--47. Formal descent isolated from unipotentrepn 6081241e, star\_functor, tests\_third, tests\_d and star\_exact\_closure}{howeSiegel.residualCokernel}
+\evidence{derived}
+\audit{The hypotheses about matching tests and the presentations of the integral lifts have to be verified in each application. The final arrow gives a quotient of a full lift. It need not be injective.}
+\end{proposition}
+\begin{proofnote}{Tsi-residualCokernel}{complete}
+The inverse image of $\mathcal T_2^\perp$ under $u$ is the
+annihilator of $u^*\mathcal T_2$. The assumed equality gives
+both descent and injectivity. The composite $F_2\to A_2\to
+A_2/S_1$ kills $u(F_1)$, hence factors continuously through
+$F_3$ by strict exactness. Every test is $L$-invariant, so
+the composite kills the $L$ differences. Surjectivity of $v$
+and separatedness of the target then give the stated map
+on Hausdorff coinvariants. It is open by the Fréchet open
+mapping theorem. Closedness under the additional finite-length
+hypothesis follows from \ref{Tpf-wallach}.
+
+In the application to $C^*$ the $V_3$ on the left of this
+surjection consists of the size $k-2$ Rallis images. After
+the full-lift presentation one obtains a quotient of the
+corresponding sum of iterated full lifts. The sum of size
+$k$ integral lifts occupies the first position only after
+the test comparison. Ordinary right exactness of coinvariants
+alone does not prove that comparison.
+\end{proofnote}

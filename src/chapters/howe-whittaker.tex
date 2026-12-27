@@ -1,0 +1,496 @@
+\chapter{Generalized Whittaker models of the full lift}
+
+The nilpotent orbit in a Whittaker model is an orbit over the local
+field. The model tests a representation by equivariant maps onto a
+Heisenberg representation. In the theta problem a target orbit first
+has to occur in the moment image. The kernel of a suitable map over
+that orbit then determines whether the source test is an ordinary
+generalized Whittaker model or has an additional theta lift in its
+coefficient.
+
+We use the quotient convention for $\pi$. Write GZ for Gomez--Zhu,
+\emph{Local theta lifting of generalized Whittaker models associated to
+nilpotent orbits}, GAFA 24 (2014), Z18 for Zhu, arXiv 1802.01774v2,
+and Z25 for Zhu's 2025 \emph{Lectures on local theta correspondence}.
+We distinguish the two meanings of descent in these references.
+We also track the subgroup used for induction when the kernel is
+nonzero.
+
+\section{The test attached to a nilpotent element}\label{sec:Twh-data}
+
+\begin{definition}[Local conventions and the two traces]\label{Twh-data}
+\uses{T-heisenberg,Tmod-actions,Tmod-quotients,Tmod-coinvariants}
+In this chapter let $F$ be a local field of characteristic zero and
+$\psi$ a nontrivial unitary additive character. Let $D$ be $F$, a
+quadratic field extension or a quaternion division algebra, with
+the identity, Galois or quaternion involution respectively. Let
+$V,V'$ be right $D$-spaces with nondegenerate Hermitian forms $B,B'$
+of signs $\epsilon,-\epsilon$. Take the full isometry groups
+$G,G'$ and use tildes for the pullbacks from the metaplectic group.
+Here $G$ is the source. Set
+\[
+ W=\operatorname{Hom}_D(V,V'),\qquad
+ B'(Tv,w)=B(v,T^*w),\qquad
+ \Omega(T,S)=\operatorname{Tr}_F(T^*S).
+\]
+The trace is on the underlying $F$-vector space. The group action is
+$(g,g')T=g'Tg^{-1}$. Put
+\[
+ \phi(T)=T^*T,\qquad \phi'(T)=TT^*,\qquad
+ \kappa(A,B_1)=\tfrac12\operatorname{Tr}_F(A^*B_1)
+     =-\tfrac12\operatorname{Tr}_F(AB_1)
+       \quad(A,B_1\in\mathfrak g)
+\]
+and likewise for $\kappa'$ on $\mathfrak g'$. Use the Heisenberg
+law with cocycle $\Omega/2$. Write $(\omega,\mathcal Y)$ for the
+smooth oscillator and $\Theta(\pi)$ for the full multiplicity space
+in its maximal $\pi$-isotypic quotient. All references to genuine
+labels use the pullbacks, including any chosen genuine character
+on a split cover.
+
+In the Archimedean case use continuous maps, smooth moderate-growth
+Fréchet spaces, completed projective tensors, and quotients by
+closed spans. Reductive input labels and their full lifts are
+Casselman--Wallach representations. In the nonarchimedean case
+use smooth complex modules, algebraic tensors and algebraic
+coinvariants. The symbol $\vee$ denotes the smooth contragredient.
+\record{Twh-data}{GZ, pp.804,820--821,829, (2.1), (5.1) and section 6.2. Z18, pp.4--5. Z25, sections 3.2--3.3}{howeWhittaker.data}
+\evidence{source}
+\audit{This resets the direction of the linear map relative to the chapter on regular descent. It also fixes the additive character, both trace factors and the sign of the adjoint. The present transfer argument concerns type I pairs.}
+\end{definition}
+
+\begin{lemma}[The Heisenberg quotient of the negative grading]\label{Twh-heisenberg}
+\uses{Twh-data,T-heisenberg}
+Choose a rational $\mathfrak{sl}_2$-triple $\gamma=(X,H,Y)$ with
+$[H,X]=2X$, $[H,Y]=-2Y$, $[X,Y]=H$. Allow the zero triple.
+Write $\mathfrak g_j$ for weight $j$ of $\operatorname{ad}H$,
+\[
+ \mathfrak u=\bigoplus_{j\le-2}\mathfrak g_j,\quad
+ \mathfrak n=\mathfrak g_{-1}\oplus\mathfrak u,\quad
+ U=\exp\mathfrak u,\quad N=\exp\mathfrak n,\quad
+ \chi_\gamma(\exp Z)=\psi(\kappa(X,Z))\quad(Z\in\mathfrak u).
+\]
+Then $\chi_\gamma$ is a character. If $\mathfrak g_{-1}\ne0$,
+the form and map
+\[
+ \Omega_\gamma(R,S)=\kappa(X,[R,S]),\qquad
+ \exp(R+Z)\longmapsto (R,\kappa(X,Z))
+\]
+give a symplectic space and a surjection of $N$ onto its Heisenberg
+group. The group $M=Z_G(X,H,Y)=Z_G(X,H)$ acts by symplectic
+automorphisms, possibly with a kernel.
+\record{Twh-heisenberg}{GZ, pp.797,809--810, (1.1)--(1.2) and section 3.3. Z18, p.6, (1)--(2). Z25, p.16}{howeWhittaker.heisenberg}
+\evidence{derived}
+\audit{For $X=0$ we take $U=N=1$ and $M=G$. A triple stabilizer can act trivially on the entire Heisenberg space.}
+\end{lemma}
+\begin{proofnote}{Twh-heisenberg}{complete}
+Invariance and nondegeneracy of $\kappa$ pair opposite weights
+perfectly. The form is the restriction of the trace pairing up
+to a scalar. Nondegeneracy follows by splitting the endomorphism
+algebra into the two eigenspaces of adjunction, orthogonal for
+trace. In the adjoint $\mathfrak{sl}_2$-module, $[X,\cdot]$
+maps weight $-1$ isomorphically to weight $1$. Thus the alternating
+form is nondegenerate. Only weight $-2$ is seen by $\kappa(X,\cdot)$.
+In the product of two exponentials the only new term of this
+weight is half the bracket of their weight $-1$ components.
+This gives the group law and the character assertion. A nonzero
+symplectic bracket supplies every scalar in the center.
+The lowering operator solving the triple relations for fixed
+$X,H$ is unique because $[X,\cdot]$ is injective on weight $-2$.
+This proves the equality of stabilizers and their action.
+\end{proofnote}
+
+\begin{definition}[Generalized and coefficient Whittaker spaces]\label{Twh-model}
+\uses{Twh-heisenberg,T-stone,T-oscillator}
+Pull back the smooth Schrödinger representation of central character
+$\psi$ to $N$, writing it as $S_\gamma$. Use the metaplectic
+pullback $M^\dagger$ along $M\to Sp(\mathfrak g_{-1})$ for its
+oscillator extension. When $\mathfrak g_{-1}=0$ take the character
+$\chi_\gamma$ on $N=U$ and the trivial $M$-action. Put
+$\check\gamma=(-X,H,-Y)$, so $S_{\check\gamma}$ is the smooth
+dual of $S_\gamma$ under the natural bilinear pairing.
+
+For a smooth representation $P$ of $\widetilde G$ define
+\[
+ \mathrm{Wh}_\gamma(P)=\operatorname{Hom}_N(P,S_\gamma).
+\]
+The stabilizer acts by $\lambda\mapsto S_\gamma(m_1)\lambda
+P(m_2)^{-1}$ on pairs of lifts of the same element of $M$ to
+$M^\dagger$ and $\widetilde G$. For a reductive subgroup $R\subset M$
+and a compatible coefficient $E$ put
+\[
+ \mathrm{Wh}_{\gamma,E}(P)=
+ \operatorname{Hom}_{R\ltimes N}(P,E\widehat\otimes S_\gamma).
+\]
+This means equivariance on a common pullback of $R$ with the same
+central characters on the two sides. The $N$-action on $E$ is
+trivial. We specify these pullbacks for the transfer below.
+For an orbit $\mathcal O$ use any representative triple and transport
+the actions along conjugation.
+\record{Twh-model}{GZ, pp.798,809--810, (1.3), section 3.3. Z18, pp.6--7, Definition 3.1. Z25, p.17, Definition 3.1.3}{howeWhittaker.model}
+\evidence{source}
+\audit{We take maps to the smooth Schrödinger space. The Hom space itself need not be admissible, finite-dimensional, or a smooth representation of its stabilizer. At zero it is the full continuous dual, or the full algebraic dual in the nonarchimedean case.}
+\end{definition}
+
+\begin{lemma}[Central character and the residual Heisenberg action]\label{Twh-central}
+\uses{Twh-model,Twh-heisenberg}
+For $P$ let $P_{U,\chi_\gamma}$ denote the quotient by the
+relations $P(u)v-\chi_\gamma(u)v$, taking the closed span when
+required. Then
+\[
+ \mathrm{Wh}_\gamma(P)=
+ \operatorname{Hom}_N(P_{U,\chi_\gamma},S_\gamma).
+\]
+If $R$ acts on a coefficient this identity holds with the
+additional equivariance. A surjection $P\to Q$ induces an
+injection $\mathrm{Wh}_\gamma(Q)\to\mathrm{Wh}_\gamma(P)$.
+\record{Twh-central}{The universal property of the quotient. Compare GZ, p.830, following (6.13)}{howeWhittaker.central}
+\evidence{derived}
+\audit{The quotient retains the action of $N$. Replacing its final Hom by the entire quotient would reverse variance and lose the oscillator factor.}
+\end{lemma}
+\begin{proofnote}{Twh-central}{complete}
+$N$ and the triple stabilizer preserve the character of $U$, so
+they preserve the relation space. An equivariant map kills those
+relations, and by continuity also their closure. It descends
+uniquely with all the specified actions. Precomposition by a
+surjection is injective.
+\end{proofnote}
+
+\section{Descent over the local field}\label{sec:Twh-descent}
+
+\begin{proposition}[A nondegenerate kernel and a canonical shortened space]\label{Twh-descent}
+\uses{Twh-data,Twh-heisenberg}
+Let $\gamma'=(X',H',Y')$ be a rational triple for $G'$.
+The following conditions are equivalent.
+\begin{enumerate}
+\item $X'$ is in the image of $\phi'$ over $F$.
+\item The space $Q=V'/\ker X'$ with form
+$B_Q(\bar v,\bar w)=B'(X'v,w)$ embeds isometrically in $V$.
+\item There is a rational triple $\gamma$ and a map $T:V\to V'$
+with nondegenerate kernel such that
+\[
+            T^*T=X,\qquad TT^*=X',\qquad
+            H'T-TH=T.
+\]
+\end{enumerate}
+The $G$-orbit of $\gamma$ is unique. With both triples fixed all
+such $T$ form a single orbit under their stabilizers. Denote the
+source orbit by $\nabla_{\mathrm{gen}}(\mathcal O')$.
+The descent is called pure here when $T$ is injective.
+\record{Twh-descent}{GZ, pp.821--825, Proposition 5.3 and Lemmas 5.6--5.7. Z18, pp.8--10, Lemma 3.4. Z25, pp.18--22, Propositions 3.2.4 and 3.2.14}{howeWhittaker.descent}
+\evidence{derived}
+\audit{Z18 calls the injective case descent. Z25 calls it pure descent. The form on $Q$ is over the local field and may prevent a descent allowed by complex dimensions.}
+\end{proposition}
+\begin{proofnote}{Twh-descent}{complete}
+The adjoint has $(T^*)^*=-T$ since the form signs are opposite.
+The radical of $B'(X'\cdot,\cdot)$ is $\ker X'$ and its symmetry
+is $\epsilon$. If $X'=SS^*$, then
+\[
+              B(S^*v,S^*w)=B'(X'v,w).
+\]
+The restriction of $S^*$ to $\operatorname{im}Y'$, a complement
+to $\ker X'$ by the string decomposition, gives the desired embedding.
+Conversely let $T^*$ be the quotient map followed by such an embedding.
+The same identity gives $TT^*=X'$. Then $V=T^*V'\oplus A$
+orthogonally with $A=\ker T$. On $T^*V'$ set
+\[
+        X T^*v=T^*X'v,\qquad H T^*v=T^*(H'+1)v,
+\]
+and on $A$ set $X=H=0$. These operators are skew for $B$.
+For $H$ this follows by moving $H'$ across $B'$ and using
+$[H',X']=2X'$. Each length $d+1$ string loses its highest vector
+and the remaining weights increase by one. The resulting string
+has the weights of the irreducible representation of length $d$.
+The raising operator is $X=T^*T$. On a string with vectors
+$v_j=X^j v_0$ for $0\le j<d$ use $Yv_j=j(d-j)v_{j-1}$,
+with zero at the bottom, and set $Y=0$ on $A$. The triple
+relations follow on each vector. The operator $-Y^*$ satisfies
+the same equations for $X,H$, so it equals $Y$ by uniqueness.
+Taking adjoints in the equation for $HT^*$ gives $H'T-TH=T$.
+
+Conversely for such a $T$ nondegeneracy gives
+$\ker T^*=\ker(TT^*)$. Its kernel $A$ on the source is $H$-stable
+and lies in $\ker X$, which has only nonnegative weights. Since
+$A$ is nondegenerate it is concentrated in weight zero and consists
+of trivial strings. The construction above is forced on both
+summands. Any two embeddings of $Q$ are conjugate by a full
+isometry of $V$ by Witt extension, and the isometry carries the
+resulting triples to each other. For fixed triples it centralizes
+$\gamma$, proving the orbit assertion.
+\end{proofnote}
+
+\begin{lemma}[Stable range and the orbit of an injective lift]\label{Twh-stable}
+\uses{Twh-descent,Twh-data}
+If $V'$ contains a totally isotropic plane of $D$-dimension
+$\dim_D V$, every $X\in\mathfrak g$ occurs as $T^*T$ for an
+injective $T$. For a nilpotent $X$ admitting any such $T$,
+the orbit of $X'=TT^*$ depends only on that of $X$. Its diagram
+is obtained by lengthening every row by one and adding
+$\dim_D V'-\dim_D V-\dim_D\ker X$ singleton rows.
+\record{Twh-stable}{GZ, pp.821--824, Lemma 5.1 and Proposition 5.3}{howeWhittaker.stable}
+\evidence{derived}
+\audit{Full rank here means injectivity from the chosen source. The hypothesis that the entire pair is in stable range is sufficient for every source orbit.}
+\end{lemma}
+\begin{proofnote}{Twh-stable}{complete}
+Complete the isotropic plane $E$ to a hyperbolic pair $E,F_0$.
+Choose an isomorphism $a:V\to E$. The restriction of $a^*$ to
+$F_0$ is invertible. Set $b=(a^*|_{F_0})^{-1}X/2$.
+Then $a+b$ is injective and its two cross products are both $X/2$,
+while both diagonal products vanish.
+
+For fixed $X$, two such embeddings of the space with form
+$B(v,Xw)$ differ by an isometry on their images. Witt extension
+applies also to these possibly degenerate subspaces of $V'$,
+so their products $TT^*$ are conjugate. For $j\ge1$ the identity
+$(X')^j=TX^{j-1}T^*$ has rank $\operatorname{rank}X^{j-1}$,
+since $T^*$ is surjective and $T$ injective. Successive rank
+differences give the stated rows. Conjugating $X$ changes no
+target orbit.
+\end{proofnote}
+
+\begin{lemma}[The two stabilizers and the remaining pair]\label{Twh-stabilizer}
+\uses{Twh-descent,Twh-heisenberg}
+Use $V_j,V'_j$ for weight spaces of $H,H'$. Write $P_d$ for
+the space of bottom vectors of the strings of length $d$, with
+form $B(X^{d-1}v,w)$, and similarly $P'_d$. Put
+\[
+ A=\ker T,\qquad A'=(V')^{\gamma'},\qquad L=G(A),\qquad
+ L'=G(A'),\qquad C=\prod_{d\ge2} G(P'_d),
+\]
+where $G(E)$ means the full isometry group of the indicated form.
+Then $P_d\simeq P'_{d+1}$ for $d>1$, $P_1\simeq P'_2\oplus A$,
+and $P'_1=A'$. In particular
+\[
+        M'=C\times L',\qquad M\supset C\times L.
+\]
+The second inclusion is a symmetric subgroup. The map
+$\alpha_T:M'\to M$ is the identity on the common factor and
+kills $L'$. It is characterized by acting trivially on $A$ and by
+$m'T=T\alpha_T(m')$. The stabilizer of $T$ inside $M\times M'$
+consists of $(\alpha_T(m')\ell,m')$ with $\ell\in L$.
+\record{Twh-stabilizer}{GZ, pp.824--825, (5.6)--(5.7). Z18, pp.10--11, Definition 3.6 and (7)--(9)}{howeWhittaker.stabilizer}
+\evidence{derived}
+\audit{The products describe linear isometry groups. The pullbacks of their oscillator actions are specified separately.}
+\end{lemma}
+\begin{proofnote}{Twh-stabilizer}{complete}
+A bottom space is the weight $1-d$ subspace killed by $Y$.
+Different isotypic summands are orthogonal, since a pairing
+would intertwine nonisomorphic simple strings. Inside one
+summand only opposite weights pair, and moving each $X$ across
+the form multiplies by $-1$. Thus the form on $P_d$ determines
+the entire pairing and is nondegenerate. An operator commuting
+with the triple is exactly a stringwise extension of its actions
+on the bottom spaces. This identifies the isometry centralizer.
+
+On the shortened strings the identification is induced by $T^*$.
+Indeed
+\[
+ B(X^{d-1}T^*v,T^*w)=B'((X')^d v,w).
+\]
+The only extra strings are the trivial ones on $A$. The subgroup
+preserving $P'_2\oplus A$ blockwise is fixed by conjugation by
+the isometry with signs $+1,-1$ on the two blocks. Finally
+$T:A^\perp\to\operatorname{im} X'$ is an isomorphism. The action
+transported from $m'$ there is the shortened action on the strings.
+Any two extensions to $V$ differ by an isometry on $A$.
+\end{proofnote}
+
+\begin{lemma}[Degree zero and the orthogonal complement]\label{Twh-degree}
+\uses{Twh-data,Twh-heisenberg,Twh-stabilizer}
+Put $W_i=\bigoplus_j\operatorname{Hom}_D(V_j,V'_{j+i})$.
+Then $W_i$ pairs perfectly with $W_{-i}$ and is orthogonal to the
+other degrees. Inside $W_0$ there is a symplectic orthogonal sum
+\[
+ W_0=
+ T\mathfrak g_{-1}\ \oplus\ \mathfrak g'_{-1}T\
+ \oplus\ \mathbb W,\qquad
+ \mathbb W=\operatorname{Hom}_D(A,A').
+\]
+The first two summands have forms $-\Omega_\gamma$ and
+$\Omega_{\gamma'}$ via $R\mapsto TR$ and $R'\mapsto -R'T$.
+The last summand has the original trace form. All identifications
+are equivariant for the stabilizer in \ref{Twh-stabilizer}, acting
+by conjugation on the first two domains and by the pair $(L,L')$
+on the last one.
+\record{Twh-degree}{GZ, pp.825--826, Lemma 5.8. Z18, pp.15--17, Lemma 3.13. Z25, pp.22--23, Proposition 3.3.4}{howeWhittaker.degree}
+\evidence{derived}
+\audit{The residual space is orthogonal to the two displayed images. A trace vanishing against every element of $W_0$ would be too strong. The minus in the second embedding fixes the translation convention below and preserves the form.}
+\end{lemma}
+\begin{proofnote}{Twh-degree}{complete}
+Invariance under the grading gives the degree assertion. By
+cyclicity, invariance of trace under adjunction and skewness,
+\[
+ \Omega(TR,TS)=-\operatorname{Tr}_F(RXS)
+       =-\kappa(X,[R,S]),\qquad
+ \Omega(R'T,S'T)=-\operatorname{Tr}_F(X'R'S')
+       =\kappa'(X',[R',S']).
+\]
+The cross term vanishes, since $T^*S'T$ is self-adjoint and
+$R$ is skew. For $D_0\in\mathbb W$ extended by zero on $A^\perp$,
+$T^*D_0=0$ and $D_0 T^*=0$. These two equalities give
+orthogonality to both images. All three forms are nondegenerate.
+
+Write $a_j=\dim_D V_j$, $b_j=\dim_D V'_j$, $a=\dim_D A$ and
+$b=\dim_D A'$. Both sequences are symmetric. Shortening gives
+$a_j=b_{j+1}$ for $j>0$, $a_0=b_1+a$, and $b=b_0-b_2$.
+A weight $-1$ skew map is freely determined on the arrows
+$j+1\to j$ for $j\ge0$. The opposite arrows are forced by
+adjunction. Hence division of all $F$-dimensions by $[D:F]$
+reduces the needed equality to
+\[
+ a_0b_0+2\sum_{j\ge1} a_j b_j
+      =\sum_{j\ge0}a_j a_{j+1}
+       +\sum_{j\ge0}b_j b_{j+1}+ab .
+\]
+Substituting the preceding relations proves it. Equivariance
+follows by moving the stabilizing pair across $T$.
+\end{proofnote}
+
+\section{The evaluation map and its characters}\label{sec:Twh-evaluation}
+
+\begin{lemma}[Evaluation in a mixed polarization]\label{Twh-evaluation}
+\uses{Twh-heisenberg,Twh-model,Twh-degree,Twh-stabilizer,T-oscillator}
+Write $W_+,W_-$ for the sums of positive and negative degrees
+and $\mathcal Y_0$ for the smooth oscillator of $W_0$. In the
+mixed model $\mathcal Y=\mathcal S(W_+;\mathcal Y_0)$ use
+\[
+ \mathcal Y_0=S_{\check\gamma}\widehat\otimes S_{\gamma'}
+                           \widehat\otimes\omega_{\mathbb W}
+\]
+as Heisenberg spaces, where $\omega_{\mathbb W}$ denotes the
+oscillator space for the remaining pair. Evaluation $E_T f=f(T)$
+satisfies
+\[
+ E_T(\omega(n,n')f)=
+ (S_{\check\gamma}(n)\otimes S_{\gamma'}(n')\otimes1)E_T f
+                       \quad(n\in N,\ n'\in N').
+\]
+In particular it has character $\chi_{\gamma'}$ on $U'$.
+\record{Twh-evaluation}{GZ, pp.829--835, (6.7), (6.9)--(6.11) and Proposition 6.5. Z18, pp.12--17. Direct calculation in the mixed model}{howeWhittaker.evaluation}
+\evidence{derived}
+\audit{Unipotent groups have their canonical lifts. The two signs in this calculation determine the contragredient appearing in the source test.}
+\end{lemma}
+\begin{proofnote}{Twh-evaluation}{complete}
+Use functions on the Heisenberg group with left covariance
+under $(W_-\oplus W_0)\times F$ by $\rho_0(w_0)\psi(t)$,
+where $\rho_0$ is the Heisenberg action on $\mathcal Y_0$.
+Restrict to $(x,0)$ for $x\in W_+$ and use right translation.
+Thus the action of a vector $w=w_++w_0+w_-$ is
+\[
+ (\rho(w)f)(x)=
+ \psi\bigl(\Omega(x,w_-)+\tfrac12\Omega(w_+,w_-)\bigr)
+                  \rho_0(w_0)f(x+w_+).
+\]
+The tensor decomposition follows by choosing polarizations on
+the three summands of \ref{Twh-degree} and taking their direct sum.
+The negative unipotents preserve the inducing subgroup and act
+trivially on its degree zero quotient. Their oscillator action is
+pullback by the inverse linear action. Indeed this pullback
+intertwines the Heisenberg action, has modulus one, and agrees
+with the canonical unipotent splitting. The potential scalar
+character is invariant under the grading torus which contracts
+the unipotents, hence trivial.
+
+Write $n=\exp(R+Z)$ and $n'=\exp(R'+Z')$ with $R,R'$ of
+degree $-1$ and $Z,Z'$ in the lower degrees. As $T$ has degree
+one, the positive part of $(n')^{-1}Tn$ is $T$, its zero part
+is $TR-R'T$, and its negative part $y_-$ contributes the phase
+$\psi(\Omega(T,y_-)/2)$ by the group law. Only degree $-1$ of
+$y_-$ contributes. It equals
+\[
+ TZ_{-2}-Z'_{-2}T+\tfrac12 TR^2+\tfrac12(R')^2T-R'TR .
+\]
+The squares pair to zero by skewness of $X,X'$ and
+self-adjointness of the squares. The mixed term vanishes by the
+cross-term calculation of \ref{Twh-degree}. The two linear terms
+give $-\kappa(X,Z)+\kappa'(X',Z')$ after division by two.
+This is the asserted action with the displayed degree zero vector.
+\end{proofnote}
+
+
+\begin{proposition}[Transport of the stabilizer action on the covers]\label{Twh-phases}
+\uses{Twh-data,Twh-model,Twh-stabilizer,Twh-degree,Twh-evaluation,Tmod-actions}
+Use simultaneous lifts as follows. Over $L$ take lifts to
+$\widetilde G$, $M^\dagger$ and the metaplectic pullback for
+$\mathbb W$. Over $L'$ take the three target analogues.
+Over $C$ take lifts to $\widetilde G,\widetilde G',M^\dagger$
+and $(M')^\dagger$ using the common factor. Denote these fibre
+products by $\widehat L,\widehat L',\widehat C$ respectively.
+If a Heisenberg space is zero use its trivial oscillator action,
+or the corresponding character on a split cover.
+
+There are uniquely determined unitary comparison characters
+$\eta_L,\eta_{L'},\eta_C$ on these three groups. For a product
+of their elements giving a pair of lifts $(m,m')$ stabilizing $T$,
+write $m_1,m'_1$ for the lifts on the two Heisenberg spaces
+and $\ell_0,\ell'_0$ for the remaining pair. Then
+\[
+ E_T\omega(m,m')=\mathcal D(m,m')E_T,\qquad
+ \mathcal D(m,m')=
+ \eta_L\eta_{L'}\eta_C\,
+ S_{\check\gamma}(m_1)\otimes S_{\gamma'}(m'_1)
+                   \otimes\omega_{\mathbb W}(\ell_0,\ell'_0).
+\]
+The formula determines $\mathcal D$ on the actual pair of lifts.
+For a fixed choice of compatible identifications one can instead
+include the comparison characters in the actions on coefficients.
+\record{Twh-phases}{Mixed polarization and Schur's lemma. Compare GZ, pp.825--826,830--831, (5.7)--(5.9) and (6.13). Z18, p.12, Remark 3.9}{howeWhittaker.phases}
+\evidence{derived}
+\audit{This describes the action without a choice of splitting for a linear group. Deck transformations on auxiliary factors cancel. The original genuine characters on the two oscillator pullbacks remain in force.}
+\end{proposition}
+\begin{proofnote}{Twh-phases}{complete}
+A grading-preserving symplectic transformation acts on the mixed
+model by inverse change of the argument in $W_+$, a square root
+of the absolute Jacobian, and a unitary intertwiner for the
+Heisenberg space of $W_0$. This follows directly by conjugating
+translations and multiplications in \ref{Twh-evaluation} and using
+uniqueness of the unitary intertwiner up to a scalar.
+Here the argument $T$ is fixed. On each weight space the
+stabilizers act through direct sums of their string multiplicities.
+Every isometry of a nondegenerate form has absolute $F$-determinant
+one, so the Jacobian on $W_+$ is one.
+
+On each of the three fibre products compare the resulting action
+with the tensor action in the formula. They implement the same
+symplectic maps of $W_0$ by \ref{Twh-degree}. Their ratio is a
+scalar of absolute value one by irreducibility of the Heisenberg
+representation. Multiplication makes the ratio a character and
+evaluation onto $\mathcal Y_0$ proves uniqueness. The two factors
+acting on disjoint nondegenerate blocks of $V$ have commuting
+lifts, since their actions on $W$ belong to separate summands
+of a symplectic direct sum. The same holds for $V'$. The dual
+pair actions commute in the oscillator representation. Comparing
+on $\mathcal Y_0$ gives the same commutations for the displayed
+tensor actions. Multiplying the three identities gives the formula,
+independently of any auxiliary lifts.
+\end{proofnote}
+
+\begin{corollary}[Left covariance and right translation]\label{Twh-covariance}
+\uses{Twh-evaluation,Twh-phases,Twh-stabilizer}
+Set $\Psi f(g)=E_T\omega(g)f$ for $g\in\widetilde G$. The source
+acts by right translation. The functions have left covariance
+under $\widetilde L N$, where $\widetilde L$ is the preimage
+of $L$ in $\widetilde G$, by
+\[
+             \mathcal D(\ell,1)\,
+       (S_{\check\gamma}(n)\otimes1\otimes1)
+                   \quad\text{at }\ell n .
+\]
+On their values $N'$ acts by $S_{\gamma'}$. For $m'$ above $M'$
+choose $m$ above $\alpha_T(m')$. Then
+\[
+ \Psi(\omega(m')f)(g)=\mathcal D(m,m')\Psi f(m^{-1}g).
+\]
+\record{Twh-covariance}{GZ, pp.830--831, Proposition 6.3. Z18, p.12, Proposition 3.8. Derived from the evaluation formulas}{howeWhittaker.covariance}
+\evidence{derived}
+\audit{Here $LN$ is a semidirect product. An isometry on $A$ may act on $\mathfrak g_{-1}$ through the component $\operatorname{Hom}_D(V_1,A)$. Its oscillator action on $S_{\check\gamma}$ must then be included.}
+\end{corollary}
+\begin{proofnote}{Twh-covariance}{complete}
+The two oscillator actions commute. Move $N'$ through $\omega(g)$
+and use \ref{Twh-evaluation}. For the last formula insert
+$\omega(m)\omega(m^{-1})$ on the source and apply
+\ref{Twh-phases} to the stabilizing pair. The same formula for
+$(\ell,1)$ gives the left action of $\widetilde L$. Its central
+character cancels a change of lift in $m^{-1}g$.
+\end{proofnote}
+

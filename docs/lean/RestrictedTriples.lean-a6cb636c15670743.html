@@ -1,0 +1,282 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RestrictedTriples.lean · Lean source snapshot</title><link rel="stylesheet" href="../style.css">
+<style>pre span:target {background:#ffebad} pre span {scroll-margin-top:5rem}</style></head>
+<body><a href="../index.html">Real Reductive Groups</a><h1>RestrictedTriples.lean</h1>
+<p>Lean source snapshot from the upstream working tree. This listing does not certify a proof of the linked entry.</p>
+<p>SHA-256 <code>a6cb636c15670743ad87229c257f233b51e68b78275e9eb073daca6ecd0606f2</code></p><pre><span id="L1"><a href="#L1">   1</a> module</span>
+<span id="L2"><a href="#L2">   2</a> </span>
+<span id="L3"><a href="#L3">   3</a> public import RealCoveringGroup.Groups.RestrictedWeights</span>
+<span id="L4"><a href="#L4">   4</a> public import Mathlib.Algebra.Lie.Sl2</span>
+<span id="L5"><a href="#L5">   5</a> public import Mathlib.Analysis.Real.Sqrt</span>
+<span id="L6"><a href="#L6">   6</a> public import Mathlib.LinearAlgebra.Eigenspace.Minpoly</span>
+<span id="L7"><a href="#L7">   7</a> public import Mathlib.LinearAlgebra.Reflection</span>
+<span id="L8"><a href="#L8">   8</a> import Mathlib.Tactic.Linarith</span>
+<span id="L9"><a href="#L9">   9</a> import Mathlib.Tactic.NormNum</span>
+<span id="L10"><a href="#L10">  10</a> </span>
+<span id="L11"><a href="#L11">  11</a> /-!</span>
+<span id="L12"><a href="#L12">  12</a> # Real rank-one triples and restricted Cartan integers</span>
+<span id="L13"><a href="#L13">  13</a> </span>
+<span id="L14"><a href="#L14">  14</a> S-rootNormal through S-realProportional. We work directly in the real adjoint module.</span>
+<span id="L15"><a href="#L15">  15</a> The raising and lowering argument only uses ordinary weight spaces and permits</span>
+<span id="L16"><a href="#L16">  16</a> nonreduced restricted root systems and multiplicities greater than one.</span>
+<span id="L17"><a href="#L17">  17</a> -/</span>
+<span id="L18"><a href="#L18">  18</a> </span>
+<span id="L19"><a href="#L19">  19</a> @[expose] public section</span>
+<span id="L20"><a href="#L20">  20</a> </span>
+<span id="L21"><a href="#L21">  21</a> noncomputable section</span>
+<span id="L22"><a href="#L22">  22</a> </span>
+<span id="L23"><a href="#L23">  23</a> namespace RealCoveringGroup.Groups.RealLieGroup</span>
+<span id="L24"><a href="#L24">  24</a> </span>
+<span id="L25"><a href="#L25">  25</a> variable {G : RealLieGroup} {A : LieSubalgebra ℝ G.Lie} {α β : A →ₗ[ℝ] ℝ}</span>
+<span id="L26"><a href="#L26">  26</a>   {X E F : G.Lie} {H : A} {B : LinearMap.BilinForm ℝ G.Lie}</span>
+<span id="L27"><a href="#L27">  27</a> </span>
+<span id="L28"><a href="#L28">  28</a> namespace SmoothInvolution</span>
+<span id="L29"><a href="#L29">  29</a> </span>
+<span id="L30"><a href="#L30">  30</a> variable (Θ : SmoothInvolution G)</span>
+<span id="L31"><a href="#L31">  31</a> </span>
+<span id="L32"><a href="#L32">  32</a> /-- For a maximal abelian subspace in the negative space the rank-one bracket belongs to it. -/</span>
+<span id="L33"><a href="#L33">  33</a> theorem rootNormal_mem (hA : Θ.IsMaximalFlat A) (hX : X ∈ restrictedWeightSpace A α) :</span>
+<span id="L34"><a href="#L34">  34</a>     ⁅X, -Θ.tangent X⁆ ∈ A := by</span>
+<span id="L35"><a href="#L35">  35</a>   change ⁅X, -Θ.tangent X⁆ ∈ A.toSubmodule</span>
+<span id="L36"><a href="#L36">  36</a>   rw [← Θ.minus_inf_zeroWeight hA, Submodule.mem_inf]</span>
+<span id="L37"><a href="#L37">  37</a>   constructor</span>
+<span id="L38"><a href="#L38">  38</a>   · rw [Θ.mem_minus, Θ.tangent_lie, map_neg, Θ.tangent_involutive, lie_neg, lie_neg,</span>
+<span id="L39"><a href="#L39">  39</a>       neg_neg, lie_skew]</span>
+<span id="L40"><a href="#L40">  40</a>   · have hY := (restrictedWeightSpace A (-α)).neg_mem (Θ.tangent_mem_neg_weight hA.1 hX)</span>
+<span id="L41"><a href="#L41">  41</a>     simpa only [add_neg_cancel] using lie_mem_weight_add hX hY</span>
+<span id="L42"><a href="#L42">  42</a> </span>
+<span id="L43"><a href="#L43">  43</a> theorem rootNormal_pairing (hB : Θ.CompatibleForm B) (hi : B.lieInvariant G.Lie)</span>
+<span id="L44"><a href="#L44">  44</a>     (hX : X ∈ restrictedWeightSpace A α) (U : A) :</span>
+<span id="L45"><a href="#L45">  45</a>     B ⁅X, -Θ.tangent X⁆ U = α U * Θ.twist B X X := by</span>
+<span id="L46"><a href="#L46">  46</a>   rw [hi, ← lie_skew X (U : G.Lie), mem_restrictedWeightSpace.mp hX U, map_neg (B (-Θ.tangent X)),</span>
+<span id="L47"><a href="#L47">  47</a>     neg_neg, map_smul, smul_eq_mul, hB.symmetric.eq (-Θ.tangent X) X, map_neg, Θ.twist_apply]</span>
+<span id="L48"><a href="#L48">  48</a> </span>
+<span id="L49"><a href="#L49">  49</a> /-- The sign convention for the second root vector makes the unnormalized pairing positive. -/</span>
+<span id="L50"><a href="#L50">  50</a> theorem rootNormal_pos (hB : Θ.CompatibleForm B) (hi : B.lieInvariant G.Lie)</span>
+<span id="L51"><a href="#L51">  51</a>     (hα : Θ.IsRestrictedRoot A α) (hX : X ∈ restrictedWeightSpace A α) (hne : X ≠ 0) :</span>
+<span id="L52"><a href="#L52">  52</a>     0 &lt; α ⟨⁅X, -Θ.tangent X⁆, Θ.rootNormal_mem hα.1 hX⟩ := by</span>
+<span id="L53"><a href="#L53">  53</a>   let T : A := ⟨⁅X, -Θ.tangent X⁆, Θ.rootNormal_mem hα.1 hX⟩</span>
+<span id="L54"><a href="#L54">  54</a>   have hp : 0 &lt; Θ.twist B X X := hB.positive X hne</span>
+<span id="L55"><a href="#L55">  55</a>   have ht : ⁅X, -Θ.tangent X⁆ ≠ 0 := by</span>
+<span id="L56"><a href="#L56">  56</a>     intro hz</span>
+<span id="L57"><a href="#L57">  57</a>     apply hα.2.1</span>
+<span id="L58"><a href="#L58">  58</a>     ext U</span>
+<span id="L59"><a href="#L59">  59</a>     have h := Θ.rootNormal_pairing hB hi hX U</span>
+<span id="L60"><a href="#L60">  60</a>     rw [hz, map_zero, LinearMap.zero_apply] at h</span>
+<span id="L61"><a href="#L61">  61</a>     exact (mul_eq_zero.mp h.symm).resolve_right hp.ne&#x27;</span>
+<span id="L62"><a href="#L62">  62</a>   change 0 &lt; α T</span>
+<span id="L63"><a href="#L63">  63</a>   apply pos_of_mul_pos_left _ hp.le</span>
+<span id="L64"><a href="#L64">  64</a>   rw [← Θ.rootNormal_pairing hB hi hX T]</span>
+<span id="L65"><a href="#L65">  65</a>   exact hB.positive_on_minus (hα.1.1 T.2) ht</span>
+<span id="L66"><a href="#L66">  66</a> </span>
+<span id="L67"><a href="#L67">  67</a> /-- The same positive factor on both real vectors gives an actual Mathlib triple. -/</span>
+<span id="L68"><a href="#L68">  68</a> theorem exists_restrictedTriple (hB : Θ.CompatibleForm B) (hi : B.lieInvariant G.Lie)</span>
+<span id="L69"><a href="#L69">  69</a>     (hα : Θ.IsRestrictedRoot A α) (hX : X ∈ restrictedWeightSpace A α) (hne : X ≠ 0) :</span>
+<span id="L70"><a href="#L70">  70</a>     ∃ c : ℝ, 0 &lt; c ∧ ∃ H : A, α H = 2 ∧</span>
+<span id="L71"><a href="#L71">  71</a>       IsSl2Triple (H : G.Lie) (c • X) (-Θ.tangent (c • X)) := by</span>
+<span id="L72"><a href="#L72">  72</a>   let T : A := ⟨⁅X, -Θ.tangent X⁆, Θ.rootNormal_mem hα.1 hX⟩</span>
+<span id="L73"><a href="#L73">  73</a>   have hp : 0 &lt; α T := Θ.rootNormal_pos hB hi hα hX hne</span>
+<span id="L74"><a href="#L74">  74</a>   let c := Real.sqrt (2 / α T)</span>
+<span id="L75"><a href="#L75">  75</a>   have hd : 0 &lt; 2 / α T := div_pos zero_lt_two hp</span>
+<span id="L76"><a href="#L76">  76</a>   let H : A := c ^ 2 • T</span>
+<span id="L77"><a href="#L77">  77</a>   have hH : α H = 2 := by</span>
+<span id="L78"><a href="#L78">  78</a>     dsimp only [H, c]</span>
+<span id="L79"><a href="#L79">  79</a>     rw [map_smul, smul_eq_mul, Real.sq_sqrt hd.le, div_mul_cancel₀ _ hp.ne&#x27;]</span>
+<span id="L80"><a href="#L80">  80</a>   have hE := (restrictedWeightSpace A α).smul_mem c hX</span>
+<span id="L81"><a href="#L81">  81</a>   have hF := (restrictedWeightSpace A (-α)).neg_mem (Θ.tangent_mem_neg_weight hα.1.1 hE)</span>
+<span id="L82"><a href="#L82">  82</a>   refine ⟨c, Real.sqrt_pos.mpr hd, H, hH, ?_, ?_, ?_, ?_⟩</span>
+<span id="L83"><a href="#L83">  83</a>   · intro hz</span>
+<span id="L84"><a href="#L84">  84</a>     have : H = 0 := Subtype.ext hz</span>
+<span id="L85"><a href="#L85">  85</a>     rw [this, map_zero] at hH</span>
+<span id="L86"><a href="#L86">  86</a>     exact two_ne_zero hH.symm</span>
+<span id="L87"><a href="#L87">  87</a>   · change ⁅c • X, -Θ.tangent (c • X)⁆ = c ^ 2 • ⁅X, -Θ.tangent X⁆</span>
+<span id="L88"><a href="#L88">  88</a>     rw [map_smul, ← smul_neg, smul_lie, lie_smul, smul_smul, sq]</span>
+<span id="L89"><a href="#L89">  89</a>   · rw [mem_restrictedWeightSpace.mp hE H, hH, two_smul, two_smul]</span>
+<span id="L90"><a href="#L90">  90</a>   · rw [mem_restrictedWeightSpace.mp hF H, LinearMap.neg_apply, hH, neg_smul, two_smul, two_smul]</span>
+<span id="L91"><a href="#L91">  91</a> </span>
+<span id="L92"><a href="#L92">  92</a> /-- Choose a nonzero root vector, retaining the eigenspace hypotheses for both operators. -/</span>
+<span id="L93"><a href="#L93">  93</a> theorem exists_normalizedTriple (hB : Θ.CompatibleForm B) (hi : B.lieInvariant G.Lie)</span>
+<span id="L94"><a href="#L94">  94</a>     (hα : Θ.IsRestrictedRoot A α) :</span>
+<span id="L95"><a href="#L95">  95</a>     ∃ (H : A) (E F : G.Lie), α H = 2 ∧ IsSl2Triple (H : G.Lie) E F ∧</span>
+<span id="L96"><a href="#L96">  96</a>       E ∈ restrictedWeightSpace A α ∧ F ∈ restrictedWeightSpace A (-α) := by</span>
+<span id="L97"><a href="#L97">  97</a>   obtain ⟨X, hX, hne⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hα.2.2</span>
+<span id="L98"><a href="#L98">  98</a>   obtain ⟨c, _, H, hH, hT⟩ := Θ.exists_restrictedTriple hB hi hα hX hne</span>
+<span id="L99"><a href="#L99">  99</a>   have hE := (restrictedWeightSpace A α).smul_mem c hX</span>
+<span id="L100"><a href="#L100"> 100</a>   exact ⟨H, _, _, hH, hT, hE, (restrictedWeightSpace A (-α)).neg_mem</span>
+<span id="L101"><a href="#L101"> 101</a>     (Θ.tangent_mem_neg_weight hα.1.1 hE)⟩</span>
+<span id="L102"><a href="#L102"> 102</a> </span>
+<span id="L103"><a href="#L103"> 103</a> end SmoothInvolution</span>
+<span id="L104"><a href="#L104"> 104</a> </span>
+<span id="L105"><a href="#L105"> 105</a> section FiniteModule</span>
+<span id="L106"><a href="#L106"> 106</a> </span>
+<span id="L107"><a href="#L107"> 107</a> variable {k L M : Type*} [Field k] [CharZero k] [LieRing L] [LieAlgebra k L]</span>
+<span id="L108"><a href="#L108"> 108</a>   [AddCommGroup M] [Module k M] [LieRingModule L M] [LieModule k L M]</span>
+<span id="L109"><a href="#L109"> 109</a>   [FiniteDimensional k M] {h e f : L} {μ : k}</span>
+<span id="L110"><a href="#L110"> 110</a> </span>
+<span id="L111"><a href="#L111"> 111</a> /-- An existing eigenvalue of the diagonal element in any finite module is integral.</span>
+<span id="L112"><a href="#L112"> 112</a> The ground field need not be algebraically closed. -/</span>
+<span id="L113"><a href="#L113"> 113</a> theorem sl2Eigenvalue_integral (hT : IsSl2Triple h e f)</span>
+<span id="L114"><a href="#L114"> 114</a>     (hμ : (LieModule.toEnd k L M h).HasEigenvalue μ) : ∃ z : ℤ, μ = z := by</span>
+<span id="L115"><a href="#L115"> 115</a>   obtain ⟨v, hv⟩ := hμ.exists_hasEigenvector</span>
+<span id="L116"><a href="#L116"> 116</a>   let w (n : ℕ) := (LieModule.toEnd k L M e ^ n) v</span>
+<span id="L117"><a href="#L117"> 117</a>   let weightAt (n : ℕ) := μ + 2 * n</span>
+<span id="L118"><a href="#L118"> 118</a>   have hw (n : ℕ) : ⁅h, w n⁆ = weightAt n • w n := hT.lie_h_pow_toEnd_e hv.apply_eq_smul n</span>
+<span id="L119"><a href="#L119"> 119</a>   have hz : ∃ n, w n = 0 := by</span>
+<span id="L120"><a href="#L120"> 120</a>     by_contra! hn</span>
+<span id="L121"><a href="#L121"> 121</a>     have hinj : Function.Injective weightAt := by</span>
+<span id="L122"><a href="#L122"> 122</a>       intro i j hij</span>
+<span id="L123"><a href="#L123"> 123</a>       exact Nat.cast_injective (R := k) (mul_left_cancel₀ two_ne_zero (add_left_cancel hij))</span>
+<span id="L124"><a href="#L124"> 124</a>     apply Set.infinite_range_of_injective hinj</span>
+<span id="L125"><a href="#L125"> 125</a>     apply (LieModule.toEnd k L M h).finite_hasEigenvalue.subset</span>
+<span id="L126"><a href="#L126"> 126</a>     rintro _ ⟨n, rfl⟩</span>
+<span id="L127"><a href="#L127"> 127</a>     exact Module.End.hasEigenvalue_of_hasEigenvector</span>
+<span id="L128"><a href="#L128"> 128</a>       ⟨Module.End.mem_eigenspace_iff.mpr (hw n), hn n⟩</span>
+<span id="L129"><a href="#L129"> 129</a>   obtain ⟨n, hn, hn&#x27;⟩ := Nat.exists_not_and_succ_of_not_zero_of_exists</span>
+<span id="L130"><a href="#L130"> 130</a>     (show w 0 ≠ 0 by simpa [w] using hv.2) hz</span>
+<span id="L131"><a href="#L131"> 131</a>   have hp : hT.HasPrimitiveVectorWith (w n) (weightAt n) :=</span>
+<span id="L132"><a href="#L132"> 132</a>     ⟨hn, hw n, by simpa only [w, pow_succ&#x27;, mul_apply_eq_comp, LieModule.toEnd_apply_apply]</span>
+<span id="L133"><a href="#L133"> 133</a>       using hn&#x27;⟩</span>
+<span id="L134"><a href="#L134"> 134</a>   obtain ⟨m, hm⟩ := hp.exists_nat</span>
+<span id="L135"><a href="#L135"> 135</a>   refine ⟨(m : ℤ) - 2 * n, ?_⟩</span>
+<span id="L136"><a href="#L136"> 136</a>   rw [Int.cast_sub, Int.cast_natCast, Int.cast_mul, Int.cast_ofNat, Int.cast_natCast]</span>
+<span id="L137"><a href="#L137"> 137</a>   exact eq_sub_iff_add_eq.mpr hm</span>
+<span id="L138"><a href="#L138"> 138</a> </span>
+<span id="L139"><a href="#L139"> 139</a> /-- Passing from a nonzero generalized eigenspace to an eigenvector does not change the scalar. -/</span>
+<span id="L140"><a href="#L140"> 140</a> theorem sl2GenEigenvalue_integral (hT : IsSl2Triple h e f) {r : ℕ}</span>
+<span id="L141"><a href="#L141"> 141</a>     (hμ : (LieModule.toEnd k L M h).HasGenEigenvalue μ r) : ∃ z : ℤ, μ = z :=</span>
+<span id="L142"><a href="#L142"> 142</a>   sl2Eigenvalue_integral hT (Module.End.hasEigenvalue_of_hasGenEigenvalue hμ)</span>
+<span id="L143"><a href="#L143"> 143</a> </span>
+<span id="L144"><a href="#L144"> 144</a> end FiniteModule</span>
+<span id="L145"><a href="#L145"> 145</a> </span>
+<span id="L146"><a href="#L146"> 146</a> /-- A highest vector can be taken from the last occupied space along the positive string. -/</span>
+<span id="L147"><a href="#L147"> 147</a> theorem exists_restrictedPrimitive (hT : IsSl2Triple (H : G.Lie) E F)</span>
+<span id="L148"><a href="#L148"> 148</a>     (hH : α H = 2) (hE : E ∈ restrictedWeightSpace A α) (hβ : restrictedWeightSpace A β ≠ ⊥) :</span>
+<span id="L149"><a href="#L149"> 149</a>     ∃ (n : ℕ) (X : G.Lie), X ∈ restrictedWeightSpace A (β + (n : ℝ) • α) ∧</span>
+<span id="L150"><a href="#L150"> 150</a>       hT.HasPrimitiveVectorWith X (β H + (n : ℝ) * 2) := by</span>
+<span id="L151"><a href="#L151"> 151</a>   let γ (n : ℕ) := β + (n : ℝ) • α</span>
+<span id="L152"><a href="#L152"> 152</a>   have ha : α ≠ 0 := by</span>
+<span id="L153"><a href="#L153"> 153</a>     intro h</span>
+<span id="L154"><a href="#L154"> 154</a>     rw [h, LinearMap.zero_apply] at hH</span>
+<span id="L155"><a href="#L155"> 155</a>     exact two_ne_zero hH.symm</span>
+<span id="L156"><a href="#L156"> 156</a>   have hinj : Function.Injective γ := by</span>
+<span id="L157"><a href="#L157"> 157</a>     intro n m h</span>
+<span id="L158"><a href="#L158"> 158</a>     exact Nat.cast_injective (R := ℝ) (smul_left_injective ℝ ha (add_left_cancel h))</span>
+<span id="L159"><a href="#L159"> 159</a>   have hf : {n : ℕ | restrictedWeightSpace A (γ n) ≠ ⊥}.Finite :=</span>
+<span id="L160"><a href="#L160"> 160</a>     (finite_restrictedWeights A).preimage hinj.injOn</span>
+<span id="L161"><a href="#L161"> 161</a>   obtain ⟨n, hn, hmax⟩ := hf.exists_maximal ⟨0, by simpa [γ] using hβ⟩</span>
+<span id="L162"><a href="#L162"> 162</a>   have htop : restrictedWeightSpace A (γ (n + 1)) = ⊥ := by</span>
+<span id="L163"><a href="#L163"> 163</a>     by_contra hc</span>
+<span id="L164"><a href="#L164"> 164</a>     exact (Nat.not_succ_le_self n) (hmax hc (Nat.le_succ n))</span>
+<span id="L165"><a href="#L165"> 165</a>   obtain ⟨X, hX, hne⟩ := Submodule.exists_mem_ne_zero_of_ne_bot</span>
+<span id="L166"><a href="#L166"> 166</a>     (show restrictedWeightSpace A (γ n) ≠ ⊥ from hn)</span>
+<span id="L167"><a href="#L167"> 167</a>   refine ⟨n, X, hX, hne, ?_, ?_⟩</span>
+<span id="L168"><a href="#L168"> 168</a>   · simpa only [γ, LinearMap.add_apply, LinearMap.smul_apply, smul_eq_mul, hH] using</span>
+<span id="L169"><a href="#L169"> 169</a>       mem_restrictedWeightSpace.mp hX H</span>
+<span id="L170"><a href="#L170"> 170</a>   · have hstep : α + γ n = γ (n + 1) := by</span>
+<span id="L171"><a href="#L171"> 171</a>       simp only [γ, Nat.cast_add, Nat.cast_one, add_smul, one_smul]</span>
+<span id="L172"><a href="#L172"> 172</a>       ac_rfl</span>
+<span id="L173"><a href="#L173"> 173</a>     have h := lie_mem_weight_add hE hX</span>
+<span id="L174"><a href="#L174"> 174</a>     rwa [hstep, htop, Submodule.mem_bot] at h</span>
+<span id="L175"><a href="#L175"> 175</a> </span>
+<span id="L176"><a href="#L176"> 176</a> /-- The pairing of a real restricted weight with a normalized diagonal element is integral. -/</span>
+<span id="L177"><a href="#L177"> 177</a> theorem restrictedWeight_integral (hT : IsSl2Triple (H : G.Lie) E F)</span>
+<span id="L178"><a href="#L178"> 178</a>     (hH : α H = 2) (hE : E ∈ restrictedWeightSpace A α) (hβ : restrictedWeightSpace A β ≠ ⊥) :</span>
+<span id="L179"><a href="#L179"> 179</a>     ∃ z : ℤ, β H = z := by</span>
+<span id="L180"><a href="#L180"> 180</a>   obtain ⟨n, _, _, hp⟩ := exists_restrictedPrimitive hT hH hE hβ</span>
+<span id="L181"><a href="#L181"> 181</a>   obtain ⟨m, hm⟩ := hp.exists_nat</span>
+<span id="L182"><a href="#L182"> 182</a>   refine ⟨(m : ℤ) - n * 2, ?_⟩</span>
+<span id="L183"><a href="#L183"> 183</a>   rw [Int.cast_sub, Int.cast_natCast, Int.cast_mul, Int.cast_natCast, Int.cast_ofNat]</span>
+<span id="L184"><a href="#L184"> 184</a>   exact eq_sub_iff_add_eq.mpr hm</span>
+<span id="L185"><a href="#L185"> 185</a> </span>
+<span id="L186"><a href="#L186"> 186</a> /-- The root reflection on the real dual of the chosen subalgebra. -/</span>
+<span id="L187"><a href="#L187"> 187</a> abbrev restrictedReflection (hH : α H = 2) : (A →ₗ[ℝ] ℝ) ≃ₗ[ℝ] (A →ₗ[ℝ] ℝ) :=</span>
+<span id="L188"><a href="#L188"> 188</a>   Module.reflection (x := α) (f := Module.Dual.eval ℝ A H) hH</span>
+<span id="L189"><a href="#L189"> 189</a> </span>
+<span id="L190"><a href="#L190"> 190</a> theorem restrictedReflection_apply (hH : α H = 2) (β : A →ₗ[ℝ] ℝ) :</span>
+<span id="L191"><a href="#L191"> 191</a>     restrictedReflection hH β = β - β H • α :=</span>
+<span id="L192"><a href="#L192"> 192</a>   Module.reflection_apply β (f := Module.Dual.eval ℝ A H) hH</span>
+<span id="L193"><a href="#L193"> 193</a> </span>
+<span id="L194"><a href="#L194"> 194</a> /-- Lowering a vector decreases the full restricted weight, not just its value on the coroot. -/</span>
+<span id="L195"><a href="#L195"> 195</a> theorem lower_mem_weight (hF : F ∈ restrictedWeightSpace A (-α))</span>
+<span id="L196"><a href="#L196"> 196</a>     (hX : X ∈ restrictedWeightSpace A β) (n : ℕ) :</span>
+<span id="L197"><a href="#L197"> 197</a>     (LieModule.toEnd ℝ G.Lie G.Lie F ^ n) X ∈ restrictedWeightSpace A (β - (n : ℝ) • α) := by</span>
+<span id="L198"><a href="#L198"> 198</a>   induction n with</span>
+<span id="L199"><a href="#L199"> 199</a>   | zero =&gt; simpa using hX</span>
+<span id="L200"><a href="#L200"> 200</a>   | succ n ih =&gt;</span>
+<span id="L201"><a href="#L201"> 201</a>     have hstep : -α + (β - (n : ℝ) • α) = β - ((n + 1 : ℕ) : ℝ) • α := by</span>
+<span id="L202"><a href="#L202"> 202</a>       rw [Nat.cast_add, Nat.cast_one, add_smul, one_smul, ← sub_sub, add_comm, sub_eq_add_neg _ α]</span>
+<span id="L203"><a href="#L203"> 203</a>     have h := lie_mem_weight_add hF ih</span>
+<span id="L204"><a href="#L204"> 204</a>     rw [pow_succ&#x27;, mul_apply_eq_comp, LieModule.toEnd_apply_apply]</span>
+<span id="L205"><a href="#L205"> 205</a>     rwa [hstep] at h</span>
+<span id="L206"><a href="#L206"> 206</a> </span>
+<span id="L207"><a href="#L207"> 207</a> theorem reflectedWeight_ne_bot_of_nonneg (hT : IsSl2Triple (H : G.Lie) E F)</span>
+<span id="L208"><a href="#L208"> 208</a>     (hH : α H = 2) (hE : E ∈ restrictedWeightSpace A α) (hF : F ∈ restrictedWeightSpace A (-α))</span>
+<span id="L209"><a href="#L209"> 209</a>     (hβ : restrictedWeightSpace A β ≠ ⊥) (hpos : 0 ≤ β H) :</span>
+<span id="L210"><a href="#L210"> 210</a>     restrictedWeightSpace A (restrictedReflection hH β) ≠ ⊥ := by</span>
+<span id="L211"><a href="#L211"> 211</a>   obtain ⟨n, X, hX, hp⟩ := exists_restrictedPrimitive hT hH hE hβ</span>
+<span id="L212"><a href="#L212"> 212</a>   obtain ⟨m, hm⟩ := hp.exists_nat</span>
+<span id="L213"><a href="#L213"> 213</a>   have hnm : n ≤ m := by exact_mod_cast (show (n : ℝ) ≤ m by linarith)</span>
+<span id="L214"><a href="#L214"> 214</a>   have hne := hp.pow_toEnd_f_ne_zero_of_eq_nat hm (Nat.sub_le m n)</span>
+<span id="L215"><a href="#L215"> 215</a>   have hw := lower_mem_weight hF hX (m - n)</span>
+<span id="L216"><a href="#L216"> 216</a>   rw [Nat.cast_sub hnm, show (m : ℝ) - n = β H + n by linarith,</span>
+<span id="L217"><a href="#L217"> 217</a>     add_smul, add_sub_add_right_eq_sub] at hw</span>
+<span id="L218"><a href="#L218"> 218</a>   rw [restrictedReflection_apply]</span>
+<span id="L219"><a href="#L219"> 219</a>   exact (Submodule.ne_bot_iff _).mpr ⟨_, hw, hne⟩</span>
+<span id="L220"><a href="#L220"> 220</a> </span>
+<span id="L221"><a href="#L221"> 221</a> namespace SmoothInvolution</span>
+<span id="L222"><a href="#L222"> 222</a> </span>
+<span id="L223"><a href="#L223"> 223</a> variable (Θ : SmoothInvolution G)</span>
+<span id="L224"><a href="#L224"> 224</a> </span>
+<span id="L225"><a href="#L225"> 225</a> /-- Stability under a dual reflection, proved without integrating the triple to a subgroup. -/</span>
+<span id="L226"><a href="#L226"> 226</a> theorem reflection_isRestrictedRoot (hT : IsSl2Triple (H : G.Lie) E F)</span>
+<span id="L227"><a href="#L227"> 227</a>     (hH : α H = 2) (hE : E ∈ restrictedWeightSpace A α) (hF : F ∈ restrictedWeightSpace A (-α))</span>
+<span id="L228"><a href="#L228"> 228</a>     (hβ : Θ.IsRestrictedRoot A β) : Θ.IsRestrictedRoot A (restrictedReflection hH β) := by</span>
+<span id="L229"><a href="#L229"> 229</a>   have hpos : ∀ γ, Θ.IsRestrictedRoot A γ → 0 ≤ γ H →</span>
+<span id="L230"><a href="#L230"> 230</a>       Θ.IsRestrictedRoot A (restrictedReflection hH γ) := by</span>
+<span id="L231"><a href="#L231"> 231</a>     intro γ hγ hg</span>
+<span id="L232"><a href="#L232"> 232</a>     refine ⟨hγ.1, ?_, reflectedWeight_ne_bot_of_nonneg hT hH hE hF hγ.2.2 hg⟩</span>
+<span id="L233"><a href="#L233"> 233</a>     intro h</span>
+<span id="L234"><a href="#L234"> 234</a>     exact hγ.2.1 ((restrictedReflection hH).injective (h.trans (map_zero _).symm))</span>
+<span id="L235"><a href="#L235"> 235</a>   rcases le_total 0 (β H) with h | h</span>
+<span id="L236"><a href="#L236"> 236</a>   · exact hpos β hβ h</span>
+<span id="L237"><a href="#L237"> 237</a>   · have hneg := hpos (-β) (Θ.neg_isRestrictedRoot hβ) (by simpa only [LinearMap.neg_apply,</span>
+<span id="L238"><a href="#L238"> 238</a>       neg_nonneg] using h)</span>
+<span id="L239"><a href="#L239"> 239</a>     simpa only [map_neg, neg_neg] using Θ.neg_isRestrictedRoot hneg</span>
+<span id="L240"><a href="#L240"> 240</a> </span>
+<span id="L241"><a href="#L241"> 241</a> /-- The integrality test in both orders leaves exactly the positive scales 1/2, 1, 2. -/</span>
+<span id="L242"><a href="#L242"> 242</a> theorem restrictedRoot_multiple (hB : Θ.CompatibleForm B) (hi : B.lieInvariant G.Lie)</span>
+<span id="L243"><a href="#L243"> 243</a>     (hα : Θ.IsRestrictedRoot A α) {t : ℝ} (ht : 0 &lt; t) (hγ : Θ.IsRestrictedRoot A (t • α)) :</span>
+<span id="L244"><a href="#L244"> 244</a>     t = 1 / 2 ∨ t = 1 ∨ t = 2 := by</span>
+<span id="L245"><a href="#L245"> 245</a>   obtain ⟨H, E, F, hH, hT, hE, _⟩ := Θ.exists_normalizedTriple hB hi hα</span>
+<span id="L246"><a href="#L246"> 246</a>   obtain ⟨K, E&#x27;, F&#x27;, hK, hT&#x27;, hE&#x27;, _⟩ := Θ.exists_normalizedTriple hB hi hγ</span>
+<span id="L247"><a href="#L247"> 247</a>   obtain ⟨m, hm⟩ := restrictedWeight_integral hT hH hE hγ.2.2</span>
+<span id="L248"><a href="#L248"> 248</a>   obtain ⟨n, hn⟩ := restrictedWeight_integral hT&#x27; hK hE&#x27; hα.2.2</span>
+<span id="L249"><a href="#L249"> 249</a>   rw [LinearMap.smul_apply, smul_eq_mul, hH] at hm</span>
+<span id="L250"><a href="#L250"> 250</a>   rw [LinearMap.smul_apply, smul_eq_mul, hn] at hK</span>
+<span id="L251"><a href="#L251"> 251</a>   have hp : (0 : ℝ) &lt; m := hm ▸ mul_pos ht zero_lt_two</span>
+<span id="L252"><a href="#L252"> 252</a>   have hmp : 0 &lt; m := by exact_mod_cast hp</span>
+<span id="L253"><a href="#L253"> 253</a>   have hmn : m * n = 4 := by</span>
+<span id="L254"><a href="#L254"> 254</a>     have h : (m : ℝ) * n = 4 := by rw [← hm, mul_comm t, mul_assoc, hK]; norm_num</span>
+<span id="L255"><a href="#L255"> 255</a>     exact_mod_cast h</span>
+<span id="L256"><a href="#L256"> 256</a>   have hm4 : m ≤ 4 := Int.le_of_dvd (by decide) ⟨n, hmn.symm⟩</span>
+<span id="L257"><a href="#L257"> 257</a>   have hm3 : m ≠ 3 := by</span>
+<span id="L258"><a href="#L258"> 258</a>     intro h</span>
+<span id="L259"><a href="#L259"> 259</a>     rw [h] at hmn</span>
+<span id="L260"><a href="#L260"> 260</a>     omega</span>
+<span id="L261"><a href="#L261"> 261</a>   have hc : m = 1 ∨ m = 2 ∨ m = 4 := by omega</span>
+<span id="L262"><a href="#L262"> 262</a>   rcases hc with rfl | rfl | rfl</span>
+<span id="L263"><a href="#L263"> 263</a>   · left</span>
+<span id="L264"><a href="#L264"> 264</a>     norm_num at hm</span>
+<span id="L265"><a href="#L265"> 265</a>     linarith</span>
+<span id="L266"><a href="#L266"> 266</a>   · right; left</span>
+<span id="L267"><a href="#L267"> 267</a>     norm_num at hm</span>
+<span id="L268"><a href="#L268"> 268</a>     linarith</span>
+<span id="L269"><a href="#L269"> 269</a>   · right; right</span>
+<span id="L270"><a href="#L270"> 270</a>     norm_num at hm</span>
+<span id="L271"><a href="#L271"> 271</a>     linarith</span>
+<span id="L272"><a href="#L272"> 272</a> </span>
+<span id="L273"><a href="#L273"> 273</a> end SmoothInvolution</span>
+<span id="L274"><a href="#L274"> 274</a> end RealCoveringGroup.Groups.RealLieGroup</span>
+<span id="L275"><a href="#L275"> 275</a> end</span>
+</pre></body></html>

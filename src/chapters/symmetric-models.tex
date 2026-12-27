@@ -1,0 +1,67 @@
+\chapter{The isotropy representation and its metric}
+
+For a fixed smooth involution there are two quotients to compute.
+At the group level the components of the stabilizer matter. At the
+linear level one divides by the fixed subspace. The following
+calculations isolate the linear arguments from the application of
+the quotient manifold theorem in \ref{S-pairTangent}.
+
+\section{The linear quotient}\label{sec:S-signCriterion}
+
+\begin{lemma}[Detecting the fixed subspace in a quotient]\label{S-signCriterion}
+\uses{S-tangentGrading}
+Let $\theta=d\Theta_1$ and write $\mathfrak k,\mathfrak p$ for the
+$+1,-1$ eigenspaces in the real Lie algebra $\mathfrak g$.
+Let $W$ be any real subspace of $\mathfrak k$. The map induced by
+$\theta$ on $\mathfrak g/W$ is the negative identity if and only if
+$W=\mathfrak k$.
+\record{S-signCriterion}{Linear argument using the two projections of an involution}{Groups.RealLieGroup.SmoothInvolution.sign_iff}
+\evidence{derived}
+\audit{The argument uses invertibility of two. The quotient here is a quotient of vector spaces. The fixed subalgebra need not be an ideal.}
+\end{lemma}
+\begin{proofnote}{S-signCriterion}{complete}
+If $X\in\mathfrak k$, the class of $X$ is fixed. If this class
+also equals its negative then twice the class vanishes and $X\in W$.
+Conversely $X+\theta X$ belongs to $\mathfrak k$ for every $X$.
+Reducing this identity modulo $\mathfrak k$ gives the desired sign.
+\end{proofnote}
+
+\begin{proposition}[Equivariant identification of the isotropy module]\label{S-quotientModel}
+\uses{S-signCriterion,S-fixedAdjoint,S-symmetricPair}
+For $F=G^\Theta$ and every open subgroup $H$ of $F$, the adjoint
+action of $H$ descends to $\mathfrak g/\mathfrak k$ and the map
+\[
+ q:\mathfrak g/\mathfrak k\longrightarrow\mathfrak p,\qquad
+ [X]\longmapsto \tfrac12(X-\theta X)
+\]
+is an $H$-equivariant linear isomorphism. The resulting representation
+of $H$ is the restriction of a representation of $F$.
+\record{S-quotientModel}{Projection along the fixed space and naturality of conjugation}{Groups.RealLieGroup.SmoothInvolution.quotientModel}
+\evidence{derived}
+\audit{The formula applies to every subgroup of $F$. Openness gives the connection with the tangent space in \ref{S-pairTangent}.}
+\end{proposition}
+\begin{proofnote}{S-quotientModel}{complete}
+The displayed expression vanishes on $\mathfrak k$ and belongs
+to $\mathfrak p$. It is the identity on $\mathfrak p$. Its
+difference from $X$ lies in $\mathfrak k$, so its inverse is
+$Y\mapsto[Y]$. For $h\in F$ the map $\operatorname{Ad}(h)$ commutes
+with $\theta$, hence preserves both eigenspaces and commutes with
+the projection. Conjugations multiply in the same order as the
+group elements. Differentiation gives the representation law.
+\end{proofnote}
+
+\begin{corollary}[An inner product without averaging]\label{S-quotientMetric}
+\uses{S-quotientModel,S-formSigns}
+Let $B$ be a compatible form for $\Theta$. The formula
+$\langle u,v\rangle=B(q(u),q(v))$ gives a positive definite
+symmetric form on $\mathfrak g/\mathfrak k$ invariant under all of
+$F$. In particular it is invariant under every $H$ as above.
+\record{S-quotientMetric}{Restriction of a compatible form and equivariance of the projection}{Groups.RealLieGroup.SmoothInvolution.quotientForm}
+\evidence{derived}
+\audit{This constructs the inner product at the origin. Extension by left translation to the quotient manifold uses the argument of \ref{S-invariantPairMetric}.}
+\end{corollary}
+\begin{proofnote}{S-quotientMetric}{complete}
+Symmetry comes from $B$. A nonzero $u$ has nonzero image in
+$\mathfrak p$ and $B$ is positive there. Equivariance of $q$
+and adjoint invariance of $B$ give the isometry equation.
+\end{proofnote}

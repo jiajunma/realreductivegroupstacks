@@ -1,0 +1,287 @@
+\chapter{Smooth lifts, comparison maps and homology}
+
+Two operations are often called taking the full lift. Howe divides the
+oscillator by a common kernel and extracts a multiplicity space.
+The geometric and analytic constructions use coinvariants with a
+specified tensor input. We compare the operations before comparing
+their associated cycles.
+
+\section{The separated tensor quotient}\label{sec:Tfun-pairing}
+
+\begin{lemma}[A scalar test recovers an actual smooth vector]\label{Tfun-pairing}
+\uses{Tmod-test,Tpf-wallach,H-contragredient}
+Let $\pi$ be irreducible Casselman--Wallach and $E$ a smooth
+Fréchet representation of moderate growth of the same group in the
+real finite-cover setting of \ref{Tpf-wallach}. Use the continuous
+nondegenerate invariant pairing of $\pi$ with its smooth contragredient.
+Every jointly continuous invariant bilinear form on $E\times\pi^\vee$
+is
+\[
+              B(e,\lambda)=\langle a(e),\lambda\rangle
+\]
+for a unique continuous intertwiner $a:E\to\pi$.
+\record{Tfun-pairing}{Deduction from compact-finite biduality and the Casselman--Wallach equivalence. Compare Zhu 2025, Remark 1.2.11}{howeFunctors.scalarTest}
+\evidence{derived}
+\audit{The contragredient is a smooth globalization. A continuous functional on it, taken alone, can be a distribution vector.}
+\end{lemma}
+\begin{proofnote}{Tfun-pairing}{complete}
+Discard the zero case and quotient $E$ by the closed left radical
+of $B$. This quotient is smooth and of moderate growth. Indeed
+smooth orbit maps descend and the seminorm estimates descend by
+taking the infimum over representatives. A compact-finite vector
+of the quotient defines a compact-finite functional on $\pi^\vee$.
+It vanishes on every compact type except a finite list of dual
+types, so by admissibility and density it is evaluation against a
+unique vector of $\pi_{\widetilde K}$. Differentiating $B$ gives
+an injective module map. Its image is nonzero by compact-finite
+density and equals the irreducible module $\pi_{\widetilde K}$.
+The quotient therefore belongs to the Casselman--Wallach category.
+Full faithfulness globalizes this very map. Agreement on the dense
+compact-finite subspace and continuity prove the formula for all
+vectors. Nondegeneracy gives uniqueness.
+\end{proofnote}
+
+\begin{theorem}[The smooth multiplicity space equals the separated coinvariants]\label{Tfun-smooth}
+\uses{Tmod-quotients,Tmod-test,Tfun-pairing,Tpf-smooth}
+For every irreducible $\pi$ as in \ref{Tmod-quotients}, including
+the case of zero occurrence, contraction gives a topological
+$\widetilde G'$-isomorphism
+\[
+        \check\Theta_\psi(\pi^\vee)\ \simeq\ \Theta_\psi(\pi).
+\]
+For a Casselman--Wallach partner $\pi'$ it induces
+\[
+ \operatorname{Hom}_{\widetilde G\times\widetilde G'}
+     (S,\pi\widehat\otimes\pi')
+   \simeq
+ \operatorname{Hom}_{\widetilde G'}(\check\Theta_\psi(\pi^\vee),\pi').
+\]
+Morphisms on both sides are continuous.
+\record{Tfun-smooth}{Howe quotient and a separating family of scalar tests. Compare Zhu 2025, Theorem 1.2.3 and Remark 1.2.11}{howeFunctors.smoothContraction}
+\evidence{derived}
+\audit{This comparison is internal to the smooth category. It asserts neither automatic continuity from the polynomial model nor vanishing of higher homology.}
+\end{theorem}
+\begin{proofnote}{Tfun-smooth}{complete}
+Write $Q=\check\Theta_\psi(\pi^\vee)$, $M=\Theta_\psi(\pi)$
+and $q:S\to\pi\widehat\otimes M$ for the quotient map.
+Contract $q(w)$ against $\lambda$ using the pairing on the first
+factor. Continuity follows from the projective seminorm estimates.
+By \ref{Tmod-test} the result induces $c:Q\to M$. Choose
+$v,\lambda$ pairing to one. For any $m\in M$ a preimage of
+$v\otimes m$ under $q$ gives a preimage of $m$ under $c$.
+
+Let $l$ be any continuous linear functional on $Q$. By
+\ref{Tfun-pairing} its pullback on $S\times\pi^\vee$ comes from
+a continuous source map $a:S\to\pi$. By definition $Y_\pi$
+is contained in the kernel of $a$, which therefore descends
+continuously to $\pi\widehat\otimes M$. On $v\otimes m$ the
+descended map has the form $l_0(m)v$ by Schur's lemma applied with
+$m$ fixed. Testing at the chosen pair gives continuity of $l_0$.
+Thus $l=l_0 c$ on pure tensor classes and then everywhere.
+Continuous functionals separate points of the Hausdorff locally
+convex space $Q$, proving injectivity. The Fréchet open mapping
+theorem gives the inverse topology.
+
+Composing $q$ with $1\widehat\otimes f$ for a partner map $f$ out
+of $M$ inverts contraction. Indeed equality after contracting with
+all $\lambda$ implies equality on the completed target by projecting
+onto every finite-dimensional source compact type and using
+compact-finite approximation.
+\end{proofnote}
+
+\begin{proposition}[The comparison is onto for finite-length inputs]\label{Tfun-dense}
+\uses{Tmod-coinvariants,Tmod-algebraic,Tpf-algebraic,Tpf-wallach,T-restrict,H-contragredient}
+Let $E$ be Casselman--Wallach of finite length and put
+$M=E_{\widetilde K}$. The maps of the two factors give a surjection
+of finite-length partner modules
+\[
+    \check\Theta_{\rm alg}(M)\longrightarrow
+    \check\Theta_\psi(E)_{\widetilde K'}.
+\]
+In particular the separated lift is Casselman--Wallach. Both
+tensor-input functors are right exact in these categories.
+\record{Tfun-dense}{Compact-type projection. Adapted from unipotentrepn 6081241e, moment_boundary, section From the polynomial model to the Hausdorff lift}{howeFunctors.finiteLengthComparison}
+\evidence{derived}
+\audit{A dense map to an infinite-dimensional compact isotype need not be surjective. The proof first bounds the dimension on the algebraic side.}
+\end{proposition}
+\begin{proofnote}{Tfun-dense}{complete}
+Algebraic tensoring over $\mathbb C$ is exact and quotienting by
+the diagonal relations is right exact. For simple $M$, restricted
+biduality and \ref{Tmod-algebraic} identify the source with the
+full lift of $M^\vee$, of finite length by \ref{Tpf-algebraic}.
+Induction on a composition series gives finite length for all $M$.
+
+The map of tensor spaces kills the compact relations after smooth
+coinvariants. Differentiating curves of relations shows that it
+also kills $\mathfrak g$ there. Its image is dense, since the two
+algebraic factors are dense and finite sums of elementary tensors
+are dense in the completed product. Each partner compact projection
+is continuous and is already defined on the locally finite
+algebraic source. The projected image is dense and finite dimensional,
+hence fills the projected target. Taking finite sums proves the
+surjection. The separated quotient is Fréchet, smooth and of
+moderate growth by descent of the estimates, with the required
+finite-length module.
+
+For a short exact sequence $E_1\to E_2\to E_3$ with zero ends,
+the first image after lifting is closed since morphisms of
+Casselman--Wallach objects are strict. A continuous balanced map
+on $S\times E_2$ vanishing on $S\times E_1$ descends to
+$S\times E_3$ because $E_2\to E_3$ is open. Apply \ref{Tmod-test}
+to the quotient by that closed image and to the lift of $E_3$.
+The two universal maps are inverse on tensor classes.
+\end{proofnote}
+
+\begin{corollary}[Four possible comparison statements]\label{Tfun-four}
+\uses{Tfun-dense,Tfun-smooth,Tmod-Hom,Tpf-algebraic,Tpf-smooth}
+For a fixed pair, smooth occurrence implies algebraic occurrence,
+and the two nonzero simple partners then have the same
+Harish-Chandra module. Equality of the one-sided occurrence sets
+on either one side implies equality of the two graphs and hence of
+the other projection. On the common graph the restriction of
+\emph{paired} Hom spaces is an isomorphism. If in addition the
+algebraic full lift is simple, its comparison with a nonzero smooth
+full lift is an isomorphism on compact-finite vectors.
+\record{Tfun-four}{Formal consequences of the two graph theorems. Compare Bao--Sun 2017, (1.5) and Conjecture 1.2}{howeFunctors.graphVsLift}
+\evidence{derived}
+\audit{Equality of occurrence sets by itself does not prove equality of full lifts, nor extension of every one-sided algebraic map.}
+\end{corollary}
+\begin{proofnote}{Tfun-four}{complete}
+A nonzero smooth lift gives a nonzero quotient of the algebraic
+lift. The head of this quotient must be the unique simple head
+of the algebraic lift. Projecting either graph to the common side
+is bijective, which identifies the graphs. On a paired edge the
+restriction is an injection between one-dimensional spaces.
+A nonzero quotient map out of a simple module has zero kernel.
+For the distinction about one-sided maps see
+\ref{T-oneSidedFunctional}.
+\end{proofnote}
+
+\section{What is known before and after taking closures}\label{sec:Tfun-coincidence}
+
+\begin{theorem}[Occurrence in the Archimedean comparison]\label{Tfun-coincidence}
+\uses{Tfun-four,T-orthogonalComparison,T-unitaryTowers,T-typeII,T-quaternionicRange,T-compactGraph}
+For a real reductive dual pair without any quaternionic type I
+factor, all three inclusions in Bao--Sun (1.5) are equalities.
+For $(Sp(p,q),O^*(2n))$ they also are equalities for $p+q\le n$
+and when either member is compact. These statements concern the
+two projections and the paired graph.
+\record{Tfun-coincidence}{Bao--Sun, Representation Theory 21 (2017), Theorem 1.3, Propositions 3.1, 3.2, 4.1, 5.1. Compact extension by T-compactGraph}{howeFunctors.coincidence}
+\evidence{source}
+\audit{The quaternionic inequality in Proposition 3.2 is weaker than $2(p+q)\le n$ from the geometric stable range with $Sp(p,q)$ small. The fixed-tower calculations for $O^*(4)$ have a separate proof in \ref{T-oStarFourGraph}.}
+\end{theorem}
+\begin{proofnote}{Tfun-coincidence}{reference}
+For type II the smaller factor occurs in its entirety in the
+smooth model by Godement--Jacquet and persistence. The same
+argument uses Sun--Zhu 7.3 on the quaternionic Hermitian side in
+the stated range. The orthogonal first indices for $\pi$ and
+$\pi\otimes\det$ have fixed smooth sum and the algebraic sum is
+at least that large. Restriction bounds each algebraic index from
+above by its smooth index, giving termwise equality.
+
+For the unitary case fix a source of dimension $n$ and a parity
+class of target signatures. A smooth pair of distinct towers
+attains sum $2n+2$ by Sun--Zhu 7.6. By Bao--Sun 5.4 the sum of
+the two algebraic indices is at least $2n$ plus the absolute
+signature-difference gap, hence both indices agree there. If a
+third tower had algebraic index at most $n$, the same bound
+against each of the first two would give both indices at least
+$n+2$, impossible. Order the two groups so the target has size
+at most $n$. Persistence and \ref{Tfun-four} finish the
+comparison. Passage to products is the one in Bao--Sun 1.3
+with compatible oscillator data on all factors. For the compact
+extension apply \ref{T-compactGraph}.
+\end{proofnote}
+
+\begin{definition}[Homological lifts and their Euler class]\label{Tfun-homology}
+\uses{Tmod-coinvariants,H-pair}
+Write $H_i^{\mathcal S}(G,S\widehat\otimes E)$ for Schwartz
+homology in the smooth moderate-growth category. In the almost
+linear Nash realization use the relative complex
+\[
+ \bigl(\textstyle\bigwedge^i(\mathfrak g/\mathfrak k)
+                 \otimes S\widehat\otimes E\bigr)_K
+\]
+with the relative Chevalley--Eilenberg differential. Its image
+is initially taken without closure. With finite-length Hausdorff
+homology the Euler class is
+$\operatorname{EP}_G(S,E)=\sum_i(-1)^i[H_i^{\mathcal S}(G,S\widehat\otimes E)]$
+in the Grothendieck group of the partner. A quotient label $\pi$
+requires $E=\pi^\vee$.
+\record{Tfun-homology}{Chen--Sun, Schwartz homologies, Theorem 7.7. Geng--Xue 2601.14832v2, sections 1 and 3.2}{howeFunctors.schwartzHomology}
+\evidence{source}
+\audit{The relative complex in the polynomial model uses $\mathcal P\otimes E_K$. Density alone need not identify the homologies of these complexes.}
+\end{definition}
+
+\begin{theorem}[Hausdorffness before separation in the Geng--Xue model]\label{Tfun-Hausdorff}
+\uses{Tfun-homology,Tmod-table}
+Work over an Archimedean local field with the action and splitting
+in Geng--Xue, section 2.2. In particular replace the symplectic
+member opposite a real odd orthogonal group by its metaplectic
+cover and use the chosen lift into the circle extension. For
+Casselman--Wallach $E$, every $H_i^{\mathcal S}(G,S\widehat\otimes E)$
+is Casselman--Wallach on the partner and vanishes for
+$i>\dim_{\mathbb R}(G/K)$. In degree zero the span of the
+relations is already closed in this model.
+\record{Tfun-Hausdorff}{Geng--Xue, Casselman--Wallach property for homological theta lifting, arXiv:2601.14832v2, Theorems 1.1, 1.4 and Proposition 3.15}{howeFunctors.hausdorff}
+\evidence{source}
+\audit{This entry uses a preprint. Match the splitting characters before applying it to a pullback model. None of the preceding separated-quotient arguments needs this stronger assertion.}
+\end{theorem}
+\begin{proofnote}{Tfun-Hausdorff}{reference}
+Use the homology comparison of Proposition 3.3 there. The relative
+complex gives the dimension cutoff. The hard input is Theorem 1.4
+for principal series. Its proof uses restriction to a parabolic
+stabilizing one isotropic line (one general linear coordinate in
+type II), an open orbit and transverse jets on the closed strata.
+The type II arguments are in sections 4--5, the type I arguments
+in sections 6--7. The inverse-limit step requires stabilization on
+homology as in Lemma 3.12.
+
+Here is the reduction of Proposition 3.15. Descend in the homological
+degree $i$, starting above the cutoff. Embed an irreducible $E$ in
+a principal series $I$ with quotient $D$. In the long exact
+sequence the terms $H_{i+1}(I),H_{i+1}(D),H_i(I)$ are known.
+The image from the first into the second is closed by strictness.
+The topology lemma 3.14 applied to the next three terms makes
+$H_i(E)$ Hausdorff. Its kernel and image at the neighboring
+terms have finite length by the Casselman--Wallach subquotient
+theorem. In this argument a subrepresentation of $H_i(I)$ is
+closed once it is a continuous image of a Fréchet moderate-growth
+representation with finite-length compact-finite quotient, by
+globalization. The same sequence for a simple quotient of a longer
+$E$ gives the length induction. The degree-zero description
+identifies Hausdorffness with closedness of the relation span.
+\end{proofnote}
+
+\begin{corollary}[Euler characteristic and general linear induction]\label{Tfun-EP}
+\uses{Tfun-Hausdorff,L-induce}
+In these type II splitting conventions put $G_j=GL_j(D)$ and write
+$\Omega_{n,m}$ for the oscillator of $(G_n,G_m)$. For normalized
+induction $i$, standard parabolics with first block of size $t$,
+$0\le t\le n$, and Casselman--Wallach inputs $E_1,E_2$,
+\[
+ \operatorname{EP}_{G_n}(\Omega_{n,m},
+       i_{P_t}^{G_n}(E_1\boxtimes E_2))
+ =
+ \begin{cases}
+ i_{Q_t}^{G_m}(E_1\boxtimes
+       \operatorname{EP}_{G_{n-t}}(\Omega_{n-t,m-t},E_2)),&t\le m,\\
+ 0,&t>m.
+ \end{cases}
+\]
+The class is additive in the tensor input.
+\record{Tfun-EP}{Geng--Xue 2601.14832v2, Theorem 1.2 and section 8. Type I modifications in Theorems 1.3, 9.2, 9.4}{howeFunctors.eulerInduction}
+\evidence{source}
+\audit{A vanishing Euler class allows cancellation between different homological degrees. It need not imply zero full lift.}
+\end{corollary}
+\begin{proofnote}{Tfun-EP}{reference}
+The homology long exact sequence consists of finite-length objects
+and terminates in both directions. Splitting it into exact triples
+gives additivity. For the formula use the type II rank filtration
+in Geng--Xue, section 4, and its alternating computation in section
+8. Terms below full rank have cancelling Euler contribution. At
+rank $t$ the regular general linear factor gives back $E_1$ by
+their Lemma 3.13, leaving the smaller oscillator and the normalized
+partner induction. This stratum is empty if $t>m$. Their convention
+uses $E_1$ in the tensor, accounting for its position on the right.
+\end{proofnote}

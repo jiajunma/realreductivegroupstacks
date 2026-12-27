@@ -1,0 +1,722 @@
+\chapter{From a group involution to its fixed subgroup}
+
+Two questions arise when one computes a symmetric space from a matrix
+model. Does the differential determine the isotropy action, including
+the action of the other components? Which compact subgroup should one
+use after passing to a finite cover? We first work with a smooth
+involution. Positivity of a form, compactness of the fixed subgroup
+and existence of polar coordinates enter at different steps.
+
+\section{The fixed subgroup and the tangent splitting}\label{sec:S-smoothInvolution}
+
+\begin{definition}[Smooth involutions and their two tangent spaces]\label{S-smoothInvolution}
+\uses{G-lie,S-theta}
+Let $G$ be a real Lie group. A smooth involution is a smooth group
+automorphism $\Theta$ satisfying $\Theta^2=1$. We allow the identity.
+Write $K_\Theta=\{g\in G\mid\Theta(g)=g\}$, $\theta=d\Theta_1$ and
+\[
+ V_a(\Theta)=\{X\in\mathfrak g_0\mid \theta X=aX\},
+ \qquad V_+=V_1(\Theta),\qquad V_-=V_{-1}(\Theta).
+\]
+The notation $\mathfrak k_0,\mathfrak p_0$ will be used for these
+spaces in the Cartan setting.
+\record{S-smoothInvolution}{Equalizer of two group homomorphisms and the derivative at the identity}{Groups.RealLieGroup.SmoothInvolution}
+\evidence{derived}
+\audit{The inverse of the automorphism is smooth because it equals the automorphism itself. No compactness or positivity is part of this definition.}
+\end{definition}
+
+\begin{lemma}[The fixed subgroup and the bracket grading]\label{S-tangentGrading}
+\uses{S-smoothInvolution,G-tangentFunctor,S-split}
+The fixed subgroup is closed. The differential is an involution,
+$\mathfrak g_0=V_+\oplus V_-$, and
+$[V_a(\Theta),V_b(\Theta)]\subseteq V_{ab}(\Theta)$ for all real
+$a,b$. Any Lie subalgebra contained in $V_-$ is abelian.
+\record{S-tangentGrading}{Manifold chain rule and the bracket of related invariant vector fields. Compare Knapp, Lie Groups Beyond an Introduction, second edition, (6.23) and (6.24)}{Groups.RealLieGroup.SmoothInvolution.isCompl}
+\evidence{derived}
+\audit{The bracket calculation uses preservation of brackets by the actual differential. Giving the fixed subgroup its embedded manifold structure requires a separate argument.}
+\end{lemma}
+\begin{proofnote}{S-tangentGrading}{complete}
+The equalizer of the identity and $\Theta$ is a subgroup and is closed
+because $G$ is Hausdorff. By \ref{G-tangentFunctor}, differentiating
+$\Theta^2=1$ gives $\theta^2=1$, and the differential satisfies
+$\theta[X,Y]=[\theta X,\theta Y]$. Apply \ref{S-split} to obtain
+the direct sum, with components $(X+\theta X)/2$ and $(X-\theta X)/2$.
+Bilinearity gives the product of the two eigenvalues. For a subalgebra
+inside $V_-$, every bracket in it also belongs to $V_+$, hence vanishes.
+\end{proofnote}
+
+\begin{lemma}[Equivariance on the whole fixed subgroup]\label{S-fixedAdjoint}
+\uses{S-smoothInvolution,G-tangentFunctor}
+Let $f\colon G\to H$ be a smooth homomorphism satisfying
+$f\Theta=\Psi f$ for smooth involutions of $G$ and $H$. With
+$\psi=d\Psi_1$ one has $df_1\theta=\psi df_1$. In particular
+\[
+ \theta\operatorname{Ad}(g)=\operatorname{Ad}(\Theta(g))\theta .
+\]
+Every $k\in K_\Theta$ preserves every $V_a(\Theta)$ under the
+adjoint action.
+\record{S-fixedAdjoint}{Differentiate equivariance and the conjugation identity at one}{Groups.RealLieGroup.SmoothInvolution.adjoint_mem_eigenspace}
+\evidence{derived}
+\audit{The assertion includes all components of the fixed subgroup. The infinitesimal bracket action alone would only control its identity component.}
+\end{lemma}
+\begin{proofnote}{S-fixedAdjoint}{complete}
+Apply the composition law of \ref{G-tangentFunctor} to $f\Theta=\Psi f$.
+For the second assertion
+write $c_g(x)=gxg^{-1}$ and differentiate $\Theta c_g=c_{\Theta(g)}\Theta$.
+For $k$ fixed by $\Theta$, the two linear operators $\theta$ and
+$\operatorname{Ad}(k)$ commute. Applying them to an eigenvector proves
+the containment. Apply the same argument to $k^{-1}$ for equality.
+\end{proofnote}
+
+\section{The form and the role of the center}\label{sec:S-compatibleForm}
+
+\begin{definition}[Compatibility with a symmetric form]\label{S-compatibleForm}
+\uses{S-smoothInvolution,S-theta,G-kv}
+Given a real bilinear form $B$ on $\mathfrak g_0$, put
+$B_\theta(X,Y)=-B(X,\theta Y)$. We call $B$ compatible with $\Theta$
+if $B$ is symmetric, invariant under $\theta$ and every
+$\operatorname{Ad}(g)$, and $B_\theta(X,X)>0$ for all $X\ne0$.
+For semisimple $\mathfrak g_0$ the Cartan test on the differential
+is positivity of the twist of the Killing form. For a reductive
+algebra with nonzero center one must specify the form on the center.
+\record{S-compatibleForm}{Knapp, Lie Groups Beyond an Introduction, second edition, (6.13) and (6.23) through (6.26). Compare the form in Knapp--Vogan, IV.3, Definition 4.29}{Groups.RealLieGroup.SmoothInvolution.CompatibleForm}
+\evidence{derived}
+\audit{The test concerns the chosen form on the full algebra. The signs prescribed on the global compact and split center in the Cartan convention require the period data.}
+\end{definition}
+
+\begin{proposition}[Orthogonality, signs and the isotropy metric]\label{S-formSigns}
+\uses{S-compatibleForm,S-tangentGrading,S-fixedAdjoint}
+Suppose $B$ is compatible with $\Theta$. Then $B$ is nondegenerate,
+the two summands are orthogonal, and $B$ is negative definite on
+$V_+$ and positive definite on $V_-$. The form $B_\theta$ is a
+$K_\Theta$-invariant inner product. Its restriction to $V_-$ equals
+$B|_{V_-}$.
+\record{S-formSigns}{Bilinearity, involutivity and invariance of the given form}{Groups.RealLieGroup.SmoothInvolution.CompatibleForm.nondegenerate}
+\evidence{derived}
+\audit{Invariance of the twisted form is asserted for the fixed subgroup. The original form is invariant under the whole group.}
+\end{proposition}
+\begin{proofnote}{S-formSigns}{complete}
+Invariance gives $B(\theta X,Y)=B(X,\theta Y)$, hence symmetry of
+the twist. For $U\in V_+$ and $V\in V_-$, invariance gives
+$B(U,V)=B(U,-V)$, so $B(U,V)=0$. On the two summands the twist
+restricts to $-B$ and $B$, respectively. If $X$ is in the radical of
+$B$, use $Y=\theta X$ to obtain $B_\theta(X,X)=0$, forcing $X=0$.
+Finally move $\theta$ past $\operatorname{Ad}(k)$ by
+\ref{S-fixedAdjoint} and apply invariance of $B$.
+\end{proofnote}
+
+\begin{lemma}[Adjoints of the infinitesimal action]\label{S-twistedAdjoint}
+\uses{S-compatibleForm,S-formSigns,S-tangentGrading}
+For a compatible form, the adjoint relative to $B_\theta$ satisfies
+\[
+ (\operatorname{ad}X)^*=-\operatorname{ad}(\theta X).
+\]
+Thus $V_+$ acts by skew-adjoint maps and $V_-$ by self-adjoint maps.
+\record{S-twistedAdjoint}{Infinitesimal invariance of the form and bracket preservation by the differential}{Groups.RealLieGroup.SmoothInvolution.twist_lie}
+\evidence{derived}
+\audit{The linear identity needs only infinitesimal invariance and bracket preservation. Deriving the former from the group action requires identifying the differential of the adjoint action.}
+\end{lemma}
+\begin{proofnote}{S-twistedAdjoint}{complete}
+Differentiate the invariance of $B$ along $\exp(tX)$, using
+$\frac{d}{dt}|_0\operatorname{Ad}(\exp(tX))Y=[X,Y]$. This gives
+$B([X,Y],Z)=-B(Y,[X,Z])$. Consequently
+\[
+ B_\theta([X,Y],Z)=B(Y,[X,\theta Z])
+                  =-B_\theta(Y,[\theta X,Z]).
+\]
+Here $\theta[\theta X,Z]=[X,\theta Z]$. Substituting the two
+eigenvalues gives the asserted signs.
+\end{proofnote}
+
+\begin{lemma}[The Killing form and all components]\label{S-killingCompatibility}
+\uses{G-tangentFunctor,S-tangentGrading,S-compatibleForm}
+Suppose the Lie algebra is semisimple and the differential of
+$\Theta$ is a Cartan involution. Then the Killing form $B$ is
+compatible with $\Theta$. Moreover
+$B([X,Y],Z)=-B(Y,[X,Z])$.
+\record{S-killingCompatibility}{Conjugation invariance and cyclicity of the trace in the adjoint representation}{Groups.RealLieGroup.SmoothInvolution.IsSemisimpleCartan.compatibleForm}
+\evidence{derived}
+\audit{Both invariance identities follow from the trace formula without a connectedness hypothesis. Positivity is the Cartan hypothesis.}
+\end{lemma}
+\begin{proofnote}{S-killingCompatibility}{complete}
+Write $D_X=\operatorname{ad}X$. Then
+$B(X,Y)=\operatorname{tr}(D_XD_Y)$ is symmetric. For any Lie
+automorphism $u$ one has $D_{uX}=uD_Xu^{-1}$. Invariance under
+$u$ follows by taking traces. Apply this to the differential of
+$\Theta$ and to that of conjugation by each $g\in G$. Finally,
+$D_{[X,Y]}=[D_X,D_Y]$, so the sum
+$B([X,Y],Z)+B(Y,[X,Z])$ is the trace of $[D_X,D_YD_Z]$ and vanishes.
+\end{proofnote}
+
+\begin{example}[Two failures of local criteria on the center]\label{S-periodTest}
+\uses{S-compatibleForm,G-kv}
+Compatibility alone allows a noncompact fixed subgroup. Even a
+compact fixed subgroup and a compatible form together allow a
+noninjective polar map.
+\record{S-periodTest}{The real additive group and the exponential parametrization of the circle}{Groups.RealLieGroup.centralPeriodExamples}
+\evidence{derived}
+\audit{These examples test the weaker form condition. In both cases the assigned sign on the central direction violates the global Cartan convention.}
+\end{example}
+\begin{proofnote}{S-periodTest}{complete}
+On $(\mathbb R,+)$ take the identity and $B(x,y)=-xy$. The twist is
+$xy$ and the fixed group is the full real line. On the circle take
+inversion and identify its tangent line with $\mathbb R$ by
+$t\mapsto e^{it}$. With $B(x,y)=xy$ the twist is again $xy$. The
+fixed group is $\{1,-1\}$ and the negative space is the full tangent
+line. The points $(1,0)$ and $(1,2\pi)$ have the same polar image.
+Both adjoint actions are trivial.
+\end{proofnote}
+
+\section{Ordinary weights in the negative tangent subspace}\label{sec:S-ordinaryWeights}
+
+\begin{definition}[Subalgebras in the negative space and their weights]\label{S-ordinaryWeights}
+\uses{S-root,S-smoothInvolution,S-tangentGrading}
+Let $\mathfrak a$ be any real Lie subalgebra contained in $V_-$.
+We call it maximal here if it is maximal among such Lie subalgebras.
+For $\alpha\in\mathfrak a^*$ put
+\[
+ W_\alpha=\bigcap_{H\in\mathfrak a}
+ \ker(\operatorname{ad}H-\alpha(H)\operatorname{id}).
+\]
+For maximal $\mathfrak a$, the restricted roots of \ref{S-root}
+are exactly the nonzero $\alpha$ with $W_\alpha\ne0$.
+The multiplicity is $\dim_{\mathbb R} W_\alpha$.
+\record{S-ordinaryWeights}{Knapp, Lie Groups Beyond an Introduction, second edition, VI.4, construction preceding Proposition 6.40}{Groups.RealLieGroup.restrictedWeightSpace}
+\evidence{derived}
+\audit{The intersection uses ordinary eigenspaces over the reals. The notation $W_0$ distinguishes the centralizer from the ambient real Lie algebra $\mathfrak g_0$.}
+\end{definition}
+
+\begin{lemma}[Maximality and the joint zero space]\label{S-maximalMinus}
+\uses{S-ordinaryWeights,S-tangentGrading}
+Maximal subalgebras inside $V_-$ exist and are precisely the maximal
+abelian subspaces of $V_-$. For any such maximal $\mathfrak a$ one has
+\[
+ V_-\cap W_0=\mathfrak a .
+\]
+\record{S-maximalMinus}{Finite dimensionality and the enlargement of a commuting family by one vector. Compare Knapp, Proposition 6.40(d)}{Groups.RealLieGroup.SmoothInvolution.minus_inf_zeroWeight}
+\evidence{derived}
+\audit{This identifies the negative part of the centralizer. The positive part can be nonzero.}
+\end{lemma}
+\begin{proofnote}{S-maximalMinus}{complete}
+The zero subalgebra is available and the dimensions are bounded.
+A subalgebra of largest dimension is maximal. By
+\ref{S-tangentGrading} every subalgebra inside $V_-$ is abelian,
+and every abelian subspace is closed under brackets. The defining
+equations identify $W_0$ with the centralizer of $\mathfrak a$, so
+$\mathfrak a\subseteq V_-\cap W_0$. Any vector $X$ in this intersection
+generates with $\mathfrak a$ the abelian subalgebra
+$\mathfrak a+\mathbb R X$ inside $V_-$. Maximality forces $X\in\mathfrak a$.
+\end{proofnote}
+
+\begin{lemma}[Addition, opposition and finiteness of weights]\label{S-weightGrade}
+\uses{S-ordinaryWeights,S-tangentGrading}
+For any $\mathfrak a$ as above,
+\[
+ [W_\alpha,W_\beta]\subseteq W_{\alpha+\beta},
+ \qquad \theta\colon W_\alpha\xrightarrow{\sim} W_{-\alpha}.
+\]
+Opposite weights have equal multiplicities. The spaces $W_\alpha$
+are independent and only finitely many are nonzero.
+\record{S-weightGrade}{Jacobi identity and independence of ordinary eigenspaces. Compare Knapp, Proposition 6.40(b,c)}{Groups.RealLieGroup.SmoothInvolution.oppositeWeightEquiv}
+\evidence{derived}
+\audit{No spectral theorem is needed for independence or opposition. Exhaustion of the Lie algebra requires a further argument.}
+\end{lemma}
+\begin{proofnote}{S-weightGrade}{complete}
+For $X\in W_\alpha$ and $Y\in W_\beta$ expand
+$[H,[X,Y]]=[[H,X],Y]+[X,[H,Y]]$. This gives the weight sum.
+Because $\theta H=-H$, the equation
+$\theta[H,X]=[\theta H,\theta X]$ puts $\theta X$ in $W_{-\alpha}$.
+The same map gives the inverse.
+
+For independence, suppose a nontrivial relation among nonzero vectors
+from pairwise distinct weight spaces has the fewest possible terms.
+It has at least two terms, of weights $\alpha$ and $\beta$ say.
+Choose $H$ with $\alpha(H)\ne\beta(H)$ and apply
+$\operatorname{ad}H-\alpha(H)\operatorname{id}$. This kills the
+first term and preserves a nonzero multiple of the second,
+contradicting minimality. Finite dimensionality now bounds the
+number of nonzero spaces.
+\end{proofnote}
+
+\begin{theorem}[Orthogonal decomposition for any negative subalgebra]\label{S-realSpectral}
+\uses{S-ordinaryWeights,S-weightGrade,S-formSigns,S-twistedAdjoint,S-killingCompatibility}
+Let $B$ be compatible with $\Theta$ and infinitesimally invariant,
+so $B([X,Y],Z)=-B(Y,[X,Z])$. For every Lie subalgebra
+$\mathfrak a\subseteq V_-$ one has a $B_\theta$-orthogonal internal
+direct sum
+\[
+ \mathfrak g_0=\bigoplus_{\alpha\in\mathfrak a^*} W_\alpha .
+\]
+In the semisimple Cartan case the Killing form satisfies these
+hypotheses. Taking $\mathfrak a$ maximal gives the decomposition
+in \ref{S-weight}.
+\record{S-realSpectral}{Spectral theorem for a commuting family of symmetric operators over the reals. Compare Knapp, Proposition 6.40(a)}{Groups.RealLieGroup.SmoothInvolution.restrictedWeightDecomposition}
+\evidence{derived}
+\audit{The infinitesimal invariance identity is explicit for a general form. The trace calculation supplies it unconditionally for the Killing form. No maximality or global polar decomposition enters the spectral argument.}
+\end{theorem}
+\begin{proofnote}{S-realSpectral}{complete}
+The operators $D_H=\operatorname{ad}H$ commute because
+$\mathfrak a$ is abelian. By \ref{S-twistedAdjoint} and $\theta H=-H$
+they are symmetric for the inner product $B_\theta$. Distinct joint
+weights differ on some $H$, hence their spaces are orthogonal by
+symmetry of $D_H$.
+
+Choose a basis of $\mathfrak a$ and diagonalize its operators in
+succession. The remaining operators preserve all previously obtained
+eigenspaces and are symmetric there. The resulting simultaneous
+eigenvectors span. On any nonzero such vector $X$, the relation
+$D_HX=\alpha(H)X$ holds for all $H$ by linearity in $H$.
+The map $r\mapsto rX$ is injective, so the joint eigenvalue
+function $\alpha$ is linear. Thus the displayed sum spans and is
+direct by \ref{S-weightGrade}. For the final assertion use
+\ref{S-killingCompatibility} and separate out $W_0$.
+\end{proofnote}
+
+\section{Rank one and the restricted Cartan integers}\label{sec:S-realTriple}
+
+\begin{lemma}[The bracket normal to a root hyperplane]\label{S-rootNormal}
+\uses{S-maximalMinus,S-weightGrade,S-formSigns,S-twistedAdjoint}
+Let $\mathfrak a\subseteq V_-$ be maximal and let $\alpha$ be a
+restricted root. For $0\ne X\in W_\alpha$ put $Y=-\theta X$
+and $T=[X,Y]$. If $B$ is compatible and infinitesimally invariant, then
+\[
+ T\in\mathfrak a,\qquad
+ B(T,U)=\alpha(U)B_\theta(X,X)\quad(U\in\mathfrak a),\qquad
+ \alpha(T)>0.
+\]
+\record{S-rootNormal}{Knapp, Lie Groups Beyond an Introduction, second edition, Proposition 6.52(a), using the negative of the involution on the second vector}{Groups.RealLieGroup.SmoothInvolution.rootNormal_pos}
+\evidence{derived}
+\audit{The sign of $Y$ matters. The proof allows root spaces of arbitrary multiplicity and uses the full compatible form.}
+\end{lemma}
+\begin{proofnote}{S-rootNormal}{complete}
+By \ref{S-weightGrade}, $Y\in W_{-\alpha}$ and $T\in W_0$.
+Also $\theta T=[-Y,-X]=-T$. Apply \ref{S-maximalMinus}.
+Infinitesimal invariance and skew symmetry of the bracket give
+\[
+ B([X,Y],U)=B(X,[Y,U])=\alpha(U)B(X,Y).
+\]
+The last factor equals $B_\theta(X,X)>0$. Since $\alpha$ is nonzero,
+the formula forces $T\ne0$. Taking $U=T$ now gives $\alpha(T)>0$
+because $B$ is positive definite on $V_-$.
+\end{proofnote}
+
+\begin{proposition}[Simultaneous real normalization]\label{S-realTriple}
+\uses{S-rootNormal,S-weightGrade}
+Under the hypotheses of \ref{S-rootNormal} there exists $c>0$ such
+that $E=cX$, $F=-\theta E$ and $H=[E,F]$ satisfy
+\[
+ H\in\mathfrak a,\qquad \alpha(H)=2,\qquad
+ [H,E]=2E,\qquad [H,F]=-2F.
+\]
+\record{S-realTriple}{The real normalization in Knapp, Proposition 6.52(b), with the same positive scale on both root vectors}{Groups.RealLieGroup.SmoothInvolution.exists_restrictedTriple}
+\evidence{derived}
+\audit{This gives a Lie algebra triple. Constructing a reflection representative in the fixed group as in \ref{S-reflect} requires exponentiation.}
+\end{proposition}
+\begin{proofnote}{S-realTriple}{complete}
+Take $c=\sqrt{2/\alpha(T)}$. Then $H=c^2T$ and $\alpha(H)=2$,
+which also shows $H\ne0$. The last two equations are the defining
+weight equations for $E$ and $F$.
+\end{proofnote}
+
+\begin{lemma}[Spectrum of a diagonal element in a finite module]\label{S-tripleSpectrum}
+\uses{S-realTriple}
+Let $k$ be a field of characteristic zero, let $L$ be a Lie algebra
+over $k$, and let $M$ be any finite-dimensional $L$-module over $k$.
+Suppose $H,E,F\in L$ satisfy the triple relations of
+\ref{S-realTriple} with $H\ne0$. Every eigenvalue in $k$ of the
+action of $H$ on $M$ is the image of an integer. The same conclusion
+holds if $\ker(H-\mu\,\operatorname{id})^r\ne0$ for some
+$r\ge1$. In particular the result applies to every finite-dimensional
+real Lie algebra representation of the triple.
+\record{S-tripleSpectrum}{Raising a given eigenvector and the elementary primitive vector argument. Compare Knapp, Corollary 1.72}{Groups.RealLieGroup.sl2Eigenvalue_integral}
+\evidence{derived}
+\audit{Only the action on $M$ is required to be finite dimensional. The statement concerns scalars in the ground field. It makes no assumption that $L$ acts by a jointly triangularizable family.}
+\end{lemma}
+\begin{proofnote}{S-tripleSpectrum}{complete}
+Given $Hv=\mu v$ with $v\ne0$, every nonzero $E^nv$ has eigenvalue
+$\mu+2n$. These scalars are distinct, so some power kills $v$.
+Write $w=E^nv$ for the last nonzero vector and $\lambda=\mu+2n$.
+The relations give
+\[
+ H F^jw=(\lambda-2j)F^jw,\qquad
+ E F^{j+1}w=(j+1)(\lambda-j)F^jw
+\]
+by induction on $j$, starting with $Ew=0$ and $Hw=\lambda w$.
+The same finite spectrum argument gives $m$ with $F^mw\ne0$ and
+$F^{m+1}w=0$. The second identity forces $\lambda=m$, so
+$\mu=m-2n$. A nonzero vector killed by a power of
+$H-\mu\,\operatorname{id}$ yields an eigenvector by taking the last
+nonzero iterate.
+\end{proofnote}
+
+\begin{theorem}[Integral pairings from a highest vector]\label{S-realInteger}
+\uses{S-realTriple,S-tripleSpectrum,S-weightGrade}
+Suppose $H\in\mathfrak a$, $\alpha(H)=2$ and $(H,E,F)$ is a real
+$\mathfrak{sl}_2$ triple with $E\in W_\alpha$. For any
+$\beta\in\mathfrak a^*$ such that $W_\beta\ne0$ one has
+$\beta(H)\in\mathbb Z$.
+\record{S-realInteger}{Finite weight support and the primitive vector argument in the representation theory of $\mathfrak{sl}_2$. Compare Knapp, Corollary 6.53}{Groups.RealLieGroup.restrictedWeight_integral}
+\evidence{derived}
+\audit{The argument works directly on real vectors. It requires neither a one-dimensional root space nor triangularizability of the full Lie algebra.}
+\end{theorem}
+\begin{proofnote}{S-realInteger}{complete}
+The weights $\beta+n\alpha$ for $n\ge0$ are distinct, since
+$\alpha(H)=2$. By \ref{S-weightGrade} there is a largest $n$ with
+$W_{\beta+n\alpha}\ne0$. Take a nonzero $v$ in this space. In the
+adjoint module $Ev=0$ and $Hv=\mu v$, where $\mu=\beta(H)+2n$.
+Apply the lowering calculation of \ref{S-tripleSpectrum} with $w=v$.
+It gives $m\ge0$ with $F^mv\ne0$ and $\mu=m$. Thus $\beta(H)=m-2n$.
+\end{proofnote}
+
+\begin{corollary}[Reflection on the restricted roots]\label{S-realReflection}
+\uses{S-realTriple,S-realInteger,S-weightGrade}
+Suppose $\mathfrak a$ is maximal and the triple of \ref{S-realInteger}
+also satisfies $F\in W_{-\alpha}$. Then the involution
+\[
+ s_\alpha(\beta)=\beta-\beta(H)\alpha
+\]
+preserves the set of restricted roots.
+\record{S-realReflection}{The lowering operators of a real $\mathfrak{sl}_2$ triple. Compare Knapp, Corollary 6.53}{Groups.RealLieGroup.SmoothInvolution.reflection_isRestrictedRoot}
+\evidence{derived}
+\audit{This proves stability of the set. Realization by a group element and preservation of multiplicities by that element are distinct assertions.}
+\end{corollary}
+\begin{proofnote}{S-realReflection}{complete}
+Since $\alpha(H)=2$, the displayed map is an involution and sends
+nonzero functionals to nonzero functionals. If $\beta(H)\ge0$, take
+$n,m,v$ from the proof of \ref{S-realInteger}. Then
+$m=\beta(H)+2n\ge n$, so $F^{m-n}v$ is nonzero. By repeated use of
+\ref{S-weightGrade} it has weight
+$\beta+n\alpha-(m-n)\alpha=s_\alpha(\beta)$.
+If $\beta(H)<0$, apply the result to $-\beta$ and then use opposition.
+\end{proofnote}
+
+\begin{corollary}[Permitted positive multiples]\label{S-realProportional}
+\uses{S-realTriple,S-realInteger}
+In the setting of \ref{S-realTriple}, suppose both $\alpha$ and
+$t\alpha$ are restricted roots and $t>0$. Then $t$ is one of
+$1/2,1,2$.
+\record{S-realProportional}{Apply the two integral pairings in opposite orders. Compare Knapp, Corollary 6.53}{Groups.RealLieGroup.SmoothInvolution.restrictedRoot_multiple}
+\evidence{derived}
+\audit{The conclusion allows a nonreduced system and does not assert existence of double roots.}
+\end{corollary}
+\begin{proofnote}{S-realProportional}{complete}
+Choose normalized triples for the two roots, with diagonal elements
+$H$ and $K$ respectively. Then $(t\alpha)(H)=2t$ and
+$\alpha(K)=2/t$ are positive integers. Their product is four, so
+$2t$ equals $1,2$ or $4$.
+\end{proofnote}
+
+\section{The restricted root pairing and the center}\label{sec:S-restrictedCoroot}
+
+In this section $\Theta$ is a smooth involution, $\mathfrak a$
+is maximal in $V_-$ and $B$ is a compatible, infinitesimally
+invariant form. We use all restricted roots, including any double
+roots. Their multiplicities remain the dimensions of the real
+weight spaces.
+
+\begin{lemma}[The normalized coroot]\label{S-restrictedCoroot}
+\uses{S-ordinaryWeights,S-realTriple,S-formSigns}
+For each restricted root $\alpha$ there is a unique $H_\alpha\in
+\mathfrak a$ such that
+\[
+ \alpha(H_\alpha)=2,\qquad
+ B(H_\alpha,U)=c_\alpha\alpha(U)\quad(U\in\mathfrak a)
+\]
+for some scalar $c_\alpha$. One has $c_\alpha>0$, the map
+$\alpha\mapsto H_\alpha$ is injective, and every normalized triple
+as in \ref{S-realTriple} has this diagonal element.
+\record{S-restrictedCoroot}{Uniqueness by positive definiteness on the negative space. Compare Knapp, Proposition 6.52(a,b)}{Groups.RealLieGroup.SmoothInvolution.restrictedCoroot}
+\evidence{derived}
+\audit{The construction is independent of the nonzero vector chosen in a root space. No choice of root basis is needed.}
+\end{lemma}
+\begin{proofnote}{S-restrictedCoroot}{complete}
+Take a normalized triple and apply infinitesimal invariance to
+$[E,F]=H_\alpha$. For $U\in\mathfrak a$ this gives
+$B(H_\alpha,U)=\alpha(U)B(E,F)$. Evaluation at the diagonal element
+gives $2c_\alpha=B(H_\alpha,H_\alpha)>0$. For two possible elements
+$H,K$ for the same root, the two evaluations of $B(H,K)$ show that
+their constants agree. Thus $H-K$ is orthogonal to all of
+$\mathfrak a$ and vanishes. If two roots give the same element,
+their constants agree and division by this positive scalar gives
+equality of the roots.
+\end{proofnote}
+
+\begin{theorem}[A finite crystallographic root pairing]\label{S-restrictedPairing}
+\uses{S-restrictedCoroot,S-realReflection,S-realInteger,S-weightGrade}
+Index the roots in $\mathfrak a^*$ and their coroots in
+$\mathfrak a$ by the same set $\Sigma$. Evaluation makes this a
+finite crystallographic root pairing. In particular
+\[
+ H_{s_\alpha\beta}=H_\beta-\alpha(H_\beta)H_\alpha,\qquad
+ \beta(H_\alpha)\in\mathbb Z .
+\]
+\record{S-restrictedPairing}{The two dual reflection formulas and the root pairing axioms. Compare Knapp, Corollary 6.53}{Groups.RealLieGroup.SmoothInvolution.restrictedRootPairing}
+\evidence{derived}
+\audit{A root pairing does not require the roots to span or the system to be reduced. Mathlib expresses those conditions separately by IsRootSystem and IsReduced.}
+\end{theorem}
+\begin{proofnote}{S-restrictedPairing}{complete}
+Evaluation is perfect in finite dimension. By \ref{S-weightGrade}
+there are finitely many roots. Both indexed maps are injective by
+construction and \ref{S-restrictedCoroot}. The diagonal values are
+two and all pairings are integral by \ref{S-realInteger}. Reflection
+permutes the roots by \ref{S-realReflection}. To identify its action
+on coroots put $K=H_\beta-\alpha(H_\beta)H_\alpha$. Direct evaluation
+gives $(s_\alpha\beta)(K)=2$. Symmetry gives
+$c_\alpha\alpha(H_\beta)=c_\beta\beta(H_\alpha)$, hence
+\[
+ B(K,U)=c_\beta\bigl(\beta(U)-\beta(H_\alpha)\alpha(U)\bigr).
+\]
+Uniqueness of the normalized coroot identifies $K$.
+\end{proofnote}
+
+\begin{proposition}[Which central directions are invisible]\label{S-rootAnnihilator}
+\uses{S-realSpectral,S-ordinaryWeights}
+The annihilator in $\mathfrak a$ of the span of all restricted
+roots is precisely $\mathfrak a\cap Z(\mathfrak g_0)$.
+\record{S-rootAnnihilator}{The adjoint action on each ordinary weight space and exhaustion by their sum}{Groups.RealLieGroup.SmoothInvolution.mem_restrictedAnnihilator}
+\evidence{derived}
+\audit{The intersection involves the Lie algebra center. Discrete central subgroups and their period data do not occur here.}
+\end{proposition}
+\begin{proofnote}{S-rootAnnihilator}{complete}
+If every root vanishes on $H$, then $\operatorname{ad}H$ kills
+each nonzero weight space, and it kills $W_0$ by definition.
+By \ref{S-realSpectral} it kills the entire Lie algebra.
+Conversely, for a central $H$ take a nonzero $X$ in each $W_\alpha$.
+Then $\alpha(H)X=[H,X]=0$, hence $\alpha(H)=0$.
+\end{proofnote}
+
+\begin{corollary}[When the pairing spans]\label{S-fullRootSystem}
+\uses{S-restrictedPairing,S-rootAnnihilator,S-restrictedCoroot,S-killingCompatibility}
+The restricted pairing is a root system on the whole pair
+$(\mathfrak a^*,\mathfrak a)$ exactly when
+$\mathfrak a\cap Z(\mathfrak g_0)=0$. In particular it is a
+crystallographic root system for a semisimple Lie algebra with a
+Cartan involution. Double roots remain allowed.
+\record{S-fullRootSystem}{Finite-dimensional duality and the normalized coroot formula. Compare Knapp, Corollary 6.53}{Groups.RealLieGroup.SmoothInvolution.isRootSystem_iff}
+\evidence{derived}
+\audit{If the split center is nonzero, a spanning system requires passing to the effective root directions. Reducedness would require an additional proof excluding proportional roots other than opposites.}
+\end{corollary}
+\begin{proofnote}{S-fullRootSystem}{complete}
+By finite-dimensional duality and \ref{S-rootAnnihilator} the roots
+span the full dual exactly under the stated condition. The positive
+form on $\mathfrak a$ identifies each coroot with a nonzero multiple
+of its root. Thus the two spanning conditions are equivalent. A
+semisimple Lie algebra has zero center, and the Killing form has
+the required properties by \ref{S-killingCompatibility}.
+\end{proofnote}
+
+\section{Compact subgroups under finite covers}\label{sec:S-finiteProper}
+
+\begin{lemma}[Properness of a finite covering homomorphism]\label{S-finiteProper}
+\uses{G-cover}
+Let $p\colon E\to G$ be a surjective Lie covering homomorphism
+with finite kernel $D$. Then $p$ is proper. In particular the full
+inverse image of a compact subgroup is compact.
+\record{S-finiteProper}{Closed quotient maps with compact fibers and the saturation identity for a subgroup kernel}{Groups.RealLieGroup.LieCover.isProperMap}
+\evidence{derived}
+\audit{The proof uses the quotient topology and finiteness of the kernel. Neither connectedness nor centrality is required.}
+\end{lemma}
+\begin{proofnote}{S-finiteProper}{complete}
+A surjective covering is open and continuous, hence a quotient map.
+For a closed set $F$ in $E$ one has $p^{-1}(p(F))=FD$. This is a
+finite union of closed translates, so $p(F)$ is closed in $G$.
+Every fiber is a translate of $D$ and is compact. To see directly
+that $p^{-1}(C)$ is compact for compact $C$, cover it by open sets.
+For each $c\in C$ take a finite subfamily covering the fiber and
+let $U_c$ be its union. Then $G\setminus p(E\setminus U_c)$ is an
+open neighborhood of $c$ whose inverse image lies in $U_c$.
+Finitely many such neighborhoods cover $C$.
+\end{proofnote}
+
+\begin{theorem}[Maximal compact subgroups and pullback]\label{S-compactInverse}
+\uses{S-finiteProper}
+For such a finite cover, $K\le G$ is maximal among compact subgroups
+if and only if $p^{-1}(K)$ is maximal among compact subgroups of $E$.
+Every maximal compact subgroup $L$ of $E$ equals $p^{-1}(p(L))$.
+Thus image and inverse image give mutually inverse bijections on the
+maximal compact subgroups.
+\record{S-compactInverse}{The order relation between image and inverse image and properness of the cover}{Groups.RealLieGroup.LieCover.maximalCompact_comap_iff}
+\evidence{derived}
+\audit{Each maximal compact subgroup upstairs contains the entire kernel. Existence and conjugacy downstairs enter separately.}
+\end{theorem}
+\begin{proofnote}{S-compactInverse}{complete}
+If $K$ is maximal compact, the inverse image is compact and any
+compact overgroup maps to a compact overgroup of $K$. By maximality
+its image lies in $K$, giving equality upstairs. Conversely, surjectivity
+gives $p(p^{-1}(K))=K$, so compactness of the inverse image implies
+compactness of $K$. Pull back any compact overgroup of $K$, use
+maximality upstairs and apply $p$ again. Finally, for maximal compact
+$L$ upstairs, the subgroup $p^{-1}(p(L))$ is a compact overgroup
+by \ref{S-finiteProper} and continuity. This proves equality.
+\end{proofnote}
+
+\begin{proposition}[Which fixed points lift]\label{S-involutionLift}
+\uses{G-cover,G-diff,S-fixedAdjoint,S-compatibleForm}
+Let $p\colon E\to G$ be a finite Lie covering homomorphism and suppose
+that smooth involutions $\Psi$ of $E$ and $\Theta$ of $G$ satisfy
+$p\Psi=\Theta p$. Then $dp_1$ identifies their respective eigenspaces
+and transports every compatible form on $\mathfrak g_0$ to a compatible
+form on $\mathfrak e_0$ by pullback. One has
+\[
+ K_\Psi\subseteq p^{-1}(K_\Theta),
+\]
+with equality if $p^{-1}(K_\Theta)$ is connected. More generally a
+connected component of that inverse image meets $K_\Psi$ exactly
+when it lies in $K_\Psi$.
+\record{S-involutionLift}{Naturality of the differential and uniqueness of continuous lifts on a connected set}{Groups.RealLieGroup.LieCover.fixed_eq_comap}
+\evidence{derived}
+\audit{Both involutions and the intertwining identity are hypotheses. Transport of tangent spaces gives no information about the choice of lifts on other components.}
+\end{proposition}
+\begin{proofnote}{S-involutionLift}{complete}
+The differential is a linear isomorphism by \ref{G-diff} and intertwines
+the two involutions by \ref{S-fixedAdjoint}. It therefore matches
+eigenvector equations in both directions. The pulled back form is
+symmetric and invariant under $d\Psi_1$ by this same identity.
+Adjoint equivariance from \ref{G-diff} gives invariance under $E$,
+and injectivity of $dp_1$ gives strict positivity of the twist
+away from zero.
+
+Equivariance gives the inclusion. On any connected subset of the
+inverse image, the inclusion and its composite with $\Psi$ are
+two lifts of the same map. The set where they coincide is closed
+by the Hausdorff property and open by local injectivity of $p$.
+Agreement at one point forces agreement throughout. For the connected
+inverse image use the identity as that point.
+\end{proofnote}
+
+\begin{example}[A fixed point with no fixed lift]\label{S-circleLift}
+\uses{S-involutionLift}
+For the square map of circles and inversion on both circles,
+the preimage of the fixed subgroup is strictly larger than the
+fixed subgroup upstairs.
+\record{S-circleLift}{The second and fourth roots of unity in the circle}{Groups.RealLieGroup.circleFixedLift}
+\evidence{derived}
+\audit{The square map is a connected central double cover. The inverse image of the fixed subgroup is disconnected.}
+\end{example}
+\begin{proofnote}{S-circleLift}{complete}
+Inversion commutes with the square map. On each circle the fixed
+subgroup is $\{1,-1\}$. The two lifts of $-1$ are $i$ and $-i$,
+and inversion exchanges them. The inverse image is
+$\{1,-1,i,-i\}$.
+\end{proofnote}
+
+\section{Components and the center of the derived group}\label{sec:G-coverComponents}
+
+\begin{lemma}[Images of components]\label{G-coverComponents}
+\uses{G-cover}
+For a surjective Lie covering homomorphism $p\colon E\to G$ the
+image of the connected component of $e\in E$ is the connected
+component of $p(e)$ in $G$. In particular $p(E^0)=G^0$.
+\record{G-coverComponents}{Local connectedness of the source, openness of a covering and translation of components}{Groups.RealLieGroup.LieCover.image_connectedComponent}
+\evidence{derived}
+\audit{The assertion concerns the image of one component. A full inverse image can have several components.}
+\end{lemma}
+\begin{proofnote}{G-coverComponents}{complete}
+Real manifold charts make $E$ locally connected. The subgroup $E^0$
+is open, so its image is open. Any open subgroup is closed because its
+complement is a union of open cosets. Thus $p(E^0)$ contains $G^0$,
+and continuity gives the reverse inclusion. Translate by $e$ and $p(e)$
+to obtain the general case.
+\end{proofnote}
+
+\begin{proposition}[Counting components by choices of lifts]\label{G-coverComponentsCount}
+\uses{G-coverComponents}
+Write $D=\ker p$ and choose one $e_c$ in $E$ over each component
+$c$ of $G$. The map
+\[
+ D\times\pi_0(G)\longrightarrow\pi_0(E),\qquad (d,c)\longmapsto[d e_c]
+\]
+is surjective. For a finite cover, finiteness of the component set
+is equivalent upstairs and downstairs. When finite one has
+$|\pi_0(G)|\le|\pi_0(E)|\le |D|\,|\pi_0(G)|$.
+\record{G-coverComponentsCount}{Surjectivity on components and the transitive action of the kernel on each fiber}{Groups.RealLieGroup.LieCover.card_components_le}
+\evidence{derived}
+\audit{The chosen lifts give a surjection of sets. They need not define a section of component groups.}
+\end{proposition}
+\begin{proofnote}{G-coverComponentsCount}{complete}
+For $x\in E$ take $c=[p(x)]$. By \ref{G-coverComponents}, the
+component of $x$ contains a point $z$ over $p(e_c)$. Then
+$d=z e_c^{-1}$ belongs to $D$ and $d e_c=z$. This proves
+surjectivity and the upper bound. The induced map on components
+from $E$ to $G$ is surjective because $p$ is, which proves the
+other assertions.
+\end{proofnote}
+
+\begin{lemma}[Commutation on a connected subgroup]\label{G-subgroupCenter}
+\uses{G-cover}
+Let $H$ be a connected subgroup of $E$ and $x\in E$. If $p(x)$
+commutes with $p(H)$, then $x$ commutes with $H$. In particular, with
+$p_H\colon H\to p(H)$ the restriction, one has
+\[
+ Z(H)=p_H^{-1}(Z(p(H))).
+\]
+If $\ker p$ is finite, then $Z(H)$ is finite exactly when $Z(p(H))$
+is finite.
+\record{G-subgroupCenter}{Uniqueness of lifts on a connected subspace and the fibers of a restricted homomorphism}{Groups.RealLieGroup.LieCover.center_comap_subgroupMap}
+\evidence{derived}
+\audit{Use the subspace topology on $H$. It need not be closed. Commuting elements of disconnected subgroups may have noncommuting lifts.}
+\end{lemma}
+\begin{proofnote}{G-subgroupCenter}{complete}
+The maps $h\mapsto hx$ and $h\mapsto xh$ have the same projection
+and agree at $1$. They agree throughout $H$ by uniqueness of lifts.
+Restricting $x$ to $H$ gives the inclusion of the full inverse image
+in the center. The reverse follows by projecting commutation and using
+surjectivity onto $p(H)$. Thus the centers map onto one another.
+Every fiber of the restricted map lies in a fiber of $p$, giving the
+finiteness assertion.
+\end{proofnote}
+
+\begin{corollary}[Testing centrality over a connected base]\label{G-centerCriterion}
+\uses{G-coverComponents,G-subgroupCenter}
+For connected $G$ the equality $Z(E)=p^{-1}Z(G)$ holds if and only
+if $\ker p$ is central in $E$. For connected $E$ the centrality
+condition is automatic.
+\record{G-centerCriterion}{The factorization of a lift into a kernel element and an element of the identity component}{Groups.RealLieGroup.LieCover.center_eq_comap_iff_of_connected_base}
+\evidence{derived}
+\audit{Connectedness of the base is used to represent every lift modulo the kernel by a point of $E^0$.}
+\end{corollary}
+\begin{proofnote}{G-centerCriterion}{complete}
+The equality puts the kernel in $Z(E)$. Conversely, if $p(x)$ is
+central, then $x$ commutes with $E^0$ by \ref{G-subgroupCenter}.
+By \ref{G-coverComponents} each $y\in E$ has the same image as some
+$z\in E^0$, hence $y=(yz^{-1})z$. The first factor commutes with $x$
+by centrality of the kernel. This proves $x\in Z(E)$. Surjectivity
+gives the other inclusion. If $E$ is connected, apply
+\ref{G-subgroupCenter} with $H=E$ to each kernel element.
+\end{proofnote}
+
+\begin{lemma}[Connectedness of the abstract derived subgroup]\label{G-connectedCommutator}
+\uses{G-lie}
+For a real Lie group $G$, the subgroup $S_G=[G^0,G^0]$ generated
+by commutators in the identity component is connected in the
+subspace topology.
+\record{G-connectedCommutator}{Connected images of the commutator maps and the subgroup property of the identity component}{Groups.RealLieGroup.isPreconnected_connectedDerived}
+\evidence{derived}
+\audit{No reductivity, closedness or comparison with an immersed analytic subgroup is required.}
+\end{lemma}
+\begin{proofnote}{G-connectedCommutator}{complete}
+For fixed $b\in G^0$, the continuous map $a\mapsto aba^{-1}b^{-1}$
+from $G^0$ to $S_G$ sends the identity to the identity. Its image
+lies in the identity component of $S_G$. This component is a subgroup
+containing all the generators as $b$ varies, hence equals $S_G$.
+\end{proofnote}
+
+\begin{theorem}[The derived center in both directions]\label{G-derivedCenterLift}
+\uses{G-coverComponents,G-subgroupCenter,G-connectedCommutator}
+For a finite Lie cover $p\colon E\to G$ put $S_E=[E^0,E^0]$ and
+$S_G=[G^0,G^0]$. Then $p(S_E)=S_G$ and
+\[
+ Z(S_E)=\{x\in S_E\mid p(x)\in Z(S_G)\}.
+\]
+Consequently $Z(S_E)$ is finite if and only if $Z(S_G)$ is finite.
+\record{G-derivedCenterLift}{Functoriality of the commutator subgroup and the center calculation for a connected subgroup}{Groups.RealLieGroup.LieCover.hasFiniteDerivedCenter_iff}
+\evidence{derived}
+\audit{The inverse image is taken inside $S_E$. The full kernel in $E$ need not lie in this derived subgroup. No centrality hypothesis on the finite cover is used.}
+\end{theorem}
+\begin{proofnote}{G-derivedCenterLift}{complete}
+The image of a commutator is the commutator of the images.
+By \ref{G-coverComponents} both entries of every commutator in
+$G^0$ lift into $E^0$. This proves the image assertion. Apply
+\ref{G-subgroupCenter} to $H=S_E$, which is connected by
+\ref{G-connectedCommutator}. The two center assertions follow.
+\end{proofnote}

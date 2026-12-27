@@ -1,0 +1,615 @@
+\chapter{Real flag manifolds and complex flag varieties}
+
+For $SL_2(\mathbb R)$, a point of the symmetric space is a point of the upper half-plane. A real flag is a line in $\mathbb R^2$, hence a point of its boundary. The complex flag variety is the whole projective line over $\mathbb C$. The distinction persists in higher rank. We first construct the real quotient from restricted roots. We then identify the complex homogeneous space in which it sits, and construct the linear model from subspaces of prescribed dimensions.
+
+\section{Real flags and their projections}\label{sec:F-realFlags}
+
+\begin{definition}[Real flags of a fixed type]\label{F-realFlags}
+\uses{G-lie,S-man,S-faceGrading}
+Take a connected linear real reductive group $G$ with the polar and Iwasawa data of \ref{S-man}. Fix a positive system of restricted roots with simple roots $\Delta$. For $F\subseteq\Delta$ let $H_F$ belong to the closed chamber with zero set $F$ on $\Delta$. Let $\mathfrak q_F$ consist of the nonnegative eigenspaces of $\operatorname{ad}H_F$, and set
+\[
+ P_F=N_G(\mathfrak q_F),\qquad
+ \mathcal F_F(G)=G/P_F,\qquad o_F=P_F .
+\]
+Use left cosets and the left action of $G$. The point $gP_F$ records the real subalgebra $\operatorname{Ad}(g)\mathfrak q_F$. The empty set of simple roots gives the finest flag and $F=\Delta$ gives a point.
+\record{F-realFlags}{Knapp, Lie Groups Beyond an Introduction, VII.7, Proposition 7.83, full normalizer convention}{Flags.realFlag}
+\evidence{derived}
+\audit{The normalizer is closed as a stabilizer in a Grassmannian. Replacing it by its identity component may add orientation data. For a group with more components the full normalizer is taken in the specified group.}
+\end{definition}
+
+\begin{proposition}[Compact model and tangent representation]\label{F-compactModel}
+\uses{F-realFlags,S-fullIwasawa,S-faceCompact,S-weight}
+Write $\mathfrak a_F=\bigcap_{\alpha\in F}\ker\alpha$. There is a $K$-equivariant diffeomorphism
+\[
+ K/Z_K(\mathfrak a_F)\longrightarrow\mathcal F_F(G),\qquad
+ kZ_K(\mathfrak a_F)\longmapsto kP_F .
+\]
+In particular the real flag manifold is compact. The representation of $P_F$ on its tangent space at $o_F$ is the adjoint action on $\mathfrak g_0/\mathfrak q_F$. As a vector space this quotient is the sum of the negative degree spaces, so
+\[
+ \dim_{\mathbb R}\mathcal F_F(G)=
+ \sum_{\alpha(H_F)>0}\dim_{\mathbb R}\mathfrak g_\alpha .
+\]
+\record{F-compactModel}{Smooth quotient theorem for closed Lie subgroups and the full Iwasawa decomposition}{Flags.compactModel}
+\evidence{derived}
+\audit{The negative degree complement is invariant under the degree zero Levi. The action of the entire parabolic is on the quotient. The proof also works with components under the hypotheses of the two compact and Iwasawa inputs.}
+\end{proposition}
+\begin{proofnote}{F-compactModel}{complete}
+Since $AN\subset P_F$, Iwasawa decomposition gives $G=KP_F$. The compact stabilizer is $Z_K(\mathfrak a_F)$ by \ref{S-faceCompact}. Differentiating $KAN$ at one gives $\mathfrak g_0=\mathfrak k_0+\mathfrak q_F$. Thus the bijection has invertible differential at the base point and, by translation, everywhere. For $p\in P_F$ the action on $\exp(tX)P_F$ replaces $X$ by $\operatorname{Ad}(p)X$. This proves the isotropy formula. The quotient discards the nonnegative degrees, and the Cartan involution pairs each remaining space with its opposite of equal dimension.
+\end{proofnote}
+
+\begin{proposition}[Projection between real flag manifolds]\label{F-realProjection}
+\uses{F-realFlags,F-compactModel,S-man,S-faceCompact}
+For $F\subseteq F'\subseteq\Delta$ one has $P_F\subseteq P_{F'}$. The map
+\[
+ \mathcal F_F(G)\longrightarrow\mathcal F_{F'}(G),\qquad gP_F\longmapsto gP_{F'}
+\]
+is a smooth locally trivial bundle. Its fiber over $o_{F'}$ has the two descriptions
+\[
+ P_{F'}/P_F \simeq Z_K(\mathfrak a_{F'})/Z_K(\mathfrak a_F).
+\]
+\record{F-realProjection}{Inclusion of face centralizers, Iwasawa coordinates and local sections of a smooth quotient}{Flags.realProjection}
+\evidence{derived}
+\audit{For a finite central Lie cover take the full inverse image of each stabilizer. Every coset map and fiber is then unchanged, since two lifts differ by an element in every such inverse image. This says nothing about the action of the kernel on a coefficient space.}
+\end{proposition}
+\begin{proofnote}{F-realProjection}{complete}
+Every $p\in P_F$ can be written $kan$. Because $AN\subset P_F$, the compact factor belongs to $K\cap P_F=Z_K(\mathfrak a_F)$. It centralizes $\mathfrak a_{F'}\subseteq\mathfrak a_F$, so all three factors belong to $P_{F'}$. The same argument applied in $P_{F'}$ identifies the two fiber descriptions, with smooth inverse given by the compact coordinate modulo $Z_K(\mathfrak a_F)$. On an open set admitting a smooth section $s$ of $G\to G/P_{F'}$, send $(x,pP_F)$ to $s(x)pP_F$. The inverse uses $s(x)^{-1}$ acting on the flag above $x$. Such sections exist since $P_{F'}$ is closed.
+\end{proofnote}
+
+\begin{lemma}[An open chart from the opposite nilradical]\label{F-oppositeChart}
+\uses{F-realFlags,F-compactModel,S-nilBCH,S-faceGrading}
+Let $\mathfrak n_F^-$ be the negative degree summand for $H_F$. The map
+\[
+ \mathfrak n_F^-\longrightarrow \mathcal F_F(G),\qquad X\longmapsto\exp(X)o_F
+\]
+is a diffeomorphism onto an open neighborhood of $o_F$.
+\record{F-oppositeChart}{Triangular action on the grading element and the inverse function theorem}{Flags.oppositeChart}
+\evidence{derived}
+\audit{This is a real smooth chart. It uses negative restricted degrees, even when the minimal parabolic has a nonsolvable compact Levi.}
+\end{lemma}
+\begin{proofnote}{F-oppositeChart}{complete}
+Negative degrees add under brackets. The nilpotent coordinates in \ref{S-nilBCH} identify this space with a subgroup of the opposite unipotent group. If $\exp X\in P_F$, then $e^{\operatorname{ad}X}H_F$ lies in $\mathfrak q_F$. Its difference from $H_F$ has strictly negative degrees, so vanishes. Factoring $e^{\operatorname{ad}X}-1$ as $\operatorname{ad}X$ times an invertible polynomial in this nilpotent operator shows $[X,H_F]=0$. Hence $X=0$. The subgroup acts freely on the orbit through $o_F$, and the differential there is the isomorphism from the chosen complement onto $\mathfrak g_0/\mathfrak q_F$. Translation makes the orbit map a local diffeomorphism everywhere. Injectivity then gives the chart.
+\end{proofnote}
+
+\begin{theorem}[Restricted Bruhat cells on a partial flag]\label{F-realCells}
+\uses{S-bruhat,F-realProjection,F-oppositeChart,F-compactModel,S-nilBCH}
+Assume $G$ is connected semisimple with finite center as in \ref{S-bruhat}. Write $W=N_K(A)/Z_K(A)$ and let $W_F$ be the pointwise stabilizer of $\mathfrak a_F$ in $W$. For representatives $\dot w\in N_K(A)$ the $N$-orbits in $\mathcal F_F(G)$ are indexed by the cosets $wW_F$. The orbit through $\dot w o_F$ has global coordinates
+\[
+ \bigoplus_{\substack{\alpha>0\\(w^{-1}\alpha)(H_F)<0}}
+ \mathfrak g_\alpha \longrightarrow N\dot w o_F,\qquad
+ X\longmapsto \exp(X)\dot w o_F .
+\]
+Its real dimension is the sum of the multiplicities of the indicated restricted roots.
+\record{F-realCells}{Projection of minimal Bruhat cells, contraction by a regular split element and nilpotent factorization}{Flags.partialBruhat}
+\evidence{derived}
+\audit{The inequality is strict. A root vanishing on the face contributes nothing. A root and its double each contribute their own root space when present.}
+\end{theorem}
+\begin{proofnote}{F-realCells}{complete}
+Project the partition in \ref{S-bruhat} to the partial flag. This gives exhaustion. If two orbits agree, write $\dot w'o_F=n\dot wo_F$. For regular positive $H$ the element $\exp(-tH)$ fixes both Weyl flags, and its conjugation contracts $n$ to one as $t$ tends to infinity. Thus the flags agree. By \ref{F-compactModel} this happens exactly when $\dot w^{-1}\dot w'\in Z_K(\mathfrak a_F)$, giving the stated cosets.
+
+Split the positive root spaces by the test in the formula into the negative and nonnegative degrees for $wH_F$. Both sums are subalgebras. Every $n\in N$ has a unique factorization $\exp X\exp Y$ in that order. Indeed the logarithm in each positive root height has linear term $X+Y$ at that height and bracket terms determined by lower heights. Projection onto the two summands recovers both terms successively. The second factor fixes $\dot w o_F$. Conjugating the first by $\dot w^{-1}$ gives the exponential of a linear subspace of $\mathfrak n_F^-$. Restricting \ref{F-oppositeChart} to this subspace proves injectivity and smoothness in both directions.
+\end{proofnote}
+
+\section{Borel subalgebras and their orbits}\label{sec:F-borelAlgebra}
+
+The adjoint action turns a Lie subalgebra into a point with a stabilizer. To see when a whole space of such points is homogeneous, first separate the order conditions on subalgebras from the choice of acting group.
+
+\begin{definition}[Borel subalgebras]\label{F-borelAlgebra}
+Let $L$ be a Lie algebra over a commutative ring $R$. A Lie subalgebra $B$ is solvable if its derived series $B^{(0)}=B$, $B^{(i+1)}=[B^{(i)},B^{(i)}]$ reaches zero in finitely many steps. Write $\mathcal B(L)$ for the set of maximal elements among the solvable $R$-Lie subalgebras, ordered by inclusion. We call them Borel subalgebras.
+\record{F-borelAlgebra}{Zierau, Representations in Dolbeault Cohomology, Lecture 1, Definition 1.1(i), for complex semisimple algebras. Extension of the order condition to commutative rings}{BorelFlag.IsBorel}
+\evidence{derived}
+\audit{The flag variety interpretation will use a complex reductive Lie algebra. The order condition alone requires no choice of roots, Cartan or group.}
+\end{definition}
+
+\begin{definition}[The containment condition for parabolic subalgebras]\label{F-parabolicAlgebra}
+\uses{F-borelAlgebra,F-realFlags}
+Let $\mathcal P(L)$ consist of those $R$-Lie subalgebras $P\subseteq L$ containing some $B\in\mathcal B(L)$. For a complex reductive Lie algebra these are the parabolic subalgebras. We allow $P=L$ whenever $\mathcal B(L)$ is nonempty.
+\record{F-parabolicAlgebra}{Etingof, MIT 18.755, Spring 2024, section 51.4, p. 277. Zierau, Lecture 1, Definition 1.1(ii)}{BorelFlag.IsParabolic}
+\evidence{derived}
+\audit{Over other rings this notation records the stated containment condition. In particular real parabolics in \ref{F-realFlags} are defined by the restricted root grading. Containing a maximal solvable real subalgebra is insufficient for that definition.}
+\end{definition}
+
+\begin{proposition}[Extending a solvable Lie subalgebra]\label{F-borelExistence}
+\uses{F-borelAlgebra}
+Suppose $L$ is Noetherian as an $R$-module. Every solvable Lie subalgebra $A\subseteq L$ lies in a Borel subalgebra. In particular $\mathcal B(L)$ is nonempty.
+\record{F-borelExistence}{The ascending chain condition applied to the subalgebra lattice}{BorelFlag.exists_borel_ge}
+\evidence{derived}
+\audit{This includes every finite-dimensional Lie algebra over a field. Maximality for inclusion suffices. There is no claim that any two choices are conjugate.}
+\end{proposition}
+\begin{proofnote}{F-borelExistence}{complete}
+Strict inclusion of Lie subalgebras gives strict inclusion of underlying submodules. The nonempty set of solvable Lie subalgebras containing $A$ therefore has a maximal element. Any larger solvable Lie subalgebra would still contain $A$. Take $A=0$ for the last assertion.
+\end{proofnote}
+
+\begin{lemma}[Minimality among parabolic subalgebras]\label{F-minimalParabolic}
+\uses{F-parabolicAlgebra}
+For any $R$ and $L$ as above the following three conditions on $P$ are equivalent. It belongs to $\mathcal B(L)$, it is minimal in $\mathcal P(L)$, and it is a solvable member of $\mathcal P(L)$.
+\record{F-minimalParabolic}{The order of subalgebras and maximality among solvable subalgebras}{BorelFlag.isBorel_iff_minimal}
+\evidence{derived}
+\audit{Minimality means that no strictly smaller member of the indicated set exists. The proof requires no ascending chain condition.}
+\end{lemma}
+\begin{proofnote}{F-minimalParabolic}{complete}
+A Borel contains itself. If a member of $\mathcal P(L)$ lies inside that Borel, it contains another Borel whose maximality forces equality throughout. Conversely each minimal member of $\mathcal P(L)$ contains a Borel, itself a member, hence is equal to it. Finally a solvable member containing a Borel equals it by maximality.
+\end{proofnote}
+
+\begin{proposition}[The Lie algebra normalizer of a Borel]\label{F-borelNormalizer}
+\uses{F-borelAlgebra}
+For $B\in\mathcal B(L)$ one has
+\[
+ \mathfrak n_L(B)=\{x\in L:[x,B]\subseteq B\}=B .
+\]
+\record{F-borelNormalizer}{Extension of a solvable ideal by a cyclic abelian quotient}{BorelFlag.IsBorel.normalizer_eq}
+\evidence{derived}
+\audit{This is an equality of Lie subalgebras over the original commutative ring. A stabilizer in a group can have components that the Lie algebra cannot detect.}
+\end{proposition}
+\begin{proofnote}{F-borelNormalizer}{complete}
+Given $x\in\mathfrak n_L(B)$, the submodule $C=Rx+B$ is a Lie subalgebra. Indeed the mixed brackets lie in $B$ and $[x,x]=0$. Thus $B$ is an ideal of $C$ and $C/B$ is generated by the single class of $x$, hence is abelian. The derived series of $C$ enters $B$ after one step and then vanishes by solvability of $B$. Maximality forces $C=B$. The reverse inclusion holds by closure under the bracket.
+\end{proofnote}
+
+\begin{lemma}[Transport of flags by Lie algebra isomorphisms]\label{F-transport}
+\uses{F-borelAlgebra,F-parabolicAlgebra}
+An $R$-Lie algebra isomorphism $e:L\to L'$ induces inclusion-preserving bijections $\mathcal B(L)\to\mathcal B(L')$ and $\mathcal P(L)\to\mathcal P(L')$ by direct image. These bijections preserve the incidence $B\subseteq P$ in both directions.
+\record{F-transport}{Restriction of a Lie equivalence to a subalgebra and invariance of the derived series}{BorelFlag.isBorel_map_iff}
+\evidence{derived}
+\audit{The maps are linear over the given base ring. Transport by an antiholomorphic involution of a complex group also involves conjugation of scalars.}
+\end{lemma}
+\begin{proofnote}{F-transport}{complete}
+The restriction to each subalgebra identifies its successive derived subalgebras with those of its image. An enlargement of the image by a solvable subalgebra pulls back to a solvable enlargement in the source. Apply the same argument to $e^{-1}$ and use that direct image preserves inclusion.
+\end{proofnote}
+
+\begin{definition}[Group actions on subalgebras]\label{F-algebraAction}
+\uses{F-transport}
+Let $H$ be a group acting on $L$ by $R$-Lie algebra automorphisms $\rho_h$ with $\rho_1=1$ and $\rho_{hh'}=\rho_h\circ\rho_{h'}$. On a Lie subalgebra $P$ take $hP=\rho_h(P)$. Set
+\[
+ H_P=\{h:\rho_h(P)=P\},\qquad
+ \mathcal O_\rho(P)=\{\rho_h(P):h\in H\}.
+\]
+The subsets $\mathcal B(L)$ and $\mathcal P(L)$ are stable under this action.
+\record{F-algebraAction}{Action on direct images and the two invariant predicates}{BorelFlag.Action}
+\evidence{derived}
+\audit{The group need not be connected or act faithfully. For an adjoint action $H_P$ is the group normalizer of the subalgebra.}
+\end{definition}
+
+\begin{proposition}[A subalgebra orbit and its stabilizer]\label{F-algebraOrbit}
+\uses{F-algebraAction,F-transport}
+For any $P\subseteq L$ as in \ref{F-algebraAction}, membership $h\in H_P$ is equivalent to $\rho_h(x)\in P\Longleftrightarrow x\in P$ for all $x\in L$. There is an $H$-equivariant bijection
+\[
+ H/H_P\longrightarrow\mathcal O_\rho(P),\qquad hH_P\longmapsto\rho_h(P).
+\]
+For $B\in\mathcal B(L)$ its orbit is all of $\mathcal B(L)$ exactly when every Borel is an image of this $B$ by the specified action.
+\record{F-algebraOrbit}{Direct images under bijections and the orbit-stabilizer theorem for left actions}{BorelFlag.Action.quotientEquiv}
+\evidence{derived}
+\audit{This bijection is on points. Giving a Lie algebra and an action by automorphisms alone supplies neither conjugacy of all Borels nor a variety structure on the orbit.}
+\end{proposition}
+\begin{proofnote}{F-algebraOrbit}{complete}
+The membership test follows by applying $\rho_h^{-1}$ to the image of $P$. Two elements $h,h'$ give the same image if and only if $h^{-1}h'$ fixes $P$. This proves the bijection and the action law proves equivariance. By \ref{F-transport} every translate of $B$ is a Borel, leaving precisely the asserted reverse inclusion.
+\end{proofnote}
+
+\begin{lemma}[Pulling back the action]\label{F-algebraPullback}
+\uses{F-algebraAction,F-algebraOrbit}
+For a group homomorphism $\pi:\widetilde H\to H$, the action $\rho\circ\pi$ has stabilizer $\pi^{-1}(H_P)$ at $P$. If $\pi$ is surjective, both actions have the same orbit and the two coset descriptions agree under $\widetilde h\mapsto\pi(\widetilde h)$.
+\record{F-algebraPullback}{Inverse image of a stabilizer and lifting elements across a surjection}{BorelFlag.Action.orbit_comp}
+\evidence{derived}
+\audit{This applies to actions pulled back to a finite central cover. It describes the base points of an orbit, leaving the action of the kernel on fibers of equivariant objects to be specified.}
+\end{lemma}
+\begin{proofnote}{F-algebraPullback}{complete}
+An element fixes $P$ upstairs precisely when its image fixes $P$ below. Every upstairs translate comes from downstairs. Surjectivity lets us lift each element giving a downstairs translate. Both coset maps of \ref{F-algebraOrbit} send representatives related by $\pi$ to the same subalgebra.
+\end{proofnote}
+
+\section{The complex flag and the real structure}\label{sec:F-complexFlags}
+
+\begin{definition}[Complex parabolics and flags]\label{F-complexFlags}
+\uses{F-realFlags}
+Let $\mathbf G$ be a connected reductive linear algebraic group over $\mathbb C$. A Borel subgroup $B$ is a maximal connected solvable closed algebraic subgroup. A parabolic $\mathbf P$ is a closed algebraic subgroup for which $\mathbf G/\mathbf P$ is complete. The corresponding partial flag variety is $\mathbf G/\mathbf P$. The full flag variety is $\mathbf G/B$.
+\record{F-complexFlags}{Milne, Reductive Groups, v2.00, 15.1--15.4, p. 63}{Flags.complexFlag}
+\evidence{source}
+\audit{Completeness here is algebraic properness over $\mathbb C$. The real quotient of \ref{F-realFlags} uses a real Lie group and a choice of restricted face.}
+\end{definition}
+
+\begin{theorem}[Homogeneous spaces of parabolics]\label{F-parabolicOrbit}
+\uses{F-complexFlags}
+A closed algebraic subgroup $\mathbf P\subseteq\mathbf G$ is parabolic precisely when it contains a Borel subgroup. Such $\mathbf P$ is connected and equals its normalizer. Its homogeneous space is smooth and projective, and its points classify the conjugates of $\mathbf P$ by $g\mathbf P\mapsto g\mathbf Pg^{-1}$. In particular $\mathbf G/B$ classifies all Borel subgroups.
+\record{F-parabolicOrbit}{Milne, Reductive Groups, v2.00, sections 11 and 15.1--15.7. Zierau, Lecture 1, Corollary 1.8 and Theorems 1.10--1.12}{Flags.parabolicOrbit}
+\evidence{source}
+\audit{All subgroups in this assertion are algebraic over $\mathbb C$. The analogous real full normalizer can have several components.}
+\end{theorem}
+\begin{proofnote}{F-parabolicOrbit}{reference}
+Use existence and conjugacy of Borels and the parabolicity of a Borel in Milne 15.1--15.5. A subgroup containing a Borel is then parabolic. Conversely a Borel acting on the complete quotient has a fixed point by the Borel fixed point theorem. If that point is $g\mathbf P$, then $g^{-1}Bg\subseteq\mathbf P$. Connectedness and self-normalization follow from 15.7. The algebraic homogeneous space is smooth and quasi-projective by the quotient theorem. Completeness makes its locally closed image in projective space closed. Finally the stabilizer for conjugation is the normalizer, giving the claimed parametrization.
+\end{proofnote}
+
+\begin{theorem}[Borel subalgebras and the abstract Cartan]\label{F-borelOrbit}
+\uses{F-parabolicOrbit,F-borelAlgebra,F-algebraOrbit}
+Write $\mathfrak g=\operatorname{Lie}\mathbf G$ and $\mathfrak b=\operatorname{Lie}B$. The assignment
+\[
+ gB\longmapsto\mathfrak b_x=\operatorname{Ad}(g)\mathfrak b
+\]
+identifies points of $\mathbf G/B$ with maximal solvable Lie subalgebras of $\mathfrak g$. For each such $x$, transport by $g$ induces an isomorphism
+\[
+ \mathfrak b/[\mathfrak b,\mathfrak b]\ \longrightarrow\
+ \mathfrak b_x/[\mathfrak b_x,\mathfrak b_x]
+\]
+independent of the lift $g$. These quotients realize a common abstract Cartan algebra.
+\record{F-borelOrbit}{Etingof, MIT 18.745, Fall 2020, Lecture 15, Corollary 15.21 and MIT 18.755, Spring 2024, Proposition 51.9. Exponential generation and the parabolic normalizer theorem}{Flags.borelOrbit}
+\evidence{derived}
+\audit{The canonical transport is on the quotient. A splitting to a Cartan subalgebra inside each Borel requires a choice.}
+\end{theorem}
+\begin{proofnote}{F-borelOrbit}{reference}
+Embed $\mathbf G$ faithfully as a closed matrix group. Lie's theorem in the cited corollary puts any solvable Lie subalgebra in an upper triangular algebra after a change of basis. Intersect $\mathbf G$ with the resulting triangular group and take the identity component. Its Lie algebra contains the given subalgebra, since the corresponding one-parameter subgroups lie in the intersection. This connected solvable algebraic group lies in a Borel. If the subalgebra contains $\mathfrak b$, the resulting Borel contains $B$ by exponential generation, hence equals $B$. This proves both maximality and exhaustion. The stabilizer of $\mathfrak b$ is the normalizer of $B$ by connectedness, hence is $B$ itself. The differential of the action of $B$ on its Lie algebra modulo brackets is zero. Connectedness makes the action trivial, proving independence of the lift.
+\end{proofnote}
+
+\begin{theorem}[Complex parabolic subalgebras and subgroups]\label{F-parabolicCorrespondence}
+\uses{F-parabolicOrbit,F-borelOrbit,F-parabolicAlgebra,F-algebraOrbit}
+For a connected complex reductive algebraic group $\mathbf G$, taking Lie algebras identifies its parabolic subgroups with $\mathcal P(\mathfrak g)$. The inverse sends $\mathfrak q$ to the full stabilizer $N_{\mathbf G}(\mathfrak q)$ under the adjoint action. The points of a fixed partial flag variety $\mathbf G/\mathbf P$ thus correspond to the conjugates of $\operatorname{Lie}\mathbf P$.
+\record{F-parabolicCorrespondence}{Etingof, MIT 18.755, Spring 2024, sections 51.1 and 51.4. Stabilizer calculation using the absolute root decomposition}{Flags.parabolicCorrespondence}
+\evidence{derived}
+\audit{Fixing the orbit fixes the parabolic type. Different types may occur in $\mathcal P(\mathfrak g)$.}
+\end{theorem}
+\begin{proofnote}{F-parabolicCorrespondence}{reference}
+Every parabolic group contains a Borel, hence its Lie algebra contains a Borel algebra by \ref{F-borelOrbit}. Conversely let $\mathfrak q$ contain $\operatorname{Lie} B$ and choose a maximal torus of $B$ with Lie algebra $\mathfrak h$. The absolute root decomposition of Etingof, section 51.1, has zero space $\mathfrak h$ and nonzero roots on the other summands. Take $H\in\mathfrak h$ regular. The subalgebra $\mathfrak q$ contains $\mathfrak h$ and is stable under $\operatorname{ad} H$. Thus $\operatorname{ad} H$ is invertible on $\mathfrak g/\mathfrak q$. Any element normalizing $\mathfrak q$ has class killed by this operator and hence belongs to $\mathfrak q$.
+
+The stabilizer of $\mathfrak q$ in the Grassmannian is algebraic. Its Lie algebra is the Lie normalizer just computed, since differentiating the stabilizer condition gives $[X,\mathfrak q]\subseteq\mathfrak q$ and this inclusion implies invariance under $\exp(tX)$. It contains $B$ by connectedness and exponential generation. Hence it is parabolic and connected by \ref{F-parabolicOrbit}. A connected Lie subgroup is determined by its Lie algebra, proving uniqueness. Apply \ref{F-algebraOrbit} to obtain the description of the cosets.
+\end{proofnote}
+
+\begin{proposition}[A real flag inside a complex partial flag]\label{F-realForm}
+\uses{F-realFlags,F-compactModel,F-parabolicCorrespondence,S-standardRootSets}
+Suppose $\sigma$ is an antiholomorphic group involution of $\mathbf G$ from a real algebraic structure and $G=(\mathbf G^\sigma)^0$ has the data of \ref{F-realFlags}. Let $\mathbf P$ be the connected complex parabolic with Lie algebra $\mathbb C\otimes_{\mathbb R}\mathfrak q_F$. Then $\sigma(\mathbf P)=\mathbf P$, and
+\[
+ G/P_F\longrightarrow (\mathbf G/\mathbf P)^\sigma,\qquad
+ gP_F\longmapsto g\mathbf P
+\]
+is a diffeomorphism onto the connected component of the base point. Its image is a compact totally real submanifold whose real dimension equals the complex dimension of the ambient flag variety.
+\record{F-realForm}{Real tangent spaces of an antiholomorphic involution and the full normalizer convention}{Flags.realFormComponent}
+\evidence{derived}
+\audit{The complexification of a minimal real parabolic need not be a Borel. Other components of the real group may move the base component, so specifying the acting group is essential.}
+\end{proposition}
+\begin{proofnote}{F-realForm}{complete}
+The complexified parabolic algebra in \ref{S-standardRootSets} contains a Borel algebra. By \ref{F-parabolicCorrespondence} its full stabilizer is the connected parabolic $\mathbf P$. Invariance of the algebra under conjugation gives $\sigma$-stability of its stabilizer. A real element preserves the complexification if and only if it preserves the real fixed subspace $\mathfrak q_F$. Thus $G\cap\mathbf P=P_F$.
+
+At the base point the complex tangent space is the complexification of $\mathfrak g_0/\mathfrak q_F$, with its ordinary conjugation. The fixed set is locally a smooth submanifold with fixed tangent space, as is seen in exponential coordinates for a Riemannian metric averaged over the involution. The indicated injection has invertible real differential onto that tangent space. Translation gives openness everywhere on its image. Compactness gives closedness and connectedness of $G$ gives one component. The fixed tangent space intersects its multiple by $i$ trivially.
+\end{proofnote}
+
+\section{Flags of vector subspaces}\label{sec:F-linearFlags}
+
+\begin{definition}[The space of flags with specified dimensions]\label{F-linearFlags}
+Let $k$ be a field, $V$ an $n$-dimensional $k$-vector space and $D\subseteq\{0,\ldots,n\}$. Define
+\[
+ \operatorname{Fl}_D(V)=
+ \{(U_d)_{d\in D}:\ \dim_k U_d=d,\quad
+                  d\le e\Rightarrow U_d\subseteq U_e\}.
+\]
+Each $U_d$ is a linear subspace of $V$. The left action of $GL(V)$ takes simultaneous images. If $D=\{d\}$ this is the Grassmannian of $d$-planes. Taking all dimensions gives the full flag. Adding or removing either endpoint does not alter the choices. An empty list of dimensions gives a singleton.
+\record{F-linearFlags}{Brion, Lectures on the geometry of flag varieties, arXiv:math/0410240v1, sections 1.1--1.2. Linear definition over any field}{LinearFlag.points}
+\evidence{derived}
+\audit{The point set is defined by incidence and dimension. Transitivity and a quotient description are separate assertions. In the formal model the index is a subset of the finite order with $n+1$ elements.}
+\end{definition}
+
+\begin{lemma}[The coordinate flag]\label{F-coordinate}
+\uses{F-linearFlags}
+Index an ordered basis $b$ from $0$ through $n-1$ and let
+\[
+ E_d(b)=\operatorname{span}_k\{b_j:j<d\}.
+\]
+Then $\dim E_d(b)=d$, and the restrictions $E_D(b)$ form a flag of every indicated type. A vector belongs to $E_d(b)$ exactly when its coordinates in positions $i\ge d$ vanish. For $g\in GL(V)$ one has $gE_d(b)=E_d(gb)$.
+\record{F-coordinate}{Independence and uniqueness of basis coordinates. Mathlib, LinearAlgebra/Basis/Flag}{LinearFlag.finrank_flag}
+\evidence{derived}
+\audit{All index inequalities use the column convention. The coordinate flag of full type represents a maximal chain in the subspace lattice.}
+\end{lemma}
+\begin{proofnote}{F-coordinate}{complete}
+The first $d$ basis vectors are independent and span the stated space. Each subsequent step adjoins one vector outside the earlier span. The unique expansion in the full basis gives the zero-coordinate test. Applying an invertible linear map to a span gives the span of the images.
+\end{proofnote}
+
+\begin{theorem}[Existence of a basis adapted to every partial flag]\label{F-adapted}
+\uses{F-coordinate}
+Every $U\in\operatorname{Fl}_D(V)$ admits an ordered basis $b$ with $U_d=E_d(b)$ for every $d\in D$.
+\record{F-adapted}{Induction on the length of an independent family with prescribed incidence}{LinearFlag.exists_adapted_basis}
+\evidence{derived}
+\audit{No splitting, standard coordinates, prior orbit classification or requirement that the dimensions be consecutive is imposed.}
+\end{theorem}
+\begin{proofnote}{F-adapted}{complete}
+After choosing $m$ independent vectors require that the vector with index $j<m$ belong to every $U_d$ with $j<d$. For $m<n$ let $d$ be the smallest retained dimension greater than $m$ if one exists. Choose $b_m$ in $U_d$ outside the span of the preceding vectors. Its existence follows from $d>m$, and nesting puts it in every larger retained space. When no such $d$ exists, choose $b_m$ in $V$ outside the span. Starting from the empty family gives $n$ independent vectors, hence a basis. For each retained $d$ the first $d$ vectors lie in $U_d$. Equality follows from the two dimensions.
+\end{proofnote}
+
+\begin{definition}[Standard stabilizer for a set of dimensions]\label{F-linearParabolic}
+\uses{F-coordinate}
+For an ordered basis $b$ and retained dimensions $D$ put
+\[
+ P_D(b)=\operatorname{Stab}_{GL(V)}(E_D(b)),\qquad
+ B(b)=P_{\{0,\ldots,n\}}(b).
+\]
+The group acts on vectors on the left. Let $g_{ij}$ be the $i$th coordinate of $gb_j$.
+\record{F-linearParabolic}{Subgroup stabilizing all members of the coordinate flag}{LinearFlag.parabolic}
+\evidence{derived}
+\audit{The notation names subgroups of linear automorphisms over $k$. The algebraic Borel and parabolic assertions for $k=\mathbb C$ use the complex group results separately.}
+\end{definition}
+
+\begin{proposition}[A coordinate test for the block upper triangular subgroup]\label{F-blockUpper}
+\uses{F-linearParabolic,F-coordinate}
+An automorphism $g$ belongs to $P_D(b)$ precisely when
+\[
+ g_{ij}=0\qquad\text{whenever there is }d\in D\text{ with }j<d\le i .
+\]
+Thus the positive successive differences of the ordered elements of $D\cup\{0,n\}$ give the block sizes. In particular $g\in B(b)$ precisely when $g_{ij}=0$ for $j<i$.
+\record{F-blockUpper}{Coordinate membership from the first basis vectors. Compare Brion, section 1.2, p. 7}{LinearFlag.mem_parabolic_iff}
+\evidence{derived}
+\audit{Invertibility enters the converse. For an arbitrary endomorphism the same equations characterize containment of images.}
+\end{proposition}
+\begin{proofnote}{F-blockUpper}{complete}
+The inclusion $gE_d(b)\subseteq E_d(b)$ can be tested on $gb_j$ for $j<d$. Apply the zero-coordinate criterion in \ref{F-coordinate}. Equality follows since an automorphism preserves dimension. For a full flag and $j<i$ use $d=j+1$. Conversely every forbidden position satisfies $j<i$.
+\end{proofnote}
+
+\begin{theorem}[The homogeneous space of all flags of a given type]\label{F-quotient}
+\uses{F-adapted,F-linearParabolic}
+For any basis $b$ the map
+\[
+ GL(V)/P_D(b)\longrightarrow\operatorname{Fl}_D(V),\qquad
+ gP_D(b)\longmapsto gE_D(b)
+\]
+is an equivariant bijection. In particular $GL(V)$ acts transitively on the incidence space.
+\record{F-quotient}{Adapted bases and the orbit-stabilizer theorem for left actions}{LinearFlag.quotientEquiv}
+\evidence{derived}
+\audit{This is a statement about sets with a group action, including finite fields. It also applies to the real and complex points of the linear flag varieties.}
+\end{theorem}
+\begin{proofnote}{F-quotient}{complete}
+For a flag $U$ take an adapted basis $c$ by \ref{F-adapted}. The linear automorphism sending $b_j$ to $c_j$ carries $E_D(b)$ to $U$. This proves surjectivity. The images for $g,h$ agree exactly when $g^{-1}h$ fixes the coordinate flag, which means $gP_D(b)=hP_D(b)$. Equivariance is associativity of the action.
+\end{proofnote}
+
+\begin{proposition}[Forgetting subspaces and refining a flag]\label{F-forget}
+\uses{F-quotient,F-adapted}
+Let $D'\subseteq D$. Then $P_D(b)\subseteq P_{D'}(b)$. Under \ref{F-quotient}, restriction of the tuple to $D'$ is the equivariant surjection $gP_D(b)\mapsto gP_{D'}(b)$. A flag $U$ of type $D'$ can be refined by choosing a flag in each successive quotient $U_e/U_d$ for consecutive $d<e$ in $D'\cup\{0,n\}$. The dimensions to retain in that quotient are $i-d$ for $i\in D$ with $d<i<e$.
+\record{F-forget}{Projection of left cosets and the correspondence theorem for subspaces. Compare Brion, section 1.2, p. 7}{LinearFlag.forget_surjective}
+\evidence{derived}
+\audit{Restriction and stabilizer inclusion require only incidence. The formal surjectivity proof uses an adapted basis. Identification of the product of smaller flag varieties is a further geometric assertion.}
+\end{proposition}
+\begin{proofnote}{F-forget}{complete}
+A transformation fixing all entries fixes every retained entry. Restriction commutes with taking images. Choose a basis adapted to $U$ and keep all its spans at dimensions in $D$. This constructs a lift. Within one interval, taking the image modulo $U_d$ and taking the full inverse image under $U_e\to U_e/U_d$ are inverse inclusion-preserving operations. Dimensions change by $d$. Choices on different intervals meet at fixed endpoints and hence are independent.
+\end{proofnote}
+
+\section{The Lie algebra stabilizing a linear flag}\label{sec:F-endomorphisms}
+
+\begin{definition}[Endomorphisms preserving a flag]\label{F-endomorphisms}
+\uses{F-linearFlags}
+For $U\in\operatorname{Fl}_D(V)$ set
+\[
+ \mathfrak p(U)=\{X\in\operatorname{End}_k(V):XU_d\subseteq U_d
+       \text{ for every }d\in D\}.
+\]
+This is a Lie subalgebra for the commutator $[X,Y]=XY-YX$, since both compositions preserve every indicated subspace. A refinement of a flag imposes more conditions, so forgetting entries enlarges the subalgebra.
+\record{F-endomorphisms}{Endomorphisms preserving each term of a filtration and the commutator bracket}{FlagStabilizer.stabilizer}
+\evidence{derived}
+\audit{This construction works over any field. The algebra is defined using actual invariant subspaces, without requiring a tangent functor for algebraic groups.}
+\end{definition}
+
+\begin{lemma}[The matrix of a flag-preserving endomorphism]\label{F-endomorphismMatrix}
+\uses{F-endomorphisms,F-blockUpper,F-coordinate}
+For the coordinate flag $E_D(b)$ the condition $X\in\mathfrak p(E_D(b))$ is exactly $X_{ij}=0$ whenever $j<d\leq i$ for some $d\in D$. In particular the subalgebra of the full flag is carried by the matrix isomorphism to the upper triangular Lie algebra $\mathfrak b_n(k)$. The invertible elements of the stabilizer algebra are precisely the group $P_D(b)$.
+\record{F-endomorphismMatrix}{Spanning vectors for coordinate flags and the common system of zero entries}{FlagStabilizer.mem_standard_iff}
+\evidence{derived}
+\audit{Columns record the images of the ordered basis vectors. For noninvertible maps only containment is required.}
+\end{lemma}
+\begin{proofnote}{F-endomorphismMatrix}{complete}
+It suffices to test $Xb_j$ for $j<d$. Membership in $E_d(b)$ says exactly that coordinates at all $i\geq d$ vanish. The full set of cuts detects every entry below the diagonal. The matrix isomorphism preserves products and hence brackets. An invertible endomorphism satisfying these equations belongs to $P_D(b)$ by \ref{F-blockUpper}. Its inverse then also preserves the flag.
+\end{proofnote}
+
+\begin{proposition}[Solvability of the triangular algebra]\label{F-upperSolvable}
+\uses{F-endomorphismMatrix,F-borelAlgebra}
+Over any commutative ring $R$ the upper triangular Lie algebra $\mathfrak b_n(R)$ has zero $n$th derived subalgebra.
+\record{F-upperSolvable}{Filtration by superdiagonal distance. Mathlib, Matrix.IsUpperTriangular.lie and Matrix.BlockTriangularFrom.lie}{FlagStabilizer.upper_derived_eq_bot}
+\evidence{derived}
+\audit{The bound includes $n=0$. No division or algebraic closure is involved.}
+\end{proposition}
+\begin{proofnote}{F-upperSolvable}{complete}
+Let $T_r$ consist of matrices with $X_{ij}=0$ when $j-i<r$, so $T_0=\mathfrak b_n(R)$ and $T_n=0$. In a product of two matrices the distances of the two factors in each summand add. Hence $[T_r,T_s]\subseteq T_{r+s}$. In particular each $T_r$ for $r\geq0$ is an ideal in $T_0$. The diagonal of a product of upper triangular matrices is the product of the diagonals. Commutativity of $R$ gives $[T_0,T_0]\subseteq T_1$. For $r\geq1$ one has $2r\geq r+1$. Induction now places the $r$th derived algebra inside $T_r$.
+\end{proofnote}
+
+\begin{lemma}[A rank one obstruction to solvability]\label{F-tripleObstruction}
+\uses{F-borelAlgebra}
+Let $k$ be a field with $2\ne0$. If a $k$-Lie algebra contains elements $h,e,f$ satisfying
+\[
+ h\ne0,\qquad [e,f]=h,\qquad [h,e]=2e,\qquad [h,f]=-2f ,
+\]
+then it is not solvable.
+\record{F-tripleObstruction}{Induction in the derived series using the defining relations of an sl2 triple}{FlagStabilizer.not_solvable_of_triple}
+\evidence{derived}
+\audit{The only invertibility used is that of $2$. The statement does not require a classification of simple Lie algebras.}
+\end{lemma}
+\begin{proofnote}{F-tripleObstruction}{complete}
+All three elements belong to the zeroth derived algebra. If all belong to a given term, the three commutators belong to the next term. Dividing by $2$ recovers $e$ and $f$ there as well as $h$. Since $h\ne0$, the series cannot terminate.
+\end{proofnote}
+
+\begin{theorem}[Maximality of the upper triangular Lie algebra]\label{F-upperBorel}
+\uses{F-upperSolvable,F-tripleObstruction,F-borelAlgebra}
+For every field $k$ of characteristic different from two, $\mathfrak b_n(k)$ is a Borel subalgebra of $\mathfrak{gl}_n(k)$.
+\record{F-upperBorel}{Extraction of one lower matrix unit by successive diagonal brackets. Compare Etingof, MIT 18.755, Spring 2024, section 51.5}{FlagStabilizer.upper_isBorel}
+\evidence{derived}
+\audit{Over a nonclosed field this proves maximality of this particular solvable subalgebra. It gives no conjugacy assertion for arbitrary maximal solvable subalgebras over that field.}
+\end{theorem}
+\begin{proofnote}{F-upperBorel}{complete}
+Let a solvable subalgebra containing $\mathfrak b_n(k)$ contain $X$ with $X_{ij}\ne0$ for some $i>j$. Write $E_{ab}$ for the matrix units. The double bracket
+\[
+ [[E_{ii},X],E_{jj}]=X_{ij}E_{ij}+X_{ji}E_{ji}
+\]
+belongs to the subalgebra. The second summand is upper triangular. Subtract it and divide by $X_{ij}$ to obtain $E_{ij}$. The three elements $E_{ii}-E_{jj},E_{ij},E_{ji}$ then satisfy \ref{F-tripleObstruction}, a contradiction. Solvability itself follows from \ref{F-upperSolvable}.
+\end{proofnote}
+
+\begin{theorem}[From a linear flag to a parabolic subalgebra]\label{F-stabilizerParabolic}
+\uses{F-adapted,F-endomorphismMatrix,F-upperBorel,F-transport,F-parabolicAlgebra,F-forget}
+Over a field of characteristic different from two, $\mathfrak p(U)$ is a Borel subalgebra for every full flag $U$. For every partial flag it belongs to $\mathcal P(\operatorname{End}_k V)$.
+\record{F-stabilizerParabolic}{Matrix transport in an adapted basis and extension of a partial flag to a complete flag}{FlagStabilizer.isParabolic_stabilizer}
+\evidence{derived}
+\audit{For $k=\mathbb C$ this is the Lie algebra condition in \ref{F-parabolicAlgebra}. For $k=\mathbb R$ the result applies to subspace flags of a real vector space.}
+\end{theorem}
+\begin{proofnote}{F-stabilizerParabolic}{complete}
+An adapted basis identifies the full stabilizer with the upper triangular algebra by \ref{F-endomorphismMatrix}. Apply \ref{F-upperBorel} and \ref{F-transport}. For a partial flag, use \ref{F-forget} to refine it to a full flag. The full stabilizer lies in the partial stabilizer and supplies the required Borel.
+\end{proofnote}
+
+\begin{proposition}[Recovering a flag from its endomorphisms]\label{F-recoverFlag}
+\uses{F-endomorphisms,F-adapted,F-coordinate}
+For two flags $U,W$ of the same type $D$ over any field, $\mathfrak p(U)\subseteq\mathfrak p(W)$ implies $U=W$.
+\record{F-recoverFlag}{Coordinate projections and rank one operators in an adapted basis}{FlagStabilizer.eq_of_stabilizer_le}
+\evidence{derived}
+\audit{The type is fixed. The same subalgebra cannot detect whether the tautological endpoints were recorded.}
+\end{proposition}
+\begin{proofnote}{F-recoverFlag}{complete}
+Take a basis adapted to $U$. If some $x\in W_d$ has nonzero coordinate $x_j$ with $j\geq d$, the rank one maps $v\mapsto v_j b_i$ for $i\leq j$ preserve $U$, hence $W$. Thus $x_j b_i\in W_d$ for every $i\leq j$. Dividing by $x_j$ gives $E_{j+1}(b)\subseteq W_d$, impossible since $j+1>d$. The zero-coordinate test gives $W_d\subseteq U_d$ and dimensions give equality for each retained $d$.
+\end{proofnote}
+
+\begin{theorem}[The adjoint orbit of a linear stabilizer]\label{F-endomorphismOrbit}
+\uses{F-recoverFlag,F-quotient,F-algebraOrbit,F-endomorphismMatrix}
+For any field and any basis $b$, the map $U\mapsto\mathfrak p(U)$ is a $GL(V)$-equivariant bijection from $\operatorname{Fl}_D(V)$ onto the conjugacy orbit of $\mathfrak p(E_D(b))$ under $X\mapsto gXg^{-1}$. The group normalizer of $\mathfrak p(E_D(b))$ is exactly $P_D(b)$.
+\record{F-endomorphismOrbit}{Conjugation of endomorphisms preserving a subspace and recovery of the underlying flag}{FlagStabilizer.orbitEquiv}
+\evidence{derived}
+\audit{The point set was defined by simultaneous incidence. The proof of transitivity used adapted bases. The orbit here is confined to a chosen type.}
+\end{theorem}
+\begin{proofnote}{F-endomorphismOrbit}{complete}
+An endomorphism $X$ preserves $U_d$ exactly when $gXg^{-1}$ preserves $gU_d$. Hence the assignment is equivariant, and \ref{F-quotient} gives the indicated image. Injectivity follows from \ref{F-recoverFlag}. Consequently an element normalizes the stabilizer algebra exactly when it fixes the original flag.
+\end{proofnote}
+
+\section{Exhausting the Borel subalgebras of an endomorphism algebra}\label{sec:F-lieStep}
+
+\begin{lemma}[Extending an invariant subspace by one dimension]\label{F-lieStep}
+\uses{F-borelAlgebra}
+Let $k$ be an algebraically closed field of characteristic zero, $L$ a solvable $k$-Lie algebra and $V$ a finite-dimensional $L$-module over $k$. For every proper invariant subspace $P\subset V$ there is an invariant subspace $Q\supseteq P$ with $\dim Q=\dim P+1$.
+\record{F-lieStep}{Lie's theorem, Etingof, MIT 18.745, Fall 2020, Lecture 15. Mathlib, LieModule.exists\_nontrivial\_weightSpace\_of\_isSolvable}{LinearBorel.exists_extension}
+\evidence{derived}
+\audit{The common eigenvector theorem applies to the action on the quotient. The image algebra in its endomorphism algebra is finite-dimensional even when $L$ is not.}
+\end{lemma}
+\begin{proofnote}{F-lieStep}{reference}
+The nonzero finite-dimensional quotient $V/P$ is a Lie module. The image of $L$ in its endomorphism algebra is solvable, since the map onto the image carries successive derived terms onto the corresponding derived terms. Lie's theorem provides a nonzero simultaneous weight vector $\bar v$ for this action. Its line is invariant. Pull the line back to $V$ and choose a lift $v$ of $\bar v$. The resulting subspace is $Q=P+kv$ with $v\notin P$, giving the required dimension and invariance.
+\end{proofnote}
+
+\begin{proposition}[A full flag of invariant subspaces]\label{F-invariantChain}
+\uses{F-lieStep,F-linearFlags,F-endomorphisms}
+Under the hypotheses of \ref{F-lieStep}, there is an increasing sequence of invariant subspaces $U_0,\ldots,U_n$, where $n=\dim V$, with $\dim U_i=i$. In particular every solvable Lie subalgebra of $\operatorname{End}_k V$ is contained in $\mathfrak p(U)$ for some full flag $U$.
+\record{F-invariantChain}{Iteration of the invariant line construction in successive quotients}{LinearBorel.exists_invariant_chain}
+\evidence{derived}
+\audit{This also treats the zero-dimensional space. No choice of a complement stable under $L$ is required.}
+\end{proposition}
+\begin{proofnote}{F-invariantChain}{complete}
+Start at $U_0=0$. At step $i<n$ apply \ref{F-lieStep} to $U_i$ to obtain $U_{i+1}$. The dimension increases by one at each step, so $U_n=V$. For a solvable subalgebra of endomorphisms use its tautological action on $V$. Invariance of each term is exactly containment in the stabilizer of the resulting flag.
+\end{proofnote}
+
+\begin{theorem}[A full flag for each Borel subalgebra]\label{F-linearBorel}
+\uses{F-stabilizerParabolic,F-recoverFlag,F-invariantChain,F-endomorphismOrbit}
+Let $V$ be a finite-dimensional vector space over an algebraically closed field of characteristic zero. Then $U\mapsto\mathfrak p(U)$ is a $GL(V)$-equivariant bijection from full flags onto $\mathcal B(\operatorname{End}_k V)$. In particular every Borel subalgebra stabilizes a unique full flag.
+\record{F-linearBorel}{Simultaneous triangularization, maximality and reconstruction from rank one operators}{LinearBorel.equiv}
+\evidence{derived}
+\audit{This bijection on points uses the intrinsic maximal solvability predicate. The projective geometry of the incidence variety is a separate assertion.}
+\end{theorem}
+\begin{proofnote}{F-linearBorel}{complete}
+Full stabilizers are Borels by \ref{F-stabilizerParabolic}. For any Borel $B$, \ref{F-invariantChain} gives a full flag $U$ with $B\subseteq\mathfrak p(U)$. Solvability of the latter and maximality force equality. The same argument for any other invariant full flag followed by \ref{F-recoverFlag} proves uniqueness. Equivariance is \ref{F-endomorphismOrbit}.
+\end{proofnote}
+
+\begin{corollary}[Conjugacy of linear Borels]\label{F-borelConjugacy}
+\uses{F-linearBorel,F-quotient,F-algebraOrbit,F-endomorphismOrbit}
+With the hypotheses of \ref{F-linearBorel}, the conjugacy orbit of every Borel subalgebra of $\operatorname{End}_k V$ is the entire set of Borel subalgebras.
+\record{F-borelConjugacy}{Transitivity on linear flags transported across the equivariant bijection}{LinearBorel.orbit_eq_borels}
+\evidence{derived}
+\audit{The acting group is the full linear group. The proof uses neither conjugacy for a general reductive group nor a choice of a reference orbit as the definition of a Borel.}
+\end{corollary}
+\begin{proofnote}{F-borelConjugacy}{complete}
+Take the unique full flags of the two given Borels. By \ref{F-quotient} an invertible map takes the first flag to the second. Conjugation by this map carries the corresponding stabilizer algebras to each other by \ref{F-endomorphismOrbit}. Every conjugate is a Borel by invariance under Lie algebra isomorphisms.
+\end{proofnote}
+
+\section{Incidence in products of Grassmannians}\label{sec:F-incidence}
+
+\begin{definition}[Flags of kernels of projective quotients]\label{F-incidence}
+\uses{F-linearFlags}
+For a commutative ring $R$, an $R$-module $M$ and an integer $r\geq0$, write $\operatorname{Gr}^{\mathrm{quot}}_r(M)$ for the submodules $N$ such that $M/N$ is finite projective of constant rank $r$. A quotient with its surjection is determined up to unique isomorphism by this kernel. For $D\subseteq\{0,\ldots,n\}$ define
+\[
+ I_D(M)=\left\{(N_d)_{d\in D}\in
+ \prod_{d\in D}\operatorname{Gr}^{\mathrm{quot}}_{n-d}(M):
+ d\leq e\ \Longrightarrow\ N_d\subseteq N_e\right\}.
+\]
+For $D'\subseteq D$ the restriction map retains the factors indexed by $D'$.
+\record{F-incidence}{Stacks Project, Tag 089R, formula 27.22.0.1 for the free module. Mathlib, RingTheory/Grassmannian, for a general module}{FlagGrassmannian.incidence}
+\evidence{derived}
+\audit{The integer $n$ prescribes the list of quotient ranks. The interpretation of $d$ as the rank of the kernel uses an ambient module of rank $n$. A subspace of dimension $d$ gives quotient rank $n-d$.}
+\end{definition}
+
+\begin{proposition}[Base change and forgetting quotient factors]\label{F-incidenceFunctor}
+\uses{F-incidence}
+For a fixed $R$-module $M$ the assignment $A\mapsto I_D(A\otimes_R M)$ is a covariant functor on commutative $R$-algebras. For an $R$-algebra map $A\to B$ its $d$th coordinate takes the kernel of
+\[
+ B\otimes_R M \simeq B\otimes_A(A\otimes_R M)
+ \longrightarrow B\otimes_A\big((A\otimes_R M)/N_d\big).
+\]
+Forgetting coordinates defines a natural transformation for every $D'\subseteq D$.
+\record{F-incidenceFunctor}{Right exactness of tensor product and the quotient factorization. Mathlib, Module.Grassmannian.map and Module.Grassmannian.functor}{FlagGrassmannian.functor}
+\evidence{derived}
+\audit{The algebra map may be nonflat. The proof preserves inclusion by factoring quotient maps, and does not require tensoring an injection to be injective.}
+\end{proposition}
+\begin{proofnote}{F-incidenceFunctor}{complete}
+Tensoring preserves a surjection by right exactness. It also preserves finite projective quotients of constant rank, as is seen after local trivialization. If $N_d\subseteq N_e$, the quotient map with kernel $N_e$ factors through the one with kernel $N_d$. This factorization survives tensoring, so the new kernels are nested. The identity and composition laws hold on each quotient Grassmannian by the canonical tensor identifications and hence on the family. Restriction retains the same quotient maps before or after base change.
+\end{proofnote}
+
+\begin{theorem}[Comparison with subspace flags over a field]\label{F-incidenceEquiv}
+\uses{F-incidence,F-linearFlags,F-forget}
+Let $V$ be $n$-dimensional over a field $k$. The maps which preserve each underlying subspace give canonical bijections
+\[
+ \operatorname{Fl}_D(V)\simeq I_D(V),\qquad
+ \operatorname{Fl}_{\{d\}}(V)\simeq\operatorname{Gr}^{\mathrm{quot}}_{n-d}(V).
+\]
+These comparisons commute with all forgetful maps. In particular restriction on the incidence families is surjective over $k$.
+\record{F-incidenceEquiv}{Rank-nullity, constant stalk rank of a free module and refinement of flags}{FlagGrassmannian.equiv}
+\evidence{derived}
+\audit{This compares field-valued points, including the endpoints and the empty family. It makes no assertion about representing the general functor by a scheme.}
+\end{theorem}
+\begin{proofnote}{F-incidenceEquiv}{complete}
+Every quotient of $V$ is finite free, with stalk rank equal to its dimension at the unique prime of $k$. The identity $\dim(V/N)+\dim N=n$ gives the two implications between the rank conditions since $0\leq d\leq n$. The subspaces and all their inclusions remain the same in either direction. A singleton has no further incidence condition, so evaluation is a bijection to its sole factor. A restriction simply removes coordinates in both descriptions. Its surjectivity follows from \ref{F-forget}.
+\end{proofnote}
+
+\begin{proposition}[Projective incidence and local coordinates]\label{F-linearGeometry}
+\uses{F-blockUpper,F-quotient,F-parabolicOrbit,F-incidenceEquiv}
+Over $\mathbb C$ the incidence locus $\operatorname{Fl}_D(V)$ is a smooth projective variety and the map of \ref{F-quotient} is an isomorphism of varieties. The group $B(b)$ is a Borel and $P_D(b)$ is parabolic. For block sizes $r_1,\dots,r_s$ one has
+\[
+ \dim_{\mathbb C}\operatorname{Fl}_D(V)=\sum_{a<b}r_ar_b .
+\]
+Over $\mathbb R$ the corresponding subspace flags form a compact smooth manifold with the same formula for real dimension. For $n>0$ the real identity component $GL_n(\mathbb R)^+$ is already transitive.
+\record{F-linearGeometry}{Brion, sections 1.1--1.2, pp. 3--7. Incidence equations and block elimination over the two fields}{Flags.linearGeometry}
+\evidence{derived}
+\audit{The dimensions are cumulative in $D$ and successive in the list of block sizes. The full complex flag has complex dimension $n(n-1)/2$.}
+\end{proposition}
+\begin{proofnote}{F-linearGeometry}{reference}
+Use the projective Grassmannians of Brion, section 1.1. Incidence of neighboring spaces $U_d\subseteq U_e$ is the vanishing of the map from the tautological $d$-plane to the ambient quotient by the tautological $e$-plane. This is closed in the product. In real Grassmannians it is closed in a compact space, since the orthogonal group acts transitively by extension of orthonormal bases.
+
+On the open set where each projection of $U_d$ to the first $d$ coordinates is invertible, there is a unique representative which is block lower triangular with identity diagonal blocks. Indeed at each successive endpoint $d$, lift the coordinate vectors in the new block uniquely into $U_d$ by this projection. The resulting columns retain the earlier spans and vary regularly by inversion of the nonzero minors. Conversely arbitrary entries in the lower blocks give such flags. This gives affine coordinates of the asserted dimension and a local section of the orbit map. Translates cover by \ref{F-quotient}. These sections also prove that the inverse to the coset map is regular over $\mathbb C$ and smooth over $\mathbb R$.
+
+The complex upper triangular group is a Borel by Brion, section 1.1. Thus \ref{F-blockUpper} and \ref{F-parabolicOrbit} give parabolicity. Over $\mathbb R$, right multiplication by a diagonal sign change fixes the coordinate flag and can change the determinant sign. Every coset therefore has a representative in the identity component.
+\end{proofnote}
+
+\begin{proposition}[Enhanced linear flags]\label{F-frames}
+\uses{F-adapted,F-blockUpper,F-quotient}
+Take the full flag over $k$ and write $N(b)\subset B(b)$ for the upper triangular matrices with all diagonal entries one. A point of $GL(V)/N(b)$ amounts to a full flag $U$ and a nonzero vector in each line $U_{j+1}/U_j$. Over each flag this is a torsor for $(k^\times)^n$. The right action of a diagonal matrix multiplies the chosen vectors by its diagonal entries.
+\record{F-frames}{Lifting bases of successive quotients and keeping track of changes of lift}{Flags.gradedFrames}
+\evidence{derived}
+\audit{If the torsor is written as a left action by $t\cdot y=yt^{-1}$, each scalar is inverted. The frame data by themselves do not specify a local system or its equivariance.}
+\end{proposition}
+\begin{proofnote}{F-frames}{complete}
+The columns of $g$ in the basis $b$ give an adapted basis of $gE(b)$. Record each column modulo its predecessors. Adding linear combinations of earlier columns amounts to right multiplication by an upper triangular matrix with diagonal one. Every choice of nonzero quotient vectors lifts to a basis by the dimension increase at each step, and any two lifts differ by exactly such a matrix. Scaling the columns gives the asserted action, free and transitive on the choices of vectors in the fixed lines.
+\end{proofnote}
+
+\section{The split and compact forms in rank one}\label{sec:F-rankOne}
+
+\begin{example}[The real boundary and the complex projective line]\label{F-rankOne}
+\uses{F-realFlags,F-realForm,F-linearGeometry,F-blockUpper}
+For $G=SL_2(\mathbb R)$, $K=SO(2)$ and the upper triangular minimal parabolic $P_0$, the real flag is $\mathbb{RP}^1$ with compact model $K/\{\pm I\}$. The complex full flag is $\mathbb{CP}^1$. Its $G$-orbits are the real projective line and the two half-planes. The upper half-plane is $G/K$. The complexification $SO_2(\mathbb C)$ of $K$ has two fixed points $i,-i$ and one open orbit on the same complex flag.
+\record{F-rankOne}{Fractional linear transformations, isotropic lines and diagonalization of the complex orthogonal torus}{Flags.splitRankOne}
+\evidence{derived}
+\audit{The two half-planes are distinct orbits for the stated connected group. Real matrices with negative determinant interchange them. A finite central cover acting via $G$ has the same base orbits and inverse images of these stabilizers.}
+\end{example}
+\begin{proofnote}{F-rankOne}{complete}
+Use the affine coordinate $z$ for the line spanned by $(z,1)$ and $\infty$ for the first coordinate line. The determinant-one groups act transitively on the lines over their respective fields by completing a nonzero vector to a basis of determinant one. The stabilizer of $\infty$ is upper triangular, with real compact intersection $\{\pm I\}$. On the nonreal locus a real matrix of determinant one changes the imaginary part to $\operatorname{Im}(z)/|cz+d|^2$. The matrix
+\[
+ \begin{pmatrix}\sqrt y & x/\sqrt y\\0&1/\sqrt y\end{pmatrix}
+\]
+sends $\pm i$ to $x\pm iy$ for $y>0$, and the stabilizer of $i$ is $SO(2)$. The two isotropic lines for the complexified Euclidean form are exactly $i$ and $-i$. In their basis the complex special orthogonal group is $\operatorname{diag}(t,t^{-1})$. It acts on the ratio of the two nonzero coordinates by $t^2$, giving one orbit since every nonzero complex number has a square root.
+\end{proofnote}
+
+\begin{example}[When the minimal real parabolic complexifies to the entire group]\label{F-compactRankOne}
+\uses{F-realFlags,F-realForm,F-rankOne}
+For the compact real form $SU(2)$ the unique real flag is a point. The complex full flag of $SL_2(\mathbb C)$ is still $\mathbb{CP}^1$. Its real structure for this compact form has no fixed line.
+\record{F-compactRankOne}{Zero restricted root system and orthogonal complementation in the positive Hermitian plane}{Flags.compactRankOne}
+\evidence{derived}
+\audit{The complex partial flag in \ref{F-realForm} is the point attached to the whole complex group in this example.}
+\end{example}
+\begin{proofnote}{F-compactRankOne}{complete}
+The Cartan involution of the compact form is the identity. Its negative eigenspace is zero, so there are no restricted roots and the minimal parabolic equals the whole group. The involution $g\mapsto(g^*)^{-1}$ sends the stabilizer of a line to the stabilizer of its Hermitian orthogonal complement. Since the form is positive definite, a line cannot equal that complement.
+\end{proofnote}

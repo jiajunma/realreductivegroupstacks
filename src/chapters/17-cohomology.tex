@@ -4,426 +4,473 @@ For a complex $\theta$-stable parabolic $\mathfrak q=\mathfrak l+\mathfrak u$ us
 
 \section{Duality for the two adjoints}\label{sec:Q-directions}
 
-\begin{theorem}[中度数的形式由对偶传递]\label{Q-duality}
+\begin{theorem}[Transfer of forms by duality in the middle degree]\label{Q-duality}
 \uses{Q-directions}
-在 KV 引言第五节的连通半单有限中心群范围，对 $(\mathfrak g,J)$ 模 $W$ 及 $0\le j\le2S$，有自然同构 $\Pi_j(W)\simeq\Gamma^{2S-j}(W)$，且 $(\Pi_j W)^h\simeq\Gamma^j(W^h)$，其中 $h$ 为相应紧群有限的 Hermitian 对偶。于 $j=S$ 两式的次数相遇。因此对有限长度 Levi 模 $Z$，其不变 Hermitian 型自然诱导 $\mathcal L_S(Z)$ 上的不变 Hermitian 型。
+For connected semisimple groups with finite center as in Section 5 of the introduction to KV, let $W$ be a $(\mathfrak g,J)$-module and let $0\le j\le2S$. There are natural isomorphisms $\Pi_j(W)\simeq\Gamma^{2S-j}(W)$ and $(\Pi_j W)^h\simeq\Gamma^j(W^h)$, where $h$ denotes the part of the Hermitian dual finite under the relevant compact group. The degrees of the two formulas coincide at $j=S$. Consequently an invariant Hermitian form on a finite-length Levi module $Z$ naturally induces an invariant Hermitian form on $\mathcal L_S(Z)$.
 \record{Q-duality}{Knapp--Vogan (1995), Prop. 0.43, Thm. 0.44 and Cor. 0.45, pp.27--28; ch.III}{cohomology.middleDuality}
 \evidence{source}
-\audit{从 $Z$ 的型先得代数诱导空间上的型，然后才换紧群。关于退化核、整体符号和正定性的结论另有前提。更一般的紧群对须保留相对顶外幂的定向字符。}
+\audit{The form on $Z$ first gives a form on the algebraically induced space, followed by change of compact group. Assertions about the radical, overall sign and positive definiteness have additional hypotheses. For more general compact group pairs one must retain the orientation character of the relative top exterior power.}
 \end{theorem}
 \begin{proofnote}{Q-duality}{reference}
 \uses{Q-directions}
-紧方向的互补度数对偶用相对切空间的顶次配对，其复维数为 $2S$。KV 引言 0.43--0.45 在所述群类中分别建立同一模上的 $j$ 对 $2S-j$ 比较，以及 Hermitian 对偶前后相同度数的比较。将第一种比较取 $j=S$，度数保持不变；再把原 Levi 型看成到 Hermitian 对偶的交织映射，沿第二种比较与诱导函子复合，就得到诱导模到自己 Hermitian 对偶的映射。对极性作相应共轭得到的即是不变 Hermitian 型。这里不推断型仍然非退化；非退化或正定的传递分别用 Q-weakGood 的附加假设。
+Duality in complementary degrees in the compact directions uses the top-degree pairing on the relative tangent space, of complex dimension $2S$. For the specified groups KV, Introduction, 0.43--0.45, compare degrees $j$ and $2S-j$ on the same module and also compare the same degree before and after Hermitian duality. In the first comparison $j=S$ leaves the degree unchanged. Regard the original Levi form as an intertwiner into the Hermitian dual. Composing with the induction functor and using the second comparison gives a map from the induced module into its own Hermitian dual. With the corresponding conjugation in the polarization, this gives the invariant Hermitian form. We do not infer that it remains nondegenerate. Transfer of nondegeneracy and of positive definiteness each uses additional hypotheses in Q-weakGood.
 \end{proofnote}
 
 \section{Compact multiplicities and parameter ranges}\label{sec:Q-euler}
 
-\begin{theorem}[逐紧型的 Euler 重数]\label{Q-euler}
+\begin{theorem}[Euler multiplicities for individual compact types]\label{Q-euler}
 \uses{Q-directions}
-在 KV 第五章的约化对设置，令 $Z$ 容许，并假设 $\rho_{\mathfrak u}$ 经不变型对偶的 Levi 中心元素在 $Z$ 上按标量作用。对任意有限维不可约 $K$ 型 $V$，各 $\mathcal R^j(Z)$ 容许，且
+In the setting of reductive pairs in KV, Chapter V, let $Z$ be admissible and assume that the element of the Levi center dual to $\rho_{\mathfrak u}$ under the invariant form acts by a scalar on $Z$. Each $\mathcal R^j(Z)$ is admissible, and for every finite-dimensional irreducible $K$-type $V$ one has
 \[
 \sum_{j=0}^{S}(-1)^j\dim\operatorname{Hom}_K(V,\mathcal R^j(Z))
 =\sum_{j=0}^{S}\sum_{n\ge0}(-1)^j
 \dim\operatorname{Hom}_{J}\bigl(H_j(\mathfrak u\cap\mathfrak k,V),
 \operatorname{Sym}^n(\mathfrak u\cap\mathfrak p)\otimes Z^\#\bigr).
 \]
-固定 $V$ 时右侧仅有限个 $n$ 有贡献。在只剩中度数时，右边乘 $(-1)^S$ 即为实际的紧型重数。
+For fixed $V$ only finitely many values of $n$ contribute on the right. If only the middle degree survives, multiplying the right side by $(-1)^S$ gives the actual compact-type multiplicity.
 \record{Q-euler}{Knapp--Vogan (1995), V.4--5, Thms. 5.35, 5.64, pp.359--362}{cohomology.compactEuler}
 \evidence{source}
-\audit{此为右导版本。PBW 滤过把非紧方向分级成对称幂；紧侧同调来自 Shapiro 比较。Euler 交错和成立不要求谱序列逐项退化，也不决定每个度数的重数。}
+\audit{This is the right derived version. The PBW filtration gives symmetric powers in the noncompact directions on the associated graded. Homology on the compact side comes from the Shapiro comparison. The alternating Euler sum requires no termwise degeneration of a spectral sequence and does not determine the multiplicity in each degree.}
 \end{theorem}
 \begin{proofnote}{Q-euler}{reference}
 \uses{Q-directions}
-固定一个不可约紧型，用 KV 5.64 中的有限截断比较将其重数化为 Ext 的维数，截断所需的度数可依赖紧型。证明使用 5.35 的估计和输入中 Levi 中心元素的标量作用来保证截断有效。随后在截断的 PBW 滤过中对各短正合列的长正合列取 Euler 和，交错维数在滤过中可加。商的非紧变量给对称幂，紧方向由 Shapiro 比较转为题中 $H_j$ 的重数，得到逐型的有限和。取 Euler 和消去了扩张对各次具体重数的影响；只有已知集中于 $S$ 时才能把所得数乘 $(-1)^S$ 当作实际重数。截断及 Ext 比较的完整依据为 KV 5.64 的证明。
+Fix an irreducible compact type. The finite truncation comparison in KV, 5.64, expresses its multiplicities as dimensions of Ext groups. The truncation degree can depend on the type. The estimate of 5.35 and the scalar action of the central Levi element on the input justify truncation. For the truncated PBW filtration, take Euler sums in the long exact sequences attached to its short exact sequences. The alternating dimension is additive along the filtration. The noncompact variables in the quotients give symmetric powers. The Shapiro comparison converts the compact directions to the multiplicities involving $H_j$ displayed above. This yields a finite sum for the given type. Taking Euler sums removes the effect of extensions on the individual multiplicities. Only with concentration in degree $S$ can one multiply the result by $(-1)^S$ to recover an actual multiplicity. For the full truncation and Ext comparison see the proof of KV, 5.64.
 \end{proofnote}
 
-\begin{theorem}[最低层紧型的全等型分量]\label{Q-bottom}
+\begin{theorem}[Entire isotypic components for bottom-layer compact types]\label{Q-bottom}
 \uses{Q-directions}
-仍令上述 Levi 中心元素按标量作用，并假设 $L$ 遇到 $G$ 的每个分支。用紧 Lie 代数替换 $\mathfrak g$，保持相同的 $Z^\#$ 和紧群变换，得 KV 的紧侧最低层模 $\mathcal L_S^K(Z)$。自然映射 $\mathcal L_S^K(Z)\to\mathcal L_S(Z)$ 对每个在源端出现的紧型 $\tau$ 都将整个 $\tau$ 等型分量同构地送至目标的整个 $\tau$ 等型分量。
+Continue to assume that the preceding central Levi element acts by a scalar and suppose $L$ meets every component of $G$. Replace $\mathfrak g$ by the compact Lie algebra, retaining the same $Z^\#$ and change of compact group, to obtain the compact bottom-layer module $\mathcal L_S^K(Z)$ of KV. For each compact type $\tau$ occurring in the source, the natural map $\mathcal L_S^K(Z)\to\mathcal L_S(Z)$ carries the entire $\tau$-isotypic component isomorphically onto the entire $\tau$-isotypic component in the target.
 \record{Q-bottom}{Knapp--Vogan (1995), V.6, (5.74), Thm. 5.80, pp.363--367}{cohomology.bottomIsotype}
 \evidence{source}
-\audit{证明细化 5.35 的紧型估计，在 PBW 零次子模的长正合列上取指定等型分量，使两侧余项消失。此处只断言模及重数的同构；型的惯性还需 KV 第 VI 章的 Signature Theorem。}
+\audit{The proof refines the compact-type estimate of 5.35 and takes the prescribed isotypic component in the long exact sequence for the degree-zero PBW submodule, making the neighboring terms vanish. This asserts only an isomorphism of modules and multiplicity spaces. The inertia of the forms also requires the Signature Theorem in KV, Chapter VI.}
 \end{theorem}
 \begin{proofnote}{Q-bottom}{reference}
 \uses{Q-directions}
-在 KV 5.74 的构造里，紧侧模由诱导模滤过的第零层 $M_0$ 给出。取 $0\to M_0\to M\to M/M_0\to0$ 的导函子长正合列，再取固定紧型 $\tau$ 的等型分量。只要商项在中间映射两旁的该型都消失，第零层到全模的映射即在此型上单射且满射。KV 5.80(a) 的证明利用 5.35 的精细估计，在 $L$ 遇到每个分支及中心标量的条件下，为源端出现的紧型建立这两个消失。仅由 Q-euler 的交错维数相等不能推出自然映射可逆。
+In the construction of KV, 5.74, the compact module comes from the zeroth layer $M_0$ in the filtration of the induced module. Take the long exact sequence of derived functors for $0\to M_0\to M\to M/M_0\to0$ and then the isotypic component of a fixed compact type $\tau$. As soon as this type vanishes in the quotient terms on both sides of the middle map, the map from the zeroth layer to the full module is injective and surjective on this type. The proof of KV, 5.80(a), uses the refined estimate of 5.35 to establish these two vanishings for the types occurring in the source, assuming that $L$ meets every component and that the central element acts by a scalar. Equality of alternating dimensions in Q-euler alone would not imply invertibility of the natural map.
 \end{proofnote}
 
-\begin{definition}[好范围与公平范围的两个实部检验]\label{Q-rangeParameters}
+\begin{definition}[The good and fair range tests]\label{Q-rangeParameters}
 \uses{Q-shift}
-在 KV 的绝对根系上固定不变内积及 Levi 的 Cartan。对 Levi 无穷小特征 $\lambda_L$ 选择代表，置 $\eta=\lambda_L+\rho_{\mathfrak u}$。好范围逐个检验 $\operatorname{Re}(\eta,\alpha)>0$，$\alpha\in\Delta(\mathfrak u)$。公平范围检验 $\operatorname{Re}(\eta,\operatorname{pr}_{\mathfrak z(\mathfrak l)^*}\alpha)>0$；这里的投影沿 Levi 的半单根方向，等于 Levi Weyl 群在该根上取平均。弱版本均将严格不等式换为非负。
+Choose the invariant inner product of Knapp--Vogan on the real span of the absolute roots, and a Cartan of the Levi. For a Levi infinitesimal parameter $\lambda_L$ put $\eta=\lambda_L+\rho_{\mathfrak u}$ as in \ref{Q-shift}. For every $\alpha\in\Delta(\mathfrak u)$ the good range requires $\operatorname{Re}(\eta,\alpha)>0$. The fair range instead requires $\operatorname{Re}(\eta,\operatorname{pr}_{\mathfrak z(\mathfrak l)^*}\alpha)>0$. The weak versions allow equality. The projection is the Levi Weyl average, since the invariant orthogonal complement of the Levi root span is its fixed space.
 \record{Q-rangeParameters}{Knapp--Vogan (1995), Defs. 0.49 and 0.52, pp.33--35}{cohomology.rangeParameters}
 \evidence{source}
-\audit{配对良定要求沿用 KV 在实根张成空间上的内积。弱好保留每一条绝对根，弱公平只测中心方向。}
+\audit{The Levi Weyl group permutes the outside roots and fixes their half-sum. The two tests therefore depend only on the Levi orbit. The fair test sees just the central projection. For a line of differential $\mu$ the parameter before adding $\rho_{\mathfrak u}$ is $\mu+\rho_{\mathfrak l}$.}
 \end{definition}
 
-\begin{theorem}[公平而不弱好的秩二实例]\label{Q-rangeBoundary}
+\begin{theorem}[A rank-two example in the fair range outside the weakly good range]\label{Q-rangeBoundary}
 \uses{Q-rangeParameters}
-好范围蕴涵公平范围，弱好蕴涵弱公平，因为 $W_L$ 置换 $\Delta(\mathfrak u)$ 而中心投影是其平均。逆向在紧群 $SU(3)$ 已失败。取绝对简单根 $\alpha_1,\alpha_2$，Levi 对应 $\alpha_1$，输入为最高权 $m\alpha_1$ 的不可约 Levi 模，$m\ge2$ 为整数。$\eta=(m+1)\alpha_1+\alpha_2$；对 $\alpha_2^\vee$ 及 $(\alpha_1+\alpha_2)^\vee$ 的配对分别为 $1-m$、$m+2$。投影后的两项都为 $3/2$。故此输入公平，而不是弱好。
+The good range implies the fair range, and weakly good implies weakly fair, since $W_L$ permutes $\Delta(\mathfrak u)$ and the central projection is its average. The converses already fail for the compact group $SU(3)$. Take absolute simple roots $\alpha_1,\alpha_2$, the Levi subgroup corresponding to $\alpha_1$ and the irreducible Levi module of highest weight $m\alpha_1$ as input, with $m\ge2$ an integer. Then $\eta=(m+1)\alpha_1+\alpha_2$. The pairings with $\alpha_2^\vee$ and $(\alpha_1+\alpha_2)^\vee$ are $1-m$ and $m+2$ respectively. After projection both pairings are $3/2$. Thus the input is fair and fails the weakly good condition.
 \record{Q-rangeBoundary}{Knapp--Vogan, Def. 0.52, p.35; direct computation for the A2 Levi}{cohomology.fairNotGood}
 \evidence{derived}
-\audit{紧群的复抛物均为 Cartan 对合稳定，根长平方规范为二。该反例使用实际可积的非一维 Levi 输入，不能套用专为一维模的 0.53。}
+\audit{Every complex parabolic of a compact group is stable under the Cartan involution. The squared root length is normalized to two. The example uses an integrable Levi input of dimension greater than one, so 0.53 for one-dimensional modules does not apply.}
 \end{theorem}
 \begin{proofnote}{Q-rangeBoundary}{complete}
 \uses{Q-rangeParameters}
-将 Cartan 实权空间正交分成 Levi 根张成空间和中心方向。Levi Weyl 群的平均 $|W_L|^{-1}\sum_{w\in W_L}w$ 是到固定子空间的正交投影：像不动且在不动空间上恒等，平均又自伴。固定子空间是 Levi 简单余根的公共核，故正是中心方向。简单 Levi 反射作用于 $\mathfrak u$ 的根只改变 Levi 方向的系数；其余正简单根系数不变，故 $W_L$ 保持该根集。对 $\eta$ 满足的每个严格或弱不等式取平均即得相应公平条件。检验逆向时，在 $A_2$ 的 Levi 取正根 $\alpha_1$，有 $\rho_{\mathfrak l}=\alpha_1/2$、$\rho_{\mathfrak u}=(\alpha_1+2\alpha_2)/2$。$m\alpha_1$ 是 $SU(3)$ 极大环面上的实际整权，对 Levi 占优，故是紧 Levi 不可约表示的最高权。由此 $\eta=m\alpha_1+\rho_{\mathfrak l}+\rho_{\mathfrak u}$。用 Cartan 矩阵的对角元二及非对角元负一，逐根得到 $1-m$、$m+2$。非平凡 Levi 反射交换这两条根，平均配对两次均为 $3/2$。当 $m\ge2$ 第一项为负。
+Decompose the real weight space of the Cartan orthogonally into the span of the Levi roots and the central directions. The Levi Weyl group average $|W_L|^{-1}\sum_{w\in W_L}w$ is the orthogonal projection onto the fixed space. Its image is fixed, it is the identity on the fixed space and it is self-adjoint. The fixed space is the common kernel of the simple Levi coroots and hence precisely the central directions. A simple Levi reflection changes only Levi coefficients of a root in $\mathfrak u$. The coefficients of all other positive simple roots stay fixed, so $W_L$ preserves this root set. Averaging each strict or weak inequality satisfied by $\eta$ gives the corresponding fair condition. To test the converse, choose $\alpha_1$ as the positive Levi root in the ambient root system $A_2$, giving $\rho_{\mathfrak l}=\alpha_1/2$ and $\rho_{\mathfrak u}=(\alpha_1+2\alpha_2)/2$. The weight $m\alpha_1$ is an actual integral weight on a maximal torus of $SU(3)$. It is dominant for the Levi subgroup and hence is the highest weight of an irreducible compact Levi representation. Thus $\eta=m\alpha_1+\rho_{\mathfrak l}+\rho_{\mathfrak u}$. The diagonal entries two and off-diagonal entries minus one of the Cartan matrix give the individual pairings $1-m$ and $m+2$. The nontrivial Levi reflection interchanges the two roots, giving the average $3/2$ in both cases. When $m\ge2$ the first pairing is negative.
 \end{proofnote}
 
-\begin{theorem}[弱好范围的消失、不可约性与型]\label{Q-weakGood}
-\uses{Q-rangeParameters,Q-directions}
-在 KV 定理 0.50--51 的连通半单有限中心设置，若有限长度 Levi 模 $Z$ 有无穷小特征，且在上述弱好范围内，则非中度数的 $\mathcal L_j(Z),\mathcal R^j(Z)$ 全消失，并有 $\mathcal L_S(Z)\simeq\mathcal R^S(Z)$。若 $Z$ 不可约，中度数结果不可约或零；严格好时不可约且非零。非退化不变 Hermitian 型导出非退化型，正定型导出正定型。
+\begin{theorem}[Concentration and agreement in the weakly good range]\label{Q-middleComparison}
+\uses{Q-directions,Q-rangeParameters}
+For a reductive pair and a $\theta$-stable parabolic in the setting of Knapp--Vogan V.1, take an admissible Levi module $Z$ of infinitesimal character $\lambda_L$. Put $\eta=\lambda_L+\rho_{\mathfrak u}$. If
+$\operatorname{Re}\langle\eta,\alpha^\vee\rangle\geq0$
+for every root in $\mathfrak u$, both functors vanish away from $S$, and
+$\mathcal L_S(Z)\simeq\mathcal R^S(Z)$.
+\record{Q-middleComparison}{Knapp--Vogan (1995), Theorem 5.35, p.350 and Theorem 5.99, p.373}{cohomology.weakGoodAgreement}
+\evidence{source}
+\audit{No irreducibility or unitarity is part of this assertion. In particular the comparison is meaningful for a zero middle module.}
+\end{theorem}
+\begin{proofnote}{Q-middleComparison}{reference}
+Use Theorem 5.35(a,b) for the bound above $S$. For the other bound, the crucial step is 5.99(a). Under the weak inequalities every nonzero submodule of the parabolic tensor meets its inducing space. The comparison to the coinduced input with the same determinant has zero kernel by this test and is onto by the admissible duality comparison in V.7. Theorem 5.99(b,c) gives vanishing below $S$ and identifies the middle modules. The arbitrary compact bound $2S$ alone would give neither step.
+\end{proofnote}
+
+\begin{theorem}[The two directions of Vogan's unitarity theorem]\label{Q-voganUnitary}
+\uses{G-class,Q-directions,Q-rangeParameters,Q-middleComparison}
+Let $G_{\mathbb R}$ be of Harish-Chandra class. Use a $\theta$-stable parabolic $\mathfrak q$ opposite its real conjugate, the common Levi algebra and the full real normalizer $L$ of $\mathfrak q$ as in Vogan (1.1). Let $Z$ be irreducible with infinitesimal parameter $\eta-\rho_{\mathfrak u}$ and assume
+\[
+ \operatorname{Re}\langle\eta,\alpha^\vee\rangle\ge0
+       \quad(\alpha\in\Delta(\mathfrak u)).
+\]
+Then $\mathcal R^S Z$ is simple or zero. If $Z$ is unitarizable, any nonzero result is unitarizable. If in addition
+$\langle\eta,\alpha^\vee\rangle\ne0$
+for every such root, the result is nonzero and its unitarizability implies that of $Z$. In the compatible Knapp--Vogan pair the same conclusions hold for $\mathcal L_S Z$.
+\record{Q-voganUnitary}{D. Vogan, Unitarizability of Certain Series of Representations, Annals of Mathematics 120 (1984), (1.1) p.141, Theorems 1.2 and 1.3 p.142, (4.3)--(4.8) pp.161--162}{cohomology.voganUnitaryDirections}
+\evidence{source}
+\audit{The extra condition in 1.3(b) is nonzero complex pairing. At a real parameter it strengthens weak goodness to strict goodness. The two directions cannot simply be interchanged on a singular outside root.}
+\end{theorem}
+\begin{proofnote}{Q-voganUnitary}{reference}
+Equations (4.3)--(4.6) coinduce from $\mathfrak q$ after tensoring with its top radical line and then apply the right derived compact functor. This is exactly $\mathcal R^j$ in \ref{Q-directions}. Equation (4.8) identifies the middle index. Theorem 1.2 gives simplicity or zero under (a) and nonvanishing with (b). Apply 1.3(a) for forward unitarity and 1.3(b), with both hypotheses, for the reverse. The last comparison uses \ref{Q-middleComparison}. Multiplication by the positive root length factor leaves both tests unchanged.
+\end{proofnote}
+
+\begin{theorem}[A larger region for positivity alone]\label{Q-shapovalovPositive}
+\uses{Q-directions,Q-duality,Q-rangeParameters}
+In Knapp--Vogan's reductive pair setting let $Z$ be admissible with the action of $Z(U(\mathfrak l))$ factoring through a finite-dimensional quotient. Assume that $Z$ has a positive definite invariant Hermitian form. For every primary infinitesimal parameter $\lambda_L$ and every radical root require
+\[
+       \langle\lambda_L+\rho_{\mathfrak u},\alpha^\vee\rangle
+                  \notin(-\infty,-1].
+\]
+Then the induced Shapovalov form on $\mathcal L_S(Z)$ is positive definite.
+\record{Q-shapovalovPositive}{Knapp--Vogan, Theorem 9.1, pp.597--598 and the chain form (9.3)}{cohomology.shapovalovRegion}
+\evidence{source}
+\audit{The excluded set is a ray on the real axis. This result by itself gives no concentration, simplicity, nonvanishing or converse.}
+\end{theorem}
+\begin{proofnote}{Q-shapovalovPositive}{reference}
+Apply Theorem 9.1 to the form before compact change and to the degree $S$ pairing of (9.3). The hypothesis there is $2(\lambda_L+\rho_{\mathfrak u},\alpha)/|\alpha|^2\notin(-\infty,-1]$ for every primary component. The coroot convention gives the displayed condition. The theorem controls the form on homology even though a form on the chain space need not be positive.
+\end{proofnote}
+
+\begin{theorem}[Weak goodness for a finite-length input and its invariant form]\label{Q-weakGood}
+\uses{Q-rangeParameters,Q-directions,Q-middleComparison,Q-voganUnitary,Q-shapovalovPositive}
+Use the connected semisimple finite-center setting of Knapp--Vogan 0.50--51. Let $Z$ have finite length and an infinitesimal character in the weakly good range. Then $\mathcal L_j(Z)$ and $\mathcal R^j(Z)$ vanish for $j\ne S$ and agree for $j=S$. For simple $Z$ the common result is simple or zero, and it is nonzero in the good range. A nondegenerate invariant Hermitian form induces a nondegenerate one. A positive definite form induces a positive definite one.
 \record{Q-weakGood}{Knapp--Vogan (1995), Thms. 0.50--51, pp.33--34; V.7, VIII.2, IX.1}{cohomology.weakGood}
 \evidence{source}
-\audit{弱好范围的零模可能性必须保留。好范围用输入的完整无穷小特征；公平范围若用一般高维输入不能由 0.53 推出本条。}
+\audit{These are distinct implications. For simple modules in the larger Harish-Chandra class, use \ref{Q-voganUnitary} with its explicit parabolic and normalizer. Weak fairness alone does not justify these assertions for an arbitrary Levi module.}
 \end{theorem}
 \begin{proofnote}{Q-weakGood}{reference}
-\uses{Q-rangeParameters}
-KV 0.50 的集中与左右中度数相等来自 V.7；其简单性结论调用 VIII 的不可约性定理，严格好时增添非消失。二者与正型的命题逻辑上分开：对给定 Levi 型，用 0.51 所指的 VI、IX 的型构造及酉化定理控制整个中度数的型。这条依赖路线适用于完整无穷小特征满足弱好不等式的有限长度输入。单由 Euler 和看不出各非中度数消失，也无法判定中度数上不变型的符号。
+Concentration and comparison are \ref{Q-middleComparison}. Simplicity and nonvanishing for a simple input follow here from \ref{Q-voganUnitary}, equivalently from Knapp--Vogan 8.2 since connectedness ensures the component hypothesis. For a general finite-length input, the nondegeneracy statement is Knapp--Vogan 0.51(a) and VI.4. Each weakly good pairing has nonnegative real part and avoids the excluded ray of \ref{Q-shapovalovPositive}. That result gives positivity, including for reducible unitary inputs.
 \end{proofnote}
 
-\begin{theorem}[一维 Levi 输入的弱公平范围]\label{Q-fair}
+\begin{theorem}[The weakly fair range for a one-dimensional Levi input]\label{Q-fair}
 \uses{Q-rangeParameters,Q-duality}
-在 KV 引言的连通半单有限中心群设置取一维 $(\mathfrak l,J)$ 模，设其权为 $\mu$。若对每个 $\alpha\in\Delta(\mathfrak u)$ 都有 $\operatorname{Re}(\mu+\rho_{\mathfrak u},\alpha)\ge0$，则 $\mathcal L_j$、$\mathcal R^j$ 在 $j\ne S$ 消失且 $\mathcal L_S\simeq\mathcal R^S$。若该线无穷小酉，所诱导的正型在结果上仍正定。KV 0.53(c) 还将包络代数作用延拓到 $G_{\mathbb C}/Q$ 上原文指定参数的扭曲微分算子代数；相对这个较大代数中度数为简单或零。限回 $(\mathfrak g,K)$ 后，即使不等式均严格，仍须允许结果为零或可约。
+In the connected semisimple setting with finite center of the introduction to KV take a one-dimensional $(\mathfrak l,J)$-module of weight $\mu$. If for every $\alpha\in\Delta(\mathfrak u)$ one has $\operatorname{Re}(\mu+\rho_{\mathfrak u},\alpha)\ge0$, then $\mathcal L_j$ and $\mathcal R^j$ vanish for $j\ne S$ and $\mathcal L_S\simeq\mathcal R^S$. If the line is infinitesimally unitary, the induced positive form remains positive definite on the result. KV, 0.53(c), also extends the enveloping algebra action to the algebra of twisted differential operators on $G_{\mathbb C}/Q$ for the parameter specified there. As a module for this larger algebra the middle degree is simple or zero. On restriction to $(\mathfrak g,K)$ one must still allow zero or a reducible module even when all the inequalities are strict.
 \record{Q-fair}{Knapp--Vogan (1995), Def. 0.52 and Thms. 0.53--54, pp.35--36}{cohomology.lineWeaklyFair}
 \evidence{source}
-\audit{这里检验一维线的微分 $\mu$。弱好范围检验的是无穷小特征 $\mu+\rho_{\mathfrak l}$ 再加 $\rho_{\mathfrak u}$。扩大到更一般 Levi 输入须用第十二章另加的条件。}
+\audit{Here the test uses the differential $\mu$ of the one-dimensional line. The weakly good test uses the infinitesimal character $\mu+\rho_{\mathfrak l}$ shifted by $\rho_{\mathfrak u}$. General Levi inputs require additional conditions from Chapter XII.}
 \end{theorem}
 \begin{proofnote}{Q-fair}{reference}
 \uses{Q-rangeParameters}
-对一维模，Levi 无穷小参数为微分 $\mu$ 加 $\rho_{\mathfrak l}$；后者在 Levi 中心投影为零，故 KV 0.52 的公平检验恰为题中对 $\mu+\rho_{\mathfrak u}$ 的检验。此时可以使用专为一维输入的 0.53 取得中度数集中与左右构造相等，再用 0.54 的正型结论。此处未将弱公平换成弱好；一般高维输入甚至在严格公平时也可以不弱好，见 Q-rangeBoundary。弱公平一维定理自身没有不可约或非零的结论。
+For a one-dimensional module the Levi infinitesimal parameter is the differential $\mu$ plus $\rho_{\mathfrak l}$. The latter projects to zero on the Levi center, so the fair test of KV, 0.52, is exactly the stated test on $\mu+\rho_{\mathfrak u}$. Now 0.53 for one-dimensional inputs gives concentration in the middle degree and agreement of the left and right constructions. Apply the positive-form conclusion of 0.54. This argument keeps the weakly fair hypothesis. General higher-dimensional inputs can fail to be weakly good even when strictly fair, as in Q-rangeBoundary. The one-dimensional weakly fair theorem alone asserts neither irreducibility nor nonvanishing.
 \end{proofnote}
 
-\begin{proposition}[上同调诱导的虚特征标与实际特征标]\label{Q-eulerDistribution}
+\begin{proposition}[Virtual and actual characters of cohomological induction]\label{Q-eulerDistribution}
 \uses{Q-directions,Q-weakGood,Q-fair,C-linearTrace,C-linearDictionary,Q-euler}
-在连通线性群上固定 $\mathfrak q$。考虑使全部 $\mathcal R^j(Z)$ 为有限长度且仅有限多个非零的 Levi 输入，短正合列的三项均取此类。定义
+On a connected linear group fix $\mathfrak q$. Consider Levi inputs for which all $\mathcal R^j(Z)$ have finite length and only finitely many are nonzero. In a short exact sequence require this condition on all three terms. Define
 \[
  \mathcal E_{\mathfrak q}(Z)=\sum_j(-1)^{j-S}\Theta_{\mathcal R^j(Z)}.
 \]
-此分布对输入正合列可加。若非中度数消失，则它是中度数模的实际特征标。在 \ref{Q-euler} 的条件下，其虚模逐紧型重数为该条右端乘 $(-1)^S$。在严格好范围的不可约输入情形，若适用 \ref{Q-weakGood}，则它是单个非零简单模的特征标。
+This distribution is additive on exact sequences of inputs. If all degrees outside the middle vanish, it is the actual character of the middle-degree module. Under the hypotheses of \ref{Q-euler} the multiplicity of each compact type in the virtual module is the right-hand side there multiplied by $(-1)^S$. For an irreducible input in the strictly good range to which \ref{Q-weakGood} applies, it is the character of a single nonzero simple module.
 \record{Q-eulerDistribution}{Long exact sequence of right derived functors, KV 5.64 and the character map of chapter 8}{cohomology.eulerDistribution}
 \evidence{derived}
-\audit{不能把紧型的形式和直接当作 $G$ 上的分布，也不能沿 $K\hookrightarrow G$ 无条件拉回分布。判断实际字符仍要核非中度数消失和非零性。 对于虚和，正型判据应用于相消之后的简单特征标系数，见 \ref{C-positiveCone}。}
+\audit{A formal sum of compact types does not by itself give a distribution on $G$, and pulling a distribution back along $K\hookrightarrow G$ requires hypotheses. Identifying an actual nonzero character still requires checking vanishing outside the middle degree and nonvanishing there. For a virtual sum apply the positive-form criterion to the coefficients of simple characters after cancellation, as in \ref{C-positiveCone}.}
 \end{proposition}
 \begin{proofnote}{Q-eulerDistribution}{complete}
-顶外幂张量正合。由 PBW，包络代数在抛物包络代数上自由，余诱导的相应 Hom 正合。取 $J$ 有限部分时可在 PBW 的 $J$ 稳定齐次分量上用紧群分裂提升。故右导函子给长正合列。将长列按像拆为短列，每个中间像在交错和里出现两次，符号相反。对每项应用 \ref{C-linearTrace}的迹可加性即得首断言。若仅留 $j=S$，该项系数恰为一。逐紧型取重数使用 \ref{Q-euler}，不涉及限制群分布。最后由严格好定理排除零及可约输出。
+Tensoring with the top exterior power is exact. By PBW the enveloping algebra is free over the parabolic enveloping algebra, making the Hom functor in coinduction exact. For the $J$-finite part use compact group splittings to lift on the $J$-stable homogeneous PBW pieces. Thus the right derived functors give a long exact sequence. Break it into short exact sequences at the images. Each intermediate image occurs twice with opposite signs in the alternating sum. Applying trace additivity from \ref{C-linearTrace} term by term gives the first assertion. If only $j=S$ remains, its coefficient is one. For compact-type multiplicities use \ref{Q-euler} without restricting group distributions. Finally the strictly good theorem excludes zero and reducible outputs.
 \end{proofnote}
 
 \section{Irreducibility in the good range}\label{sec:Q-goodrange}
 
-\begin{theorem}[好范围集中与酉性]\label{L-goodrange}
-\uses{L-cohomological,H-hciso}
-在 KV 0.50--51 的连通半单有限中心设置，取 $\theta$ 稳定复抛物及相应实际 Levi 对。对不可约酉 Levi 输入，若其中心参数加 $\rho(\mathfrak u)$ 与所有 $\mathfrak u$ 根的余根之实配对为正，标准归一化的导函子集中在 $\dim(\mathfrak u\cap\mathfrak k)$，输出不可约且酉。在弱好范围以非负取代正，须允许输出零。
-\record{L-goodrange}{Knapp--Vogan, Thms. 0.50--51, pp.33--34; V.7, VIII.2, IX.1}{induction.goodrange}
-\evidence{source}
-\audit{不可在 FPP 中从存在某个弱好诱导表达推断任意输入皆非零。}
+\begin{theorem}[Unitary induction in the good range]\label{L-goodrange}
+\uses{Q-voganUnitary,Q-middleComparison}
+With the real group and real normalizer of \ref{Q-voganUnitary}, let $Z$ be an irreducible unitary Levi module with infinitesimal parameter $\lambda_L$. If
+$\operatorname{Re}\langle\lambda_L+\rho_{\mathfrak u},\alpha^\vee\rangle>0$
+for every radical root then $\mathcal R^S Z$ is nonzero, irreducible and unitary. In the common reductive pair setting it equals $\mathcal L_S Z$ and all other degrees vanish. Under weak inequalities a zero result is possible.
+\record{L-goodrange}{Vogan (1984), Theorems 1.2--1.3 and Knapp--Vogan, Theorems 5.35 and 5.99}{induction.goodrange}
+\evidence{derived}
+\audit{The input parameter includes the Levi shift. A separate existence argument is needed for a nonzero weakly good induction.}
 \end{theorem}
 \begin{proofnote}{L-goodrange}{complete}
-\uses{Q-weakGood}
-在 Q-weakGood 的 KV 群类与实际 Levi 对中，酉输入给非退化正定不变型，不可约性给该条所需的有限长度。将本章的正根方向换成 Q-shift 的规范，则题中检验值恰为输出中心参数 $\lambda_L+\rho_{\mathfrak u}$ 与诸幂零根的配对。严格正时 Q-weakGood 的好范围部分给中度数集中、非零和不可约，型传递部分给正定；弱不等式只得到不可约或零。此推论直接调用 KV 的集中、不可约性和正性三个结果，不需要先由 FPP 在分类端寻找诱导数据。
+The strict conditions give both (a) and (b) in \ref{Q-voganUnitary}. Apply nonvanishing, simplicity and forward unitarity, and then \ref{Q-middleComparison} for the left convention and other degrees. With equality only the first set of inequalities is assured, giving simplicity or zero.
 \end{proofnote}
 
 \section{Compact Cartans and bottom-layer weights}\label{sec:Q-compactCartanWeight}
 
-\begin{proposition}[紧 Cartan 的参数换算]\label{Q-compactCartanWeight}
+\begin{proposition}[Conversion of parameters for a compact Cartan]\label{Q-compactCartanWeight}
 \uses{Q-directions,Q-shift,Q-bottom}
-设 $G,K$ 连通，$T\subset K$ 为紧连通 Cartan，选择 $\theta$ 稳定 Borel。正根的紧、非紧部分的半和为 $\rho_c,\rho_n$。以微分为 $\xi$ 的实际环面字符作左导诱导。若 $\lambda=\xi+\rho_c+\rho_n$ 对全正系严格占优，则 $\mathcal L_S$ 有无穷小特征 $W\lambda$，最高权 $\beta=\xi+2\rho_n=\lambda+\rho_n-\rho_c$ 的紧型出现恰一次。
+Suppose $G,K$ are connected, $T\subset K$ is a compact connected Cartan subgroup and a $\theta$-stable Borel has been chosen. Write $\rho_c,\rho_n$ for the half-sums of the compact and noncompact positive roots respectively. Apply left derived induction to an actual torus character with differential $\xi$. If $\lambda=\xi+\rho_c+\rho_n$ is strictly dominant for the full positive system, then $\mathcal L_S$ has infinitesimal character $W\lambda$ and the compact type of highest weight $\beta=\xi+2\rho_n=\lambda+\rho_n-\rho_c$ occurs exactly once.
 \record{Q-compactCartanWeight}{KV, Prop. 0.48; Cor. 5.85 and (5.86a--b), p.368}{cohomology.compactCartanBottomWeight}
 \evidence{derived}
-\audit{此处比较最低层映射的像。若要由此识别最低范数，还需适用的最低紧型定理。}
+\audit{This comparison concerns the image of the bottom-layer map. Identifying the minimum norm from it also requires an applicable lowest compact type theorem.}
 \end{proposition}
 \begin{proofnote}{Q-compactCartanWeight}{complete}
-环面 Levi 无根，由 \ref{Q-shift} 得中心参数。$2\rho_n$ 来自 $\bigwedge^{\mathrm{top}}(\mathfrak u\cap\mathfrak p)$ 的实际字符，故 $\beta$ 整。对紧简单根 $\alpha$，$\langle\rho_c,\alpha^\vee\rangle=1$，全半和与 $\alpha^\vee$ 配对为该正余根的高度，至少为一。因此 $\langle\rho_n,\alpha^\vee\rangle\ge0$，$\langle\beta,\alpha^\vee\rangle>-1$；整性给紧占优。紧侧诱导仍保留完整顶外幂，从中分出紧根顶外幂后余下非紧根行列式，即以 $\beta$ 输入通常的紧诱导。具体地，KV 推论 5.85 后的 (5.86a--b) 将最低层紧型对应到其平移权为紧占优的输入型，重数相等。本例 $T$ 输入只有一权且重数一，以上已验平移权占优，故其紧侧 $S=\dim(\mathfrak u\cap\mathfrak k)$ 次给出最高权 $\beta$ 的紧型一份。\ref{Q-bottom} 将整个等型分量同构送入目标，因而也给出目标非零性。在有相同紧侧定理的有限中心覆盖中，行列式在覆盖核上平凡，此紧型保留输入的核字符。
+The toral Levi has no roots, so \ref{Q-shift} gives the central parameter. The weight $2\rho_n$ comes from the actual character of $\bigwedge^{\mathrm{top}}(\mathfrak u\cap\mathfrak p)$, hence $\beta$ is integral. For a compact simple root $\alpha$ one has $\langle\rho_c,\alpha^\vee\rangle=1$, and the full half-sum pairs with $\alpha^\vee$ to give the height of this positive coroot, at least one. Thus $\langle\rho_n,\alpha^\vee\rangle\ge0$ and $\langle\beta,\alpha^\vee\rangle>-1$. Integrality now gives compact dominance. Induction on the compact side still retains the full top exterior power. Splitting off the top exterior power of the compact root spaces leaves the noncompact determinant, so ordinary compact induction uses $\beta$ as input. More precisely, formulas (5.86a--b) after KV, Corollary 5.85, match bottom-layer compact types with input types whose shifted weights are compact dominant, preserving multiplicities. Here the $T$-input has just one weight of multiplicity one, and the shifted weight is dominant as checked above. Hence compact induction in degree $S=\dim(\mathfrak u\cap\mathfrak k)$ gives one copy of the compact type of highest weight $\beta$. By \ref{Q-bottom} the entire isotypic component maps isomorphically onto its counterpart in the target, proving nonvanishing as well. For finite central covers admitting the same compact theorem, the determinant is trivial on the covering kernel, so the compact type retains the kernel character of the input.
 \end{proofnote}
 
-\begin{example}[同一中心特征的两个正室]\label{Q-su21BottomWeights}
+\begin{example}[Two positive chambers for the same central character]\label{Q-su21BottomWeights}
 \uses{Q-compactCartanWeight}
-取 $SU(2,1)$ 的对角环面，固定紧正根 $e_1-e_2$ 并取平凡字符输入。正序 $1>2>3$ 与 $1>3>2$ 给同一全 Weyl 轨道中的中心参数，底层紧权分别为 $e_1+e_2-2e_3$、$e_1-e_2$。
+Take the diagonal torus of $SU(2,1)$, fix the compact positive root $e_1-e_2$ and use the trivial character as input. The orders $1>2>3$ and $1>3>2$ yield central parameters in the same full Weyl orbit and bottom-layer compact weights $e_1+e_2-2e_3$ and $e_1-e_2$ respectively.
 \record{Q-su21BottomWeights}{Direct A2 compact Cartan calculation}{cohomology.su21BottomWeights}
 \evidence{derived}
-\audit{比较几何实现还须确定线丛权及上同调次数。}
+\audit{Comparing geometric realizations also requires the line bundle weight and cohomological degree.}
 \end{example}
 \begin{proofnote}{Q-su21BottomWeights}{complete}
-$e_i$ 是坐标权且 $e_1+e_2+e_3=0$。两正系都有 $S=1$。非紧正根第一组为 $e_1-e_3,e_2-e_3$，第二组为 $e_1-e_3,e_3-e_2$。全半和依次为 $e_1-e_3,e_1-e_2$，各自严格占优且由二、三坐标置换互换。非紧正根相加得所列底层权，与紧简单余根的配对分别为零和二。
+The $e_i$ are coordinate weights with $e_1+e_2+e_3=0$. Both positive systems have $S=1$. The first set of noncompact positive roots is $e_1-e_3,e_2-e_3$ and the second is $e_1-e_3,e_3-e_2$. The full half-sums are $e_1-e_3,e_1-e_2$ respectively, each strictly dominant for its system and interchanged by the transposition of coordinates two and three. Adding the noncompact positive roots gives the indicated bottom-layer weights, whose pairings with the compact simple coroot are zero and two respectively.
 \end{proofnote}
 
-\begin{proposition}[最低层由分级元的取值检测]\label{Q-bottomHeight}
+\begin{proposition}[Detecting the bottom layer by evaluation on a grading element]\label{Q-bottomHeight}
 \uses{Q-bottom}
-在 KV 5.80 的群、抛物和分支条件下，取其与所选正系相容的分级元 $h=h_{\delta(\mathfrak u)}$，在 $\mathfrak u$ 上的根值严格正。设 $h$ 在 $Z$ 上作用为标量 $c$，并记 $\sigma$ 为 $\bigwedge^{\mathrm{top}}(\mathfrak u\cap\mathfrak p)$ 的权。对 $\mathcal L_S(Z)$ 中出现的紧型，选相容的紧最高权 $\gamma$，则 $\gamma(h)\ge c+\sigma(h)$，等号当且仅当该型出现在最低层。
+Under the group, parabolic and component hypotheses of KV, 5.80, take the grading element $h=h_{\delta(\mathfrak u)}$ there compatible with the chosen positive system. All roots in $\mathfrak u$ are strictly positive on it. Suppose $h$ acts on $Z$ by the scalar $c$ and write $\sigma$ for the weight of $\bigwedge^{\mathrm{top}}(\mathfrak u\cap\mathfrak p)$. For a compact type occurring in $\mathcal L_S(Z)$ choose its compatible compact highest weight $\gamma$. Then $\gamma(h)\ge c+\sigma(h)$, with equality if and only if the type occurs in the bottom layer.
 \record{Q-bottomHeight}{KV, (5.83)--(5.86) and the paragraph after Cor. 5.85, pp.367--369}{cohomology.bottomHeightTest}
 \evidence{source}
-\audit{此判据取一个分级元的线性高度；它不直接识别所有紧型中范数最小者。}
+\audit{The criterion measures a linear height using one grading element. It does not directly identify the compact types of smallest norm.}
 \end{proposition}
 \begin{proofnote}{Q-bottomHeight}{complete}
-KV (5.86) 将最低层权写成某输入最高权加 $\sigma$，故都取等号。反之，在紧侧的 PBW 零次子模与原诱导模的商中，紧型重数估计 (5.83) 仅含正次 $S^n(\mathfrak u\cap\mathfrak p)$。若目标紧型不在最低层，从零次子模的长正合列知其必出现在该商的中度数项。由 (5.84)，$\gamma$ 此时等于某输入权加 $\sigma$ 再加一个正次对称幂权。每个输入权在 $h$ 的取值均为 $c$，而后一个对称幂权是非空的严格正根值之和，所以不等式严格。
+KV, (5.86), expresses bottom-layer weights as input highest weights plus $\sigma$, so they all give equality. Conversely, in the quotient of the original induced module by its compact PBW submodule of degree zero, the compact-type multiplicity estimate (5.83) involves only positive powers $S^n(\mathfrak u\cap\mathfrak p)$. If a compact type in the target is absent from the bottom layer, the long exact sequence for the degree-zero submodule forces it to occur in the middle degree for this quotient. By (5.84), $\gamma$ then equals an input weight plus $\sigma$ and a weight of a positive symmetric power. Every input weight takes the value $c$ on $h$. The symmetric power weight evaluates to a nonempty sum of strictly positive root values, giving strict inequality.
 \end{proofnote}
 
-\begin{example}[Levi 未遇每个分支时的重数跳跃]\label{Q-bottomComponentFailure}
-\uses{Q-directions,Q-bottom}
-取 $G=\{g\in GL_2(\mathbb R):|\det g|=1\}$，$K=O(2)$，紧 Cartan 的 Levi $L=SO(2)$。取紧 Cartan Borel 的根 $\alpha$ 及微分为 $-2\alpha$ 的 $L$ 字符输入。$S=0$。令 $V$ 是在 $SO(2)$ 上具有两权 $\alpha,-\alpha$ 的二维不可约 $O(2)$ 型。紧侧最低层中 $V$ 重数为一，$\mathcal L_0$ 中却为二。
+\begin{example}[A missed component changes a bottom multiplicity]\label{Q-bottomComponentFailure}
+\uses{Q-directions,Q-bottom,Q-compactExt}
+Take $G=\{g\in GL_2(\mathbb R):|\det g|=1\}$, $K=O(2)$ and the compact Cartan Levi $L=SO(2)$. For a compact Cartan Borel with root $\alpha$ use the character of differential $-2\alpha$. Then $S=0$. Let $V$ be the two-dimensional irreducible $O(2)$-type with weights $\alpha,-\alpha$ on $SO(2)$. Its multiplicity at the bottom on the compact side is one and in $\mathcal L_0$ it is two.
 \record{Q-bottomComponentFailure}{KV, Example and (5.87), p.369, specialized to t=-2}{cohomology.bottomComponentFailure}
 \evidence{derived}
-\audit{分支反射交换这两个权，$L$ 完全位于单位分支。因此该例不满足 \ref{Q-bottom} 的分支假设。}
+\audit{The reflection exchanges the two weights and $L$ misses its component. The component hypothesis of \ref{Q-bottom} fails.}
 \end{example}
 \begin{proofnote}{Q-bottomComponentFailure}{complete}
-$\mathfrak u\cap\mathfrak k=0$，故紧侧的底层输入只含扭转后的权 $-\alpha$。$V$ 限制到 $SO(2)$ 时各权一次，由紧诱导的伴随性此底层重数为一。在全诱导模上沿相反 Borel 诱导并使用 PBW，限制到 $SO(2)$ 的权依次为 $-\alpha,0,\alpha,2\alpha,\ldots$，各一次。KV (5.87) 也可直接由零次 Bernstein 函子的左伴随性得出：到 $V$ 的紧群 Hom 等于从此权串到 $V|_{SO(2)}$ 的环面 Hom。可独立匹配权 $-\alpha$ 与 $\alpha$，因而维数为二。
+The radical has no compact part. The determinant twist leaves the single weight $-\alpha$ on the compact side, which occurs once in $V$. In the full module PBW along the opposite Borel gives the sequence of weights $-\alpha,0,\alpha,2\alpha,\ldots$, each once before applying $\Pi$. Since the compact Lie algebras agree, the second test of \ref{Q-compactExt} in degree zero is just torus Hom to the restriction of $V$. The two weights $-\alpha$ and $\alpha$ both match and give independent maps.
 \end{proofnote}
 
 \section{Induction from an actual Levi character}\label{sec:Q-AqLine}
 
-\begin{definition}[导出次数、相对上同调次数和字符参数]\label{Q-AqDefinition}
+\begin{definition}[Derived degree, relative cohomological degree and character parameter]\label{Q-AqDefinition}
 \uses{Q-directions,Q-shift,Q-rangeParameters}
-在连通线性实约化群取 $x\in i\mathfrak t_0$，其中 $\mathfrak t_0$ 为 $\mathfrak k_0$ 的极大环面代数。取 $\operatorname{ad}x$ 非负、零和正特征空间的和分别作 $\mathfrak q,\mathfrak l,\mathfrak u$，令 $L=Z_G(x)$、$J=K\cap L$。写
+In a connected linear real reductive group take $x\in i\mathfrak t_0$, where $\mathfrak t_0$ is a maximal toral subalgebra of $\mathfrak k_0$. Let $\mathfrak q,\mathfrak l,\mathfrak u$ be the sums of the nonnegative, zero and positive eigenspaces of $\operatorname{ad}x$ respectively. Put $L=Z_G(x)$ and $J=K\cap L$. Write
 \[
  S=\dim_{\mathbb C}(\mathfrak u\cap\mathfrak k),\qquad
  R=\dim_{\mathbb C}(\mathfrak u\cap\mathfrak p).
 \]
-取 $L$ 的实际一维字符，记其微分为 $\lambda$，并保留全群字符以确定 $\mathbb C_\lambda$。本章以
+Take an actual one-dimensional character of $L$ with differential $\lambda$. Retain the full group character to specify $\mathbb C_\lambda$. In this chapter write
 \[
  A_{\mathfrak q}(\lambda)=\mathcal R^S(\mathbb C_\lambda),\qquad
  A_{\mathfrak q}=A_{\mathfrak q}(0)
 \]
-为记号，右式的零参数指平凡字符。沿用 \ref{Q-directions} 的顶外幂。取 $\mathfrak h=\mathfrak t\oplus\mathfrak a$ 为基本 Cartan 代数，选含 $\mathfrak u$ 各根的正系。则
-$\lambda_L=\lambda+\rho_{\mathfrak l}$，输出中心参数为
-$\lambda_L+\rho_{\mathfrak u}=\lambda+\rho$。
+with the zero parameter on the right denoting the trivial character. Use the top exterior power of \ref{Q-directions}. Take a fundamental Cartan subalgebra $\mathfrak h=\mathfrak t\oplus\mathfrak a$ and choose a positive system containing all roots of $\mathfrak u$. Then
+$\lambda_L=\lambda+\rho_{\mathfrak l}$ and the output central parameter is
+$\lambda_L+\rho_{\mathfrak u}=\lambda+\rho$.
 \record{Q-AqDefinition}{Vogan--Zuckerman (1984), (2.2), (2.4), (5.1)--(5.2); Knapp--Vogan V.1--2}{cohomology.AqLine}
 \evidence{derived}
-\audit{$\lambda$ 是字符微分，$\lambda_L$ 才是 \ref{Q-rangeParameters} 所用 Levi 无穷小特征。$S$ 选诱导次数，$R$ 控制相对上同调的首次数。定义不预设输出非零、酉或不可约。 正则容许线的几何对象比较见 \ref{Q-AqGeometricObject}、\ref{Q-AqCompareFlags}。}
+\audit{Here $\lambda$ is the character differential, while $\lambda_L$ is the Levi infinitesimal character used in \ref{Q-rangeParameters}. The degree of induction is $S$, and $R$ governs the first degree of relative cohomology. The definition assumes no nonvanishing, unitarity or irreducibility of the result. For comparison with geometric objects for regular admissible lines see \ref{Q-AqGeometricObject} and \ref{Q-AqCompareFlags}.}
 \end{definition}
 
-\begin{proposition}[Vogan--Zuckerman 容许线进入严格好范围]\label{Q-AqGood}
+\begin{proposition}[A Vogan--Zuckerman admissible line lies in the strictly good range]\label{Q-AqGood}
 \uses{Q-AqDefinition,Q-weakGood}
-取连通线性实半单群。设 $\lambda$ 来自 $L$ 的酉字符，且每个 $\mathfrak t$ 在 $\mathfrak u$ 上的权 $\beta$ 满足 $(\lambda|_{\mathfrak t},\beta)\ge0$。则 $\mathbb C_\lambda$ 严格好。除 $S$ 外两种导函子为零，在 $S$ 同构，$A_{\mathfrak q}(\lambda)$ 非零、不可约、无穷小酉，中心特征为 $W(\lambda+\rho)$。
+Take a connected linear real semisimple group. Suppose $\lambda$ comes from a unitary character of $L$ and every $\mathfrak t$-weight $\beta$ on $\mathfrak u$ satisfies $(\lambda|_{\mathfrak t},\beta)\ge0$. Then $\mathbb C_\lambda$ lies in the strictly good range. Both derived functors vanish outside degree $S$ and agree in degree $S$. The module $A_{\mathfrak q}(\lambda)$ is nonzero, irreducible and infinitesimally unitary with central character $W(\lambda+\rho)$.
 \record{Q-AqGood}{Vogan--Zuckerman (1984), p.73 (5.1); KV Definitions 0.49, 0.52 and Theorems 0.50--51, pp.33--35}{cohomology.AqGood}
 \evidence{derived}
-\audit{Vogan--Zuckerman 的容许条件比单纯弱公平强。酉性采用后来 KV 的定理，不能从 1984 年论文第 6.5 命题的特殊情形推出一般结论。 若需实际酉表示，对正定型应用 \ref{H-unitaryCompletion}。}
+\audit{Vogan--Zuckerman admissibility is stronger than the weakly fair condition alone. Unitarity uses the later KV theorem. The special cases of Proposition 6.5 in the 1984 paper do not give the general result. To obtain an actual unitary representation apply \ref{H-unitaryCompletion} to the positive definite form.}
 \end{proposition}
 \begin{proofnote}{Q-AqGood}{complete}
-在 $i\mathfrak t_0\oplus\mathfrak a_0$ 上根取实值。酉微分在第二项纯虚，两项正交。于是 $(\lambda,\alpha)$ 的实部为紧限制上的配对。对任一 $\mathfrak u$ 根 $\alpha$，$\operatorname{Re}(\lambda,\alpha)\ge0$，而 $(\rho,\alpha)>0$。所以检验 $\lambda_L+\rho_{\mathfrak u}$ 时为严格正。对一维输入使用弱好消失、严格好不可约非零和正型传递三步即得。
+Roots are real-valued on $i\mathfrak t_0\oplus\mathfrak a_0$. A unitary differential is purely imaginary on the second summand, and the two summands are orthogonal. Thus the real part of $(\lambda,\alpha)$ is the pairing of the compact restrictions. For any root $\alpha$ of $\mathfrak u$ one has $\operatorname{Re}(\lambda,\alpha)\ge0$, while $(\rho,\alpha)>0$. Hence the test for $\lambda_L+\rho_{\mathfrak u}$ gives strict positivity. Apply weakly good vanishing, strictly good irreducibility and nonvanishing, and transfer of positive forms to the one-dimensional input.
 \end{proofnote}
 
-\begin{theorem}[底层重数一和全部紧型的必要条件]\label{Q-AqSpectrum}
+\begin{theorem}[Bottom-layer multiplicity one and a necessary condition for all compact types]\label{Q-AqSpectrum}
 \uses{Q-AqGood,Q-bottom,Q-bottomHeight}
-在上条范围取与 $x$ 相容的紧正系。置
-$\mu=\lambda|_{\mathfrak t}+2\rho(\mathfrak u\cap\mathfrak p)$，
-其中第二项按 $\mathfrak t$ 权计重数求和。最高权 $\mu$ 的 $K$ 型恰出现一次。其余紧型的最高权必为
+Under the preceding hypotheses take a compact positive system compatible with $x$. Put
+$\mu=\lambda|_{\mathfrak t}+2\rho(\mathfrak u\cap\mathfrak p)$,
+where the second term sums the $\mathfrak t$-weights with multiplicity. The $K$-type of highest weight $\mu$ occurs exactly once. Every other compact type has highest weight of the form
 \[
  \mu+\sum_{\beta\in\Delta(\mathfrak u\cap\mathfrak p,\mathfrak t)}
  n_\beta\beta,\qquad n_\beta\in\mathbb Z_{\ge0},\quad\sum n_\beta>0 .
 \]
 \record{Q-AqSpectrum}{KV V.6, (5.73), (5.83)--(5.86), pp.364--369; compare Vogan--Zuckerman Thm. 5.3}{cohomology.AqSpectrum}
 \evidence{derived}
-\audit{条件只限制可能出现的权，不给其余权的实际重数。逐型计算用 \ref{Q-euler} 并验证非中度数消失。}
+\audit{This condition restricts the possible weights without giving their remaining multiplicities. For a type-by-type computation use \ref{Q-euler} and verify vanishing outside the middle degree.}
 \end{theorem}
 \begin{proofnote}{Q-AqSpectrum}{complete}
-$\lambda$ 在 Levi 紧根上配对为零，在其余紧正根上由假设非负。$\bigwedge^R(\mathfrak u\cap\mathfrak p)$ 嵌入 $\bigwedge^R\mathfrak p$，其生成元被紧正根向量杀掉，因为这些向量保持 $\mathfrak u\cap\mathfrak p$ 且迹为零。故其权紧占优，$\mu$ 也紧占优。$\lambda$ 来自实际字符，顶次外幂是实际表示，故这个权可积。KV 5.72 与 5.85 把底层重数认作一维 $J$ 型自身的重数。若某型不在底层，PBW 零次到全模的长正合列及 KV (5.83)--(5.84) 要求它的最高权等于底层权加上正次 $\operatorname{Sym}^n(\mathfrak u\cap\mathfrak p)$ 的某个权。该权在 $x$ 上严格为正，不能贡献回 $\mu$。
+The weight $\lambda$ pairs to zero on compact Levi roots and nonnegatively on the other compact positive roots by hypothesis. The line $\bigwedge^R(\mathfrak u\cap\mathfrak p)$ embeds into $\bigwedge^R\mathfrak p$. Its generator is killed by the compact positive root vectors because they preserve $\mathfrak u\cap\mathfrak p$ and act with trace zero. Its weight is therefore compact dominant, as is $\mu$. Since $\lambda$ comes from an actual character and the top exterior power is an actual representation, this weight is integrable. KV, 5.72 and 5.85, identify the bottom-layer multiplicity with that of the one-dimensional $J$-type itself. For any type outside the bottom layer, the long exact sequence from PBW degree zero to the entire module and KV, (5.83)--(5.84), force the highest weight to equal the bottom-layer weight plus a weight of $\operatorname{Sym}^n(\mathfrak u\cap\mathfrak p)$ of positive degree. The additional weight is strictly positive on $x$, so it cannot contribute again to $\mu$.
 \end{proofnote}
 
-\begin{corollary}[与原文刻画的识别]\label{Q-AqRecognition}
+\begin{corollary}[Identification by the original characterization]\label{Q-AqRecognition}
 \uses{Q-AqGood,Q-AqSpectrum}
-上两条给出的右导模正是 Vogan--Zuckerman 定理 5.3 以三条性质刻画的不可约模。若另有 $\lambda|_{\mathfrak a}=0$，对不可约酉表示的紧有限模 $X$，只要它含 $\mu$ 且 Casimir 标量为
-$(\lambda+\rho,\lambda+\rho)-(\rho,\rho)$，就有 $X\simeq A_{\mathfrak q}(\lambda)$。
+The right derived module of the preceding two results is exactly the irreducible module characterized by three properties in Vogan--Zuckerman, Theorem 5.3. Suppose in addition that $\lambda|_{\mathfrak a}=0$. If the compact-finite module $X$ of an irreducible unitary representation contains $\mu$ and its Casimir scalar is
+$(\lambda+\rho,\lambda+\rho)-(\rho,\rho)$, then $X\simeq A_{\mathfrak q}(\lambda)$.
 \record{Q-AqRecognition}{Vogan--Zuckerman, Compositio Math. 53 (1984), Thm. 5.3 p.74, Prop. 6.1 p.78}{cohomology.AqRecognition}
 \evidence{source}
-\audit{第二个识别法要给酉性和裂方向消失。一般模仅凭一个紧型与一个中心算子不能判定同构。}
+\audit{The second identification requires unitarity and vanishing in the split directions. A compact type and a single central operator do not determine an arbitrary module up to isomorphism.}
 \end{corollary}
 \begin{proofnote}{Q-AqRecognition}{reference}
-首断言逐项代入 5.3 的底层、中心及权锥条件，再用其唯一性。紧群连通，微分交织即给紧群交织。第二断言采用 6.1，它利用酉表示的 Dirac 不等式。这里未独立重证该不等式的取等分类。
+For the first assertion substitute the bottom-layer, central character and weight cone conditions of 5.3 one at a time and use uniqueness there. Since the compact group is connected, intertwining its differential gives intertwining for the compact group. For the second assertion apply 6.1, which uses the Dirac inequality for unitary representations. The classification of equality cases is not reproved here.
 \end{proofnote}
 
-\begin{theorem}[基本 Cartan 上的实际群特征标]\label{Q-AqFundamental}
+\begin{theorem}[The actual group character on a fundamental Cartan]\label{Q-AqFundamental}
 \uses{Q-AqRecognition,C-traceConventions,C-regularity,Q-AqGood,C-compactFormula}
-在 \ref{Q-AqGood} 的范围，令 $H$ 为上述基本 Cartan 子群，$W=W(\mathfrak g,\mathfrak h)$，$W_L=W(\mathfrak l,\mathfrak h)$，把实 Weyl 群 $W_K$ 嵌入 $W$。在 $H$ 的正则集上
+In the setting of \ref{Q-AqGood} let $H$ be the fundamental Cartan subgroup above. Write $W=W(\mathfrak g,\mathfrak h)$ and $W_L=W(\mathfrak l,\mathfrak h)$ and embed the real Weyl group $W_K$ in $W$. On the regular set of $H$ one has
 \[
  \theta_{A_{\mathfrak q}(\lambda)}
  =(-1)^R
  \frac{\displaystyle\sum_{w\in W_K W_L}\det(w)e^{w(\lambda+\rho)-\rho}}
       {\displaystyle\sum_{w\in W}\det(w)e^{w\rho-\rho}}.
 \]
-分子索引是乘积集合，每个元素只计一次。
+The numerator is indexed by the product set, each element counted once.
 \record{Q-AqFundamental}{Vogan--Zuckerman, Prop. 6.4, Compositio Math. 53 (1984), p.80}{cohomology.AqFundamental}
 \evidence{source}
-\audit{这给基本 Cartan 上的值。一般仍需其他 Cartan。符号用 $R$，与 Euler 交错和选出中度数时的 $(-1)^S$ 有不同来源。}
+\audit{This gives the values on a fundamental Cartan. Other Cartans are generally still needed. The sign uses $R$ and has a different origin from the factor $(-1)^S$ selecting the middle degree in the alternating Euler sum.}
 \end{theorem}
 \begin{proofnote}{Q-AqFundamental}{reference}
-由识别定理可直接应用原文命题 6.4。$W_L$ 固定 $\lambda$，写 $w=kv$，则 $w\lambda=k\lambda$ 由实正规化子运输实际字符，$w\rho-\rho$ 由根字符相乘得到。故无需单独选择全局 $e^\rho$。若 $\mathfrak q=\mathfrak g$ 且 $\lambda=0$，两组交错和相消给一。若为紧 Cartan 的 Borel，$W_L=1$、$R=\dim(G/K)/2$，与 \ref{C-compactFormula} 的可积版本逐项相符。一般分子取该乘积集合的论证依赖原命题。
+The identification theorem allows direct application of Proposition 6.4 in the source. The group $W_L$ fixes $\lambda$. Writing $w=kv$, we obtain $w\lambda=k\lambda$ by transporting the actual character by a real normalizer, and $w\rho-\rho$ by multiplying root characters. Hence no separate global choice of $e^\rho$ is needed. If $\mathfrak q=\mathfrak g$ and $\lambda=0$ the alternating sums cancel to give one. For a Borel with compact Cartan one has $W_L=1$ and $R=\dim(G/K)/2$, giving termwise agreement with the integrable version of \ref{C-compactFormula}. The general argument for indexing the numerator by the product set uses the cited proposition.
 \end{proofnote}
 
-\begin{theorem}[有限维系数的非零上同调与反向分类]\label{Q-AqCohomology}
+\begin{theorem}[Nonzero cohomology with finite-dimensional coefficients and the converse classification]\label{Q-AqCohomology}
 \uses{Q-AqRecognition,J-cochains,J-wigner}
-沿用上述群和容许线，取实际有限维不可约 $G$ 模 $F$，相容正系下最低权为 $-\gamma$。当 $\gamma=\lambda|_{\mathfrak h}$ 时，
+Keep the group and admissible line above and take an actual finite-dimensional irreducible $G$-module $F$ with lowest weight $-\gamma$ for a compatible positive system. When $\gamma=\lambda|_{\mathfrak h}$,
 \[
  H^i(\mathfrak g,K; A_{\mathfrak q}(\lambda)\otimes F)
  \simeq\operatorname{Hom}_{\mathfrak l\cap\mathfrak k}
  (\bigwedge^{i-R}(\mathfrak l\cap\mathfrak p),\mathbb C).
 \]
-负次数或超过维数的外幂作零。若不匹配，各次均零。反之，对不可约酉 $\pi$，若 $H^*_{\mathrm{ct}}(G,\pi\otimes F)\ne0$，则存在上述 $\mathfrak q$，使 $F/\mathfrak u F$ 是微分为 $-\lambda$ 的一维酉 $L$ 模且 $\pi_K\simeq A_{\mathfrak q}(\lambda)$。
+Exterior powers in negative degrees or above the dimension are zero. If the weights fail to match, every degree vanishes. Conversely, for irreducible unitary $\pi$ with $H^*_{\mathrm{ct}}(G,\pi\otimes F)\ne0$ there is a parabolic $\mathfrak q$ as above such that $F/\mathfrak u F$ is a one-dimensional unitary $L$-module with differential $-\lambda$ and $\pi_K\simeq A_{\mathfrak q}(\lambda)$.
 \record{Q-AqCohomology}{Vogan--Zuckerman Thms. 3.3, 4.1, 5.5--5.6, Prop. 5.4, pp.64,68,74--75; proof discussion pp.75--78}{cohomology.AqCohomology}
 \evidence{source}
-\audit{系数在张量积中为 $F$。改用 $F^\vee$ 时须重取最低权。原文第 5 节只给推广论证的要点，反向存在不包括抛物唯一性。}
+\audit{The coefficient in the tensor product is $F$. Replacing it by $F^\vee$ requires a new choice of lowest weight. Section 5 of the original paper sketches only the main points of the generalized argument. The existence assertion in the converse does not include uniqueness of the parabolic.}
 \end{theorem}
 \begin{proofnote}{Q-AqCohomology}{reference}
-不匹配时比较 $F^\vee$ 和输出的中心特征，Wigner 引理给消失。匹配时第 5.5 定理把次数减去 $R$ 转到 Levi 的平凡系数复形。对称对满足 $[\mathfrak l\cap\mathfrak p,\mathfrak l\cap\mathfrak p]\subset\mathfrak l\cap\mathfrak k$，故其相对微分为零。逆向用原文 5.4 比较连续和相对上同调，再由 5.6 取回抛物和字符。Dirac 不等式取等、Kumaresan 引理的带系数版本及 5.16 至 5.6 的最后一步是尚待展开的输入。
+When the weights fail to match, compare the central character of $F^\vee$ with that of the output and use Wigner's lemma for vanishing. When they match, Theorem 5.5 reduces the degree by $R$ and passes to the trivial-coefficient complex on the Levi subgroup. Since the symmetric pair satisfies $[\mathfrak l\cap\mathfrak p,\mathfrak l\cap\mathfrak p]\subset\mathfrak l\cap\mathfrak k$, its relative differential vanishes. For the converse apply 5.4 of the source to compare continuous and relative cohomology and then recover the parabolic and character by 5.6. The equality case in the Dirac inequality, Kumaresan's lemma with coefficients and the last step from 5.16 to 5.6 remain inputs to be developed.
 \end{proofnote}
 
 \section{Connected centers and restrictions to components}\label{sec:Q-centerReduction}
 
-\begin{proposition}[取出中心字符后只在导群上诱导]\label{Q-centerReduction}
+\begin{proposition}[Induction on the derived group after factoring out the central character]\label{Q-centerReduction}
 \uses{C-linearProduct,Q-AqDefinition,Q-directions,H-exactTypes}
-沿用 \ref{C-linearProduct}的连通线性群 $m:Z\times G_s\to G$。令 $K_Z=Z\cap K$、$K_s=G_s\cap K$，$\mathfrak q_s=\mathfrak q\cap\mathfrak g_s$，$L_s=G_s\cap L$。把实际 Levi 字符拉回写成 $\zeta\boxtimes\lambda_s$。每个次数均有
+For the connected linear group of \ref{C-linearProduct} use the multiplication map $m:Z\times G_s\to G$. Put $K_Z=Z\cap K$, $K_s=G_s\cap K$, $\mathfrak q_s=\mathfrak q\cap\mathfrak g_s$ and $L_s=G_s\cap L$. Write the pullback of the actual Levi character as $\zeta\boxtimes\lambda_s$. In every degree one has
 \[
  m^*\mathcal R^j_{\mathfrak q}(\mathbb C_\lambda)
    \simeq \zeta\boxtimes\mathcal R^j_{\mathfrak q_s}(\mathbb C_{\lambda_s}).
 \]
-这里在相容模上 $\zeta$ 记录紧中心作用和全中心微分。$S,R$ 与非中心根的不等式不变。
+On compatible modules $\zeta$ records the action of the compact center and the differential on the full center. The numbers $S,R$ and the inequalities for noncentral roots stay unchanged.
 \record{Q-centerReduction}{KV V.1 coinduction and the relative compact-pair cochain model for derived Zuckerman functors; central product reduction}{cohomology.centerReduction}
 \evidence{derived}
-\audit{这给一维输入的约化。裂中心上非酉指数仍能张量，但不保持酉性。需先核 $\zeta(d)=\lambda_s(d)$，$d\in Z\cap G_s$。}
+\audit{This reduces the case of a one-dimensional input. One can still tensor by a nonunitary exponent on the split center, at the cost of losing unitarity. First check $\zeta(d)=\lambda_s(d)$ for $d\in Z\cap G_s$.}
 \end{proposition}
 \begin{proofnote}{Q-centerReduction}{complete}
-极分解与中心乘法相容。具体地，将 $z$ 和 $s$ 分别极分解，二者的非紧对数部分在中心和导代数中，互相交换。若乘积在 $K$，极分解唯一性及两代数交零使两部分都为零。因此 $K$ 和 $J$ 分别为 $K_Z\times K_s$ 与 $K_Z\times(J\cap K_s)$ 的同一有限中心商。幂零根基全在导代数内。由 PBW，余诱导中的中心变量已在 $\mathfrak q$ 内，故在取紧有限部分之前就可以提取 $\zeta$，顶外幂也只有导群因子。
+Polar decomposition is compatible with central multiplication. Indeed, write the polar decompositions of $z$ and $s$ separately. Their noncompact logarithmic parts lie in the center and the derived algebra respectively and commute. If the product lies in $K$, uniqueness of polar decomposition and the zero intersection of these algebras force both parts to vanish. Thus $K$ and $J$ are the quotients of $K_Z\times K_s$ and $K_Z\times(J\cap K_s)$ respectively by the same finite central kernel. The nilradical lies entirely in the derived algebra. By PBW the central variables in coinduction are already in $\mathfrak q$, so one can factor out $\zeta$ even before taking compact-finite vectors. The top exterior power too involves only the derived factor.
 
-对余诱导后的模 $M$ 用右导 Zuckerman 函子的紧型模型。给紧型 $V$，其重数复形是
-$\operatorname{Hom}_J(\bigwedge^\bullet(\mathfrak k/\mathfrak j)\otimes V,M)$。
-取型与右伴随复合后是从 $\mathfrak k$ 模 $V$ 取交织。遗忘 $\mathfrak g$ 到 $\mathfrak k$ 的左伴随是包络代数诱导，按 PBW 正合，所以遗忘保持单射对象。这就能用相对标准解消计算 $\operatorname{Ext}_{(\mathfrak k,J)}^\bullet(V,M)$，其中取 $K$ 型正合。中心在商切空间上平凡，故中心型不等于 $\zeta|_{K_Z}$ 时整个复形为零。相等时去掉两侧同一中心线，复形及微分即为导群的复形。这个比较来自对整个紧对的张量分解，中心作用为标量，导代数作用在第二因子，因而与导出模的作用相容。有限核在输入和顶外幂上作用平凡，在各复形上亦然，给出下降。
+Apply the compact-type model of the right derived Zuckerman functor to the coinduced module $M$. For a compact type $V$ the multiplicity complex is
+$\operatorname{Hom}_J(\bigwedge^\bullet(\mathfrak k/\mathfrak j)\otimes V,M)$.
+Taking a type after the right adjoint gives intertwiners from the $\mathfrak k$-module $V$. The forgetful functor from $\mathfrak g$ to $\mathfrak k$ has enveloping algebra induction as its left adjoint. This left adjoint is exact by PBW, so the forgetful functor preserves injectives. We can therefore compute $\operatorname{Ext}_{(\mathfrak k,J)}^\bullet(V,M)$ using the relative standard resolution, since taking a $K$-type is exact. The center acts trivially on the tangent quotient, so the entire complex vanishes unless the central type equals $\zeta|_{K_Z}$. When they agree, remove the identical central line from both sides. The complex and its differential become those for the derived group. This comparison comes from the tensor decomposition for the whole compact pair. The center acts by scalars and the derived algebra acts on the second factor, giving compatibility with the action on the derived modules. The finite kernel acts trivially on the input and the top exterior power, hence also on each complex, giving descent.
 \end{proofnote}
 
-\begin{corollary}[连通线性群上的一维酉输入与基本 Cartan 公式]\label{Q-reductiveCharacter}
+\begin{corollary}[Unitary line inputs and the fundamental Cartan formula for connected linear groups]\label{Q-reductiveCharacter}
 \uses{Q-centerReduction,Q-AqGood,Q-AqFundamental,C-linearTrace,C-linearRegularity}
-若实际 $\lambda$ 为酉字符且 $\lambda_s$ 满足 \ref{Q-AqGood} 的容许条件，则 $A_{\mathfrak q}(\lambda)$ 非零、不可约且无穷小酉，非中度数右导模消失。令 $H_s$ 为导群的基本 Cartan。在 $H=ZH_s$ 的正则集上，
+If the actual character $\lambda$ is unitary and $\lambda_s$ satisfies the admissibility condition of \ref{Q-AqGood}, then $A_{\mathfrak q}(\lambda)$ is nonzero, irreducible and infinitesimally unitary, and the right derived modules vanish outside the middle degree. Let $H_s$ be a fundamental Cartan subgroup of the derived group. On the regular set of $H=ZH_s$,
 \[
  \theta_{A_{\mathfrak q}(\lambda)}(zh)=
  \zeta(z)\,\theta_{A_{\mathfrak q_s}(\lambda_s)}(h).
 \]
-右侧由 \ref{Q-AqFundamental} 计算。
+Compute the right side by \ref{Q-AqFundamental}.
 \record{Q-reductiveCharacter}{Central product descent of the semisimple Aq character formula and KV good-range theorem}{cohomology.reductiveCharacter}
 \evidence{derived}
-\audit{非紧中心贡献的相对上同调外幂及匹配条件见 \ref{J-reductiveAq}。其他分支的分解与交织迹见 \ref{Q-componentAq}。}
+\audit{For the exterior power and matching condition contributed by the noncompact center in relative cohomology see \ref{J-reductiveAq}. For the decomposition and intertwining traces on other components see \ref{Q-componentAq}.}
 \end{corollary}
 \begin{proofnote}{Q-reductiveCharacter}{complete}
-取出中心因子后应用半单群定理。一维酉张量保持不可约性和正定不变型。对 $Z\times G_s$ 上的张量测试密度，卷积迹分解为中心指数积分乘导群的分布迹。由线性组合的稠密性延及任意测试密度。中心交上的字符相等使函数与 $zh$ 的写法无关。在乘法的局部逆图推送测试密度，得商群上的迹，最后由正则集的解析性逐点成立。
+Factor out the center and apply the semisimple group theorem. Tensoring by a unitary line preserves irreducibility and the positive definite invariant form. On tensor product test densities on $Z\times G_s$ the convolution trace factors into the integral against the central exponential times the distribution trace of the derived group. Density of linear combinations extends this to arbitrary test densities. Agreement of the characters on the central intersection makes the function independent of the expression $zh$. Push forward test densities in local inverse charts of multiplication to obtain the trace on the quotient group. Analyticity on the regular set then gives the formula pointwise.
 \end{proofnote}
 
 \section{Blattner multiplicities and singular walls}\label{sec:Q-blattnerPartitions}
 
-\begin{definition}[非紧正根的权分拆函数]\label{Q-partitionFunction}
+\begin{definition}[The weight partition function for noncompact positive roots]\label{Q-partitionFunction}
 \uses{Q-directions}
-在紧 Cartan $T$ 与固定的正根系中，记 $\Delta_n^+$ 为非紧正根。对实权空间中的 $\nu$，令 $P_n(\nu)$ 为所有整数族 $(m_\alpha)_{\alpha\in\Delta_n^+}$ 的个数，其中 $m_\alpha\ge0$ 且 $\sum_\alpha m_\alpha\alpha=\nu$。空分拆贡献 $P_n(0)=1$，正根半群以外取零。由各正根在同一正室内点严格正，固定 $\nu$ 时所有 $m_\alpha$ 有上界。各根空间一维，故 $P_n(\nu)$ 是整个对称代数 $S(\mathfrak u\cap\mathfrak p)$ 的 $\nu$ 权重数。
+For a compact Cartan $T$ and a fixed positive system write $\Delta_n^+$ for the noncompact positive roots. For $\nu$ in the real weight space let $P_n(\nu)$ count the integral families $(m_\alpha)_{\alpha\in\Delta_n^+}$ with $m_\alpha\ge0$ and $\sum_\alpha m_\alpha\alpha=\nu$. The empty partition contributes $P_n(0)=1$. Set the function to zero outside the positive root semigroup. All positive roots are strictly positive on one interior point of the positive chamber, so for fixed $\nu$ all the $m_\alpha$ are bounded. Since the root spaces are one-dimensional, $P_n(\nu)$ is the multiplicity of weight $\nu$ in the full symmetric algebra $S(\mathfrak u\cap\mathfrak p)$.
 \record{Q-partitionFunction}{KV, XI.8, after (11.181), p.733}{cohomology.noncompactRootPartitions}
 \evidence{source}
-\audit{这里使用紧 Cartan 的复绝对根，并固定 Borel；限制根及其实重数是另一种数据。}
+\audit{Here we use absolute roots over the complex numbers for a compact Cartan and a fixed Borel. Restricted roots and their real multiplicities are separate data.}
 \end{definition}
 
-\begin{theorem}[由紧 Weyl 公式计算 Blattner 重数]\label{Q-blattnerPartitions}
+\begin{theorem}[Blattner multiplicities from the compact Weyl formula]\label{Q-blattnerPartitions}
 \uses{Q-euler,Q-partitionFunction,Q-weakGood}
-取 KV 的连通半单有限中心群、紧连通 Cartan $T$、$\theta$ 稳定 Borel 及实际环面字符输入 $\xi$。记 $\rho=\rho_c+\rho_n$、$\lambda=\xi+\rho$，$S=|\Delta_c^+|$，$W_K$ 为紧根 Weyl 群。对紧占优整权 $\mu$ 的简单紧型 $V_\mu$，有
+Take a connected semisimple group with finite center as in KV, a compact connected Cartan $T$, a $\theta$-stable Borel and an actual torus character with differential $\xi$ as input. Write $\rho=\rho_c+\rho_n$, $\lambda=\xi+\rho$ and $S=|\Delta_c^+|$, and let $W_K$ be the compact Weyl group. For a compact dominant integral weight $\mu$ and the corresponding simple compact type $V_\mu$ one has
 \[
  \sum_{j=0}^{S}(-1)^{S-j}[\,\mathcal R^j(\mathbb C_\xi):V_\mu\,]
  =
  \sum_{w\in W_K}\det(w)\,
  P_n\bigl(w(\mu+\rho_c)-(\lambda+\rho_n)\bigr).
 \]
-若 $\lambda$ 对所选全正系弱占优，由非中度数消失与左右比较，这也是 $\mathcal R^S$ 和 $\mathcal L_S$ 的实际重数。没有集中定理时仅得左端的带号 Euler 重数。
+If $\lambda$ is weakly dominant for the chosen full positive system, vanishing outside the middle degree and the comparison of left and right functors show that this is also the actual multiplicity in $\mathcal R^S$ and $\mathcal L_S$. Without a concentration theorem we obtain only the signed Euler multiplicity on the left.
 \record{Q-blattnerPartitions}{KV, Thm. 5.64 pp.360--362, (5.106)--(5.108) pp.376--377, (11.181) p.733; Weyl character computation here}{cohomology.blattnerWeights}
 \evidence{derived}
-\audit{此处把一般 Euler 公式限到环面 Levi 的一维输入，因而标量与容许性假设自动成立。分拆函数的移位是 $\lambda+\rho_n=\xi+2\rho_n+\rho_c$。半和可在形式权群中换算，不要求每个半和都在实际 $T$ 上可积。}
+\audit{This specializes the general Euler formula to a one-dimensional input for a toral Levi subgroup, so the scalar action and admissibility assumptions hold automatically. The shift in the partition function is $\lambda+\rho_n=\xi+2\rho_n+\rho_c$. Half-sums may be manipulated in the formal weight group without requiring each to integrate on the actual $T$.}
 \end{theorem}
 \begin{proofnote}{Q-blattnerPartitions}{complete}
-在 \ref{Q-euler} 中令 $J=T$。环面的等变化 Hom 对有限维输入正合，故 $\mathfrak u_c=\mathfrak u\cap\mathfrak k$ 同调的交错特征标等于链空间 $\bigwedge^j\mathfrak u_c\otimes V_\mu$ 的交错特征标。后者为 $\operatorname{ch}V_\mu\prod_{\alpha\in\Delta_c^+}(1-e^\alpha)$。由紧 Weyl 特征标公式，改成 $1-e^{-\alpha}$ 的分母后等于
+Put $J=T$ in \ref{Q-euler}. Equivariant Hom for a torus is exact on finite-dimensional inputs. Thus the alternating character of $\mathfrak u_c=\mathfrak u\cap\mathfrak k$ homology equals that of the chain spaces $\bigwedge^j\mathfrak u_c\otimes V_\mu$. The latter is $\operatorname{ch}V_\mu\prod_{\alpha\in\Delta_c^+}(1-e^\alpha)$. By the compact Weyl character formula, after passing to denominator factors $1-e^{-\alpha}$, it equals
 \[
  (-1)^S\sum_{w\in W_K}\det(w)\,e^{\,\rho_c+w(\mu+\rho_c)} .
 \]
-右边 Hom 的目标遍历 $S(\mathfrak u\cap\mathfrak p)\otimes\mathbb C_{\xi+2\rho}$。把上一式中的每一权和此目标同权部分配对，正得到分拆权 $w(\mu+\rho_c)+\rho_c-\xi-2\rho=w(\mu+\rho_c)-(\lambda+\rho_n)$。固定权只读有限个分拆，故可逐权求和。乘 $(-1)^S$ 即得结论。最后应用 \ref{Q-weakGood} 消去其余次数，允许中度数仍为零。这条路线只需 Euler 特征与 Weyl 公式，无须先分解每个次数的 Kostant 同调。
+The target of the Hom spaces on the right runs through $S(\mathfrak u\cap\mathfrak p)\otimes\mathbb C_{\xi+2\rho}$. Pair each weight in the preceding formula with the corresponding weight space of this target. This gives the partition argument $w(\mu+\rho_c)+\rho_c-\xi-2\rho=w(\mu+\rho_c)-(\lambda+\rho_n)$. Each fixed weight involves only finitely many partitions, so summation weight by weight is legitimate. Multiply by $(-1)^S$ for the result. Finally apply \ref{Q-weakGood} to eliminate the other degrees, still allowing the middle degree to vanish. This argument uses only the Euler characteristic and the Weyl formula and requires no prior decomposition of Kostant homology in individual degrees.
 \end{proofnote}
 
-\begin{theorem}[Borel 诱导实际实现的离散系列]\label{Q-borelDiscreteSeries}
+\begin{theorem}[Discrete series realized by induction from a Borel]\label{Q-borelDiscreteSeries}
 \uses{Q-compactCartanWeight,Q-weakGood,Q-blattnerPartitions}
-对上述连通半单有限中心群，令 $\lambda-\rho$ 是实际 $T$ 字符的微分，$\lambda$ 严格占优。则 $A_{\mathfrak b}(\lambda-\rho)$ 是一个不可约酉离散系列的 HC 模，唯一最低紧型的权为 $\lambda+\rho_n-\rho_c$。逐紧型的实际重数由 \ref{Q-blattnerPartitions} 给出。让正系及参数变动，得到全部离散系列；两个参数给等价表示恰当且仅当由 $W_K$ 共轭，从而同时运输相应的严格正室。
+For the connected semisimple group with finite center above, let $\lambda-\rho$ be the differential of an actual $T$-character and let $\lambda$ be strictly dominant. Then $A_{\mathfrak b}(\lambda-\rho)$ is the Harish--Chandra module of an irreducible unitary discrete series with unique lowest compact type of highest weight $\lambda+\rho_n-\rho_c$. The actual compact-type multiplicities are given by \ref{Q-blattnerPartitions}. Varying the positive system and parameter gives all discrete series. Two parameters give equivalent representations if and only if they are conjugate under $W_K$, transporting the corresponding open chambers at the same time.
 \record{Q-borelDiscreteSeries}{KV, XI.8, (11.174)--(11.177), Thm. 11.178, pp.730--733; Notes, p.913}{cohomology.borelDiscreteSeries}
 \evidence{source}
-\audit{此处平方可积指在实际群的 Haar 测度下。群类、紧 Cartan 与可积格皆已指定；无须把所有上同调诱导模都归为离散系列。}
+\audit{Square integrability here is for Haar measure on the actual group. The group class, compact Cartan and integrability lattice are specified. The assertion does not classify all cohomologically induced modules as discrete series.}
 \end{theorem}
 \begin{proofnote}{Q-borelDiscreteSeries}{reference}
-KV (11.175)--(11.177) 给严格范围中的不可约性、无穷小酉性、唯一最低紧型和中心参数。对后者的最低性，原文将 $\beta+2\rho_c=\lambda+\rho$ 的严格占优代入 10.24。酉整体化取其定理 0.6。11.178(a)、(b) 承担平方可积性与离散谱的穷尽，印刷页 913 的第 XI 章注记区分两步：Wallach (1988) 的构造路线在不可约性和酉性后证明平方可积性，穷尽性仍使用 Harish--Chandra 全局特征标的解析论证。此处沿用这两项外部输入。其 (c) 比较紧 Weyl 共轭：将最低紧型置于同一紧正室，等价使两权相同，加上 $2\rho_c$ 即得同一个 $\lambda+\rho$，此严格占优量恢复整个正室；由此恢复 $\rho$ 与 $\lambda$。反向由紧群代表运输构造。最后按 \ref{Q-blattnerPartitions} 计算已识别的代数模的紧型重数。
+KV, (11.175)--(11.177), give irreducibility, infinitesimal unitarity, the unique lowest compact type and the central parameter in the strict range. For minimality the source applies 10.24 using strict dominance of $\beta+2\rho_c=\lambda+\rho$. Use Theorem 0.6 there for unitary globalization. Theorem 11.178(a) and (b) supplies square integrability and exhaustion of the discrete series. The notes to Chapter XI on printed p. 913 distinguish these two steps. Wallach's construction (1988) proves square integrability after irreducibility and unitarity, while exhaustion still uses Harish--Chandra's analytic argument with global characters. We invoke both external inputs here. Part (c) compares compact Weyl conjugacy. Put the lowest compact types in the same compact positive chamber. Equivalence forces their weights to agree. Adding $2\rho_c$ gives the same $\lambda+\rho$. This strictly dominant weight recovers the entire positive chamber and hence $\rho$ and $\lambda$. Conversely a compact group representative transports the construction. Finally use \ref{Q-blattnerPartitions} for the compact-type multiplicities of the algebraic module thus identified.
 \end{proofnote}
 
-\begin{proposition}[紧简单壁上的抵消与极限的非消失]\label{Q-blattnerSingular}
+\begin{proposition}[Cancellation on compact simple walls and nonvanishing of limits]\label{Q-blattnerSingular}
 \uses{Q-blattnerPartitions,Q-bottom}
-在上述连通群与整格条件下改取 $\lambda$ 弱占优。中度数模为零，当且仅当至少一条既紧、又是全正系中简单根的 $\alpha$ 满足 $\langle\lambda,\alpha^\vee\rangle=0$。
+With the same connected group and integral lattice conditions take $\lambda$ weakly dominant. The middle-degree module vanishes if and only if at least one compact root $\alpha$ simple in the full positive system satisfies $\langle\lambda,\alpha^\vee\rangle=0$.
 \record{Q-blattnerSingular}{KV, Prop. 11.180 and (11.181)--(11.184), pp.733--734}{cohomology.blattnerSingularWall}
 \evidence{source}
-\audit{参数位于壁上时仍须记正系。只在紧子根系中简单、在全系中非简单的根不能拿来套此判据。}
+\audit{The choice of positive system still matters on a wall. A root simple only in the compact subsystem and nonsimple in the full system cannot be used in this criterion.}
 \end{proposition}
 \begin{proofnote}{Q-blattnerSingular}{complete}
-若存在所述 $\alpha$，其反射 $s_\alpha\in W_K$ 保持 $\Delta_n^+$，因为它在全正根中只将 $\alpha$ 变负，而紧 Weyl 元保持根的紧性。因此它固定 $\rho_n$，也固定 $\lambda$，且 $P_n(s_\alpha\nu)=P_n(\nu)$。在公式中将 $w$ 与 $s_\alpha w$ 配对，分拆数相同、符号相反，全部紧型重数为零。反之若无这样的 $\alpha$，取任一紧子系简单根 $\gamma$。权 $\beta=\lambda+\rho-2\rho_c$ 在其余根上的配对为 $\langle\lambda,\gamma^\vee\rangle+\operatorname{ht}(\gamma^\vee)-2$。若 $\gamma$ 在全系中也简单，第一项为严格正整数（$\xi$ 是实际紧权，而 $\rho$ 在正余根上的配对为整高度）；否则正余根的高度至少为二。两种情形都给非负数。因此 $\beta=\xi+2\rho_n$ 是实际紧占优权，KV (5.86) 和 \ref{Q-bottom} 将这个输入权的一维重数送入中度数，得到非零性。这里用的是具体紧型的存在。
+If such a root $\alpha$ exists, its reflection $s_\alpha\in W_K$ preserves $\Delta_n^+$. Indeed, among the positive roots of the full system it sends only $\alpha$ to a negative root, and compact Weyl group elements preserve compactness of roots. Thus it fixes $\rho_n$ and $\lambda$, and $P_n(s_\alpha\nu)=P_n(\nu)$. Pair $w$ with $s_\alpha w$ in the formula. Their partition numbers agree and their signs are opposite, so every compact-type multiplicity vanishes. Conversely, if there is no such $\alpha$, choose any simple root $\gamma$ in the compact subsystem. The weight $\beta=\lambda+\rho-2\rho_c$ pairs with its coroot to give $\langle\lambda,\gamma^\vee\rangle+\operatorname{ht}(\gamma^\vee)-2$. If $\gamma$ is also simple in the full system, the first term is a strictly positive integer since $\xi$ is an actual compact weight and $\rho$ pairs with a positive coroot to give its integral height. Otherwise the positive coroot has height at least two. In either case the result is nonnegative. Thus $\beta=\xi+2\rho_n$ is an actual compact dominant weight. KV, (5.86), and \ref{Q-bottom} carry the one-dimensional multiplicity of this input weight into the middle degree, proving nonvanishing by exhibiting a specific compact type.
 \end{proofnote}
 
 \section{Cohomological induction across components}\label{sec:Q-mackeyRestriction}
 
-\begin{lemma}[紧群右伴随的限制公式]\label{Q-mackeyZuckerman}
-\uses{Q-directions,H-componentData}
-取紧群 $K$、$K_1=K^0$、闭子群 $J\subset K$、$J_1=J\cap K_1$。在相容模的全阿贝尔范畴取导函子，不限于有限长度子范畴。取 $D$ 为 $K_1\backslash K/J$ 的代表。对任意 $(\mathfrak g,J)$ 模 $M$，有自然同构
+\begin{lemma}[Finite-index restriction of the derived compact functors]\label{Q-mackeyZuckerman}
+\uses{Q-directions,Q-hardOrientation,Q-compactAdjunctions}
+Let $K_1\triangleleft K$ be open, $J\subset K$ closed, $J_1=K_1\cap J$, and $D$ a set of representatives for $K_1\backslash K/J$. For a compatible $(\mathfrak g,J)$-module $M$ and $T^a=R^a\Gamma$ or $L_a\Pi$, naturally
 \[
- \mathrm{Res}_{K_1} R^i\Gamma_{K,J} M
+ \mathrm{Res}_{K_1} T^a_{K,J} M
  \simeq
- \bigoplus_{r\in D} R^i\Gamma_{K_1,rJ_1r^{-1}}
+ \bigoplus_{r\in D} T^a_{K_1,rJ_1r^{-1}}
        ({}^r\mathrm{Res}_{J_1}M).
 \]
-记号 $ {}^r$ 在 Lie 代数和紧群作用上都经 $r^{-1}$ 共轭拉回。
-\record{Q-mackeyZuckerman}{Adjunction with exact finite-index induction, double-coset decomposition and injective resolutions}{cohomology.mackeyZuckerman}
+The superscript $ {}^r$ pulls back both actions by conjugation with $r^{-1}$. If $K=K_1J$ there is a single term with $r=1$.
+\record{Q-mackeyZuckerman}{Finite-index reciprocity, Knapp--Vogan, Proposition 2.75, double cosets and hard duality}{cohomology.mackeyZuckerman}
 \evidence{derived}
-\audit{$J_1$ 取交，不能擅自改成 $J^0$。有限直和来自分支，不涉及对连续轨道逐点直和。}
+\audit{Here $K_1$ need not be connected. Use the actual intersection $J_1$ even when it has more components than $J^0$. All derivations are taken on the categories of compatible modules.}
 \end{lemma}
 \begin{proofnote}{Q-mackeyZuckerman}{complete}
-对任意 $(\mathfrak g,K_1)$ 模 $B$，零次左边接受的从 $B$ 出发的态射，由有限诱导左伴随及 Zuckerman 右伴随变为
+Finite-index induction is an exact sum of translates and is both left and right adjoint to restriction. Evaluation in the identity coset and inclusion into that coset give the two adjunctions. For a $(\mathfrak g,K_1)$-module $B$, maps from $B$ to the restricted $\Gamma M$ correspond to
 \[
  \operatorname{Hom}_{(\mathfrak g,J)}
  \bigl(\mathrm{Res}_J\operatorname{Ind}_{K_1}^{K}B,M\bigr).
 \]
-诱导是以有限个左陪集为标号的直和。按 $J$ 轨道分组，以 $r^{-1}K_1$ 为代表，稳定子为 $J_1$，该份为 $ {}^{r^{-1}}B$ 限制到 $J_1$。逐个轨道用有限诱导互反性，再同时共轭源、靶，得
-$\bigoplus_r\operatorname{Hom}_{(\mathfrak g,rJ_1r^{-1})}
-(\mathrm{Res}_{rJ_1r^{-1}} B,{}^r\mathrm{Res}_{J_1}M)$。
-再取右伴随，Yoneda 给零次公式。$J_1$ 在 $J$ 中开且有限指标，限制具有正合的有限诱导左伴随，因而保持内射对象。共轭同样保持内射对象，$K_1$ 限制及有限和正合。对 $M$ 的内射解消逐次应用零次同构即得结论。
+Group the summands of the induction into $J$-orbits on $K/K_1$. The summand at $r^{-1}K_1$ has stabilizer $J_1$ by normality, with action transported by $r$. Apply finite-index reciprocity to each orbit, then transport source and target by $r$. This gives maps from $B$ to the direct sum displayed in degree zero, by the ordinary right adjunction of \ref{Q-compactAdjunctions}. Yoneda proves the formula. Restriction to $J_1$ preserves injectives since its left adjoint is exact. Conjugation is an equivalence and restriction to $K_1$ is exact. Apply the degree-zero formula to an injective resolution.
+
+For $\Pi$, use \ref{Q-hardOrientation} on $M\otimes\epsilon_{K,J}$. All compact Lie algebras and complementary degrees are unchanged by open restriction. Conjugation identifies the restricted determinant with the determinant for the smaller pair. Hard duality there cancels that line, proving the second assertion.
 \end{proofnote}
 
-\begin{theorem}[非连通群的诱导、次数消失及虚特征标]\label{Q-componentInduction}
+\begin{theorem}[Induction, vanishing in individual degrees and virtual characters for disconnected groups]\label{Q-componentInduction}
 \uses{Q-mackeyZuckerman,Q-eulerDistribution,Q-AqDefinition,H-componentCategory,C-linearTrace}
-设 $G$ 为有限分支的线性实约化群，$\mathfrak q$ 由 $x\in i\mathfrak k_0$ 构造，$L=Z_G(x)$，$J=K\cap L$。沿用上条记号。令 $Z_r$ 为 $Z$ 限制到 $(\mathfrak l,J_1)$ 再经 $r$ 搬运的模。则
+Let $G$ be a linear real reductive group with finitely many components. Construct $\mathfrak q$ from $x\in i\mathfrak k_0$ and set $L=Z_G(x)$ and $J=K\cap L$. Keep the previous notation. Let $Z_r$ be the module obtained from $Z$ by restriction to $(\mathfrak l,J_1)$ followed by transport by $r$. Then
 \[
  \mathrm{Res}_{K_1}\mathcal R^j_{\mathfrak q,K}(Z)
  \simeq\bigoplus_{r\in D}
      \mathcal R^j_{\mathrm{Ad}(r)\mathfrak q,K_1}(Z_r).
 \]
-每一项中 $S,R$ 与原抛物相同。全群的非中度数消失等价于右侧各项的非中度数消失。在有限长度和有限幅度范围，全群诱导虚特征标限制到开子群 $G^0$ 后等于各项诱导虚特征标之和。
+In each summand $S,R$ agree with the values for the original parabolic. Vanishing outside the middle degree for the full group is equivalent to such vanishing for every summand on the right. In the finite-length and bounded-degree setting, the induced virtual character of the full group restricts to the open subgroup $G^0$ as the sum of the induced virtual characters of the summands.
 \record{Q-componentInduction}{Right-derived compact restriction combined with PBW coinduction, determinant transport and character additivity}{cohomology.componentInduction}
 \evidence{derived}
-\audit{不要求 Levi 遇到全部分支。若 $K=K_1J$ 只有一项。多项时的简单性检验见 \ref{Q-componentMultiplicity}，非单位分支的迹见 \ref{Q-componentAq}。}
+\audit{The Levi subgroup need not meet every component. There is only one term if $K=K_1J$. For simplicity tests with several terms see \ref{Q-componentMultiplicity}, and for traces on components other than the identity component see \ref{Q-componentAq}.}
 \end{theorem}
 \begin{proofnote}{Q-componentInduction}{complete}
-由于 $J/J_1$ 有限，余诱导中 $J$ 有限向量与 $J_1$ 有限向量相同。共轭给包络代数同构，保持 $\mathfrak k,\mathfrak p$ 并逐项输送 $\mathfrak u$、行列式线和 Levi 输入，因而右侧每个 Zuckerman 函子接受的恰是相应抛物的余诱导。应用前条得公式。直和为零等价于所有项为零，限制不改变底层空间。对仅支撑于 $G^0$ 的测试密度，卷积只使用单位分支作用，按直和取迹，再以共同的 $(-1)^{j-S}$ 求和即可。
+Since $J/J_1$ is finite, the $J$-finite and $J_1$-finite vectors in coinduction coincide. Conjugation gives an isomorphism of enveloping algebras preserving $\mathfrak k,\mathfrak p$ and transports $\mathfrak u$, the determinant line and the Levi input term by term. Thus each Zuckerman functor on the right receives exactly the coinduction for the corresponding parabolic. Apply the preceding result for the formula. A direct sum vanishes precisely when each summand vanishes, and restriction leaves the underlying space unchanged. For a test density supported in $G^0$, convolution uses only the identity component action. Take the trace over the direct sum and then sum with the common sign $(-1)^{j-S}$.
 \end{proofnote}
 
-\begin{proposition}[先在 Levi 遇到的分支上导出，再作有限诱导]\label{Q-componentStages}
+\begin{proposition}[Deriving on the components met by the Levi subgroup before finite induction]\label{Q-componentStages}
 \uses{Q-mackeyZuckerman,Q-componentInduction,H-componentData,Q-directions}
-令 $K_L=K_1 J$，$F_L=K_L/K_1$，$F=K/K_1$。这里 $K_L$ 指 $K$ 中位于 $F_L$ 上方的开闭子群。沿用 \ref{Q-componentInduction} 的输入。设
-$W^+=\mathcal R^j_{\mathfrak q,K_L}(Z)$，
-$W=\mathcal R^j_{\mathfrak q,K_1}(Z|_{J_1})$，第二式保留整个 $\mathfrak l$ 作用。则自然地
+Put $K_L=K_1 J$, $F_L=K_L/K_1$ and $F=K/K_1$. Thus $K_L$ is the open and closed subgroup of $K$ lying above $F_L$. Keep the input of \ref{Q-componentInduction}. Write
+$W^+=\mathcal R^j_{\mathfrak q,K_L}(Z)$,
+$W=\mathcal R^j_{\mathfrak q,K_1}(Z|_{J_1})$, retaining the entire $\mathfrak l$-action in the second formula. Then naturally
 \[
  \mathcal R^j_{\mathfrak q,K}(Z)\simeq
       \operatorname{Ind}_{K_L}^{K} W^+,\qquad
  W^+|_{K_1}\simeq W .
 \]
-这里有限诱导同时搬运 $\mathfrak g$ 作用。于是 $W^+$ 给出了 $W$ 在 $K_L$ 上的实际延拓。
+The finite induction also transports the $\mathfrak g$-action. Thus $W^+$ gives an actual extension of $W$ to $K_L$.
 \record{Q-componentStages}{Composition of right adjoints and exact finite-index coinduction for compatible pairs}{cohomology.componentStages}
 \evidence{derived}
-\audit{固定 $Z$ 后得到特定延拓。仅有 $Z|_{J_1}$ 时，不能从连通诱导唯一确定该延拓。}
+\audit{Fixing $Z$ gives a specific extension. Given only $Z|_{J_1}$ one cannot determine the extension uniquely from the connected induction.}
 \end{proposition}
 \begin{proofnote}{Q-componentStages}{complete}
-沿 $J\subset K_L\subset K$ 分解遗忘函子，右伴随按逆序复合。沿 $K_L\subset K$ 的右伴随是有限余诱导，按陪集取值识别为有限诱导。具体地，把有限诱导投影到单位陪集便给右伴随的余单位，反向把每个向量按代表逆向搬运后逐份应用给定映射。二者互逆，陪集有限使此函子正合。因此可把它从任意内射解的上同调中提出。再在 $K_L$ 内用 \ref{Q-componentInduction}，双陪集只有一个，得第二式。
+Factor the forgetful functor along $J\subset K_L\subset K$. The right adjoints compose in reverse order. The right adjoint for $K_L\subset K$ is finite coinduction, identified with finite induction by evaluation on cosets. Explicitly, projecting finite induction to the identity coset gives the counit of the right adjunction. In the reverse construction, transport each vector by the inverse of a representative and apply the given map in each summand. These operations are inverse, and finiteness of the coset space makes the functor exact. Thus it commutes with taking cohomology of any injective resolution. Now apply \ref{Q-componentInduction} within $K_L$. There is only one double coset, giving the second formula.
 \end{proofnote}
 
-\begin{theorem}[连通输出简单时的精确分解与不可约判据]\label{Q-componentMultiplicity}
+\begin{theorem}[Exact decomposition and irreducibility when the connected output is simple]\label{Q-componentMultiplicity}
 \uses{Q-componentStages,H-componentClifford,H-componentUnitary,H-componentCategory}
-在上条中假设 $W$ 非零简单且为 Harish--Chandra 模。记 $F_W$ 为其同构类稳定子，$K_W$ 为原像。则 $F_L\subset F_W$。按 \ref{H-componentClifford} 选 $A_f$ 与乘子 $\alpha$。在 $F_L$ 上将 $W^+$ 的分支算子写成 $A_f b_f$。标量 $b_f$ 给出一维 $\alpha^{-1}$ 射影表示 $b$。令 $V(W,M)$ 表示全群相应简单模。则
+In the preceding result suppose $W$ is a nonzero simple Harish--Chandra module. Write $F_W$ for the stabilizer of its isomorphism class and $K_W$ for the preimage. Then $F_L\subset F_W$. Choose $A_f$ and the multiplier $\alpha$ as in \ref{H-componentClifford}. On $F_L$ write the component operators of $W^+$ as $A_f b_f$. The scalars $b_f$ define a one-dimensional projective representation $b$ with multiplier $\alpha^{-1}$. Let $V(W,M)$ denote the corresponding simple module of the full group. Then
 \[
  \mathcal R^j_{\mathfrak q,K}(Z)\simeq
  \bigoplus_{M\in\operatorname{Irr}_{\alpha^{-1}}(F_W)}
@@ -431,30 +478,30 @@ $W=\mathcal R^j_{\mathfrak q,K_1}(Z|_{J_1})$，第二式保留整个 $\mathfrak 
  m_M=\dim\operatorname{Hom}_{F_L,\alpha^{-1}}
        (b,M|_{F_L}).
 \]
-诱导模不可约当且仅当恰有一个 $m_M=1$ 且其余为零。特别地，$F_L=F_W$ 足够。若 $W$ 可酉化，全部非零项均可酉化。
+The induced module is irreducible if and only if precisely one multiplicity satisfies $m_M=1$ and all others vanish. In particular $F_L=F_W$ suffices. If $W$ is unitarizable, so is every nonzero summand.
 \record{Q-componentMultiplicity}{Finite-index Frobenius reciprocity with a fixed intertwiner multiplier and semisimplicity on restriction}{cohomology.componentMultiplicity}
 \evidence{derived}
-\audit{这适用于任何给出简单连通输出的次数。$F_L$ 可能严格小于 $F_W$。不能以陪集个数代替全群简单直和项数。}
+\audit{This applies in any degree giving a simple connected output. The subgroup $F_L$ can be strictly smaller than $F_W$. The number of cosets cannot replace the number of simple summands for the full group.}
 \end{theorem}
 \begin{proofnote}{Q-componentMultiplicity}{complete}
-延拓上的实际作用给出所需共轭，故 $F_L$ 固定 $W$。Schur 引理给出标量 $b_f$，比较乘法得 $b_f b_g=\alpha(f,g)^{-1} b_{fg}$。全群诱导的限制是简单模的有限直和，因而半单。对任意全群子模，先取连通相容的投影到该子模，再按各分支共轭平均。结果仍像落在该子模，且在其上恒等，故给全群分裂。由有限长度知整个诱导半单。
+The actual action on the extension supplies the requisite conjugacies, so $F_L$ fixes the class of $W$. Schur's lemma gives the scalars $b_f$ and comparison of products gives $b_f b_g=\alpha(f,g)^{-1} b_{fg}$. Restriction of the induced module from the full group is a finite direct sum of simples, hence semisimple. For any submodule of the full group, first choose a projection onto it compatible with the connected action and then average its conjugates over the components. The image is still contained in that submodule and the average is the identity there, giving a splitting for the full group. With finite length this proves semisimplicity of the entire induced module.
 
-全部因子都在 $W$ 的轨道上。计算诱导到 $V(W,M)$ 的态射，按有限诱导互反性等于 $W^+$ 到其 $K_L$ 限制的态射。由 $K_1$ 等变性，像落在 $W\otimes M$，态射形如 $w\mapsto w\otimes m$。$K_L$ 等变恰要求 $B_f m=b_fm$。这给出重数公式。若 $F_L=F_W$，唯一贡献来自 $b$ 本身。最后应用 \ref{H-componentUnitary}。
+All constituents lie over the orbit of $W$. To compute morphisms from the induced module to $V(W,M)$, use finite induction reciprocity. It suffices to compute morphisms from $W^+$ to the restriction of the target to $K_L$. By $K_1$-equivariance the image lies in $W\otimes M$, with morphisms of the form $w\mapsto w\otimes m$. Equivariance for $K_L$ requires exactly $B_f m=b_fm$. This gives the multiplicity formula. If $F_L=F_W$, the only contribution is from $b$ itself. Finally apply \ref{H-componentUnitary}.
 \end{proofnote}
 
-\begin{corollary}[一维酉输入在有限分支上的完整中度数结论]\label{Q-componentAq}
+\begin{corollary}[The full middle-degree conclusion for unitary lines and finitely many components]\label{Q-componentAq}
 \uses{Q-reductiveCharacter,Q-componentMultiplicity,Q-componentInduction,H-unitaryCompletion,C-cliffordTrace}
-取 \ref{Q-componentInduction} 的实际一维酉字符，令单位分支及所限字符满足 \ref{Q-reductiveCharacter}。则全群所有非 $S$ 次右导模消失，第 $S$ 次非零、半单且可酉化。令 $W$ 为第 $S$ 次连通输出。全群第 $S$ 次的分布特征标为
+Take an actual one-dimensional unitary character as in \ref{Q-componentInduction} and assume the identity component and restricted character satisfy \ref{Q-reductiveCharacter}. Then the right derived modules for the full group vanish in every degree other than $S$, and the module in degree $S$ is nonzero, semisimple and unitarizable. Let $W$ be the connected output in degree $S$. The distribution character in degree $S$ for the full group is
 \[
  \sum_M m_M\Theta_{V(W,M)} .
 \]
-在单位分支上是各 $r\in K_1\backslash K/J$ 所标的 $\Theta_{{}^rW}$ 之和，同构项须按次数保留。在其他分支，各个简单项按 \ref{C-cliffordTrace} 取交织迹。
+On the identity component it is the sum of the $\Theta_{{}^rW}$ indexed by $r\in K_1\backslash K/J$, retaining repeated copies of isomorphic summands. On the other components each simple summand contributes an intertwining trace as in \ref{C-cliffordTrace}.
 \record{Q-componentAq}{Application of the connected Vogan--Zuckerman criterion and the finite induction multiplicity formula}{cohomology.componentAq}
 \evidence{derived}
-\audit{连通简单性、全群半单性、全群简单性分开判定。若只在弱公平范围，须先验证连通输出非零且简单，才能套用重数公式。}
+\audit{Simplicity for the connected group, semisimplicity for the full group and simplicity for the full group require separate tests. In the weakly fair range alone one must first establish that the connected output is nonzero and simple before applying the multiplicity formula.}
 \end{corollary}
 \begin{proofnote}{Q-componentAq}{complete}
-连通定理给出消失、非零简单性和正定型。各共轭项都有相同的次数与性质，故限制公式给全群的消失及非零性。用 \ref{Q-componentMultiplicity} 分解中度数，取酉整体化的有限直和，再逐项取迹。单位分支的表达式也由同一限制公式直接得到。
+The connected theorem gives vanishing, a nonzero simple result and a positive definite form. Every conjugate summand has the same degree and properties. The restriction formula therefore gives vanishing and nonvanishing for the full group. Decompose the middle degree by \ref{Q-componentMultiplicity}, form the finite direct sum of unitary globalizations and take traces term by term. The same restriction formula gives the expression on the identity component directly.
 \end{proofnote}
 
 \section{Compact central quotients and induction}\label{sec:Q-centralDescent}
@@ -475,21 +522,20 @@ on smooth induced spaces and on their compact finite parts. The isomorphism resp
 The split grading element lifts, and its nonzero eigenspaces map isomorphically under $dp$. Exponentiation identifies the two nilpotent radicals, and the modular determinants agree. The inverse image of the grading centralizer is the lifted centralizer, since the derived Lie algebras map isomorphically and the central directions are fixed. Pullback of functions therefore respects the normalized covariance equation. Conversely any function upstairs is invariant under translation by $D$, by covariance and centrality. Smooth local sections give a smooth descended function, inverse to pullback. The right translation actions intertwine, and compact finiteness is equivalent since $K'\to K$ is onto. Reversing the grading repeats the argument for the opposite radical.
 \end{proofnote}
 
-\begin{proposition}[Both derived compact adjoints preserve a central character]\label{Q-adjointInflation}
-\uses{H-compactDescent,Q-directions}
-Take $J\subset K$ closed and $J'=p^{-1}J$. Work in the full compatible module categories used for the derived compact adjoints. Restriction from $K'$ to $J'$ and its two adjoints preserve each $D$-character summand. In the trivial summand there are natural identifications
+\begin{proposition}[Inflation for the two derived compact functors]\label{Q-adjointInflation}
+\uses{H-compactDescent,Q-sectorFunctor,Q-compactAdjunctions}
+Let $p,K',K,D$ be as in \ref{H-compactDescent}. For a closed subgroup $J\subset K$ put $J'=p^{-1}J$. Both derived compact functors preserve each $D$-character sector. For a compatible $(\mathfrak g,J)$-module $V$ one has
 \[
  R^j\Gamma_{K',J'}(p^*V)\simeq p^*R^j\Gamma_{K,J}(V),
  \qquad
  L_j\Pi_{K',J'}(p^*V)\simeq p^*L_j\Pi_{K,J}(V).
 \]
-Here $V$ is a $(\mathfrak g,J)$ module, and the two inflations use the respective compact groups.
-\record{Q-adjointInflation}{Central isotypic decomposition in the adjunctions defining Bernstein and Zuckerman functors}{cohomology.compactAdjointsDescent}
+\record{Q-adjointInflation}{Inflation on the product of compact isotypes, central sectors and uniqueness of adjoints}{cohomology.compactAdjointsDescent}
 \evidence{derived}
-\audit{Use compatible modules before imposing admissibility and finite generation. This argument does not assume that restriction carries Harish--Chandra modules to Harish--Chandra modules.}
+\audit{Work before imposing admissibility or finite generation. For a finite central kernel the same assertion holds with the trivial sector specified on the group.}
 \end{proposition}
 \begin{proofnote}{Q-adjointInflation}{complete}
-The proof of \ref{H-compactDescent} for compatible actions works for $J'$ because it contains $D$. Restriction commutes with each central projection. For a pure character input, the inclusion of any other character summand into its right adjoint is zero by adjunction, since the restricted source has a different character. For the left adjoint use the projection onto any other summand. Thus each adjoint on the trivial summand identifies by uniqueness with its counterpart downstairs. The inclusion of a summand has exact left and right adjoints, both given by projection. It therefore preserves projective and injective objects. Transport a projective or injective resolution across the equivalence of the trivial summands and include it in the full category. Applying the respective adjoint degree by degree proves both formulas.
+Use \ref{Q-sectorFunctor} for sector preservation. Inflation identifies the two trivial sectors with the respective categories downstairs by \ref{H-compactDescent}, also for $J'$ since it contains $D$. Ordinary restriction clearly agrees. For pseudorestriction, each $K'$-type occurring is inflated from $K$, with unchanged multiplicity space. The products over nonzero isotypes agree, as do their finite parts because $J'\to J$ is onto. The Lie action on each row is inflated as well. Transport the two distinct adjunctions in \ref{Q-compactAdjunctions} along these equivalences to get both degree-zero comparisons. The inclusion of a character sector has exact adjoints in both directions given by projection, so projective and injective resolutions in a sector still compute the derived functors in the entire category. Apply the degree-zero comparisons to these resolutions.
 \end{proofnote}
 
 \begin{theorem}[Cohomological induction and the actual inducing line descend]\label{Q-centralDescent}
@@ -502,25 +548,25 @@ For a $\theta$-stable parabolic $\mathfrak q=\mathfrak l+\mathfrak u$ defined by
  \simeq p^*\mathcal R^j_{\mathfrak q}(Z).
 \]
 The numbers $S=\dim(\mathfrak u\cap\mathfrak k)$ and $R=\dim(\mathfrak u\cap\mathfrak p)$, and the root pairings in the induction range conditions, agree. In particular the degree $S$ construction of $A_{\mathfrak q}(\lambda)$ agrees with the descent of the same construction on the inflated line, including when it vanishes.
-\record{Q-centralDescent}{PBW comparison for parabolic induction and coinduction followed by descent of the two compact adjoints}{cohomology.centralDescent}
+\record{Q-centralDescent}{PBW comparison for parabolic induction and coinduction followed by descent of Bernstein and Zuckerman functors}{cohomology.centralDescent}
 \evidence{derived}
 \audit{The pullback is of an actual Levi representation. The differential of a line does not specify its action on disconnected components. These are identities of compatible modules. They do not assert an equivalence of equivariant derived categories of sheaves under removal of an ineffective torus.}
 \end{theorem}
 \begin{proofnote}{Q-centralDescent}{complete}
-Split the Lie algebra extension on the center and identify the derived parts. The compact kernel lies in the zero degree piece. The nilradicals, their opposite spaces, and their top exterior powers identify equivariantly, because the action on all root spaces factors through $p$. The normalized input $Z^\#$ thus inflates with no additional character. In the induced tensor product the central ideal generated by $\mathfrak d$ can be moved to the input, where it acts by zero. In the coinduced Hom space every equivariant map kills that ideal for the same reason, moving the factor to the side of parabolic linearity. Taking the quotient of the enveloping algebra by this ideal gives $U(\mathfrak g)$ by PBW. This identifies both pre-adjoint modules, including the actions on arguments of Hom. Taking $J'$-finite vectors agrees with taking $J$-finite vectors. Apply \ref{Q-adjointInflation}. The Cartan involution lifts by using the identity on the compact central kernel and the original involution on the identified derived algebra. Each root and its coroot have the same pairing with the inflated weight. The compact and noncompact root dimensions are unchanged. Substitution of the actual line now gives the last assertion.
+Split the Lie algebra extension on the center and identify the derived parts. The compact kernel lies in the zero degree piece. The nilradicals, their opposite spaces, and their top exterior powers identify equivariantly, because the action on all root spaces factors through $p$. The normalized input $Z^\#$ thus inflates with no additional character. In the induced tensor product the central ideal generated by $\mathfrak d$ can be moved to the input, where it acts by zero. In the coinduced Hom space every equivariant map kills that ideal for the same reason, moving the factor to the side of parabolic linearity. Taking the quotient of the enveloping algebra by this ideal gives $U(\mathfrak g)$ by PBW. This identifies both inputs to the compact functors, including the actions on arguments of Hom. Taking $J'$-finite vectors agrees with taking $J$-finite vectors. Apply \ref{Q-adjointInflation}. The Cartan involution lifts by using the identity on the compact central kernel and the original involution on the identified derived algebra. Each root and its coroot have the same pairing with the inflated weight. The compact and noncompact root dimensions are unchanged. Substitution of the actual line now gives the last assertion.
 \end{proofnote}
 
 \section{Central factors in relative cohomology}\label{sec:J-center}
 
-\begin{proposition}[中心的 Koszul 复形与消失]\label{J-centralKoszul}
+\begin{proposition}[The central Koszul complex and vanishing]\label{J-centralKoszul}
 \uses{J-cochains,C-linearProduct,Q-centerReduction}
-在 \ref{C-linearProduct} 的中心乘积下令 $K_Z=K\cap Z$、$K_s=K\cap G_s$，记 $\mathfrak a_Z=\mathfrak z\cap\mathfrak p$。设相容模 $V$ 拉回为 $\eta\boxtimes V_s$，其中 $\eta$ 给出中心的实际一维作用，满足有限核的下降条件。若 $\eta|_{K_Z}\ne1$ 则上链复形为零。若 $\eta|_{K_Z}=1$，有复形同构
+For the central product of \ref{C-linearProduct} put $K_Z=K\cap Z$, $K_s=K\cap G_s$ and $\mathfrak a_Z=\mathfrak z\cap\mathfrak p$. Suppose the compatible module $V$ pulls back to $\eta\boxtimes V_s$, where $\eta$ gives an actual one-dimensional central action and the descent condition on the finite kernel holds. If $\eta|_{K_Z}\ne1$ the cochain complex is zero. If $\eta|_{K_Z}=1$ there is an isomorphism of complexes
 \[
  C^\bullet(\mathfrak g,K;V)\simeq
  \left(\bigwedge^\bullet\mathfrak a_Z^*,\,d\eta|_{\mathfrak a_Z}\wedge-\right)
  \otimes C^\bullet(\mathfrak g_s,K_s;V_s).
 \]
-特别地，$d\eta|_{\mathfrak a_Z}\ne0$ 时复形可缩，$\eta=1$ 时
+In particular the complex is contractible when $d\eta|_{\mathfrak a_Z}\ne0$, and for $\eta=1$ one has
 \[
  H^i(\mathfrak g,K;V)\simeq
  \bigoplus_{p+q=i}\bigwedge^p\mathfrak a_Z^*
@@ -528,17 +574,17 @@ Split the Lie algebra extension on the center and identify the derived parts. Th
 \]
 \record{J-centralKoszul}{Chevalley--Eilenberg differential on a central direct summand and descent through a finite central kernel}{relative.centralKoszul}
 \evidence{derived}
-\audit{仅假定中心按标量作用，无须 $V_s$ 不可约。若中心有广义权和幂零部分，第一因子须改用各中心算子构成的 Koszul 微分。}
+\audit{We assume only scalar action of the center. The module $V_s$ need not be irreducible. For generalized central weights with a nilpotent part one must use the Koszul differential formed from the individual central operators in the first factor.}
 \end{proposition}
 \begin{proofnote}{J-centralKoszul}{complete}
-极分解在两因子上相容。若 $zs\in K$，两个极分解的非紧方向之和为零，因属于互补理想，各自为零。故 $K_Z\times K_s$ 满到 $K$，计算等变映射时可在前者上进行。紧中心在输入外幂上作用平凡，若输出字符非平凡便无等变映射。其余情形按
+Polar decomposition is compatible with the two factors. If $zs\in K$, the noncompact directions in the two polar decompositions sum to zero and lie in complementary ideals, so both vanish. Thus $K_Z\times K_s$ surjects onto $K$ and equivariant maps can be computed on the former group. The compact center acts trivially on the input exterior power. A nontrivial output character therefore leaves no equivariant maps. In the remaining case use
 $\mathfrak g/\mathfrak k=\mathfrak a_Z\oplus\mathfrak g_s/\mathfrak k_s$
-展开外幂，中心变量排在前。交叉括号为零，中心微分为所写外乘，半单微分在中心次数 $p$ 的项上带 $(-1)^p$。若中心微分非零，取 $Y$ 使 $d\eta(Y)=1$，插入 $Y$ 与外乘的反交换子为恒等，与带符号的半单微分反交换，给出收缩同伦。若中心微分为零，则逐中心次数取半单上同调。中心连通，紧作用及非紧微分都平凡即 $\eta=1$。
+to expand the exterior power with central variables first. Mixed brackets vanish. The central differential is the exterior multiplication displayed above and the semisimple differential carries a sign $(-1)^p$ on terms of central degree $p$. If the central differential is nonzero choose $Y$ with $d\eta(Y)=1$. Insertion of $Y$ has anticommutator equal to the identity with exterior multiplication and anticommutes with the signed semisimple differential. It therefore gives a contracting homotopy. If the central differential vanishes, take semisimple cohomology in each central degree. Since the center in this product is connected, trivial compact action and vanishing noncompact differential imply $\eta=1$.
 \end{proofnote}
 
-\begin{theorem}[约化群上有系数的上同调与次数多项式]\label{J-reductiveAq}
+\begin{theorem}[Cohomology with coefficients and the degree polynomial for a reductive group]\label{J-reductiveAq}
 \uses{J-centralKoszul,Q-centerReduction,Q-reductiveCharacter,Q-AqCohomology}
-设 $A_{\mathfrak q}(\lambda)$ 满足 \ref{Q-reductiveCharacter}，$E$ 为实际不可约有限维 $G$ 模。写 $\lambda$ 的中心限制为 $\zeta$，$m^*E=\eta_E\boxtimes E_s$。设 $E_s$ 在所选半单正系下的最低权为 $-\gamma_s$。若 $\zeta\eta_E\ne1$ 或 $\gamma_s\ne\lambda_s|_{\mathfrak h_s}$，则 $H^\bullet(\mathfrak g,K;A_{\mathfrak q}(\lambda)\otimes E)=0$。若两项均匹配，则以 $h_i$ 记上述各次维数，有
+Suppose $A_{\mathfrak q}(\lambda)$ satisfies \ref{Q-reductiveCharacter} and let $E$ be an actual irreducible finite-dimensional $G$-module. Write $\zeta$ for the central restriction of $\lambda$ and put $m^*E=\eta_E\boxtimes E_s$. Let $-\gamma_s$ be the lowest weight of $E_s$ for the chosen semisimple positive system. If $\zeta\eta_E\ne1$ or $\gamma_s\ne\lambda_s|_{\mathfrak h_s}$, then $H^\bullet(\mathfrak g,K;A_{\mathfrak q}(\lambda)\otimes E)=0$. If both match, denote the dimensions in successive degrees by $h_i$. Then
 \[
  \sum_i h_i t^i
  =t^R(1+t)^{\dim\mathfrak a_Z}
@@ -546,27 +592,27 @@ $\mathfrak g/\mathfrak k=\mathfrak a_Z\oplus\mathfrak g_s/\mathfrak k_s$
     \dim\operatorname{Hom}_{\mathfrak l_s\cap\mathfrak k_s}
      \left(\bigwedge^a(\mathfrak l_s\cap\mathfrak p_s),\mathbb C\right).
 \]
-这里 $\mathfrak l_s=\mathfrak l\cap\mathfrak g_s$，$\mathfrak p_s=\mathfrak p\cap\mathfrak g_s$。首个非零次数为 $R$，重数一。若 $\dim\mathfrak a_Z>0$，Euler 数为零。
+Here $\mathfrak l_s=\mathfrak l\cap\mathfrak g_s$ and $\mathfrak p_s=\mathfrak p\cap\mathfrak g_s$. The first nonzero degree is $R$ and its multiplicity is one. If $\dim\mathfrak a_Z>0$, the Euler number is zero.
 \record{J-reductiveAq}{Vogan--Zuckerman (1984), Theorem 5.5 on the semisimple factor and the central Koszul decomposition}{relative.reductiveAq}
 \evidence{derived}
-\audit{系数取 $E$ 本身，中心条件是相乘为一。Euler 数为零不能反推上同调消失。这里仅给连通群的次数多项式，分支上的迹还要保留相应作用。}
+\audit{The coefficient is $E$ itself and the central characters must multiply to one. A zero Euler number does not imply vanishing of cohomology. This degree polynomial concerns the connected group only. Traces on components require the corresponding actions as well.}
 \end{theorem}
 \begin{proofnote}{J-reductiveAq}{complete}
-中心在不可约有限维 $E$ 上按标量作用，故半单因子 $E_s$ 仍不可约。由 \ref{Q-centerReduction}，张量积的中心字符为 $\zeta\eta_E$。有限核在两模上已经分别作用平凡，不再增加重数。用 \ref{J-centralKoszul} 排除中心不匹配。匹配时由 \ref{Q-AqCohomology} 计算半单项，半单相对上同调的次数平移仍为 $R$。卷积中心外幂的维数即乘以二项式因子。外幂零次对平凡系数贡献一维，代入 $t=-1$ 得最后断言。
+The center acts by scalars on the irreducible finite-dimensional module $E$, so the semisimple factor $E_s$ remains irreducible. By \ref{Q-centerReduction} the tensor product has central character $\zeta\eta_E$. The finite kernel already acts trivially on each of the two modules separately and adds no multiplicity. Use \ref{J-centralKoszul} to exclude a central mismatch. When the central characters match, compute the semisimple term by \ref{Q-AqCohomology}, retaining the degree shift $R$ in semisimple relative cohomology. Convolution with the dimensions of the central exterior powers amounts to multiplication by the binomial factor. The exterior power in degree zero contributes one dimension for trivial coefficients. Substitution of $t=-1$ gives the final assertion.
 \end{proofnote}
 
-\begin{theorem}[上同调诱导的相对上同调按分支取不变量]\label{J-inducedComponents}
+\begin{theorem}[Component invariants in relative cohomology of cohomologically induced modules]\label{J-inducedComponents}
 \uses{J-componentInvariants,Q-componentInduction,J-cochains,Q-AqCohomology,Q-componentStages}
-沿 \ref{Q-componentInduction} 记号，令 $F_L$ 是 $J$ 在 $F=K/K_1$ 中的像，$E$ 为全群有限维系数模。令 $W$ 为 $\mathcal R^j_{\mathfrak q,K}(Z)$ 限制公式中单位陪集那一项。则
+In the notation of \ref{Q-componentInduction} let $F_L$ be the image of $J$ in $F=K/K_1$ and let $E$ be a finite-dimensional coefficient module for the full group. Let $W$ be the summand for the identity coset in the restriction formula for $\mathcal R^j_{\mathfrak q,K}(Z)$. Then
 \[
  H^i(\mathfrak g,K;\mathcal R^j_{\mathfrak q,K}(Z)\otimes E)
  \simeq H^i(\mathfrak g,K_1;W\otimes E)^{F_L}.
 \]
-右边 $F_L$ 同时作用于外幂变量、单位陪集项及系数。特别在满足 \ref{Q-AqCohomology} 的一维输入情形，连通公式给出可能的次数，实际重数还要在这些上同调空间取不变量。
+On the right, $F_L$ acts simultaneously on the exterior variables, the identity coset summand and the coefficient module. In particular for a one-dimensional input satisfying \ref{Q-AqCohomology} the connected formula gives the possible degrees. Actual multiplicities also require taking invariants in these cohomology spaces.
 \record{J-inducedComponents}{Naturality of the Mackey decomposition for compact change of groups and component invariants on relative cochains}{relative.inducedComponents}
 \evidence{derived}
-\audit{计算重数时要在真实的上同调空间上取得 $F_L$ 作用。若将其换成 Levi 外幂模型，应再证明所用比较同构关于该作用等变。}
+\audit{Computing multiplicities requires the $F_L$-action on the actual cohomology spaces. To use a Levi exterior power model in their place one must also prove equivariance of the comparison isomorphism for this action.}
 \end{theorem}
 \begin{proofnote}{J-inducedComponents}{complete}
-有限诱导的陪集投影在分支平移下彼此搬运，故右伴随分解中的项也按 $F/F_L$ 传递置换。具体地，零次伴随的态射按 $J$ 轨道上的支撑分组，换分支使支撑随之平移，对同一个内射复形取上同调仍保持这些投影。乘以 $E$ 后取相对上链，仍得到按同一陪集集分解的复形。对 $K_1$ 先取上同调，再取 $F$ 不变量。任一不变族由单位陪集项决定，该项恰须固定于稳定子 $F_L$。反向按分支搬运并取直和即可。
+Component translations transport the coset projections of finite induction into one another, so they transitively permute the summands in the right adjoint decomposition indexed by $F/F_L$. Explicitly, the degree-zero adjunction groups morphisms by support on $J$-orbits. Changing components translates the supports, and taking cohomology on the same injective complex retains these projections. Tensoring with $E$ and taking relative cochains still gives a complex decomposed over the same coset set. First take cohomology for $K_1$ and then invariants under $F$. An invariant family is determined by its identity coset component, which must be fixed by the stabilizer $F_L$. Conversely transport any such component by the component action and take the direct sum.
 \end{proofnote}

@@ -1,17 +1,17 @@
-# 实约化群知识库导出规约
+# Real Reductive Groups export rules
 
-- 源库为 jiajunma/realreductivegroups，导出目标为 git@github.com:jiajunma/realreductivegroupstacks.git 的 main 分支。源库只读。
-- 仿 Stacks Project 按章、节、永久编号组织，保留每条陈述、证明、适用边界、证据状态、出处、直接依赖、反向依赖和文中引用。新增条目沿用源库编号，禁止重新分配旧编号。
-- 只用程序转换源库内容。禁止用 LLM 生成、改写、摘要、翻译或补全知识条目。禁止手改导出结果。修正内容应先更新源库，再重新导出。
-- 在 HPC 上运行 README 中的命令，不使用 GitHub Actions。保持站点纯静态、可离线阅读。提交前校验所有条目、证明、公式和站内链接，确认再次生成无差异。
-- 不把自然语言证明标成 Lean 已验证。不可将未提交的源库快照标为某个已提交版本。不得发布凭据、本机路径或文献原件。
-- 知识库必须用 TeX 编写。以 src/content.tex、src/common.tex 和 src/chapters/*.tex 为正文来源。程序从 TeX 全量构建 docs/，每个条目页应可查看对应陈述及论证的 TeX 原文。
-- 保留用户设置的 main 分支 docs/ 目录发布方式。不得添加 GitHub Actions 工作流。
+- Read the upstream manuscript in `jiajunma/realreductivegroups` without modifying that checkout during export. Publish to the `main` branch of `git@github.com:jiajunma/realreductivegroupstacks.git` using the owner-configured `docs/` directory.
+- Follow the Stacks Project organization by chapter, section and permanent tag. Preserve hypotheses, statements, proofs, scope, evidence, sources, prerequisites, reverse dependencies and citations. Never reuse a retired tag.
+- Use the TeX source in `src/content.tex`, `src/common.tex` and `src/chapters/`. Correct the source before rebuilding. Each page must expose the TeX statement and proof.
+- Convert source material programmatically. Do not use an LLM to generate, rewrite, summarize, translate or complete entries as part of the conversion. Never hand-edit generated pages.
+- Run the documented build and checks on the HPC. Keep the site static and readable offline. Check every entry, proof, formula and internal link, then verify reproducibility. Do not add GitHub Actions workflows.
+- Distinguish manuscript proofs from Lean verification. Describe uncommitted source snapshots accurately. Keep credentials, local paths and copies of research papers out of the public repository.
 
 ## Knowledge base language
 
-- Write all new knowledge base content in English. English is the default for the TeX manuscript, Blueprint, book, statements, proofs, examples, notes, references, roadmap, indexes, search, navigation, and published pages.
-- Existing Chinese content may be kept alongside its English counterpart. Both languages must share the same stable tags, hypotheses, proof status, sources, and dependencies. Do not discard the Chinese originals. Clearly mark any remaining Chinese-only material as a fallback until its English version is available.
+- Write the entire knowledge base in English in the canonical TeX source. This applies to existing and new entries, the Blueprint, book, headings, statements, proofs, examples, captions, notes, scope and evidence descriptions, references, roadmap, indexes, search and navigation.
+- Publish the default HTML edition, the full-book PDF and every individual chapter PDF entirely in English from the same TeX. Include English front matter, contents, headers and PDF bookmarks. A Chinese-only passage in any of these outputs blocks an English release. Before publication, check the English TeX, rendered pages, extracted PDF text and bookmarks for residual Chinese and verify that all tags and proofs remain present.
+- Preserve existing Chinese originals in the optional Chinese edition or a clearly identified archive. Keep matching versions aligned on stable tags, hypotheses, proof status, sources and dependencies. Never hide, drop or replace an untranslated entry with a placeholder to pass the English checks.
 - Write the mathematical content in TeX. Build the static site programmatically. Do not use an LLM to generate, rewrite, or translate knowledge entries during export. Do not add GitHub Actions workflows.
 - The site defaults to English and lets readers switch to Chinese. Keep discussion with the user in Chinese.
 

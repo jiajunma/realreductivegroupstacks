@@ -1,0 +1,647 @@
+\chapter{Discrete series for real symmetric spaces}
+
+Why does the hyperbolic plane have no discrete summand while the one-sheeted hyperboloid for the very same group has infinitely many? The issue is which directions in the tangent space can form a compact Cartan subspace. We first identify the Hilbert space in which an occurrence is counted. We then prove the geometric comparisons, give the existence and exhaustion theorems with their analytic inputs, and compute the hyperboloid spectrum directly. The last section places these summands in the Plancherel formula and compares the approach by boundary degenerations.
+
+\section{The quotient and its discrete summands}\label{sec:SX-pair}
+
+\begin{definition}[A real symmetric pair and its compact part]\label{SX-pair}
+\uses{S-theta,S-split,S-global,S-symmetricPair,S-pairTangent}
+Let $G$ be a connected linear semisimple real Lie group with finite center, $\sigma$ an involutive automorphism, and $(G^\sigma)^0\subset H\subset G^\sigma$. Choose a commuting Cartan involution $\theta$ with maximal compact subgroup $K=G^\theta$. Write
+\[
+ X=G/H,\quad o=eH,\quad X_K=K/(K\cap H),\qquad
+ \mathfrak g_0=\mathfrak h_0\oplus\mathfrak q_0
+             =\mathfrak k_0\oplus\mathfrak p_0 .
+\]
+The first and second splittings are into the plus and minus eigenspaces for $\sigma$ and $\theta$ respectively. We use the same letters for their differentials. Thus $T_oX=\mathfrak q_0$ and $T_oX_K=\mathfrak k_0\cap\mathfrak q_0$. Omission of a subscript zero denotes complexification. The general involution $\sigma$ allows noncompact stabilizers and indefinite invariant metrics.
+\record{SX-pair}{van den Ban, Flensted-Jensen and Schlichtkrull, Harmonic analysis on semisimple symmetric spaces, Sec. 2.1 (BFS)}{Symmetric.RealPair}
+\evidence{source}
+\audit{We start with the connected linear semisimple case. Statements involving reductive centers, algebraic real points or disconnected stabilizers specify their additional hypotheses.}
+\end{definition}
+
+\begin{lemma}[Invariant measure and a unitary left action]\label{SX-measure}
+\uses{SX-pair,U-strong,S-invariantPairMetric}
+The Killing form $B$ identifies $\mathfrak q_0$ with $\mathfrak h_0^\perp$. Its restriction defines a $G$-invariant nondegenerate metric on $X$. Fix a positive scalar multiple $dx$ of the associated density. Then $L(g)f(x)=f(g^{-1}x)$ defines a strongly continuous unitary action on $L^2(X,dx)$.
+\record{SX-measure}{Orthogonality of the two eigenspaces for the Killing form and invariance of the metric density}{Symmetric.invariantMeasure}
+\evidence{derived}
+\audit{The density uses the absolute determinant and does not require an orientation. On a reductive center choose a nondegenerate invariant form compatible with both involutions.}
+\end{lemma}
+\begin{proofnote}{SX-measure}{complete}
+Invariance under $\sigma$ makes the two eigenspaces orthogonal. Nondegeneracy on their sum gives nondegeneracy on each. Every $h\in H$ preserves the splitting and $B$, so transporting the tangent form from $o$ is independent of the representative. In a coordinate chart the square root of the absolute determinant of the metric matrix gives a smooth positive density. Isometries preserve it. Change of variables proves unitarity. On compactly supported continuous functions, translations near the identity have support in one compact set and converge uniformly to the original function. Density and the unitary norm bound give strong continuity.
+\end{proofnote}
+
+\begin{definition}[Relative discrete series and multiplicity]\label{SX-discrete}
+\uses{SX-measure,U-schur,L-tempered}
+For an irreducible unitary representation $(\pi,\mathcal H_\pi)$ put
+\[
+ M_X(\pi)=\operatorname{Hom}^{\rm bd}_G(\mathcal H_\pi,L^2(X)),\qquad
+ m_X(\pi)=\dim M_X(\pi).
+\]
+The relative discrete series $\operatorname{Disc}(X)$ consists of the unitary equivalence classes with $m_X(\pi)>0$. Write $L^2_d(X)$ for the closed span of their images. These definitions also apply to other unimodular homogeneous spaces. We take inner products linear in the first variable.
+\record{SX-discrete}{BFS, Sec. 4; Delorme, Knop, Krötz and Schlichtkrull, arXiv 1807.07541v3, Sec. 15.1 (DKKS)}{Symmetric.DiscreteMultiplicity}
+\evidence{source}
+\audit{The integral uses $X$ itself. Being distinguished by $H$, square integrable modulo the center of $G$, weakly contained in $L^2(X)$ and occurring as a closed subrepresentation are separate tests.}
+\end{definition}
+
+\begin{proposition}[Orthogonal decomposition and the meaning of an atom]\label{SX-atoms}
+\uses{SX-discrete,U-schur,U-kirillovMeasure,U-connectedReductiveCCR}
+Set $S^*T=(T,S)_{M_X(\pi)}1$ for two intertwiners from $\pi$. Evaluation $v\otimes T\mapsto Tv$ gives a unitary isomorphism
+\[
+ \widehat{\bigoplus}_{[\pi]\in\operatorname{Disc}(X)}
+    \mathcal H_\pi\widehat\otimes M_X(\pi)\ \longrightarrow\ L^2_d(X).
+\]
+For a type I decomposition over the unitary dual with nonzero multiplicity fibers almost everywhere, these are exactly the point masses. Their multiplicities are the dimensions of the fibers of multiplicity at the atoms.
+\record{SX-atoms}{Hilbert space Schur lemma and uniqueness of disintegration over the type I dual}{Symmetric.atomicPart}
+\evidence{derived}
+\audit{The norm on an intertwiner depends on $dx$. A numerical mass requires a normalization of the coefficient maps. Even an atom lying in a larger support need not be topologically isolated.}
+\end{proposition}
+\begin{proofnote}{SX-atoms}{complete}
+Schur's lemma gives the scalar, positive for $T=S\ne0$, and gives zero between inequivalent irreducibles. The induced norm is the operator norm, hence complete on the closed intertwining space. The scalar identity gives the tensor product inner product on finite sums. The resulting isometry has closed range and its images span the claimed subspace. A nonzero intertwiner is a positive multiple of an isometry. An atom supplies precisely its fiber as a summand. Conversely split off the image of an isometry and decompose its invariant orthogonal complement. The first summand contributes a point mass and uniqueness of measure class preserves it. Separability permits only countably many such classes.
+\end{proofnote}
+
+\begin{definition}[Square-integrable invariant functionals]\label{SX-period}
+\uses{SX-discrete,H-smooth}
+Let $\mathcal H_\pi^\infty$ carry the smooth vector topology. For a continuous complex linear $H$-invariant functional $\eta$ on it put
+\[
+  m_{v,\eta}(gH)=\eta(\pi(g^{-1})v),\qquad
+  E_X(\pi)=\{\eta\in ((\mathcal H_\pi^\infty)')^H:
+       m_{v,\eta}\in L^2(X)\ \text{for every }v\in\mathcal H_\pi^\infty\}.
+\]
+The prime denotes the continuous linear dual. The inverse on $g$ matches the left action on the quotient.
+\record{SX-period}{DKKS, Sec. 15.1, with linear functionals}{Symmetric.SquareIntegrablePeriods}
+\evidence{source}
+\audit{A distribution vector need not be a Hilbert vector. The full stabilizer acts in the definition, including its components.}
+\end{definition}
+
+\begin{theorem}[Evaluation and the relative orthogonality relation]\label{SX-evaluation}
+\uses{SX-period,SX-atoms,H-density}
+Evaluation $T\mapsto(v\mapsto(Tv)(o))$ identifies $M_X(\pi)$ with $E_X(\pi)$, using the smooth representative for smooth $v$. Its inverse sends $\eta$ to the bounded extension of $v\mapsto m_{v,\eta}$. With the transported inner product,
+\[
+ \int_X m_{v,\eta}(x)\overline{m_{w,\xi}(x)}\,dx
+   = (v,w)_{\mathcal H_\pi}(\eta,\xi)_{E_X(\pi)}.
+\]
+\record{SX-evaluation}{DKKS (15.1); local Sobolev embedding and closed graph argument}{Symmetric.evaluationIsometry}
+\evidence{derived}
+\audit{Evaluation makes sense here on smooth vectors. There is no evaluation functional on arbitrary $L^2$ classes.}
+\end{theorem}
+\begin{proofnote}{SX-evaluation}{complete}
+A bounded intertwiner preserves smooth vectors continuously by differentiation. The infinitesimal action on the target gives weak derivatives along the action fields, as follows by testing against compactly supported smooth functions. These fields span the tangent space at every point. On a smaller relatively compact chart all coordinate derivatives of any fixed order are therefore bounded in local $L^2$ by finitely many smooth vector seminorms. Local Sobolev embedding in arbitrarily high orders gives a unique smooth representative and continuity of evaluation at $o$. Intertwining gives invariance at $o$ under $H$ and recovers the coefficient at every translate.
+
+Conversely the coefficient map on the dense smooth subspace intertwines by direct substitution. It is closable. If $v_j\to0$ in Hilbert norm and the coefficients converge in $L^2$ to $f$, smooth both sides by any $a\in C_c^\infty(G)$. Every smooth seminorm of $\pi(a)v_j$ tends to zero by the differentiated convolution estimates in \ref{H-density}. The coefficients of these smoothed vectors converge locally uniformly to zero by continuity of the translated functionals on compact representatives of local charts. Passing the functional through the compact integral identifies these coefficients with $L(a)m_{v_j,\eta}$, so $L(a)f=0$. An approximate identity gives $f=0$. The closed graph is invariant under the direct sum action. For the closed operator $A$ so obtained the bounded positive operator $(1+A^*A)^{-1}$ commutes with $\pi$, hence is a scalar. Its kernel is zero, so the scalar is positive. The spectral theorem now makes $A$ bounded and everywhere defined. Evaluation recovers $\eta$. The scalar product formula follows from \ref{SX-atoms}.
+\end{proofnote}
+
+\begin{example}[An invariant functional with no discrete occurrence]\label{SX-distinction}
+\uses{SX-evaluation}
+On $X=SL(2,\mathbb R)/SO(2)$ the trivial representation has a nonzero $H$-invariant functional and has zero multiplicity in $L^2(X)$.
+\record{SX-distinction}{Invariant area on the upper half-plane}{Symmetric.distinguishedCounterexample}
+\evidence{derived}
+\audit{The obstruction in this example is the norm of the resulting function, even though the functional is a Hilbert vector.}
+\end{example}
+\begin{proofnote}{SX-distinction}{complete}
+The orbit of $i$ under fractional linear transformations is the upper half-plane and its stabilizer is $SO(2)$. The invariant area is proportional to $dx\,dy/y^2$, by the derivative and imaginary-part formulas for fractional linear transformations. The strip $1\le y\le2$ has infinite area. A nonzero coefficient for the trivial representation is constant, so the square-integrability test fails.
+\end{proofnote}
+
+
+\section{Cartan subspaces and the existence theorem}\label{sec:SX-ranks}
+
+\begin{definition}[Three ranks of a symmetric pair]\label{SX-ranks}
+\uses{SX-pair}
+A Cartan subspace $\mathfrak b_0$ of $X$ is a maximal commuting subspace of $\mathfrak q_0$ consisting of semisimple elements. Call it compact if $\mathfrak b_0\subset\mathfrak k_0$. Write
+\[
+ r(X)=\dim\mathfrak b_0,\qquad
+ r(X_K)=\dim\mathfrak t_0,\qquad r_s(X)=\dim\mathfrak a_{\mathfrak q},
+\]
+where $\mathfrak t_0$ is maximal abelian in $\mathfrak k_0\cap\mathfrak q_0$ and $\mathfrak a_{\mathfrak q}$ is maximal abelian in $\mathfrak p_0\cap\mathfrak q_0$. Here $\mathfrak t_0$ need not be a Cartan subalgebra of $\mathfrak k_0$.
+\record{SX-ranks}{BFS, Sec. 2.3; Mœglin and Renard, arXiv 1906.00725, Sec. 2.1 (MR)}{Symmetric.Ranks}
+\evidence{source}
+\audit{The split rank controls the most continuous parameter space. A compact and a maximally split choice can lie in different Cartan subspaces, so in general the last two ranks do not add up to the first.}
+\end{definition}
+
+\begin{theorem}[The common dimension and the compact criterion]\label{SX-compact}
+\uses{SX-ranks,S-split}
+All Cartan subspaces of $X$ have the same dimension. A Cartan subspace can be chosen in $\mathfrak k_0$ exactly when $r(X)=r(X_K)$. For a maximal abelian $\mathfrak t_0$ in the compact tangent space this is equivalent to
+\[
+ Z_{\mathfrak p_0\cap\mathfrak q_0}(\mathfrak t_0)=0.
+\]
+Here a centralizer in a vector subspace denotes the intersection of that subspace with the Lie algebra centralizer.
+\record{SX-compact}{Cartan subspace theorem as in BFS, Sec. 2.3; MR, Theorem 2.2 for the geometric formulation}{Symmetric.compactCartanTest}
+\evidence{source}
+\audit{Equality of dimensions does not give a single real conjugacy class of all Cartan subspaces.}
+\end{theorem}
+\begin{proofnote}{SX-compact}{reference}
+Use the common-dimension theorem for semisimple symmetric spaces in BFS, Section 2.3, also for the semisimple part of the compact symmetric pair. In $\mathfrak k_0$ every maximal compact tangent abelian subspace contains the minus part of the center. Splitting off that summand reduces the dimension assertion to the derived ideal. Compact tangent elements have skew-adjoint adjoint action for the positive Cartan metric, so commuting ones are simultaneously semisimple. Extend $\mathfrak t_0$ to a Cartan subspace of $X$ by maximality in finite dimension. Its dimension can stay unchanged precisely in the equality case. For the centralizer test, both $\theta$-components of a commuting element still commute with $\mathfrak t_0$. Its compact part is already in $\mathfrak t_0$. A nonzero noncompact part would be self-adjoint in the adjoint representation and would enlarge the commuting semisimple space. This proves the equivalence.
+\end{proofnote}
+
+\begin{lemma}[An open set of elliptic tangent directions]\label{SX-elliptic}
+\uses{SX-compact,SX-measure}
+Assume that $X$ has a compact Cartan subspace $\mathfrak t_0$. The set of $Y\in\mathfrak h_0^\perp$ for which $\operatorname{ad}Y$ is semisimple with purely imaginary spectrum contains a nonempty relatively open subset.
+\record{SX-elliptic}{Submersion of the polar map at a regular compact direction; compare DKKS, Remark 12.2}{Symmetric.ellipticInterior}
+\evidence{derived}
+\audit{The topology is that of the vector space $\mathfrak h_0^\perp$. The zero vector by itself supplies no open set in positive dimension.}
+\end{lemma}
+\begin{proofnote}{SX-elliptic}{complete}
+Simultaneous diagonalization of the commuting skew-adjoint operators allows a choice $T\in\mathfrak t_0$ avoiding all nonzero weight hyperplanes. Its centralizer in $\mathfrak q_0$ is the centralizer of $\mathfrak t_0$ there, namely $\mathfrak t_0$. The image and kernel of $\operatorname{ad}T$ are complementary. Since this operator exchanges the two $\sigma$-spaces, intersection with $\mathfrak q_0$ gives
+\[
+ \mathfrak q_0=[\mathfrak h_0,T]\oplus\mathfrak t_0 .
+\]
+This is the image of the differential of $(h,U)\mapsto\operatorname{Ad}(h)U$ on $H^0\times\mathfrak t_0$ at $(1,T)$. By the submersion theorem its image contains a neighborhood of $T$. Every point of the image is conjugate to a compact direction.
+\end{proofnote}
+
+\begin{theorem}[The Flensted-Jensen and Ōshima--Matsuki rank criterion]\label{SX-rank}
+\uses{SX-discrete,SX-compact}
+For the connected linear semisimple group and open fixed subgroup of \ref{SX-pair},
+\[
+ L^2_d(G/H)\ne0
+ \quad\Longleftrightarrow\quad
+ r(G/H)=r\bigl(K/(K\cap H)\bigr)
+ \quad\Longleftrightarrow\quad
+ G/H\ \text{has a compact Cartan subspace}.
+\]
+\record{SX-rank}{Flensted-Jensen, Ann. Math. 111 (1980), 253--311; Ōshima--Matsuki, Adv. Stud. Pure Math. 4 (1984), 331--390; BFS, Sec. 4, Theorem 1}{Symmetric.discreteSeriesRank}
+\evidence{source}
+\audit{This tests existence. The spectrum, the multiplicity of a specified representation and the effect of the components of $H$ require more data.}
+\end{theorem}
+\begin{proofnote}{SX-rank}{reference}
+For sufficiency Flensted-Jensen constructs nonzero square-integrable eigenfunctions from sufficiently regular parameters on a compact Cartan subspace. The resulting modules supply discrete summands. For necessity Ōshima and Matsuki analyze boundary values on the dual Riemannian space. The square-integrable spectrum forces a compact Cartan subspace. These are the two analytic implications of BFS Theorem 1. The dimension comparison in \ref{SX-compact} gives the remaining equivalence. See \ref{SX-boundary} for the boundary condition and \ref{SX-lattice} for the large parameters. Neither implication follows from simultaneous diagonalization of a tangent space alone.
+\end{proofnote}
+
+\begin{example}[Compact spaces, noncompact Riemannian spaces and the group case]\label{SX-tests}
+\uses{SX-rank,S-symmetricSpace,C-discrete,P-plancherel}
+If $G$ is compact, $L^2(G/H)$ is purely discrete. For $H=K$ and $\mathfrak p_0\ne0$ it has no discrete part. For a connected linear semisimple group $G_1$ with finite center, interchange of the two factors gives
+\[
+ (G_1\times G_1)/\operatorname{diag}G_1\simeq G_1,\qquad
+ r(X)=\operatorname{rank}_{\mathbb C}\mathfrak g_1,\quad
+ r(X_K)=\operatorname{rank}K_1.
+\]
+Here $\mathfrak g_1$ denotes the complexified Lie algebra. The discrete terms of the two-sided action are $\pi\widehat\otimes\pi^\vee$ for the ordinary discrete series $\pi$ of $G_1$, each once.
+\record{SX-tests}{Peter--Weyl, the group Plancherel formula and the antidiagonal tangent computation}{Symmetric.threeBasicCases}
+\evidence{derived}
+\audit{For $G_1=SL(2,\mathbb R)$ both ranks in the group case are one. For its quotient by $SO(2)$ the compact rank is zero. A group discrete series need not occur on that quotient.}
+\end{example}
+\begin{proofnote}{SX-tests}{complete}
+For compact $G$ take the right $H$-invariants in Peter--Weyl, with multiplicity $\dim(\mathcal H_\pi^\vee)^H$. For $X=G/K$ the compact tangent space is zero and any nonzero line in $\mathfrak p_0$ gives a semisimple direction. Apply \ref{SX-rank}. For interchange, $(x,y)\mapsto xy^{-1}$ identifies the quotient action with left and inverse right multiplication. The minus space consists of $(Y,-Y)$. Commutativity and semisimplicity there are exactly those of the first coordinates. Thus the Cartan dimensions are those of a real Cartan subalgebra and a compact maximal torus respectively. The equality is Harish-Chandra's compact Cartan condition. In the two-sided Plancherel formula the Hilbert--Schmidt space of an atom is $\mathcal H_\pi\widehat\otimes\mathcal H_\pi^\vee$ as a product representation. This accounts for the multiplicity one for the product group.
+\end{proofnote}
+
+\begin{proposition}[A split central direction excludes ordinary atoms]\label{SX-central}
+\uses{SX-discrete,C-linearProduct,U-schur}
+Now let $G=\mathbf G(\mathbb R)^0$ for a connected reductive algebraic group, and assume the commuting involutions preserve the compact and split decomposition of the connected center. Write $A$ for its connected split factor, $\mathfrak a^-=\operatorname{Lie}(A)\cap\mathfrak q_0$. If $\mathfrak a^-\ne0$, then $L^2_d(G/H)=0$.
+\record{SX-central}{Central projection and disjoint translates; compare van den Ban--Schlichtkrull I, arXiv math/0107063v4, proof of Theorem 16.1}{Symmetric.splitCenterObstruction}
+\evidence{derived}
+\audit{Fixing a central character and integrating modulo the corresponding central group changes this problem. A split center contained in $H$ gives no such obstruction.}
+\end{proposition}
+\begin{proofnote}{SX-central}{complete}
+On the central product in \ref{C-linearProduct}, project to $A$, take logarithms and apply $(1-\sigma)/2$. The finite kernel maps to zero in the vector space, so this gives a surjective homomorphism $b:G\to\mathfrak a^-$ with $b(H)=0$. It gives a coordinate on $X$ translated by $\exp\mathfrak a^-$. Central elements act by unitary scalars on every irreducible summand. If a nonzero vector in such a summand has positive squared integral over a compact set, take central translates with disjoint images of that set under $b$, using integer multiples of a sufficiently long nonzero vector. All their integrals agree, contradicting the finite norm.
+\end{proofnote}
+
+\begin{theorem}[The rank criterion with a reductive center]\label{SX-reductive}
+\uses{SX-central,SX-rank,SX-compact}
+Under the connected algebraic real-group assumptions of \ref{SX-central}, with $H$ open in $G^\sigma$, the same equality $r(X)=r(X_K)$ characterizes nonzero ordinary discrete spectrum. The central contribution to the difference $r(X)-r(X_K)$ is $\dim\mathfrak a^-$.
+\record{SX-reductive}{Central product reduction; van den Ban--Schlichtkrull I, Theorem 16.1 and Remark 16.2; MR, Remark 2.3}{Symmetric.reductiveRank}
+\evidence{derived}
+\audit{Pullback along the adjoint quotient proves existence in the compact central case. It need not recover all central characters.}
+\end{theorem}
+\begin{proofnote}{SX-reductive}{reference}
+The Lie algebra is the sum of its center and semisimple ideal, both stable under the involutions. Every Cartan subspace contains all central minus directions and splits accordingly. The compact rank counts just the compact central minus directions in addition to its semisimple part. Thus a nonzero split minus direction prevents equality and prevents atoms by \ref{SX-central}. Otherwise let $G_{\rm ad}=\operatorname{Ad}G$ and $H_{\rm ad}=\operatorname{Ad}H$. The latter lies in the fixed group and has its full fixed Lie algebra, so is an open subgroup there. The fiber of $G/H\to G_{\rm ad}/H_{\rm ad}$ is $Z(G)/(Z(G)\cap H)$, compact since the connected split factor lies in $H$ and the algebraic center has finitely many components. Integrating with probability measure on the compact fiber makes pullback isometric after normalization. Under equality the adjoint pair satisfies the semisimple criterion and pullback gives an irreducible summand. For necessity use van den Ban--Schlichtkrull I, Theorem 16.1, which applies to this Harish-Chandra class symmetric space and forces a compact Cartan subspace. This last step does not assume that every summand descends to the adjoint group.
+\end{proofnote}
+
+\begin{example}[The orthogonal Grassmannian test]\label{SX-grassmann}
+\uses{SX-rank}
+Let $p=p_1+p_2$, $q=q_1+q_2$ with nonnegative indices and $p+q\ge3$. In $SO_0(p,q)$ let $\sigma$ be conjugation by the sign change on the second orthogonal block of signature $(p_2,q_2)$. Take any open fixed subgroup. Write $n_j=p_j+q_j$. Then
+\[
+ r(X)=\min(n_1,n_2),\quad r(X_K)=\min(p_1,p_2)+\min(q_1,q_2).
+\]
+Discrete series occur exactly when $(p_1-p_2)(q_1-q_2)\ge0$.
+\record{SX-grassmann}{Paired-coordinate computation of Cartan subspaces and the rank criterion}{Symmetric.orthogonalBlockRanks}
+\evidence{derived}
+\audit{An index equal to zero is allowed. Choosing the stabilizer of a vector instead of its line can change the list of representations even when existence is unchanged.}
+\end{example}
+\begin{proofnote}{SX-grassmann}{complete}
+Pair every coordinate of the smaller block with a distinct coordinate of the larger. In each plane use the infinitesimal rotation for equal signs or boost for unlike signs. These commuting semisimple operators are off-diagonal across the blocks. A commuting off-diagonal skew operator preserves the image plane of each generator and their common kernel. Its restriction on a plane is a scalar multiple of the generator. The common kernel lies in just one block, so its restriction there is zero. This proves maximality. In the compact tangent space the same construction pairs positive coordinates separately from negative ones. It gives both displayed dimensions. Equality of the sum of minima with the minimum of sums means that one block is weakly smaller in both coordinates. This is the stated product test.
+\end{proofnote}
+
+
+\section{Eigenfunctions, boundary values and exhaustion}\label{sec:SX-eigenspaces}
+
+\begin{theorem}[Invariant differential operators and the discrete eigenspaces]\label{SX-eigenspaces}
+\uses{SX-discrete,SX-ranks}
+Let $\mathbb D(X)$ denote the algebra of scalar $G$-invariant differential operators on the symmetric space. For a Cartan subspace $\mathfrak b_0$ let $W$ be the reflection group of the nonzero weights of $\mathfrak b$ in $\mathfrak g$. The symmetric-space Harish-Chandra isomorphism identifies $\mathbb D(X)$ with $S(\mathfrak b)^W$. Write $\chi_\lambda$ for evaluation at $\lambda\in\mathfrak b^*$ through this isomorphism. Let $E_\lambda$ be the smooth joint eigenspace and put
+\[
+ L^2_\lambda(X)=\overline{E_\lambda\cap L^2(X)}^{\,L^2},\qquad
+ L^2_d(X)=\widehat{\bigoplus}_{W\lambda:\ L^2_\lambda(X)\ne0} L^2_\lambda(X).
+\]
+The second equality is a spectral theorem. If $\mathfrak b_0$ is compact, every occurring $\lambda$ is in $i\mathfrak b_0^*$ and regular for this relative root system.
+\record{SX-eigenspaces}{BFS, Secs. 2.3 and 4; van den Ban--Schlichtkrull I, Theorem 16.1; Delorme, Schwartz space lectures, Sec. 5, Theorem 11}{Symmetric.jointDiscreteSpectrum}
+\evidence{source}
+\audit{A relative eigencharacter belongs to $\mathbb D(X)$. Its regularity does not assert regularity for every absolute root of $\mathfrak g$. A single relative eigencharacter may contain several irreducible summands.}
+\end{theorem}
+\begin{proofnote}{SX-eigenspaces}{reference}
+The isomorphism gives commutativity and the Weyl-orbit indexing. The spectral assertion also needs the self-adjoint extension theory for invariant differential operators and identification of the joint point spectrum with the discrete part, as in BFS Section 4. For regularity use the Ōshima--Matsuki theorem in the form of van den Ban--Schlichtkrull I, Theorem 16.1. In the real dual coordinates used by Delorme a real parameter on $i\mathfrak b_0$ corresponds to an imaginary one on $\mathfrak b_0$. Regularity means that no relative root hyperplane contains it.
+\end{proofnote}
+
+\begin{theorem}[Finite multiplicities at a fixed compact type]\label{SX-finite}
+\uses{SX-atoms,SX-eigenspaces,H-isotype}
+For a finite-dimensional unitary $K$-module $\tau$ write $L^2(X:\tau)$ for the square-integrable functions with values in $V_\tau$ satisfying $f(kx)=\tau(k)f(x)$. The part with scalar components in $L^2_d(X)$ is precisely the $\mathbb D(X)$-finite subspace of the Harish-Chandra Schwartz space $\mathcal C(X:\tau)$ and is finite dimensional. In particular, for every irreducible compact type $\delta$,
+\[
+ \sum_{\pi\in\operatorname{Disc}(X)}
+ m_X(\pi)\dim\operatorname{Hom}_K(\delta,\mathcal H_\pi)<\infty .
+\]
+Thus each $m_X(\pi)$ is finite and only finitely many discrete classes contain a given $\delta$.
+\record{SX-finite}{van den Ban--Schlichtkrull II, arXiv math/0111304v4, Proposition 3.1 and Lemma 3.2}{Symmetric.finiteAtCompactType}
+\evidence{source}
+\audit{This finiteness holds for the discrete part. The full $L^2(X)$ can have infinite multiplicity at a compact type.}
+\end{theorem}
+\begin{proofnote}{SX-finite}{reference}
+Apply Proposition 3.1 to $\tau=\delta^\vee$. A $\delta^\vee$-valued function gives the map $v\mapsto(x\mapsto f(x)(v))$ from $\delta$ to scalar functions. Its transformation law is precisely $K$-equivariance for the left action. In the discrete part this identifies the finite-dimensional space in the theorem with $\operatorname{Hom}_K(\delta,L^2_d(X))$. Decompose by \ref{SX-atoms} to obtain the sum. Every nonzero unitary representation contains some compact type by Peter--Weyl, so each individual multiplicity is finite.
+\end{proofnote}
+
+\begin{definition}[The dual Riemannian space]\label{SX-dual}
+\uses{SX-pair}
+For the duality construction take the connected analytic real group inside the simply connected complex semisimple group of $\mathfrak g$, and take $H=(G^\sigma)^0$. In $\mathfrak g$ put
+\[
+ \begin{aligned}
+ \mathfrak k^d_0&=(\mathfrak k_0\cap\mathfrak h_0)\oplus i(\mathfrak p_0\cap\mathfrak h_0),\\
+ \mathfrak p^d_0&=i(\mathfrak k_0\cap\mathfrak q_0)\oplus(\mathfrak p_0\cap\mathfrak q_0),\\
+ \mathfrak g^d_0&=\mathfrak k^d_0\oplus\mathfrak p^d_0,\qquad
+ \mathfrak h^d_0=(\mathfrak k_0\cap\mathfrak h_0)\oplus i(\mathfrak k_0\cap\mathfrak q_0).
+ \end{aligned}
+\]
+Use the corresponding analytic subgroups $G^d,K^d,H^d$. Here $K^d$ is maximal compact in $G^d$. The new space is $G^d/K^d$. For a module $V$ on the dual side write $V_K$ for the vectors whose span under $U(\mathfrak h^d)=U(\mathfrak k)$ is finite dimensional and whose $\mathfrak k_0$-action on this span integrates to the actual group $K$. This convention also applies to boundary distributions. Finite dimensionality alone can allow weights which fail to exponentiate to $K$.
+\record{SX-dual}{Delorme, The Plancherel Formula on Reductive Symmetric Spaces from the Point of View of the Schwartz Space, Sec. 5.1, p. 146}{Symmetric.DualRiemannianPair}
+\evidence{source}
+\audit{The two complexified Lie algebras agree. The real forms and the stabilizers generally differ. The superscript denotes this change of real form, independently of Langlands duality.}
+\end{definition}
+
+\begin{theorem}[Flensted-Jensen duality on finite vectors]\label{SX-duality}
+\uses{SX-dual,SX-ranks}
+In the analytic group setting of \ref{SX-dual}, use the global polar factorizations for these subgroups. Write $A=\exp\mathfrak a_{\mathfrak q}$. For $a\in A$ and smooth $K$-finite $f$ on $X$, extend $k\mapsto f(kaH)$ holomorphically to the complexified compact group and restrict to $H^d$. Write the result at $h\in H^d$ as $f^d(haK^d)$. This defines a $\mathfrak g$-equivariant bijection
+\[
+ C^\infty(G/H)_{K\text{-finite}}\ \longrightarrow\
+ C^\infty(G^d/K^d)_K .
+\]
+\record{SX-duality}{Flensted-Jensen (1980); Delorme, Schwartz space lectures, Theorem 10. See Kassel--Kobayashi, arXiv 1209.4075v2, Sec. 5.2, Remark 5.3 and (5.3) for the group condition}{Symmetric.flenstedJensenDuality}
+\evidence{source}
+\audit{Only the finite compact variable is continued. The statement gives no unitary identification of the two $L^2$ spaces.}
+\end{theorem}
+\begin{proofnote}{SX-duality}{reference}
+A finite sum of compact matrix coefficients has a holomorphic continuation in the specified group model. The duality theorem supplies independence of the polar representative, smoothness across singular values of $a$, compatibility with the complex infinitesimal actions and the inverse. For analytic functions the identification can be checked locally on a common holomorphic extension. The passage to the indicated spaces of smooth finite vectors is part of the cited theorem.
+\end{proofnote}
+
+\begin{theorem}[Boundary support and the Ōshima--Matsuki construction]\label{SX-boundary}
+\uses{SX-duality,SX-eigenspaces,SX-finite}
+Use \ref{SX-dual} in the setting of Delorme's Section 5, retaining his simplifying assumption (1.4) that the indicated minimal $\sigma\theta$-stable parabolic has a dense $H$-orbit through the base point of its flag variety. Take a maximal abelian $\mathfrak a^d\subset\mathfrak p^d_0$, a minimal parabolic $P^d=M^dA^dN^d$ of $G^d$ for this choice and a real, regular dominant parameter $\lambda$ on $\mathfrak a^d$. Set $\rho^d(Y)=\tfrac12\operatorname{tr}(\operatorname{ad}Y|_{\mathfrak n^d_0})$. For a nonzero $K$-finite square-integrable joint eigenspace of character $\chi_\lambda$, a maximal abelian subspace of $\mathfrak p^d_0$ can be chosen in $i(\mathfrak k_0\cap\mathfrak q_0)$. The boundary map $f\mapsto\beta_\lambda(f^d)$ identifies this eigenspace with the sum of the subspaces $V_K$ of \ref{SX-dual}, where $V$ ranges over the distribution spaces supported on the individual closed $H^d$-orbits in $G^d/P^d$, in the line model
+\[
+ \psi(gman)=a^{\lambda-\rho^d}\psi(g).
+\]
+For such a parameter the Poisson transform followed by inverse duality recovers the square-integrable eigenfunctions from these data. This description does not assert nonvanishing for an arbitrary lattice parameter.
+\record{SX-boundary}{Ōshima--Matsuki (1984); Delorme, Schwartz space lectures, pp. 147--148, (5.1)--(5.2), Theorems 11--12}{Symmetric.closedOrbitBoundary}
+\evidence{source}
+\audit{The finite data must integrate to $K$. They need not be fixed by $H^d$. The covariance specifies distributions over the minimal parabolic flag. The unrestricted rank criterion in \ref{SX-rank} does not require Delorme's simplifying orbit assumption.}
+\end{theorem}
+\begin{proofnote}{SX-boundary}{reference}
+For regular dominant $\lambda$, use the leading asymptotic coefficient on the dual space to form the boundary value. In the distribution model pair against a compactly supported test function by first smoothing the eigenfunction with the reflected test function. The covariance is Delorme (5.2). The inverse is a nonzero scalar multiple of the Poisson transform, given for smooth boundary data by integrating $\psi(gk)$ over $K^d$ and extended to distributions. The essential analytic result is the support theorem of Ōshima and Matsuki. Estimates for the boundary values at the different faces force the support of the admissible data onto closed orbits, and their inverse transforms have the required square integrability. This is the step that supplies both the constraint on the Cartan subspace and exhaustion by closed-orbit contributions. Formal covariance alone gives no decay estimate.
+\end{proofnote}
+
+\begin{definition}[Relative spectral parameters and the integrality lattice]\label{SX-parameters}
+\uses{SX-rank,SX-eigenspaces}
+Return to the linear semisimple setting of \ref{SX-pair}. We use the connected stabilizer $H=(G^\sigma)^0$ for this parameter convention, independently of the dense-orbit assumption in \ref{SX-boundary}. For a larger stabilizer use \ref{SX-orbitWeights} or \ref{SX-components}. Fix a compact Cartan subspace $\mathfrak t_0$ and $T=\exp\mathfrak t_0$. Write $\Sigma$ and $\Sigma_c$ for the nonzero weights of $\mathfrak t$ in $\mathfrak g$ and $\mathfrak k$, respectively. Here $\mathfrak g_\alpha=\{Y:[T,Y]=\alpha(T)Y\ \text{for all }T\in\mathfrak t\}$ and $\mathfrak k_\alpha=\mathfrak k\cap\mathfrak g_\alpha$. The relative root systems can be nonreduced. Their orthogonal reflections generate $W$ and its subgroup $W_c$, respectively. On $i\mathfrak t_0^*$ use the positive form dual to the Killing form on $i\mathfrak t_0$. A regular $\lambda$ selects $\Sigma^+=\{\alpha:(\lambda,\alpha)>0\}$ and $\Sigma_c^+=\Sigma_c\cap\Sigma^+$. Put
+\[
+ 2\rho=\sum_{\alpha\in\Sigma^+}\dim_{\mathbb C}\mathfrak g_\alpha\,\alpha,
+ \qquad 2\rho_c=\sum_{\alpha\in\Sigma_c^+}\dim_{\mathbb C}\mathfrak k_\alpha\,\alpha.
+\]
+Let $\Lambda_X$ consist of these regular $\lambda$ such that $\lambda+\rho$ integrates on $T/(T\cap H)$ and $(\lambda-\rho,\beta)\ge0$ for every simple root of $\Sigma^+$ whose entire root space lies in $\mathfrak k$.
+\record{SX-parameters}{BFS, Sec. 4, p. 10, conditions (i)--(iii) and (7)}{Symmetric.FlenstedJensenParameters}
+\evidence{source}
+\audit{A weight appearing in $\mathfrak k$ may also appear in $\mathfrak p$. The last inequality tests compact simple roots in the full relative system. The character lattice records $T\cap H$. The convention for disconnected stabilizers is illustrated in \ref{SX-projective}.}
+\end{definition}
+
+\begin{theorem}[Construction, nonvanishing and exhaustion]\label{SX-lattice}
+\uses{SX-parameters,SX-finite}
+For the connected stabilizer of \ref{SX-parameters}, each $\lambda\in\Lambda_X$ gives a constructed invariant subspace $U_\lambda\subset L^2_\lambda(X)$, possibly zero. The nonzero spaces are irreducible and together span a dense subspace of $L^2_d(X)$. The sufficient large-parameter condition for nonvanishing is
+\[
+   (\lambda+\rho-2\rho_c,\alpha)\ge0
+       \quad\text{for every }\alpha\in\Sigma_c^+ .
+\]
+For two nonzero spaces, $U_\lambda=U_{\lambda^{\prime}}$ exactly when $\lambda^{\prime}\in W_c\lambda$. Each joint eigenspace has at most $[W:W_c]$ such contributions.
+\record{SX-lattice}{BFS, Sec. 4, pp. 10--11, Theorem 2; Ōshima--Matsuki (1984); Vogan, Adv. Stud. Pure Math. 14 (1988), 191--221}{Symmetric.flenstedJensenExhaustion}
+\evidence{source}
+\audit{A parameter in the list is a candidate. The displayed inequality is sufficient. Equality of subspaces in this realization, abstract equivalence of representations and equality of $\mathbb D(X)$-characters are three different relations.}
+\end{theorem}
+\begin{proofnote}{SX-lattice}{reference}
+The construction starts with finite vectors and takes their Hilbert closure. The boundary analysis in the preceding discussion explains how the closed orbits enter. We use BFS Section 4 for the construction and the large-parameter nonvanishing result under its full hypotheses. Ōshima--Matsuki give exhaustion, and Vogan gives irreducibility of each nonzero contribution. For a fixed spectral orbit the parameters lie among $w\lambda$, $w\in W$. The identification by $W_c$ in BFS Theorem 2 gives the bound. No assertion of multiplicity one for arbitrary $X$ is needed.
+\end{proofnote}
+
+\begin{corollary}[A ray of nonvanishing parameters]\label{SX-ray}
+\uses{SX-lattice}
+Under the connected-stabilizer convention of \ref{SX-parameters}, if $r(X)>0$ and a compact Cartan subspace exists, then in any fixed chamber there are infinitely many distinct discrete spectral characters.
+\record{SX-ray}{Full-rank character lattice and the large-parameter criterion}{Symmetric.regularParameterRay}
+\evidence{derived}
+\audit{At rank zero there is no interior ray to scale.}
+\end{corollary}
+\begin{proofnote}{SX-ray}{complete}
+The closure of $\exp\mathfrak t_0$ is a torus on which $\sigma$ acts by inversion. Its Lie algebra is compact, abelian and in the minus space, hence equals $\mathfrak t_0$ by maximality. Thus $T$ is a torus and $T\cap H$ is contained in its finite two-torsion. The character lattice of $T/(T\cap H)$ has full rank. Choose a lattice point $\mu$ strictly inside the desired chamber by approximating a point by rational lattice coordinates and clearing denominators. For large integers $N$, $\lambda_N=N\mu-\rho$ lies in that chamber. Pairing $N\mu-2\rho$ with the compact simple roots and $N\mu-2\rho_c$ with the positive compact roots gives strict inequalities for large $N$. The integrality test holds by construction. Thus $U_{\lambda_N}\ne0$. Their norms are eventually strictly increasing, so the Weyl orbits are distinct.
+\end{proofnote}
+
+
+\begin{theorem}[Closed orbits and the compact spherical weight test]\label{SX-orbitWeights}
+\uses{SX-pair,SX-compact,SX-eigenspaces,SX-parameters,SX-dual}
+Now let $H$ be any open fixed subgroup. Use the analytic eigenfunction model of Kassel--Kobayashi, Sections 5.1--5.3. Take a compact Cartan subspace, fix $\Sigma^+$ and $\Sigma_c^+$ as in \ref{SX-parameters}, and take $\lambda$ real and strictly dominant on $i\mathfrak t_0$. Let $\Lambda_+(X_K)$ be the highest weights of irreducible $K$-modules with a nonzero $(H\cap K)$-fixed vector, viewed on $i\mathfrak t_0$ by the compact Cartan--Helgason theorem. Put $\Lambda(X_K)=\mathbb Z\text{-span}\,\Lambda_+(X_K)$.
+
+For each class $W_c w$ choose the representative $w$ such that $w\Sigma^+$ contains $\Sigma_c^+$. Let $P^d$ correspond to $\Sigma^+$ and write $Z_w=H^d\dot w P^d/P^d$, with $\dot w$ a representative in the compact normalizer on the dual side. Use the boundary line with right covariance $a^{\lambda-\rho}$. Write $V_{w,\lambda}$ for the inverse image under duality of the Poisson transforms of boundary hyperfunctions supported on $Z_w$ and finite in the sense of \ref{SX-dual}. Then
+\[
+ (L^2_\lambda(X))_{K\text{-finite}}=\bigoplus_w V_{w,\lambda},\qquad
+ \mu^w_\lambda=w(\lambda+\rho)-2\rho_c .
+\]
+Each term is zero or irreducible as a $(\mathfrak g,K)$-module. One has
+\[
+ \mu^w_\lambda\in\Lambda_+(X_K)
+ \quad\Longrightarrow\quad V_{w,\lambda}\ne0
+ \quad\Longrightarrow\quad \mu^w_\lambda\in\Lambda(X_K).
+\]
+\record{SX-orbitWeights}{Kassel--Kobayashi, Poincare series for non-Riemannian locally symmetric spaces, arXiv 1209.4075v2, (3.4)--(3.5), (5.6)--(5.12), Fact 5.5}{Symmetric.sphericalWeightCriterion}
+\evidence{source}
+\audit{The two implications need not decide every parameter. For the actual quotient take the inverse image under the duality map for that quotient. No surjectivity of this map for arbitrary global forms is assumed.}
+\end{theorem}
+\begin{proofnote}{SX-orbitWeights}{reference}
+In the equal-rank case $i\mathfrak t_0$ is maximal split on the dual Riemannian side. Its restricted roots for the dual group and dual subgroup are $\Sigma$ and $\Sigma_c$. The closed orbits correspond to extensions of the fixed positive compact system. The compact reflection group acts simply transitively on its own chambers, giving the specified coset representatives. For each orbit take the preimage construction of (5.10). Fact 5.5 gives the direct sum, irreducibility of each nonzero term and both tests. The fixed compact system is the reason $w$ acts on $\lambda+\rho$ while $2\rho_c$ stays fixed. This account uses the analytic boundary model and imposes no dense-orbit hypothesis from the lecture version of \ref{SX-boundary}.
+\end{proofnote}
+
+\section{Cohomological induction and the global stabilizer}\label{sec:SX-levi}
+
+\begin{lemma}[The Levi attached to a compact Cartan subspace]\label{SX-levi}
+\uses{SX-compact,SX-parameters,Q-AqDefinition}
+Let $L=Z_G(\mathfrak t_0)$ with Lie algebra $\mathfrak l_0$. Then
+\[
+ \mathfrak l_0=(\mathfrak l_0\cap\mathfrak h_0)\oplus\mathfrak t_0.
+\]
+For a regular parameter $\lambda$, define $Y_\lambda\in i\mathfrak t_0$ by $B(Y_\lambda,T)=\lambda(T)$ for $T\in i\mathfrak t_0$. For $\operatorname{ad}Y_\lambda$ let $\mathfrak r=\mathfrak l\oplus\mathfrak u$ be the nonnegative eigenspace parabolic, with positive eigenspace $\mathfrak u$. It is stable under $\theta$, and $\sigma$ carries it to its opposite. The differential on $\mathfrak t$ of the line $\det(\mathfrak u\cap\mathfrak p)$ is $2\rho-2\rho_c$.
+\record{SX-levi}{MR, Sec. 2.4; restricted weight decomposition}{Symmetric.compactLevi}
+\evidence{derived}
+\audit{The letter $\mathfrak r$ denotes the parabolic often written $\mathfrak q$ in cohomological induction. Here $\mathfrak q$ already denotes the complexified minus space of $\sigma$.}
+\end{lemma}
+\begin{proofnote}{SX-levi}{complete}
+Both involutions preserve the centralizer. Its minus space for $\sigma$ is exactly $\mathfrak t_0$ by the centralizer test in \ref{SX-compact}. The grading element is fixed by $\theta$ and negated by $\sigma$, proving the assertions about the eigenspaces. On each positive restricted weight space the $\mathfrak p$-multiplicity equals the total multiplicity minus the $\mathfrak k$-multiplicity. The differential of the determinant is the trace, so summing the corresponding weights gives the displayed shift.
+\end{proofnote}
+
+\begin{definition}[The symmetric-space selection rule for a Levi line]\label{SX-line}
+\uses{SX-levi,Q-AqDefinition,Q-rangeParameters}
+In the setting of MR Sections 2.1 and 2.4 take $G=\mathbf G(\mathbb R)$ connected semisimple, $\sigma$ an involution defined over $\mathbb R$ and $H=(G^\sigma)^0$. Fix $L$ as in \ref{SX-levi}. For a $\theta$-stable parabolic $\mathfrak r=\mathfrak l\oplus\mathfrak u$ with this Levi, select actual unitary characters $\chi$ of $L$ satisfying
+\[
+ \begin{aligned}
+ d\chi|_{\mathfrak l_0\cap\mathfrak h_0}&=0,\\
+ \mathbb C_\chi &\ \text{is in the fair range for }\mathfrak r,\\
+ (\chi\otimes\det(\mathfrak u\cap\mathfrak p))|_{L\cap H\cap K}&=1 .
+ \end{aligned}
+\]
+Here fair means the strict fair inequalities of \ref{Q-rangeParameters}. Use Levi infinitesimal character $d\chi+\rho_{\mathfrak l}$ there. Take
+\[
+ A_{\mathfrak r}(\chi)=\mathcal R^{\dim_{\mathbb C}(\mathfrak u\cap\mathfrak k)}
+                 (\mathbb C_\chi)
+\]
+in the normalized convention of \ref{Q-AqDefinition}. For the positive system of \ref{SX-levi} put $\nu=d\chi|_{\mathfrak t}+\rho$. The determinant calculation there gives the weight $\nu+\rho-2\rho_c$ on the tensor product line. This explains the shift in the compact test.
+\record{SX-line}{MR, arXiv 1906.00725v2, Definitions 2.4--2.5 and Proposition 2.6}{Symmetric.LeviLineConditions}
+\evidence{source}
+\audit{The determinant acts on the full intersection, even if a differential happens to vanish. The fair range can extend beyond the good range. No nonvanishing assumption is included in the selection rule.}
+\end{definition}
+
+\begin{theorem}[The cohomologically induced description of the discrete part]\label{SX-classification}
+\uses{SX-line,SX-lattice,Q-weakGood,Q-fair}
+Assume $G$ and $H$ connected, $G$ linear semisimple as in the connected case of MR Section 2.4, and $r(X)=r(X_K)$. The Harish-Chandra modules of the discrete summands of $L^2(X)$ are precisely the nonzero $A_{\mathfrak r}(\chi)$ selected in \ref{SX-line}, as the parabolic and line vary. Each selected module is zero or irreducible. In the good range it is nonzero and the test on $L\cap H\cap K$ expresses the existence of an $H\cap K$-fixed vector in the bottom $K$-type with highest $L\cap K$-line $\chi\otimes\det(\mathfrak u\cap\mathfrak p)$.
+\record{SX-classification}{Ōshima--Matsuki (1984), Schlichtkrull, J. Funct. Anal. 50 (1983), 133--150, and Vogan (1988), as summarized in MR, Proposition 2.6 and Theorem 2.7}{Symmetric.cohomologicalClassification}
+\evidence{source}
+\audit{The classification concerns $L^2_d(X)$, in the context of MR Sec. 2.4. Continuous induction contributes separately to $L^2(X)$. The statement lists isomorphism classes and does not count raw labels as multiplicities.}
+\end{theorem}
+\begin{proofnote}{SX-classification}{reference}
+Ōshima--Matsuki supply the exhaustion by discrete eigenmodules. The identification with cohomologically induced modules uses Schlichtkrull and Vogan. In the good range the bottom-layer test is converted by the compact spherical criterion to the character restriction in MR Proposition 2.6. More generally MR Definition 2.5 uses a coherent family whose generic good-range members pass that test. Proposition 2.6 expresses its continuation by the same restriction on the line, even when there is no surviving bottom layer at the point in question. The zero-or-irreducible assertion for these special data uses Vogan's theorem. General fair-range unitarity in \ref{Q-fair} alone does not give this conclusion. Finally, for nonzero terms use their unitary realizations to pass from the modules to closed subspaces.
+\end{proofnote}
+
+\begin{proposition}[Changing the stabilizer by finitely many components]\label{SX-components}
+\uses{SX-evaluation,SX-atoms,SX-finite}
+Let $H_0$ be a normal subgroup of finite index in $H$, open in the fixed group. Put $F=H/H_0$, $X_0=G/H_0$. Normalize the measures by giving the fibers of $X_0\to X$ probability measure. For $h\in H$ set $(R_h f)(gH_0)=f(ghH_0)$. Then
+\[
+ L^2(X)=L^2(X_0)^F,\qquad
+ M_X(\pi)=M_{X_0}(\pi)^F,\qquad
+ m_X(\pi)=\frac1{|F|}\sum_{h\in F}\operatorname{tr}(R_h|_{M_{X_0}(\pi)}).
+\]
+The Hilbert spaces in the first equality are identified by pullback. In the second, $R_h$ acts by postcomposition.
+\record{SX-components}{Finite averaging on the quotient; compare MR, Sec. 2.4, first extension step after Remark 2.8}{Symmetric.stabilizerDescent}
+\evidence{derived}
+\audit{For $H_0=H^0$ this retains the full component action on the space of embeddings. When its dimension exceeds one a single scalar cannot encode that action.}
+\end{proposition}
+\begin{proofnote}{SX-components}{complete}
+For the choice $H_0=H^0$, uniqueness of polar decomposition and commutation of $\theta$ and $\sigma$ give $G^\sigma=K^\sigma\exp(\mathfrak h_0\cap\mathfrak p_0)$. The compact Lie group $K^\sigma$ has finitely many components, so $H/H^0$ is finite. Normality makes the right action well defined. It permutes each finite fiber, commutes with left translation and preserves the normalized measure. Pullback is an isometry. The finite average is the orthogonal projection onto functions constant on the fibers, which descend using local sections of the finite covering. An intertwiner has image in this subspace precisely when every postcomposition fixes it. The trace of the averaging projection on the finite-dimensional multiplicity space is its rank. In the functional realization, $R_h$ replaces $\eta$ by $\eta\circ\pi(h^{-1})$, giving the same invariance condition.
+\end{proofnote}
+
+\begin{example}[Why the projective plane retains only even degrees]\label{SX-projective}
+\uses{SX-orbitWeights,SX-components,SX-tests}
+Let $G=SO(3)$ and reflect across the plane orthogonal to the third coordinate axis to define the involution by conjugation. Then $G/H^0=S^2$ and $G/H=\mathbb{RP}^2$ for $H=S(O(2)\times O(1))$. Choose $T$ to rotate about the first axis and let $\alpha$ be the weight of angular frequency one. Here $\rho=\rho_c=\alpha/2$, $W_c=W$ and the degree $\ell$ spherical harmonics have parameter $\lambda=(\ell+1/2)\alpha$. The shifted weight is $\ell\alpha$. Exactly the even degrees descend to $G/H$.
+\record{SX-projective}{Harmonic polynomials on the sphere and the action of the antipodal involution}{Symmetric.projectivePlaneParity}
+\evidence{derived}
+\audit{The unshifted torus condition on $\lambda+\rho$ from the connected case would select the wrong parity here. In particular it would discard the constant function.}
+\end{example}
+\begin{proofnote}{SX-projective}{complete}
+The stabilizer of the north pole consists of rotations about the third axis. Its line stabilizer also allows a half turn about the first axis, the nontrivial element of $T\cap H$. The two weights on the complexified plane perpendicular to the first axis are $\pm\alpha$, giving the stated half sums. Degree $\ell$ harmonics are restrictions of homogeneous harmonic polynomials. The power $(x_2+i x_3)^\ell$ or its conjugate gives a highest weight vector of weight $\ell\alpha$. The irreducible module it generates has dimension $2\ell+1$ by the rank-one highest weight formula. This equals the dimension of harmonic polynomials of that degree by the decomposition into harmonics and multiples of the squared radius. The compact Harish-Chandra shift gives $\lambda=\ell\alpha+\rho$. Restrictions of polynomials are dense and each homogeneous harmonic has antipodal sign $(-1)^\ell$. By \ref{SX-components} the even degrees and only those degrees survive, each once. This is also the test $\mu^1_\lambda=\ell\alpha\in\Lambda_+(X_K)$. The weight $\lambda+\rho=(\ell+1)\alpha$ is trivial on the half turn exactly for odd $\ell$.
+\end{proofnote}
+
+\begin{corollary}[A finite cover and its central sectors]\label{SX-cover}
+\uses{SX-components,G-cover,G-periodDescent,U-centralSectors,S-coverReflections}
+Let $p:\widetilde G\to G$ be a finite central Lie covering with kernel $D$. With $\widetilde H=p^{-1}H$, the space $\widetilde G/\widetilde H$ has precisely the pullbacks of the discrete summands on $G/H$, with their multiplicities. More generally let $H'\subset\widetilde H$ be closed with $p(H')=H$. Then the covering of spaces has deck action by $F=D/(D\cap H')$, and the projector onto central character $\omega$ of this finite group under left translations is
+\[
+ P_\omega=\frac1{|F|}\sum_{d\in F}\overline{\omega(d)}\,L(d).
+\]
+Only its trivial sector descends to $G/H$.
+\record{SX-cover}{Quotient identification, finite Fourier projection and central descent}{Symmetric.finiteCoverSectors}
+\evidence{derived}
+\audit{The second quotient need not be a symmetric space for a lifted involution. This projection neither supplies a lift of $\sigma$ nor proves existence of genuine summands.}
+\end{corollary}
+\begin{proofnote}{SX-cover}{complete}
+The map $\widetilde g\widetilde H\mapsto p(\widetilde g)H$ is a bijection with smooth local inverse from local lifts. Transport the measure along it. For the second assertion $\widetilde H=DH'$ by surjectivity and $D$ is central. Thus $H'$ is normal in $\widetilde H$ with the indicated finite quotient. The left action on functions uses the inverse of right translation by the same central element. The projectors follow from finite character orthogonality. The argument of \ref{SX-components} gives descent exactly on the fixed space. Pullback preserves irreducibility since the original group is the image of the covering group.
+\end{proofnote}
+
+
+\section{The one-sheeted hyperboloid from first principles}\label{sec:SX-hyperboloid}
+
+\begin{example}[An equal-rank non-Riemannian surface]\label{SX-hyperboloid}
+\uses{SX-grassmann,SX-measure}
+Let $G=SO_0(2,1)$ preserve $x^2+y^2-z^2$ and let $H=SO_0(1,1)$ stabilize $(1,0,0)$. The space is
+\[
+ X=\{x^2+y^2-z^2=1\},\quad
+ (x,y,z)=(\cosh u\cos\phi,\cosh u\sin\phi,\sinh u).
+\]
+Here $u\in\mathbb R$, $\phi\in\mathbb R/2\pi\mathbb Z$. Take $dx_X=\cosh u\,du\,d\phi/(2\pi)$. All three ranks in \ref{SX-ranks} are one.
+\record{SX-hyperboloid}{BFS, Sec. 2.2 for the model; direct tangent and measure calculation}{Symmetric.deSitterSurface}
+\evidence{derived}
+\audit{This is the entire one-sheeted hyperboloid. A sheet of the negative-norm hyperboloid has compact stabilizer and a different spectrum.}
+\end{example}
+\begin{proofnote}{SX-hyperboloid}{complete}
+A boost in the $xz$-plane followed by a rotation in the $xy$-plane reaches every point. The stabilizer consists of the determinant-one time-orientation-preserving transformations on the orthogonal complement. It is the identity component of the fixed group for conjugation by the sign change of the first coordinate. Restriction of the ambient metric gives $-du^2+\cosh^2 u\,d\phi^2$, hence the density. The block signatures $(1,0)$ and $(1,1)$ give both total and compact rank one. At the base point the remaining noncompact tangent line is generated by the $xz$-boost, giving split rank one.
+\end{proofnote}
+
+\begin{lemma}[Infinitesimal action and the radial Casimir]\label{SX-radial}
+\uses{SX-hyperboloid,H-smooth}
+For the infinitesimal left action write $R$ for rotation and $B_1,B_2$ for boosts in the $xz,yz$ planes. On smooth functions they are
+\[
+ R=-\partial_\phi,\qquad
+ B_1=-\cos\phi\,\partial_u+\tanh u\sin\phi\,\partial_\phi,\qquad
+ B_2=-\sin\phi\,\partial_u-\tanh u\cos\phi\,\partial_\phi.
+\]
+Put $D_-=B_1+iB_2$ and $D_+=B_1-iB_2$. With weight $m$ meaning $R=im$, these lower and raise the weight by one respectively. On smooth representation vectors,
+\[
+ [D_-,D_+]=2iR,\qquad D_-^*=-D_+ \ \text{in the pairing},\qquad
+ C=B_1^2+B_2^2-R^2
+  =\partial_u^2+\tanh u\,\partial_u-\frac{\partial_\phi^2}{\cosh^2 u}.
+\]
+The element $C$ is central in the enveloping algebra.
+\record{SX-radial}{Differentiation of the Lorentz action with the inverse in left translation}{Symmetric.hyperboloidCasimir}
+\evidence{derived}
+\audit{The adjoint identity is an integration pairing on smooth vectors. No assertion about equality of maximal unbounded operator domains is needed.}
+\end{lemma}
+\begin{proofnote}{SX-radial}{complete}
+The inverse actions differentiate to $y\partial_x-x\partial_y$, $-z\partial_x-x\partial_z$ and $-z\partial_y-y\partial_z$. Apply them to $u$ and $\phi$ to obtain the formulas. Their brackets are $[R,B_1]=B_2$, $[R,B_2]=-B_1$ and $[B_1,B_2]=-R$. These give $[R,D_\pm]=\pm iD_\pm$, the stated commutator and $[C,R]=[C,B_1]=[C,B_2]=0$ by the product rule. Differentiating unitarity makes the real operators skew-symmetric, giving the pairing. In the sum of boost squares the mixed derivatives cancel. The pure second derivatives have coefficients $1,\tanh^2 u$ and the first-order term is $\tanh u\,\partial_u$. Subtracting $R^2$ gives the formula.
+\end{proofnote}
+
+\begin{proposition}[Normalizable extremal vectors and their ladders]\label{SX-ladders}
+\uses{SX-radial}
+For every integer $n\ge1$ put $v_n=(x+iy)^{-n}=e^{-in\phi}\cosh^{-n}u$. It has weight $n$, satisfies $D_-v_n=0$, and
+\[
+ \|v_n\|^2=\int_{\mathbb R}\cosh^{1-2n}u\,du
+           =\mathrm B(1/2,n-1/2),\qquad Cv_n=n(n-1)v_n .
+\]
+Its closed cyclic space $V_n^+$ is irreducible with exactly the weights $n,n+1,\ldots$, each once. Complex conjugation gives a second summand $V_n^-$ of weights $-n,-n-1,\ldots$.
+\record{SX-ladders}{Direct construction by square-integrable extremal vectors on the hyperboloid}{Symmetric.hyperboloidLadders}
+\evidence{derived}
+\audit{The integer is a rotation weight for $SO_0(2,1)$. The compact double cover doubles this weight when the circle parameter is pulled back by the degree-two map.}
+\end{proposition}
+\begin{proofnote}{SX-ladders}{complete}
+The substitution $s=\tanh u$ gives the beta integral. The constant candidate at $n=0$ has infinite norm. The operator $D_-$ kills $x+iy$, and substitution in \ref{SX-radial} gives the Casimir scalar. To justify differentiation and generation, observe that each of $|x|,|y|,|z|$ is at most $|x+iy|$. For a complex matrix sufficiently close to the identity the change of $x+iy$ under its inverse, divided by $x+iy$, has modulus bounded by a constant less than one uniformly on $X$. The binomial expansion of the inverse power therefore converges locally normally in $L^2$, dominated by a constant times $|v_n|$. The orbit map is real analytic near the identity and hence on $G$.
+
+Put $v_{n,j}=D_+^jv_n$. Moving $D_-$ through these factors gives
+\[
+ D_-v_{n,j}=-j(2n+j-1)v_{n,j-1},\qquad
+ \|v_{n,j}\|^2=j(2n+j-1)\|v_{n,j-1}\|^2\quad(j\ge1).
+\]
+Indeed $2iR$ contributes $-2(n+k)$ at weight $n+k$, for $0\le k<j$, and the pairing gives the norm. All vectors survive and their weights are distinct. Their closed span is the cyclic space. In one direction the derivatives lie in the closed cyclic space. In the other, a vector orthogonal to the ladder pairs with the orbit of $v_n$ in a real analytic function all of whose derivatives at the identity vanish, since the ladder is Lie algebra stable. Connectedness gives vanishing everywhere. A nonzero closed invariant subspace contains a nonzero circle projection, hence one ladder vector. Differentiation then gives all the others. This proves irreducibility. Conjugating the functions reverses all the weights.
+\end{proofnote}
+
+\begin{lemma}[Exclusion of weight zero]\label{SX-noZero}
+\uses{SX-radial,SX-evaluation,H-isotype,S-polarMap}
+No irreducible closed subrepresentation of $L^2(X)$ for this surface contains weight zero.
+\record{SX-noZero}{Radial conjugation and a one-dimensional integration by parts argument}{Symmetric.hyperboloidNoSphericalAtom}
+\evidence{derived}
+\audit{The weight-zero space of the full regular representation is infinite dimensional. The compression argument bounds the dimension within one irreducible summand.}
+\end{lemma}
+\begin{proofnote}{SX-noZero}{complete}
+Suppose an irreducible summand has nonzero weight-zero space and write $P$ for its orthogonal projection onto that space. Every double coset $KgK$ is invariant under inversion. Indeed the polar decomposition writes $g$ as a rotation times the exponential of a boost, and the half-turn reverses any boost. Thus on the fixed space each compression $T_g=P L(g)P$ is self-adjoint. So is $T_gT_h$, since it is the average of $T_{gkh}$ over $k\in K$. The compressions therefore commute. Every nonzero fixed vector is cyclic for them on the fixed space by projecting its dense cyclic span for the group. A proper nonzero spectral projection of any compression would contradict this cyclicity. Hence each compression is scalar, and cyclicity forces dimension one. The fixed vectors are smooth by compact projection of the dense smooth vectors, and have smooth representatives by the local argument of \ref{SX-evaluation}. The central operator $C$ preserves this finite space and is symmetric there. Choose a nonzero eigenvector $f(u)$ with real eigenvalue $c$. Set $y=(\cosh u)^{1/2}f$ so $y\in L^2(\mathbb R,du)$. Direct differentiation gives
+\[
+ -y''+V y=E y,\qquad V(u)=\frac{1}{4\cosh^2u},\qquad E=-c-\tfrac14 .
+\]
+Boundedness of $V$ gives $y''\in L^2$ and hence $y'\in L^2$ by Fourier transformation. For a real compactly supported smooth function $a$, take twice the real part of the pairing of the equation with $ay'+a'y/2$. Integration by parts gives
+\[
+ 0=2\int a'|y'|^2-\tfrac12\int a'''|y|^2-\int aV'|y|^2 .
+\]
+Indeed the term involving $E$ is the integral of a total derivative, and the derivatives of $a$ in the two potential terms cancel. Take $a(u)=u\psi(u/R_0)$ for a smooth compactly supported cutoff equal to one near zero, and let $R_0$ tend to infinity. The first derivatives are uniformly bounded, the third derivatives are $O(R_0^{-2})$, and $uV'$ is bounded. Dominated convergence gives $2\|y'\|^2-\int uV'|y|^2=0$. Since $uV'\le0$, the derivative vanishes. A constant in $L^2(\mathbb R)$ must be zero, a contradiction.
+\end{proofnote}
+
+\begin{theorem}[Exhaustion and descent for the hyperboloid]\label{SX-hyperboloidSpectrum}
+\uses{SX-ladders,SX-noZero,SX-components,H-isotype,SX-evaluation,SX-atoms}
+The discrete part on the one-sheeted hyperboloid is
+\[
+ L^2_d(X)=\widehat{\bigoplus}_{n\ge1}(V_n^+\oplus V_n^-)
+\]
+with multiplicity one. On the quotient by the antipodal involution the same formula holds with even $n$ only.
+\record{SX-hyperboloidSpectrum}{Extremal weight argument and finite stabilizer descent}{Symmetric.hyperboloidSpectrum}
+\evidence{derived}
+\audit{Both signs have the same Casimir eigenvalue and distinct rotation spectra. Keeping only that eigenvalue would merge two inequivalent summands.}
+\end{theorem}
+\begin{proofnote}{SX-hyperboloidSpectrum}{complete}
+Take an irreducible closed summand. Some rotation weight occurs by Peter--Weyl and zero is excluded. If a positive weight occurs take the smallest such $n$. By \ref{H-isotype}, projecting the dense smooth vectors of the summand to weight $n$ gives a nonzero smooth vector. It has a smooth representative by \ref{SX-evaluation}. Lowering gives zero because the next lower weight is absent. On $e^{-in\phi}b(u)$ the equation $D_-f=0$ reads $b'+n\tanh(u)b=0$, hence $b$ is a multiple of $\cosh^{-n}u$. This one-dimensional solution space forces the whole summand to be $V_n^+$ by cyclicity and irreducibility. If only negative weights occur apply the argument after complex conjugation. The unique extremal line in the entire function space rules out a second copy with the same weights. Distinct ladders have distinct rotation spectra and are orthogonal by \ref{SX-atoms}. Finally the antipodal map sends $(u,\phi)$ to $(-u,\phi+\pi)$, commuting with $G$ and acting on each extremal line by $(-1)^n$. The stabilizer of the unoriented line has the vector stabilizer as a subgroup of index two. Apply \ref{SX-components} to obtain the even terms.
+\end{proofnote}
+
+
+\section{Plancherel decomposition and boundary degenerations}\label{sec:SX-plancherel}
+
+\begin{definition}[Relative discrete data on a Levi subgroup]\label{SX-inducing}
+\uses{SX-ranks,SX-evaluation,L-induce}
+In the semisimple setting of \ref{SX-pair} take a parabolic $Q=M_Q A_Q N_Q$ stable under $\sigma\theta$ and containing $\exp\mathfrak a_{\mathfrak q}$, with the compatible split Cartan choice of van den Ban--Schlichtkrull. Use the ordinary Langlands decomposition and set $\mathfrak a_{Q\mathfrak q}=\operatorname{Lie}(A_Q)\cap\mathfrak q_0$. Extend its dual by zero in the $\sigma$-fixed directions. For representatives $v$ of the open $Q$-orbits on $G/H$ in the compact normalizer of $\mathfrak a_{\mathfrak q}$ put
+\[
+ X_{Q,v}=M_Q/(M_Q\cap vHv^{-1}),\quad
+ M(Q,\xi)=\bigoplus_v M_{X_{Q,v}}(\xi),\quad
+ I(Q,\xi,\nu)=\operatorname{Ind}_Q^G(\xi\otimes e^\nu\otimes1).
+\]
+Use normalized unitary induction, $\nu\in i\mathfrak a_{Q\mathfrak q}^*$ and irreducible unitary $\xi$ of $M_Q$ with $M(Q,\xi)\ne0$.
+\record{SX-inducing}{van den Ban--Schlichtkrull II, Introduction, Sec. 4, (4.1)--(4.4)}{Symmetric.RelativeInducingData}
+\evidence{source}
+\audit{Inversion on $G$ carries the right-translation convention of \ref{L-induce} to left translation with inverse covariance. Distinct open orbits can yield different symmetric subgroups of the same Levi.}
+\end{definition}
+
+\begin{theorem}[The relative Plancherel formula]\label{SX-plancherel}
+\uses{SX-inducing,SX-finite,SX-atoms}
+Take one $Q$ per association class for the relative split subspaces in \ref{SX-inducing}. Write $W_s$ for the restricted Weyl group of $\mathfrak a_{\mathfrak q}$, $W_Q^0$ for the pointwise stabilizer of $\mathfrak a_{Q\mathfrak q}$ in $W_s$, and $\Omega_Q$ for a fundamental domain open and closed in the set of regular imaginary parameters for the setwise stabilizer modulo $W_Q^0$. With the Fourier transform and measures of van den Ban--Schlichtkrull II, Theorem 10.9, one has
+\[
+ L^2(X)\simeq
+ \widehat{\bigoplus}_{[Q]}\ \widehat{\bigoplus}_{\xi}
+ \int_{\Omega_Q}^{\oplus}
+ M(Q,\xi)\widehat\otimes I(Q,\xi,\nu)\,
+ \frac{|W_s|}{|W_Q^0|}\,d\mu_Q(\nu).
+\]
+Here $d\mu_Q$ is the Euclidean spectral measure in their normalization. The fibers are irreducible on the representation factor almost everywhere, with multiplicity $\dim M(Q,\xi)$. The term $Q=G$ is exactly the discrete spectrum. Proper terms have a continuous parameter.
+\record{SX-plancherel}{Delorme, Ann. Math. 147 (1998), 417--452; van den Ban--Schlichtkrull II, Proposition 10.8 and Theorem 10.9, (10.11)--(10.12)}{Symmetric.relativePlancherel}
+\evidence{source}
+\audit{The coefficient space uses the linear functional convention of \ref{SX-period}. With the same measure on $X$, Delorme uses $d\mu_Q^{\rm Delorme}=[W_s:W_Q^0]d\mu_Q$ (van den Ban--Schlichtkrull II, pp. 57--58). In that convention omit the displayed factor. The group here has finite center. A surviving split central direction would also have to be integrated in the top term.}
+\end{theorem}
+\begin{proofnote}{SX-plancherel}{reference}
+The symmetric-space Plancherel theorem is due to Delorme and independently van den Ban and Schlichtkrull. In the latter normalization the Fourier transform uses normalized Eisenstein integrals built from Levi discrete data. The Maass--Selberg relations identify the unitary-axis changes of representatives. Fourier inversion and the image theorem give the direct integral on the fundamental domains. Theorem 10.9 uses the transform at $-\nu$ for the representation parameter $\nu$. Proposition 10.8 gives generic irreducibility and controls equivalence after the Weyl identifications. For $Q=G$ there is one open orbit, the split center has dimension zero, and induction returns $\xi$ itself. The pairs of that term are exactly those of \ref{SX-atoms}. Proper relative parabolics have a nonzero face parameter. A singleton in such a domain has measure zero and generic equivalence has already been divided out.
+\end{proofnote}
+
+\begin{definition}[The twisted discrete part of a degeneration]\label{SX-twisted}
+\uses{SX-discrete,U-field}
+For the real spherical theory take $G=\mathbf G(\mathbb R)$ for a connected reductive algebraic group over $\mathbb R$, $H=\mathbf H(\mathbb R)$ an algebraic subgroup and $Z=G/H$ unimodular. Real spherical means that a minimal real parabolic has an open orbit. In the DKKS construction let $S$ be the spherical roots defining the walls of the compression cone. For a face indexed by $I\subseteq S$ and an open-orbit representative $w$, let $Z_{I,w}$ be the corresponding boundary degeneration and $A_I$ its commuting split group of right translations. With the normalized right action disintegrate over unitary characters of $A_I$ and put
+\[
+ L^2(Z_{I,w})_{\rm td}
+   =\int_{\widehat A_I}^{\oplus} L^2(Z_{I,w},\chi)_d\,d\chi .
+\]
+Write $Z_{I,w}=G/(H_w)_I$ and $\widehat H_{I,w}=(H_w)_I A_I$. In the convention of DKKS Section 10.1, the right action is $R(a)f(g(H_w)_I)=a^{-\rho}f(ga(H_w)_I)$, where $\rho$ is the half sum for the adapted unipotent radical, restricted to the split directions. The fibers are spaces of densities with the prescribed character over $G/\widehat H_{I,w}$. Take the discrete part within each fiber.
+\record{SX-twisted}{DKKS, Secs. 2, 5 and 10, (10.1)--(10.2), (10.9)--(10.11)}{Symmetric.TwistedDiscretePart}
+\evidence{source}
+\audit{An integral of discrete parts can be continuous as a $G$-representation. For a proper boundary degeneration taking ordinary atoms of its entire $L^2$ space first would lose the inducing data.}
+\end{definition}
+
+\begin{theorem}[The Bernstein morphism and the symmetric-space specialization]\label{SX-bernstein}
+\uses{SX-twisted,SX-plancherel}
+In the unimodular real algebraic spherical setting of DKKS the adjoint of the restricted spectral Radon transform gives a continuous surjective intertwiner
+\[
+ B:\widehat{\bigoplus}_{I,w} L^2(Z_{I,w})_{\rm td}\longrightarrow L^2(Z).
+\]
+The two representations have the same Plancherel measure class. In the symmetric case the adapted parabolic has Levi centralizing $\mathfrak a_{\mathfrak q}$. For the face parabolic $P_I=M_I A_I U_I$ containing the adapted parabolic, write $\overline U_I$ for the opposite unipotent radical. For $H_w=wHw^{-1}$ the degenerate subgroup is $(H_w)_I=(M_I\cap H_w)\overline U_I$. The induction in DKKS (15.2) uses $\overline P_I$. Restricting to the representative spaces of DKKS Section 15 with unit asymptotics gives a bijective isometry inverse to the symmetric-space Fourier transform.
+\record{SX-bernstein}{Delorme, Knop, Krötz and Schlichtkrull, arXiv 1807.07541v3, Sec. 5.2, Theorems 11.1 and 15.10}{Symmetric.bernsteinDecomposition}
+\evidence{source}
+\audit{The general surjection does not identify its whole source isometrically with $L^2(Z)$. The orbit indices, association representatives and unit asymptotics matter. The setting uses one real $G$-orbit, which may be smaller than the real locus of the algebraic quotient.}
+\end{theorem}
+\begin{proofnote}{SX-bernstein}{reference}
+The constant term of a tempered coefficient describes its leading behavior along a face. DKKS use uniform remainder estimates to define bounded spectral Radon transforms. They project each transform to the twisted discrete part in the target before taking the adjoint. Theorem 11.1 proves surjectivity and equality of measure classes. For a symmetric space the face subgroups above make the discrete input on a Levi explicit. The generic multiplicity comparison of Theorem 15.9 uses invariant distributions attached to open orbits. After restricting to association and parameter representatives and choosing the stated normalization, Theorem 15.10 gives the isometric inverse. This recovers the form of \ref{SX-plancherel} with the measures transported to the DKKS normalization.
+\end{proofnote}
+
+\begin{theorem}[An elliptic sufficient condition of Delorme, Knop, Krötz and Schlichtkrull]\label{SX-dkks}
+\uses{SX-bernstein,SX-elliptic}
+Use the algebraic hypotheses of \ref{SX-twisted} with $G$ semisimple of finite center. In $\mathfrak h_0^\perp$ for the Killing form put
+\[
+ E_{\rm weak}=\{Y:\operatorname{Spec}(\operatorname{ad}Y)\subset i\mathbb R\}.
+\]
+If $E_{\rm weak}$ has nonempty interior in $\mathfrak h_0^\perp$, then $L^2_d(Z)\ne0$. In particular, for a symmetric space in this setting a compact Cartan subspace suffices.
+\record{SX-dkks}{DKKS, Theorem 12.1, Remark 12.2 and Sec. 12.3, (12.7)--(12.9)}{Symmetric.weakEllipticCriterion}
+\evidence{source}
+\audit{Weak ellipticity does not require semisimplicity. We use a sufficient condition for a general spherical space. Necessity in the symmetric case comes from the independent rank theorem.}
+\end{theorem}
+\begin{proofnote}{SX-dkks}{reference}
+By DKKS Lemma 12.11 and Proposition 12.12, the interior hypothesis forces the edge directions to vanish and the stabilizer to be reductive. Thus $\widehat H=H$ and the top term $L^2(Z)_{\rm td}$ equals $L^2_d(Z)$. The homogeneous-space wave front theorem identifies the wave front set of $L^2(Z)$ with the closure of $\operatorname{Ad}(G)\mathfrak h_0^\perp$ in the real convention of DKKS. The Bernstein decomposition bounds it by the union of the discrete wave front set with those of the finitely many proper degenerations. The geometric part of DKKS Section 12 turns the interior hypothesis into an open set of elliptic directions in the full image closure and shows that proper degenerations cannot account for it. The discrete term must therefore be nonzero. In the symmetric case \ref{SX-elliptic} produces the required interior already with semisimple elements. This gives a second route to sufficiency in the common setting.
+\end{proofnote}
+
+\begin{theorem}[A lattice restriction for general real spherical spaces]\label{SX-sphericalLattice}
+\uses{SX-twisted,SX-finite}
+Let $Z$ be a unimodular real spherical space with real algebraic pair as in Krötz--Kuit--Opdam--Schlichtkrull. Use a maximally split Cartan with real form of its complexification $\mathfrak c=\mathfrak a\oplus i\mathfrak t_M$ and absolute Weyl group $W_{\mathfrak c}$. There exists a $W_{\mathfrak c}$-invariant lattice in $\mathfrak c^*$ rational with respect to the roots, whose Weyl orbits contain the infinitesimal characters of every ordinary discrete series of $Z$. The real parts of twisted discrete infinitesimal characters lie in the same lattice modulo the Weyl group. For a fixed normalized unitary twist, only finitely many twisted discrete classes contain any prescribed compact type.
+\record{SX-sphericalLattice}{Krötz, Kuit, Opdam and Schlichtkrull, arXiv 1711.08635v2, Theorems 1.1 and 8.3, Corollary 8.4}{Symmetric.sphericalInfinitesimalLattice}
+\evidence{source}
+\audit{The twist in Section 3.2 of the cited paper is written $f(gha)=a^{-\chi}f(g)$ with $\operatorname{Re}\chi=-\rho_Q$ on the edge. This incorporates the density shift into $\chi$. The lattice here concerns the absolute infinitesimal character. It is a necessary restriction and does not replace the relative parameter conditions, the nonvanishing test or a multiplicity calculation.}
+\end{theorem}
+\begin{proofnote}{SX-sphericalLattice}{reference}
+Use the leading exponent bounds and discreteness theorem of the cited paper. For the untwisted discrete series the imaginary part of the leading exponent vanishes in its real convention. Theorem 1.1 gives the invariant lattice. The fixed-twist and fixed-compact-type conclusion is Corollary 8.4. For symmetric spaces \ref{SX-finite} also identifies the actual finite-dimensional spaces of functions. These conclusions concern the possible summands and their compact types, independently of the construction of the Bernstein morphism.
+\end{proofnote}
+

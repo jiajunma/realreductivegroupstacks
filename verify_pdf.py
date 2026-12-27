@@ -3,6 +3,7 @@ from pathlib import Path
 import json
 import pymupdf
 from site_ui import SITE
+from sx_sources import SOURCES
 
 
 def verify_pdfs():
@@ -12,6 +13,8 @@ def verify_pdfs():
     assert len(book) == data['pages']
     expected = {SITE+'tag/'+tag+'.html' for tag in data['tags']}
     found = set()
+    papers = {url for refs in SOURCES.values() for _,url in refs}
+    paper_links = set()
     for name,(first,last) in data['chapters'].items():
         chapter = pymupdf.open(root/(name+'.pdf'))
         assert len(chapter) == last-first+1
@@ -28,12 +31,17 @@ def verify_pdfs():
                     found.add(uri)
                 elif uri.startswith(SITE+'pdf/book.pdf#page='):
                     assert 1 <= int(uri.rsplit('=',1)[-1]) <= len(book)
+                elif uri in papers:
+                    assert name == "symmetric-series", (name,uri)
+                    paper_links.add(uri)
                 elif not uri:
                     assert 0 <= link['page'] < len(chapter)
                 else:
                     assert uri == SITE, uri
         chapter.close()
     assert expected == found, sorted(expected-found)
+    assert paper_links == papers, sorted(papers-paper_links)
+    assert {link.get('uri') for page in book for link in page.get_links() if link.get('uri') in papers} == papers
     assert all(0 <= link['page'] < len(book) for page in book for link in page.get_links() if not link.get('uri'))
     print(len(book),'book pages,',len(data['chapters']),'matching chapter PDFs,',len(found),'return links')
     book.close()

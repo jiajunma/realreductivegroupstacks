@@ -1,0 +1,947 @@
+\chapter{Unitary groups and the direction of successive lifts}
+
+At an intermediate unitary group there are two different tensor
+products. One pairs a quotient label with its smooth dual. The
+other pairs two copies of the label. They already give different
+answers on the way from $U(1)$ through the double cover of
+$U(1,1)$ to $U(2,1)$.
+
+We specify the homomorphism on the tensor space before interpreting
+Barbasch--Ma--Sun--Zhu, \emph{Construction and unitarity}, JAMS 2026,
+section 12.2, here called Construction. For the ordinary tensor action
+we prove the parametrization by taking a contragredient in each
+coinvariant. We also determine precisely which paintings survive
+the formula on p.~92 read literally with that action. An action
+conjugated on one factor would require a separate translation of
+the labels. The argument uses independent counting and unitarity
+results from \emph{Counting and reduction}, version 4, here called
+Counting, section 7.3. It does not assume Construction, Theorem 12.5.
+
+\section{From paintings to signed rows}\label{sec:Tug-paint}
+
+\begin{definition}[Shapes, groups and paintings]\label{Tug-data}
+\uses{Tmod-coinvariants}
+Let $\check{\mathcal O}$ have nonzero row lengths
+$c_0\ge c_1\ge\cdots$ of sum $N=p+q$. Set missing entries to zero.
+Use $\iota=\check{\mathcal O}^{\,t}$, so the $c_i$ are its column
+heights. Write
+\[
+ G_A(p,q)=U(p,q),\qquad
+ G_{\widetilde A}(p,q)=\{(g,z):g\in U(p,q),\ z^2=\det g\}.
+\]
+Use genuine representations in the second case. For
+$\gamma=A,\widetilde A$ put $\epsilon_\gamma=0,1$ respectively.
+Good parity means that every nonzero $c_i$ is congruent to
+$N+\epsilon_\gamma$ modulo two.
+
+A painting of $\iota$ uses $\bullet,s,r$ in that order. Boxes with
+symbols in each initial segment must form a Young diagram. Each row
+has evenly many dots and at most one each of $s,r$. Write
+$\tau=(\iota,P,\gamma)$ for a good-parity painted index. Its
+signature is
+\[
+              (p_\tau,q_\tau)=
+       (\#\bullet/2+\#r,\ \#\bullet/2+\#s).
+\]
+At positive size let $\tau'=\nabla\tau$ denote deletion of the first
+column, keeping every surviving $r$ and filling the remaining boxes
+with $\bullet,s$ subject to the painting rules. The new group
+label is $\widetilde A$ when $\gamma=A$ and $N$ is odd, and $A$
+otherwise.
+\record{Tug-data}{Construction, Definition 12.2, (12.3) and Lemma 12.3, pp.90--91. Counting, Definitions 2.8 and 2.13 and (2.5), pp.7--9. We index columns from zero}{howeUnitaryGroups.data}
+\evidence{source}
+\audit{The parity test is on the dual rows, hence on columns of the painted shape. Both labels are allowed in size zero.}
+\end{definition}
+
+\begin{lemma}[A reversible rule for the signs]\label{Tug-signs}
+\uses{Tug-data}
+Use $E_i=(E_i^+,E_i^-)$ to count the two kinds of rows of length
+$i+1$. The following table identifies paintings with arbitrary
+pairs of nonnegative integers of sums $|E_i|=c_i-c_{i+1}$.
+\[
+ \begin{array}{c|cc}
+ \text{length}&+&-\\ \hline
+ 2a+1&\bullet^{2a}r&\bullet^{2a}s\\
+ 2a+2&\bullet^{2a}sr&\bullet^{2a+2}
+ \end{array}
+\]
+Read a signed row as alternating signs starting at the indicated
+end. Its total counts give the painted signature. Descent is
+$\partial E=(E_1,E_2,\ldots)$, without changing the signs.
+Let $s_i(E)$ be the signature of $\partial^i E$, and
+$\bar v=(v^-,v^+)$ for a pair $v$. Then
+\[
+ |s_i(E)|=\sum_{j\ge i}c_j,\qquad
+ s_i(E)=E_i+(c_{i+1},c_{i+1})+s_{i+2}(E).
+\]
+The involution $\sigma$ reversing the signs of the even length rows
+preserves $s_i$ for $i$ even and interchanges its components for
+$i$ odd.
+\record{Tug-signs}{Row calculation from Tug-data. Reworked from unipotentrepn, unitary\_paths and unitary\_survival}{howeUnitaryGroups.signedRows}
+\evidence{derived}
+\audit{After deleting a column the sign records a new row starting at the same generating end. It is not the sign in the second box of a fixed alternating row.}
+\end{lemma}
+\begin{proofnote}{Tug-signs}{complete}
+Even dot count and the order of the two individual letters give
+exactly the four rows. Within equal lengths the minus rows must
+precede the plus rows, by the shape after removal of $r$. Between
+unequal lengths, removing $r$ shortens by at most one, and the
+minimum dot count of a longer row is at least the maximum for
+a shorter row. These conditions give existence and uniqueness.
+On shortening a row of length at least two, the last $r$ survives
+precisely in the plus case. The table forces the remaining symbols.
+A singleton disappears. The signature rule follows row by row.
+A row of remaining length at least two contributes an opposite
+pair followed by a row shortened by two. This gives the recursion.
+An even original row contributes unequal counts after $i$
+deletions precisely when it survives and $i$ is odd. Odd original
+rows then contribute equal counts. This proves the involution rule.
+\end{proofnote}
+
+\section{Fixing both actions}\label{sec:Tug-actions}
+
+\begin{lemma}[The two pulled-back covers]\label{Tug-covers}
+\uses{Tug-data,Tug-signs,T-symplecticPiOne,T-oscillator,Tmod-vacuum,Tpf-fockBlocks}
+Take $N>0$, $M=N-c_0$, and let $V,W$ be the standard complex
+Hermitian spaces of signatures $(p,q)=s_0(E)$ and
+$(a,b)=s_1(E)$ respectively. Use forms $Q,R$ linear in the first
+argument and the action
+\[
+ (g,h)z=(g\otimes h)z,\qquad z\in V\otimes_{\mathbb C}W.
+\]
+The central coordinate in the Heisenberg law is in $i\mathbb R$,
+the cocycle is $i\operatorname{Im}_{\mathbb R}(Q\otimes R)$,
+and the central character is $t\mapsto e^t$.
+The cover on $U(V)$ is the determinant square-root cover if
+$M$ is odd and split if $M$ is even. Interchange $N,M$ for $U(W)$.
+Taking the identity section in the split case gives the groups
+of $\tau,\tau'$ in \ref{Tug-data}. The resulting oscillator will
+be denoted by $S_{V,W}$.
+\record{Tug-covers}{Construction, Table 2.1 and p.91, with the ordinary tensor homomorphism specified. Pullback calculation by the compact vacuum}{howeUnitaryGroups.covers}
+\evidence{derived}
+\audit{On a zero space the determinant square-root cover is the two-element group. We use the sign of the metaplectic kernel there when the opposite dimension is odd.}
+\end{lemma}
+\begin{proofnote}{Tug-covers}{complete}
+On a line of norm $+1$, the infinitesimal translations of $e,ie$
+have commutator $-2i$. Thus the combination of their operators
+with coefficients $1,-i$ is a creation operator of weight $+1$
+under rotations. Indeed its commutator with its adjoint is $-4$.
+A negative line interchanges creation and annihilation. On
+complexified compact groups the creation space is consequently
+\[
+ V_+\otimes W_+ \ \oplus\ V_-\otimes W_-
+ \ \oplus\ V_+^*\otimes W_-^* \ \oplus\ V_-^*\otimes W_+^*.
+\]
+By \ref{Tmod-vacuum} its determinant on the first compact
+member is $\det_{V_+}^{a-b}\det_{V_-}^{b-a}$, the square of
+the vacuum character. Its parity on either nonzero block equals
+$M\bmod 2$. The compact subgroup carries the fundamental group.
+Indeed for $g\in U(p,q)$ and $D=I_{p,q}$, the positive matrix
+$C=g^*g$ satisfies $DCD=C^{-1}$. Hence every real power of
+$C$ preserves $D$ by the spectral theorem. The path
+$gC^{-t/2}$, $0\le t\le1$, retracts the group onto its ordinary
+unitary subgroup $U(p)\times U(q)$. Thus the monodromy on every
+loop is that
+of $(\det g)^M$ under the squaring cover. Equality of the
+monodromies gives the isomorphism of covers respecting the
+kernel, by path lifting. For the split case the section at the
+identity extends uniquely by connectedness. For dimension zero
+use the kernel itself. Reversing the roles gives the assertion
+for $W$.
+
+Now $M\equiv\epsilon_\gamma\bmod 2$. If $N$ is odd, $\gamma$
+must be $A$ since a sum of even heights cannot be odd. The
+prescribed small label therefore has $\epsilon_{\gamma'}$
+equal to the parity of $N$. The remaining columns have parity
+$M+\epsilon_{\gamma'}$, as required. This also checks descent
+at the last column.
+\end{proofnote}
+
+\begin{definition}[Two recursions on the same spaces]\label{Tug-recursions}
+\uses{Tug-data,Tug-covers,Tmod-coinvariants,Tmod-test}
+At size zero let both $P_\tau$ and $D_\tau$ be the trivial line
+for $A$ and the sign line for $\widetilde A$. At positive size
+put
+\[
+ \begin{aligned}
+ P_\tau&=(S_{V,W}\widehat\otimes P_{\tau'})_{G_{\tau'},\mathrm{Haus}},\\
+ D_\tau&=(S_{V,W}\widehat\otimes D_{\tau'}^\vee)_{G_{\tau'},\mathrm{Haus}} .
+ \end{aligned}
+\]
+Here $G_\tau=G_\gamma(p,q)$ and $\vee$ is the smooth
+contragredient. We refer to the first formula as the printed
+recursion for the action of \ref{Tug-covers}. The second uses the
+previous answer as the quotient label. A zero term gives zero at
+all subsequent lifts.
+\record{Tug-recursions}{Construction, formula immediately above Theorem 12.5, p.92. Comparison with unipotentrepn, unitary\_construction and unitary\_fock}{howeUnitaryGroups.recursions}
+\evidence{derived}
+\audit{Construction calls the group homomorphism natural. Every conclusion comparing the two expressions here fixes $g\otimes h$ and the same character at every step.}
+\end{definition}
+
+\begin{lemma}[The Hom coordinate and its second action]\label{Tug-Hom}
+\uses{Tug-covers}
+For $z=\sum_k v_k\otimes w_k$ define antilinear contractions
+\[
+ A_z y=\sum_k R(w_k,y)v_k,\qquad
+ B_z x=\sum_k Q(v_k,x)w_k .
+\]
+Write $T=A_zB_z,\ L=B_zA_z$. They are self-adjoint. For
+$D\in\mathfrak u(V)$ and $H\in\mathfrak u(W)$,
+\[
+ (Q\otimes R)((D\otimes 1+1\otimes H)z,z)
+               =\operatorname{tr}(DT)+\operatorname{tr}(HL).
+\]
+Choose conjugation $j$ on $W$ in a signed orthonormal basis.
+Use $R$ on $W$ and $-iQ$ on $V$ in forming the linear adjoint.
+The complex linear isomorphism $z\mapsto F_z=A_zj$ then gives
+\[
+ \begin{aligned}
+ F_{(g\otimes h)z}&=g F_z(jhj)^{-1},&
+ F_z^*&=ijB_z,\\
+ F_zF_z^*&=iT,& F_z^*F_z&=j(-iL)j,\\
+ \operatorname{tr}_{\mathbb R}(F_z^*F_w)
+       &=2\operatorname{Im}_{\mathbb R}(Q\otimes R)(z,w).
+ \end{aligned}
+\]
+\record{Tug-Hom}{Tensor contraction and adjoint calculation. Adapted from unipotentrepn, unitary\_moments and unitary\_hom}{howeUnitaryGroups.hom}
+\evidence{derived}
+\audit{Replacing the right action by $h^{-1}$ in these coordinates precomposes the original second member by conjugation. The two group actions should be distinguished before comparing a recursion.}
+\end{lemma}
+\begin{proofnote}{Tug-Hom}{complete}
+The identity $Q(A_z y,x)=R(B_z x,y)$ gives both self-adjointness
+claims. In the sum for $T$ the term in indices $k,l$ sends $x$ to
+$v_k R(w_k,w_l)Q(x,v_l)$. Taking the trace after $D$ gives the
+first term, and symmetrically for $H$. The functionals
+$R(w,j\,\cdot)$ give the full dual of $W$. This proves
+bijectivity, and moving $h$ across $R$ proves equivariance.
+Since $R(ju,jv)=\overline{R(u,v)}$,
+$-iQ(A_zjy,x)=R(y,ijB_zx)$. Composition gives both products,
+taking care that $j$ conjugates $i$. On pure tensors the complex
+trace of $F_z^*F_w$ is $i\overline{(Q\otimes R)(z,w)}$.
+Take twice its real part and extend by additivity. Thus the
+half real trace gives exactly the central coordinate after
+identifying $a$ with $ia$.
+\end{proofnote}
+
+\section{The real and the compact moment equations}\label{sec:Tug-geometry}
+
+\begin{lemma}[Two ways to read a signed diagram]\label{Tug-read}
+\uses{Tug-signs,Tug-covers}
+Let $F$ be a signed diagram as in \ref{Tug-signs}, allowing
+arbitrary column parities in this lemma.
+\begin{enumerate}
+\item For a nilpotent self-adjoint $T$ on $(V,Q)$ use the inertia
+pair of $Q(T^i\,\cdot,\cdot)$ for $s_i(F)$. The resulting
+diagrams classify $U(V)$-orbits. Negation acts by $\sigma$.
+\item For a nilpotent odd endomorphism $X$ of $V_+\oplus V_-$
+use
+\[
+        s_i(F)=(\dim X^i V_+,\dim X^i V_-).
+\]
+The diagrams classify $GL(V_+)\times GL(V_-)$-orbits. Transpose
+on the dual graded space acts by $\sigma$.
+\end{enumerate}
+In each case the prescribed space imposes just $s_0(F)=(p,q)$.
+\record{Tug-read}{Jordan chains with a primitive Hermitian form or a grading. Compared with unipotentrepn, unitary\_classes, unitary\_graded and unitary\_induction}{howeUnitaryGroups.read}
+\evidence{derived}
+\audit{These are two orbit classifications. No identification between analytic wavefront multiplicities and generic lengths is used.}
+\end{lemma}
+\begin{proofnote}{Tug-read}{complete}
+For the first assertion let $m$ be the largest length.
+If the space is nonzero, the Hermitian form $Q(T^{m-1}\cdot,\cdot)$
+is nonzero, hence takes a nonzero diagonal value. Choose a vector
+$u$ on which that value is $\epsilon=\pm1$ after rescaling.
+Its string spans a nondegenerate space since the Gram matrix
+has antidiagonal $\epsilon$ and is zero beyond it. On this string
+the Gram form is $Q_0(C\,\cdot,\cdot)$ for the antidiagonal form
+$Q_0$ and a real polynomial $C$ in $T$ with constant term one.
+Indeed the entry in positions $a,b$ is $Q(T^{a+b}u,u)$.
+The truncated binomial series for $C^{-1/2}$ gives a change of
+generator putting the form into $Q_0$. The orthogonal complement
+is stable. Continue by induction. At power $i$ the nondegenerate
+part on a string has the same antidiagonal sign and length
+$\max(m-i,0)$. This gives precisely the signature of the shortened
+row. The recursion in \ref{Tug-signs} recovers the multiplicities
+and therefore the isometry class. Negating $T$ changes the sign
+of the primitive form at length $m$ by $(-1)^{m-1}$.
+
+For an odd $X$, choose homogeneous complements representing
+\[
+       \ker X^j/(\ker X^{j-1}+X\ker X^{j+1}),\qquad j\ge1.
+\]
+The representatives generate $V/XV$ by its filtration by images
+of the kernels. They generate $V$ under $X$ by nilpotence. The
+dimension of the displayed quotient is the number of strings
+of length $j$ by ordinary Jordan form, so their strings form a
+basis. Read their signs from the generating vectors. At power $i$
+the surviving inputs are the first $\max(j-i,0)$ vectors of each
+string. This proves the rank formula. Transpose reverses the
+strings, explaining $\sigma$. Conversely the indicated direct
+sums realize every diagram on a space of the specified signature.
+\end{proofnote}
+
+\begin{proposition}[Full rank in the ordinary tensor space]\label{Tug-real}
+\uses{Tug-read,Tug-Hom}
+Fix self-adjoint nilpotents $T,L$ of shapes $\iota$ and
+$\iota'$ on $V,W$, where $\iota'$ deletes the first column
+and $M=\dim W$. There exists $z$ with $(A_zB_z,B_zA_z)=(T,L)$
+if and only if their diagrams are $F,\partial F$. In that case
+$F_z$ is injective.
+\record{Tug-real}{Direct factorization. Equivalent to the maximal incidence in unipotentrepn, unitary\_hom}{howeUnitaryGroups.real}
+\evidence{derived}
+\audit{The sign reversal of $-L$ matters for a formulation using the Hom moment maps. The assertion here concerns the two ordinary contractions.}
+\end{proposition}
+\begin{proofnote}{Tug-real}{complete}
+Rank $T=M$ forces $A_z$ injective and $B_z$ onto. For each $i$,
+\[
+       Q(T^{i+1}u,v)=R(B_zv,L^i B_zu).
+\]
+The two forms have the same inertia, because $B_z$ is antilinear
+onto and the arguments on the right are reversed. This gives
+the tail rule. Conversely take the conjugate of $V/\ker T$
+with antilinear quotient $B$. Set
+\[
+       R_0(Bv,Bu)=Q(Tu,v),\qquad A(Bu)=Tu .
+\]
+The form is well defined, nondegenerate and of signature $s_1(F)$.
+The identities $Q(Ay,x)=R_0(Bx,y)$ and $AB=T$ hold. The same
+inertia computation gives $BA$ the required label. By
+\ref{Tug-read} an isometry onto $W$ conjugates this very operator
+to $L$. Transport $A,B$ by that isometry. The isomorphism of
+\ref{Tug-Hom} recovers the tensor from $A$, and nondegeneracy
+recovers $B$. Thus intermediate representatives in successive
+incidences can be fixed in advance.
+\end{proofnote}
+
+\begin{proposition}[Full rank in the Fock point space]\label{Tug-compact}
+\uses{Tug-covers,Tug-read,Tcy-maps,Tcy-quotient}
+Write $J=GL(W_+)\times GL(W_-)$, and use the induced grading on
+$W^*$. A point of the dual of the creation space is a pair
+\[
+ B:V\to W^*\ \text{preserving grades},\qquad
+ A:W^*\to V\ \text{reversing grades}.
+\]
+In trace coordinates the two symbols, large and small, are
+\[
+       X=\nu(A,B)=AB,\qquad Y=\mu(A,B)=(BA)^t
+\]
+up to fixed nonzero factors on the two off-diagonal blocks.
+Let $U$ be the open set of odd endomorphisms with rank at least
+$M$. Over $U$ the large map takes values in the locus $R$ where
+$(\dim XV_+,\dim XV_-)=(a,b)$. It is a Zariski locally trivial
+principal $J$-bundle over $R$. The small map is smooth at every
+point over $U$.
+
+For $X$ of signed shape $F$ and columns $(c_0,c_1,\ldots)$,
+the possible small orbit has label $\sigma\partial F$, and
+occurs precisely if $s_1(F)=(a,b)$.
+\record{Tug-compact}{Contractions in Tcy-maps with both point and dual modules identified. Comparison with unipotentrepn, unitary\_compact and unitary\_graded}{howeUnitaryGroups.compact}
+\evidence{derived}
+\audit{The transpose is on the small member, because the intermediate space is $W^*$. Rescaling the two odd blocks independently preserves every graded rank and acts by an automorphism of the ambient affine space.}
+\end{proposition}
+\begin{proofnote}{Tug-compact}{complete}
+Dualize the four summands of the creation space in
+\ref{Tug-covers}. The equal-sign summands give $B$, the other
+two give $A$. For an odd block of $\mathfrak{gl}(V)$ the
+raising symbol contracts a vector and covector on the same
+$W$-block, hence pairs by trace with $AB$. On the other member
+the identical contraction leaves an operator on $W^*$, so the
+trace coordinate on $W$ is its transpose. These are the four
+products of \ref{Tcy-maps}. The conventions for the two trace
+pairings can be absorbed in the block coordinates. At power $i$
+a path of odd blocks alternates, so this change only scales each
+rank test by a nonzero constant.
+
+Over $U$, rank forces $A$ injective and $B$ surjective. Factoring
+a matrix in $R$ amounts to identifying its image with $W^*$
+with the grading reversed. Frame choices give the torsor and
+inverting a nonzero maximal minor on each block gives regular
+local sections, also when one block has rank zero. In these
+coordinates the differential of $BA$ in the $A$ variable is
+$B\,\delta A$, onto all odd matrices on $W^*$ by a graded
+right inverse to $B$. This proves smoothness by the Jacobian
+criterion. Finally $X^{j+1}=A(BA)^j B$ identifies the graded
+source ranks of $(BA)^j$ with those of $X^{j+1}$. Thus $BA$
+has label $\partial F$. Apply \ref{Tug-read} to its transpose.
+Conversely the factorization exists whenever $s_1(F)=(a,b)$,
+and changing frames realizes each representative of the small
+orbit.
+\end{proofnote}
+
+\begin{lemma}[The cycle of a smooth dual in the unitary case]\label{Tug-dual}
+\uses{Tug-data,Tug-read,H-contragredient,Tcy-coefficients,Tcy-compare}
+For a unitarizable irreducible representation of either group
+in \ref{Tug-data}, taking its contragredient carries a top graded
+label $F$ to $\sigma F$ with the same coefficient.
+\record{Tug-dual}{Conjugation of the compact-finite module and its good filtration. Explicit real structure on odd blocks}{howeUnitaryGroups.dual}
+\evidence{derived}
+\audit{Unitarizability is a hypothesis here. This proof does not identify an algebraic dual of the entire space with the smooth dual.}
+\end{lemma}
+\begin{proofnote}{Tug-dual}{complete}
+On each compact type the invariant positive Hermitian form
+identifies the conjugate with the restricted dual, since each
+isotypic component is finite dimensional. The identifications
+intertwine the differentiated real action by invariance, and
+assemble to an isomorphism of Harish-Chandra modules. Conjugate
+a good filtration. The real structure on the complex Lie algebra
+is $Z\mapsto -I_{p,q}\bar Z^t I_{p,q}$, where
+$I_{p,q}=\operatorname{diag}(1_p,-1_q)$. On odd blocks, including
+their trace duals, it is $\bar Z^t$. Conjugation preserves lengths
+of local modules and the graded ranks. Now use \ref{Tug-read}.
+\end{proofnote}
+
+\section{An equality on the top orbit}\label{sec:Tug-top}
+
+\begin{theorem}[Generic lengths under one unitary lift]\label{Tug-top}
+\uses{Tug-data,Tug-signs,Tug-compact,Tmod-coinvariants,Tcy-coefficients,Tcy-symbol,Tcy-Koszul,Tcy-quotient,Tdes-strict}
+Let $H$ be a finite-length Harish-Chandra module on the small
+group with the required central parity. Assume its associated
+variety has complex Jordan shapes bounded by $\iota'$ in dominance
+order. For a signed diagram $C$ of shape $\iota'$ let $m_C(H)$
+be the generic length at its graded orbit, zero if absent. Put
+$L=\check\Theta_{\rm alg}(H)$. Its shapes are bounded by $\iota$.
+For every signed diagram $F$ of shape $\iota$ on $V$,
+\[
+       m_F(L)=
+       \begin{cases}
+           m_{\sigma\partial F}(H),&s_1(F)=(a,b),\\
+           0,&\text{otherwise}.
+       \end{cases}
+\]
+This formula uses the actual tensor input $H$.
+\record{Tug-top}{Unitary application of the filtered complex of Tcy-Koszul and Tdes-strict. Smoothness and descent are proved here for the above ordinary tensor action}{howeUnitaryGroups.top}
+\evidence{derived}
+\audit{This is an algebraic calculation at maximal shapes. Neither flatness on the entire Fock space nor a stable range hypothesis is assumed.}
+\end{theorem}
+\begin{proofnote}{Tug-top}{complete}
+For any point of the successive moment image,
+\[
+          \operatorname{rank} X^{j+1}
+          \le \operatorname{rank} Y^j
+          \le\sum_{k\ge j+1} c_k,\qquad j\ge0 .
+\]
+The first inequality follows by factoring off $A,B$ in
+\ref{Tug-compact}. It gives nilpotence and the dominance bound
+by the rank description of Jordan order. All these inequalities
+are closed conditions. Apply the symbol surjection of
+\ref{Tcy-symbol}. For a point of shape $\iota$ equality holds
+throughout, forcing $\iota'$ downstairs and the stated incidence.
+The top graded orbits are open within the bounded support after
+removing the lower shapes. Indeed at fixed ordinary ranks,
+the ranks on the two input grades can only decrease under
+specialization and their sum stays fixed.
+
+Write $\mathcal X$ for the point space, $A_0=\mathbb C[\mathcal X]$,
+$P$ for the polynomial algebra of small odd matrices and
+$B_0=\operatorname{gr} H$. In the associated graded relative
+complex of \ref{Tcy-Koszul} the degree-one homology is
+\[
+  \bigl(\varsigma\otimes\operatorname{Tor}^{P}_1(A_0,B_0)
+             \bigr)_{\widetilde K_W}.
+\]
+Here the diagonal Koszul resolution computes Tor before compact
+averaging, and $\varsigma$ is the vacuum line, including both
+actions. The formula for this homology needs no flatness.
+Over the pullback of $U$ in \ref{Tug-compact} the Tor sheaf is
+zero by smoothness of $\mu$. Inverting any target minor of size
+$M$ commutes with averaging since the minor is small invariant.
+Thus the displayed degree-one homology vanishes over $U$.
+The large infinitesimal operators are filtered chain maps of
+shift two with the commuting target symbols. By
+\ref{Tdes-strict} the symbol surjection is an isomorphism over
+$U$. For $M=0$ use the unit minor.
+
+It remains to compute a length before the symbol surjection.
+On the principal bundle $\nu^{-1}U\to R$ the symbol sheaf is the
+descent of $\varsigma\otimes\mu^*B_0$. Indeed the kernel of the
+compact cover acts trivially on this product. Locally the bundle
+is $R_0\times J$ for open $R_0\subset R$. Equivariance identifies
+the sheaf with the pullback of its restriction to the identity
+section, and invariants recover that restriction. Over $U$ the
+rank bounds defining $R$ cut out a closed locus and the module
+is killed by its ideal since the map $\nu$ factors through $R$.
+
+Near a specified top orbit downstairs, remove the other components
+and the boundary. Filter the graded module by powers of the reduced
+orbit ideal there. The successive layers are equivariant vector
+bundles on the orbit, of total rank its generic length. Smooth
+pullback is exact and the inverse image of the reduced orbit
+is reduced. Over $U$ the rank formula and \ref{Tug-compact}
+identify this inverse image, when nonempty, with the bundle
+over a single large orbit. Indeed the tail $\partial F$ is
+forced and its signature together with $(p,q)$ determines $F_0$
+by \ref{Tug-signs}. The pulled-back layers therefore have the
+same total rank. Tensoring by a line and descending the layers
+along the trivializations are exact and preserve ranks. This
+calculates length even for a nonreduced initial support and
+proves the formula.
+\end{proofnote}
+
+\begin{lemma}[The precise central character of the lift]\label{Tug-parameter}
+\uses{Tug-covers,Tic-map,Tic-balance}
+Let $\rho_d=((d-1)/2,(d-3)/2,\ldots,(1-d)/2)$ with
+$\rho_0$ empty. For an irreducible source of quotient parameter
+$\lambda$ the algebraic full lift has exact infinitesimal
+character
+\[
+                 \lambda\sqcup\rho_{N-M}.
+\]
+Thus a simple tensor input of parameter
+$\lambda'=\bigsqcup_{j\ge1}\rho_{c_j}$ or its contragredient
+gives $\lambda_\iota=\bigsqcup_{j\ge0}\rho_{c_j}$, the character
+of the half neutral element for the prescribed dual orbit.
+\record{Tug-parameter}{Przebinda transfer on the ordinary tensor product. Compared with unipotentrepn, unitary\_tests}{howeUnitaryGroups.parameter}
+\evidence{derived}
+\audit{The sign of the source parameter is the one for the quotient label. It can be suppressed in the last assertion because every string is centrally symmetric.}
+\end{lemma}
+\begin{proofnote}{Tug-parameter}{complete}
+The complex block is $GL_M\times GL_N$ with the ordinary
+tensor convention of \ref{Tug-covers}. For $M>0$ use
+\ref{Tic-map}. Its entry at $j=M+k$ is
+$(M+N+1)/2-(M+k)=(N-M+1)/2-k$, giving $\rho_{N-M}$.
+This is equality of central operators in the oscillator.
+Pass to the tensor quotient by \ref{Tic-balance}. Its source
+parameter is the negative of the tensor-input parameter.
+Here $-\lambda'$ differs from $\lambda'$ only by permutation.
+If $M=0$, the large group acts trivially on the oscillator
+line and has character $\rho_N$. Finally a neutral block of
+size $d$ has half-weights $\rho_d$.
+\end{proofnote}
+
+\begin{theorem}[Independent packet inputs for type A]\label{Tug-packet}
+\uses{Tug-data,Tug-parameter,Tcy-annihilator,H-center}
+Let $I_{\lambda_\iota}$ denote the maximal ideal of
+$U(\mathfrak{gl}_N)$ with this character. For $G_\gamma(p,q)$
+the special packet consists of the irreducibles annihilated
+by $I_{\lambda_\iota}$, with the genuineness requirement of
+\ref{Tug-data}. We use the following independent results.
+\begin{enumerate}
+\item The ideal is unique and its variety is the closure of
+the complex orbit of shape $\iota$. A simple module with exact
+character $\lambda_\iota$ and annihilator variety contained
+in that closure is annihilated by this ideal.
+\item In good parity all members of the packet are unitarizable
+by their derived functor construction. Their number is the
+number of paintings of $\iota$ of signature $(p,q)$.
+\end{enumerate}
+\record{Tug-packet}{Counting v4, pp.4--6 and 51, Theorem 7.5 and (7.11). Construction, pp.4--5 and p.90 before Definition 12.2. Trapa, Special unipotent representations and the Howe correspondence, section 2}{howeUnitaryGroups.packet}
+\evidence{source}
+\audit{The independent cohomological unitarity theorem is an input. The argument below proves the recursion without using the theta construction claimed in Construction, Theorem 12.5.}
+\end{theorem}
+\begin{proofnote}{Tug-packet}{reference}
+Counting, section 2.1, uses Duflo's uniqueness. Its equality
+$\operatorname{Irr}_{I_\nu}(G)=\operatorname{Irr}_{\nu,\mathcal O_\nu}(G)$
+at the top of p.~5 gives the criterion. In section 7.3 the
+type A dual is explicitly transposition. These ideals agree
+with those of Construction since the determinant cover acts on
+the enveloping algebra through the connected adjoint action,
+so all two-sided ideals are stable. Both papers specify the
+same genuine subcategory on the cover. Apply the cohomological
+classification cited at the start of Counting, section 7.3,
+and its separate count (7.11) for both labels. Counting,
+Definitions 2.8 and 2.13 and formula (2.5) give exactly the
+painting and signature of \ref{Tug-data}. The size-zero case is
+direct from the two groups and genuineness.
+\end{proofnote}
+
+\begin{corollary}[Visibility of every constituent]\label{Tug-visible}
+\uses{Tug-packet,Tic-detect,Tcy-coefficients,Tcy-compare}
+For a finite-length Harish-Chandra module of exact character
+$\lambda_\iota$, correct central parity and support bounded by
+$\iota$, every simple constituent is in the packet and
+\[
+             \operatorname{length}(L)\le \sum_F m_F(L)
+\]
+where $F$ runs through the signed diagrams of shape $\iota$
+on the prescribed space.
+\record{Tug-visible}{Saturation and additivity using the maximal ideal test in Tug-packet}{howeUnitaryGroups.visible}
+\evidence{derived}
+\audit{Only the top shapes are counted. The character is essential to exclude constituents supported entirely on the boundary.}
+\end{corollary}
+\begin{proofnote}{Tug-visible}{complete}
+Both bounds pass to the simple constituents. For these unitary
+groups the invariant center is the entire center. The type A
+orbit in \ref{Tug-packet} therefore supplies the single-orbit
+hypothesis in \ref{Tic-detect}. Every simple constituent is
+annihilated by the required ideal and has at least one positive
+top coefficient. Add along a composition series using good
+induced filtrations and additivity of local length.
+\end{proofnote}
+
+\section{The two answers}\label{sec:Tug-result}
+
+\begin{proposition}[One step on a single top label]\label{Tug-step}
+\uses{Tug-signs,Tug-covers,Tug-top,Tug-parameter,Tug-visible,Tug-packet,Tcy-annihilator,Tmod-algebraic,Tpf-admissibility,Tpf-smooth,Tfun-smooth,Tfun-coincidence}
+Suppose the actual tensor input is a simple small packet member
+with just one top label $C$ of coefficient one. Then its
+separated full lift is nonzero exactly when there is a signed
+diagram $F$ of shape $\iota$ and signature $(p,q)$ with
+\[
+                      C=\sigma\partial F .
+\]
+If so, $F$ is unique. The full lift is a simple unitarizable
+large packet member with top cycle one copy of $F$. The
+algebraic full lift maps isomorphically onto its compact-finite
+vectors in this case.
+\record{Tug-step}{Combination of local equality, visibility and the occurrence comparison for real unitary pairs}{howeUnitaryGroups.step}
+\evidence{derived}
+\audit{Bao--Sun is used only to transfer nonzero occurrence. The algebraic simplicity argument is what upgrades a surjection to an isomorphism here.}
+\end{proposition}
+\begin{proofnote}{Tug-step}{complete}
+First suppose $M>0$. In the split case restore the central
+sign on the split double cover on each side. This leaves the
+coinvariant relations unchanged. By \ref{Tmod-algebraic} and
+\ref{Tpf-admissibility} the algebraic full lift has finite length.
+The small packet membership bounds the input shapes by
+$\iota'$ by \ref{Tug-packet} and \ref{Tcy-annihilator}.
+The output infinitesimal character is the required one by \ref{Tug-parameter},
+and its support and lengths are given by \ref{Tug-top}.
+The condition on $C$ already implies $s_1(F)=(a,b)$, since
+$\sigma$ preserves total signature. It fixes $\partial F$,
+and the formula of \ref{Tug-signs} then fixes $F_0$.
+Hence the sum of the top coefficients is zero or one.
+By \ref{Tug-visible} the former case forces zero. In the latter
+case the algebraic lift is nonzero by the positive coefficient,
+and has length one.
+
+A zero algebraic lift gives zero smooth lift by the quotient
+in \ref{Tpf-smooth}. A nonzero algebraic lift gives occurrence
+of the source quotient label. By \ref{Tfun-coincidence} this
+label occurs smoothly for the unitary pair. Thus the same
+quotient onto smooth compact-finite vectors is nonzero and is
+an isomorphism by simplicity. Use \ref{Tfun-smooth} to identify
+the smooth tensor quotient, and \ref{Tug-packet} for unitarity.
+If $M=0$, the oscillator is a line, trivial on the large group
+and with the required small parity. The tensor coinvariants
+are that line on the large group. Its graded orbit is zero
+with coefficient one, its parameter is $\rho_N$, and the
+assertions follow directly.
+\end{proofnote}
+
+\begin{theorem}[Unitary parametrization for the ordinary tensor action]\label{Tug-parametrization}
+\uses{Tug-recursions,Tug-signs,Tug-dual,Tug-packet,Tug-parameter,Tug-step,Tcy-annihilator}
+For fixed good-parity $\check{\mathcal O},\gamma,p,q$, the
+map $\tau\mapsto D_\tau$ of \ref{Tug-recursions} is a bijection
+from the indicated paintings to the special packet. Every value
+is unitarizable, with a single top graded orbit of multiplicity
+one. Its label is the row diagram $E$ of \ref{Tug-signs}.
+In particular taking the top label is inverse to this construction
+after identifying paintings with signed diagrams.
+\record{Tug-parametrization}{Version of Construction, Theorem 12.5, using the smooth dual in the positive-size coinvariant for the action on p.91 fixed in Tug-covers. Independent proof by generic lengths}{howeUnitaryGroups.parametrization}
+\evidence{derived}
+\audit{The count is imported independently. No construction by theta lifting is needed for the numerical assertion (7.11) of Counting.}
+\end{theorem}
+\begin{proofnote}{Tug-parametrization}{complete}
+Both seeds have the required sign and the empty top label of
+coefficient one. Induct on the number of columns. The preceding
+answer has label $\partial E$. Its smooth dual has label
+$\sigma\partial E$ by \ref{Tug-dual} and is still in the
+small packet. Indeed its parameter is unchanged by negation,
+its annihilator variety is unchanged by \ref{Tcy-annihilator},
+and its central parity is unchanged. Apply the criterion of
+\ref{Tug-packet}. Now \ref{Tug-step} applies with $F=E$.
+Distinct paintings have distinct top labels, giving injectivity.
+The cardinalities agree by \ref{Tug-packet}, including when
+there is no painting.
+\end{proofnote}
+
+\begin{theorem}[Exact domain of the printed recursion]\label{Tug-survival}
+\uses{Tug-signs,Tug-recursions,Tug-step,Tug-parametrization}
+Let $E$ be the diagram of $\tau$ in good parity. For the same
+ordinary action,
+\[
+  P_\tau\ne0
+  \quad\Longleftrightarrow\quad
+  \overline{s_{i+2}(E)}\le E_i+s_{i+2}(E)\quad(i\ge0)
+\]
+componentwise. In that case $P_\tau=D_{\tau_F}$ up to isomorphism,
+where $\tau_F$ is the painting given by the unique solution
+\[
+   s_i(F)=
+   \begin{cases}
+     s_i(E),& i\equiv0,1\pmod4,\\
+     \overline{s_i(E)},& i\equiv2,3\pmod4 .
+   \end{cases}
+\]
+The printed map gives a bijection at fixed data exactly when
+every painting passes the test. On a surviving painting its
+answer agrees with $D_\tau$ exactly when every swapped pair
+has equal coordinates.
+\record{Tug-survival}{Period-four calculation adapted from unipotentrepn, unitary\_paths and unitary\_construction. Both directions for representations follow here from Tug-step}{howeUnitaryGroups.survival}
+\evidence{derived}
+\audit{Failure for the formula with a fixed action does not affect the count or the independent unitarity result.}
+\end{theorem}
+\begin{proofnote}{Tug-survival}{complete}
+Induction with \ref{Tug-step} gives the following equivalence.
+A nonzero term exists exactly when a starting label $F$ passes
+through the prescribed signatures under successive applications
+of $\sigma\partial$. A zero intermediate answer forces zero
+above. Whenever the path exists, each term is simple with the
+specified unique top label of coefficient one. This supplies
+both directions without a converse to a support upper bound.
+
+On $s_j$ one application of $\sigma\partial$ raises the index by
+one and swaps just when $j$ is odd. Thus $s_0$ after $i$ steps
+is $s_i(F)$ acted on by $\lfloor i/2\rfloor$ swaps. This gives
+the displayed prescription. Call its right hand side $u_i$.
+The only possible row counts are
+\[
+       F_i=u_i-(c_{i+1},c_{i+1})-u_{i+2}.
+\]
+The sums are $c_i-c_{i+1}$ and backward substitution recovers
+$u_i$ whenever these pairs are nonnegative. The adjustments at
+$i$ and $i+2$ differ by a swap. Undo the one at $i$ in the
+nonnegativity test and use \ref{Tug-signs} to get the stated
+inequalities. By \ref{Tug-parametrization} the resulting top
+label identifies the representation. The prescription on
+signatures is invertible on its image, hence the printed map
+is injective on its domain. Counting or the same parametrization
+gives the last assertions.
+\end{proofnote}
+
+\begin{corollary}[A family of failures]\label{Tug-rectangles}
+\uses{Tug-signs,Tug-survival,Tug-parametrization}
+Take a rectangle of common row length $\ell\ge3$ with distinct
+sign multiplicities $u,v$. Choose the cover label to match the
+column parity. Then $P_\tau=0$ and $D_\tau\ne0$.
+\record{Tug-rectangles}{The penultimate signature test, compared with unipotentrepn, unitary\_paths}{howeUnitaryGroups.rectangles}
+\evidence{derived}
+\audit{The rectangle is the painted shape. Both signatures of its even length rows may occur on a balanced unitary group.}
+\end{corollary}
+\begin{proofnote}{Tug-rectangles}{complete}
+At $i=\ell-3$, $E_i=0$ and $s_{i+2}(E)=(u,v)$. The required
+inequality would give $(v,u)\le(u,v)$, impossible. The corrected
+nonvanishing follows from \ref{Tug-parametrization}.
+\end{proofnote}
+
+\section{The three boxes without a cycle calculation}\label{sec:Tug-example}
+
+\begin{example}[A zero quotient and a nonzero quotient for $U(2,1)$]\label{Tug-three}
+\uses{Tug-recursions,Tug-signs,Tug-covers,T-oscillator,Tmod-vacuum,Tmod-test,Tpf-topology,Tfun-smooth,H-contragredient}
+For dual rows $(1,1,1)$ the unique painting of signature $(2,1)$
+has descent
+\[
+    \bullet\bullet r\ \longmapsto\ sr\ \longmapsto\
+    r\ \longmapsto\ \varnothing .
+\]
+The corresponding groups in descending order are
+\[
+       U(2,1),\quad\widetilde U(1,1),\quad
+       U(1,0),\quad\widetilde U(0,0).
+\]
+The two constructions agree through the middle group. Their
+last steps satisfy $P_{\bullet\bullet r}=0$ and
+$D_{\bullet\bullet r}\ne0$.
+\record{Tug-three}{Direct oscillator calculation extending unipotentrepn, unitary\_fock. Uses only the action and ordinary separated quotients}{howeUnitaryGroups.three}
+\evidence{derived}
+\audit{This checks vanishing directly before any use of a packet count, a moment-map converse or a small-lift formula.}
+\end{example}
+\begin{proofnote}{Tug-three}{complete}
+The table of \ref{Tug-signs} and parity give the asserted indices.
+At the first lift the two kernel signs cancel and the circle
+representation is trivial. Denote by $Y$ the next oscillator,
+on the product of the plane of signature $(1,1)$ with a positive
+line. Write $r:Y\to B$ for its trivial-circle quotient. This
+quotient is nonzero. The two creation weights on the circle are
+$+1,-1$ so the vacuum is fixed, and averaging realizes the
+quotient. Let $X$ be the final oscillator and $H=\widetilde U(1,1)$.
+
+The printed quotient map $q:X\widehat\otimes B\to P$
+gives a continuous $H$-invariant bilinear map
+$(x,y)\mapsto q(x\otimes r(y))$. We show every such map
+on $X\times Y$ vanishes. On restriction to $H$, the two spaces
+together have three positive copies and one negative copy of
+the Hermitian plane. Interchanging the two standard factors in
+$Y$ preserves the form and the ordinary action. Write $x_i,y_i$
+for the two polynomial variables on positive copy $i$, and
+$u,v$ for those on the negative copy. For $E_z=z\partial_z$
+two Cartan operators and the root of weight $(-1,1)$ in the
+original torus coordinates act on the joined polynomial space by
+\[
+ \sum_{i=1}^3 E_{x_i}-E_u+1,\qquad
+ \sum_{i=1}^3 E_{y_i}-E_v+1,\qquad
+ \alpha\sum_{i=1}^3\partial_{x_i}\partial_{y_i}+\beta uv,
+ \qquad\beta\ne0.
+\]
+Indeed \ref{Tug-covers} gives weights $(1,0),(0,-1)$ on a
+positive copy and their negatives on a negative copy. Negate
+the second Cartan generator and use the half traces from
+\ref{Tmod-vacuum}. On a positive copy the root sends the first
+standard basis vector to the second, which exchanges creation
+with annihilation. Its quadratic of that weight is a multiple
+of $\partial_x\partial_y$. On a negative copy the same root
+is represented by a multiple of $uv$. This multiple cannot
+vanish, since the commutator with the Heisenberg operators must
+give the nonzero action of the root. Operators on orthogonal
+summands add, with identical coordinates on the positive copies.
+
+By differentiating invariance, the linear map on the algebraic
+tensor of polynomial spaces kills the images of all three
+operators. On a monomial missing $u$ or $v$ one of the first
+two eigenvalues is positive. For a remaining monomial $uvM_0$
+apply the last relation to $M_0$. This expresses its value in
+terms of monomials of smaller $u$-degree and finishes by induction.
+Ambient compact-finite polynomials are dense in the smooth
+spaces by compact convolution. Thus the original map is zero
+by continuity. Surjectivity of $r$ and density of pure tensors
+give $P=0$.
+
+For the corrected step we give an independent nonzero test.
+As an $H$-space,
+\[
+             X\simeq Y\widehat\otimes Y
+                            \widehat\otimes\overline Y .
+\]
+Indeed orthogonal sum splits the Schrödinger variables, with
+the last sign reversed, hence the last oscillator conjugated.
+The tensor identity on Schwartz spaces follows in Hermite
+coordinates by the rapidly decreasing coefficients on the
+product of the three index sets. Rectangular partial sums
+converge in every projective seminorm by using sufficiently
+many extra powers of decay. The reverse map is continuous by
+the product estimates. The differentiated actions add as above,
+and $H$ is connected by the determinant monodromy, so the
+identification intertwines the group. Pairing the last two
+factors by the invariant Hilbert form gives a continuous
+$H$-map $C:X\to Y$, onto by using a fixed unit vacuum pair.
+Then $(x,d)\mapsto d(r(Cx))$ on $X\times B^\vee$ is invariant
+and nonzero by the separating smooth dual. The pairing is
+continuous in the smooth globalizations. By \ref{Tmod-test}
+it survives in the separated quotient.
+\end{proofnote}
+
+\begin{corollary}[The intermediate representation is not self-dual]\label{Tug-middle}
+\uses{Tug-three,Tug-parametrization,Tug-dual,Tug-signs}
+In the preceding example $B^\vee$ and $B$ are distinct genuine
+representations, corresponding to $\bullet\bullet$ and $sr$
+respectively. The nonzero answer for $U(2,1)$ is its unique
+special packet member for this parameter.
+\record{Tug-middle}{Independent identification by top labels}{howeUnitaryGroups.middle}
+\evidence{derived}
+\audit{Self-duality at the seed supplies no reason to suppress contragredience at the next intermediate label.}
+\end{corollary}
+\begin{proofnote}{Tug-middle}{complete}
+The table gives opposite signs to the two
+paintings of the length-two row. Duality interchanges these
+labels by \ref{Tug-dual}. Apply \ref{Tug-parametrization} in
+sizes two and three. Distinctness also follows directly from
+the incompatible outcomes in \ref{Tug-three}.
+\end{proofnote}
+
+\section{Adding pairs of bad-parity rows}\label{sec:Tug-mixed}
+
+\begin{theorem}[The independent parabolic reduction]\label{Tug-reduction}
+\uses{Tug-data,Tug-packet,L-induce}
+Allow arbitrary dual rows. If any bad-parity height has odd
+multiplicity the packet is empty. Otherwise write the list as
+the sorted union
+\[
+                 g\sqcup b\sqcup b,\qquad d=\sum_j b_j
+\]
+where $g$ lists the good heights and $b$ contains one copy from
+each bad pair. If $\min(p,q)<d$ the packet is empty. In the
+remaining case take the parabolic stabilizing an isotropic
+$d$-plane. Its Levi has factors $GL_d(\mathbb C)$ and
+$G_\gamma(p-d,q-d)$. Put
+\[
+       Z_b=\operatorname{Ind}^{GL_d(\mathbb C)}_{P_b}1 ,
+\]
+where $P_b$ has block sizes $b_j$. All inductions are normalized
+smooth inductions. The map $\pi_g\mapsto Z_b\rtimes\pi_g$ is
+a bijection of the residual special packet with the full one,
+and the entire induced representations are irreducible.
+\record{Tug-reduction}{Counting v4, Theorems 2.15 and 2.16, section 2.9, Lemma 7.6 and Theorem 7.7, formulas (7.15)--(7.16), pp.51--52. Construction, (2.7)--(2.9) and Theorem 2.3, pp.8--9}{howeUnitaryGroups.reduction}
+\evidence{source}
+\audit{Irreducibility and the packet bijection under this particular parabolic induction are independent representation-theoretic inputs. They do not follow from unitarity of normalized induction.}
+\end{theorem}
+\begin{proofnote}{Tug-reduction}{reference}
+Counting, Lemma 7.6, obtains pairing of the bad rows from the
+symmetric-group branching in (7.14). Its Theorem 2.15 enforces
+the signature condition. The passage before Theorem 7.7 invokes
+Matumoto's irreducibility theorem for these data. Theorem 7.7
+identifies the packet by normalized induction using its count
+and wavefront separation. The complex factor is specified in
+Counting, section 2.9, p.~16. In a Witt decomposition the
+ordinary Levi acts by $h,k,(h^*)^{-1}$ on the three summands.
+On the determinant cover the identification with the product
+uses
+\[
+      (h,(k,z))\longmapsto
+       \left(\operatorname{diag}(h,k,(h^*)^{-1}),
+                    \frac{\det h}{|\det h|}z\right).
+\]
+Squaring the last coordinate gives the determinant. This fixes
+the splitting on the complex factor and the residual genuineness,
+including residual size zero.
+\end{proofnote}
+
+\begin{lemma}[Recovering the middle orbit from a maximal flag]\label{Tug-flag}
+\uses{Tug-read,Tug-signs,Tug-reduction}
+Suppose $T$ is a self-adjoint nilpotent preserving an isotropic
+subspace $P$. Assume the column heights on $P$, on $P^\perp/P$,
+and on the full space are respectively $b,g$ and the sorted
+union $g\sqcup b\sqcup b$. Let $E,F$ be the signed diagrams
+of the middle quotient and full space. Then $F$ and the two
+height lists recover $E$ independently of the flag.
+\record{Tug-flag}{Geometric calculation behind the separation in Counting (7.16). Adapted from unipotentrepn, unitary\_induction with a direct recovery formula}{howeUnitaryGroups.flag}
+\evidence{derived}
+\audit{This proves uniqueness of the residual real orbit for such flags. An identification of the actual induced wavefront sets requires the separate induction theorem.}
+\end{lemma}
+\begin{proofnote}{Tug-flag}{complete}
+Write $r_i(b)$ for the sum after dropping the first $i$ heights.
+For either sign,
+\[
+             s_{2i+j}^{\pm}(F)\le s_j^\pm(E)+r_i(b).
+\]
+Indeed intersect a maximal definite subspace for
+$Q(T^{2i+j}\cdot,\cdot)$ with $(T^i P)^\perp$. This loses at
+most $\dim T^i P=r_i(b)$ dimensions. On the intersection $T^i$
+takes values in $P^\perp$. Projection after $T^i$ pulls the
+middle power form of degree $j$ back to the given form, so is
+injective on this definite subspace. This proves the inequalities.
+
+For $j>0$ take $i$ to be the number of entries of $b$ strictly
+larger than the $j$-th height of $g$, padding by zero. For $j=0$
+take $i=0$. The largest $2i+j$ heights of the union then consist
+of the first $j$ from $g$ and twice the first $i$ from $b$, up
+to ties. Hence both sides have the same sum over the two signs.
+Both inequalities are equalities and
+\[
+                s_j(E)=s_{2i+j}(F)-(r_i(b),r_i(b)).
+\]
+All these signatures recover $E$ by \ref{Tug-signs}.
+\end{proofnote}
+
+\begin{corollary}[Construction and nonemptiness in mixed parity]\label{Tug-mixed}
+\uses{Tug-reduction,Tug-parametrization,Tug-signs,L-unitary}
+In the paired case number the good heights from one as
+$g_1\ge g_2\ge\cdots$. The packet is nonempty exactly when
+\[
+             d+g_2+g_4+\cdots\ \le\ \min(p,q).
+\]
+The determinant cover in odd dimension has empty genuine
+packet. In every nonempty case the representations
+$Z_b\rtimes D_\tau$ as $\tau$ runs through the residual
+paintings give a parametrization by unitarizable irreducibles.
+\record{Tug-mixed}{Combination of Tug-reduction with the ordinary tensor convention of Tug-parametrization. Compared with unipotentrepn, good\_unitary}{howeUnitaryGroups.mixed}
+\evidence{derived}
+\audit{The residual signature is $(p-d,q-d)$. In mixed parity the wavefront set can have more than one maximal orbit, as noted in Counting, Remark 7.8.}
+\end{corollary}
+\begin{proofnote}{Tug-mixed}{complete}
+Each pair of boxes in a signed row consumes one of each sign.
+The number of such pairs in all rows is the sum of the even
+numbered column heights. The remaining boxes, one per odd row,
+can be assigned either sign independently, with the order of
+ties fixed by \ref{Tug-signs}. This proves the criterion for
+residual paintings. In odd dimension on the cover all good
+heights are even and paired bad heights have even total, which
+is impossible. For every allowed signature compose
+\ref{Tug-parametrization} with \ref{Tug-reduction}. Apply
+\ref{L-unitary} first to the trivial complex inducing data and
+then to the two unitarizable factors. The compact picture applies
+here since unitary changes of basis are transitive on complex
+flags, and the two compact groups on $V_+,V_-$ are transitive
+on isotropic $d$-planes, viewed as graphs of isometries between
+$d$-planes. Taking the full compact preimage preserves this
+transitivity.
+\end{proofnote}

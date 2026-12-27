@@ -1,0 +1,449 @@
+\chapter{Unitarity and irreducibility in the geometric stable range}
+
+This chapter proves the full-lift assertion by testing the integrated
+pairing on harmonic representatives. The calculation uses the actual
+Fock inner product and a bounded real coordinate on the symmetric
+space. The absolute convergence test also determines which
+symplectic lines have to be treated by the Siegel calculation.
+
+\section{Absolute convergence and positivity}\label{sec:Tun-decay}
+
+\begin{lemma}[Cartan exponents for the one-group integral]\label{Tun-decay}
+\uses{Tmod-table,Tmod-parity,Tcy-range}
+Use source $G=G(U)$ and partner $G'=G(V)$ from \ref{Tmod-real},
+$d=\dim_{\mathbb R}D$, $u=\dim_D U$ and $v=\dim_D V$.
+In real Cartan coordinates the positive logarithms of singular
+values on $U$ are $t_1\ge\cdots\ge t_r\ge0$, repeated $d$
+times, with their negatives and the remaining zeros understood.
+The following table gives $r$, the exponents $h_i$ of the Haar
+density bound $C\exp(\sum_i h_i t_i)$, and $a=dv/2$.
+\[
+\begin{array}{c|c|c|c}
+ G,\ G'& r & h_i\ (i\ge1)&a\\ \hline
+ O(p,q),Sp(2n,\mathbb R)&\min(p,q)&p+q-2i&n\\
+ Sp(2n,\mathbb R),O(p,q)&n&2(n-i+1)&(p+q)/2\\
+ U(a_1,a_2),U(p,q)&\min(a_1,a_2)&2(u+1-2i)&p+q\\
+ Sp(p,q),O^*(2n)&\min(p,q)&4u+6-8i&2n\\
+ O^*(2n),Sp(p,q)&\lfloor n/2\rfloor&4n+2-8i&2(p+q)\\
+ O(m,\mathbb C),Sp(2n,\mathbb C)&\lfloor m/2\rfloor&2(m-2i)&2n\\
+ Sp(2n,\mathbb C),O(m,\mathbb C)&n&4(n-i+1)&m
+\end{array}
+\]
+For polynomial oscillator vectors $f_1,f_2$ the absolute value
+of the matrix coefficient is bounded by
+$C(f_1,f_2)\prod_i(\cosh t_i)^{-a}$.
+In \ref{Tcy-range} either $r=0$, $a>h_1$, or the pair is
+\[
+ (Sp(2n,\mathbb R),O(2n,2n))\quad\text{or}\quad
+ (Sp(2n,\mathbb C),O(4n,\mathbb C)).
+\]
+In these two cases $a=h_1$ and $a>h_i$ for $i>1$.
+\record{Tun-decay}{Cartan integration and Gaussian calculation. Comparison with Loke--Ma, pp.185--189, and the two-group estimates of BMSZ, section 6}{howeUnitary.exponents}
+\evidence{derived}
+\audit{The multiplicity of an expansion on the underlying real vector space is used for complex and quaternionic groups. In even orthogonal type the last signed Cartan coordinate can be replaced by its absolute value in the bound.}
+\end{lemma}
+\begin{proofnote}{Tun-decay}{complete}
+A split Cartan scales mutually dual isotropic vectors by $e^{t_i}$
+and $e^{-t_i}$. The product of the positive restricted root
+hyperbolic sines with multiplicities is bounded by the exponential
+of their sum. To compute the sum let $m_o,m_s,m_l$ be the
+multiplicities at $e_i\pm e_j,e_i,2e_i$ respectively, using zero
+for an absent root. Its $i$-th coefficient is
+$2(r-i)m_o+m_s+2m_l$. In the real orthogonal case each off-pair
+entry is one free scalar, coupling to the middle space gives
+$p+q-2r$ scalars, and the skew diagonal vanishes. In the real
+symplectic case the middle is absent and a symmetric diagonal
+contributes one scalar. Complexifying these Lie algebras as real
+groups doubles the counts, with middle dimension $m-2r$ for the
+complex orthogonal form. In a Hermitian hyperbolic basis the
+off-pair parameter ranges through $D$, the middle entries through
+$D^{u-2r}$, and the diagonal through the skew elements of $D$,
+of dimension one or three. In the quaternionic skew-Hermitian
+case this last parameter is real. These counts give the table.
+Compact factors, finite components and finite covers change only
+the normalization of the integral.
+
+With compatible positive forms the expansion on $W$ repeats
+each $t_i$ exactly $dv$ times. Use the symplectic singular value
+decomposition for the operator on $W$. The compact factors keep
+the vectors in bounded subsets of finite-dimensional ambient
+compact modules. Each real Schrödinger coordinate with expansion
+$e^t$ contributes the integral of the product of a Gaussian and
+a unitarily dilated Gaussian. For normalized Gaussians this is
+$(\cosh t)^{-1/2}$. Absolute values of fixed polynomial factors
+are absorbed by weakening both Gaussian exponents by a common
+factor, which changes the bound by a constant. Multiplication
+gives the assertion. Substitute the seven stable inequalities
+and compare with the first entry of the decreasing list $h_i$.
+\end{proofnote}
+
+\begin{lemma}[The nontrivial labels on the two walls]\label{Tun-finitep}
+\uses{Tun-decay,Tmod-parity,Tcy-plane}
+On either wall in \ref{Tun-decay}, a genuine irreducible
+unitarizable source label other than the line trivial on the
+identity component has all compact-finite coefficients in
+$L^p$ of the source for some finite $p>1$. Thus for all the
+stable pairs, with only these two lines excluded, the product
+of a polynomial oscillator coefficient and a compact-finite
+coefficient of the unitary label is integrable absolutely.
+\record{Tun-finitep}{Cowling, Decay estimates for matrix coefficients, arXiv:2203.13989v2, Theorems B and 2.5, section 4, Isolation of the trivial representation, p.21}{howeUnitary.finiteP}
+\evidence{source}
+\audit{The decay rate may depend on the representation, including in real rank one. The claim uses simplicity of the connected noncompact symplectic group modulo its finite centre.}
+\end{lemma}
+\begin{proofnote}{Tun-finitep}{reference}
+In the real case the source cover splits by \ref{Tmod-parity}.
+The complex symplectic group is simply connected, by retraction
+to the compact symplectic group. The latter is simply connected
+by the sphere fibrations with stabilizer of one unit vector the
+next smaller compact symplectic group, starting at $SU(2)$.
+After the sign is removed, apply the cited decay theorem to the
+nontrivial irreducible unitary representation of the connected
+simple group with finite centre. An irreducible unitary
+representation of this group weakly contains the trivial
+representation only if it is trivial, by the liminal property.
+The spherical majorant with parameter in the interior of the
+Weyl polytope of $\rho$ is bounded on the closed chamber by
+a polynomial times $\exp(-c\sum t_i)$ for some $c>0$.
+Indeed the support function of the polytope on the chamber is
+$\rho$, and an interior point gives a uniform strict gap on
+the unit section. Raising the bound to a sufficiently large
+power dominates the Haar exponents. The oscillator bound on
+the wall belongs to every $L^{1+\delta}$ for $\delta>0$.
+Use Hölder with $p$ and $p/(p-1)$. Off the walls the oscillator
+bound is integrable itself and the unitary coefficients are
+bounded.
+\end{proofnote}
+
+\begin{proposition}[The integrated form is positive on the algebraic quotient]\label{Tun-positive}
+\uses{Tun-decay,Tun-finitep,Tco-persistence,Tmod-coinvariants}
+Let $V_0$ be an irreducible genuine unitarizable quotient label
+in the stable range with the two wall lines of \ref{Tun-finitep}
+excluded. Let $M=V_0^\vee$ with a unitary realization. Put
+$\tau=\omega\otimes M$ on the source, with the evident meaning
+on Hilbert completions. The form, linear in the first variable,
+\[
+    B(x,y)=\int_G\langle\tau(g)x,y\rangle\,dg,\qquad
+                     x,y\in\mathcal P\otimes M ,
+\]
+descends to a positive semidefinite invariant Hermitian form on
+$\check\Theta_{\rm alg}(M)$.
+\record{Tun-positive}{Li's integrated pairing as in Loke--Ma, section 2.2. Direct positivity by disintegration in the stable mixed model}{howeUnitary.positive}
+\evidence{derived}
+\audit{Every integral used to identify the norm is absolute before disintegration. Positive definiteness on the quotient requires the additional argument below.}
+\end{proposition}
+\begin{proofnote}{Tun-positive}{complete}
+The two genuine factors cancel on the kernel. Hermitian symmetry
+uses inversion and unimodularity. Translation kills the compact
+differences. For a real Lie algebra direction $X$ the function
+$\langle\tau(g)x,y\rangle$ and its right derivative are in $L^1$
+by \ref{Tun-finitep}, since $d\tau(X)x$ is still a finite sum
+of the allowed vectors. Integrate the derivative over a translated
+interval along $\exp(tX)$ and apply Fubini. Haar invariance makes
+the integrated difference zero and the integral of the derivative
+constant along the interval, hence zero. This proves descent in
+both variables. The partner compact operators preserve the form
+and the partner real Lie algebra operators are skew by commutation
+and unitarity.
+
+Write $V$ as $s$ hyperbolic planes and an anisotropic space of
+dimension $v_0$, so $s\ge u$ and $v=2s+v_0$. In the mixed
+realization of \ref{Tco-persistence} use $X=U^s$ and
+\[
+        (\tau(g)f)(z)=\sigma(g) f(g^{-1}z),
+\]
+where $\sigma$ combines the anisotropic oscillator, the phase
+of the hyperbolic action and the unitary label. Choose elementary
+Gaussian coordinates adapted to the splitting. Polynomial vectors
+are finite sums of polynomial Gaussians on $X$ times polynomial
+oscillator vectors for the remaining factor and vectors of $M$.
+Indeed the orthogonal sum of compatible complex structures gives
+the tensor Fock model, and the hyperbolic summand has the usual
+Hermite basis on $X$.
+
+The integral of the absolute value of the inner product of the
+two integrands over $z$ is bounded termwise by the absolute
+coefficient of $M$ times
+\[
+ C\prod_i(\cosh t_i)^{-ds}(\cosh t_i)^{-dv_0/2}.
+\]
+For the first factor integrate the absolute Gaussian bound on
+$X$, using both expanding and contracting coordinates. For the
+second use the last argument of \ref{Tun-decay} on the remaining
+oscillator. The constants are uniform over the compact Cartan
+factors for the Gaussian terms. This double integral converges
+by the same proof as \ref{Tun-finitep}.
+
+Almost every tuple in $X$ spans $U$. On this open set $G$ acts
+freely and properly. On a chart of a spanning subtuple, $g$ is
+recovered continuously from $z$ and $gz$ by inverting a basis
+matrix. Limits with both tuples spanning stay in the closed
+isometry group. This proves properness by the sequential criterion.
+The invariant Lebesgue density disintegrates in local bundle
+coordinates as Haar measure times a quotient density, with
+agreement on overlaps by unimodularity. Along an orbit the
+Schwartz restriction $h\mapsto f(hz)$ is integrable in Hilbert
+norm, because a spanning subtuple bounds $\|h\|$ by a constant
+times $\|hz\|$ and matrix balls have polynomial volume as in
+\ref{Tco-persistence}. Set $z'=hz$ and $g^{-1}h=k$ in the
+absolutely convergent double integral. The result is
+\[
+ B(f,f)=\int_{G\backslash X_{\rm span}}
+      \left\|\int_G\sigma(h^{-1}) f(hz)\,dh\right\|^2 d\dot z .
+\]
+Changing the representative changes the vector by a unitary
+operator. This proves positivity.
+\end{proofnote}
+
+\section{Testing the radical in the Fock space}\label{sec:Tun-chart}
+
+\begin{lemma}[A bounded real chart and the Fock exponential]\label{Tun-chart}
+\uses{Tmod-real,Tpf-fock,Tpf-projection,Tcy-harmonic}
+Let $\mathfrak p_{\mathbb R}$ be the noncompact part of the
+source Lie algebra before complexification, realized as
+self-adjoint operators on the defining space with its majorant.
+For $H\in\mathfrak p_{\mathbb R}$ put
+$Z=\tanh H$, $C=(\cosh H)^{-1}$ using matrix functions.
+Then $H\mapsto Z$ identifies $G/K$ in polar coordinates with
+the operator-norm open unit ball in $\mathfrak p_{\mathbb R}$.
+For a harmonic polynomial $h$ of degree $b$ in \ref{Tcy-harmonic},
+suppressing the vacuum line in the notation,
+\[
+    \omega(\exp H)h=c(H)\exp(\mu^* Z)\,D_H h .
+\]
+Here $c(H)>0$ for the lift by the exponential,
+$c(0)=1$, and $D_H$ is an invertible degree-preserving operator
+on the harmonic space, with $D_0=1$. In this identity use the
+normalization $\mu^* Z=(d\omega(Z))^+$.
+\record{Tun-chart}{Fock calculation of the polynomial testing coordinates of Loke--Ma, section 2.2. Compare Howe 1989, sections 1 and 3}{howeUnitary.chart}
+\evidence{derived}
+\audit{The chart is real, inside the complex vector space $\mathfrak p$. The middle change of frame is retained in the coefficient function. It need not preserve its metric.}
+\end{lemma}
+\begin{proofnote}{Tun-chart}{complete}
+The source acts on one tensor factor. An odd real polynomial
+in $H$ is self-adjoint for the majorant and skew-adjoint for the
+defining form, since the defining adjoint takes $H$ to $-H$.
+Real functional calculus on the finite spectrum gives the same
+assertion for $\tanh H$ and for the inverse $\operatorname{arctanh}$
+on the stated ball. In the ambient symplectic representation
+these functions still act on one factor, and are off diagonal
+for the two complex polarizations. This proves the chart assertion
+using the Cartan polar decomposition.
+
+In Fock coordinates with creation $z_j$ and annihilation
+$\partial_j$, a unitary basis change diagonalizes the symmetric
+off-diagonal block of $H$ by unitary congruence. The infinitesimal
+operator becomes
+$\sum_j s_j(z_j^2-\partial_j^2)/2$ with $s_j\ge0$.
+The corresponding real symplectic matrix has paired eigenvalues
+$\pm s_j$. For one coordinate the exponential at time $t$ on
+a polynomial $f$ is
+\[
+  (\cosh ts)^{-1/2}\exp\!\bigl(\tfrac12\tanh(ts)z^2\bigr)
+  \left[\exp\!\bigl(-\tfrac12\tanh(ts)\partial^2\bigr) f\right]
+                             (z/\cosh ts).
+\]
+Differentiate using $(\tanh ts)'=s(1-\tanh^2 ts)$.
+The derivative of the scalar contributes $-s\tanh(ts)/2$,
+the derivative of the argument contributes
+$-s\tanh(ts)z\partial$ on the rescaled polynomial, and the
+two remaining derivatives supply the quadratic and second
+derivative terms. Together these are
+$s(z^2-\partial^2)/2$ applied to the whole expression. The
+initial value is $f$. On compact time intervals the exponential
+has quadratic coefficient of absolute value strictly below
+$1/2$, so the identity and its derivatives hold in Fock norm.
+Uniqueness for the unitary evolution proves the formula.
+
+Take the product of the coordinate formulas at time one. The
+rightmost differential exponential is the exponential of minus
+the adjoint of multiplication by $\mu^*Z$. It acts by identity
+on the harmonic space. The middle substitution $D_H$ is induced
+by $C$ on the coordinates. It is self-adjoint in the Fock
+metric degree by degree, since it is diagonal with positive real
+entries in the selected coordinates. It preserves the ideal
+generated by the creation quadratics of $\mathfrak p$. Indeed
+substitution takes the quadratic of $X$ to that of $CXC$ in
+the real tensor representation, because $C$ is self-adjoint
+for the majorant, complex linear on the ambient polarization
+and acts on the source factor. The defining adjoint also fixes
+$C$, so $CXC$ is again noncompact for $X\in\mathfrak p_{\mathbb R}$.
+The same argument works for $C^{-1}$. Taking orthogonal
+complements proves the harmonic assertion. The scalar is the
+product of the positive square-root factors.
+\end{proofnote}
+
+\begin{lemma}[Harmonic representatives and polynomial tests]\label{Tun-tests}
+\uses{Tun-chart,Tun-positive,Tcy-Koszul,Tcy-harmonic,Tcy-symbol}
+Natural projection is an isomorphism of partner compact modules
+\[
+    (\varsigma\otimes\mathcal H\otimes M)^{\widetilde K}
+               \longrightarrow \check\Theta_{\rm alg}(M).
+\]
+For any nonzero vector $d$ in the left side there exist a
+continuous scalar function $F$ on $G/K$ with $F(1K)\ne0$ and,
+for every polynomial $p$ on $\mathfrak p$, a polynomial test
+vector $u_p\in\mathcal P\otimes M$ with
+\[
+   \langle\tau(g)d,u_p\rangle=p(Z(gK))F(gK).
+\]
+The Haar integral of the displayed function is absolutely
+convergent with the hypotheses of \ref{Tun-positive}.
+\record{Tun-tests}{Filtered proof and finite-degree tests for the nonvanishing in Loke--Ma, Lemma 2.2 and (14), pp.187--189}{howeUnitary.tests}
+\evidence{derived}
+\audit{The function $F$ uses unmodified Hilbert matrix coefficients. No extension by zero as a continuous function on the compactified domain is required.}
+\end{lemma}
+\begin{proofnote}{Tun-tests}{complete}
+Filter the left side by harmonic degree plus twice filtration
+degree in $M$. On associated graded the map of \ref{Tcy-Koszul}
+identifies the resulting projection, up to the factor $(-1)^a$
+on degree $a$ of $\operatorname{gr}M$, with
+\[
+ \mathcal H\otimes\operatorname{gr}M
+   \longrightarrow
+ (P\otimes\mathcal H)\otimes_P\operatorname{gr}M
+\]
+with the indicated twists and invariants. This is an isomorphism
+by \ref{Tcy-harmonic}. Induction on filtration degree implies
+the same before grading.
+
+Choose $b$ with harmonic component $d_b\ne0$ and a functional
+$\ell$ on this component's space with $\ell(d_b)\ne0$, using
+a finite sum of compact types in $M$ and zero on its orthogonal
+complement. Since $d$ is fixed by the diagonal compact, use
+$g=\exp H$ for its coset and put
+\[
+ F(gK)=c(H)\ell\bigl((D_H\otimes M(\exp H))d_b\bigr).
+\]
+Here $M(\exp H)$ denotes the Hilbert action along the chosen
+lift. This expression is continuous, and is nonzero at the
+origin. In the free decomposition $R=P\otimes\mathcal H$ take
+the component with harmonic degree $b$ and $P$-degree $j$
+(counting each generator once). Applied to $\tau(\exp H)d$,
+the Fock formula gives there the factor $Z^j/j!$ in
+$\operatorname{Sym}^j\mathfrak p$ times the vector defining
+$F$. Only ambient degree $2j+b$ is used, so this coefficient
+selection is a finite-dimensional operation in the Fock factor.
+Homogeneous polynomials of degree $j$ on $\mathfrak p$ are all
+linear evaluations on $Z^j/j!$. Compose such an evaluation
+with $\ell$ and represent it by a test vector in the original
+inner product. Adding the finitely many degrees gives $u_p$.
+Finally use \ref{Tun-finitep}.
+\end{proofnote}
+
+\begin{theorem}[Full unitary lift with the two symplectic exceptions]\label{Tun-unitary}
+\uses{Tun-positive,Tun-tests,Tun-chart,Tcy-stable,Tpf-algebraic,Tfun-four,Tco-persistence,Tsi-wall,Tcy-counterexample,Tfun-dense,Tsi-orthogonalSeries}
+For an irreducible genuine unitarizable source in the geometric
+stable range the algebraic full lift is irreducible and
+unitarizable, and the smooth full lift has precisely that
+Harish-Chandra module, except at the following pairs with
+the genuine line trivial on the connected source:
+\[
+  (Sp(2n,\mathbb R),O(2n,2n)),\qquad
+  (Sp(2n,\mathbb C),O(4n,\mathbb C)),\qquad n\ge1 .
+\]
+At either exception the smooth full lift is reducible with
+the quotient of \ref{Tsi-wall} and has length two. The algebraic full lift is
+then reducible as well.
+\record{Tun-unitary}{Loke--Ma, Theorem A, Compos. Math. 151 (2015), p.180 with Ma's Errata, item 1 for this article. Independent nondegeneracy argument. Lee--Zhu comparison in Tsi-wall}{howeUnitary.stable}
+\evidence{derived}
+\audit{This transfers Tcy-stable to the simple lift only under the stated hypotheses. In rank one the head loses the full top cycle at both exceptions.}
+\end{theorem}
+\begin{proofnote}{Tun-unitary}{complete}
+Outside the exceptions suppose a nonzero class belongs to the
+radical. Use its harmonic representative $d$ in \ref{Tun-tests}.
+The integral of $p(Z)F$ over $G/K$ vanishes for every polynomial,
+by testing with $u_p$ and normalizing compact volume to one.
+Push forward $F$ times invariant measure to the closure of the
+bounded real chart. This is a finite complex Borel measure by
+absolute integrability with $p=1$. Polynomials on the
+complexification restrict to all complex polynomials in real
+coordinates there. They contain the constants, separate points
+and are closed under conjugation. Stone--Weierstrass and
+uniqueness of finite measures give a zero measure. Since the
+chart is a homeomorphism onto the open ball, the function
+$F$ vanishes almost everywhere. Continuity and positive measure
+of nonempty open sets contradict $F(1K)\ne0$.
+
+Thus \ref{Tun-positive} is positive definite on the nonzero
+full lift. A submodule has a stable orthogonal complement by
+infinitesimal invariance. Their algebraic sum is the whole
+module, as may be checked in each finite-dimensional compact
+isotypic space. A nontrivial such decomposition at finite length
+would contradict the unique maximal proper submodule in
+\ref{Tpf-algebraic}. This proves simplicity, and the invariant
+positive form gives unitarizability by the unitary globalization
+theorem for Harish-Chandra modules. Nonvanishing on the smooth
+side follows from \ref{Tco-persistence}, since all seven rows
+have partner Witt index at least the defining source dimension
+over $D$. Apply \ref{Tfun-four}. At the excluded lines use
+\ref{Tsi-wall}, the length calculation of \ref{Tsi-orthogonalSeries}
+and the surjection in \ref{Tfun-dense}. The
+independent check in \ref{Tcy-counterexample} identifies the
+head in the smallest rank.
+\end{proofnote}
+
+\begin{corollary}[An iterated construction with compact spectra]\label{Tun-iterate}
+\uses{Tun-unitary,Tcy-sections,Tcy-admissible,Tcy-codim,Tmod-vacuum}
+Let $G_0,\ldots,G_k$ be a chain of real type I pairs, each with
+the preceding member small in \ref{Tcy-range}. Fix isomorphisms
+of the two pullbacks at each intermediate member compatible with
+the underlying group and compact subgroup. Start with a genuine
+unitary line trivial on the identity component. At each step
+assume the two exceptions of \ref{Tun-unitary} are avoided and
+the extension condition of \ref{Tcy-sections} holds, for instance
+by the uniform list in \ref{Tcy-codim}. The successive nonzero
+lifts are irreducible and unitarizable. Their compact modules
+are the sections of admissible bundles constructed recursively
+by conjugating the previous datum for the compact real form and
+then applying \ref{Tcy-sections}.
+\record{Tun-iterate}{Loke--Ma, Theorem H with Ma's enlarged exclusion list. Compact conjugation replaces the choice of a dualizing automorphism in this compact-spectrum assertion}{howeUnitary.iteration}
+\evidence{derived}
+\audit{This gives the indicated compact spectrum. An identification with a special unipotent packet also requires an infinitesimal character, annihilator and exhaustion argument.}
+\end{corollary}
+\begin{proofnote}{Tun-iterate}{complete}
+At the point orbit the cotangent determinant has zero differential.
+The starting line is its own section space. For the induction
+step conjugate the orbit by the real structure on $\mathfrak p^*$
+and the bundle by the compact real structure on the algebraic
+compact group. Conjugating regular transition functions on
+conjugate charts produces an algebraic bundle. The group action
+is transported along the same real structure. The cotangent
+determinant and its differential transform by conjugation, so
+admissibility persists. Its sections are the conjugate compact
+module. On each compact type the invariant Hermitian metric
+identifies the conjugate with the dual, and the multiplicity
+spaces are finite dimensional by admissibility of the module.
+Taking their algebraic sum therefore gives the compact-finite
+dual needed as tensor input. Transfer through the fixed covering
+isomorphism. Apply \ref{Tcy-sections} to the new spectrum,
+\ref{Tcy-admissible} to its stabilizer, and \ref{Tun-unitary}
+to identify the result with the next simple lift.
+\end{proofnote}
+
+\begin{example}[A multiplicity that survives a compact lift]\label{Tun-compact}
+\uses{Tun-unitary,Tcy-stable,Tcy-fibre,Tcy-maps,Tcy-alpha,Tmod-parity}
+Take $O(m)$ with $2\le m\le n$ and partner $Sp(2n,\mathbb R)$.
+Use the defining orthogonal representation in the untwisted
+model and restore its genuine phase. Its full lift is simple.
+Its numerical cycle has coefficient $m$ on the closure of the
+rank $m$ orbit in one symmetric matrix block, with the other
+block zero. The trivial line and determinant line in the same
+model both give coefficient one there but distinct stabilizer
+data.
+\record{Tun-compact}{Application of the stable fibre computation to a Gram matrix}{howeUnitary.compact}
+\evidence{derived}
+\audit{Rank of the orbit matrix and coefficient of its closure are logically distinct. The determinant twist keeps the rank and changes the equivariant datum.}
+\end{example}
+\begin{proofnote}{Tun-compact}{complete}
+The source noncompact tangent space is zero, so its cycle
+coefficient is the entire dual representation. Its defining
+module is irreducible for the full orthogonal group, including
+$m=2$ where the reflection exchanges the two rotation weights.
+The source moment is zero and the partner map is $A\mapsto A^tA$
+with $A$ of size $m$ by $n$. Full row rank gives rank $m$.
+The stabilizer maps onto $O_m(\mathbb C)$ by \ref{Tcy-alpha}.
+Pullback preserves the dimension and detects the nontrivial
+determinant character. The two vacuum factors are common to
+the two line calculations. The numerical and simplicity assertions
+follow from \ref{Tcy-stable} and \ref{Tun-unitary}.
+\end{proofnote}

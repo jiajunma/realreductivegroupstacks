@@ -3,7 +3,7 @@
   const input = document.querySelector("#entry-query");
   const list = document.querySelector("#entry-matches");
   const count = document.querySelector("#entry-count");
-  const normalize = text => text.normalize("NFKC").toLocaleLowerCase().replace(/\s+/g, " ").trim();
+  const normalize = text => text.normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g, '').replace(/œ/g, 'oe').replace(/\s+/g, " ").trim();
   const toggle = document.getElementById("proof-switch");
   const setStatements = on => {
     document.body.classList.toggle("statements-only", on);
@@ -11,6 +11,7 @@
     toggle.textContent = document.documentElement.lang === 'en'
       ? (on ? 'Show proofs' : 'Hide proofs') : (on ? '显示证明' : '只看陈述');
   };
+  setStatements(false);
   toggle.hidden = false;
   toggle.addEventListener("click", () => setStatements(!document.body.classList.contains("statements-only")));
   const shelf = document.getElementById("shelf");
@@ -53,18 +54,25 @@
     const id = node.id;
     const titleNode = node.querySelector(".entry-title").cloneNode(true);
     titleNode.querySelectorAll("annotation").forEach(a => a.remove());
+    let chineseTitle;
+    if (titleNode.querySelector('[data-version="zh"]')) {
+      const chinese = titleNode.cloneNode(true);
+      chinese.querySelectorAll('[data-version="en"]').forEach(el => el.remove());
+      chineseTitle = chinese.textContent.trim();
+      titleNode.querySelectorAll('[data-version="zh"]').forEach(el => el.remove());
+    }
     const title = titleNode.textContent.trim();
     const proof = document.getElementById("proof:" + id);
-    const text = normalize([id, title, node.querySelector(".statement").textContent,
+    const text = normalize([id, title, chineseTitle, node.querySelector(".statement").textContent,
       node.dataset.source, node.dataset.name, node.dataset.section,
       proof ? proof.textContent : ""].join(" "));
-    return { id, title, text };
+    return { id, title, chineseTitle, text };
   });
   let scope;
   const outside = document.querySelectorAll(".reader-scope, p, ul, ol, blockquote, table, math[display=block]");
   for (const node of outside) {
     if (node.matches(".reader-scope")) {
-      scope = { id: node.dataset.permalink, title: node.dataset.kind + " · " + node.dataset.title,
+      scope = { id: node.dataset.permalink, kind: node.dataset.kind, title: node.dataset.title,
         text: normalize([node.id, node.dataset.permalink, node.dataset.title].join(" ")) };
       entries.push(scope);
     } else if (scope && !node.closest("article, aside, nav, header, #reader-sources, #entry-search")) {
@@ -79,13 +87,16 @@
     const terms = query.split(/\s+/);
     const hits = entries.filter(e => terms.every(term => e.text.includes(term)));
     hits.sort((a, b) => Number(normalize(b.id) === query) - Number(normalize(a.id) === query));
-    count.textContent = hits.length + (document.documentElement.lang === 'en' ? ' matches' : ' 个匹配条目');
+    const zh = document.documentElement.lang === "zh";
+    count.textContent = hits.length + (zh ? " 项匹配" : (hits.length === 1 ? " match" : " matches"));
     const fragment = document.createDocumentFragment();
     for (const hit of hits) {
       const li = document.createElement("li");
       const a = document.createElement("a");
       a.href = "#" + hit.id;
-      a.textContent = hit.id + " · " + hit.title;
+      const kind = hit.kind ? window.rrgCaption(hit.kind) + " · " : "";
+      const title = zh && hit.chineseTitle ? hit.chineseTitle : hit.title;
+      a.textContent = hit.id + " · " + kind + title;
       li.append(a);
       fragment.append(li);
     }

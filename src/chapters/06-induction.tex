@@ -327,9 +327,138 @@ Let $\mathfrak q=\mathfrak l\oplus\mathfrak u$ be a $\theta$-stable parabolic su
 \audit{This construction changes compact subgroup after the enveloping algebra operation. Its comparison with left induction requires a duality, a degree convention and the central shift.}
 \end{definition}
 
+\begin{definition}[Restriction and the compact product]\label{Q-compactProduct}
+\uses{H-pair}
+Work with all compatible modules. For a closed subgroup $J\subset K$ let $F_{J,K}$ forget the $K$-action beyond $J$, retaining $\mathfrak g$. For $X=\bigoplus_{\tau\in\widehat K}X_\tau$ in $K$-isotypes set
+\[
+ F^\vee_{J,K}X=\left(\prod_{\tau\in\widehat K} X_\tau\right)_J.
+\]
+The subscript takes vectors in finite-dimensional continuous $J$-subrepresentations. The product retains each actual multiplicity space. The superscript is the pseudoforgetful convention of Knapp--Vogan. It denotes a covariant operation.
+\record{Q-compactProduct}{Knapp--Vogan (1995), II.2, Lemma 2.28 and Proposition 2.33, pp.111--114}{cohomology.pseudoRestriction}
+\evidence{source}
+\audit{This product is algebraic. No choice of globalization or topology on the multiplicity spaces enters the definition.}
+\end{definition}
+
+\begin{lemma}[When the compact product gives ordinary restriction]\label{Q-restrictionTest}
+\uses{Q-compactProduct}
+The $\mathfrak g$-action extends by its isotypic matrix to $F^\vee_{J,K}X$. This is an exact functor. The natural inclusion $F_{J,K}X\to F^\vee_{J,K}X$ is onto exactly when each $J$-type occurs in only finitely many nonzero $X_\tau$. In particular it is onto for $X$ of finite $K$-support or $J$ of finite index. For a finite-dimensional $K$-module $B$, taking the product and its $J$-finite part commutes with tensoring by $B$ as a $(\mathfrak k,J)$-module.
+\record{Q-restrictionTest}{Knapp--Vogan, Proposition 2.33 and finite tensor reciprocity}{cohomology.pseudoRestrictionSupport}
+\evidence{derived}
+\audit{Finite multiplicity of each $K$-type does not bound the number of $K$-types containing a single $J$-type.}
+\end{lemma}
+\begin{proofnote}{Q-restrictionTest}{complete}
+A component of the action from $\mathfrak g\otimes X_\tau$ to $X_\sigma$ can be nonzero only if $\tau$ occurs in $\mathfrak g^\vee\otimes\sigma$. Thus each output row uses finitely many inputs. The bracket relation and equivariance extend row by row. The span of $\mathfrak g$ applied to a finite $J$-span is finite and $J$-stable, and differentiation on $\mathfrak j$ holds coordinatewise. A short exact sequence splits as $K$-modules by compact semisimplicity. Its product therefore splits $J$-equivariantly, also after taking finite vectors.
+
+For a fixed $J$-type $\eta$ the $\eta$-part of the product is the product of the $\eta$-parts. Indeed the common finite representation space of $\eta$ can be factored out of that product. The inclusion in question on this part is the direct sum into the product. This gives the criterion. For finite index, such a $\tau$ must occur in the finite-dimensional induction of $\eta$, by evaluation at the identity and translation over finitely many cosets. Finally both the rows and columns of tensoring by $B$ have finite support by the same tensor reciprocity. Regroup the factors and use the finite dimension of $B$ to pass it through the product. The $J$-finite part commutes with this tensor by contraction against $B^\vee$.
+\end{proofnote}
+
+\begin{example}[The obstruction to an ordinary left adjoint even for a Levi]\label{Q-noLeftRestriction}
+\uses{Q-compactProduct}
+For the compact real form $K=SU(2)$ with $\mathfrak g=\mathfrak k$ and its torus $J$ in a Borel Levi, $F_{J,K}$ has no left adjoint on all compatible modules.
+\record{Q-noLeftRestriction}{Universal vector obstruction. Compare Knapp--Vogan, II.1, Example 1c, pp.106--107}{cohomology.noNaiveAdjoint}
+\evidence{derived}
+\audit{Here the parabolic is $\theta$-stable and $J$ contains a maximal torus. Restriction to such a Levi does not by itself justify the ordinary adjunction.}
+\end{example}
+\begin{proofnote}{Q-noLeftRestriction}{complete}
+Let $M=U(\mathfrak k)\otimes_{U(\mathfrak j)}\mathbb C$ with $J$ acting by conjugation on the first factor. Maps $M\to F_{J,K}X$ correspond to vectors in $X^J$. An adjoint would supply a locally $K$-finite representing module with a universal $J$-fixed vector. Its $K$-span contains just finitely many types. Every map to a simple type outside that list kills this vector. Yet each $\operatorname{Sym}^{2n}(\mathbb C^2)$ is a different simple $SU(2)$-type with a fixed vector, the middle monomial. Simplicity follows by using the diagonal weights and the two elementary root operators linking adjacent monomials. This contradicts representability.
+\end{proofnote}
+
+\begin{theorem}[Compact adjunctions from isotypes and relative coinvariants]\label{Q-compactAdjunctions}
+\uses{Q-restrictionTest,H-pair}
+Write $E_\tau$ for the space of a simple $K$-type. For a $(\mathfrak k,J)$-module $Y$, let $Y_{(\mathfrak k,J)}$ denote the quotient by the span of $XY$ for $X\in\mathfrak k$ and $(j-1)Y$ for $j\in J$. On compatible $(\mathfrak g,J)$-modules define
+\[
+\begin{aligned}
+ \Gamma M&=\bigoplus_\tau E_\tau\otimes
+       \operatorname{Hom}_{(\mathfrak k,J)}(E_\tau,M),\\
+ \Pi M&=\bigoplus_\tau E_\tau\otimes
+       (E_\tau^\vee\otimes M)_{(\mathfrak k,J)} .
+\end{aligned}
+\]
+Both have natural compatible $\mathfrak g$-actions. They are the Zuckerman and Bernstein functors, with
+\[
+ F_{J,K}\dashv\Gamma_{K,J},\qquad
+ \Pi_{K,J}\dashv F^\vee_{J,K}.
+\]
+Thus $\Pi$ preserves projectives and $\Gamma$ preserves injectives.
+\record{Q-compactAdjunctions}{Isotypic construction. Identification by Knapp--Vogan, II.2, Propositions 2.21, 2.33--2.34 and II.4, Proposition 2.69}{cohomology.compactAdjunctions}
+\evidence{derived}
+\audit{The counit is evaluation $F\Gamma M\to M$. The unit has target $F^\vee\Pi M$. It need not take values in the direct sum.}
+\end{theorem}
+\begin{proofnote}{Q-compactAdjunctions}{complete}
+First use just $\mathfrak k$. For a locally finite $K$-module $X$, maps $X\to\Gamma M$ correspond by evaluation to $(\mathfrak k,J)$-maps $FX\to M$ on each summand. For the other direction write $X_\tau=E_\tau\otimes U_\tau$. A map $\Pi M\to X$ amounts to a family of linear maps
+\[
+ (E_\tau^\vee\otimes M)_{(\mathfrak k,J)}\longrightarrow U_\tau.
+\]
+By finite-dimensional evaluation these are exactly compatible maps $M\to X_\tau$ for each $\tau$. Their product lands in the $J$-finite part because each source vector has finite $J$-span. This proves the second adjunction at $\mathfrak k$ and defines its unit $u$ by the identity of $\Pi M$.
+
+Both universal properties commute with tensor by any finite $K$-module $B$. Move $B$ across Hom by $B^\vee$, use \ref{Q-restrictionTest}, then move it back. In particular $K$-maps $B\otimes\Pi M\to X$ are detected uniquely on $B\otimes M$ via $1\otimes u$ and the completed map. Dually $K$-maps into $\Gamma M$ are detected by evaluation.
+
+Use $B=\mathfrak g$ with the adjoint action. For $\Pi$ extend the composite $\mathfrak g\otimes M\to M\to F^\vee\Pi M$ by that universal property. For $\Gamma$ lift the composite $\mathfrak g\otimes F\Gamma M\to\mathfrak g\otimes M\to M$ by the first property. On $\mathfrak k$ these maps are the compact differentials by uniqueness. The two bracket identities can be tested with $B=\mathfrak g\otimes\mathfrak g$ via the same unit or evaluation. They reduce to the bracket identity on $M$. Applying the test with $B=\mathfrak g$ to maps shows that an adjoint pair of maps is $\mathfrak g$-linear on one side exactly when it is on the other. This proves the claimed adjunctions on the full pairs. They identify our models with the functors of Knapp--Vogan by uniqueness. The preservation assertions follow from exactness on the opposite sides of the adjunctions.
+\end{proofnote}
+
+\begin{lemma}[Changing the Lie algebra without changing the compact subgroup]\label{Q-sameCompact}
+\uses{H-pair,J-ext}
+Let $\mathfrak j\subset\mathfrak h\subset\mathfrak g$ be finite dimensional and $J$-stable. Restriction from $(\mathfrak g,J)$ to $(\mathfrak h,J)$ is exact and preserves projectives and injectives. Its two adjoints on $N$ are
+\[
+ U(\mathfrak g)\otimes_{U(\mathfrak h)}N,\qquad
+ \operatorname{Hom}_{U(\mathfrak h)}(U(\mathfrak g),N)_J .
+\]
+Both are exact. These categories have enough projectives and injectives.
+\record{Q-sameCompact}{PBW and compact semisimplicity. Compare Knapp--Vogan, Proposition 2.57 and (2.12)--(2.13)}{cohomology.fixedCompactRestriction}
+\evidence{derived}
+\audit{No admissibility or dimension condition on $N$ is needed. The Hom is taken before passing to the $J$-finite part.}
+\end{lemma}
+\begin{proofnote}{Q-sameCompact}{complete}
+Extend a map off $1\otimes N$ by the enveloping action for the left adjunction. For the right adjunction evaluate a function at $1$. The inverse sends $f$ to $v\mapsto(u\mapsto f(uv))$, whose image is locally $J$-finite by equivariance. On functions use right multiplication on the argument for the Lie action and conjugation on the argument together with the given action on the value for $J$. Differentiation agrees by $\mathfrak h$-linearity. PBW for a $J$-invariant complement $\mathfrak a$ identifies the two vector spaces equivariantly with $S(\mathfrak a)\otimes N$ and $\operatorname{Hom}_{\mathbb C}(S(\mathfrak a),N)_J$, using symmetrization on the complement. Every short exact sequence splits over $J$, so the two expressions preserve exactness. The adjunctions imply the preservation assertions. In the case $\mathfrak h=\mathfrak j$ all objects downstairs are projective and injective. Multiplication gives a surjection from the induced module and $v\mapsto(u\mapsto uv)$ an injection into the coinduced one.
+\end{proofnote}
+
+\begin{theorem}[Complementary tests for the two derived compact functors]\label{Q-compactExt}
+\uses{Q-compactAdjunctions,Q-sameCompact,J-ext}
+For any compatible $(\mathfrak g,J)$-module $M$ and finite-dimensional $K$-module $B$, put $\mathfrak c=\mathfrak k/\mathfrak j$. Then
+\[
+\begin{aligned}
+ \operatorname{Hom}_K(B,R^a\Gamma M)
+ &\simeq \operatorname{Ext}^a_{(\mathfrak k,J)}(B,M)
+ \simeq H^a\operatorname{Hom}_J(\bigwedge^\bullet\mathfrak c\otimes B,M),\\
+ \operatorname{Hom}_K(L_a\Pi M,B)
+ &\simeq \operatorname{Ext}^a_{(\mathfrak k,J)}(M,B)
+ \simeq H^a\operatorname{Hom}_J(\bigwedge^\bullet\mathfrak c\otimes M,B).
+\end{aligned}
+\]
+Both derived functors vanish in degrees above $\dim\mathfrak c$. For simple $B$ the second space is the algebraic dual of the multiplicity space.
+\record{Q-compactExt}{Derived isotypic adjunction and relative resolution. Compare Knapp--Vogan, II.6 and V.3, (5.32)}{cohomology.compactExt}
+\evidence{derived}
+\audit{The test for Bernstein uses a finite target, so its pseudorestriction is ordinary restriction. Exactness of $\operatorname{Hom}_K(-,B)$ holds even for infinite multiplicities.}
+\end{theorem}
+\begin{proofnote}{Q-compactExt}{complete}
+The underlying compact functors in \ref{Q-compactAdjunctions} only see $(\mathfrak k,J)$. Restrict an injective resolution for the first formula and a projective resolution for the second. By \ref{Q-sameCompact} these still resolve by the required objects. Apply compact Hom, exact by semisimplicity, using contravariance to turn homological degree into cohomological degree on the second line. The two degree-zero identifications are the adjunctions at $\mathfrak k$ with finite $B$. The same calculation term by term gives both Ext formulas. Now use \ref{J-ext}. The exterior power bound kills all tests in higher degrees, and a nonzero compact module has a simple summand. Writing its $B$-part as $B\otimes U$ identifies maps to $B$ with $U^\vee$.
+\end{proofnote}
+
+\begin{proposition}[Central sectors and tensoring by a component character]\label{Q-sectorFunctor}
+\uses{Q-compactAdjunctions,Q-sameCompact}
+Let $D\subset J$ be closed, central in $K$ and trivial on $\mathfrak g$. Both compact functors and all their derived functors preserve a fixed $D$-character. For a character $\omega$ of $K$ trivial on $K^0$, tensoring the input by $\omega|_J$ tensors either output by $\omega$, naturally in every degree.
+\record{Q-sectorFunctor}{Central projection and finite tensor transport for the compact adjunctions}{cohomology.derivedCentralSector}
+\evidence{derived}
+\audit{The sector assertion requires no extension of the chosen $D$-character to $K$. The tensor assertion starts with an actual character on $K$.}
+\end{proposition}
+\begin{proofnote}{Q-sectorFunctor}{complete}
+A $D$-character projection preserves the Lie action by the hypothesis on $D$ and is exact by compact semisimplicity. Its image category has exact inclusion with the projection as both adjoints. Resolutions in one sector therefore remain resolutions by the same kind of objects in the full category. In the Hom formula for $\Gamma$ and in the coinvariant formula for $\Pi$, a contributing $K$-type has to have the character of the input on $D$. This proves the first assertion degree by degree. Tensor by $\omega$ is an exact autoequivalence with inverse tensor by $\omega^{-1}$. It reindexes the product of isotypes, commutes with restriction in both senses, and has zero differentiated twist. Transport both adjunctions and the resolutions by these equivalences.
+\end{proofnote}
+
+\begin{corollary}[A finite normal kernel and the orbit of a type]\label{Q-normalSector}
+\uses{Q-sectorFunctor,Q-compactAdjunctions,Q-sameCompact}
+Suppose $D\subset J$ is finite, normal in $K$, and acts trivially on $\mathfrak g$. For any union $\Xi$ of $K$-orbits in $\widehat D$, a module with all its $D$-types in $\Xi$ has the same support bound after either derived compact functor. In particular a single $K$-invariant kernel character is retained. A nonzero output supported on one orbit has every type of that orbit.
+\record{Q-normalSector}{Finite group algebra idempotents and the compact isotypic formulas}{cohomology.finiteKernelOrbit}
+\evidence{derived}
+\audit{Centrality gives singleton orbits and recovers the finite case of \ref{Q-sectorFunctor}. For disconnected groups normality alone permits permutations.}
+\end{corollary}
+\begin{proofnote}{Q-normalSector}{complete}
+Sum the primitive central idempotents of $\mathbb C[D]$ belonging to $\Xi$. The resulting projection commutes with $K$ by orbit stability, with $J$ by inclusion and with $\mathfrak g$ by triviality of the adjoint action. As in \ref{Q-sectorFunctor}, resolve within the resulting direct summand. On a simple $K$-type this projection is either zero or the identity. If zero, no $J$-map to or from that type can connect it to a module in the image summand. Thus the $\Gamma$ test vanishes. For $\Pi$ apply the same observation to the dual of the coinvariant multiplicity, or to maps into the type. This works in every resolution degree. Finally $K$ transports each occurring $D$-isotype isomorphically to its conjugates.
+\end{proofnote}
+
 \begin{definition}[The two derived functors and their common determinant line]\label{Q-directions}
-\uses{L-cohomological,H-pair}
-Put $Z^\#=Z\otimes\bigwedge^{\mathrm{top}}\mathfrak u$. Let $\Gamma$ and $\Pi$ be the right and left adjoints of restriction from $K$ to $J$ on compatible modules. With $J$-finite parts denoted by a subscript $J$, set
+\uses{L-cohomological,H-pair,Q-compactAdjunctions}
+Put $Z^\#=Z\otimes\bigwedge^{\mathrm{top}}\mathfrak u$. Use $\Gamma$ right adjoint to restriction and $\Pi$ left adjoint to pseudorestriction, as in \ref{Q-compactAdjunctions}. With $J$-finite parts denoted by a subscript $J$, set
 \[
  \mathcal R^j(Z)=R^j\Gamma\left(
    \operatorname{Hom}_{U(\mathfrak q)}(U(\mathfrak g),Z^\#)_J\right),
@@ -352,6 +481,92 @@ Suppose $Z$ has exact Levi infinitesimal character represented by $\lambda$. Wri
 \end{theorem}
 \begin{proofnote}{Q-shift}{reference}
 Choose positives compatible with $\mathfrak u$. The differential of the determinant line is the trace on $\mathfrak u$, namely $2\rho_{\mathfrak u}$. This gives the first shift. To compute the ambient character use the parabolic central projections and their compatibility with the derived functors in Knapp--Vogan, Proposition 0.48 and section V.2. In the conventions of \ref{Q-directions}, both projections subtract $\rho_{\mathfrak g}-\rho_{\mathfrak l}=\rho_{\mathfrak u}$ from the parameter of the twisted input. The result is $\lambda+\rho_{\mathfrak u}$. The compatibility with passage to derived functors is essential because the determinant computation by itself only describes the Levi action.
+\end{proofnote}
+
+\section{Induction in stages and individual compact types}\label{sec:Q-leftStages}
+
+\begin{lemma}[Transitivity before parabolic induction]\label{Q-compactStages}
+\uses{Q-compactAdjunctions,Q-compactExt,Q-sameCompact}
+For closed subgroups $J_0\subset J\subset K$ and fixed $\mathfrak g$ there is a natural first-quadrant spectral sequence
+\[
+ E^2_{a,b}= L_a\Pi_{K,J}(L_b\Pi_{J,J_0}M)
+      \Longrightarrow L_{a+b}\Pi_{K,J_0}M,
+ \qquad \deg d_r=(-r,r-1).
+\]
+There is a cohomological version for $\Gamma$, with differentials of degree $(r,1-r)$.
+\record{Q-compactStages}{Compact product regrouping and the spectral sequence of a composition. Compare Knapp--Vogan, Proposition 2.19 and Appendix D, Theorem D.51}{cohomology.compactStages}
+\evidence{derived}
+\audit{The compact groups need not be connected. This argument uses the compact functors before inserting a radical with trivial action.}
+\end{lemma}
+\begin{proofnote}{Q-compactStages}{complete}
+Decompose each $X_\tau$ for $K$ into its finitely many $J$-isotypes $X_{\tau,\eta}$. The $\eta$-part of $F^\vee_{J,K}X$ is $\prod_\tau X_{\tau,\eta}$. Completing over $\eta$ regroups exactly the product $\prod_\tau X_\tau$. Its $J_0$-finite part is $F^\vee_{J_0,K}X$. This is an identity of compatible actions since every $\mathfrak g$-matrix row only uses finitely many types in each decomposition. Taking left adjoints gives $\Pi_{K,J}\Pi_{J,J_0}\simeq\Pi_{K,J_0}$. For $\Gamma$ use ordinary transitivity of restriction and take right adjoints.
+
+Apply the composition spectral sequence. Explicitly, take a projective resolution of $M$, apply the inner $\Pi$, then a Cartan--Eilenberg projective resolution of the resulting complex. After the outer $\Pi$, resolving first leaves just the ordinary composite because the inner functor preserves projectives. Taking homology of the inner complex first gives the displayed second page. Dualize this resolution argument with injectives for $\Gamma$. Enough resolutions follow from \ref{Q-sameCompact} and the compact degree bounds of \ref{Q-compactExt} also bound the second pages.
+\end{proofnote}
+
+\begin{lemma}[Moving a compact change through a parabolic tensor]\label{Q-parabolicExchange}
+\uses{Q-directions,Q-sameCompact,Q-compactAdjunctions,Q-restrictionTest}
+Let $J_0\subset J=K\cap L$ be closed. For $H=J_0$ or $J$ write
+\[
+ D_H(W)=U(\mathfrak g)\otimes_{U(\overline{\mathfrak q})}
+                    (W\otimes\det\mathfrak u)
+\]
+on $(\mathfrak l,H)$-modules. For each $b$ there is a natural $(\mathfrak g,J)$-isomorphism
+\[
+ L_b\Pi^{\mathfrak g}_{J,J_0}D_{J_0}(W)
+   \simeq D_J(L_b\Pi^{\mathfrak l}_{J,J_0}W).
+\]
+\record{Q-parabolicExchange}{PBW and tensor transport through the relative compact functor. Compare Knapp--Vogan, Lemmas 11.78--11.80}{cohomology.bernsteinParabolicExchange}
+\evidence{derived}
+\audit{The compact change ends inside the Levi. Inflating a module across the radical need not preserve projectives. The proof never requires that assertion.}
+\end{lemma}
+\begin{proofnote}{Q-parabolicExchange}{complete}
+Restriction from $\mathfrak g$ to $\mathfrak l$ commutes with the underived compact functor by its construction and with the derived functors by \ref{Q-sameCompact}. For a finite-dimensional $(\mathfrak l,J)$-module $B$, the compact tensor comparison in \ref{Q-compactAdjunctions} respects $\mathfrak l$ by the universal action test. It derives because tensoring by $B$ is exact and preserves projectives, its right adjoint being tensoring by $B^\vee$. The functors $L_b\Pi$ also commute with direct sums by taking sums of projective resolutions.
+
+PBW identifies the restriction of $D_{J_0}(W)$ to $\mathfrak l$ with
+$\bigoplus_{n\geq 0}S^n(\mathfrak u)\otimes\det\mathfrak u\otimes W$.
+Apply the preceding comparisons to get the required isomorphism for the Levi. To check the larger action, for each finite-dimensional $J$-stable $\mathfrak l$-submodule $B\subset\mathfrak g$ the action map $B\otimes D_{J_0}(W)\to D_{J_0}(W)$ gives the action on derived objects. Indeed on a $(\mathfrak g,J_0)$-projective resolution this is the action comparison for $\Pi$ term by term, and restriction still gives a projective resolution. The degree-zero summand after PBW is therefore killed by the opposite radical, just as before deriving. Extend its inclusion by the universal property of $D_J$. On every symmetrized monomial this extension agrees with the Levi comparison, by iterating the action map for $B=\mathfrak u$ and averaging over orders. Thus the extension is bijective and $\mathfrak g$-linear.
+\end{proofnote}
+
+\begin{theorem}[Normalized cohomological induction through a Levi]\label{Q-leftStages}
+\uses{Q-parabolicExchange,Q-compactStages,Q-directions}
+Let $\mathfrak q_0=\mathfrak l_0+\mathfrak u_0$ be $\theta$-stable inside $\mathfrak l$ with compact Levi subgroup $J_0\subset J$. Take the composite parabolic $\mathfrak q'=\mathfrak q_0+\mathfrak u$ with the same compact Levi subgroup $J_0$ and compatible opposites. For every $(\mathfrak l_0,J_0)$-module $Z$ there is a spectral sequence
+\[
+ E^2_{a,b}=\mathcal L_{a,\mathfrak q}
+       (\mathcal L_{b,\mathfrak q_0}(Z))
+ \Longrightarrow \mathcal L_{a+b,\mathfrak q'}(Z).
+\]
+If the inner functor on $Z$ is concentrated at $b=b_0$, the resulting edge map identifies each surviving term with the abutment in degree $a+b_0$. All degrees below $b_0$ vanish. The middle degrees add.
+\record{Q-leftStages}{Normalized specialization of Knapp--Vogan, Theorem 11.77 and Corollary 11.86, pp.680--683}{cohomology.normalizedInductionInStages}
+\evidence{derived}
+\audit{All three inputs include their actual determinant characters, also on disconnected Levi groups. No range condition enters the spectral sequence.}
+\end{theorem}
+\begin{proofnote}{Q-leftStages}{complete}
+The radical extension gives the determinant isomorphism
+$\det(\mathfrak u+\mathfrak u_0)\simeq\det\mathfrak u\otimes\det\mathfrak u_0$.
+The inner opposite radical acts trivially on $\det\mathfrak u$ since it acts nilpotently on $\mathfrak u$. Tensoring the inner induced module by this Levi line therefore puts the same line on its input. By transitivity of enveloping induction, the tensor before the final compact change is $D_{J_0}(D_0 Z)$, with $D_0$ the analogous inner parabolic tensor. Indeed the outer opposite radical is an ideal in the outer opposite parabolic, so it kills the entire module generated there from its trivial action on the input. The tensor identifications are inverse by multiplication of enveloping factors and insertion of $1$. Now apply \ref{Q-compactStages} to this module. By \ref{Q-parabolicExchange} the inner derived compact functor gives $D_J(\mathcal L_{b,\mathfrak q_0}Z)$. This gives the page claimed. With one row, every differential dies and each total degree has at most one filtration quotient. Finally the direct sum of radicals is $\theta$-stable termwise, so their compact dimensions add.
+\end{proofnote}
+
+\begin{proposition}[A finite left-induction computation for a prescribed compact type]\label{Q-leftTypeBound}
+\uses{Q-compactExt,Q-directions,Q-parabolicExchange}
+Let $H\in i\operatorname{Lie}(J)$ be fixed by $J$, central in $\mathfrak l$, zero on $\mathfrak l$ in the adjoint action and strictly positive on $\mathfrak u$. Suppose $Z$ is $J$-admissible and $H$ acts on $Z^\#$ by a real scalar $z$. For a simple $K$-module $B$ put $\mathfrak c=\mathfrak k/\mathfrak j$ and
+\[
+ d_{a,n}=\dim\operatorname{Hom}_J
+  \left(\bigwedge^a\mathfrak c\otimes S^n(\mathfrak u)
+                         \otimes Z^\#,B\right).
+\]
+These numbers are finite. If $\mathfrak u\ne0$, write $\epsilon$ for its least $H$-eigenvalue, $b$ for the largest on $B$ and $c_a$ for the least on $\bigwedge^a\mathfrak c$ in the range $0\le a\le\dim\mathfrak c$. Only $0\le n\le (b-z-c_a)/\epsilon$ can contribute. One has
+\[
+ \sum_j(-1)^j[\mathcal L_j(Z):B]_K
+       =\sum_{a,n}(-1)^a d_{a,n}.
+\]
+If only degree $S$ survives, multiply the right side by $(-1)^S$ to obtain the actual multiplicity.
+\record{Q-leftTypeBound}{Relative Ext complex with the full PBW space and a central grading. Compare Knapp--Vogan, (5.32) and Theorem 5.35}{cohomology.leftEulerCutoff}
+\evidence{derived}
+\audit{For $\mathfrak u=0$ keep only $n=0$. No invariance of individual symmetric degrees under the relative differential is asserted. This formula retains the entire action of each compact component.}
+\end{proposition}
+\begin{proofnote}{Q-leftTypeBound}{complete}
+The second test of \ref{Q-compactExt} applied to the parabolic tensor uses precisely the exterior factor in the formula. By PBW as in \ref{Q-parabolicExchange}, the source before taking Hom is the direct sum over the symmetric degrees indicated. A map to $B$ preserves $H$-eigenvalues and the least possible eigenvalue in degree $n$ is at least $c_a+n\epsilon+z$. This gives the cutoff, even when it leaves no terms. For each surviving pair of degrees, move the two finite factors to the target by duality. Only finitely many $J$-types of $Z^\#$ can contribute and they have finite multiplicity. Thus the product of Hom spaces is a finite sum of finite-dimensional spaces. Its Euler characteristic equals that of its cohomology. The latter is the dual multiplicity calculation, with the same dimensions. Concentration gives the final sign.
 \end{proofnote}
 
 \section{Adjoint actions and central parameters}\label{sec:C-realGroup}

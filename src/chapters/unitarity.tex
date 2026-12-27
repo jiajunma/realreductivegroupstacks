@@ -119,45 +119,45 @@ In a logarithmic chart multiply the oriented numerator by $e^{-\rho_P(X)}$ and t
 
 \section{Clifford action and the Dirac bound}\label{sec:U-diracPair}
 
-\begin{definition}[对称对的代数 Dirac 算子]\label{U-diracPair}
+\begin{definition}[The algebraic Dirac operator of a symmetric pair]\label{U-diracPair}
 \uses{S-theta,H-pair}
-取 $\mathfrak g_0=\mathfrak k_0\oplus\mathfrak p_0$ 及相容的紧群 $K$，取不变对称型 $B$，使两空间正交，$B$ 分别在 $\mathfrak k_0,\mathfrak p_0$ 上负定和正定。取 $K$ 连通。若这个 $K$ 的 spin 拉回不连通，则其单位分支满射到 $K$（有限覆盖的像开且闭），其余分支由中心核生成。中心核在不可约紧型上以标量作用，故限制到单位分支仍不可约，下面使用的微分最高权唯一。在 $\mathfrak p=\mathfrak p_0\otimes\mathbb C$ 的 Clifford 代数中约定 $c(v)c(w)+c(w)c(v)=-2B(v,w)$。令 $S$ 为复 spin 模，取正定内积使实 $c(v)$ 斜 Hermitian。对 $(\mathfrak g,K)$ 模 $X$，在 $X\otimes S$ 上定义
+Fix $\mathfrak g_0=\mathfrak k_0\oplus\mathfrak p_0$ with compatible compact group $K$ and an invariant symmetric form $B$ making the summands orthogonal. Require $B$ to be negative definite on the first and positive definite on the second of $\mathfrak k_0,\mathfrak p_0$. Assume $K$ is connected. If the spin pullback of $K$ is disconnected, its identity component maps onto $K$, since the image of this finite covering is open and closed. The central kernel meets every component and acts by scalars on any irreducible compact type. Restriction to the identity component therefore preserves irreducibility, so the differential highest weight used below is unique. In the Clifford algebra of $\mathfrak p=\mathfrak p_0\otimes\mathbb C$ use the convention $c(v)c(w)+c(w)c(v)=-2B(v,w)$. Give the complex spin module $S$ a positive definite inner product for which $c(v)$ is skew-Hermitian for real vectors. For a $(\mathfrak g,K)$-module $X$ define the following operator on $X\otimes S$ and the spin pullback group.
 \[
  D=\sum_i Z_i\otimes c(Z_i),\qquad
  K^{\mathrm{spin}}=K\times_{SO(\mathfrak p_0)}\operatorname{Spin}(\mathfrak p_0),
 \]
-其中 $Z_i$ 是 $\mathfrak p_0$ 的正交单位基。$K^{\mathrm{spin}}$ 逐因子作用于张量积，$D$ 是此群的不变量，因为其定义收缩了 $B$ 所给的恒等张量。
+Here the $Z_i$ form an orthonormal basis of $\mathfrak p_0$. The group $K^{\mathrm{spin}}$ acts diagonally on the tensor product. The operator $D$ is invariant under this action because its definition contracts the identity tensor associated with $B$.
 \record{U-diracPair}{Barbasch--Dong--Wong, Adv. Math. 403 (2022), 108370, sect. 1, pp. 2--3}{unitary.symmetricPairDirac}
 \evidence{source}
-\audit{这里取有限维正交空间的 spin 覆盖。若原紧群已来自另一中央覆盖，仍沿实际正交作用取纤维积。非连通且反转取向的分支不在上述 $SO$ 构造中。}
+\audit{Use the spin cover of the finite-dimensional orthogonal space. Even when the compact group already comes from a central covering, form the fiber product along its actual orthogonal action. The construction with $SO$ excludes orientation-reversing components.}
 \end{definition}
 
-\begin{proposition}[对称对的 Dirac 平方恒等式]\label{U-diracSquare}
+\begin{proposition}[The square of the Dirac operator for a symmetric pair]\label{U-diracSquare}
 \uses{U-diracPair}
-复线性延拓 $B$。取基本 Cartan $\mathfrak h=\mathfrak t\oplus\mathfrak a$，其中 $\mathfrak t$ 为 $\mathfrak k$ 的 Cartan。分别在 $(\mathfrak g,\mathfrak h)$ 和 $(\mathfrak k,\mathfrak t)$ 选正根，半和记为 $\rho_g,\rho_c$。记 $Q(\lambda)=B^*(\lambda,\lambda)$，在 $\mathfrak t^*$ 上使用限制的对偶型。令 $\Omega_g,\Omega_k$ 为按 $B$ 的对偶基定义的 Casimir，$\Omega_{k,\Delta}$ 是 $\Omega_k$ 在对角微分作用下的像。则
+Extend $B$ complex linearly. Take a fundamental Cartan $\mathfrak h=\mathfrak t\oplus\mathfrak a$ with $\mathfrak t$ a Cartan subalgebra of $\mathfrak k$. Choose positive roots for $(\mathfrak g,\mathfrak h)$ and $(\mathfrak k,\mathfrak t)$, with respective half-sums $\rho_g,\rho_c$. Write $Q(\lambda)=B^*(\lambda,\lambda)$, using the dual of the restricted form on $\mathfrak t^*$. Let $\Omega_g,\Omega_k$ denote the Casimir elements constructed from dual bases for $B$, and let $\Omega_{k,\Delta}$ be the image of $\Omega_k$ under the diagonal infinitesimal action. Then
 \[
  D^2=-\Omega_g\otimes1+\Omega_{k,\Delta}
        +\bigl(Q(\rho_c)-Q(\rho_g)\bigr)1 .
 \]
 \record{U-diracSquare}{Parthasarathy formula in Barbasch--Dong--Wong, sect. 1, p. 2, (1)}{unitary.diracSquare}
 \evidence{source}
-\audit{常数和 Casimir 必须用同一个 $B$ 计算。$Q$ 是复双线性型所给的二次式，不对参数取复共轭。}
+\audit{Compute both the constant and the Casimir elements with the same $B$. The quadratic polynomial $Q$ comes from a complex bilinear form and involves no conjugation of the parameter.}
 \end{proposition}
 \begin{proofnote}{U-diracSquare}{reference}
-以 $Y_r$ 为 $-B$ 在 $\mathfrak k_0$ 上的正交单位基，记 $\alpha(Y)=\tfrac14\sum_i c(Z_i)c([Y,Z_i])$，它与 $c(v)$ 的交换子为 $c([Y,v])$。展开 $D^2$ 得 $-\sum_i Z_i^2\otimes1+\sum_{i<j}[Z_i,Z_j]\otimes c(Z_i)c(Z_j)$。由 $[\mathfrak p,\mathfrak p]\subset\mathfrak k$ 和 $B$ 不变，后一项为 $-2\sum_rY_r\otimes\alpha(Y_r)$。展开对角 Casimir 后，余下的正是 spin 因子上的 $\sum_r\alpha(Y_r)^2$；所引原文 (1) 的标量计算给 $Q(\rho_c)-Q(\rho_g)$。该恒等式在代数层成立，与参数是否酉无关。
+Take a basis $Y_r$ orthonormal for $-B$ on $\mathfrak k_0$ and put $\alpha(Y)=\tfrac14\sum_i c(Z_i)c([Y,Z_i])$. Its commutator with $c(v)$ is $c([Y,v])$. Expanding $D^2$ gives $-\sum_i Z_i^2\otimes1+\sum_{i<j}[Z_i,Z_j]\otimes c(Z_i)c(Z_j)$. By $[\mathfrak p,\mathfrak p]\subset\mathfrak k$ and invariance of $B$ the second term equals $-2\sum_rY_r\otimes\alpha(Y_r)$. After expanding the diagonal Casimir the remaining term on the spin factor is $\sum_r\alpha(Y_r)^2$. The scalar calculation in the cited formula (1) identifies this with $Q(\rho_c)-Q(\rho_g)$. This algebraic identity holds independently of unitarity.
 \end{proofnote}
 
-\begin{theorem}[Parthasarathy 不等式]\label{U-diracBound}
+\begin{theorem}[Parthasarathy's inequality]\label{U-diracBound}
 \uses{U-diracSquare,H-hciso}
-令非零 $X$ 有正定不变 Hermitian 型和精确无穷小特征 $\Lambda/W(\mathfrak g,\mathfrak h)$。对于 $X\otimes S$ 的对角紧群型，以其单位分支的最高权记作 $\tau\in\mathfrak t^*$。则 $Q(\Lambda)$ 为实数，并有
+Suppose that the nonzero module $X$ has a positive definite invariant Hermitian form and exact infinitesimal character $\Lambda/W(\mathfrak g,\mathfrak h)$. For a diagonal compact type in $X\otimes S$ write $\tau\in\mathfrak t^*$ for its highest weight on the identity component. Then $Q(\Lambda)$ is real and
 \[
  Q(\Lambda)\le Q(\tau+\rho_c).
 \]
-在该紧型上等号成立恰当且仅当 $D$ 消灭整个等型分量。
+Equality for this type holds exactly when $D$ annihilates its entire isotypic component.
 \record{U-diracBound}{Barbasch--Dong--Wong, sect. 1.1, p. 3, (3)--(4); algebraic positivity argument}{unitary.diracNecessaryBound}
 \evidence{derived}
-\audit{检验对象是 $X\otimes S$ 的实际紧型。非平凡核型留在 $X$ 的作用中。这个必要条件本身不构造正定不变型。}
+\audit{The test uses the actual compact types of $X\otimes S$. The action on $X$ retains any nontrivial kernel character. The necessary inequality alone does not construct a positive definite invariant form.}
 \end{theorem}
 \begin{proofnote}{U-diracBound}{complete}
-对 $Z_i\in\mathfrak g_0$，不变性给出其在 $X$ 上斜对称；$c(Z_i)$ 在 $S$ 上也斜对称。两斜对称算子的张量积在代数张量积上对称，故 $\langle D^2v,v\rangle=\|Dv\|^2\ge0$。Harish--Chandra 参数规范给出 $\Omega_g$ 的标量 $Q(\Lambda)-Q(\rho_g)$；紧型最高权给出 $\Omega_{k,\Delta}$ 的标量 $Q(\tau+\rho_c)-Q(\rho_c)$。代回平方公式即得 $Q(\tau+\rho_c)-Q(\Lambda)$ 是非负实数。紧权在 $i\mathfrak t_0$ 上取实值，故 $Q(\tau+\rho_c)$ 实，从而 $Q(\Lambda)$ 实。对此等型分量中的任意非零 $v$，等号等价于 $\|Dv\|^2=0$。这一步只涉及代数向量的范数。
+By invariance, each $Z_i\in\mathfrak g_0$ acts by a skew-symmetric operator on $X$, and $c(Z_i)$ is skew-symmetric on $S$. The tensor product of two such operators is symmetric on the algebraic tensor product, so $\langle D^2v,v\rangle=\|Dv\|^2\ge0$. In the Harish--Chandra normalization $\Omega_g$ acts by $Q(\Lambda)-Q(\rho_g)$, and the compact highest weight gives the scalar for $\Omega_{k,\Delta}$ as $Q(\tau+\rho_c)-Q(\rho_c)$. Substitution in the square formula shows that $Q(\tau+\rho_c)-Q(\Lambda)$ is real and nonnegative. Compact weights are real on $i\mathfrak t_0$, so $Q(\tau+\rho_c)$ is real, hence so is $Q(\Lambda)$. For every nonzero vector $v$ in this isotypic component, equality is equivalent to $\|Dv\|^2=0$. Only norms of algebraic vectors enter the argument.
 \end{proofnote}

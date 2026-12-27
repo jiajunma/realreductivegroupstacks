@@ -4,30 +4,69 @@ For dominant real infinitesimal character, study the equivariant mixed Hodge mod
 
 \section{The equivariant group and the two involutions}\label{sec:HD-structures}
 
-\begin{definition}[有限覆盖的几何等变群]\label{HD-coverpair}
+\begin{definition}[The algebraic compact group for a finite real cover]\label{HD-coverpair}
 \uses{G-cover,X-flag}
-取连通复约化代数群 $G$ 的实形式，实 Lie 群 $G_{\mathbb R}$ 有有限覆盖映射到其实点的一个开子群。取相容 Cartan 对合 $\theta$，以 $K_{\mathbb R}$ 为固定群的全逆像；其复化 $K$ 有限满射到 $G^\theta$ 的一个开子群。旗簇 $X=G/B$ 上的系数保留 $K$ 等变结构。覆盖核在基底平凡，在纤维可按指定的核表示作用。
+Let $G$ be a connected complex reductive algebraic group with a real form and compatible Cartan involution $\theta$. Take a Lie group $G_{\mathbb R}$ mapping by a finite covering onto an open subgroup of the real points. The inverse image $K_{\mathbb R}$ of the compact subgroup has complexification $K$ mapping with finite kernel onto an open subgroup of $G^\theta$. Work with the actual $K$ acting on $X=G/B$ through this map. Letters $K_P,K_L$ designate full inverse images in $K$, including the kernel. In compatible modules one can use the corresponding compact real forms equivalently.
 \record{HD-coverpair}{Davis--Mason-Brown 2411.01372v1, sec. 1.1, p. 3}{hodge.finiteCoverPair}
 \evidence{source}
-\audit{包含实点的非连通开子群及指定的非线性有限覆盖。无限核的紧群复化和等变范畴须另行构造。}
+\audit{This is the group hypothesis for the geometric results of Davis--Mason-Brown. The kernel acts trivially on flags and may act nontrivially on a coefficient. A geometric calculation for this setup does not supply a parametrization of genuine Cartan representations.}
 \end{definition}
 
-\begin{theorem}[Hermitian 结构的 Cartan 对合]\label{HD-involution}
+\begin{theorem}[The Cartan involution of a Hermitian structure]\label{HD-involution}
 \uses{HD-coverpair,AT-hermitian}
-实无穷小特征的不可约 $(\mathfrak g,K)$ 模 $M$ 有非退化实形式不变 Hermitian 型，当且仅当有 $K$ 等变线性对合 $T$ 满足 $T(Ym)=\theta(Y)T(m)$。两个这样的对合之比由 Schur 引理为标量，且标量平方为一。
+An irreducible $(\mathfrak g,K)$-module $M$ with real infinitesimal character carries a nondegenerate Hermitian form invariant under the real form if and only if it admits a $K$-equivariant linear involution $T$ satisfying $T(Ym)=\theta(Y)T(m)$. By Schur's lemma the ratio of any two such involutions is a scalar whose square is one.
 \record{HD-involution}{Davis--Mason-Brown 2411.01372v1, Lem. 2.4; ALTV}{hodge.hermitianCartanInvolution}
 \evidence{source}
-\audit{实无穷小特征用于存在性。各分次上用同一个对合。}
+\audit{Reality of the infinitesimal character enters the existence argument. Use the same involution on every graded piece.}
 \end{theorem}
 \begin{proofnote}{HD-involution}{reference}
 \uses{AT-hermitian}
-在实无穷小特征上可先选紧实形式不变的非退化 Hermitian 型。若另有原实形式不变型，把两型对应到对偶的同构作商；两种实结构的乘积给 Cartan 对合，所以所得可逆线性算子与 $K$ 交换且用 $\theta$ 交织无穷小作用。DM 2.4 的正规化选择使它平方为一。反向，由此交织算子作用在紧实形式型的一个变量上，取相容的整体标量，便得原实形式不变型。两个符合正规化的算子之商与整个 $(\mathfrak g,K)$ 作用交换，Schur 引理使它成为标量；在两者都平方为一的条件下，该标量为 $\pm1$。
+For a real infinitesimal character one may first choose a nondegenerate Hermitian form invariant under the compact real form. Given a second form invariant under the original real form, compose one of the corresponding isomorphisms to the Hermitian dual with the inverse of the other. The product of the two real structures is the Cartan involution. Thus the resulting invertible linear operator commutes with $K$ and intertwines the infinitesimal actions via $\theta$. The normalization of DM 2.4 makes its square the identity. Conversely, apply the intertwiner in one argument of the compact-form pairing and choose a compatible overall scalar to obtain a Hermitian form invariant under the original real form. The quotient of two normalized operators commutes with the full $(\mathfrak g,K)$-action. Schur's lemma makes it a scalar, and since both operators square to the identity the scalar is $\pm1$.
 \end{proofnote}
 
 \section{Hodge filtrations and polarizations}\label{sec:HD-character}
 
+\begin{definition}[Torsor, twist and weight conventions for the two Davis--Vilonen papers]\label{HD-torsor}
+\uses{X-twistedOperators,HD-coverpair}
+Write $X=G/B$ with $B$ negative, $N=R_uB$, $H=B/N$, and $t:\widetilde X=G/N\to X$. Let $\partial_A$ differentiate $u\mapsto u\exp(sA)$ for $A\in\mathfrak h$. In $(t_*\mathcal D_{\widetilde X})^H$ use the central operator $-\partial_A$. We use $\xi$ for a Harish-Chandra parameter and $\mu=\xi-\rho$ for the unshifted twist. On the base the ring $\mathcal D^G_\xi$ specializes $-\partial_A$ to $\mu(A)$. An integral coefficient of weight $\nu$ has sections $f(uh)=\nu(h)^{-1}f(u)$.
+
+On a weakly $H$-equivariant module upstairs take the difference of the operator action and the differentiated weak action, with the sign just fixed. Exact twist means that this commuting action is the scalar $\mu(A)$. Monodromy at $\mu$ allows a nilpotent difference from that scalar for each $A$. For twisted mixed Hodge modules use the complex mixed Hodge module on the torsor with this condition on its underlying differential module. Its data include a good increasing filtration $F$ on the module, a filtration on its Hermitian dual and a finite weight filtration $W$ by submodules. Polarizability on pure weight quotients and the mixed Hodge module conditions on nearby and vanishing cycles are part of the category.
+\record{HD-torsor}{Davis--Vilonen, 2202.08797v3 (DV-M), sections 2.1--2.3, pp.8--10. Davis--Vilonen, 2309.13215v3 (DV-L), Notation 2.2, Definitions 2.3 and 2.5, sections 2.2 and 5.1}{hodge.monodromicConvention}
+\evidence{source}
+\audit{DV-M labels the ring by $\mu$ and DV-L by $\xi$. The Hodge degree belongs to the filtration. The infinitesimal parameter and the Hodge weight are separate.}
+\end{definition}
+
+\begin{lemma}[The two vertical derivatives have the same specialization]\label{HD-weightDictionary}
+\uses{HD-torsor}
+DV-M and DV-L give the same twisted operators and Hodge degrees after the change $\xi=\mu+\rho$. On invariant direct image write $r=\dim H$. The weight convention on the base is
+\[
+ F_p=(t_*F_p^{\rm up})^H,\qquad
+ W_w=(t_*W_{w+r}^{\rm up})^H .
+\]
+Hence the weight $\dim U+r$ of the standard coefficient above an orbit $U$ becomes $\dim U$ on $X$. Weight differences on a fixed flag are unchanged. An exact twisted mixed Hodge module with nonzero underlying object has real twist.
+\record{HD-weightDictionary}{DV-M, sections 2.1--2.2 and Remark 2.1. DV-L, (2.1), Propositions 2.6 and 2.9, (2.6), section 5.1}{hodge.weightDictionary}
+\evidence{derived}
+\audit{Use the base weight for the sign $\dim X-w$ throughout the book. Keeping the upstairs weight there would introduce the spurious factor $(-1)^r$.}
+\end{lemma}
+\begin{proofnote}{HD-weightDictionary}{complete}
+DV-M converts the right torsor to a left torsor by $h\cdot u=uh^{-1}$. The action on functions differentiates to $\partial_A$ and the central map in section 2.1 is its negative. In DV-L use the action by $u\mapsto uh$ with the inverse on functions. Its derivative is $-\partial_A$ and the discrepancy (2.1) on weak invariants is that operator. Both descriptions yield $\mu(A)$ on the same integral test function and agree as maps of the symmetric algebra before any specialization. In particular reversing the torus action also reverses the sign of the character used when taking invariants.
+
+By DV-L Proposition 2.9 the filtrations upstairs are weakly equivariant. Formula (2.6) leaves the Hodge index unchanged and removes exactly the dimension of the smooth torus from the weight. Apply it to DV-M Remark 2.1. Finally a nonzero pure quotient is identified with its Hermitian dual by its polarization. The dual conjugates the monodromy parameter, so the parameter must be real, as in DV-L Proposition 2.6.
+\end{proofnote}
+
+\begin{theorem}[The standard Hodge lift of a simple orbit coefficient]\label{HD-standardLift}
+\uses{HD-torsor,HD-weightDictionary,HD-coverpair,X-intermediateImage}
+Let $U\subset X$ be a $K$-orbit and $\gamma$ a simple strongly equivariant twisted connection for real $\mu$. Its lift to $\widetilde U=t^{-1}(U)$ has unitary monodromy. Put the fiber in Hodge type $(0,0)$, and let $j:U\to X$. The resulting standard pure Hodge lift of $j_{!*}\gamma$ has weight $\dim U$ on the base. Its first nonzero Hodge level is $c=\operatorname{codim}_X U$ and has nonzero fiber at every point of $U$. The lift of the simple object is unique up to a one-dimensional Hodge twist. Every isomorphism covering an automorphism of the flag data that preserves the parameter and coefficient respects the standard filtration.
+\record{HD-standardLift}{DV-M, section 2.3, pp.9--11. DV-L, section 8.1, pp.56--58. Davis--Mason-Brown, section 2.3, p.7}{hodge.standardOrbitLift}
+\evidence{source}
+\audit{This uses simplicity as an equivariant object and the standard normalization on the variation. Higher-rank coefficients for a finite cover are allowed. The scalar Cartan labeling of the linear case is not used.}
+\end{theorem}
+\begin{proofnote}{HD-standardLift}{reference}
+Pull the connection back by the orbit map $K\times H\to\widetilde U$ at a chosen point. The $K$-part is constant by strong equivariance and the Cartan monodromy has modulus one by reality. A flat metric first descends across the connected stabilizer. Average it over the finite component group of the stabilizer to get a flat metric downstairs. The resulting unitary variation admits type $(0,0)$. Apply pure intermediate extension with strict support, as in DV-M section 2.3, with the image convention of \ref{X-intermediateImage}. A closed immersion raises the initial index for left modules by its codimension and the smooth torsor does not change it. The standard lift and its normalization are those of DV-L p.57. In particular \ref{HD-weightDictionary} gives weight $\dim U$. Uniqueness up to a twist is the simple-object assertion there. Pullback preserving the data and the normalized type preserves this lift. The induced map on the open variation extends through intermediate extension, so the original isomorphism preserves the filtration.
+\end{proofnote}
+
 \begin{definition}[The Hodge character of a filtered module]\label{HD-character}
-\uses{X-localize,AT-signature}
+\uses{X-localize,H-isotype}
 Let $V$ be the admissible module of global sections of a filtered equivariant object on the flag variety $\mathcal B$. With increasing Hodge filtration define
 \[
  \chi_H(V,t)=\sum_{p,\tau}t^p[\tau]\dim\operatorname{Hom}_K
@@ -39,21 +78,21 @@ Use the completed group of compact types, with each individual type counted with
 \audit{The Hodge degree, the dimension of a dual orbit and the Jantzen filtration index have different origins. A Tate shift changes the Hodge origin.}
 \end{definition}
 
-\begin{theorem}[扭曲变形的单侧 Hodge 延拓]\label{HD-oneSidedWall}
-在光滑复代数簇 $Y$ 中取仿射嵌入的光滑局部闭子簇 $j:Q\hookrightarrow Y$，线丛 $L$ 及其在 $\overline Q$ 上的边界方程 $f$。给定 $L^a$ 扭曲的混合 Hodge 模 $\mathcal M$，实数族 $f^s\mathcal M$ 的扭曲随 $a+s$ 变化。对固定 $s$ 及充分小的 $\epsilon>0$，在 $T^*Y$ 上有相干分次层的规范同构
+\begin{theorem}[One-sided Hodge extensions in a twisted deformation]\label{HD-oneSidedWall}
+Let $Y$ be a smooth complex algebraic variety. Fix an affine embedding of a smooth locally closed subvariety $j:Q\hookrightarrow Y$, a line bundle $L$ and an equation for the boundary in $\overline Q$ given by a section $f$. For an $L^a$-twisted mixed Hodge module $\mathcal M$ the real family $f^s\mathcal M$ has twist parameter $a+s$. For fixed $s$ and sufficiently small $\epsilon>0$ there are canonical isomorphisms of graded coherent sheaves on $T^*Y$
 \[
  \operatorname{gr}^F j_!(f^{s-\epsilon}\mathcal M)\simeq
  \operatorname{gr}^F j_!(f^s\mathcal M),\qquad
  \operatorname{gr}^F j_*(f^{s+\epsilon}\mathcal M)\simeq
  \operatorname{gr}^F j_*(f^s\mathcal M).
 \]
-在 $j_!\to j_*$ 为同构的参数区间上，中间延拓的关联分次同构类恒定。
+On any interval on which $j_!\to j_*$ is an isomorphism, the associated graded of the intermediate extension has constant isomorphism class.
 \record{HD-oneSidedWall}{Davis--Vilonen 2309.13215v3, Thms. 1.1 and 3.4, pp. 4, 19--20}{hodge.oneSidedWallCrossing}
 \evidence{source}
-\audit{两侧分次可在同一余切空间比较。原来的扭曲算子层随 $s$ 改变；壁处的结论区分 $j_!$ 和 $j_*$ 及逼近方向。}
+\audit{Both associated graded sheaves live on the same cotangent bundle. The original sheaf of twisted differential operators varies with $s$. At a wall one must distinguish the two extensions $j_!$ and $j_*$ and the direction of approach.}
 \end{theorem}
 \begin{proofnote}{HD-oneSidedWall}{reference}
-在边界的正规交叉模型上，沿每个不可约边界分量取 $V$ 滤过。变形指数增加 $s$ 相当于用 $s$ 乘该分量上方程的消失阶数来移动所选 $V$ 指标。正性保证消失阶数为正，故在固定 $s$ 的一侧跨越新指标前，$j_!$ 与 $j_*$ 各自使用的开、闭端点有明确方向。DV-L (3.2)--(3.3)、3.4 正是将这些局部不等式经过滤过推前变为余切空间上的规范同构，给出陈述中的两个方向；只比较底层算子模不能证明分次同构。在两延拓相等的开区间内，每点两侧都可用上述同构，故中间延拓的分次同构类局部恒定，因区间连通而恒定。
+On a normal crossings model of the boundary use the $V$-filtration along each irreducible component. Increasing the deformation exponent by $s$ shifts the chosen $s$-index by $V$ times the vanishing order of the equation along that component. Positivity makes the order strictly positive. Thus on either side of a fixed $s$, before another index is crossed, the open and closed endpoints for $j_!$ and $j_*$ determine the direction of comparison. DV-L (3.2)--(3.3) and 3.4 carry these local inequalities through filtered direct image to the canonical isomorphisms on the cotangent bundle, giving the two directions displayed above. Comparing the underlying differential modules alone would lose the graded assertion. On an open interval where both extensions agree, the isomorphisms apply on both sides of every point. Local constancy of the graded isomorphism class of the intermediate extension implies constancy by connectedness.
 \end{proofnote}
 
 \begin{theorem}[Vanishing on every Hodge layer]\label{HD-vanish}
@@ -67,42 +106,42 @@ For real dominant $\lambda_L$ and a twisted mixed Hodge module $\mathcal M$ on $
 Use the filtered vanishing theorem DV-L 1.3. For a strict sequence the level $p$ sequence of sheaves is exact. Its long exact sequence terminates at the obstruction $H^1$ of the first term, which vanishes. This establishes the asserted exactness.
 \end{proofnote}
 
-\begin{lemma}[整体截面与单层分次的比较映射]\label{HD-gradedSections}
-在任意环空间 $X$ 上，令 $F_{p-1}\mathcal M\subset F_p\mathcal M$ 为模层，记 $\mathcal G_p=F_p\mathcal M/F_{p-1}\mathcal M$。给 $V=\Gamma(X,\mathcal M)$ 赋诱导滤过 $F_pV=\Gamma(X,F_p\mathcal M)$。有自然单射
+\begin{lemma}[Comparing global sections with a single graded piece]\label{HD-gradedSections}
+On a ringed space $X$ let $F_{p-1}\mathcal M\subset F_p\mathcal M$ be an inclusion of sheaves of modules and put $\mathcal G_p=F_p\mathcal M/F_{p-1}\mathcal M$. Equip $V=\Gamma(X,\mathcal M)$ with the induced filtration $F_pV=\Gamma(X,F_p\mathcal M)$. There is a natural injection
 \[
  \operatorname{gr}_p^F V\longrightarrow\Gamma(X,\mathcal G_p).
 \]
-其余核规范同构于 $H^1(X,F_{p-1}\mathcal M)\to H^1(X,F_p\mathcal M)$ 的核。因此该比较为同构的充要条件是这一上同调映射为单射。
+Its cokernel is canonically isomorphic to the kernel of $H^1(X,F_{p-1}\mathcal M)\to H^1(X,F_p\mathcal M)$. Thus the comparison is an isomorphism exactly when this cohomology map is injective.
 \record{HD-gradedSections}{Sheaf cohomology long exact sequence for two consecutive filtration pieces; application to DV-L 5.2}{hodge.globalGradedComparison}
 \evidence{derived}
-\audit{逐个 $p$ 成立，既不要求 $\mathcal M$ 全局生成，又不要求整条滤过有界。此处不对各次数取无限乘积。}
+\audit{This holds for each $p$ without global generation of $\mathcal M$ or boundedness of the entire filtration. No infinite product over degrees occurs here.}
 \end{lemma}
 \begin{proofnote}{HD-gradedSections}{complete}
-对 $0\to F_{p-1}\mathcal M\to F_p\mathcal M\to\mathcal G_p\to0$ 取上同调长正合列。$\Gamma(F_p\mathcal M)\to\Gamma(\mathcal G_p)$ 的核恰为 $\Gamma(F_{p-1}\mathcal M)$，故它在商上诱导单射。其像是连接同态 $\partial:\Gamma(\mathcal G_p)\to H^1(F_{p-1}\mathcal M)$ 的核，且 $\operatorname{im}\partial$ 就是陈述中的上同调映射的核。于是局部可提升的符号能否用全局滤过截面代表，恰由 $\partial$ 测量。
+Take the long cohomology sequence of $0\to F_{p-1}\mathcal M\to F_p\mathcal M\to\mathcal G_p\to0$. The kernel of $\Gamma(F_p\mathcal M)\to\Gamma(\mathcal G_p)$ is exactly $\Gamma(F_{p-1}\mathcal M)$, giving the injection on the quotient. Its image is the kernel of the connecting homomorphism $\partial:\Gamma(\mathcal G_p)\to H^1(F_{p-1}\mathcal M)$, while $\operatorname{im}\partial$ is the kernel of the cohomology map in the statement. Thus $\partial$ measures the obstruction to representing a locally liftable symbol by a global filtered section.
 \end{proofnote}
 
-\begin{corollary}[占优扭曲下的逐次截面公式]\label{HD-dominantSections}
+\begin{corollary}[Sections in each degree for a dominant twist]\label{HD-dominantSections}
 \uses{HD-vanish,HD-gradedSections}
-在 HD-vanish 的旗簇、实占优扭曲和混合 Hodge 模假设下，对每个 $p$ 有 $\operatorname{gr}^F_p\Gamma\mathcal M=\Gamma(\operatorname{gr}^F_p\mathcal M)$（经自然比较同构），且 $H^i(X,\operatorname{gr}^F_p\mathcal M)=0$ 对 $i>0$ 成立。对严格短正合列 $0\to\mathcal M'\to\mathcal M\to\mathcal M''\to0$，各层截面及各分次截面都给出短正合列。若 $\Gamma\mathcal M=0$，各分次层也都没有非零整体截面。
+Under the hypotheses of HD-vanish on the flag variety, the real dominant twist and the mixed Hodge module, for each $p$ we have $\operatorname{gr}^F_p\Gamma\mathcal M=\Gamma(\operatorname{gr}^F_p\mathcal M)$ via the natural comparison, and $H^i(X,\operatorname{gr}^F_p\mathcal M)=0$ for $i>0$. For a strict short exact sequence $0\to\mathcal M'\to\mathcal M\to\mathcal M''\to0$, both the sections of each filtration step and those of each graded piece form short exact sequences. If $\Gamma\mathcal M=0$, every graded sheaf has zero global sections.
 \record{HD-dominantSections}{Davis--Vilonen 2309.13215v3, Thm. 1.3, Thm. 5.2 and Cor. 5.4; degreewise consequences}{hodge.dominantGradedAcyclicity}
 \evidence{derived}
-\audit{沿用扭曲混合 Hodge 模给出的 Hodge 滤过。奇异占优也适用；截面消失不能推出分次层本身为零。局部化等价所用的正则性见 X-localize。}
+\audit{Use the Hodge filtration of the twisted mixed Hodge module. Singular dominant twists are allowed. A graded sheaf may survive even if its global sections vanish. See X-localize for the regularity hypothesis in the localization equivalence.}
 \end{corollary}
 \begin{proofnote}{HD-dominantSections}{complete}
 \uses{HD-vanish,HD-gradedSections}
-HD-vanish 使前条的 $H^1(X,F_{p-1}\mathcal M)$ 为零，故自然单射满。长正合列中 $H^i(X,\mathcal G_p)$ 两侧的 $H^i(X,F_p\mathcal M)$ 和 $H^{i+1}(X,F_{p-1}\mathcal M)$ 也都为零，给出正次数消失。严格性保证原短正合列在每个 $F_p$ 上短正合；取截面后最左项在一次上同调的消失保证满射。再对 $p-1$ 与 $p$ 的两行逐列取商，得逐分次的正合性，借比较同构可将它写成分次层的截面短正合列。当 $V=0$ 时每个 $F_p V$ 都为零，第一式立即给出最后结论。深层输入只在对 $F_p$ 的消失，其余为逐次的正合列论证。
+By HD-vanish the group $H^1(X,F_{p-1}\mathcal M)$ in the preceding comparison vanishes, so the natural injection is surjective. In the long exact sequence the groups flanking $H^i(X,\mathcal G_p)$, namely $H^i(X,F_p\mathcal M)$ and $H^{i+1}(X,F_{p-1}\mathcal M)$, also vanish in positive degree. Strictness gives a short exact sequence at each $F_p$. Vanishing of first cohomology for its left term preserves surjectivity on sections. Taking the termwise quotient of the rows in degrees $p-1$ and $p$ gives exactness on graded pieces. The comparison isomorphism identifies this sequence with the short exact sequence of sections of the graded sheaves. When $V=0$, each $F_p V$ vanishes, so the first formula gives the last assertion. The only deep input is vanishing for $F_p$. The other steps use exact sequences one degree at a time.
 \end{proofnote}
 
-\begin{example}[好算子滤过仍可漏掉全局符号]\label{HD-goodCounterexample}
+\begin{example}[A good filtration can miss a global symbol]\label{HD-goodCounterexample}
 \uses{HD-gradedSections}
-取 $X=\mathbb P^1_{\mathbb C}$，$\mathcal M=\mathcal O_X^2$ 带平凡联络，作为左 $\mathcal D_X$ 模。取齐次坐标 $z_0,z_1$，令 $F_0$ 为 $\mathcal O(-2)$ 经 $a\mapsto(-z_1^2a,z_0^2a)$ 的像，$F_{p}=0$（$p<0$），$F_p=\mathcal M$（$p\ge1$）。这是相对于算子阶数的好滤过。比较映射在 $p=1$ 的像只有二维，$\Gamma(\operatorname{gr}^F_1\mathcal M)$ 却是三维。
+Take $X=\mathbb P^1_{\mathbb C}$ and equip $\mathcal M=\mathcal O_X^2$ with its trivial connection as a left $\mathcal D_X$-module. In homogeneous coordinates $z_0,z_1$ let $F_0$ be the image of $\mathcal O(-2)$ under $a\mapsto(-z_1^2a,z_0^2a)$. Set $F_{p}=0$ for $p<0$ and $F_p=\mathcal M$ for $p\ge1$. This filtration is good for the order filtration on differential operators. At $p=1$ the comparison has two-dimensional image, whereas $\Gamma(\operatorname{gr}^F_1\mathcal M)$ has dimension three.
 \record{HD-goodCounterexample}{Elementary construction on the projective line; homogeneous polynomials of degree two}{hodge.goodFiltrationFailure}
 \evidence{derived}
-\audit{例子用于检验任意好滤过的推广；没有为这条滤过指定混合 Hodge 模结构。}
+\audit{This tests an extension to arbitrary good filtrations. No mixed Hodge module structure has been specified for this filtration.}
 \end{example}
 \begin{proofnote}{HD-goodCounterexample}{complete}
 \uses{HD-gradedSections}
-$(u,v)\mapsto z_0^2u+z_1^2v$ 将 $\mathcal O_X^2$ 满射到 $\mathcal O_X(2)$，因为两个系数无公共零点；在两张标准仿射图检验，其核正是 $F_0$。阶零算子保 $F_0$，高阶算子作用于 $F_0$ 落在 $\mathcal M=F_1$ 中，故阶数相容。分次模只有两层，均为相干线丛；局部有限个 $\mathcal O_X$ 生成元亦是有限个 $\operatorname{gr}\mathcal D_X$ 生成元，得好滤过。$\mathcal O(-2)$ 无非零整体截面，$\Gamma(\mathcal O_X^2)=\mathbb C^2$。这两个常数方向分别映至 $z_0^2,z_1^2$，而 $\Gamma(\mathcal O_X(2))$ 中尚有 $z_0z_1$。故余核一维；其元素给上一引理中提升障碍的一个显式代表。
+The map $(u,v)\mapsto z_0^2u+z_1^2v$ sends $\mathcal O_X^2$ onto $\mathcal O_X(2)$ because the two coefficients have no common zero. Checking on the two standard affine charts identifies its kernel with $F_0$. Operators of order zero preserve $F_0$, and operators of higher order send $F_0$ into $\mathcal M=F_1$, giving compatibility with order. The graded module has only two pieces, both coherent line bundles. Finitely many local $\mathcal O_X$-generators also generate over $\operatorname{gr}\mathcal D_X$, so the filtration is good. The bundle $\mathcal O(-2)$ has no nonzero global sections and $\Gamma(\mathcal O_X^2)=\mathbb C^2$. The two constant directions map to $z_0^2,z_1^2$ respectively, but $\Gamma(\mathcal O_X(2))$ also contains $z_0z_1$. The cokernel has dimension one, giving an explicit representative of the lifting obstruction in the preceding lemma.
 \end{proofnote}
 
 \begin{theorem}[Generation and the regular Hodge globalization]\label{HD-generate}
@@ -133,56 +172,56 @@ For the extended equivariance of DV-L the equality retains the two Cartan involu
 Use DV-L 10.1--2, summarized in 1.9, on the pure object and its polarization. Their argument compares signatures in a deformation using one-sided Hodge extension and filtered vanishing. Reading the extended character on each compact type and each eigenspace gives the refined assertion. Forgetting the involution combines the two eigenspaces and cannot by itself recover the sign of the invariant form.
 \end{proofnote}
 
-\begin{theorem}[分裂情形最低层的评价映射]\label{HD-splitFiber}
+\begin{theorem}[Evaluation on the lowest step in the split case]\label{HD-splitFiber}
 \uses{HD-generate,X-simple}
-在 DV-L 9.3 的几何群类，假设基群模中心分裂，$\lambda$ 实占优，简单缓增层 $j_{!*}\gamma$ 来自开 $K$ 轨道 $Q$。取规范 Hodge 次数使最低层为 $F_0$。在 $x\in Q$ 上，以 $\eta=\gamma_x$ 记稳定子表示。评价将 $\Gamma(F_0j_{!*}\gamma)$ 同构到 $\eta$，左边的作用给出 $\eta$ 上的不可约 $K$ 表示，并使 $F_0j_{!*}\gamma$ 等变同构于 $\mathcal O_X\otimes\eta$。
+In the class of groups of DV-L 9.3, assume the underlying group is split modulo its center, $\lambda$ is real dominant and the simple tempered sheaf $j_{!*}\gamma$ comes from an open $K$-orbit $Q$. Normalize Hodge degrees so the lowest step is $F_0$. At $x\in Q$ write $\eta=\gamma_x$ for the stabilizer representation. Evaluation identifies $\Gamma(F_0j_{!*}\gamma)$ with $\eta$. The action on the source gives $\eta$ an irreducible representation of $K$ and identifies $F_0j_{!*}\gamma$ equivariantly with $\mathcal O_X\otimes\eta$.
 \record{HD-splitFiber}{Davis--Vilonen 2309.13215v3, sec. 9.3, Prop. 9.5, pp. 62--63}{hodge.splitTemperedFiber}
 \evidence{source}
-\audit{高秩局部系统允许核在 $\eta$ 上非平凡。球形的线性例取 $\eta$ 平凡；一般纤维的 $K$ 作用来自评价同构。}
+\audit{Higher-rank local systems allow nontrivial kernel action on $\eta$. The spherical linear example has trivial $\eta$. In general the $K$-action on the fiber comes from the evaluation isomorphism.}
 \end{theorem}
 \begin{proofnote}{HD-splitFiber}{reference}
 \uses{HD-generate}
-DV-L 9.5 先沿每个简单根的 $\mathbb P^1$ 纤维作非特征限制；clean 的秩一实根模型使首层在这些纤维上平凡。由 5.3 的逐层生成得到 $\Gamma(F_0)\otimes\mathcal O_X\to F_0$ 满。若一个截面在 $x$ 消失，沿相应简单根的纤维限制为平凡丛的常截面，故沿该纤维都消失。原文在开轨道上的简单根纤维连通论证使消失传遍该轨道；首层无挠，遂处处为零。故在 $x$ 的评价单，结合满射即为同构。由等变性推广到开轨道，评价满射的核是局部自由层中的无挠子层，在稠密开集为零即为零。此得全旗簇上的平凡丛；纤维表示原对稳定子不可约，扩展到 $K$ 后仍不可约。
+DV-L 9.5 first takes noncharacteristic restrictions to the $\mathbb P^1$-fibers of the simple roots. The clean rank-one model for a real root makes the first step trivial on these fibers. Generation at each step in 5.3 gives a surjection $\Gamma(F_0)\otimes\mathcal O_X\to F_0$. If a section vanishes at $x$, it restricts on the corresponding simple-root fiber to a constant section of a trivial bundle and hence vanishes on that fiber. The connectivity argument of the paper propagates vanishing along simple-root fibers throughout the open orbit. Torsion-freeness of the first step then forces global vanishing. Evaluation at $x$ is thus injective and hence an isomorphism. Equivariance extends this conclusion over the open orbit. The kernel of the evaluation surjection is a torsion-free subsheaf of a locally free sheaf and vanishes on a dense open set, so it vanishes everywhere. This trivializes the bundle on the full flag variety. The fiber representation is irreducible under the stabilizer, so it remains irreducible when extended to $K$.
 \end{proofnote}
 
-\begin{proposition}[从整体符号检验 PBW 生成]\label{HD-pbwSymbolTest}
+\begin{proposition}[Testing PBW generation by global symbols]\label{HD-pbwSymbolTest}
 \uses{HD-dominantSections}
-令 $V=\Gamma(X,\mathcal M)$ 处于 HD-dominantSections 的条件下，取 $c$ 使层滤过在 $c$ 以下为零。全局的 $\mathfrak g$ 作用按算子阶数保持移位滤过。$F_{c+j}V=U_{\le j}(\mathfrak g)F_cV$ 对每个 $j\ge0$ 成立，当且仅当下面的整体符号乘法对每个 $j\ge0$ 都满射：
+Let $V=\Gamma(X,\mathcal M)$ satisfy the hypotheses of HD-dominantSections. Choose $c$ so the sheaf filtration vanishes below $c$. The global $\mathfrak g$-action respects the filtration with shifts given by operator order. We have $F_{c+j}V=U_{\le j}(\mathfrak g)F_cV$ for every $j\ge0$ if and only if the following multiplication of global symbols is surjective for every $j\ge0$.
 \[
  \operatorname{Sym}^j(\mathfrak g)\otimes \Gamma(X,F_c\mathcal M)
  \longrightarrow \Gamma(X,\operatorname{gr}^F_{c+j}\mathcal M).
 \]
 \record{HD-pbwSymbolTest}{PBW theorem and filtered lifting; apply DV-L 5.2, compare the distinction before 9.3 and Thm. 9.7}{hodge.globalPBWSymbolCriterion}
 \evidence{derived}
-\audit{左端取全局 Lie 代数的符号；层上用局部向量场生成与此满射有别。中心商上的 PBW 滤过取包络代数阶数的像，同一检验适用。}
+\audit{The left side uses symbols from the global Lie algebra. Generation by local vector fields on the sheaf alone does not imply this surjectivity. For a central quotient use the image of the PBW filtration of the enveloping algebra and apply the same test.}
 \end{proposition}
 \begin{proofnote}{HD-pbwSymbolTest}{complete}
 \uses{HD-dominantSections}
-对次数为 $j$ 的对称张量选 PBW 提升至 $U_{\le j}$，作用于首层截面，再将结果模 $F_{c+j-1}V$。提升之差在 $U_{\le j-1}$ 中，故此符号无关选择。占优截面公式把模去低次项的值域识别为右端的全体截面。若 PBW 已生成，给定分次截面提升至 $F_{c+j}V$，用阶数至多 $j$ 的算子写出，取其最高阶符号即得满射。反之，取 $v\in F_{c+j}V$，由满射选有限个符号张量表示其最高次类，再取相应算子提升。将这些算子作用在首层的和从 $v$ 中减去，余项降至 $F_{c+j-1}V$。从 $F_{c-1}V=0$ 起按 $j$ 归纳，得到所需生成式。这个论证没有将局部乘法的满性擅自搬到全局。
+Lift a symmetric tensor of degree $j$ by PBW to $U_{\le j}$, act on a section of the first step and reduce modulo $F_{c+j-1}V$. Two lifts differ by an element of $U_{\le j-1}$, so the symbol is well defined. The dominant sections formula identifies the target after reduction with all sections on the right. Given PBW generation, lift a graded section to $F_{c+j}V$ and write it using operators of order at most $j$. Their top symbols give surjectivity. Conversely, for $v\in F_{c+j}V$ choose finitely many symbol tensors representing its top class by surjectivity, and lift to operators. Subtract from $v$ the sum of their actions on first-step sections. The remainder lies in $F_{c+j-1}V$. Starting with $F_{c-1}V=0$, induction on $j$ proves generation without passing from local to global surjectivity.
 \end{proofnote}
 
-\begin{theorem}[分裂缓增模的关联分次]\label{HD-splitGraded}
+\begin{theorem}[The associated graded of a split tempered module]\label{HD-splitGraded}
 \uses{HD-splitFiber,A-moment,A-variety}
-沿用上条设定，以 $U_\lambda$ 记精确无穷小特征中心商。作用给滤过同构 $\mathcal D_\lambda\otimes_{U(\mathfrak k)}\eta\simeq j_{!*}\gamma$ 与 $U_\lambda\otimes_{U(\mathfrak k)}\eta\simeq\Gamma(j_{!*}\gamma)$；左边分别取阶数及 PBW 诱导滤过。令 $\mathcal N_K^*=\mathcal N^*\cap(\mathfrak g/\mathfrak k)^*$ 带约化结构，$\mu:T^*X\to\mathcal N^*$ 为 Springer 映射。两侧的层和截面的关联分次分别为 $\mathcal O_{\mu^{-1}(\mathcal N_K^*)}\otimes\eta$ 与 $\mathbb C[\mathcal N_K^*]\otimes\eta$，逆像按概形取。
+In the setting of HD-splitFiber let $U_\lambda$ denote the central quotient at the exact infinitesimal character. The action induces filtered isomorphisms $\mathcal D_\lambda\otimes_{U(\mathfrak k)}\eta\simeq j_{!*}\gamma$ and $U_\lambda\otimes_{U(\mathfrak k)}\eta\simeq\Gamma(j_{!*}\gamma)$, with the induced order and PBW filtrations on the respective sources. Give $\mathcal N_K^*=\mathcal N^*\cap(\mathfrak g/\mathfrak k)^*$ its reduced structure and let $\mu:T^*X\to\mathcal N^*$ be the Springer map. The associated graded sheaf and the associated graded of sections are respectively $\mathcal O_{\mu^{-1}(\mathcal N_K^*)}\otimes\eta$ and $\mathbb C[\mathcal N_K^*]\otimes\eta$, with scheme-theoretic inverse image.
 \record{HD-splitGraded}{Davis--Vilonen 2309.13215v3, Thm. 9.7(1)--(2), p. 63 and Rem. 9.6}{hodge.splitTemperedGraded}
 \evidence{source}
-\audit{此处得到等变分次模，因而在截面端的每个顶维分支泛点长度为 $\dim\eta$。取秩会忘去核在 $\eta$ 上的作用。对一般缓增模目前只使用 HD-temperedGeneration 的局部生成结论。}
+\audit{These are equivariant graded modules. On sections the length at the generic point of each top-dimensional component is $\dim\eta$. Taking the rank forgets the action of the kernel on $\eta$. For general tempered modules we use only the local generation result of HD-temperedGeneration.}
 \end{theorem}
 \begin{proofnote}{HD-splitGraded}{reference}
 \uses{HD-splitFiber,A-moment,HD-pbwSymbolTest}
-DV-L 9.7 的特殊群类保证有第零层的全局生成空间 $\eta$。从它的作用得到滤过态射 $\mathcal D_\lambda\otimes_{U(\mathfrak k)}\eta\to j_{!*}\gamma$。关键是证明此态射严格并识别核。原文引理 9.8--9.11 处理 PBW 的分次与余切原像、滤过对偶和底层算子模识别。原文的对偶态射在第零层截面上是不可约 $K$ 模之间的非零同构；利用相应诱导模由这一层生成，得到滤过分裂，再与底层同构合用得到滤过同构。对偶回去给层上结论，取截面用原文的滤过截面计算。在这个模型中，$\mathcal N_K^*$ 是嵌入 $\mathfrak g^*$ 的闭锥，其坐标环由 $\operatorname{Sym}(\mathfrak g)$ 满射得到。因而在原文已识别截面分次为 $\mathbb C[\mathcal N_K^*]\otimes\eta$ 后，逐次符号都由全局算子与首层 $\eta$ 生成，亦可用 HD-pbwSymbolTest 逐次提升。在每个顶维分支泛点局部化得到其函数域，故局部长度为 $\dim\eta$。这里长度可直接取；前面的识别涉及概形逆像及对偶，不能只用矩映射的集合值来替代。
+For the special class of groups in DV-L 9.7, the zeroth step has a space $\eta$ of global generators. Its action gives the filtered morphism $\mathcal D_\lambda\otimes_{U(\mathfrak k)}\eta\to j_{!*}\gamma$. The essential tasks are strictness and identification of the kernel. Lemmas 9.8--9.11 of that paper address the PBW associated graded and the cotangent inverse image, filtered duality and the underlying differential module. The dual morphism on sections in degree zero is a nonzero isomorphism between irreducible $K$-modules. Generation of the corresponding induced module by this step gives a filtered splitting. Combined with the underlying isomorphism it gives a filtered isomorphism. Dualizing back proves the sheaf assertion, and the filtered section calculation in the paper gives the result on sections. In this model $\mathcal N_K^*$ is a closed cone in $\mathfrak g^*$ whose coordinate ring is a quotient of $\operatorname{Sym}(\mathfrak g)$. Once the graded module of sections has been identified with $\mathbb C[\mathcal N_K^*]\otimes\eta$, all symbols in each degree come from global operators and the first step $\eta$. One can also lift them degree by degree using HD-pbwSymbolTest. At the generic point of each top-dimensional component the reduced coordinate ring localizes to the function field, giving length $\dim\eta$. This last computation is direct. The earlier identification needs the scheme-theoretic inverse image and duality, which the set-theoretic moment map alone cannot provide.
 \end{proofnote}
 
-\begin{theorem}[缓增简单层的局部滤过生成]\label{HD-temperedGeneration}
+\begin{theorem}[Local filtered generation for a simple tempered sheaf]\label{HD-temperedGeneration}
 \uses{X-simple,HD-generate}
-按 DV-L 的 $\mathcal D_\lambda$ 记号，$\lambda$ 实占优，$\mathcal M=j_{!*}\gamma$ 是非零整体截面的不可约 Harish--Chandra 层。设支撑轨道的 Cartan 对合满足 $\theta_Q\lambda=\lambda$。则其截面是缓增模，而且设 $c$ 为首个非零 Hodge 滤过次数，在规范 Hodge 结构下有 $F_{c+j}\mathcal M=(F_j\mathcal D_\lambda)F_c\mathcal M$ 对所有 $j\ge0$ 成立。
+In the $\mathcal D_\lambda$ notation of DV-L suppose $\lambda$ is real dominant and $\mathcal M=j_{!*}\gamma$ is an irreducible Harish--Chandra sheaf with nonzero global sections. Assume that the Cartan involution of the supporting orbit satisfies $\theta_Q\lambda=\lambda$. Then its module of sections is tempered. If $c$ is the first nonzero Hodge filtration degree, the normalized Hodge structure satisfies $F_{c+j}\mathcal M=(F_j\mathcal D_\lambda)F_c\mathcal M$ for all $j\ge0$.
 \record{HD-temperedGeneration}{Davis--Vilonen 2309.13215v3, Def. 9.1, Thm. 9.2(1), p. 61; HMSW II Cor. 11.7}{hodge.temperedLocalGeneration}
 \evidence{source}
-\audit{这是层上的算子阶数生成。整体截面上的 PBW 生成涉及截面空间乘积映射的满性；不能直接从层等式取得。}
+\audit{This is generation by operator order on the sheaf. PBW generation on global sections requires surjectivity of multiplication on spaces of sections, which does not follow directly from the sheaf equality.}
 \end{theorem}
 \begin{proofnote}{HD-temperedGeneration}{reference}
 \uses{HD-splitGraded}
-按 DV-L 9.4，缓增使相应部分旗簇中的轨道闭，且支撑轨道沿其纤维是一分裂 Levi 的开轨道。在纤维上取 9.7 已知的首层生成；沿齐性底等变搬运，在轨道闭包的模型上得到纤维方向的分次生成。最后用 4.1 的闭嵌入公式：分次推前以法向的对称代数扩充，另乘法向行列式并平移余维。新增的正次生成元是切算子符号，因此余维平移后的最低分次仍生成整体分次作为 $\operatorname{Sym}(T_X)$ 模。按次数提升，即得滤过的局部算子生成。此处沿用该文的纤维比较和闭嵌入公式；它们未给任意全局截面都由最低全局截面作 PBW 生成。
+By DV-L 9.4, temperedness makes the orbit in the corresponding partial flag variety closed, and the supporting orbit in each fiber is an open orbit of a split Levi. Use generation by the lowest step on the fiber from 9.7. Equivariant transport over the homogeneous base gives graded generation in the fiber directions on the orbit closure model. Now apply the closed embedding formula of 4.1. Graded direct image adjoins the symmetric algebra of the normal bundle, tensors with its determinant and shifts by codimension. The new generators of positive degree are symbols of differential operators. The lowest graded piece after the shift therefore generates the entire associated graded as a $\operatorname{Sym}(T_X)$-module. Lifting degree by degree gives local filtered generation. The fiber comparison and closed embedding formula used here give no general PBW generation assertion for global sections by their lowest step.
 \end{proofnote}
 
 \begin{theorem}[One global Cartan sign on the Hodge grades]\label{HD-unitary}
@@ -199,7 +238,7 @@ Use DV-L Theorem 1.8 for the filtered Cartan action. By \ref{HD-polar} the compa
 \section{Signature and graded multiplicity}\label{sec:HD-jantzen}
 
 \begin{theorem}[Weight, purity and polarization of Jantzen layers]\label{HD-jantzen}
-\uses{AT-jantzen,X-simple}
+\uses{X-simple,X-intermediateImage}
 In DV-M use the deformation of a polarized twisted orbit coefficient $\gamma$ specified in Sections 3.2--3.3, with parameter $s$, and the comparison of its shriek and star extensions. For $r\geq0$, $\operatorname{Gr}^{J}_{-r}j_!\gamma$ is pure of weight $\dim U-r$ in the normalization of a weight-zero variation on $U$. Dividing the induced pairing by $s^r$ gives a polarization on this layer.
 \record{HD-jantzen}{DV-M 2202.08797v3, Thms. 3.1--2 and 7.4}{hodge.jantzen}
 \evidence{source}
@@ -252,7 +291,7 @@ Work with the linear group, complexified maximal compact subgroup $K$ and real t
 Here $t_1^p t_2^q$ records the tensor factor $\mathbb C^{-p,-q}$.
 \record{HD-flagBases}{DV-M 2202.08797v3, Props. 2.2--2.3, pp. 11--12}{hodge.flagTransition}
 \evidence{source}
-\audit{Use \ref{V-lineTransport} when changing the twist. After forgetting Hodge degrees the common columns of \ref{V-familyColumns} apply in the overlapping linear range. The commutative Cartan fixed subgroup belongs to this flag model. This gives no rank-one assertion for a complete ABV coefficient on the dual parameter space, or for a nonlinear cover.}
+\audit{Use \ref{V-lineTransport} when changing the twist. After forgetting Hodge degrees the common columns of \ref{V-familyColumns} apply in the overlapping linear range. The commutative fixed torus belongs to this flag model. The ordinary ABV enhancement on the dual space has its own rank argument in \ref{B-lineEnhancements}. Neither calculation implies a rank-one assertion for a nonlinear cover.}
 \end{theorem}
 \begin{proofnote}{HD-flagBases}{reference}
 Use the fiber equivalence of Proposition 2.3. Commutativity and the scalar differential force irreducible fibers to be lines. A simple pure constituent is an intermediate extension with a Hodge type shift. The weight filtration gives the simple basis. The other two extensions restrict to the same coefficient on the defining orbit and their differences from the intermediate extension have smaller support. Induction in the finite orbit order gives unitriangular changes of basis as in Proposition 2.2.
@@ -277,6 +316,56 @@ where $\rho_R$ is the half sum of positive real roots. The orientation number $o
 Use the orbit dimension formula in DV-M 2.6 and subtract the integral count. Imaginary roots are integral by the character condition. Each omitted real root contributes $1$ to $\ell-I$ and $1/2$ to $N_\lambda/2$. Its contribution on the right is $\mathbf 1_{\epsilon_\alpha=1}-1/2=\epsilon_\alpha/2$. An omitted complex root with positive image contributes $1/2$ to $\ell-I$ and zero to $o$, and one with negative image contributes $1$ and $1/2$ respectively. In both cases the net contribution vanishes. This gives Proposition 2.7.
 \end{proofnote}
 
+\begin{proposition}[The flag line at a regular dominant parameter]\label{HD-markedLift}
+\uses{HD-flagBases,AT-cartanDictionary,AT-realOrdering,AT-commonFlagLine,AT-finalDictionary,V-markedOrbits,V-realCartanParts,V-globalSeeds}
+Use the full real points of a connected reductive algebraic group and assume the real points connected. Write $K$ for the complexified maximal compact subgroup on the flag variety. Fix $\mu$ real, regular and dominant on the universal Cartan. Put $\lambda=\mu-\rho$, the unshifted twist of Davis--Vilonen. Ordinary ALTV parameters of infinitesimal character $\mu$ correspond bijectively to the coefficients of \ref{HD-flagBases} by
+\[
+        \Gamma\longmapsto (U,\lambda,\Lambda),\qquad
+        U=K B^-,\qquad
+        \Lambda|_T=\chi_P,\qquad
+        \chi_P=(\Lambda^{\rm can}/\rho_P)|_T .
+\]
+Here $P$ is the full positive system making the transported differential dominant, $B^-$ has the negative root spaces and $\Lambda^{\rm can}$ is the ABV character for the real positives of $P$. The target character $\Lambda$ is on $H^{\theta_U}$, where $H$ denotes the universal algebraic Cartan.
+\record{HD-markedLift}{DV-M, sections 2.2 and 2.4. Comparison with ABV (11.2), (17.10) and ALTV (6.4)}{hodge.markedLift}
+\evidence{derived}
+\audit{The symbol $\Lambda$ in DV-M is a stabilizer character. It differs from the ALTV discrete parameter and from the half-sum character upstairs. For disconnected real points a compact determinant can intervene in the group-to-flag comparison.}
+\end{proposition}
+\begin{proofnote}{HD-markedLift}{complete}
+Regularity makes the dominant marking unique. In that marking the imaginary ordering required by the label is the one induced by $P$. Use \ref{V-markedOrbits} for the orbit and \ref{V-realCartanParts} for the identification of the fixed algebraic torus with the complexification of the full compact Cartan part. The character in \ref{AT-cartanDictionary} has differential $\lambda$ there and gives the line of \ref{AT-commonFlagLine}. The return character in \ref{V-globalSeeds} includes all components.
+
+Conversely choose a stable Cartan at the orbit. Restrict the given character to $T$, multiply by $\rho_P$ on the canonical cover and extend to the split vector group with differential $\mu|_{\mathfrak a}$. This recovers a unique type-one character for the chosen real positives. There are no singular roots, so the finality tests impose no further condition. Use \ref{AT-realOrdering} and \ref{AT-finalDictionary} to recover the ALTV parameter. Changing the stable representative only conjugates the data by \ref{V-markedOrbits}. The two procedures invert one another.
+\end{proofnote}
+
+\begin{lemma}[A common integral grading and orientation]\label{HD-lengthComparison}
+\uses{HD-markedLift,HD-orientationShift,AT-parityDictionary,AT-orientation,AT-lengthDictionary,B-rootCodimension,B-lengthData}
+In \ref{HD-markedLift} write $N=|P|$, $N_I=|P_I|$, and use $l_B,b$ of \ref{B-lengthData}. For a label $x$,
+\[
+ I_x=N_I+l_B(x),\qquad \ell_x=N-b_x+l_B(x),\qquad
+ \ell_x-I_x=N-N_I-b_x.
+\]
+The orientation number of DV-M equals the ALTV number $o(x)$. On the support of the ordinary character matrix and its inverse,
+\[
+ I_y-I_x=l_A(y)-l_A(x),\qquad
+ (\ell_x-I_x)-(\ell_y-I_y)=b_y-b_x .
+\]
+The second identity holds for any two labels at this fixed twist.
+\record{HD-lengthComparison}{Root comparison of ABV 16.16 and 16.21, ALTV 18.1 and 20.5, DV-M 2.5--7}{hodge.lengthComparison}
+\evidence{derived}
+\audit{The root count $b$ is evaluated in the dominant full system. In the real-root formula $\rho_R$ means the half sum for the real subsystem. The dual parameter-space dimension does not enter any of these identities.}
+\end{lemma}
+\begin{proofnote}{HD-lengthComparison}{complete}
+The two weights $\lambda$ and $\mu$ have the same integral roots because $\rho$ pairs integrally with all coroots. The integral count of \ref{HD-orientationShift} removes precisely $n_n+p_I$, which equals $-l_B$ by \ref{B-rootCodimension}. The codimension calculation there gives the second absolute formula. Subtraction gives the third. Since $N,N_I$ are common, the differences follow from \ref{AT-lengthDictionary}.
+
+For a nonintegral positive real root $\beta$, set $h_\beta=\langle\rho-\rho_R,\beta^\vee\rangle$. This is an integer. By \ref{AT-parityDictionary},
+\[
+ (-1)^{\lfloor\langle\lambda+\rho_R,\beta^\vee\rangle\rfloor}\Lambda(m_\beta)
+ =
+ (-1)^{\lfloor\langle\mu,\beta^\vee\rangle\rfloor}
+           \gamma_{\mathfrak q}(m_\beta).
+\]
+For a nonintegral complex root, $\theta\beta<0$ exactly when its partner $-\theta\beta$ is positive. On this set the partner involution is fixed-point-free. The half count thus gives exactly the pairs of \ref{AT-orientation}.
+\end{proofnote}
+
 \begin{theorem}[Recovering both Hodge degrees from the ordinary polynomial]\label{HD-twoGradings}
 \uses{HD-flagBases,HD-orientationShift}
 For two labels of the same real twist let $\Delta f=f(\gamma')-f(\gamma)$, with $\gamma'$ the row and $\gamma$ the column. Put $d=\Delta(\ell-I)$. With the bases of \ref{HD-flagBases} and ordinary Lusztig--Vogan multiplicity polynomial $Q$,
@@ -287,7 +376,7 @@ For two labels of the same real twist let $\Delta f=f(\gamma')-f(\gamma)$, with 
 \]
 \record{HD-twoGradings}{DV-M 2202.08797v3, Prop. 2.8 and Thm. 2.9, p. 13, proof in sec. 5}{hodge.bigradedMultiplicities}
 \evidence{source}
-\audit{The mixed polynomial may require half-powers of $u$. The resulting Hodge bidegrees on nonzero terms are integral. No assumption on survival of global sections enters here.}
+\audit{The mixed polynomial can require half-powers of $u$. The resulting Hodge bidegrees on nonzero terms are integral. No assumption on survival of global sections enters here. DV-M Proposition 5.14(1) prints a primed index on the right. Hermitian self-duality of the intermediate extension there gives the same index as on the left.}
 \end{theorem}
 \begin{proofnote}{HD-twoGradings}{reference}
 The first identity is the integral-length comparison in DV-M Proposition 2.8. For the second, the proof in Section 5 calculates the rank-one Hecke operations on standard extensions, in particular the nonintegral real-root operation of 5.12. Rescale each label by its Hodge shift. The ratios cancel the asymmetric factors in the operation matrices, leaving the mixed operations with variable $t_1t_2$. The compatibility with Hermitian duality and triangular uniqueness of the canonical basis in 5.13--17 transfer this identification to intermediate extensions. Undoing the two rescalings gives the stated row minus column exponent. The rank-one calculation and duality are essential inputs to Theorem 2.9.
@@ -331,6 +420,65 @@ Integral translation leaves the set of integral roots unchanged. The orbit and i
 On the enhanced torsor the translation changes the weak torus action and preserves the underlying variation of type $(0,0)$. Equivalently the tensor line has this Hodge type, so the equivalence and its inverse commute with the two Hodge degree shifts. They carry each lower, upper and intermediate extension to its transported extension by \ref{V-lineTransport}. Applying the equivalence to the basis expansion proves equality of $Q^h$ after relabeling. Specialization gives the mixed equality, and the unchanged integral length correction in \ref{HD-twoGradings} gives the last equality.
 \end{proofnote}
 
+\begin{proposition}[Relevance is the survivor test on the same flag]\label{HD-relevantLift}
+\uses{HD-markedLift,HD-relevance,HD-familyShift,AT-coherentTau,AT-wallEmbedding,AT-parityDictionary,AT-commonTranslation,V-lineTransport}
+Keep the connected linear group of \ref{HD-markedLift}, and take $\mu_0$ real dominant, possibly singular. Use a dominant regular lift $\mu_1=\mu_0+\phi$ by an algebraic weight, for example $\phi=2\rho$, in the same full chamber. Write $\lambda_i=\mu_i-\rho$. For a twisted line $x=(U,\lambda_0,\Lambda)$ write $x_1=(U,\lambda_1,\Lambda\phi)$ and let $\Gamma_1$ be its regular label. Then
+\[
+ x\ \text{is relevant}\quad\Longleftrightarrow\quad
+             \tau(\Gamma_1)\cap\Pi_0=\varnothing .
+\]
+The correspondence $\Gamma_0\mapsto x$ given by $\Gamma_1=t\Gamma_0$ is a bijection of singular labels with relevant lines. Its inverse uses the negative character shift. It preserves the marked compact datum with that shift.
+\record{HD-relevantLift}{DV-M Prop. 4.2 and Def. 5.5. ALTV Thm. 16.6 and Cor. 16.9. Direct wall comparison}{hodge.relevantLift}
+\evidence{derived}
+\audit{The dominance hypothesis applies to the full root system. The proof uses simple roots of the full system only because the weight lies in the closed full chamber. The injection is on simple labels.}
+\end{proposition}
+\begin{proofnote}{HD-relevantLift}{complete}
+A positive root vanishing on $\mu_0$ lies in the subsystem generated by the vanishing simple roots. Indeed its coroot is a nonnegative combination of simple coroots, and every term contributing to a zero pairing has zero pairing. This entire subsystem is integral. Its full simple roots remain simple among positive integral roots. A nonsimple positive root in it decomposes as a sum of two positive roots in it, so it cannot be integral-simple. Thus $\Pi_0$ is exactly the set of full simple roots tested in \ref{HD-relevance}.
+
+For imaginary and complex simple roots the two exclusions in \ref{AT-coherentTau} now agree literally with relevance. A real simple root $\alpha$ in $\Pi_0$ is also simple in the real subsystem. Both $\rho$ and $\rho_R$ pair to one with its coroot. Hence $h_\alpha=0$ in \ref{AT-parityDictionary}. Write $n=\langle\phi,\alpha^\vee\rangle$. On the regular line,
+\[
+       \gamma_{\mathfrak q,1}(m_\alpha)
+            =\Lambda(m_\alpha)(-1)^n,\qquad
+       \langle\mu_1,\alpha^\vee\rangle=n.
+\]
+The real test therefore excludes precisely $\Lambda(m_\alpha)=-1$. This proves the equivalence. Integral transport is invertible by \ref{V-lineTransport} and \ref{HD-familyShift}. Apply \ref{HD-markedLift}, \ref{AT-wallEmbedding} and the identification of the injection in \ref{AT-commonTranslation}. The inverse compact shift follows from the same transport.
+\end{proofnote}
+
+\begin{theorem}[The ordinary polynomial used in the Hodge calculation]\label{HD-ordinaryTable}
+\uses{HD-markedLift,HD-lengthComparison,HD-relevantLift,HD-twoGradings,HD-familyShift,B-ordinaryPolynomial,V-canonicalPolynomial,AT-klRegular,AT-klSingular,AT-dualStalk}
+Use the common ordinary setting of \ref{AT-dualStalk} with connected real points and a real dominant parameter. Index relevant lines by \ref{HD-relevantLift}. For row $x$ and column $y$,
+\[
+ Q^{\rm DV}_{xy}(u)=Q^{\rm ALTV}_{xy}(u)=P_g(ty,tx;u),\qquad
+ Q^m_{xy}(u)=u^{(b_{tx}-b_{ty})/2}P_g(ty,tx;u).
+\]
+Here $Q^{\rm DV}$ is the ordinary polynomial in \ref{HD-twoGradings} and the $b$'s are evaluated at the common dominant regular lift.
+\record{HD-ordinaryTable}{DV-M Prop. 2.8 and the definition immediately following it, pp.13 and 33, using Vogan III and IV. ALTV Thm. 18.11. Comparison in the common ordinary convention}{hodge.ordinaryTable}
+\evidence{derived}
+\audit{The input from DV-M is its identification of the normalized mixed transition with the ordinary Lusztig--Vogan multiplicity polynomial. The argument does not infer a grading from the ordinary character identity at one. No comparison of two analytic deformations is required.}
+\end{theorem}
+\begin{proofnote}{HD-ordinaryTable}{complete}
+First take a regular point. In the terminology following DV-M 2.8 the polynomial is the inverse character transition of Vogan III and IV. The normalization in DV-M 5.14 has leading coefficient one and is in the integral length grading. The labels have the compact coefficient of \ref{HD-markedLift}, and the differences in that grading agree by \ref{HD-lengthComparison}. In the standard-row convention the unsigned canonical polynomial in IV is the $P$ of \ref{V-canonicalPolynomial} and \ref{B-ordinaryPolynomial}. The inverse transition from lower standards to simple columns uses the signed character matrix $S P S$, where $S_{xx}=(-1)^{I_x}$.
+
+One can also eliminate ambiguity from signing the basis as follows. Changing an orbit basis by diagonal signs changes a transition with unit diagonal by conjugation by the same signs on both sides. Inversion commutes with this conjugation. Thus the two inverse conventions can differ at a given position only by sign. The polynomial in \ref{AT-klRegular} has nonnegative graded multiplicities. The one in \ref{HD-twoGradings} is a monomial shift of the weight specialization of actual Hodge multiplicities and is also nonnegative. Their signs therefore agree on every nonzero entry. This identifies the ordinary tables, and \ref{AT-dualStalk} gives the dual IC entry.
+
+At a wall use the same simultaneous shift of both lines. The flag polynomial is unchanged by \ref{HD-familyShift}, and the two surviving labels are exactly the two lifts in \ref{AT-klSingular} by \ref{HD-relevantLift}. Finally $d=b_{ty}-b_{tx}$ by \ref{HD-lengthComparison}. Apply \ref{HD-twoGradings}.
+\end{proofnote}
+
+\begin{corollary}[The original and dual stalk gradings as diagonal conjugations]\label{HD-stalkConjugation}
+\uses{HD-ordinaryTable,HD-lengthComparison,B-rowCorrection,B-mixedInverse,AT-dualStalk,B-mixedPairing}
+At a regular dominant rational parameter in \ref{HD-ordinaryTable}, use $F_{xy}$ for the original enhanced flag IC stalk polynomial, with a stalk in degree $-\dim S_y+i$ contributing $u^{i/2}$ and with the stabilizer character of row $x$ selected. Put $R_{xx}=u^{b_x/2}$ and $S_{xx}=(-1)^{l_B(x)}$. On a finite closed family,
+\[
+ F=R P_r R^{-1},\qquad
+ (S F S)^{-1}=R P_g^{\mathsf T}R^{-1}=Q^m.
+\]
+\record{HD-stalkConjugation}{Matrix deduction from ABV 16.24 and 17.11 and DV-M 2.8}{hodge.stalkConjugation}
+\evidence{derived}
+\audit{The left polynomial uses ordinary cohomological degrees on the enhanced original flag. The right polynomial uses mixed weights. The equality compares arrays of numbers. It does not assert pointwise purity or a functor between the two geometric spaces.}
+\end{corollary}
+\begin{proofnote}{HD-stalkConjugation}{complete}
+Each original degree in \ref{B-rowCorrection} contributes $u^{(b_x-b_y)/2+j}$. This is the first conjugation. Since the two diagonal matrices commute, inversion of $SFS$ amounts to inversion of $SP_rS$ between the same two powers of $R$. Use \ref{B-mixedInverse} in the convention of \ref{B-mixedPairing}. The last matrix is the regular formula in \ref{HD-ordinaryTable}. All the multipliers are units in the Laurent ring in $u^{1/2}$.
+\end{proofnote}
+
 \begin{lemma}[Integral reconstruction of a Hodge type and a Jantzen layer]\label{HD-degreeRecovery}
 \uses{HD-twoGradings,HD-orientationShift,HD-jantzen}
 Use the row and column of \ref{HD-twoGradings}. Suppose the monomial $a_k u^k$ is nonzero in the ordinary multiplicity polynomial. Let $D=o(\gamma)-o(\gamma')$ and $d=(\ell-I)(\gamma')-(\ell-I)(\gamma)$. Then $D$ is even. Set $s=D/2$. The contribution has Hodge bidegree and Jantzen index
@@ -355,7 +503,7 @@ For relevant $\gamma',\gamma$ with the common real twist of DV-M, put $d=\Delta(
  =\zeta^{(o(\gamma)-o(\gamma'))/2} Q_{\gamma',\gamma}(\zeta u).
 \]
 Interpret the last expression as zero for a zero entry.
-\record{HD-multiplicity}{DV-M 2202.08797v3, Cor. 4.10 and Thm. 4.11, pp. 22--23}{hodge.multiplicity}
+\record{HD-multiplicity}{DV-M 2202.08797v3, Cors. 4.10 and 4.11, pp. 22--23}{hodge.multiplicity}
 \evidence{source}
 \audit{The derivation uses graded polarization and the lowest-type normalization. It does not assume the ALTV signature formula. Reading it on a different parameter set requires matching the ordinary table and its orientation differences.}
 \end{theorem}
@@ -365,175 +513,454 @@ On a pure layer of \ref{HD-jantzen}, tensoring a simple constituent with $\mathb
 By \ref{HD-degreeRecovery} an ordinary monomial $a_k u^k$ gives $q=k+s$, $2s=o(\gamma)-o(\gamma')$, and $p+q+d=2k$. Its contribution is $a_k u^k\zeta^{k+s}$. Sum over $k$ to obtain the second equality. Since $\zeta^{-1}=\zeta$, reversing the orientation difference has no effect. Forgetting the signs recovers $Q$ coefficient by coefficient.
 \end{proofnote}
 
+\begin{theorem}[The two Hodge degrees and the compact sign from a dual orbit]\label{HD-stalkBidegree}
+\uses{HD-ordinaryTable,B-geometricPolynomial,HD-relevantLift,HD-lengthComparison,HD-familyShift,HD-degreeRecovery,HD-multiplicity}
+Use the connected ordinary linear setting of \ref{HD-ordinaryTable} at real dominant infinitesimal parameter. For relevant lines $x,y$ take a common dominant regular lift $t$. Write $S^\vee_z$ for the dual orbit and $\mathcal V^\vee_z$ for its enhancement. Set
+\[
+ a_k=\left[
+   \mathcal H^{-\dim S^\vee_{tx}+2k}
+        (\operatorname{IC}_{tx})|_{S^\vee_{ty}}:\mathcal V^\vee_{ty}
+        \right],\qquad d=b_{ty}-b_{tx}.
+\]
+Here the superscript $\vee$ labels the dual space, not the linear dual of a coefficient. If $a_k\ne0$ then $s=(o(y)-o(x))/2$ is an integer. In the lower extension of $y$ the contribution of this entry consists of $a_k$ copies of the simple Hodge module for $x$, shifted by $\mathbb C^{-p,-q}$, with
+\[
+ (p,q)=(k-d-s,k+s),\qquad r=I_y-I_x-2k .
+\]
+It lies on the geometric layer $\operatorname{Gr}^J_{-r}$. Its contribution to the compact signature polynomial of DV-M is $a_k u^k\zeta^{k+s}$. All contributions are obtained this way.
+\record{HD-stalkBidegree}{Coefficient calculation from ABV 16.19 and 16.24, DV-M 2.7--9, 3.2, 4.9--11 and the ordinary polynomial comparison}{hodge.stalkBidegree}
+\evidence{derived}
+\audit{This calculation does not use ALTV 20.6. It uses the ordinary graded multiplicity theorem and DV-M polarization. It determines the numerical bidegrees in the Grothendieck group and the signs on the pure layers, without constructing a comparison of objects across the two spaces.}
+\end{theorem}
+\begin{proofnote}{HD-stalkBidegree}{complete}
+By \ref{B-geometricPolynomial} and \ref{HD-ordinaryTable} the displayed multiplicity is the $u^k$ coefficient of the ordinary polynomial at $(x,y)$. Relevance at a wall is exactly the test in \ref{HD-relevantLift}. By \ref{HD-familyShift} the orientation and both lengths of each flag label are preserved on lifting. Thus the difference in the two degree origins is $d$ by \ref{HD-lengthComparison}. Apply \ref{HD-degreeRecovery}. In particular the integrality of the second degree forces the stated parity without any sign theorem on the group side. Finally \ref{HD-multiplicity} assigns the sign $(-1)^q$ to that multiplicity and the exponent $k$ to the layer. The ordinary coefficient determines the bidegree uniquely, and every shifted constituent occurs in the ordinary specialization with positive multiplicity. No cancellation can hide another bidegree.
+\end{proofnote}
+
+\begin{corollary}[From a dual stalk row to a signed multiplicity column]\label{HD-stalkSignature}
+\uses{HD-stalkBidegree,AT-stalkCoefficient,HD-lengthComparison,HD-relevantLift,AT-wallEmbedding,AT-rankLength,AT-orientationLift,HD-familyShift,HD-ordinaryTable}
+In the setting of \ref{HD-stalkBidegree} the numerical compact signature tables of Davis--Vilonen and ALTV agree with each other and with
+\[
+        Q^c_{xy}(u,\zeta)=
+        \sum_{k:\,a_k\ne0} a_k u^k \zeta^{k+(o(y)-o(x))/2}.
+\]
+They use the same layer number $r=I_y-I_x-2k=l_A(y)-l_A(x)-2k$ on the support. The formula applies to singular real parameters using the common survivor injection. It is independent of the dominant regular lift.
+\record{HD-stalkSignature}{Comparison of the independently normalized coefficients in ALTV 20.6 and DV-M Cor. 4.11 through ABV 16.19 and 16.24}{comparison.stalkSignature}
+\evidence{derived}
+\audit{This is equality of tables in the two stated normalizations. It does not identify their filtered families or their forms by an intertwiner. In particular the comparison theorem uses both signature results. The computation on the flag side in \ref{HD-stalkBidegree} uses no ALTV signature formula.}
+\end{corollary}
+\begin{proofnote}{HD-stalkSignature}{complete}
+The Hodge calculation in \ref{HD-stalkBidegree} gives the displayed coefficients. For the ALTV calculation apply \ref{AT-stalkCoefficient}. At a regular argument the length differences on the support and the orientation numbers agree by \ref{HD-lengthComparison}. At a singular argument use the lift of \ref{HD-relevantLift}. In the same marking the set of integral roots and the involution do not change. The ordering on the lift restricts to the choice of \ref{AT-wallEmbedding} at the wall, hence the count in \ref{AT-rankLength} is unchanged. The orientations are unchanged by \ref{AT-orientationLift} and \ref{HD-familyShift}. Thus the two calculations give the same $r$ and the same sign on the entire multiplicity space. Independence follows from the intrinsic table in \ref{HD-ordinaryTable} and the preserved orientation.
+\end{proofnote}
+
+\section{Why geometric induction has degree S minus j}\label{sec:HD-inductionDegree}
+
+The sign calculation above uses a full flag. For the reduction of the unitary dual one needs a different operation. Start with a sheaf on a Levi flag, push it into a single fiber, and spread the fiber over a closed compact-group orbit. The same calculation must explain the determinant line, the cohomological shift and the action of the whole Harish-Chandra pair.
+
+\begin{theorem}[The parabolic and determinant used for geometric left induction]\label{Q-oppositeDictionary}
+\uses{Q-directions,Q-shift,HD-coverpair,Q-compactAdjunctions,Q-noLeftRestriction,Q-sectorFunctor,Q-normalSector}
+In \ref{HD-coverpair} choose a $\theta$-stable parabolic $P$ with a $\theta$-stable Levi $L$. In the notation of \ref{Q-directions} put $\mathfrak p_P=\operatorname{Lie}(P)=\overline{\mathfrak q}$ and $J=K_L$. Use the Knapp--Vogan Bernstein functor for $\Pi$. Then
+\[
+ \det(\mathfrak g/\mathfrak p_P)=\det\mathfrak u,\qquad
+ \rho_P=\rho_{\mathfrak u},\qquad
+ S=\dim K/K_P=\dim(\mathfrak k\cap\mathfrak u).
+\]
+Here $\rho_P$ is half the sum in the quotient. For any compatible Levi input the construction
+\[
+ L_j\Pi_{K,J}
+ \left(U(\mathfrak g)\otimes_{U(\mathfrak p_P)}
+      (Z\otimes\det(\mathfrak g/\mathfrak p_P))\right)
+\]
+is $\mathcal L_{j,\mathfrak q}Z$, with the infinitesimal shift of \ref{Q-shift} and the original covering kernel character when that character is $K$-invariant. For any finite normal kernel the support bound by a union of $K$-orbits of kernel types is preserved.
+\record{Q-oppositeDictionary}{Knapp--Vogan, II.2 and V.1. Davis--Vilonen, 2309.13215v3, p.58. Davis--Mason-Brown, 2411.01372v1, pp.3--4}{cohomology.oppositeDictionary}
+\evidence{derived}
+\audit{Davis--Vilonen p.58 and Davis--Mason-Brown p.4 describe $\Pi$ as a left adjoint to restriction and point to Knapp--Vogan V. We use the Bernstein functor of that reference. An ordinary restriction adjunction on all compatible modules is ruled out by \ref{Q-noLeftRestriction}. The comparison below will use the displayed tensor, hard duality and a direct geometric calculation.}
+\end{theorem}
+\begin{proofnote}{Q-oppositeDictionary}{complete}
+The projection of $\mathfrak u$ to $\mathfrak g/\mathfrak p_P$ is an isomorphism for $\mathfrak l$ and the full $J$. It identifies the roots with multiplicities, hence their half-sum and determinant. The radical of $\mathfrak p_P$ acts on the quotient by nilpotent operators, hence trivially on the determinant by trace zero. Taking $\theta$-fixed vectors in the direct sum $\mathfrak g=\mathfrak u\oplus\mathfrak p_P$ gives the dimension claim. Both tensors and both Bernstein functors now agree by construction. The finite kernel acts trivially on all adjoint factors. Apply \ref{Q-normalSector}, or \ref{Q-sectorFunctor} in the central case. The distinction of adjunctions in \ref{Q-compactAdjunctions} leaves this normalization unchanged.
+\end{proofnote}
+
+\begin{lemma}[Two homogeneous spaces governing the degree]\label{HD-twoQuotients}
+\uses{Q-oppositeDictionary,HD-coverpair,Q-hardOrientation}
+Put $y=P\in G/P$, $O=Ky$, $J=K_L$ and $U=(R_uP)^\theta$. The actual stabilizer $K_P$ is $J\ltimes U$, using the identity lift of $U$. The orbit $O=K/K_P$ is closed of dimension $S$. One has
+\[
+ \dim K/J=2S,\qquad K_P/J\simeq\mathbb A^S,\qquad
+ \epsilon_{K,J}=\det(\mathfrak k/\mathfrak j)=1
+\]
+as a character on every component of $J$. Here $R_uP$ denotes the unipotent radical.
+\record{HD-twoQuotients}{Levi decomposition of a fixed parabolic and duality of opposite compact radicals}{hodge.partialFlagQuotients}
+\evidence{derived}
+\audit{All dimensions are complex. The quotient $K_P/J$ contributes an affine fiber. Replacing $K_P$ by $J$ in the orbit would double the dimension used for the shift.}
+\end{lemma}
+\begin{proofnote}{HD-twoQuotients}{complete}
+Uniqueness of the two factors in $P=L\ltimes R_uP$ gives the same factorization on fixed points. The exponential is a polynomial isomorphism from the fixed nilpotent Lie algebra to $U$. In particular $U$ is connected and simply connected, lies in the image of $K$, and the identity component of its finite inverse image maps isomorphically to it. It is normalized by $J$, which includes the kernel. This proves both the decomposition and the description of the quotient.
+
+Take a grading cocharacter for $P$ central in $L$ and add its $\theta$-translate. The sum is still strictly positive on the radical and lies in the fixed torus. After a positive multiple it lifts to $K^0$. Thus $K_P\cap K^0$ is a parabolic of $K^0$, so its orbit is projective. The finitely many translates give closedness of $O$. Its dimension is \ref{Q-oppositeDictionary}. The two opposite compact radicals span the quotient $\mathfrak k/\mathfrak j$. An invariant $\theta$-stable nondegenerate form pairs them perfectly, by the grading and the orthogonality of opposite involution eigenspaces. This pairing is invariant under all of $J$ since its action factors through $G$. Each has dimension $S$ and their determinants cancel. This proves the orientation assertion in the convention of \ref{Q-hardOrientation}.
+\end{proofnote}
+
+\begin{lemma}[Restriction of the twist to the fiber and its saturation]\label{HD-fiberTwist}
+\uses{HD-twoQuotients,X-twistedOperators,X-operatorInputs,HD-coverpair}
+Use a negative Borel $B\subset P$, write $X=G/B$ and $\pi:X\to G/P$. Let $e:X_L=\pi^{-1}(y)\hookrightarrow X$ and
+\[
+ i:W=\pi^{-1}(O)=K\times_{K_P}X_L\hookrightarrow X .
+\]
+For an ambient Harish-Chandra parameter $\xi$ write $\mathcal D^G_\xi$ here for the ring with unshifted twist $\xi-\rho_G$. The ring induced on $X_L$ is $\mathcal D^L_{\xi_L}$ with $\xi_L=\xi-\rho_P$. A strongly $J$-equivariant module $\mathcal M$ for this Levi ring extends uniquely up to equivariant isomorphism with given fiber to a strongly $K$-equivariant module $\mathcal M_K$ for the restricted twist on $W$. This gives an exact equivalence, preserving simplicity.
+\record{HD-fiberTwist}{Flag torsor construction of the twist and homogeneous descent. Compare Davis--Vilonen, section 8.2, pp.58--59 and HTT, section 11.2}{hodge.partialFlagTwists}
+\evidence{derived}
+\audit{This is an equivalence on the associated bundle for strong equivariance. It uses the full stabilizer including the finite kernel. It imposes no dominance condition.}
+\end{lemma}
+\begin{proofnote}{HD-fiberTwist}{complete}
+The Levi flag is $L/(L\cap B)$ because $R_uP\subset B$. The principal Cartan torsor $G/R_uB$ restricts to $L/R_u(L\cap B)$ there. Twisted operators are obtained locally by taking torus-invariant operators on the torsor and specializing the vertical infinitesimal action at the chosen weight. In the convention $f(gh)=\chi(h)^{-1}f(g)$ the vertical derivative along $g\exp(tA)$ is $-d\chi(A)$. The same specialization on the restricted torsor uses the same unshifted twist. Since $\rho_G-\rho_L=\rho_P$, we get $\xi-\rho_G=\xi_L-\rho_L$.
+
+The group $U$ in \ref{HD-twoQuotients} acts trivially even on the restricted torsor. Indeed conjugation by $L$ preserves $R_uP\subset R_uB$. Thus a strong $J$-action extends over $K_P$ by letting $U$ act trivially. Conversely its infinitesimal action there is zero and $U$ is connected, so this extension is forced.
+
+Pull back to $K\times X_L$ by the bundle presentation. Multiplication gives an identification of the pulled-back Cartan torsor with the product using the action on $G/R_uB$, so the pulled-back twist is the product twist. The object $\mathcal O_K\boxtimes\mathcal M$ has descent isomorphisms on the two pullbacks to $K\times K_P\times X_L$ given by the strong $K_P$-action. They satisfy the cocycle condition by multiplication. Over local sections of $K\to K/K_P$ these identifications glue the local product modules, with their operators, and left translation supplies strong $K$-equivariance. Such sections exist on translates of an opposite big cell by lifting the opposite unipotent subgroup. Conversely the action isomorphism of a strongly $K$-equivariant object identifies its pullback with this product using the fiber at $1$. Morphisms descend by the same comparison. Exactness can be checked on the product, where the functor is exterior tensor with $\mathcal O_K$.
+\end{proofnote}
+
+\begin{lemma}[Direct images and the convention for relative de Rham degrees]\label{HD-imageConventions}
+\uses{X-twistedOperators,HD-fiberTwist}
+Use left twisted differential modules with the source twist pulled back from the target. Denote direct image by $f_+$ and unshifted smooth inverse image by $f^*$. In the flag bundles of \ref{HD-fiberTwist} and the smooth product projections used below, the following rules hold.
+
+For a closed smooth embedding $e$ the functor $e_+$ is exact. Its filtration by order in normal derivatives has graded pieces
+\[
+ e_*\bigl(S^n N_e\otimes\det N_e\otimes\mathcal M\bigr),\qquad n\geq0,
+\]
+where $e_*$ on this line is ordinary sheaf pushforward. It commutes with smooth pullback in a Cartesian square. For a smooth projection $p$ locally a product with a smooth variety of dimension $m$,
+\[
+ p_+\mathcal E=Rp_*\mathrm{DR}_{p}^{[0,m]}(\mathcal E)[m].
+\]
+Here the relative forms begin in degree zero before the shift. Direct images compose. In particular for a locally trivial affine space bundle $f$ of dimension $s$ one has $f_+f^*\mathcal N\simeq\mathcal N[s]$.
+\record{HD-imageConventions}{Hotta--Takeuchi--Tanisaki, Example 1.3.5, Proposition 1.5.21, Example 1.5.23, Propositions 1.5.24 and 1.5.28. Equivariant descent for the pulled-back twist}{hodge.transferConventions}
+\evidence{source}
+\audit{Only the unfiltered direct images are involved. The order of normal derivatives here has no Hodge normalization built into it. Smooth pullback in this statement carries no dimension shift.}
+\end{lemma}
+\begin{proofnote}{HD-imageConventions}{reference}
+In ordinary coordinates the transfer bimodule is free on normal derivative monomials over the source operators, with the line $\omega_{\rm source}\otimes e^*\omega_{\rm target}^{-1}=\det N_e$. This is the closed embedding calculation of HTT. A change of normal coordinates acts on leading terms by the symmetric power of the normal transition. Product pullback preserves these coordinates and the line, giving the smooth comparison. HTT 1.5.28 uses the relative Spencer resolution with top forms in degree zero, and 1.5.21 composes the transfer bimodules. The isomorphisms commute with coordinate change. For twists the local changes of splitting add the pulled-back closed one-form to the first order operators. They have zero normal symbol in degree one, give the corresponding source change on tangential operators and vanish on relative vector fields of a projection. The changes on a middle transfer factor cancel in composition. Thus these formulas glue with the indicated twists and commute with the given group actions.
+
+For the last formula the unshifted de Rham complex of affine space with constant coefficients is resolved by constants. On polynomial forms of positive total degree, contraction with the Euler field divided by total degree is a homotopy, counting differentials with degree one. This proves the assertion locally by the projection formula, or by tensoring this contraction with $\mathcal N$. The inclusion of constants is intrinsic, hence gives the same quasi-isomorphism under all bundle transitions. The remaining shift is $[s]$.
+\end{proofnote}
+
+\begin{proposition}[The module supported on a single Levi flag]\label{HD-fiberTransfer}
+\uses{HD-fiberTwist,HD-imageConventions,Q-oppositeDictionary,X-operatorInputs}
+Let $\mathcal M$ in \ref{HD-fiberTwist} have no higher cohomology on $X_L$, for example when its twist is integrally dominant for the Levi in the sense of \ref{X-operatorInputs}. Set $Z=\Gamma(X_L,\mathcal M)$, $E=\mathfrak g/\mathfrak p_P$ and $\mathcal F=e_+\mathcal M$. Then $H^{a}(X,\mathcal F)=0$ for $a>0$ and, as a $(\mathfrak g,J)$-module,
+\[
+ \Gamma(X,\mathcal F)\simeq
+ U(\mathfrak g)\otimes_{U(\mathfrak p_P)}(Z\otimes\det E).
+\]
+\record{HD-fiberTransfer}{Normal-order filtration and PBW, extending the point calculation of Miličić--Pandžić, Lemma 5.2, p.240}{hodge.leviFiberSections}
+\evidence{derived}
+\audit{The determinant here is that of the entire normal to the fiber, including the compact directions. In the next step the orbit directions will be averaged.}
+\end{proposition}
+\begin{proofnote}{HD-fiberTransfer}{complete}
+The projection $\pi$ is smooth and identifies $N_e$ with the constant bundle on $X_L$ with fiber $T_y(G/P)=E$. By \ref{HD-imageConventions}, all normal-order quotients are acyclic, with sections $S^n E\otimes\det E\otimes Z$. Induction on the order gives vanishing for each filtration step and exactness of sections on its successive quotient sequence. A finite affine cover with affine intersections computes quasi-coherent cohomology here, so the same vanishing holds for the filtered union and its sections have the displayed associated graded.
+
+The order-zero subspace is killed by the ideal of the fiber. The operators from $\mathfrak p_P$ preserve it since they are tangent to the fiber. Their action is the Levi action on $Z$ plus the trace on $E$. Indeed the source action on the restricted torsor factors through $L$, and the remaining action on the order-zero generator is the normal determinant from the transfer line. In one transverse coordinate $t$, the field $-t\partial_t$ acts by $+1$ on a section killed by $t$, fixing the sign. The radical acts trivially on this subspace. The order-zero inclusion therefore extends to a $(\mathfrak g,J)$-map from the tensor in the statement.
+
+Filter that tensor by the number of factors outside $\mathfrak p_P$. The leading action of a transverse vector on normal derivatives is multiplication by its normal symbol. The evaluation $\mathfrak g/\mathfrak p_P\to T_y(G/P)$ is an isomorphism, so PBW gives an isomorphism on each associated graded piece. Induction on finite order and exhaustion prove the assertion on the modules. The $J$-action on the determinant is the actual one in \ref{Q-oppositeDictionary}.
+\end{proofnote}
+
+\begin{proposition}[Relative forms compute the ordinary compact average]\label{HD-relativeAverage}
+\uses{HD-fiberTwist,HD-imageConventions,Q-ordinaryComplex}
+Let $\mathcal F$ be a strongly $J$-equivariant twisted module on $X$ with no higher cohomology, and $M=\Gamma(X,\mathcal F)$. Use
+\[
+ Y=J\backslash(K\times X),\qquad
+ j(k,x)=(jk,jx),\qquad p[k,x]=k^{-1}x .
+\]
+Let $\mathcal E$ descend from $\mathcal O_K\boxtimes\mathcal F$, for the twist pulled back by $p$, and put $m=\dim K/J$. Then
+\[
+ H^a(R\Gamma_X(p_+\mathcal E[-m]))
+       \simeq R^a\Gamma_{K,J}M
+\]
+as compatible modules with the full $\mathfrak g$- and $K$-actions.
+\record{HD-relativeAverage}{Relative de Rham comparison with the regular-function complex. Compare Pandžić, 3.3.1--3.3.2 and the orbit calculation of Miličić--Pandžić, Lemma 5.1}{hodge.relativeFormsAveraging}
+\evidence{derived}
+\audit{This computes derived sections for an acyclic input. It needs no assertion identifying general equivariant derived categories. Without acyclicity the same double complex has additional rows.}
+\end{proposition}
+\begin{proofnote}{HD-relativeAverage}{complete}
+The coordinates $(Jk,k^{-1}x)$ identify $Y$ with $(J\backslash K)\times X$. The map on Cartan torsors $(k,\tilde x)\mapsto k^{-1}\tilde x$ identifies the twist upstairs with the product twist as in \ref{HD-fiberTwist}. Strong $J$-equivariance gives descent. The output group acts on points by $r[k,x]=[kr^{-1},x]$, so $p$ is equivariant.
+
+By \ref{HD-imageConventions} the shifted expression uses ordinary relative forms in degrees $0$ through $m$. Pull them to the principal $J$-bundle $K\times X\to Y$. In the directions vertical for $(k,x)\mapsto k^{-1}x$, use the frame with paths
+\[
+ (\exp(-tA)k,\exp(-tA)x),\qquad A\in\mathfrak k .
+\]
+Its bracket is the Lie bracket of the indices. The directions in $\mathfrak j$ are precisely the bundle directions. Thus a relative form downstairs is an equivariant cochain upstairs, horizontal in $\mathfrak j$. More precisely the pulled-back term is the tensor of $\mathcal O_K\boxtimes\mathcal F$ with the dual of $\bigwedge^a(\mathfrak k/\mathfrak j)$ in this frame. Its descent is obtained by $J$-invariants. The group action on coefficients is $F(k)\mapsto jF(j^{-1}k)$.
+
+Each term upstairs is acyclic because $K$ is affine and $\mathcal F$ is acyclic. Acyclicity descends here. The torsor is affine since $J$ is affine, so an affine Čech cover of $Y$ pulls back to an affine cover. Termwise invariants recover the downstairs Čech complex. Taking invariants of these rational $J$-modules is exact by reductivity. The resulting complex of sections is
+\[
+ \operatorname{Hom}_J
+ \left(\bigwedge^\bullet(\mathfrak k/\mathfrak j),\mathcal O(K)\otimes M\right).
+\]
+Differentiating the frame gives the derivative of left translation plus the action of $A$ on $M$, with the bracket term of the exterior differential. This is exactly the relative differential.
+
+Right translation acts on the argument $k$. To lift a field from $X$ with infinitesimal label $Z\in\mathfrak g$, hold $k$ fixed and act on $x$ with label $\operatorname{Ad}(k)Z$. The same lift on the Cartan torsor includes the twist. Its flow commutes with the vertical frame since simultaneous left translation conjugates the label, so it acts on coefficients without an extra exterior term. These are the two output actions of \ref{Q-ordinaryComplex}. Taking cohomology there proves the assertion.
+\end{proofnote}
+
+\begin{lemma}[Spreading a fiber over the closed orbit]\label{HD-spreadFiber}
+\uses{HD-twoQuotients,HD-fiberTwist,HD-imageConventions,HD-relativeAverage}
+Use $\mathcal F=e_+\mathcal M$ and the descent $\mathcal E$ of \ref{HD-relativeAverage}. With $W,i$ as in \ref{HD-fiberTwist} one has
+\[
+                 p_+\mathcal E\simeq i_+\mathcal M_K[S].
+\]
+This identification of twisted direct images is equivariant and does not require a dominance condition.
+\record{HD-spreadFiber}{Associated bundles over $K/K_P$ and composition of direct images. Compare Davis--Vilonen, 8.2 and Miličić--Pandžić, proof of Lemma 5.1}{hodge.spreadLeviFiber}
+\evidence{derived}
+\audit{The shift here is positive. It comes from the de Rham pushforward along $K_P/J$. The compensating shift in the ordinary average is negative and has size $2S$.}
+\end{lemma}
+\begin{proofnote}{HD-spreadFiber}{complete}
+Let $a:Y_L=J\backslash(K\times X_L)\hookrightarrow Y$. The restriction of $p$ to $Y_L$ factors as $i f$, where
+\[
+       f:Y_L\longrightarrow W,\qquad [k,x]\longmapsto [k^{-1},x]
+                         \quad\text{in } K\times_{K_P}X_L .
+\]
+Inversion converts the left quotient into the usual associated bundle. Over the opposite-cell charts of $K/K_P$, the map $f$ is projection from a product with $K_P/J$. To see this, first trivialize $K$ over the chart, then send $[h,x]\in K_P\times_J X_L$ to $(hJ,hx)$. The inverse uses $(hJ,z)\mapsto [h,h^{-1}z]$. By \ref{HD-twoQuotients} the fiber is affine space of dimension $S$.
+
+The descended module on $Y_L$ is $f^*\mathcal M_K$. Pulling to $K\times X_L$ identifies both sides with the same product, with the given $J$-descent. Smooth pullback of the closed embedding transfer then gives $\mathcal E=a_+f^*\mathcal M_K$. Apply composition in \ref{HD-imageConventions} twice and the affine fiber computation to obtain
+\[
+ p_+a_+f^*\mathcal M_K
+ \simeq i_+f_+f^*\mathcal M_K
+ \simeq i_+\mathcal M_K[S].
+\]
+The comparison uses the inclusion of relative constants and the natural transfer maps, so it preserves the output equivariance.
+\end{proofnote}
+
+\begin{theorem}[Levi flag sections and every degree of left induction]\label{Q-partialFlagComparison}
+\uses{HD-coverpair,Q-oppositeDictionary,HD-twoQuotients,HD-fiberTwist,HD-fiberTransfer,HD-relativeAverage,HD-spreadFiber,Q-hardOrientation}
+In the finite-cover setup of \ref{HD-coverpair} use the opposite parabolic convention of \ref{Q-oppositeDictionary}. Let $\mathcal M$ be a strongly $J=K_L$-equivariant Harish-Chandra sheaf on $X_L$ for the Levi parameter $\xi_L$. Assume $H^{>0}(X_L,\mathcal M)=0$, in particular if $\xi_L$ is integrally dominant for $L$. Set $Z=\Gamma(X_L,\mathcal M)$. Then $i_+\mathcal M_K$ on the full flag has parameter $\xi_L+\rho_P$. For every $j$ there is a natural isomorphism of $(\mathfrak g,K)$-modules
+\[
+ \boxed{\displaystyle
+ \mathcal L_{j,\mathfrak q}(Z)
+       \simeq H^{S-j}(X,i_+\mathcal M_K),\qquad
+ S=\dim K/K_P.}
+\]
+With negative indices interpreted as zero, the left side vanishes for $j>S$ and the sheaf has no cohomology above $S$.
+\record{Q-partialFlagComparison}{Davis--Vilonen, 2309.13215v3, Proposition 8.4, pp.58--59. Independent comparison by relative forms, transfer and Knapp--Vogan, Theorem 3.5}{cohomology.partialFlagComparison}
+\evidence{derived}
+\audit{This is Davis--Vilonen 8.4 with Bernstein induction understood as in Knapp--Vogan. The proof only uses the acyclicity of the Levi sheaf, the ordinary averaging complex and transfer of differential modules. No regularity of the ambient parameter, Langlands classification or FPP support criterion is needed. The notation $i_*$ in the source denotes the closed differential-module direct image written $i_+$ here.}
+\end{theorem}
+\begin{proofnote}{Q-partialFlagComparison}{complete}
+By \ref{HD-fiberTwist} the parameter is as stated. Put $\mathcal F=e_+\mathcal M$. By \ref{HD-fiberTransfer} it is acyclic and its sections are the module $M$ inside the Bernstein functor of \ref{Q-oppositeDictionary}. Apply \ref{HD-relativeAverage} with $m=2S$ by \ref{HD-twoQuotients}. Substituting \ref{HD-spreadFiber} gives
+\[
+ R^a\Gamma_{K,J}M
+  \simeq H^a\bigl(R\Gamma_X(i_+\mathcal M_K)[S-2S]\bigr)
+  = H^{a-S}(X,i_+\mathcal M_K).
+\]
+By \ref{Q-hardOrientation} and the trivial determinant in \ref{HD-twoQuotients}, the left side is $L_{2S-a}\Pi_{K,J}M$. Set $a=2S-j$. This yields the formula, including the shift and the two bounds. The comparisons are at the level of actions and hence also respect the covering kernel.
+\end{proofnote}
+
 \section{Levi reduction and the fundamental parallelepiped}\label{sec:HD-coverpair}
 
 The finite covers allowed by Davis--Mason-Brown in section 1.1 belong to the hypotheses of their results. Those hypotheses do not by themselves extend the Atlas parameter algorithm.
 
-\begin{corollary}[From a dual stalk row to a signed multiplicity column]\label{HD-stalkSignature}
-\uses{AT-dualStalk,HD-multiplicity,HD-degreeRecovery,AT-signed,B-geometricPolynomial}
-Fix a finite matched family satisfying \ref{AT-dualStalk} and the relevant linear flag labels of \ref{HD-multiplicity}. Assume the ordinary multiplicity table corresponds with its full grading, the difference of the integral lengths is preserved, and the geometric Jantzen forms are identified up to positive scale with the quotient standard compact forms. Write $x$ for the constituent, $y$ for the standard and $t$ for the survivor injection, or the identity at regular character. Let
+\begin{proposition}[The unique surviving sheaf of an actual module]\label{HD-localizedHead}
+\uses{HD-coverpair,HD-fiberTwist,X-adjunction,X-operatorInputs,X-sectionAction}
+Use the finite map of \ref{HD-coverpair} and the shifted notation $\mathcal D^G_\lambda$ of \ref{HD-fiberTwist}. Suppose $\lambda$ pairs with no positive coroot in the strictly negative integers. A simple Harish-Chandra module $V$ with infinitesimal character $\chi_\lambda$ determines a unique simple strongly equivariant sheaf $\mathcal F_\lambda(V)$ with sections $V$. It is the head of
 \[
- a_k=[u^k]P_g(ty,tx;u),\qquad 2s=o(y)-o(x).
+   \Delta_\lambda V=\mathcal D^G_\lambda\otimes_{U_{\chi_\lambda}} V.
 \]
-For $a_k\ne0$ it contributes $a_k$ copies in Jantzen degree $I(y)-I(x)-2k$ with sign $(-1)^{k+s}$. Equivalently their contribution to the compact signature polynomial is $a_k u^k\zeta^{k+s}$.
-\record{HD-stalkSignature}{Comparison of ABV 16.19 and 16.24, ALTV 18.11--12 and DV-M 4.10--11}{comparison.stalkSignature}
-\evidence{conditional}
-\audit{This is a comparison of coefficient tables on identified labels. It does not identify dual IC complexes with Hodge modules on the original flag variety. The hypotheses on forms must be established before applying the result to a particular block.}
-\end{corollary}
-\begin{proofnote}{HD-stalkSignature}{complete}
-By \ref{B-geometricPolynomial}, $a_k$ reads the multiplicity of the row coefficient at the stalk in degree $-d_{tx}+2k$. By \ref{AT-dualStalk} it is the ordinary multiplicity with reversed indices, including at a wall. Apply \ref{HD-degreeRecovery} and \ref{HD-multiplicity} to that same scalar. The second Hodge exponent is $k+s$, giving the stated sign. Its equality to the convention of \ref{AT-signed} follows from $2s\in2\mathbb Z$ on the support. The substitution $\zeta=1$ forgets the sign and recovers each coefficient. This computation requires no removal of terms from an inverse matrix.
+The head is the whole localization for a regular parameter. Conversely the sections of a simple equivariant sheaf at this parameter are zero or simple.
+\record{HD-localizedHead}{Dominant sections and the tensor adjunction. Compare Davis--Mason-Brown, Theorem 2.1, pp.5--6 and the singular quotient argument}{hodge.recoverSimpleLocalizedHead}
+\evidence{derived}
+\audit{The module must be given with its actions. This assertion identifies the simple sheaf abstractly, including at a wall. It does not prescribe an algorithm on combinatorial parameters.}
+\end{proposition}
+\begin{proofnote}{HD-localizedHead}{complete}
+By \ref{X-operatorInputs} sections are exact and the algebra of global operators is $U_{\chi_\lambda}$. The diagonal equivariance in the tensor is strong because differentiation acts on the operator factor by the commutator and on $V$ by the given Lie action. A finite presentation of $V$ over the Noetherian enveloping quotient shows that the unit $V\to\Gamma\Delta_\lambda V$ is invertible. Indeed tensor the presentation, use right exactness and then exact sections, and check the unit on the two finite free modules. This argument and the adjunction of \ref{X-adjunction} work for the entire finite lift. Coherent equivariant sheaves have Harish-Chandra sections by \ref{X-sectionAction}.
+
+If a proper subobject of $\Delta_\lambda V$ had nonzero sections, its sections would contain $V$ by simplicity. But the sections $1\otimes v$ generate the localization, which is impossible. Thus all proper subobjects have zero sections. Every finite sum of them still has zero sections by exactness, hence is proper. The localization is Noetherian by the order filtration and a finite cover by affine charts. Consequently their total sum is already a finite sum and is the unique maximal subobject. Its simple quotient has sections $V$. At a regular parameter \ref{X-operatorInputs} forces a sectionless subobject to vanish.
+
+If $\mathcal S$ is simple and a nonzero submodule of its sections is given, the adjunction counit from the localization of that submodule is onto $\mathcal S$. The unit and exact sections then show that the submodule was the entire space of sections. If that space is $V$, the same counit exhibits $\mathcal S$ as the unique head. This proof uses no Schur scalar choice.
 \end{proofnote}
 
-\begin{theorem}[支撑轨道检验上同调诱导]\label{HD-leviSupport}
-\uses{HD-coverpair,X-flag,L-cohomological}
-令 $\lambda$ 实占优，$\mathcal M$ 为不可约 $K$ 等变扭曲算子模，支撑轨道为 $Q$，$\Gamma\mathcal M\ne0$。取 $\theta$ 保持的抛物类型及投影 $\pi:X\to G/P$。从该型的 $\theta$ 稳定抛物上同调诱导得到 $\Gamma\mathcal M$，当且仅当 $\pi(Q)$ 含有对应的 $\theta$ 不动点 $y$。此时 $\pi(Q)=Ky$ 闭，在纤维 $X_L$ 上得到参数为 $\lambda-\rho_P$ 的 Levi 模，取截面后在弱好范围诱导回来。
-\record{HD-leviSupport}{Davis--Mason-Brown 2411.01372v1, Prop. 2.2; DV-L Prop. 8.4}{hodge.leviOrbitCriterion}
-\evidence{source}
-\audit{采用 DM 的左导诱导与扭曲标号，纤维上用 $K$ 内 Levi 逆像的作用。允许奇异占优且要求非零截面。}
+\begin{lemma}[The real Levi at a fixed parabolic]\label{HD-adaptedLevi}
+\uses{HD-coverpair,HD-twoQuotients,G-class,G-finite}
+Let $y=P$ be a $\theta$-fixed parabolic point. With $\kappa$ the compact conjugation commuting with $\theta$ and $\sigma=\kappa\theta$ the real conjugation, put
+\[
+       L=P\cap\kappa(P),\qquad Q=\kappa(P).
+\]
+These are the compatible Levi and opposite used for $\mathfrak q=\operatorname{Lie}Q$. One has $Q=\sigma(P)$, $\theta L=L$, $\sigma L=L$. The full real normalizer of $\mathfrak q$ is the inverse image of $L$ in $G_{\mathbb R}$ and its compact group complexifies to $K_L$. The real group is of Harish-Chandra class.
+\record{HD-adaptedLevi}{Compact transitivity on flags and the normalizer convention of Vogan (1984), (1.1)}{hodge.adaptedRealLevi}
+\evidence{derived}
+\audit{A fixed parabolic determines this choice of real Levi once the compact conjugation is fixed. Complex conjugation sends it to the opposite parabolic before taking the intersection.}
+\end{lemma}
+\begin{proofnote}{HD-adaptedLevi}{complete}
+For a maximal torus of the compact form, choose a positive system after complexification. Compact conjugation exchanges opposite roots. At the associated Borel the sum of its Lie algebra and the compact real algebra is the whole ambient algebra over $\mathbb R$. The compact orbit is open and closed by the tangent calculation and compactness, hence all of the connected flag variety. Move a Borel inside $P$ to this position. The root description of standard parabolics now gives opposite parabolics $P$ and $\kappa(P)$ with common Levi $L$. Fixedness under $\theta$ and commutation of the conjugations give the stated identities. A real element normalizing $\mathfrak q$ belongs to $Q$, since a parabolic is self-normalizing, and to $\sigma Q=P$. The converse follows from $L\subset Q$. Passing to the full inverse image includes the kernel. The compact group of this Levi is the intersection with $K_{\mathbb R}$. Its complexification is the corresponding full inverse image $K_L$, as is seen by polar decomposition in the $\kappa$-stable group $L$ and passage through the finite map. In particular the stabilizer on the flag itself is the larger $K_P$ of \ref{HD-twoQuotients}.
+
+Real points have finitely many components by semialgebraicity. Their adjoint action factors through the connected complex group, and the connected subgroup for the derived algebra is the identity component of the real points of the semisimple derived group, with finite center. These conditions of \ref{G-class} persist on an open subgroup and then on the finite cover by \ref{G-finite}.
+\end{proofnote}
+
+\begin{lemma}[Dominant parameters determine the Levi central character]\label{HD-leviParameter}
+\uses{Q-oppositeDictionary,Q-rangeParameters,H-hciso}
+Fix a real dominant ambient parameter $\lambda$ and a negative Borel inside $P$. Suppose a simple Levi input of infinitesimal parameter $\xi$ produces a nonzero $\mathcal L_S$ of infinitesimal character $\chi_\lambda$ in the weakly good range. Then the Levi dominant representative is
+\[
+                       \lambda_L=\lambda-\rho_P .
+\]
+Conversely this parameter is Levi dominant and meets every weakly good inequality. Its pairing with a Levi simple coroot is exactly that of $\lambda$.
+\record{HD-leviParameter}{Weyl chamber uniqueness and the parabolic central shift}{hodge.dominantLeviParameter}
+\evidence{derived}
+\audit{No integrality is required. The conclusion concerns an infinitesimal character and does not by itself reconstruct the inducing module.}
+\end{lemma}
+\begin{proofnote}{HD-leviParameter}{complete}
+The Levi Weyl group permutes the positive roots outside the Levi, so it fixes $\rho_P$ and preserves the outside inequalities of \ref{Q-rangeParameters}. The shift in \ref{Q-oppositeDictionary} and \ref{H-hciso} give $\xi+\rho_P\in W\lambda$, so $\xi$ is real. Make it Levi dominant. On Levi simple coroots the shift vanishes, and on the others the weakly good inequalities give nonnegative pairing. Thus $\xi+\rho_P$ is already dominant and equals $\lambda$. Subtraction gives the unique representative and the converse.
+\end{proofnote}
+
+\begin{lemma}[Simple sheaves on a saturated flag fiber]\label{HD-closedInduction}
+\uses{HD-fiberTwist,HD-imageConventions,X-fixedGraph,X-orbitConormal}
+For a fixed parabolic $y=P$ as in \ref{HD-fiberTwist}, the functor $\mathcal M\mapsto i_+\mathcal M_K$ identifies simple $K_L$-equivariant Levi sheaves with simple $K$-equivariant ambient sheaves supported in $W=\pi^{-1}(Ky)$. A simple ambient sheaf with supporting orbit $\mathcal O$ has this property exactly when $y\in\pi(\mathcal O)$.
+\record{HD-closedInduction}{Kashiwara equivalence for a smooth closed subvariety, HTT Theorem 1.6.1 and Corollary 1.6.2, and equivariant homogeneous descent}{hodge.closedFiberInduction}
+\evidence{derived}
+\audit{The support condition uses the dense orbit, including all of its components. The pullback of a left direct image to its support must undo the normal transfer line.}
+\end{lemma}
+\begin{proofnote}{HD-closedInduction}{complete}
+Locally the inverse to closed direct image is the subspace killed by the ideal of $W$, tensored by $(\det N_i)^{-1}$. Indeed normal coordinates $t_j$ act on a transverse derivative monomial by lowering its $j$th exponent with the negative exponent as coefficient. Every section on the support is killed locally by a high power of the ideal because the underlying sheaf is quasi-coherent and restricts to zero off $W$. For a section killed by powers above total degree $n$, the products $t^a v$ with $|a|=n$ lie in the common kernel. Subtract the sum of $\partial^a((-1)^n t^a v/a!)$ over those $a$. Multiplication by any such $t^a$ kills the remainder. Descending in $n$ proves spanning, and the same top degree test proves independence. This is the local transfer description in \ref{HD-imageConventions}. The determinant correction makes the identification independent of coordinates. It therefore commutes with the twist and with the whole group. Apply the equivalence of \ref{HD-fiberTwist} on $W$.
+
+The finite orbit property of \ref{X-fixedGraph} and holonomicity from \ref{X-orbitConormal} give a dense supporting orbit for a simple equivariant sheaf. Equivalently the components of its support form one group orbit of components, since the submodule supported in a proper invariant union would contradict simplicity. The image of the dense orbit is itself a single $K$-orbit. It meets $y$ exactly when it equals $Ky$. As $W$ is closed this is equivalent to containment of the support.
+\end{proofnote}
+
+\begin{theorem}[The support criterion and uniqueness for a fixed parabolic]\label{HD-leviSupport}
+\uses{HD-coverpair,HD-adaptedLevi,HD-leviParameter,HD-closedInduction,X-operatorInputs,Q-partialFlagComparison,HD-localizedHead,HD-twoQuotients}
+Use \ref{HD-coverpair}, real dominant $\lambda$ and a simple strongly equivariant sheaf $\mathcal S$ at $\lambda$ with nonzero sections $V$ and supporting orbit $\mathcal O$. Fix a $\theta$-stable parabolic $P$ in a given conjugacy class, its point $y$, projection $\pi$ and the Levi of \ref{HD-adaptedLevi}. The following are equivalent.
+\begin{enumerate}
+\item $y\in\pi(\mathcal O)$.
+\item $\mathcal S\simeq i_+\mathcal M_K$ for a simple Levi sheaf at $\lambda_L=\lambda-\rho_P$.
+\item $V\simeq\mathcal L_S Z$ for a simple Levi module in the weakly good range for this parabolic.
+\end{enumerate}
+When these statements hold, $\pi(\mathcal O)=Ky$ is closed, the inducing sheaf and module are each unique up to isomorphism for this $P$, and $Z=\Gamma(X_L,\mathcal M)\ne0$.
+\record{HD-leviSupport}{Davis--Mason-Brown, 2411.01372v1, Proposition 2.2, p.6, Davis--Vilonen, Proposition 8.4, and the dominant localization head}{hodge.leviOrbitCriterion}
+\evidence{derived}
+\audit{Davis--Mason-Brown state the equivalence and give the construction from a fixed point. The converse below also uses dominance on the Levi and uniqueness of the surviving simple sheaf at a singular parameter. A change of parabolic type is a different inverse problem.}
 \end{theorem}
-\begin{proofnote}{HD-leviSupport}{reference}
-\uses{L-cohomological,X-flag}
-取 $\theta$ 不动点 $y$，它对应 $\theta$ 稳定抛物，$Ky$ 是闭轨道。$Q$ 的 $K$ 齐性性给出 $\pi(Q)=Ky$，故简单层支撑在 $\pi^{-1}(Ky)$。用闭嵌入等价先限制到此逆像，再在 $y$ 的纤维上取相应的 Levi 等变层；相对典范扭转产生原文的 $-\rho_P$。DV-L 8.4 将该几何过程取截面识别为指定次数的上同调诱导，原占优条件给弱好范围。逆向也需 8.4 对该抛物的几何诱导描述，由此来源的层支撑在该闭轨道的逆像。DM 2.2 对前向构造给出具体论证；核作用在取纤维中仍由实际 Levi 逆像保留。
+\begin{proofnote}{HD-leviSupport}{complete}
+The first two statements are equivalent by \ref{HD-closedInduction}. Under the second, $\lambda_L$ is Levi dominant by \ref{HD-leviParameter}. Therefore $\mathcal M$ is acyclic by \ref{X-operatorInputs}. Apply \ref{Q-partialFlagComparison}. The middle result is $V$, so the sections of $\mathcal M$ cannot vanish. They are simple by \ref{HD-localizedHead} for the Levi. The same parameter calculation gives weak goodness.
+
+Conversely, a simple Levi input as in the third statement has dominant parameter $\lambda_L$ by \ref{HD-leviParameter}. Apply \ref{HD-localizedHead} for that Levi to obtain its unique surviving simple sheaf $\mathcal M$. The Levi satisfies the same finite-map hypothesis since the real Levi is the full inverse image in \ref{HD-adaptedLevi}. By \ref{HD-closedInduction} the sheaf $i_+\mathcal M_K$ is simple, and by \ref{Q-partialFlagComparison} its sections are $V$. Hence by \ref{HD-localizedHead} it is isomorphic to $\mathcal S$. The closed support and fiber equivalences recover a unique $\mathcal M$ and thus a unique $Z$. The fixed point gives closedness by \ref{HD-twoQuotients}.
 \end{proofnote}
 
-\begin{theorem}[负基本权扭转的整体生成]\label{HD-negativeTwist}
+\begin{theorem}[Global generation after a negative fundamental twist]\label{HD-negativeTwist}
 \uses{X-flag}
-设 $\lambda$ 实占优且 $\langle\lambda,\alpha^\vee\rangle>1$，$\alpha$ 为简单根，$\varpi_\alpha$ 为其基本权。若 $\mathcal D_\lambda$ 模 $\mathcal M$ 整体生成，则 $\mathcal M\otimes\mathcal O(-\varpi_\alpha)$ 为整体生成的 $\mathcal D_{\lambda-\varpi_\alpha}$ 模。在最高权 $\varpi_\alpha$ 的表示中，其余权 $\eta$ 满足 $\|\lambda-\varpi_\alpha+\eta\|<\|\lambda\|$，故中心特征不同。由此分裂接上最高权表示的评价满射，取截面仍满。
+Assume $\lambda$ is real dominant and $\langle\lambda,\alpha^\vee\rangle>1$ for a simple root $\alpha$ with fundamental weight $\varpi_\alpha$. If the $\mathcal D_\lambda$-module $\mathcal M$ is globally generated, then $\mathcal M\otimes\mathcal O(-\varpi_\alpha)$ is a globally generated $\mathcal D_{\lambda-\varpi_\alpha}$-module. In the representation of highest weight $\varpi_\alpha$ each other weight $\eta$ satisfies $\|\lambda-\varpi_\alpha+\eta\|<\|\lambda\|$ and hence yields a distinct central character from the target. Separation of central characters splits the evaluation surjection obtained by tensoring with the highest weight representation. The map remains surjective on sections.
 \record{HD-negativeTwist}{Davis--Mason-Brown 2411.01372v1, Lem. 3.2, (3.1)}{hodge.negativeFundamentalTwist}
 \evidence{source}
-\audit{基本权给旗簇上的线丛，有限维表示可在半单单连通提升上取，无须下降到非线性实群。严格不等式用于排除同一 Weyl 轨道。}
+\audit{The fundamental weight defines a line bundle on the flag variety. The finite-dimensional representation can be taken on the simply connected semisimple cover without descending to the nonlinear real group. Strict inequality rules out membership in the same Weyl orbit.}
 \end{theorem}
 \begin{proofnote}{HD-negativeTwist}{complete}
 \uses{H-hciso}
-沿 DM 引理 3.2，在导群单连通提升上取 $\varpi=\varpi_\alpha$ 的最高权表示 $E$，以 $\mathcal O(\varpi)$ 的截面实现。评价序列的核有 Borel 稳定的旗，其线商的权为 $E$ 的非最高权 $\mu$。以 $\mathcal M(-\varpi)$ 张量评价满射，得 $\mathcal M(-\varpi)\otimes E\to\mathcal M$。评价序列在向量丛层面局部劈裂，取张量后仍正合。核有有限滤过，其子商的中心特征为 $\chi_{\lambda-\varpi+\mu}$，靶为 $\chi_\lambda$。选正定的 Weyl 不变内积。$\lambda-\varpi$ 占优且在 $\alpha$ 方向严格正；每个非最高权从最高权沿降低算子产生，其差 $\varpi-\mu$ 含 $\alpha$ 的严格正系数（第一个非零降低只能沿 $\alpha$）。所以 $(\lambda-\varpi,\varpi-\mu)>0$。权在 Weyl 轨道凸包内又给 $\|\mu\|\le\|\varpi\|$。展开平方得 $\|\lambda-\varpi+\mu\|^2<\|\lambda\|^2$。由中心同构，这些特征与靶特征不同。按有限个广义中心特征投影，$\chi_\lambda$ 分量同构到靶，因而取整体截面后的评价仍满射。其截面像已生成 $\mathcal M$，而评价经 $\Gamma(\mathcal M(-\varpi))\otimes\mathcal O(\varpi)\to\mathcal M$ 因子化；该映射遂满射。再张量 $\mathcal O(-\varpi)$ 就得所需的整体生成。此论证只需有限维最高权与中心特征分离；奇异占优的其余墙不影响严格不等式。
+Following DM Lemma 3.2, take the representation of highest weight $\varpi=\varpi_\alpha$ on the simply connected cover of the derived group and realize it as the space $E$ of sections of $\mathcal O(\varpi)$. The kernel of evaluation has a Borel-stable flag with line quotients indexed by the weights of $E$ other than the highest, denoted by $\mu$. Tensor the evaluation surjection with $\mathcal M(-\varpi)$ to get $\mathcal M(-\varpi)\otimes E\to\mathcal M$. The evaluation sequence splits locally as a sequence of vector bundles, so tensoring preserves exactness. The kernel has a finite filtration with subquotients of central character $\chi_{\lambda-\varpi+\mu}$, whereas the target has character $\chi_\lambda$. Choose a positive definite Weyl-invariant inner product. The weight $\lambda-\varpi$ is dominant and strictly positive in the direction $\alpha$. Every lower weight arises by lowering from the highest weight. The difference $\varpi-\mu$ has a strictly positive coefficient of $\alpha$ because the first nonzero lowering can only occur along $\alpha$. Hence $(\lambda-\varpi,\varpi-\mu)>0$. The weight lies in the convex hull of the Weyl orbit, so $\|\mu\|\le\|\varpi\|$. Expanding the square gives $\|\lambda-\varpi+\mu\|^2<\|\lambda\|^2$. The isomorphism for the center therefore separates these characters from the target. Projecting to the finitely many generalized central characters identifies the $\chi_\lambda$-summand with the target, so evaluation remains surjective on global sections. Its image generates $\mathcal M$, and evaluation factors through $\Gamma(\mathcal M(-\varpi))\otimes\mathcal O(\varpi)\to\mathcal M$. This map is thus surjective. Tensor with $\mathcal O(-\varpi)$ to obtain global generation. The argument uses finite-dimensional highest weight theory and separation of central characters. Singularity on other dominant walls does not affect the strict inequality.
 \end{proofnote}
 
-\begin{theorem}[最低层的障碍]\label{HD-obstruct}
+\begin{lemma}[The partial flag projection determined by a simple root outside the bound]\label{HD-fixedOutside}
+\uses{HD-involution,HD-negativeTwist,HD-generate,HD-unitary}
+Take the irreducible Hermitian geometric input $V=\Gamma(\mathcal M)\ne0$ of DM Proposition 2.2 and Theorem 3.1 with $\lambda$ real dominant. First work in the semisimple algebraically simply connected model obtained by reduction on pages 8--9 of the paper. The fundamental weights integrate there and are permuted by the diagram involution. More generally the argument requires only integrability of the weights used in the successive twists and an involutive $\theta$-linearization of the line bundle on the partial flag variety associated with the orbit sum below. Use the dual linearization on the opposite twist so the tensor product recovers the original involution. Suppose $T$ acts by a scalar on the lowest nonzero Hodge step, as happens if $V$ is unitarizable. Let $O$ denote the supporting orbit, $\Delta$ the abstract simple roots and $\delta$ the permutation induced by $\theta$. If $\langle\lambda,\alpha^\vee\rangle>1$ and $D=\{\alpha,\delta\alpha\}$, then for every $x\in O$ the parabolic containing $B_x$ with Levi simple roots $\Delta\setminus D$, denoted by $P_{\Delta\setminus D}(x)$, is stable under $\theta$.
+\record{HD-fixedOutside}{Davis--Mason-Brown 2411.01372v1, proof of Thm. 3.1, pp. 8--9; localized use of its separation argument}{hodge.outsideRootFixedProjection}
+\evidence{derived}
+\audit{The theorem of DM assumes that no proper Levi works. Here its proof gives a local statement for one chosen orbit of roots. For a general reductive group, simple connectivity of the derived group does not ensure an involution-invariant lift of the fundamental weight in the original character lattice. For instance inverse transpose on $GL_2$ gives $\delta(a,b)=(-b,-a)$, and invariance is incompatible with $a-b=1$ for integral weights. To return to the original group, check the compatibility of the line bundle and its dual twist as above.}
+\end{lemma}
+\begin{proofnote}{HD-fixedOutside}{complete}
+Let $y$ be the image of $x$ in the indicated partial flag variety. If $y\ne\theta y$, set $\mu=\sum_{\beta\in D}\varpi_\beta$. Its line bundle on this partial flag variety is very ample. Choose a section $s$ nonzero at $y$ and zero at $\theta y$. The assumed linearization makes $s\pm\theta s$ eigensections of opposite signs, both nonzero at $y$. The Hermitian condition gives $\delta\lambda=\lambda$, so every pairing in $D$ exceeds one. A nonzero global section generates the simple sheaf $\mathcal M$ as a differential module. Lie algebra operators preserve global sections, so these sections also generate over the structure sheaf. Apply the negative fundamental twist lemma successively along $D$. Each subtraction preserves the other simple coroot pairings, giving global generation of $\mathcal M(-\mu)$. By Theorem 2.3 of the paper its Hodge steps are globally generated as well. The line bundle twist preserves the lowest degree. The first step has nonzero fiber at $x$, so there is a $T$-eigensection $v$ nonzero at $x$. Multiplying by the two pullbacks of $s\pm\theta s$ produces nonzero vectors of opposite signs in the lowest step of sections of $\mathcal M$, a contradiction. The original argument uses its hypothesis on other parabolics only to separate $y$ from $\theta y$. Here that separation was the assumption for contradiction.
+\end{proofnote}
+
+\begin{theorem}[An obstruction in the lowest Hodge degree]\label{HD-obstruct}
 \uses{HD-character,HD-involution,HD-leviSupport,HD-negativeTwist,HD-generate}
-在 DM 3.1 的实占优、不可约 Hermitian 设置，若某个绝对简单余根与 $\lambda$ 配对大于一，且模不能由真 Levi 弱好范围上同调诱导得到，则对合在最低非零 Hodge 分次上非标量。取对合在简单根中含该根的轨道，对应的基本权之和给出部分旗簇上的甚丰线丛。支撑轨道投影的一点与其对合像相异，选截面分离两点。将截面的对称与反对称部分乘以负扭转最低 Hodge 层中在该点非零的本征截面，得到最低层中符号相反的非零向量。
+In the real dominant irreducible Hermitian setting of DM 3.1, suppose some absolute simple coroot pairs with $\lambda$ to a value greater than one and the module does not arise by weakly good cohomological induction from a proper Levi. Then the involution acts by more than one scalar on the lowest nonzero Hodge graded piece. Sum the fundamental weights in the involution orbit of the given simple root to obtain a very ample line bundle on a partial flag variety. A point in the projected supporting orbit and its image under the involution are distinct. Separate them by a section. Multiply its symmetric and antisymmetric parts by an eigensection of the negatively twisted lowest step nonzero at that point. This gives two nonzero vectors of opposite signs in the lowest step.
 \record{HD-obstruct}{Davis--Mason-Brown 3.1}{hodge.obstruct}
 \evidence{source}
-\audit{对群范围取其 section 1.1，有限覆盖的紧群复化不能遗忘。}
+\audit{Use the groups of DM Section 1.1. The complexification of the compact group for the finite cover must be retained.}
 \end{theorem}
 \begin{proofnote}{HD-obstruct}{complete}
 \uses{HD-involution,HD-leviSupport,HD-negativeTwist,HD-generate}
-按 DM 定理 3.1 前的约化可在导群的代数单连通提升上算：原不可约模的限制半单，相关组成因子的弱好范围诱导判据与原模相容。以下取对应的不可约扭曲层 $\mathcal M$，对 Hodge 次数作一次平移使首层为 $F_0$。取违反不等式的 $\alpha$，令 $\delta$ 为 Cartan 对合在基根数据上的置换，$D$ 为它生成的 $\alpha$ 的轨道。Hermitian 性与占优给 $\delta\lambda=\lambda$，故 $D$ 中每根配对均大于一。取权 $\mu=\sum_{\beta\in D}\varpi_\beta$，其线丛在删去这些根的部分旗簇 $Y$ 上甚丰，并有对合的线性化。对支撑轨道任一点 $x$，投影 $y$ 与 $\theta y$ 相异；否则由 Levi 轨道判据即在弱好范围从这个真 Levi 得到原模。
-取甚丰线丛的截面 $s$ 使 $s(y)\ne0$ 而 $s(\theta y)=0$。于是回拉到全旗簇的 $s_\pm=s\pm\theta s$ 都在 $x$ 非零，符号相反。简单层有非零整体截面，该截面生成的算子子模等于全层；微分作用在整体截面上仍给整体截面，而扭曲算子层由函数与 Lie 代数算子局部生成，故全层整体生成。依次对 $D$ 中的不同根用负基本权引理，每次减去一个基本权不改其他简单余根的配对，因此 $\mathcal M(-\mu)$ 仍整体生成。用滤过整体生成定理可知 $F_0\mathcal M(-\mu)$ 整体生成。其在 $x$ 的纤维非零（开轨道局部系统在规范最低度出现）。故有截面在 $x$ 非零，把它分为 $\theta$ 的两本征部分，至少一个部分 $v$ 在 $x$ 非零。乘积 $vs_+$ 和 $vs_-$ 都在 $\Gamma(F_0\mathcal M)$ 且在 $x$ 非零，并有相反 $\theta$ 符号。由于 $F_{-1}=0$，它们在首个分次仍非零。该推导以 DM 2.2、DV 滤过整体生成和基本权引理为输入；无需全套 Jantzen 签名递推。
+The reduction preceding DM Theorem 3.1 allows calculation on the algebraically simply connected cover of the derived group. Restriction of the original irreducible module is semisimple, and the criterion for weakly good induction on the relevant constituents is compatible with that on the original module. Take the corresponding irreducible twisted sheaf $\mathcal M$ and shift the Hodge degrees once to put its first step at $F_0$. Let $\alpha$ violate the bound. Write $\delta$ for the permutation of the based root datum induced by the Cartan involution, and $D$ for the orbit of $\alpha$ under this permutation. The Hermitian and dominance conditions give $\delta\lambda=\lambda$, so the pairing exceeds one for every root in $D$. Take $\mu=\sum_{\beta\in D}\varpi_\beta$. The corresponding line bundle on the partial flag variety $Y$ obtained by omitting those roots is very ample and admits a linearization of the involution. For any point $x$ of the supporting orbit, the projection $y$ differs from $\theta y$. Otherwise the Levi orbit criterion gives weakly good induction from this proper Levi.
+Choose a section $s$ of the very ample line bundle with $s(y)\ne0$ and $s(\theta y)=0$. The pullbacks of $s_\pm=s\pm\theta s$ to the full flag variety are both nonzero at $x$ and have opposite signs. A nonzero global section of the simple sheaf generates it as a differential module. Lie algebra actions preserve global sections, and functions and Lie algebra operators locally generate the twisted differential operators. Hence the sheaf is globally generated. Apply the negative fundamental twist lemma successively to the distinct roots in $D$. Subtraction of one fundamental weight leaves all the other simple coroot pairings unchanged, so $\mathcal M(-\mu)$ is still globally generated. The filtered global generation theorem now gives global generation of $F_0\mathcal M(-\mu)$. Its fiber at $x$ is nonzero because the local system on the open stratum occurs in the normalized lowest degree. Choose a section nonzero at $x$ and decompose it into eigensections for $\theta$. At least one component $v$ is nonzero at $x$. The products $vs_+$ and $vs_-$ both belong to $\Gamma(F_0\mathcal M)$, are nonzero at $x$ and have opposite signs for $\theta$. Since $F_{-1}=0$, they survive in the first graded piece. This uses DM 2.2, the filtered global generation theorem of DV and the fundamental weight lemma, without requiring the full Jantzen signature recursion.
 \end{proofnote}
 
-\begin{theorem}[FPP 的 Levi 归约]\label{HD-fpp}
+\begin{theorem}[Levi reduction for the fundamental parallelepiped]\label{HD-fpp}
 \uses{HD-obstruct,HD-unitary,L-goodrange}
-在 DM 的群类中，实占优无穷小特征的不可约酉模，若存在绝对简单余根 $\alpha^\vee$ 使 $\langle\lambda,\alpha^\vee\rangle>1$，则从真 Levi 在弱好范围内上同调诱导得到。
+For a group in the class of DM, let an irreducible unitary module have real dominant infinitesimal character. If some absolute simple coroot $\alpha^\vee$ satisfies $\langle\lambda,\alpha^\vee\rangle>1$, the module arises by cohomological induction in the weakly good range from a proper Levi.
 \record{HD-fpp}{Davis--Mason-Brown 1.1}{hodge.fpp}
 \evidence{source}
-\audit{约束仅在半单方向，区域内仍须检验酉性。不限核的推广待查。}
+\audit{This bound constrains only the semisimple directions. Unitarity within the region still needs to be tested. Extension to arbitrary kernels remains to be checked.}
 \end{theorem}
 \begin{proofnote}{HD-fpp}{complete}
 \uses{HD-obstruct,HD-unitary}
-令给定不可约酉模的正定型作 Hermitian 型。由实无穷小特征及 Hermitian 性，有保持 Hodge 滤过的 Cartan 对合；酉性判据给一个总体符号，使其在每个分次上都按该次数的奇偶作用。特别地，在最低的非零分次上它是标量。若配对大于一且不存在所述真 Levi 诱导，最低层障碍却给出两个相反本征值，矛盾。故必有这样的弱好范围诱导。这里仅使用酉性判据的必要方向；边界等于一时负扭转引理不给严格的中心特征分离，故本论证不裁决该面内的酉性。
+Use the positive definite form on the given irreducible unitary module as its Hermitian form. Reality of the infinitesimal character and the Hermitian property give a Cartan involution preserving the Hodge filtration. The unitarity criterion gives an overall sign such that the action in each graded degree has the sign prescribed by parity. In particular the involution acts by a scalar on the lowest nonzero graded piece. If the pairing exceeds one and no such induction from a proper Levi exists, the obstruction in the lowest step gives two opposite eigenvalues, a contradiction. Thus the asserted weakly good induction exists. Only necessity in the unitarity criterion is used. At equality the negative twist lemma gives no strict separation of central characters, so this argument leaves unitarity on that face undecided.
 \end{proofnote}
 
 \section{Testing unitarity on graded generators}\label{sec:HD-generatorParity}
 
-\begin{lemma}[生成元商保留两种符号]\label{HD-generatorParity}
-设 $M=\bigoplus_j M_j$ 是底有界的有限生成分次 $S(\mathfrak p)$ 模，$\mathfrak p$ 的次数为一。设 $T$ 为保次线性对合，满足 $T(Xv)=-XT(v)$ 对所有 $X\in\mathfrak p$ 成立。令 $Q=M/\mathfrak p M$，在第 $j$ 次上置 $E=(-1)^jT$。则 $Q$ 有限维，$E$ 在 $Q$ 与 $M$ 上的本征值集合相同。
+\begin{lemma}[The quotient of generators retains both signs]\label{HD-generatorParity}
+Let $M=\bigoplus_j M_j$ be a finitely generated graded $S(\mathfrak p)$-module bounded below, with $\mathfrak p$ in degree one. Let $T$ be a degree-preserving linear involution satisfying $T(Xv)=-XT(v)$ for every $X\in\mathfrak p$. Put $Q=M/\mathfrak p M$ and in degree $j$ set $E=(-1)^jT$. Then $Q$ is finite dimensional, and $E$ has the same set of eigenvalues on $Q$ and on $M$.
 \record{HD-generatorParity}{Graded Nakayama argument for the Cartan involution}{hodge.generatorParity}
 \evidence{derived}
-\audit{$Q$ 保留所有生成次数。最低次生成须另证。}
+\audit{The quotient $Q$ records every generating degree. Generation in the lowest degree requires a separate proof.}
 \end{lemma}
 \begin{proofnote}{HD-generatorParity}{complete}
-对齐次 $v\in M_j$，有 $E(Xv)=(-1)^{j+1}(-X)T(v)=XE(v)$。故两个本征投影 $(1\pm E)/2$ 与符号作用交换，并有 $Q^\pm=M^\pm/\mathfrak p M^\pm$。若 $M^\pm$ 非零，其最低非零次数上没有非零向量来自更低次数乘以一次符号，因此商仍非零。反向由商映射满得到。有限组齐次生成元的像线性张成 $Q$。
+For homogeneous $v\in M_j$ we have $E(Xv)=(-1)^{j+1}(-X)T(v)=XE(v)$. Thus both eigenprojections $(1\pm E)/2$ commute with the symbol action and $Q^\pm=M^\pm/\mathfrak p M^\pm$. If $M^\pm$ is nonzero, no nonzero vector in its lowest nonzero degree comes from multiplying a lower degree by a symbol of degree one. Hence the quotient is still nonzero. Surjectivity of the quotient map proves the converse. The images of finitely many homogeneous generators span $Q$.
 \end{proofnote}
 
-\begin{corollary}[Hodge 酉性判据的有限检验]\label{HD-generatorUnitarity}
+\begin{corollary}[A finite test for the Hodge criterion for unitarity]\label{HD-generatorUnitarity}
 \uses{HD-unitary,HD-involution,HD-generatorParity}
-取 \ref{HD-unitary} 适用的非零不可约、实无穷小特征的 Hermitian 模 $V$。选一次 Cartan 对合 $T$，取该定理的 Hodge 滤过 $F$。设全局 $M=\operatorname{gr}^F V$ 底有界、对符号代数 $S(\mathfrak g)$ 有限生成，各 $F_jV$ 均 $K$ 稳定。则 $V$ 可酉化当且仅当存在同一个 $\delta\in\{1,-1\}$，使 $T|_{Q_j}=\delta(-1)^j I$ 对 $Q=M/\mathfrak p M$ 的每个非零齐次部分成立。
+Under the hypotheses of \ref{HD-unitary} take a nonzero irreducible Hermitian module $V$ with real infinitesimal character. Fix a Cartan involution $T$ and the Hodge filtration $F$ from that theorem. Assume the global module $M=\operatorname{gr}^F V$ is bounded below and finitely generated over the symbol algebra $S(\mathfrak g)$, with each $F_jV$ stable under $K$. Then $V$ is unitarizable exactly when there is one $\delta\in\{1,-1\}$ such that $T|_{Q_j}=\delta(-1)^j I$ on every nonzero homogeneous piece of $Q=M/\mathfrak p M$.
 \record{HD-generatorUnitarity}{Davis--Vilonen, 2309.13215v3, Thm. 1.8; finite generator reduction here}{hodge.generatorUnitarity}
 \evidence{derived}
-\audit{需要全局 Hodge 分次、符号作用与对合。覆盖须有适用的纯极化等变模型。}
+\audit{The test requires the global Hodge grading, symbol action and involution. For covers it requires an applicable pure polarized equivariant model.}
 \end{corollary}
 \begin{proofnote}{HD-generatorUnitarity}{complete}
-Hermitian 性及实无穷小特征保证有线性 $K$ 等变 Cartan 对合，定理 1.8 保证它保持滤过。$\mathfrak k$ 的微分保持各层，故其一次符号消灭 $M$。全局符号作用遂经 $S(\mathfrak g/\mathfrak k)\simeq S(\mathfrak p)$，原有限生成性保留。$T$ 以 $\theta$ 交织 $\mathfrak g$ 作用，$\theta|_{\mathfrak p}=-1$，故前引理适用。逐层酉性条件恰为 $(-1)^jT$ 在全体 $M$ 上只有同一个本征值；整体换号与 Hodge 次数的整体平移只会改变 $\delta$。前引理把这一条件化为有限维 $Q$ 上的检验。
+The Hermitian property and reality of the infinitesimal character supply a linear $K$-equivariant Cartan involution, which preserves the filtration by Theorem 1.8. The differential action of $\mathfrak k$ preserves each step, so its degree-one symbols kill $M$. The global symbol action therefore factors through $S(\mathfrak g/\mathfrak k)\simeq S(\mathfrak p)$ and finite generation persists. Since $T$ intertwines via $\theta$ the action of $\mathfrak g$ and $\theta|_{\mathfrak p}=-1$, the preceding lemma applies. The unitarity condition in every degree says precisely that $(-1)^jT$ has a single common eigenvalue on all of $M$. An overall sign change or a uniform shift of Hodge degree affects only $\delta$. The preceding lemma reduces the condition to a test on the finite-dimensional space $Q$.
 \end{proofnote}
 
-\begin{corollary}[分布正型、签名与 Hodge 生成元的同一判据]\label{HD-characterPositivity}
+\begin{corollary}[Equivalent tests by positive type, signatures and Hodge generators]\label{HD-characterPositivity}
 \uses{HD-generatorUnitarity,C-positiveCone,C-signatureRecovery,AT-signature,H-unitaryCompletion}
-设 $V$ 是连通线性群的不可约 Hermitian 模，满足 \ref{HD-generatorUnitarity} 的全部假设。用 $Q_j$ 记 Hodge 分次模的生成元商，$T$ 为给定的 Cartan 对合。以下条件等价。
-第一，$\Theta_V$ 是正型分布。第二，\ref{C-signatureRecovery} 在任意两紧型上的配对商没有负方向。第三，在一次整体换号后，实形式不变型的签名特征等于普通紧型特征，即每个 $q_\tau=0$。第四，存在统一的 $\delta=\pm1$ 使所有 $Q_j$ 上的 $T$ 都为 $\delta(-1)^j$。
+Let $V$ be an irreducible Hermitian module of a connected linear group satisfying all the hypotheses of \ref{HD-generatorUnitarity}. Write $Q_j$ for the graded pieces of the quotient of Hodge generators and $T$ for the chosen Cartan involution. The following conditions are equivalent.
+First, $\Theta_V$ is a distribution of positive type. Second, the pairing quotient in \ref{C-signatureRecovery} for any pair of compact types has no negative direction. Third, after one overall change of sign if necessary, the signature character of the form invariant under the real form equals the ordinary compact character, so every $q_\tau=0$. Fourth, there is one sign $\delta=\pm1$ such that on each $Q_j$ the operator $T$ acts by $\delta(-1)^j$.
 \record{HD-characterPositivity}{Trace forms on pairs of compact types combined with Davis--Vilonen 2309.13215v3, Thms. 1.8 and 8.2}{hodge.characterPositivity}
 \evidence{derived}
-\audit{第四项使用全局 Hodge 滤过与有限生成性。第二项只涉及实际分布的卷积配对。不能直接对不带对合的 Hodge 多项式代入一个数来替代实形式签名。}
+\audit{The fourth condition needs the global Hodge filtration and finite generation. The second uses only the convolution pairing of the actual distribution. A numerical specialization of a Hodge polynomial without the involution cannot determine the real-form signature in this argument.}
 \end{corollary}
 \begin{proofnote}{HD-characterPositivity}{complete}
-正型立即给第二项。对角配对的负指数为 $2d_\tau^2p_\tau q_\tau$，故每个非零等型空间都必须是定号的。再看两不同紧型，若符号相反，混合配对必有负方向，故所有符号相同。反之若符号相同，负指数公式逐项为零。共同正号对应正定不变型，从而给酉整体化及正型迹。最后由 \ref{HD-generatorUnitarity}，这一可酉性等价于第四项。
+Positive type implies the second condition. The negative index of the diagonal pairing is $2d_\tau^2p_\tau q_\tau$, forcing each nonzero isotypic space to be definite. For two distinct compact types opposite signs would give a negative direction in the mixed pairing. Thus all signs agree. Conversely, common signs make every term in the negative index formula zero. The common positive sign gives a positive definite invariant form, hence a unitary globalization and a trace of positive type. By \ref{HD-generatorUnitarity} unitarizability is equivalent to the fourth condition.
 \end{proofnote}
 
-\begin{corollary}[有限分支的 Hodge 检验不要求选择全群滤过]\label{HD-componentTest}
+\begin{corollary}[A Hodge test for finitely many components without a filtration for the full group]\label{HD-componentTest}
 \uses{HD-characterPositivity,H-componentClifford,H-componentUnitary,C-connectedPositiveTest}
-设有限分支线性群简单模 $V$ 在单位分支上有一个简单因子 $W$ 满足 \ref{HD-characterPositivity} 的假设。则 $V$ 可酉化当且仅当 $W$ 的 Hodge 生成元满足该条第四项。若给定的是有限长度实际模，且每一连通因子轨道都有这样的代表，则逐轨道检验给出全群特征标正型的充要条件。
+Suppose a simple module $V$ of a linear group with finitely many components has a simple constituent $W$ on the identity component satisfying the hypotheses of \ref{HD-characterPositivity}. Then $V$ is unitarizable exactly when the Hodge generators of $W$ satisfy the fourth condition there. For an actual finite-length module with such a representative in each orbit of connected constituents, testing each orbit gives a necessary and sufficient condition for the full group character to be of positive type.
 \record{HD-componentTest}{Finite component restriction and the connected Hodge criterion on a single orbit representative}{hodge.componentTest}
 \evidence{derived}
-\audit{这里没有在非连通群的整个旗簇上构造新的混合 Hodge 模，也没有计算射影重数作用的签名。有限长度对象仍要另查分裂。}
+\audit{This argument neither constructs a new mixed Hodge module on the full flag variety for a disconnected group nor computes signatures on projective multiplicity spaces. Splitting for a finite-length object still requires a separate check.}
 \end{corollary}
 \begin{proofnote}{HD-componentTest}{complete}
-由 \ref{H-componentUnitary}，全群简单模可酉化等价于给定 $W$ 可酉化。后者用连通判据检验。对有限长度模用 \ref{C-connectedPositiveTest} 并利用限制重数非负即可。
+By \ref{H-componentUnitary} the simple module for the full group is unitarizable exactly when the given $W$ is. Apply the connected criterion to it. For a finite-length module use \ref{C-connectedPositiveTest} and nonnegativity of the restriction multiplicities.
 \end{proofnote}
 
-\begin{corollary}[分裂开轨道上的首层检验]\label{HD-splitUnitarityTest}
+\begin{corollary}[A lowest-step test on a split open orbit]\label{HD-splitUnitarityTest}
 \uses{HD-splitGraded,HD-generatorUnitarity,HD-splitFiber}
-在 \ref{HD-splitGraded} 的范围，若其不可约模具有 \ref{HD-unitary} 要求的 Hermitian 结构并采用该定理的 Hodge 模型，则它可酉化。
+In the setting of \ref{HD-splitGraded} suppose the irreducible module carries the Hermitian structure required in \ref{HD-unitary} and uses the Hodge model of that theorem. Then it is unitarizable.
 \record{HD-splitUnitarityTest}{Davis--Vilonen, Thms. 9.7 and 1.8; specialization via the generating fiber}{hodge.splitGeneratorTest}
 \evidence{derived}
-\audit{把首层置于零次。首层的全局生成在这里来自分裂开轨道的分次同构。此推论依赖 DV 酉性判据；不能用它作为该判据中缓增基例的独立证明。}
+\audit{Place the first step in degree zero. Here the graded isomorphism for the split open orbit gives global generation by that step. This corollary relies on the DV unitarity criterion and cannot supply an independent proof of its tempered base case.}
 \end{corollary}
 \begin{proofnote}{HD-splitUnitarityTest}{complete}
-分次同构给 $M=\mathbb C[\mathcal N_K^*]\otimes\eta$，其中坐标环是 $S(\mathfrak p)$ 的分次商，零次为 $\mathbb C$。模去正次符号的像后 $Q=\eta$，集中在零次。首层的 $K$ 表示 $\eta$ 不可约，$T$ 与 $K$ 交换，故由 Schur 引理在其上是一个标量；$T^2=1$ 使该标量为 $1$ 或 $-1$。前条的有限检验即得正定型。
+The graded isomorphism gives $M=\mathbb C[\mathcal N_K^*]\otimes\eta$, with coordinate ring a graded quotient of $S(\mathfrak p)$ whose degree-zero part is $\mathbb C$. Quotienting by the images of positive-degree symbols gives $Q=\eta$ concentrated in degree zero. The lowest $K$-type $\eta$ is irreducible and $T$ commutes with $K$, so it acts there by a scalar by Schur's lemma. Since $T^2=1$ this scalar is $1$ or $-1$. The finite test now gives a positive definite form.
 \end{proofnote}
 
-\begin{proposition}[分裂特殊线性群开轨道上的基本平行多面体界]\label{HD-openSLBound}
+\begin{proposition}[The fundamental parallelepiped bound on the open orbit of a split special linear group]\label{HD-openSLBound}
 \uses{HD-leviSupport,HD-obstruct,HD-unitary}
-令 $G_{\mathbb R}=SL_n(\mathbb R)$，$n\ge2$，$K_{\mathbb C}=SO_n(\mathbb C)$，$X$ 为完整旗簇。在 \ref{HD-leviSupport} 的实占优设置，设 $V$ 是不可约 Hermitian 模，由开 $K_{\mathbb C}$ 轨道上系数的简单中间延拓取非零截面得到。则 $V$ 不能由真 Levi 的模在弱好范围上同调诱导得到。若某绝对简单余根对参数的配对大于一，其最低非零 Hodge 分次上有两个 Cartan 对合符号，因而 $V$ 不可酉化。
+Let $G_{\mathbb R}=SL_n(\mathbb R)$ with $n\ge2$, put $K_{\mathbb C}=SO_n(\mathbb C)$ and let $X$ be the full flag variety. In the real dominant setting of \ref{HD-leviSupport} suppose $V$ is an irreducible Hermitian module realized as the nonzero sections of the simple intermediate extension of coefficients on the open $K_{\mathbb C}$-orbit. Then $V$ cannot arise by cohomological induction in the weakly good range from a module for a proper Levi. If the parameter pairs to a value greater than one with some absolute simple coroot, the lowest nonzero Hodge graded piece has both Cartan involution signs. Thus $V$ is not unitarizable.
 \record{HD-openSLBound}{Davis--Mason-Brown 2411.01372v1, comment after Thm. 1.1, Prop. 2.2 and Thm. 3.1; direct orbit test for split SL here}{hodge.openSpecialLinearBound}
 \evidence{derived}
-\audit{以开轨道实现为输入，奇异参数仍须另验截面非零。边界配对等于一时本障碍不裁决酉性。只在实际开轨道模型与解析参数已比较时才将该检验转至指定主系列商。}
+\audit{This assumes the open-orbit realization. At a singular parameter one must still check nonvanishing of sections. At pairing one the obstruction does not decide unitarity. Apply the test to a specific principal series quotient only after comparing its analytic parameter with the actual open-orbit model.}
 \end{proposition}
 \begin{proofnote}{HD-openSLBound}{complete}
-任取真抛物类型，部分旗簇 $Y$ 至少记录一个维数 $d$，其中 $1\le d<n$。若 $K_{\mathbb C}$ 在 $Y$ 上传递，忘去其余子空间的等变满射会使它在 $d$ 维 Grassmannian 上也传递。取标准非退化对称双线性型。前 $d$ 个坐标向量张成的子空间上型非退化。另取各向同性直线 $\ell$，在 $\ell\subset W\subset\ell^\perp$ 中取 $\dim W=d$（允许两端相等），则 $W$ 的根基含 $\ell$。两者不能被 $SO_n(\mathbb C)$ 互换，故 $Y$ 上传递性不成立。开轨道在 $X$ 中稠密，像在 $Y$ 中也稠密：任意非空开集的原像均为非空开集。若 $V$ 来自该型的弱好范围诱导，几何支撑判据使轨道像为单一闭轨道，于是它须为全 $Y$，矛盾。逐一排除真抛物后，最低层障碍给出所称相反符号，逐层酉性判据排除正定型。
+For any proper parabolic type the partial flag variety $Y$ records at least one dimension $d$ with $1\le d<n$. If $K_{\mathbb C}$ acted transitively on $Y$, the equivariant surjection forgetting all other subspaces would make its action transitive on the Grassmannian of $d$-planes. Use the standard nondegenerate symmetric bilinear form. Its restriction to the span of the first $d$ coordinate vectors is nondegenerate. Choose an isotropic line $\ell$ and take $\ell\subset W\subset\ell^\perp$ with $\dim W=d$, allowing equality at either end. The radical of $W$ contains $\ell$. No element of $SO_n(\mathbb C)$ interchanges these two subspaces, ruling out transitivity on $Y$. The open orbit is dense in $X$ and its image is dense in $Y$ because the inverse image of any nonempty open subset is open and nonempty. If $V$ arose by weakly good induction of this type, the geometric support criterion would make the orbit image a single closed orbit. It would therefore equal all of $Y$, a contradiction. Having excluded every proper parabolic, apply the lowest-step obstruction to obtain opposite signs. The graded unitarity criterion rules out a positive definite form.
 \end{proofnote}
 
 \section{Determining the Levi type from a dominant parameter}\label{sec:HD-fixedOutside}
 
-\begin{lemma}[一条越界简单根指定的部分旗投影]\label{HD-fixedOutside}
-\uses{HD-involution,HD-negativeTwist,HD-generate,HD-unitary}
-取 DM 命题 2.2 及定理 3.1 的不可约 Hermitian 几何输入 $V=\Gamma(\mathcal M)\ne0$，$\lambda$ 实占优。先在原文第 8--9 页归约后的半单代数单连通模型上工作，使各基本权可积并按根图对合置换。更一般地，下述论证只要求逐根扭转所用的权可积，且下文轨道和权的线丛在相应部分旗簇有平方为一的 $\theta$ 线性化，在相反扭转上用其对偶使张量积恢复原对合。设 $T$ 在最低非零 Hodge 层上为标量（例如 $V$ 可酉化）。记 $O$ 为支撑轨道，$\Delta$ 为抽象简单根集，$\delta$ 为 $\theta$ 在其上的置换。若 $\langle\lambda,\alpha^\vee\rangle>1$，$D=\{\alpha,\delta\alpha\}$，则对任意 $x\in O$，包含 $B_x$、Levi 简单根型为 $\Delta\setminus D$ 的抛物 $P_{\Delta\setminus D}(x)$ 被 $\theta$ 保持。
-\record{HD-fixedOutside}{Davis--Mason-Brown 2411.01372v1, proof of Thm. 3.1, pp. 8--9; localized use of its separation argument}{hodge.outsideRootFixedProjection}
-\evidence{derived}
-\audit{DM 的定理用所有真 Levi 都不适用作假设。此处从其证明中抽取对选定根轨道的局部结论。在一般约化群中，导群单连通并不保证基本权在原群的字符格中有对合不变的提升。例如 $GL_2$ 的逆转置给 $\delta(a,b)=(-b,-a)$，固定条件与 $a-b=1$ 对整权不相容。回到原群须核上述线丛与对偶扭转的相容性。}
-\end{lemma}
-\begin{proofnote}{HD-fixedOutside}{complete}
-令 $y$ 为 $x$ 在指定部分旗簇的像。若 $y\ne\theta y$，取 $\mu=\sum_{\beta\in D}\varpi_\beta$。其线丛在此部分旗簇甚丰，可选截面 $s$ 在 $y$ 非零而在 $\theta y$ 为零。由所设线丛线性化，$s\pm\theta s$ 为相反符号的本征截面且两者都在 $y$ 非零。Hermitian 性给 $\delta\lambda=\lambda$，$D$ 中每个配对都大于一。简单层 $\mathcal M$ 由非零整体截面生成作微分模，且 Lie 代数算子保持整体截面，故作为函数层模也由整体截面生成。依次沿 $D$ 用负基本权扭转引理，每次减去一个基本权保持其他简单余根配对，得到 $\mathcal M(-\mu)$ 整体生成。按原文定理 2.3 其 Hodge 层亦整体生成；线丛扭转保持最低次数。首层在 $x$ 的纤维非零，故有一个 $T$ 本征截面 $v$ 在 $x$ 非零。乘以两个拉回的 $s\pm\theta s$，就在 $\mathcal M$ 的最低截面层中得到非零且符号相反的向量，矛盾。原证明关于其他抛物的假设只用于推出所选 $y$ 与 $\theta y$ 相异，本条已直接以此为反设。
-\end{proofnote}
-
-\begin{proposition}[由实际 HC 模的局部化取回唯一简单层]\label{HD-localizedHead}
-\uses{X-adjunction,H-hciso,X-localize}
-在 DM §2.1 的群类，固定整占优意义下的 $\lambda$，即没有正余根与 $\lambda$ 配成负整数。令 $V$ 为具有精确中心特征 $\chi_\lambda$ 的实际简单 HC 模，$U_\chi=U(\mathfrak g)/(\ker\chi_\lambda)U(\mathfrak g)$，沿 DM 的标签置 $D_\lambda=\operatorname{Diff}(\mathcal O(\lambda-\rho))$ 于线丛存在时，通常取同标号的扭曲算子层。则 $D_\lambda\otimes_{U_\chi}V$ 在相干强等变范畴有唯一极大真子模，模去它所得简单层 $\mathcal M$ 满足 $\Gamma\mathcal M\simeq V$。在正则占优参数上，等变局部化本身已简单。若另满足 \ref{HD-prescribedLevi} 的实占优、最低层符号和越界假设，则知道其支撑旗点后可以按指定类型取回 Levi 纤维。
-\record{HD-localizedHead}{Davis--Mason-Brown 2411.01372v1, Thm. 2.1, pp. 5--6; tensor-sections adjunction}{hodge.recoverSimpleLocalizedHead}
-\evidence{derived}
-\audit{张量必须以实际模的作用或表示矩阵及关系来定义。求极大子模、读出支撑旗点与简单等变系数仍需相应构造。这是范畴论逆取回，尚未给标签运算的复杂度或终止界。}
-\end{proposition}
-\begin{proofnote}{HD-localizedHead}{complete}
-由 DM 2.1，整体截面把具有非零截面的简单层同构类双射到简单 HC 模同构类，且简单层的截面若非零即简单。故有唯一的此类 $\mathcal M$ 对应给定 $V$。张量与截面的等变伴随给出从局部化到 $\mathcal M$ 的非零映射，因靶简单而为满射。若另有简单商 $\mathcal S$，同一伴随给 $V\to\Gamma\mathcal S$ 的非零同态，故是同构且 $\mathcal S\simeq\mathcal M$。进一步，$\operatorname{Hom}(V,\Gamma\mathcal M)$ 由 Schur 引理为一维，故向此简单层的任意两条满射只差标量，核相同。极大真子模恰是简单商的核，这就确定了唯一者。此论证在奇异参数也适用，且无须把所有奇异局部化都看成简单。正则占优情形直接用 \ref{X-localize} 的等价性即可。DM 的算子层标号把平凡无穷小特征记为 $\rho$，与 \ref{X-localize} 的 $\lambda-\rho$ 扭曲相配。
-\end{proofnote}
+For each choice of a root with pairing above one, \ref{HD-fixedOutside} specifies a necessary fixed point on a partial flag. The intersection over all such choices will identify a particular Levi type.
 
 \section{Kernel types and flag line bundles}\label{sec:HD-neutralTwist}
 
-\begin{lemma}[测试线丛的扭转保持覆盖核字符]\label{HD-neutralTwist}
+\begin{lemma}[Twisting by a test line bundle preserves the covering kernel character]\label{HD-neutralTwist}
 \uses{HD-coverpair}
-取 \ref{HD-coverpair} 中的有限映射 $K\to G^\theta$，在此设其核 $D$ 中心。设旗簇或部分旗簇 $Y$ 上的 $K$ 等变对象 $\mathcal M$ 有核型 $\eta$，即 $d\in D$ 诱导的层自同态为标量 $\eta(d)$。若 $L$ 有 $G$ 线性化，通过 $K\to G$ 赋予 $L$ 等变结构，则 $\mathcal M\otimes L$ 与 $\mathcal M\otimes L^\vee$ 仍有核型 $\eta$。在 \ref{HD-fixedOutside} 的 $\theta$ 线性化和生成假设下，乘以其证明使用的两个 $\theta$ 本征截面，所得向量仍在原核型中。
+In \ref{HD-coverpair} take the finite map $K\to G^\theta$ with central kernel $D$. On a flag variety or partial flag variety $Y$ let a $K$-equivariant object $\mathcal M$ have kernel type $\eta$, meaning that $d\in D$ induces the scalar sheaf endomorphism $\eta(d)$. Given a line bundle $L$ with a $G$-linearization, use $K\to G$ to equip $L$ with an equivariant structure. Then $\mathcal M\otimes L$ and $\mathcal M\otimes L^\vee$ still have kernel type $\eta$. Under the hypotheses of \ref{HD-fixedOutside} on the $\theta$-linearization and generation, multiplying by the two $\theta$-eigensections used in its proof preserves the kernel type of the vectors.
 \record{HD-neutralTwist}{Davis--Mason-Brown 2411.01372v1, secs. 1.1, 2.1--2.3, proof of Thm. 3.1, pp. 8--9; central action on tensor products}{hodge.neutralFlagTwist}
 \evidence{derived}
-\audit{可由 $G$ 得到线性化的是用于检测支撑的线丛。输入 $\mathcal M$ 本身使用实际覆盖的 $K$ 等变结构。对于非平凡的 $\eta$，这种操作亦不能将输入降至 $K/D$。}
+\audit{The test line bundle detecting support admits a linearization through $G$. The input $\mathcal M$ itself has an equivariant structure for the actual covering group $K$. For nontrivial $\eta$ this operation does not make the input descend to $K/D$.}
 \end{lemma}
 \begin{proofnote}{HD-neutralTwist}{complete}
-在线丛的给定线性化中，$d$ 的像为 $1_G$，故 $d$ 在每个纤维及全部截面上是恒等。张量积上的两个因子相乘，给出 $\eta(d)$；对偶线丛相同。若 $s$ 是分离两个旗点所用的截面，则 $s$ 与 $\theta s$ 均是该中性线丛的截面。对 $d$ 而言 $s\pm\theta s$ 都有平凡字符，故乘积向量保持 $\eta$。这里不要求任意一个选出的截面在整个 $K$ 下不变。通过 $K/D$ 拉回的对象在 $D$ 上恒等，与非平凡标量作用不相容。
+In the given linearization of the line bundle the image of $d$ equals $1_G$, so $d$ acts trivially on all fibers and sections. Multiplication of the actions on the tensor factors gives $\eta(d)$, and the dual line bundle gives the same result. If $s$ separates two flags, both $s$ and $\theta s$ are sections of this neutral line bundle. For $d$ both $s\pm\theta s$ have trivial character, so their products with the given vector retain $\eta$. The individual sections need not be invariant under all of $K$. An object pulled back through $K/D$ has trivial action of $D$, incompatible with a nontrivial scalar action.
 \end{proofnote}

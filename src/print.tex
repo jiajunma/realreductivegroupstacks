@@ -1,9 +1,13 @@
-\documentclass[UTF8,fontset=fandol,oneside,zihao=5]{ctexrep}
+\documentclass[UTF8,scheme=plain,fontset=fandol,oneside,zihao=5]{ctexrep}
 \usepackage[a4paper,inner=21mm,outer=21mm,top=22mm,bottom=23mm,headheight=15pt]{geometry}
 \usepackage{xcolor,adjustbox,etoolbox,fancyhdr}
 \definecolor{ink}{HTML}{183749}
 \definecolor{teal}{HTML}{09655D}
 \input{common}
+% Reading links use the same page and theorem references as the HTML reader.
+\newcommand{\reading}[3]{\csgappto{reading@#1}{\par\noindent
+  \href{#3}{\textsf{#2}}}}
+\input{reading}
 % Part headings in the contents do not add separator pages to chapter downloads.
 \renewcommand{\part}[1]{\clearpage\addtocontents{toc}{\protect\par\protect\medskip\protect\noindent\protect\textbf{#1}\protect\par}}
 \renewcommand{\contentsname}{Contents}
@@ -22,6 +26,7 @@
 \newcommand{\uses}[1]{\leavevmode\par\nobreak{\raggedright\noindent\footnotesize\normalfont\color{ink}Uses\enspace\forcsvlist{\priorentry}{#1}\par}\nobreak}
 \renewcommand{\record}[3]{\par\smallskip\noindent{\raggedright\normalfont\footnotesize\color{ink}%
   Tag\enspace\tagpage{#1}\prooflink{#1}\quad Source\enspace{}\detokenize{#2}%
+  \csuse{reading@#1}%
   \par\noindent Proposed name\enspace\nolinkurl{#3}\par}}
 \renewcommand{\evidence}[1]{\noindent{\normalfont\footnotesize Evidence\enspace\texttt{#1}}\par}
 \renewcommand{\audit}[1]{\noindent{\normalfont\small\color{ink}Scope\enspace #1}\par}
@@ -33,7 +38,10 @@
 \fancyhead[R]{\footnotesize\color{ink}\nouppercase{\leftmark}}
 \fancyfoot[C]{\thepage}
 \renewcommand{\chaptermark}[1]{\markboth{\thechapter\quad #1}{}}
-\ctexset{chapter={format=\Large\bfseries\color{ink},beforeskip=0pt,afterskip=14pt},
+\ctexset{chapter={format=\raggedright\color{ink},
+  nameformat=\large\sffamily\bfseries\color{teal},
+  aftername=\par\nobreak\vskip 3pt,
+  titleformat=\LARGE\bfseries,beforeskip=0pt,afterskip=14pt},
   section={format=\large\bfseries\color{teal}}}
 \setcounter{tocdepth}{1}
 \emergencystretch=3em
@@ -44,10 +52,10 @@
 \noindent{\sffamily\color{teal}\large MATHEMATICS\quad /\quad REFERENCE LIBRARY}\par
 \medskip\noindent{\color{teal}\rule{\linewidth}{1pt}}\par
 \bigskip\noindent{\sffamily\bfseries\color{ink}\fontsize{32}{40}\selectfont Real Reductive Groups}\par
-\bigskip\noindent{\Large 实约化群的结构、特征标与表示}\par
+\bigskip\noindent{\Large Structure, Characters and Representations}\par
 \vfill
 \noindent\textbf{Research manuscript}\par
-\noindent English text with Chinese material retained where needed. Proof labels describe the written arguments.\\
+\noindent Proof labels distinguish complete arguments, drafts and references.\\
 Use the tags to open the corresponding entries online.\\[8pt]
 \href{\webroot}{\texttt{jiajunma.github.io/realreductivegroupstacks/}}
 \clearpage

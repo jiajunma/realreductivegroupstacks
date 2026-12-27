@@ -1,0 +1,974 @@
+\chapter{Regular descent and the associated cycle bound}
+
+We now change from the order of the arrows in the stable-range
+chapter to the indices of Barbasch--Ma--Sun--Zhu, abbreviated BMSZ.
+The target has signature $s$ and the source has signature $s'$.
+A map $f$ goes from the defining space of the target to that of
+the source. A geometric lift goes in the opposite direction.
+The argument below passes through the scheme over a target
+orbit. It does not assume flatness on the whole Fock space.
+
+\section{The classical spaces and the signs}\label{sec:Tdes-signature}
+
+\begin{definition}[Signature and tensor input]\label{Tdes-signature}
+\uses{Tmod-table,Tmod-coinvariants,Tcy-coefficients}
+Write $s=(\star,p,q)$, $N=|s|=p+q$ and use primes for
+the source data. Put $d=\dot\epsilon_\star$. Use these conventions
+through the double lift.
+\[
+\begin{array}{c|c|c|c|c|c}
+ \star&(\epsilon,d)&\text{condition}&G_s&\star'&\nu_s\\ \hline
+ B &(1,1)&N\text{ odd}&O(p,q)&\widetilde C&N-2\\
+ D &(1,1)&N\text{ even}&O(p,q)&C&N-2\\
+ C &(-1,-1)&p=q&Sp(2p,\mathbb R)&D&N\\
+ \widetilde C &(-1,-1)&p=q&Mp(2p,\mathbb R)&B&N\\
+ C^*&(-1,1)&p,q\text{ even}&Sp(p/2,q/2)&D^*&N-1\\
+ D^*&(1,-1)&p=q&O^*(2p)&C^*&N-3
+\end{array}
+\]
+Thus $\epsilon'=-\epsilon$ and $d'=-d$. The defining space
+$V_s$ has complex dimension $N$ even in the quaternionic rows.
+The number $\nu_s$ is a growth constant. For local notation
+write $K=K_{s,\mathbb C}$, $K'=K_{s',\mathbb C}$ for the
+complexified maximal compact groups, including the indicated
+cover. Their Lie algebras are $\mathfrak k,\mathfrak k'$.
+The full complex isometry group of the bilinear space is used
+for complex orbits, even in the orthogonal row $D^*$.
+Use $O$ for a complex nilpotent orbit and $\mathcal O$ for
+a $K$-orbit in $O\cap\mathfrak p_s$. Use the trace pairing
+to identify spaces and their duals.
+
+The argument $\pi'$ of $\check\Theta^s_{s'}$ is a tensor input.
+Its quotient label is $(\pi')^\vee$. All $\widetilde C$ labels
+are genuine unless specified otherwise. Character twists on split
+pullbacks are fixed below.
+\record{Tdes-signature}{BMSZ, Construction and unitarity, JAMS, (4.1)--(4.7), (6.4), pp.22--23 and 34. Signature convention in unipotentrepn, moment_boundary}{howeDescent.signatures}
+\evidence{source}
+\audit{In the earlier chapter the primes marked the partner of the source. Here $s'$ always marks the source. The index $N$ counts complex dimensions, not quaternionic dimensions or hyperbolic planes.}
+\end{definition}
+
+\begin{lemma}[Models for the classical spaces]\label{Tdes-spaces}
+\uses{Tdes-signature,Tmod-parity}
+There is a unique isometry class of systems $(V,B,J,L)$
+with $B$ a nondegenerate complex bilinear $\epsilon$-symmetric
+form, $J$ conjugate linear and $L$ linear, satisfying
+\[
+ \begin{gathered}
+ J^2=\epsilon d,\quad L^2=d,\quad JL=LJ,\quad
+ B(Ju,Jv)=\overline{B(u,v)},\quad B(Lu,Lv)=B(u,v),\\
+             h(u,v)=B(Lu,Jv)>0\ \text{on the diagonal off zero}.
+ \end{gathered}
+\]
+Here $h$ is Hermitian, linear in the first variable. If $d=1$,
+the two eigenspace dimensions for $+1,-1$ are $p,q$.
+If $d=-1$, the $i,-i$ spaces are paired and have equal dimensions.
+The centralizers of $J$ and $L$ in the full isometry group give
+the real group downstairs and the complex compact group downstairs.
+\record{Tdes-spaces}{Explicit construction and uniqueness for BMSZ, Lemma 4.1 and (4.3)--(4.4)}{howeDescent.classicalSpaces}
+\evidence{derived}
+\audit{The construction gives the linear space and its real form. Passing to the metaplectic preimage in the odd orthogonal case uses Tmod-parity.}
+\end{lemma}
+\begin{proofnote}{Tdes-spaces}{complete}
+Write $\Sigma=\operatorname{diag}(I_p,-I_q)$ and put
+$R_{2a}=\left(\begin{smallmatrix}0&I_a\\-I_a&0\end{smallmatrix}\right)$.
+In the four rows below take $B(x,y)=x^t B_0 y$ and
+$Jx=B_0^{-1}L\bar x$.
+\[
+\begin{array}{c|cc}
+ & B_0&L\\ \hline
+ B,D &\Sigma&\Sigma\\
+ C,\widetilde C&R_{2p}&R_{2p}\\
+ C^*&R_p\oplus R_q&\Sigma\\
+ D^*&I_{2p}&R_{2p}
+\end{array}
+\]
+All listed operators commute in each row, $L^tL=1$, and
+$B_0^2=\epsilon$. Substitution gives the required identities
+and $h(x,y)=x^t\bar y$. Conversely $L$ is unitary for $h$
+and $J$ is antiunitary. If $J^2=1$, choose a real orthonormal
+basis of its fixed space adapted to the orthogonal involution
+or orthogonal complex structure $L$. If $J^2=-1$, an orthonormal
+vector and its $J$-image are orthogonal. For $L^2=1$ choose
+such pairs in each eigenspace. For $L^2=-1$ choose an orthonormal
+basis of the $i$-space and use $J$ for the opposite space.
+This identifies $h,J,L$ in any two systems and recovers
+$B$ by the formula for $h$.
+
+For the first two rows $J$ is ordinary conjugation. In the third
+row $J$ gives the quaternionic structure and $B(x,Jy)$ has
+quaternionic signature $(p/2,q/2)$, seen on the two eigenspaces
+of $L$. In the last row the real form is the isometry group of a
+symmetric form commuting with the indicated quaternionic structure,
+the matrix model of $O^*(2p)$. The centralizer of $L$ preserves
+the two orthogonal summands if $d=1$, giving $O_p\times O_q$
+or $Sp_p\times Sp_q$ in complex defining dimensions. If $d=-1$,
+one can choose the action arbitrarily on the $i$-space and the
+action on the $-i$-space is forced by the pairing, giving $GL_p$.
+On the real group $\operatorname{Ad}(L)$ is the inverse
+Hermitian-adjoint Cartan involution, by $B$-invariance and
+commutation with $J$. This identifies the compact forms.
+\end{proofnote}
+
+\begin{proposition}[Adjoint, positive form and Fock moments]\label{Tdes-moment}
+\uses{Tdes-spaces,Tmod-actions,Tcy-maps,Tcy-symbol}
+Write $V=V_s,V'=V_{s'}$,
+$W_{s,s'}=\operatorname{Hom}_{\mathbb C}(V,V')$.
+The adjoint is bilinear, $B'(fu,v')=B(u,f^*v')$. Put
+\[
+ \Omega(f,g)=d\,\operatorname{tr}(f^*g),\quad
+ J_W f=J'fJ^{-1},\quad L_W f=dL'fL^{-1},\quad
+ \mathcal X=\ker(L_W+i),\quad \mathcal Y=\ker(L_W-i).
+\]
+Then the real space fixed by $J_W$ is symplectic and
+$\Omega(L_W f,J_W f)=\|f\|^2_{\rm HS}$. For $f\in\mathcal X$,
+\[
+ fL=i d L'f,\qquad L f^*=-i d f^* L',\qquad
+ M(f)=f^*f\in\mathfrak p_s,\quad M'(f)=ff^*\in\mathfrak p_{s'}.
+\]
+These are the two balanced symbol maps for the action
+$(g,g') f=g' f g^{-1}$ and the tensor convention. On the whole
+complex space write $\widetilde M,\widetilde M'$ for the same
+products with values in the two Lie algebras.
+\record{Tdes-moment}{BMSZ, (4.10)--(4.13), pp.24--25, and the Heisenberg law p.32. Normalization adapted from unipotentrepn 6081241e, papers/BMSZ\_correction.tex, sections 4.2--4.3}{howeDescent.moments}
+\evidence{derived}
+\audit{This adopts the local correction to the symplectic scalar and the eigenspaces together. The law in BMSZ uses the entire $\Omega$ as central term. Its Lie bracket is twice $\Omega$.}
+\end{proposition}
+\begin{proofnote}{Tdes-moment}{complete}
+Opposite symmetries give $(f^*)^*=-f$ by transposing the two
+pairings. Thus the trace pairing is alternating, and it is
+nondegenerate by the perfect matrix pairing. The squares of
+$J_W,L_W$ are $1,-1$ and they commute. The first conjugates
+the form and the second preserves it. For the Hermitian adjoint
+one has
+\[
+  f^\dagger=J^{-1}L f^*(L')^{-1}J' .
+\]
+Indeed insert the two expressions for $h$ in
+$h'(fx,y')=h(x,f^\dagger y')$. Consequently
+$\Omega(L_W f,J_W f)$ is the trace of
+$J(f^\dagger f)J^{-1}$, the conjugate of the real nonnegative
+Hilbert--Schmidt norm squared. This verifies the sign for both
+$d$. The eigenvalue equation gives the stated relation for $f$,
+and taking bilinear adjoints gives the second relation. Their
+products anticommute with $L,L'$ and are skew-adjoint.
+The two eigenspaces are paired Lagrangians. The annihilation
+space is the $-i$ space. For example on a real unit vector $u$
+the corresponding vector $u+iL_W u$ has positive commutator
+with its Hilbert adjoint for central character $e^{it}$, since
+$\Omega(L_W u,u)=1$.
+
+For an explicit check, realize $x\in\mathcal X$ by $\partial_x$
+and $y\in\mathcal Y$ by multiplication by
+$2i\Omega(\,\cdot\,,y)$. The Heisenberg bracket is then correct.
+For an infinitesimal symplectic action $A$, Jacobi covariance
+forces the creation quadratic to be
+$Q_A(f)=-i\Omega(f,Af)$, by commuting it with all derivatives.
+For $A f=-fZ$ and $A'f=Z'f$ this gives respectively
+\[
+ i d\,\operatorname{tr}(M(f)Z),\qquad
+ -i d\,\operatorname{tr}(M'(f)Z').
+\]
+The diagonal source relation adds the symbol of the tensor
+input. Writing the polynomial coordinate as $\sqrt{i d}\,f$
+absorbs the common scalar in both moments. Thus it identifies
+the input symbol with $M'$ and the output symbol with $M$.
+Equivalently one can first use the sign twist of
+\ref{Tcy-symbol} and then identify the two polynomial bases.
+\end{proofnote}
+
+\begin{lemma}[Vacuum and reversal of the two spaces]\label{Tdes-vacuum}
+\uses{Tdes-moment,Tmod-vacuum,Tmod-parity}
+Normalize each orthogonal action by inverse substitution with no
+component twist. Write $\det_i$ for the determinant on the
+$i$-eigenspace of the corresponding $L$, taking the genuine
+square root on the metaplectic compact cover. The vacuum
+$\zeta=\zeta_{s,s'}$ has factors
+\[
+ \begin{array}{c|c|c}
+ d&\zeta|_K&\zeta|_{K'}\\ \hline
+  1 &1&(\det_i')^{(p-q)/2}\\
+ -1 &(\det_i)^{(q'-p')/2}&1 .
+ \end{array}
+\]
+In particular $\zeta^2=(\det\mathcal X)^{-1}$ on the
+connected infinitesimal level. Write $s'^{-}$ for the signature
+with $p',q'$ exchanged. For the system
+$(V',-B',J',-L')$ of that signature, the adjoint map identifies
+the oscillator with the one for the reversed order
+$(s'^{-},s)$, carrying the same central character.
+\record{Tdes-vacuum}{BMSZ, section 4.3, Lemma 6.2 and (6.1)--(6.3). Target exponent corrected as in unipotentrepn, papers/BMSZ\_correction.tex. Character choice on a split component specified here}{howeDescent.vacuum}
+\evidence{derived}
+\audit{Taking Lie algebra weights alone would leave an undetected character of an orthogonal component. The half exponent means a power of the specified determinant-cover character, also at negative exponents.}
+\end{lemma}
+\begin{proofnote}{Tdes-vacuum}{complete}
+A vector in $V_\lambda$ maps to $V'_{-i d\lambda}$. Hence
+$\mathcal X$ is the sum of the two Hom spaces prescribed by
+this eigenvalue rule. On $\operatorname{Hom}(A,B)$ the determinant
+of the action is
+$(\det_B)^{\dim A}(\det_A)^{-\dim B}$.
+For $d=1$ the two target spaces $V_+,V_-$ map to
+$V'_{-i},V'_i$ respectively, and $\det'_{-i}=(\det'_i)^{-1}$.
+For $d=-1$ the maps are from $V_i,V_{-i}$ to $V'_{-},V'_{+}$.
+Thus the inverse square root of the determinant has the indicated
+differential by \ref{Tmod-vacuum}. On the $GL$ factors the
+connected cover or the specified half character fixes the lift.
+The symplectic compact factors have no continuous character.
+On the compact orthogonal factors the normalized Gaussian in the
+Schrödinger model is fixed by inverse substitution, including
+reflections. These facts determine the full characters.
+
+For the reversal let $g=f^*:V'\to V$ and use $\sharp$ for the
+new adjoint. Then $g^\sharp=f$, since the sign from the changed
+form cancels the sign of the double adjoint. Thus
+$d'\operatorname{tr}(f h^*)=d\operatorname{tr}(f^* h)$.
+The adjoint commutes with the two real structures and carries
+$L_W$ to the new $L_W$, since
+$(dL'fL^{-1})^*=dL f^*(L')^{-1}$. It exchanges the actions
+with the indicated change on the primed space. The vacuum
+characters agree under this identification, using the exchange
+of the two eigenspaces for $-L'$. The two operators on the
+Heisenberg representation differ at most by a character by
+irreducibility. That character is trivial on the compact and
+its derivative vanishes on the derived Lie algebra. The only
+possible noncompact abelian direction here is that of $O(1,1)$,
+where a reflection negates it. Thus the character is trivial.
+\end{proofnote}
+
+\section{Regular and good descents}\label{sec:Tdes-good}
+
+\begin{definition}[Three conditions on the columns]\label{Tdes-good}
+\uses{Tdes-signature,Tdes-moment}
+Let $O$ have nonincreasing column lengths $c_1=x,c_2=y,c_3,\ldots$
+with trailing zeros. Use full orthogonal orbits for the underlying
+complex partitions. The naive descent deletes the first column.
+Set
+\[
+      r=N-x,\qquad \Delta=N'-r .
+\]
+When $\Delta\ge0$ write $O'=\nabla^s_{s'}O$ for the source
+partition with columns $(y+\Delta,c_3,c_4,\ldots)$.
+The descent is \emph{regular} when $\Delta=0$ or
+$\Delta>0$ and $x=y$. A regular descent is \emph{good} when
+\[
+ \begin{array}{c|c|c}
+  \star&\text{additional condition}&\kappa\\ \hline
+  B,D & x>y &N-N'-1\\
+  C,\widetilde C&\Delta\in\{0,1\}&N-N'+1\\
+  C^*,D^*&\Delta=0&N-N'
+ \end{array}
+\]
+The latter integer is the size used to construct the second
+space in a double lift. The estimates in this chapter need only
+regularity.
+\record{Tdes-good}{BMSZ, Lemma 4.4, Definition 8.6 and Definition 10.1, pp.26, 50, 69. unipotentrepn, moment_boundary, lem:theta\_rank\_regular}{howeDescent.good}
+\evidence{source}
+\audit{For $B,D$ goodness forces $\Delta=0$. A positive $\Delta$ adds one-box rows on the source. Do not impose the stable inequalities on a single regular descent.}
+\end{definition}
+
+\begin{lemma}[Realizing a descent by the image of a map]\label{Tdes-realize}
+\uses{Tdes-moment,Tdes-good}
+The full moment $\widetilde M$ meets $O$ if and only if
+$\Delta\ge0$. For $e\in O$ the solutions with nondegenerate
+image form a single orbit of the full source isometry group and
+their $\widetilde M'$-images belong to $O'$. For
+$e\in O\cap\mathfrak p_s$ the polarized equation $M(f)=e$
+has a solution precisely when
+\[
+ \dim(\operatorname{im}e)_{-i d\lambda}
+                          \le \dim V'_\lambda
+          \quad\text{for each eigenvalue }\lambda\text{ of }L'.
+\]
+In that case the nondegenerate-image solutions in $\mathcal X$
+form a single $K'$-orbit.
+\record{Tdes-realize}{BMSZ, Lemmas 4.3--4.4, with the eigenspace correction of unipotentrepn, papers/BMSZ\_correction.tex. Compare the orbit construction there in moment_boundary, lem:actual\_fibre}{howeDescent.realize}
+\evidence{derived}
+\audit{The adjective nondegenerate refers to the restricted bilinear form on $\operatorname{im}f$. In this step the entire defining source space need not be attained.}
+\end{lemma}
+\begin{proofnote}{Tdes-realize}{complete}
+The bilinear form $B_e(u,v)=B(u,ev)$ on $V$ has symmetry
+$-\epsilon$, radical $\ker e$ and rank $r$. The equation says
+that it is the pullback of $B'$. Thus a solution requires
+$N'\ge r$. Embed $(V/\ker e,B_e)$ isometrically in $V'$,
+which is possible by the classification of nondegenerate forms
+over $\mathbb C$. If the source form is alternating the remaining
+dimension is even since both ranks are even. Composing with the
+projection gives a solution. A solution with nondegenerate image
+has kernel precisely $\ker e$, so is of this form. Two embeddings
+are conjugate under the full source group by identifying the
+nondegenerate orthogonal complements.
+
+On the image $ff^*$ intertwines the operator induced by $e$ on
+$V/\ker e$ via $f$. On the perpendicular space it vanishes.
+Each Jordan string loses one box and the perpendicular space
+contributes $\Delta$ strings of length one. This proves the
+partition assertion, including existence with the required
+symmetry.
+
+For the polarized problem, $L$ preserves $\ker e$ and acts as
+an anti-isometry of $B_e$ since $Le=-eL$. Give the quotient
+the operator $-i d\,\bar L$, with $\bar L$ induced by $L$.
+It is an isometry of square $-d$. Under the isomorphism to
+$\operatorname{im}e$ induced by $e$, the $\lambda$-space of
+this quotient operator maps to the $-i d\lambda$-space of $L$.
+For any solution the radical of the image is stable by $L'$,
+and quotienting the image by that radical gives this same
+graded nondegenerate space. This proves necessity. For sufficiency
+embed each orthogonal eigenspace separately in the case $(L')^2=1$.
+For $(L')^2=-1$ choose dual frames in the two mutually paired
+eigenspaces. In both cases the orthogonal complement is determined
+up to graded isometry, proving transitivity under the centralizer
+of $L'$ and hence its pullback $K'$.
+\end{proofnote}
+
+\begin{lemma}[Power ranks force the image and its radical]\label{Tdes-rank}
+\uses{Tdes-realize,Tdes-good,Tcy-quotient}
+For a regular descent,
+\[
+ \widetilde M\bigl((\widetilde M')^{-1}\overline{O'}\bigr)
+                 =\overline O.
+\]
+If $\widetilde M(f)\in O$ and $\widetilde M'(f)\in\overline{O'}$,
+then $\operatorname{im}f$ is nondegenerate and
+$\widetilde M'(f)\in O'$.
+\record{Tdes-rank}{BMSZ, Lemmas 8.7--8.9. Rank argument adapted from unipotentrepn, moment_boundary, lem:theta\_rank\_regular and lem:actual\_fibre}{howeDescent.powerRanks}
+\evidence{derived}
+\audit{For an even orthogonal Lie algebra the rank inequalities refer to a full orthogonal orbit closure. Separating the two very even special orthogonal orbits requires an additional component test.}
+\end{lemma}
+\begin{proofnote}{Tdes-rank}{complete}
+Set $e=f^*f$, $e'=ff^*$ and let $r_j$ be the rank of $e^j$.
+The identity $e^{j+1}=f^*(e')^j f$ gives nilpotence and for
+$j\ge1$ gives $r_{j+1}\le\sum_{i>j+1}c_i$. If $\Delta=0$,
+then $r_1\le N'=N-x$. Otherwise $x=y$. The decreasing Jordan
+columns give $2r_1\le N+r_2\le2N-2x$. These are precisely the
+dominance bounds for $\overline O$, by the classical nilpotent
+closure order. Conversely the left side contains $O$ by
+\ref{Tdes-realize}. It is closed by the full-group invariant
+theorem and the quotient argument of \ref{Tcy-quotient} on the
+space of all maps. This gives equality.
+
+Now fix $e\in O$. Write $\operatorname{rank}f=r+j$ with
+$j\ge0$ the radical dimension of $\operatorname{im}f$.
+If $\Delta=0$, clearly $j=0$. Otherwise no string of $e$
+has length one, so
+\[
+ \ker f\subseteq\ker e\subseteq\operatorname{im}e
+                       \subseteq\operatorname{im}f^* .
+\]
+It follows that $\operatorname{rank}ff^*=2(r+j)-N$.
+The maximum allowed rank on $\overline{O'}$ is
+$N-x-y=2r-N$, hence $j=0$ in this case too.
+Apply \ref{Tdes-realize} to obtain the exact source orbit.
+\end{proofnote}
+
+\section{The scheme on a regular orbit}\label{sec:Tdes-joint}
+
+\begin{proposition}[Joint orbit and the stabilizer sequence]\label{Tdes-joint}
+\uses{Tdes-rank,Tdes-realize,Tdes-spaces}
+Fix a regular descent. On the open subset
+$U=\mathfrak p_s\setminus(\partial O\cap\mathfrak p_s)$
+with $\partial O=\overline O\setminus O$, put
+\[
+ Z=M^{-1}(U)\cap(M')^{-1}(\overline{O'}\cap\mathfrak p_{s'}).
+\]
+As a set, $Z$ is the disjoint union of open and closed joint
+orbits indexed by $\mathcal O\subset O\cap\mathfrak p_s$
+meeting the image of $M$. Over $e\in\mathcal O$ the fibre $Z_e$
+is one $K'$-orbit and its source moment is a single $K'$-orbit
+$\mathcal O'=\nabla^s_{s'}\mathcal O$. For $f\in Z_e$ with
+$e'=M'(f)$, write $S_f=(K\times K')_f$,
+$H_f=K'_f$. There is an exact sequence
+\[
+ 1\longrightarrow H_f\longrightarrow S_f
+         \longrightarrow K_e\longrightarrow1 ,
+             \qquad S_f\longrightarrow K'_{e'}
+\]
+with last displayed map the second projection. The kernel $H_f$
+is reductive. Downstairs it is the group of graded isometries
+of $(\operatorname{im} f)^\perp$.
+\record{Tdes-joint}{BMSZ, (4.14)--(4.15), (4.18), Lemma 8.9. unipotentrepn, moment_boundary, lem:polar\_transitivity and prop:polar\_partner}{howeDescent.joint}
+\evidence{derived}
+\audit{The second projection need not be onto the source stabilizer. In the stable range the kernel after removing the ineffective cover is trivial. In a regular descent it can act nontrivially on the fibre.}
+\end{proposition}
+\begin{proofnote}{Tdes-joint}{complete}
+The rank result forces both exact complex orbits, and the image
+of $f$ is nondegenerate. Transitivity on each target fibre
+follows from \ref{Tdes-realize}. Hence there is just one joint
+orbit over each indicated target orbit. For clarity the target
+orbits inside $O\cap\mathfrak p_s$ are open and closed there.
+The intersection is the fixed set in $O$ of
+$X\mapsto-LXL^{-1}$, which preserves the orbit by nilpotent
+scaling and full isometry. The fixed locus is smooth. Indeed at
+a fixed point choose linear eigen-coordinates in the cotangent
+space and lift them to local parameters by averaging with
+the two signs. The completed local ring of the fixed locus is
+the power series ring on the fixed parameters. Its tangent
+space at $e$ is $[\mathfrak k,e]$, by taking fixed vectors in
+the orbit differential. Thus each compact-complex orbit is open
+and its complement is a union of open orbits. The same reasoning
+applies on the source.
+
+For $k\in K_e$, $fk^{-1}$ is in the same fibre as $f$, so
+some $k'$ carries it to $f$. This proves surjectivity. Any
+$k'$ fixing $f$ fixes its image pointwise, leaving just the
+full graded isometry group on its orthogonal complement, with
+the finite central kernel restored upstairs. The complement is
+nondegenerate and stable by $L'$. Its graded isometry group is
+a product of orthogonal or symplectic groups, or a general linear
+group, by \ref{Tdes-spaces}. This proves reductivity.
+\end{proofnote}
+
+\begin{lemma}[Extending an infinitesimal isometry]\label{Tdes-extension}
+\uses{Tdes-spaces}
+Let $i:E\to V$ be injective and let $b:E\to V$ satisfy
+\[
+      B(bu,iv)+B(iu,bv)=0
+               \qquad(u,v\in E).
+\]
+There exists $X\in\mathfrak g_s$ with $Xi=b$. The form on
+$iE$ can be degenerate.
+\record{Tdes-extension}{unipotentrepn, moment_boundary, lem:moment\_extension. Bilinear extension used for BMSZ, Lemmas 8.19 and 8.20}{howeDescent.extension}
+\evidence{derived}
+\audit{This is a Lie algebra assertion. Choosing a perpendicular complement to a degenerate embedded subspace would be invalid.}
+\end{lemma}
+\begin{proofnote}{Tdes-extension}{complete}
+On $iE\times V$ prescribe $D(iu,v)=B(bu,v)$. The hypothesis
+gives $D(iu,iv)=-\epsilon D(iv,iu)$. Choose any vector-space
+complement to $iE$. Determine the reverse mixed block by this
+symmetry and set the complement block equal to zero. The perfect
+pairing $B$ gives a unique $X$ for the resulting extension by
+$D(z,v)=B(Xz,v)$. The symmetry makes $X$ skew-adjoint, and its
+restriction is the prescribed map.
+\end{proofnote}
+
+\begin{lemma}[Tangent calculation for both regular cases]\label{Tdes-tangent}
+\uses{Tdes-joint,Tdes-extension,Tdes-rank,Tdes-moment}
+For $f\in Z$ let $e'=M'(f)$. Then
+\[
+ \{b\in\mathcal X:b f^*+f b^*\in[\mathfrak k',e']\}
+                 =\{Y f-f X:X\in\mathfrak k,\ Y\in\mathfrak k'\}.
+\]
+More precisely the kernel of $d_f M'$ is the tangent to the
+orbit of $K\times K'_{e'}$ at $f$.
+\record{Tdes-tangent}{unipotentrepn, moment_boundary, lem:moment\_full\_exact and lem:moment\_polar\_exact. BMSZ, (8.5)--(8.13) with the corrected vertical arrow of Lemma 8.21}{howeDescent.tangent}
+\evidence{derived}
+\audit{The rank hypothesis enters in the component perpendicular to $\operatorname{im}f$. The middle involution is $b\mapsto i d L'b L^{-1}$ for the chosen annihilator space.}
+\end{lemma}
+\begin{proofnote}{Tdes-tangent}{complete}
+First take all maps between the defining spaces. Subtract $Yf$
+to reduce the equation $b f^*+f b^*=[Y,e']$ to zero, since
+$(Y f)^*=-f^*Y$. Write $R=\operatorname{im}f$,
+$P=R^\perp$ in $V'$ and $b=b_R+b_P$. The diagonal and
+off-diagonal blocks give
+\[
+   b_R f^*+ f b_R^*=0,\qquad b_P f^*=0 .
+\]
+The injection $f^*|_R:R\to V$ has an infinitesimal isometry
+$b_R^*|_R$ by the first equation. Explicitly, the variation
+of the pulled-back form on $R$ has matrix paired with the
+negative of $bf^*+fb^*$ because $(f^*)^*=-f$.
+Apply \ref{Tdes-extension} to get $X f^*=b_R^*$, hence
+$b_R=-fX$.
+
+If $\Delta=0$ the space $P$ vanishes. If $\Delta>0$, then
+$\ker f=\ker e\subseteq\operatorname{im}e=\operatorname{im}f^*$.
+The second equation forces $b_P$ to vanish on $\ker f$.
+Thus $b_P=A f$ for $A:R\to P$. Complete $A$ to the
+off-diagonal skew-adjoint endomorphism $Y_0$ of $R\oplus P$
+by using $-A^*$ in the opposite corner. Here both forms have
+the same symmetry. Then $Y_0 f=b_P$, and
+$[Y_0,e']=0$ since the differential on $b_P$ is zero.
+This gives both assertions on the whole space.
+
+Now let $b$ be polarized. The action differential and moment
+differential are equivariant for the involutions
+\[
+ (X,Y)\mapsto(LXL^{-1},L'Y(L')^{-1}),\quad
+ b\mapsto i d L'bL^{-1},\quad
+ Y_1\mapsto-L'Y_1(L')^{-1}.
+\]
+This follows by substituting $i d L'fL^{-1}=f$. The stabilizer
+Lie algebra of $e'$ is preserved by the first involution on
+its primed factor. Averaging any solution with its transform
+gives $X\in\mathfrak k$ and $Y\in\mathfrak k'$, retaining
+$[Y,e']=0$ in the kernel case. The reverse inclusions follow
+by equivariance.
+\end{proofnote}
+
+\begin{proposition}[Reducedness before evaluating a coefficient]\label{Tdes-reduced}
+\uses{Tdes-tangent,Tdes-joint,Tdes-rank}
+In the notation of \ref{Tdes-joint}, with reduced orbit closures,
+the fibre product
+\[
+ M^{-1}(U)\times_{\mathfrak p_{s'}}
+                (\overline{O'}\cap\mathfrak p_{s'})
+\]
+is smooth with reduced space $Z$. Write $A=\mathbb C[\mathcal X]$,
+$P=\mathbb C[\mathfrak p_s]$, $P'=\mathbb C[\mathfrak p_{s'}]$
+and $I'\subset P'$ for the ideal of the reduced source closure
+in the slice. For $e\in O\cap\mathfrak p_s$ one has
+\[
+ \mathbb C_e\otimes_P(A\otimes_{P'}P'/I')=\mathbb C[Z_e].
+\]
+The right side is zero on an empty fibre.
+\record{Tdes-reduced}{BMSZ, Proposition 8.10 and Lemma 8.11. unipotentrepn, moment_boundary, prop:actual\_reduced and lem:actual\_fibre. Direct tangent-space argument}{howeDescent.reduced}
+\evidence{derived}
+\audit{It is essential to get the scheme structure before taking fibre multiplicities. A set-theoretic orbit computation leaves possible normal nilpotents.}
+\end{proposition}
+\begin{proofnote}{Tdes-reduced}{complete}
+Every closed point of this fibre product maps to the open
+source stratum by \ref{Tdes-rank}. Its tangent space is the
+inverse image under $dM'$ of the tangent to that stratum,
+namely $[\mathfrak k',e']$ by \ref{Tdes-joint}. By
+\ref{Tdes-tangent} this is the tangent space to the joint
+orbit. The orbit is open in the underlying space and smooth,
+so the tangent dimension equals the local Krull dimension,
+which is unaffected by nilpotents. The local ring is regular.
+This holds at every closed point and the base field is perfect,
+hence the finite-type scheme is smooth.
+
+The map from each joint orbit to its target orbit is
+surjective with surjective differential by equivariance.
+It is smooth since both spaces are smooth. It factors through
+the reduced target stratum since its domain is reduced.
+Consequently fixing $e$ gives a reduced fibre. Its scheme
+before taking the reduction is the affine fibre cut out by
+the two indicated sets of equations. The localization to
+$U$ is automatic on that fibre. This proves the algebra identity.
+\end{proofnote}
+
+\section{The geometric lift and the upper bound}\label{sec:Tdes-fibre}
+
+\begin{definition}[Bounded modules and the stabilizer formula]\label{Tdes-fibre}
+\uses{Tdes-reduced,Tdes-vacuum,Tdes-joint,Tcy-coefficients,Tcy-compare}
+Let $I\subset P$ and $I'\subset P'$ cut out the reduced slices
+of $\overline O$ and $\overline{O'}$. An $O$-bounded finite
+equivariant module has support in that slice, equivalently it is
+killed by a power of $I$. Use this condition on a good associated
+graded module for a Harish-Chandra module and on compact-finite
+vectors for a Casselman--Wallach representation. Put
+\[
+ \mathcal K_s(O)=
+   \bigoplus_{\mathcal O=K e\ \subset O\cap\mathfrak p_s}
+                      R(K_e).
+\]
+Take the Grothendieck groups of finite-dimensional algebraic
+representations, with the effective order and the genuine
+sector where applicable. Use $\operatorname{AC}_O$ for the
+equivariant coefficient collection at this stratum, and a
+superscript $\mathrm{weak}$ for its ranks. A layer killed by
+$I$ contributes just its ordinary fibre.
+
+For $E'\in\mathcal K_{s'}(O')$ define the component at $e$ of
+$\check\vartheta^O_{O'}(E')$ to be zero if $Z_e$ is empty.
+Otherwise choose $f\in Z_e$, $e'=M'(f)$ and put
+\[
+    \check\vartheta^O_{O'}(E')_e
+           =\bigl(\zeta|_{S_f}\otimes E'_{e'}|_{S_f}\bigr)_{H_f}.
+\]
+The source representation is pulled back by the second projection.
+The target acts through $S_f/H_f=K_e$. Define the commutative lift by
+\[
+   \mathcal T(B')=
+         \bigl(\zeta\otimes A\otimes_{P'}B'\bigr)_{K'} .
+\]
+\record{Tdes-fibre}{BMSZ, (4.8)--(4.9), (4.18)--(4.20), sections 8.1--8.2. unipotentrepn, moment_boundary, prop:polar\_partner and prop:polar\_formula}{howeDescent.stabilizer}
+\evidence{derived}
+\audit{This uses all irreducible stabilizer classes. The admissible line span is a smaller domain. Coinvariants by $H_f$ can remove some classes, even when the ordinary rank before taking them is positive.}
+\end{definition}
+
+\begin{lemma}[Exactness after passage to the stabilizer]\label{Tdes-exact}
+\uses{Tdes-fibre,Tdes-joint,Tdes-rank,Tcy-quotient}
+The stabilizer formula is well defined, additive and positive.
+The functor $\mathcal T$ is right exact and takes a finite
+$O'$-bounded equivariant module to a finite $O$-bounded module.
+\record{Tdes-exact}{BMSZ, section 4.3, Lemmas 8.3, 8.5, 8.8. unipotentrepn, moment_boundary, lem:theta\_transport and lem:orbit\_reductive}{howeDescent.exact}
+\evidence{derived}
+\audit{Exactness for the reductive kernel is distinct from flatness of the polynomial pullback. The entire source stabilizer may have a unipotent radical.}
+\end{lemma}
+\begin{proofnote}{Tdes-exact}{complete}
+On a finite-dimensional algebraic module of $H_f$ average over
+a maximal compact form including representatives of components.
+Its complex Zariski closure is $H_f$ by the Lie algebra and
+components, so the result projects to the invariants. Its kernel
+is the span of the differences. Thus invariants map isomorphically
+to coinvariants. The natural identification commutes with the
+normalizer, and averaging gives exactness. Conjugation by a
+source element taking $f$ to another point of $Z_e$ transports
+the formula. Two such choices differ by $H_f$, so give the same
+identification after taking coinvariants. This proves the first
+assertion. For the full source compact group the same exactness
+works on rational locally finite modules by finite-dimensional
+submodules. Tensor over $P'$ is right exact. The vacuum twist
+cancels the possible source kernel sign, so the finiteness
+argument of \ref{Tcy-quotient} applies.
+
+By \ref{Tdes-rank} each element of $I$ pulls back to a function
+vanishing on the zero set of $I'A$. By the Nullstellensatz and
+finite generation there is $k\ge1$ with
+$I^k A\subseteq I'A$. Indeed bound the individual nilpotence
+degrees of finitely many generators modulo $I'A$ and use their
+sum. If $(I')^m B'=0$, move the factors of $(I')^m$ across
+the tensor product to obtain $I^{km}\mathcal T(B')=0$.
+For $m=0$ the assertion concerns the zero module.
+\end{proofnote}
+
+\begin{lemma}[Evaluation on a homogeneous fibre]\label{Tdes-evaluate}
+\uses{Tdes-joint,Tdes-reduced,Tdes-exact}
+If $I' B'=0$, then for $Z_e\ne\varnothing$
+\[
+ \mathbb C_e\otimes_P\mathcal T(B')
+       \simeq(\zeta|_{S_f}\otimes B'(e'))_{H_f}
+\]
+as $K_e$-modules. It is zero for an empty fibre.
+The localized module along the target open stratum is killed by
+its reduced ideal.
+\record{Tdes-evaluate}{BMSZ, Lemmas 8.11, 8.13--8.15. unipotentrepn, moment_boundary, lem:orbit\_tensor, prop:polar\_sections and prop:polar\_actual}{howeDescent.evaluate}
+\evidence{derived}
+\audit{Use an invariant representative before evaluating at $f$. Evaluation of an arbitrary coinvariant representative need not be well defined in the stabilizer quotient.}
+\end{lemma}
+\begin{proofnote}{Tdes-evaluate}{complete}
+Fibre formation by the target scalars commutes with taking
+source coinvariants, since both quotient by the sum of the
+same two subspaces. Before taking coinvariants the fibre is
+\[
+        \zeta\otimes\mathbb C[Z_e]\otimes_{P'/I'} B'
+\]
+by \ref{Tdes-reduced}. It is the space of sections on the
+affine fibre of the pullback of the source bundle, with vacuum
+twist. On the open source orbit the restriction of $B'$ is a
+bundle by transitivity, also for a reducible stabilizer module.
+If the fibre is empty the coordinate ring vanishes.
+
+Replace source coinvariants by invariants by \ref{Tdes-exact}.
+An invariant section is determined by its value at $f$, which
+is fixed by $H_f$. Conversely from such a value $v$ define the
+section by $k'f\mapsto k'v$, including the source vacuum action.
+It is regular. Indeed pullback along $K'\to Z_e$ is regular by
+algebraicity of the action and the two pullbacks to
+$K'\times_{Z_e}K'$ agree by $H_f$-invariance. Descent for
+sections along the smooth surjective orbit map gives regularity.
+More explicitly, over an affine open this equalizer property is
+the faithfully flat sequence for a module, which becomes split
+exact in its first two positions after tensoring by the cover
+algebra. Use a finite affine refinement of the cover if needed.
+
+For $k\in K_e$ choose $k'$ with $k'f=fk$. The inverse
+substitution of $k$ reads the section at $fk=k'f$, so its
+value is acted on by $(k,k')$ with both vacuum characters.
+This gives the asserted action. Replace $H_f$-invariants by its
+coinvariants. Finally, over $U$ the pullback with $I'B'=0$ is
+a module on the reduced joint scheme of \ref{Tdes-reduced},
+which maps into the target stratum. The target ideal kills it
+there. One can localize at any principal neighborhood contained
+in $U$, since the denominators are invariant under $K'$ and
+localization commutes with taking coinvariants. This proves
+the last assertion.
+\end{proofnote}
+
+\begin{proposition}[Reduced layers give equality before passing to symbols]\label{Tdes-transfer}
+\uses{Tdes-evaluate,Tdes-exact,Tdes-fibre,Tcy-compare}
+For a regular descent, if $I'B'=0$, then
+\[
+ \operatorname{AC}_O(\mathcal T(B'))=
+      \check\vartheta^O_{O'}(\operatorname{AC}_{O'}B').
+\]
+For any finite $O'$-bounded $B'$ and equivariant quotient
+$\mathcal T(B')\twoheadrightarrow D$ one has
+\[
+ \operatorname{AC}_O(D)
+     \preceq\operatorname{AC}_O(\mathcal T(B'))
+     \preceq\check\vartheta^O_{O'}(\operatorname{AC}_{O'}B').
+\]
+\record{Tdes-transfer}{BMSZ, Propositions 8.12 and 8.16. unipotentrepn, moment_boundary, lem:theta\_layers, prop:orbit\_reduced, prop:theta\_upper}{howeDescent.transfer}
+\evidence{derived}
+\audit{One cannot apply a nonflat tensor functor to an ideal filtration and identify the resulting subquotients with the lifts of its layers. The maps needed here are surjections.}
+\end{proposition}
+\begin{proofnote}{Tdes-transfer}{complete}
+For $I'B'=0$ the fibre on each source orbit is the coefficient.
+On the target the last assertion of \ref{Tdes-evaluate} likewise
+reduces the coefficient to the ordinary fibre. The formula follows
+from the rest of that lemma.
+
+For $(I')^m B'=0$ let $D_j$ be the image of
+$\mathcal T((I')^j B')$ in $\mathcal T(B')$. The filtration
+starts at the whole lift and ends at zero. Right exactness gives
+surjections
+\[
+ \mathcal T((I')^j B'/(I')^{j+1} B')
+             \twoheadrightarrow D_j/D_{j+1}.
+\]
+All these modules have the common target bound by \ref{Tdes-exact}.
+Take effective classes and use \ref{Tcy-compare} for additivity
+on that stratum. Each left side has the exact formula just
+proved. Additivity of the stabilizer lift then gives the second
+inequality. The first follows by applying the same cycle
+additivity to the kernel of the given quotient.
+\end{proofnote}
+
+\begin{theorem}[The regular upper bound for the entire chain of quotients]\label{Tdes-upper}
+\uses{Tdes-transfer,Tdes-moment,Tdes-exact,Tcy-symbol,Tfun-dense,Tmod-coinvariants,Tcy-compare}
+Let $\pi'$ be a finite-length $O'$-bounded Casselman--Wallach
+tensor input and $\rho'$ its compact-finite module. In a regular
+descent any Casselman--Wallach quotient $B$ of the separated
+full lift is $O$-bounded, and
+\[
+ \begin{aligned}
+ \operatorname{AC}_O(B)
+   &\preceq\operatorname{AC}_O(\check\Theta^s_{s'}(\pi'))\\
+   &\preceq\operatorname{AC}_O(\check\Theta^s_{s',\rm alg}(\rho'))
+    \preceq\check\vartheta^O_{O'}
+                       (\operatorname{AC}_{O'}(\pi')) .
+ \end{aligned}
+\]
+The last inequality and boundedness hold directly for finite-length
+algebraic inputs. The same inequalities hold for the weak cycles.
+\record{Tdes-upper}{BMSZ, Lemmas 8.4--8.5 and Theorem 8.17, pp.49--50 and 54. unipotentrepn, moment_boundary, thm:regular\_theta and the polynomial-to-Hausdorff comparison}{howeDescent.upper}
+\evidence{derived}
+\audit{No convergence inequality on matrix coefficients is needed. An integral lift may be inserted only after constructing a quotient. Goodness and the double lift will give a reverse comparison on the specified stratum.}
+\end{theorem}
+\begin{proofnote}{Tdes-upper}{complete}
+Choose a good filtration on $\rho'$ and put $B'=\operatorname{gr}\rho'$.
+With the scaling in \ref{Tdes-moment}, \ref{Tcy-symbol} gives a
+surjection of $\mathcal T(B')$ onto the weighted associated
+graded of the algebraic lift. Compression does not change its
+coefficient. Apply \ref{Tdes-transfer} and boundedness in
+\ref{Tdes-exact}. By \ref{Tfun-dense} the compact-finite smooth
+lift is a quotient of the algebraic one. The two further inequalities
+follow from \ref{Tcy-compare} with induced filtrations. Rank is
+additive and nonnegative on effective classes, giving the weak
+statement.
+\end{proofnote}
+
+\begin{proposition}[Determinants and admissible lines at regular descent]\label{Tdes-determinant}
+\uses{Tdes-tangent,Tdes-joint,Tdes-vacuum,Tdes-fibre,Tcy-admissible}
+On the Lie algebra of $S_f$ one has
+\[
+      \det\mathfrak k_e\ \otimes\ \det\mathcal X
+                  \simeq\det\mathfrak k'_{e'} .
+\]
+Here and below a determinant denotes the top exterior power with
+its indicated action. Consequently an admissible genuine line at
+$e'$ gives either zero or an admissible line at $e$, with the
+prescribed genuine character in the metaplectic case.
+\record{Tdes-determinant}{BMSZ, (8.14), Lemmas 8.22--8.23. unipotentrepn, moment_boundary, lem:mark\_perfect and lem:mark\_trace}{howeDescent.determinant}
+\evidence{derived}
+\audit{This is an identity of differentials. The tests on the deleted rows in the signed calculation still have to be made on group elements.}
+\end{proposition}
+\begin{proofnote}{Tdes-determinant}{complete}
+Write $R=\operatorname{im}f$, $P_0=R^\perp$ in $V'$.
+The image of $D=d_f M'$ is the perpendicular complement in
+$\mathfrak p_{s'}$ of $\mathfrak p'_{P_0}$, the noncompact
+block supported on $P_0$. Indeed for $T\in\mathfrak p_{s'}$
+\[
+      \operatorname{tr}(T D(b))
+                      =2\operatorname{tr}(b^*T f).
+\]
+Use skew-adjointness and $(b^*)^*=-b$ to check the equality
+of the two terms. For polarized $b$ the $b^*$ range over the
+full trace dual of the space containing $Tf$, namely the
+opposite polarization for $Tf$. This follows either by the
+eigenvalue rule or from nondegeneracy of the pairing between
+the two Lagrangians. Thus orthogonality to all $D(b)$ is
+equivalent to $Tf=0$. A skew-adjoint $T$ annihilating $R$
+is exactly a block on $P_0$. The trace form is nondegenerate
+on $\mathfrak p_{s'}$ and on this block by the orthogonal
+involution decomposition of the corresponding isometry Lie
+algebras. The image of $D$ is therefore nondegenerate, and
+its determinant has zero differential.
+
+Put $\mathfrak s_f=\operatorname{Lie} S_f$ and
+$\mathfrak h_f=\operatorname{Lie} H_f$. Use the exact sequences
+\[
+ \begin{gathered}
+  0\to\mathfrak h_f\to\mathfrak s_f\to\mathfrak k_e\to0,\\
+  0\to\mathfrak s_f\to\mathfrak k\oplus\mathfrak k'_{e'}
+                    \to\ker D\to0,\qquad
+  0\to\ker D\to\mathcal X\to\operatorname{im}D\to0 .
+ \end{gathered}
+\]
+The first comes from \ref{Tdes-joint} in characteristic zero
+and the second from \ref{Tdes-tangent}. The Lie algebras
+$\mathfrak k$ and $\mathfrak h_f$ have invariant nondegenerate
+trace forms. For the latter use the restriction to $P_0$,
+preserved by the whole joint stabilizer. Taking determinants
+now yields the asserted identity.
+
+The determinant of the cotangent of a compact-complex orbit
+has the differential of the determinant of its stabilizer Lie
+algebra, since the ambient compact Lie algebra has trace-free
+adjoint action. The vacuum contributes minus half the differential
+of $\det\mathcal X$. Tensor it with the source line to obtain
+the target half-cotangent differential on $\mathfrak s_f$.
+The coinvariants of a line are zero or the same line. In the
+surviving case surjectivity to $\mathfrak k_e$ gives precisely
+the target condition, and a central kernel element on the
+target acts by the vacuum sign.
+\end{proofnote}
+
+\begin{example}[A rank test beyond the uniform stable range]\label{Tdes-example}
+\uses{Tdes-good,Tdes-realize,Tdes-rank,Tdes-fibre,Tdes-exact}
+Let $s=(C,2,2)$ and take $O$ with partition $(2,2)$ in
+$\mathfrak{sp}_4$. For the dimension $N'=2$ take a source
+of type $D$. For $N'=3$ change the target to
+$(\widetilde C,2,2)$ and use a source of type $B$.
+In both cases $O'$ is zero and the descent is good. The
+second case has an additional orthogonal line in the stabilizer
+kernel. Exactly one of a one-dimensional source and its
+determinant twist survives at a given accessible target orbit
+in that case.
+\record{Tdes-example}{Substitution in the rank and stabilizer tests. Compare BMSZ, Proposition 10.5(b)}{howeDescent.example}
+\evidence{derived}
+\audit{The twist is taken on the orthogonal source. A nonzero predicted coefficient gives nonvanishing of an actual lift only after a matching lower bound.}
+\end{example}
+\begin{proofnote}{Tdes-example}{complete}
+Here $x=y=2$, $r=2$ and $\Delta=0$ or $1$. The descended
+columns consist only of the first column $2+\Delta$.
+The source zero orbit means the source fibre in the formula
+is the original compact module for a finite-dimensional
+representation. A target point is accessible precisely when
+the two eigenvalue dimensions in \ref{Tdes-realize} fit the
+two source signatures. For instance the point with one
+rank-one symmetric block and the other rank one on complementary
+coordinates has square zero and one image dimension on each
+side, so it fits signatures $(1,1)$ and $(2,1)$. At dimension
+three the unused perpendicular space is a nondegenerate line.
+Its isometry group is $O_1$ and the source determinant is its
+nontrivial character. The source vacuum is trivial on that
+group. Projection to coinvariants selects exactly one of the
+two line characters. The pair at dimension three fails the
+stable inequality $3\le2$.
+\end{proofnote}
+
+\section{A direct algebraic equality on the top stratum}\label{sec:Tdes-topFlat}
+
+\begin{lemma}[The exact locus needed for the algebraic comparison]\label{Tdes-topFlat}
+\uses{Tdes-determinant,Tdes-good,Tdes-reduced,Tdes-transfer,Tdes-exact}
+In a good descent the source moment $M'$ is smooth at every
+point of $Z$. For each finite $O'$-bounded equivariant module
+$B'$ and each $j>0$,
+\[
+ \left(\zeta\otimes\operatorname{Tor}^{P'}_j(A,B')\right)_{K'}
+                       \Big|_U=0
+\]
+as a sheaf on the target. Moreover
+\[
+       \operatorname{AC}_O(\mathcal T(B'))=
+              \check\vartheta^O_{O'}(\operatorname{AC}_{O'}B').
+\]
+More generally the conclusions hold for any regular descent in
+which $\mathfrak p'_{(\operatorname{im}f)^\perp}=0$ on $Z$.
+\record{Tdes-topFlat}{Local consequence of the image of the differential computed in Tdes-determinant and of the reduced-layer argument of BMSZ, Proposition 8.12}{howeDescent.topFlat}
+\evidence{derived}
+\audit{Smoothness is needed on the support above the open target, not at every point of the joint space. The argument is independent of the double-integral and wave-front comparisons.}
+\end{lemma}
+\begin{proofnote}{Tdes-topFlat}{complete}
+At $f\in Z$ the perpendicular space of the image has dimension
+$\Delta$. In the good cases this is either zero or one, and in
+the latter case the source form is symmetric. The isometry Lie
+algebra of a nondegenerate line is zero. Thus the cokernel
+calculated in \ref{Tdes-determinant} vanishes. A submersion
+between these smooth affine spaces in characteristic zero is
+smooth at the point, hence flat there.
+
+The higher Tor modules are finite over $A$ by a resolution
+with finite free terms. They are supported over the source
+support since localization away from it gives zero. Over $U$
+their possible support is therefore contained in $Z$, but
+their stalks there vanish by the preceding flatness. On a
+principal open in $U$ this is vanishing after inverting the
+pullback of its defining target polynomial. That polynomial is
+source invariant, so coinvariants and this localization commute.
+Such opens cover $U$.
+
+Apply the same reasoning with $j=1$ to the quotients in the
+$I'$-adic filtration of $B'$. The Tor exact sequence followed
+by compact coinvariants shows that $\mathcal T$ preserves all
+these short exact sequences over $U$. Consequently the maps
+onto the successive layers in \ref{Tdes-transfer} are isomorphisms
+there. The reduced-layer formula and additivity give equality.
+\end{proofnote}
+
+\begin{lemma}[Bounding the extra leading relations by degree-one homology]\label{Tdes-strict}
+\uses{Tcy-Koszul,Tcy-symbol}
+Let $C_2\to C_1\xrightarrow{\partial} C_0$ be a filtered
+complex with increasing exhaustive filtration, where the
+differentials preserve filtration. Suppose commuting chain
+actions up to lower filtration terms give a graded polynomial
+ring $P$ acting on the associated graded complex. More precisely
+every homogeneous generator has a filtered chain lift of the
+specified shift, and their symbols commute. Give $H_0(C)$ the
+quotient filtration. Then the kernel of
+\[
+ H_0(\operatorname{gr} C)\longrightarrow\operatorname{gr}H_0(C)
+\]
+is an increasing union of $P$-submodules starting at zero, with
+successive quotients graded shifts of subquotients of
+$H_1(\operatorname{gr} C)$. In particular the map is an
+isomorphism on any open set where this degree-one homology
+vanishes.
+\record{Tdes-strict}{Filtered-complex argument, spelling out the incoming differentials at chain degree zero. Local form of Tcy-Koszul}{howeDescent.leadingRelations}
+\evidence{derived}
+\audit{A localization of the graded complex suffices. There is no localization of the original Harish-Chandra module by arbitrary noncommuting differential operators here.}
+\end{lemma}
+\begin{proofnote}{Tdes-strict}{complete}
+In grade $a$ of $H_0(\operatorname{gr} C)$ let $D_r$ consist
+of classes of $\partial z$ with
+$z\in F_{a+r}C_1$ and $\partial z\in F_a C_0$, for $r\ge0$.
+These are submodules by the chain lifts, and $D_0=0$ by the
+definition of the graded differential. Their union is the
+kernel. Indeed a class mapping to zero has a representative
+in $F_a C_0$ which differs from a boundary by an element of
+$F_{a-1} C_0$. Its primitive belongs to some filtration step
+by exhaustivity.
+
+For $r\ge1$ take the subspace of $H_1(\operatorname{gr} C)$
+in grade $a+r$ consisting of symbols of such $z$. These are
+cycles because $a<a+r$. Map them to the class of $\partial z$
+in $D_r/D_{r-1}$. The map is onto by construction. If two
+symbols differ by a graded boundary, subtract the differential
+of a lifted degree-two primitive from their difference. Its
+degree drops to at most $a+r-1$ and its boundary in $C_0$
+is unchanged. This proves independence of choices. The maps
+intertwine multiplication by each generator because its lift
+commutes with the differential. Localize the subquotients,
+then the finite stages and their union. This proves the last
+assertion without a convergence assumption on an infinite
+spectral sequence.
+\end{proofnote}
+
+\begin{theorem}[Algebraic equality without a growth hypothesis]\label{Tdes-algebraic}
+\uses{Tdes-topFlat,Tdes-strict,Tdes-upper,Tdes-moment,Tcy-Koszul,Tcy-symbol}
+For a good descent and every finite-length $O'$-bounded
+Harish-Chandra tensor input $\rho'$ in the indicated sector,
+\[
+ \operatorname{AC}_O(\check\Theta^s_{s',\rm alg}(\rho'))=
+            \check\vartheta^O_{O'}(\operatorname{AC}_{O'}\rho').
+\]
+The same holds in the more general local smoothness situation
+of \ref{Tdes-topFlat}.
+\record{Tdes-algebraic}{Independent local argument using Tdes-topFlat and Tdes-strict. Compare the algebraic term of BMSZ, Theorem 10.2}{howeDescent.algebraic}
+\evidence{derived}
+\audit{This gives no isomorphism of smooth globalizations and no assertion of nonvanishing when the coefficient is zero. The conclusion is on the fixed target stratum.}
+\end{theorem}
+\begin{proofnote}{Tdes-algebraic}{complete}
+Use the filtered relative chains of \ref{Tcy-Koszul} for the
+source pair and put $B'=\operatorname{gr}\rho'$. Before any
+flatness assumption, the resolution of the diagonal used there
+identifies the homology of the graded complex in degree $j$ with
+\[
+       \bigl(\zeta\otimes\operatorname{Tor}^{P'}_j(A,B')\bigr)_{K'}.
+\]
+Use the coordinate scaling of \ref{Tdes-moment}. The identification
+is $P$-linear, since target polynomials act by their moment pullbacks
+on the first factor and the actual target Lie operators commute
+with the relative differential. The latter are filtered chain
+lifts of the polynomial generators, of weight two.
+
+By \ref{Tdes-topFlat} the term with $j=1$ vanishes over $U$.
+By \ref{Tdes-strict} the degree-zero term $\mathcal T(B')$
+therefore maps isomorphically to the weighted associated graded
+over $U$. Pass to ordinary filtration degrees by the two layers
+of \ref{Tcy-symbol}. Their equivariant classes add on the whole
+specified stratum, which lies in $U$. Apply the last assertion of
+\ref{Tdes-topFlat}. Boundedness is already \ref{Tdes-upper}.
+\end{proofnote}

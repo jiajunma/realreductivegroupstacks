@@ -1,0 +1,1356 @@
+\chapter{Signed diagrams, stabilizer characters and two successive lifts}
+
+Fix the signatures $s',s,s''$ in the order of lifting. A complex
+orbit fixes a partition. A compact complex orbit inside it fixes the
+signs of the rows. A line on this orbit may carry additional component
+characters. The last distinction matters even for an orbit consisting
+of one point. We calculate first with all three kinds of data, then
+prove the comparison of weak cycles directly for fibres of arbitrary
+rank.
+
+We follow Barbasch--Ma--Sun--Zhu (BMSZ), \emph{Construction and
+unitarity}, sections 9--11. Page and equation numbers refer to the JAMS
+electronic article. We give proofs for the readings proposed in
+\texttt{unipotentrepn} at \texttt{6081241e} wherever they enter the
+argument. In particular the sign of the metaplectic exponent depends
+on the vacuum and on how one removes the genuine character.
+
+\section{Reading a compact orbit from its Jordan strings}\label{sec:Tdg-signed}
+
+\begin{definition}[Row counts, signatures and the first column]\label{Tdg-signed}
+\uses{Tint-data,Tdes-signature}
+Write $V=V_s$, $B=\langle\ ,\ \rangle_s$, $d=\dot\epsilon_\star$.
+Use the grading operator $H=L_s/a$ with $a=1$ for $d=1$ and
+$a=i$ for $d=-1$. The spaces $V_+,V_-$ have dimensions $p,q$.
+Use the full group of graded complex isometries downstairs. For
+$\widetilde C$ take its double cover when recording a representation.
+
+Write $\tau(a,b)=(b,a)$, $|z|=a+b$ for $z=(a,b)$, and
+$[k]=(k,k)$. A signed diagram $E$ is a finite support sequence
+$E_\ell=(a_\ell,b_\ell)$ of nonnegative pairs indexed by positive
+lengths. In the table, equal means $a_\ell=b_\ell$, even means both
+entries are even, and free means any nonnegative pair.
+\[
+\begin{array}{c|cc}
+ \star&\ell\text{ odd}&\ell\text{ even}\\ \hline
+ B,D&\text{free}&\text{equal}\\
+ C,\widetilde C&\text{equal}&\text{free}\\
+ C^*&\text{even}&\text{equal}\\
+ D^*&\text{equal}&\text{even}
+\end{array}
+\]
+There are $m_\ell=|E_\ell|$ rows of length $\ell$. The shape
+$O$ has columns $c_j=\sum_{\ell\ge j}m_\ell$. Each row has
+alternating signs, ending on the right with the sign counted in
+$E_\ell$. For $\ell=2h+r$, $r=0,1$, define
+\[
+ S(E)=\sum_\ell\bigl([h m_\ell]+r E_\ell\bigr),\qquad
+ F(E)=\sum_{\ell\ {\mathrm{odd}}}E_\ell+
+      \sum_{\ell\ {\mathrm{even}}}\tau E_\ell,\qquad
+ b(E)=S(E)+\tau F(E).
+\]
+Here $S$ counts all boxes, $F$ the leftmost column, and $\tau F$ the
+new signs if every row is lengthened on the left. Thus $\tau F(E)$
+is the quantity written $ {}^l\mathrm{Sign}(E)$ on p.66.
+Write $\mathrm{SYD}_s(O)$ for the diagrams with this shape,
+type and $S(E)=(p,q)$. We pad by zero pairs at all larger indices.
+\record{Tdg-signed}{BMSZ, pp.61--62, (9.9)--(9.13), Definition 9.1, and p.66 before (9.31). Adapted from unipotentrepn, orbit and ils}{howeDiagrams.signed}
+\evidence{source}
+\audit{The complex partition has even multiplicities for even lengths in $B,D,D^*$ and for odd lengths in $C,\widetilde C,C^*$. The signed conditions are stronger. We use full orthogonal groups even for very even partitions.}
+\end{definition}
+
+\begin{lemma}[Primitive spaces and the classification of graded orbits]\label{Tdg-primitive}
+\uses{Tdg-signed}
+Let $X$ be a nilpotent $B$-skew endomorphism reversing $H$.
+On the kernel end of its strings put
+\[
+ P_\ell(X)=
+ \frac{\ker X\cap\operatorname{im}X^{\ell-1}}
+      {\ker X\cap\operatorname{im}X^\ell}.
+\]
+The dimensions of its positive and negative grades give $E_\ell$.
+This is a bijection from graded isometry orbits of shape $O$
+to $\mathrm{SYD}_s(O)$. A Levi subgroup of the stabilizer
+downstairs is the product of the graded isometry groups of $P_\ell$.
+For a free pair these are two orthogonal factors, for an even pair
+two symplectic factors and for an equal pair one general linear factor.
+\record{Tdg-primitive}{BMSZ, pp.59--63, (9.1)--(9.12) and section 9.3. Direct proof using the primitive spaces of unipotentrepn, moment\_boundary, lem:mark\_orbit}{howeDiagrams.primitive}
+\evidence{derived}
+\audit{The metaplectic stabilizer is the preimage of this algebraic stabilizer. One must normalize a genuine line before reading its orthogonal component characters.}
+\end{lemma}
+\begin{proofnote}{Tdg-primitive}{complete}
+For $v,w\in\ker X^\ell$ pair the classes of $X^{\ell-1}v,X^{\ell-1}w$
+by $B(v,X^{\ell-1}w)$. Moving powers of $X$ across $B$ proves that
+changes of representatives contribute zero. The radical on $\ker X^\ell$
+is characterized by $X^{\ell-1}v\in(\ker X^\ell)^\perp=\operatorname{im}X^\ell$.
+This proves nondegeneracy on the displayed quotient. Its symmetry is
+$\epsilon(-1)^{\ell-1}$. Since $B(Hv,Hw)=d B(v,w)$, the primitive
+form pairs grades whose product is $d(-1)^{\ell-1}$. Opposite grades
+are dual and there is one general linear factor. Equal grades have
+separate symmetric or alternating forms. This gives exactly the table.
+
+For existence take a graded space $P$ with this prescribed primitive
+form $B_P$. Use copies $e_j P$ for $0\le j<\ell$ with
+$X e_j=e_{j-1}$, $X e_0=0$, and grade $(-1)^j$ times the grade in
+$P$. The only nonzero pairings are
+\[
+ B(e_j v,e_{\ell-1-j} w)=(-1)^{\ell-1-j} B_P(v,w).
+\]
+These have the required symmetry, grading and skew relation. The direct
+sum over lengths has graded dimensions $S(E)$ and hence is graded
+isometric to $V$ by the classification of complex symmetric,
+alternating and perfect dual pairings.
+
+To see uniqueness, choose homogeneous lifts to $\ker X^\ell$ of a
+basis of each $P_\ell$, lifting through $X^{\ell-1}$ with the required
+grade. Their strings form a basis. Indeed the bottom vectors give
+successive bases of the filtration of $\ker X$ by the images of powers.
+Applying the largest remaining power of $X$ in a putative relation
+therefore kills the coefficients at the greatest height. The total
+count is the dimension by ordinary Jordan form. Matching strings first
+gives a graded linear intertwiner. On its domain express the transported
+form as $B(R\,\cdot,\cdot)$. The invertible self-adjoint $R$ commutes
+with $X$ and $H$. A polynomial in $R$ giving $R^{-1/2}$ exists by the
+finite Taylor series on each generalized eigenspace and polynomial
+interpolation. Composing with it gives the required isometry.
+
+In this model the primitive isometry groups act on all copies of each
+$P_\ell$ and split the map from the stabilizer onto their product.
+The kernel acts trivially on all graded pieces of the filtration of
+$\ker X$ just used. On $\ker X^j/\ker X^{j-1}$ the map $X^{j-1}$
+identifies the action with that on an invariant subspace of $\ker X$.
+Thus the kernel is unipotent. In characteristic zero it is connected,
+as the polynomial one-parameter subgroup through each unipotent
+element lies in the closed group by its integer powers. The quotient
+is reductive, which proves the Levi assertion.
+
+To compare with (9.6), the kernel of the matrix in (9.2) on the
+standard two-space is spanned by $(1,i)$. On the corresponding
+symmetric power this line has $L_{\mathrm{St}_\ell}$-eigenvalue
+$(-1)^{\lfloor(\ell-1)/2\rfloor} i^{\ell-1}$, equal to $1$ for
+odd length and $i$ for even length. The product with the multiplicity
+space gives the stated grading. The sign interchange when two
+$i$-eigenvalues multiply occurs only for an equal pair. The positive
+Hermitian normalization in (9.1) must be imposed. Multiplying the
+invariant bilinear form by $i$ preserves the three preceding conditions
+and destroys Hermitian symmetry.
+\end{proofnote}
+
+\begin{lemma}[Removing and adjoining a column]\label{Tdg-column}
+\uses{Tdg-signed}
+Write $(\partial E)_\ell=E_{\ell+1}$ and
+$A_z E=(z,E_1,E_2,\ldots)$ for a nonnegative pair $z$. These operations
+exchange dual types when $z$ satisfies the new length-one condition.
+With $u=c_1(E)$ one has
+\[
+ F(A_zE)=z+\tau F(E),\qquad S(A_zE)=z+b(E),\qquad
+ b(A_zE)=S(E)+[u+|z|].
+\]
+Moreover $S(E)=S(\partial E)+F(E)$.
+\record{Tdg-column}{BMSZ, pp.62 and 65, (9.11), (9.13) and (9.20). Direct counts, cf. unipotentrepn, augmentation\_931}{howeDiagrams.column}
+\evidence{derived}
+\audit{Adjoining $z$ also adds a box to every old row. Adding $z$ to the existing length-one count instead is a different operation.}
+\end{lemma}
+\begin{proofnote}{Tdg-column}{complete}
+Every old row acquires one box of the opposite initial sign. The
+$|z|$ singleton rows supply $z$ more such initial boxes. This proves
+the first two formulas. For the third add $\tau F(A_zE)$ and use
+$w+\tau w=[|w|]$ and $|F(E)|=u$. Removing the initial column reverses
+the count and the row restrictions shift by one place in the table.
+\end{proofnote}
+
+\begin{proposition}[Signed descent and incidence]\label{Tdg-incidence}
+\uses{Tdg-primitive,Tdg-column,Tdes-moment,Tdes-good,Tint-polarization}
+Fix target $X$ with diagram $D$ and source $Y$ with diagram $E$.
+In the annihilation space $\mathcal X$ there is a map $f$ with
+$f^* f=X$, $ff^*=Y$ and nondegenerate image precisely when
+\[
+ z=(p',q')-S(\partial D)\ge0,\qquad
+ E_1=D_2+z,\qquad E_\ell=D_{\ell+1}\quad(\ell\ge2).
+\]
+In particular, putting $x=c_1(D)$, $y=c_2(D)$ and
+$\Delta=N'-(N-x)$, one has
+\[
+ |z|=\Delta,\qquad c_1(E)=y+\Delta,\qquad
+ c_j(E)=c_{j+1}(D)\quad(j\ge2).
+\]
+For regular descent every matching map has nondegenerate image.
+\record{Tdg-incidence}{BMSZ, pp.62--63, Lemma 9.2, and p.66. Adapted from unipotentrepn, moment\_boundary, lem:mark\_incidence}{howeDiagrams.incidence}
+\evidence{derived}
+\audit{The defect $\Delta$ is $\delta$ in section 9.5 of BMSZ. We distinguish it from the real parameter in the convergence estimates.}
+\end{proposition}
+\begin{proofnote}{Tdg-incidence}{complete}
+Nondegeneracy of $U=\operatorname{im}f$ gives
+$\ker f=\ker X$ and $V'=U\oplus A$ with $A=\ker f^*$.
+The map $f$ reverses the grading and $f^*$ preserves it by
+\ref{Tint-polarization}. Under $U=V/\ker X$ the induced $Y$ shortens
+each string by one. The new bottom is the image of the second vector
+from the bottom, whose grade is reversed once by $X$ and once by $f$.
+Thus the surviving sign is unchanged. The summand $A$ contributes
+only length-one rows. This gives the formulas, including the column
+counts.
+
+Conversely equip $V/\ker X$ with the opposite grading and the form
+$B(v,Xw)$. This form is nondegenerate on the quotient, has symmetry
+$-\epsilon$ and grading sign $-d$. The computed signature leaves the
+pair $z$ for its complement. When the source grades are dual both
+coordinates of $z$ are equal. When the source grades are alternating
+spaces each coordinate is even. Consequently the quotient embeds by
+a graded isometry into $V'$ with nondegenerate complement of the
+specified size. Compose the quotient map with this embedding. This
+lies in $\mathcal X$ and its left moment is $X$. Its right moment has
+diagram $E$ by the first calculation, so conjugating on $V'$ reaches
+the prescribed $Y$ by \ref{Tdg-primitive}.
+
+For the last assertion, if $\Delta=0$ the inequality
+$\operatorname{rank} f\ge\operatorname{rank} X=N'$ suffices. Otherwise
+regularity gives $x=y$. The prescribed source shape gives
+$\operatorname{rank}Y=N'-y-\Delta=N-2x$.
+Since $\operatorname{rank}(ff^*)\ge 2\operatorname{rank} f-N$,
+we obtain $\operatorname{rank} f\le N-x=\operatorname{rank}X$.
+Equality implies $U\cap\ker f^*=0$ as required.
+\end{proofnote}
+
+\section{Equivariant fibres and their markings}\label{sec:Tdg-marked}
+
+\begin{definition}[Effective coefficients and admissible marks]\label{Tdg-marked}
+\uses{Tdg-primitive,Tcy-coefficients,Tint-data,Tdg-signed,Tdes-fibre}
+For a fixed complex shape let
+\[
+ \mathcal K_s(O)=
+ \bigoplus_{D\in\mathrm{SYD}_s(O)}
+ R(\mathbf K_{s,X_D}),\qquad
+ \mathrm{wk}_s((M_D)_D)=\sum_D\dim(M_D)\,D.
+\]
+Here $\mathbf K_s$ includes the compact algebraic cover for
+$\widetilde C$, $X_D$ is a representative, and the coefficient
+groups use finite-dimensional algebraic representations. We restrict
+to the genuine summand on the cover throughout. Order the groups by
+the cone of actual fibres. The target of $\mathrm{wk}_s$ is the free
+abelian group on signed diagrams. In particular the empty diagram
+is a basis vector.
+
+Write $\mathfrak k_X=\operatorname{Lie}\mathbf K_{s,X}$. An admissible
+orbit datum is a simple fibre whose differential at $u\in\mathfrak k_X$
+is the scalar
+\[
+ \tfrac12\operatorname{tr}(\operatorname{ad}u\mid\mathfrak k_X).
+\]
+Write $\mathrm{AOD}_s(D)$ for their isomorphism classes. Put
+$\eta_s=1$ except at $\widetilde C$, where $\eta_s$ is the genuine
+character with $\eta_s^2=\det_{V_+}$ on the compact cover. A marked
+diagram $M$ has an integer pair at each length. Taking coordinatewise
+absolute values gives a signed diagram $U M$, and negative entries
+are allowed only at the free pairs of \ref{Tdg-signed}.
+Write $\mathrm{MYD}_s(O)$ for the set above
+$\mathrm{SYD}_s(O)$. Extend $U$ linearly to the free groups.
+\record{Tdg-marked}{BMSZ, pp.23--24, (4.7)--(4.9), Definition 4.2, pp.63--64, (9.15)--(9.16), and p.68. Adapted from unipotentrepn, hom\_markings}{howeDiagrams.marked}
+\evidence{source}
+\audit{The order concerns Jordan--Hölder multiplicities over each orbit. Rank forgets the stabilizer action. A marked diagram by itself need not come from an admissible datum.}
+\end{definition}
+
+\begin{proposition}[Reading and recovering an admissible fibre]\label{Tdg-fibre}
+\uses{Tdg-marked,Tdg-primitive}
+Every admissible datum is a line. For a character $\chi$ of such a
+line read $\chi\eta_s^{-1}$ on the primitive orthogonal factors.
+At a free pair $(a_\ell,b_\ell)$ write the restriction as
+$\det_+^{i_\ell}\det_-^{j_\ell}$, and record
+\[
+ \bigl((-1)^{i_\ell}a_\ell,(-1)^{j_\ell}b_\ell\bigr).
+\]
+Leave every constrained pair unchanged. This gives a well-defined
+injection from $\mathrm{AOD}_s(D)$ to the markings above $D$ and a
+bijection if the domain is nonempty.
+
+For an existence test subtract $d\eta_s$ from the prescribed scalar
+differential. On each general linear primitive factor evaluate the
+result on the infinitesimal diagonal matrix $(1,0,\ldots,0)$ acting
+on its positive grade, with the negative dual action on the other.
+All these numbers must be integers and this suffices.
+\record{Tdg-fibre}{BMSZ, pp.63--64, (9.16). Adapted from unipotentrepn, hom\_markings, construction (9.16), with the integrality test spelled out}{howeDiagrams.fibre}
+\evidence{derived}
+\audit{The equation for the differential is a Lie algebra equation. Squaring a proposed character on the disconnected stabilizer would impose a different condition.}
+\end{proposition}
+\begin{proofnote}{Tdg-fibre}{complete}
+Twisting by $\eta_s^{-1}$ makes the deck group trivial, so we can
+work downstairs. A connected normal unipotent subgroup fixes a vector
+in any nonzero algebraic representation by triangularization. Its
+fixed subspace is stable under the whole group, hence it acts
+trivially on a simple fibre. Use the Levi description in
+\ref{Tdg-primitive}. The normalized scalar differential is invariant
+under every component and vanishes on unipotent and semisimple Lie
+algebras. In particular it vanishes on $\mathfrak{so}_2$ since a
+reflection negates that Lie algebra. On each general linear factor
+it is a multiple of trace. Restricting to one diagonal copy of
+$\mathbb C^\times$ gives the stated integrality condition.
+
+For integral multiples, remove the indicated powers of the determinants
+on the general linear factors, using their projections from the
+stabilizer. The remaining representation has zero differential, so
+factors through the component group. This is a product of groups of
+order two indexed by the nonzero orthogonal grades. All its simple
+representations are lines. Conversely each choice of those characters,
+multiplied by the prescribed determinant powers and $\eta_s$, realizes
+the required differential and parity. Each nonempty orthogonal
+grade admits a reflection. A zero grade contributes one choice.
+This proves both existence and the classification. Moving $X$ by a
+graded isometry transports the quotients $P_\ell$ functorially and
+conjugates their actions. Changing the transporter by a stabilizer
+element acts by inner conjugation and leaves all the readings unchanged.
+\end{proofnote}
+
+\begin{lemma}[The rank of a positive difference]\label{Tdg-order}
+\uses{Tdg-marked}
+The weak map is positive. If $0\le M\le P$ and
+$\mathrm{wk}_s(M)=\mathrm{wk}_s(P)$ then $M=P$. The same conclusion
+follows from equality of the total dimensions on all orbits combined.
+\record{Tdg-order}{Jordan--Hölder applied to BMSZ, (4.9), p.24. Compare unipotentrepn, integral\_equality}{howeDiagrams.order}
+\evidence{derived}
+\audit{Equality of weak cycles without the inequality does not identify the fibres.}
+\end{lemma}
+\begin{proofnote}{Tdg-order}{complete}
+Each stabilizer representation has finite length by dimension.
+Coordinates in the free group on simple fibres are its composition
+multiplicities. A nonzero effective difference has a positive coordinate,
+contributing at least one to the total dimension.
+\end{proofnote}
+
+\section{The obstruction to forgetting a mark}\label{sec:Tdg-twist}
+
+\begin{lemma}[Twists and augmentation]\label{Tdg-twist}
+\uses{Tdg-fibre,Tdg-column}
+On $B,D$ put $\rho_{i,j}=\det_{V_+}^{i}\det_{V_-}^{j}$ for
+$i,j\in\mathbb Z/2$. On a marked diagram it fixes even lengths and
+at length $2h+1$ acts on the two coordinates by the factors
+\[
+ (-1)^{(h+1)i+h j},\qquad (-1)^{h i+(h+1)j}.
+\]
+Thus $\rho_{1,1}=\det$ negates both marks at every odd length.
+On $C,\widetilde C$ the twist by $\det_{V_+}$ induces the
+involution $T$ negating both marks precisely at lengths
+$\ell\equiv2\pmod4$. Both kinds of twists become the identity under $U$.
+
+For a dual pair of types define $A_z$ on marked diagrams by the same
+prepending rule as on signed diagrams. Require $z$ nonnegative integral
+and satisfying the new length-one condition, and take the zero
+homomorphism otherwise. Then $UA_z=A_zU$.
+\record{Tdg-twist}{BMSZ, pp.64--66, (9.17)--(9.20), (9.23)--(9.25), (9.28)}{howeDiagrams.twist}
+\evidence{derived}
+\audit{The type conditions on these operations concern the row table. For a fixed signature one must also check the resulting total signature.}
+\end{lemma}
+\begin{proofnote}{Tdg-twist}{complete}
+Test the normalized line on a primitive reflection. It negates one
+entire string and fixes the other strings. In length $2h+1$ a positive
+bottom gives $h+1$ positive and $h$ negative boxes. A negative bottom
+reverses the counts. In length $2h$ either bottom gives $h$ positive
+boxes. These are the determinant exponents stated above. The marks of
+a character twist are meaningful for admissible data only when the
+new character is admissible. The calculation on reflections always
+defines the indicated operation on markings. Finally absolute values
+commute with prepending a fixed nonnegative pair.
+\end{proofnote}
+
+\begin{proposition}[When does truncation descend?]\label{Tdg-truncate}
+\uses{Tdg-marked,Tdg-twist}
+For $B,D$ allow a cut $z\in\mathbb Z^2$. For every other type allow a
+nonnegative pair satisfying its length-one condition. Set $\Lambda_z M$
+equal to $M$ with the first pair replaced by $M_1-z$ if, in each
+coordinate, $z_i$ lies between $0$ and $(M_1)_i$ inclusive. Put
+$\Lambda_z M=0$ otherwise. On signed diagrams define $\lambda_w$ for
+$w\ge0$ directly by subtraction at length one if $E_1\ge w$, and by
+zero otherwise. Extend both rules linearly.
+
+On the groups of all diagrams of the given type an operator $P$
+satisfying $P U=U\Lambda_z$ exists precisely when the type is outside
+$B,D$ or $z=0$. In the cases of existence it is unique and equals
+$\lambda_z$.
+\record{Tdg-truncate}{BMSZ, pp.65--66, (9.21)--(9.22), (9.26)--(9.29). Project correction in unipotentrepn, BMSZ\_correction and ils}{howeDiagrams.truncate}
+\evidence{derived}
+\audit{The assertion about descent immediately preceding (9.29) in the JAMS article fails on the full orthogonal marked group. We retain the independent signed operation.}
+\end{proposition}
+\begin{proofnote}{Tdg-truncate}{complete}
+The absolute value map is onto by choosing all nonnegative entries.
+When the first pair cannot be negative the two tests and the resulting
+absolute values agree. The zero cut always gives the identity.
+For $B,D$ and $z\ne0$ take diagrams supported in length one with
+pairs $z$ and $-z$. They have the same signed diagram. The first
+marked cut gives the empty diagram and the second gives zero in the
+free group. Their images under $U$ are different. Here we use the
+row-type group of (9.26), prior to selecting a total size.
+\end{proofnote}
+
+\begin{lemma}[The two determinant tests for a single removed row]\label{Tdg-twoTests}
+\uses{Tdg-truncate,Tdg-twist}
+For an orthogonal diagram let $e$ be $(1,0)$ or $(0,1)$. Then
+\[
+ U\Lambda_e M + U\Lambda_e(\det M)=\lambda_e\,U M.
+\]
+The identity remains valid after any linear operation on the resulting
+signed diagrams. On fibres of arbitrary rank the corresponding identity
+for deleting a nondegenerate line of grade $e$ is
+\[
+ \dim R_{O(1)}+\dim(R\otimes\det)_{O(1)}=\dim R,
+\]
+where $O(1)$ reflects that line and fixes its orthogonal complement.
+\record{Tdg-twoTests}{BMSZ, p.71, Proposition 10.5(b). Adapted from unipotentrepn, ils and matching. Direct proof by the two eigenspaces}{howeDiagrams.twoTests}
+\evidence{derived}
+\audit{Both tests precede passage to signed diagrams. The sum for a single deletion does not give a descent formula for arbitrary simultaneous cuts.}
+\end{lemma}
+\begin{proofnote}{Tdg-twoTests}{complete}
+If the selected entry is zero both tests vanish. Otherwise exactly
+one of it and its negative is positive. The surviving cut decreases
+its absolute value by one and preserves all other absolute values.
+For a fibre the reflection $r$ is an involution. The two coinvariant
+spaces identify with the images of $(1+r)/2$ and $(1-r)/2$, whose
+direct sum is the original fibre. For comparison a simultaneous cut
+$(1,1)$ kills both marked inputs $(1,-1)$ and $(-1,1)$, although
+the signed cut succeeds.
+\end{proofnote}
+
+\section{The lift of a marked diagram}\label{sec:Tdg-lift}
+
+\begin{definition}[The two formulas with the given vacuum]\label{Tdg-lift}
+\uses{Tdg-incidence,Tdg-truncate,Tdg-twist,Tint-polarization}
+Let $O$ be a target shape with first columns $x,y$ and
+$O'$ its descent to $s'$. Put $\Delta=N'-(N-x)\ge0$.
+For $M\in\mathrm{MYD}_{s'}(O')$ set $E=U M$ and
+$S(E)=(p',q')$. Define a linear lift $L_{s'}^s$ on the marked group
+by the following rules. A failed cut or augmentation contributes zero,
+including a nonintegral parameter.
+
+For $\star=B,D,C^*$ set $k=\Delta/2$ and
+\[
+ z=(p,q)-b(E)+[\Delta],\qquad
+ L_{s'}^s M=A_z T^j \Lambda_{[k]}M,\qquad
+ j=\begin{cases}
+ (p-q+1)/2&\star=B,\\
+ (p-q)/2&\star=D,\\
+ 0&\star=C^*.
+ \end{cases}
+\]
+Use the identity for a zero power in the starred case. For
+$\star=C,\widetilde C,D^*$ put $n=(x-y)/2$ and use
+\[
+ L_{s'}^s M=
+ T^j\sum_{w} A_{[n]}\Lambda_w M,\qquad
+ j=\begin{cases}
+ (p'-q')/2&\star=C,\\
+ (p'-q'+1)/2&\star=\widetilde C,\\
+ 0&\star=D^*.
+ \end{cases}
+\]
+The sum runs over $w\ge0$ integral of size $\Delta$, with both
+coordinates even for $D^*$. In particular $j$ uses the source
+signature before truncation.
+\record{Tdg-lift}{BMSZ, pp.66--67, (9.30)--(9.32). Project readings of the last summand before (9.31) and of the exponent in (9.32), unipotentrepn, BMSZ\_correction, augmentation\_931 and ils}{howeDiagrams.lift}
+\evidence{derived}
+\audit{The published augmentation adds $[\Delta/2]$ and the published metaplectic exponent uses $p'-q'-1$. The present readings will be checked separately by box counts and stabilizer characters.}
+\end{definition}
+
+\begin{proposition}[Prescribed signature and recovery on the support]\label{Tdg-inverse}
+\uses{Tdg-lift,Tdg-column,Tdg-incidence,Tdg-twist,Tdg-truncate}
+Every nonzero term of $L_{s'}^s M$ has the prescribed signature and
+shape. The incident signed outputs are obtained by the same formulas
+with direct signed cuts and without twists. Each surviving marked
+output determines its input uniquely for fixed signatures and shapes,
+and occurs with coefficient one. In particular on the subgroup spanned
+by inputs with nonzero lift the marked lift is injective and reflects
+the coefficientwise order.
+\record{Tdg-inverse}{BMSZ, pp.66--67, (9.30)--(9.32) with the indicated readings. Adapted from unipotentrepn, augmentation\_931, thm:aug931\_inverse, and matching, lem:lift\_shape}{howeDiagrams.inverse}
+\evidence{derived}
+\audit{A fixed signature can annihilate an entire input. Recovering the input here uses the output marks. The signed incidence test alone cannot decide survival of an orthogonal source character.}
+\end{proposition}
+\begin{proofnote}{Tdg-inverse}{complete}
+In the first formula $N'$ is even. For $B,D$ the sum
+$N-x=\sum_\ell(\ell-1)m_\ell$ is even since all even lengths have
+even multiplicity. For $C^*$ the same conclusion holds on a signed
+target by the table. A complex $C^*$ shape without a signed diagram
+may still have odd $x$.
+
+For even $\Delta=2k$, cutting $[k]$ lowers both $S$ and $F$ by $[k]$.
+Thus $b$ decreases by $[2k]$. The prescribed $z$ is forced by
+\ref{Tdg-column}. For a surviving cut the resulting diagram has first
+column $y$. Since $|b(E)|=N'+y+\Delta$, the sum of the two coordinates
+of $z$ is $x-y$. The augmentation now gives all the target columns.
+Conversely in any signed descent the deleted pair is balanced because
+the source and shortened signatures are balanced. It must be $[k]$,
+and $z$ is recovered as above. An odd defect in type $C^*$ allows
+no signed incidence and the marked formula is read as zero.
+
+In the second formula the source has a free or an even first pair.
+After the cut its first column is $y$. For the truncated signed
+diagram $P$ the pair $b(P)$ is balanced since all even lengths in
+$P$ have equal counts. In fact odd lengths contribute opposite
+differences in $S$ and $\tau F$. Its total is $N-x+y$. Thus
+augmentation by $[n]$ is necessary and sufficient. For $C,\widetilde C$
+the complex parity forces $x-y$ even, and for $D^*$ an odd $x-y$
+would preclude any signed diagram. In the latter case take zero.
+Conversely the deleted pair in \ref{Tdg-incidence} supplies exactly
+one of these signed cuts.
+
+To recover a marked input first invert the known twist and
+augmentation in reverse order, deleting the prepended pair. In
+the second formula the signed difference
+$(p',q')-S(P)$ determines the removed $w$. In the first it is $[k]$.
+Add the removed pair back to the marked entry of length one.
+So two surviving inputs have disjoint output supports and different
+cuts of one input give different terms. Reading any one surviving
+coordinate per input recovers its coefficient, which proves both
+claims about the order and the map.
+\end{proofnote}
+
+\begin{example}[The factor of two in the augmentation correction]\label{Tdg-augmentation}
+\uses{Tdg-inverse,Tdg-lift,Tdg-incidence}
+For $D$ of signature $(2,2)$ and $C$ of signature $(1,1)$ take the
+two zero orbits. The printed parameter on p.66 gives a nonzero term
+of signature $(1,1)$ in place of $(2,2)$. There are also failures
+with regular descent of positive defect.
+\record{Tdg-augmentation}{Adapted from unipotentrepn, augmentation\_931, lem:aug931\_example. The second family checks the regular case}{howeDiagrams.augmentation}
+\evidence{derived}
+\audit{For good descent in $B,D,C^*$ the defect is zero, so both augmentation parameters give identical operators there.}
+\end{example}
+\begin{proofnote}{Tdg-augmentation}{complete}
+The two shapes have single columns of heights four and two.
+Here $\Delta=2$, $E_1=[1]$, $b(E)=[2]$. The cut leaves the empty
+diagram. The two insertions are $[1]$ and $[2]$ respectively.
+
+For a regular example let $\star=D$, $(p,q)=[2]$, $x=y=2$,
+and all later columns zero. Use $C$ of signature $[1+k]$ with the
+zero orbit, $k\ge1$. The defect is $2k$. Cutting $[k]$ leaves
+one first pair $[1]$. The corrected augmentation prepends zero,
+as required for the two length-two rows of opposite signs.
+The printed augmentation would prepend $[-k]$ and therefore
+annihilates the term. The same counts work for $C^*$ with $D^*$
+source after replacing $2$ by $4$ in $x,y,p,q$ and $1+k$ by
+$2+k$, so the two length-two counts are both even.
+\end{proofnote}
+
+\begin{theorem}[From the geometric fibre to each marked coefficient]\label{Tdg-transfer}
+\uses{Tdg-inverse,Tdg-fibre,Tdg-incidence,Tdg-twist,Tdg-lift,Tdes-joint,Tdes-fibre,Tdes-determinant,Tint-polarization,Tdg-primitive}
+Suppose the descent is regular and let $M$ record an admissible source
+line $\chi'$ at $Y$. The geometric lift with the vacuum of
+\ref{Tint-polarization} has one line at each surviving term of
+$L_{s'}^s M$, of the indicated marking, and zero elsewhere. In
+particular the line comparison on admissible data holds with the
+readings in \ref{Tdg-lift}.
+\record{Tdg-transfer}{BMSZ, pp.27, 58--59, 63--67, (4.18)--(4.19), Lemmas 8.22--8.23 and Proposition 9.4. Adapted from unipotentrepn, moment\_boundary, lem:mark\_deletion, thm:mark\_ordinary, thm:mark\_star and thm:mark\_global}{howeDiagrams.transfer}
+\evidence{derived}
+\audit{We use tensor inputs and remove $\eta_s$ from a metaplectic output as in (9.16). A change of polarization or a different normalization of a genuine character requires recalculation.}
+\end{theorem}
+\begin{proofnote}{Tdg-transfer}{complete}
+By \ref{Tdg-incidence} and \ref{Tdg-inverse} we need consider only
+incident signed pairs. Take a matching $f$, set $U_0=\operatorname{im}f$
+and $A=U_0^\perp$. For a pair $(k,g)$ in the joint stabilizer we have
+$g f=f k$. The fibre is the coinvariant of the character
+\[
+             (k,g)\longmapsto\zeta_{s,s'}(k,g)\chi'(g)
+\]
+by $H_f$ of \ref{Tdes-joint}. Its differential on the joint stabilizer
+is the pullback of $\tfrac12\operatorname{tr}\operatorname{ad}_{\mathfrak k_X}$
+by \ref{Tdes-determinant}. In particular the restriction to
+$\operatorname{Lie} H_f$ vanishes before taking coinvariants. On a
+metaplectic source the two genuine factors cancel on the deck group.
+On a metaplectic target the source has odd size so the vacuum makes
+the resulting line genuine. Thus a surviving line is admissible.
+
+Downstairs $H_f$ is the graded isometry group of $A$. This space
+is a nondegenerate summand of $P_1(Y)$. For a $C,\widetilde C,D^*$
+source the kernel downstairs is a connected general linear group.
+The zero differential just proved forces its whole character to be
+trivial. This includes cancellation of the vacuum against the source
+weight on the deleted general linear factor. A $C^*$ source gives
+connected symplectic groups with the same conclusion. For a $B,D$
+source the kernel is $O(A_+)\times O(A_-)$. The source vacuum is
+trivial here. A reflection on a nonzero deleted grade has determinant
+$-1$ on exactly that primitive grade of length one. Consequently the
+line survives exactly when every grade from which a row is deleted
+has positive marked count. This is the test in $\Lambda_w$.
+The nonnegative cuts on the other types have already been accounted
+for by incidence.
+
+It remains to read the target line. Take the string model of
+\ref{Tdg-primitive} and identify $U_0$ with the shortened strings via
+$f$. On a nonzero free primitive grade of $X$ choose a reflection,
+negating one nondegenerate string and fixing its orthogonal complement.
+Its matching partner on $U_0$ negates the shortened string and acts
+trivially on $A$. A string of length one has trivial partner.
+These tests determine the marking by \ref{Tdg-fibre}.
+
+For a $B,D$ target the vacuum on the target is trivial. On the source
+combine its vacuum with $\eta_{s'}$ from the original line. Relative
+to the normalized source line the factor is
+\[
+        \det_{V'_+}^{(p-q+\mathbf1_{\star=B})/2}.
+\]
+The shortened string has even length. Its contribution to this
+factor is exactly the power of $T$ on the shortened diagram from
+\ref{Tdg-twist}. The newly added singletons all have positive marks.
+For a $C,\widetilde C$ target the source carries no such factor. On
+the target the vacuum followed by removal of $\eta_s$ contributes
+\[
+        \det_{V_+}^{-(p'-q'+\mathbf1_{\star=\widetilde C})/2}.
+\]
+This tests the lengthened even string. Since $T^{-1}=T$, its exponent
+on marks is the positive version in \ref{Tdg-lift}. In the two
+starred cases there are no free primitive grades. Finally one joint
+orbit lies over each incident target orbit. Its contribution is a
+single line, independently of the choice of $f$.
+\end{proofnote}
+
+\begin{example}[A genuine sign in the first nontrivial rank]\label{Tdg-metaplectic}
+\uses{Tdg-transfer,Tdg-lift,Tdg-fibre,Tdg-primitive}
+Take $B$ of signature $(1,0)$ with its trivial line at zero, and
+$\widetilde C$ of signature $(1,1)$ with complex shape one row
+of length two. In the tensor convention the lift has length-one
+pair $(0,0)$ and length-two mark $(-1,0)$.
+\record{Tdg-metaplectic}{Direct check on the stabilizer of the two-box orbit. Compare BMSZ, (4.7), (9.16), (9.32) and (11.25), pp.23,64,67,84}{howeDiagrams.metaplectic}
+\evidence{derived}
+\audit{The exponent with a minus one in its numerator gives the opposite mark in this example.}
+\end{example}
+\begin{proofnote}{Tdg-metaplectic}{complete}
+There is no cut, the source pair is $(1,0)$, and the prepended
+pair is zero. The target vacuum is $\eta_s^{-1}$. A lift of the
+reflection $-1$ on the two-box string acts on the normalized line
+by $\eta_s^{-2}=\det_{V_+}^{-1}$, hence by $-1$. Equivalently
+$(1-0+1)/2=1$ gives one application of $T$. The source line is
+admissible since its stabilizer is finite.
+\end{proofnote}
+
+\section{Induction of a complex orbit and its signed forms}\label{sec:Tdg-collapse}
+
+\begin{proposition}[The first three columns of the induced partition]\label{Tdg-collapse}
+\uses{Tdes-signature,Tdg-primitive}
+Start with any complex shape $O'$ of type $\star'$,
+of size $N'$ and first two columns $u,v$. Fix $\kappa>0$ with
+$\kappa\ge v$, even in the quaternionic cases. Set
+$s''=(\star',p'+\kappa,q'+\kappa)$,
+$N''=N'+2\kappa$ and $\delta_0=\kappa-u$. Induce $O'$ together with
+the zero orbit of $\mathfrak{gl}_\kappa$ using the parabolic of an
+isotropic $\kappa$-plane. The resulting full complex orbit $O''$ has
+$c_j(O'')=c_{j-2}(O')$ for $j\ge4$. Its first three columns are
+\[
+ \begin{cases}
+ (\kappa+1,\kappa-1,u)&
+ \epsilon'=1,\ \delta_0>0\text{ odd},\\
+ (u,\kappa+1,\kappa-1)&
+ \epsilon'=-1,\ \delta_0<0\text{ odd},\\
+ (\max(u,\kappa),\kappa,\min(u,\kappa))&\text{otherwise}.
+ \end{cases}
+\]
+Thus the orthogonal branch is $B,D,D^*$ and the symplectic branch
+is $C,\widetilde C,C^*$.
+\record{Tdg-collapse}{BMSZ, pp.67--68, (9.33)--(9.35). Project correction of the two complex type lists after (9.35), unipotentrepn, induction. Independent proof by ranks of powers}{howeDiagrams.collapse}
+\evidence{derived}
+\audit{The two complex tables on p.68 interchange $C^*$ and $D^*$. For example a symplectic two-box row and $\kappa=2$ give rows $(4,2)$ instead of $(4,1,1)$. The two-box row has no signed $C^*$ form. The signed induction tables have their own type lists.}
+\end{proposition}
+\begin{proofnote}{Tdg-collapse}{complete}
+Use the defining space of size $N''$. Fix an isotropic plane $J_0$
+of dimension $\kappa$. The parabolic condition on a skew nilpotent
+$X$ says $XJ_0=0$ and the induced operator $X_0$ on
+$J_0^\perp/J_0$ has orbit $O'$. Indeed $X$ then sends the full
+space into $J_0^\perp$. Write $r_j=\operatorname{rank}X^j$ and $r'_j$
+for the ranks of $X_0^j$. The following are simultaneous bounds.
+\[
+ r_1\le\min(N''-\kappa,r'_1+2\kappa),\qquad
+ r_2\le\min(N',r'_1+\kappa),\qquad
+ r_j\le r'_{j-2}\quad(j\ge3).
+\]
+For the first bound, restriction to $J_0^\perp$ and quotienting by
+$J_0$ each lose at most $\kappa$. For the second,
+$\operatorname{im}X^2\subset X(J_0^\perp)$, which has dimension
+at most $r'_1+\kappa$. Also $X^j$ for $j\ge2$ factors through
+$X_0^{j-2}$ by using $X$ once at either end. When $\epsilon'=1$,
+$r_1$ is even by alternation of $B(\cdot,X\cdot)$. When
+$\epsilon'=-1$, $r_2$ is even by alternation of
+$B(\cdot,X^2\cdot)$. Rounding the corresponding bound down to even
+and converting ranks to columns gives the three displayed cases.
+In the second exceptional case $\kappa-1\ge v$ since $u-v$ is even.
+
+To realize all these bounds take the orthogonal sum of Jordan
+strings with the indicated columns and the primitive forms of
+\ref{Tdg-primitive}, omitting the grading. The required alternating
+primitive spaces have even dimension by the two corrections and the
+old row parity. When $\kappa\ge u$ take $J_0$ to contain the bottoms
+of all strings of length at least two. In the exceptional case add
+an isotropic line in the symmetric two-dimensional singleton space.
+The quotient removes those singletons and shortens all the other
+strings by two, giving $O'$.
+
+When $\kappa<u$ take all bottoms of length at least three. In the
+ordinary case these are exactly $\kappa$ bottoms. There are no
+length-two strings. In the exceptional case there are $\kappa-1$
+such bottoms and two length-two strings. Add a line isotropic for
+their symmetric primitive form in $P_2(X)$. To see the effect,
+take a hyperbolic basis of the primitive pair. The chosen bottom
+is removed, as is the top paired with it in the other string.
+The remaining two vectors give two singleton rows in the quotient.
+Again the resulting shape is $O'$. The full complex isometry group
+is transitive on the required flags by completion to hyperbolic
+bases, so the construction works for the prescribed plane.
+
+The maximal ranks define a nonempty open set. In the slice over
+one fixed $X_0$ the remaining choices form an affine space, hence
+this set is dense there. All choices of $X_0$ are conjugate by the
+full Levi and the ranks determine the full complex orbit. This is
+the defining open orbit in the induction problem.
+\end{proofnote}
+
+\begin{theorem}[Kostant--Sekiguchi conventions for a real flag]\label{Tdg-ks}
+\uses{Tdg-primitive,Tdes-signature,Tdes-spaces}
+The compact-complex orbits of \ref{Tdg-primitive} correspond to the
+real nilpotent orbits, using the trace pairing and the identification
+of a real operator $X_{\mathbb R}$ with the imaginary functional
+$i\operatorname{tr}(X_{\mathbb R}\,\cdot)$. In the common
+$\mathfrak{sl}_2$ model the compact and imaginary representatives
+come respectively from
+\[
+             \begin{pmatrix}1&i\\ i&-1\end{pmatrix},
+       \qquad i\begin{pmatrix}0&1\\0&0\end{pmatrix}.
+\]
+The signed pairs are the signatures of the classical multiplicity
+spaces in this model.
+\record{Tdg-ks}{BMSZ, pp.59--62, (9.1)--(9.12), and p.93, (A.1). Schmid--Vilonen, Characteristic cycles and wave front cycles, pp.1100--1101, (6.4)--(6.9)}{howeDiagrams.kostantSekiguchi}
+\evidence{source}
+\audit{This identifies orbits. Matching the associated and wave front cycle multiplicities of a representation requires another theorem.}
+\end{theorem}
+\begin{proofnote}{Tdg-ks}{reference}
+Use the compatible real triple and the correspondence of (9.5).
+Its real and Cartan involutions on the standard two-space give
+precisely the two displayed choices. Decomposition (9.6) identifies
+the multiplicity spaces. Their agreement with the kernel-end signs
+was checked in \ref{Tdg-primitive}. Conjugation by any component
+of the compact group transports a compatible triple. Taking unions
+over components yields the full-group convention, and central covers
+act on the same orbits.
+\end{proofnote}
+
+\begin{lemma}[The real signs after shortening by two]\label{Tdg-realRows}
+\uses{Tdg-primitive,Tdg-signed,Tdes-spaces,Tdg-ks}
+Use the Kostant--Sekiguchi convention of BMSZ (9.2)--(9.6).
+On a real nilpotent operator $X_{\mathbb R}$ commuting with the
+antilinear $J_s$, use the primitive form of \ref{Tdg-primitive}
+with the real raising operator. Up to a positive multiple, the
+form on the multiplicity space of length $\ell$ is the primitive
+form multiplied by
+\[
+            (-1)^{n+\lfloor n/2\rfloor},\qquad n=\ell-1.
+\]
+If a full collection of length $\ell\ge3$ strings is shortened by
+two by quotienting the perpendicular of its bottoms by those
+bottoms, the new signed pair is the original pair.
+\record{Tdg-realRows}{BMSZ, pp.59--62, (9.1)--(9.12), and Appendix A. Primitive normalization computed on the real symmetric powers}{howeDiagrams.realRows}
+\evidence{derived}
+\audit{We use the real raising matrix with upper-right entry $1$. Its multiple by $i$ gives the imaginary representative in (9.2) under (A.1). Simply transporting an unnormalized symmetric form between lengths could reverse its signs.}
+\end{lemma}
+\begin{proofnote}{Tdg-realRows}{complete}
+Write the standard real basis as $e_1,e_2$ and take the string top
+$e_2^n$ in $\operatorname{Sym}^n$. The raising operator to the $n$th
+power takes it to $n!e_1^n$. On this top the operator $L$ of p.59
+gives $(-1)^{\lfloor n/2\rfloor}e_1^n$. The positive Hermitian
+normalization fixes the sign of $B(e_1^n,e_2^n)$, and reversing
+the entries multiplies by $(-1)^n$. Tensoring with the multiplicity
+space proves the formula. For the quotient string take the new top
+to be the class of $X_{\mathbb R}v$ when the old top was $v$.
+The primitive pairing changes by
+\[
+ B(X_{\mathbb R}v,X_{\mathbb R}^{\ell-2}w)
+       =-B(v,X_{\mathbb R}^{\ell-1}w).
+\]
+The normalization changes by the same minus sign under $n\mapsto n-2$.
+The real or quaternionic structure is preserved, so the normalized
+multiplicity space and its two counts are unchanged.
+\end{proofnote}
+
+\begin{definition}[Signed induction with multiplicities]\label{Tdg-induction}
+\uses{Tdg-collapse,Tdg-truncate,Tdg-column}
+Keep $u,v,\kappa,\delta_0$ of \ref{Tdg-collapse} and set
+$m=|\delta_0|=2j+e$, $e\in\{0,1\}$. A split $z$ runs over all
+nonnegative pairs of size $m$, with both entries even for a
+starred type. For $E\in\mathrm{SYD}_{s'}(O')$ define
+$I_\kappa(E)$ by summing the terms
+\[
+            c\, A_a A_b\lambda_w E
+\]
+in the corresponding row of this table. In a pair column $0$ denotes
+$(0,0)$. The order of insertion is $b$ and then $a$.
+\[
+\begin{array}{c|c|c|c|c|c}
+ \star'&\delta_0&w&b&a&c\\ \hline
+ B,D,C^*&\ge0&0&[j]&[e]&1+e\\
+ B,D,C^*&<0&z&0&z&1\\
+ C,\widetilde C,D^*&\ge0&0&z&0&1\\
+ C,\widetilde C,D^*&<0&[j+e]&[e]&[j]&1+e
+\end{array}
+\]
+A row without $z$ gives one term. Extend by linearity.
+\record{Tdg-induction}{BMSZ, p.68, (9.36)--(9.37). Corrected last pair for odd negative $\delta_0$ in (9.37), unipotentrepn, induction and BMSZ\_correction}{howeDiagrams.induction}
+\evidence{derived}
+\audit{In the last odd row the printed final insertion is $[j+1]$. Here $c_1-c_2=m-1=2j$ forces $[j]$. For the zero orbit of $Sp(2,\mathbb R)$ and $\kappa=1$, inserting $[1]$ at the end would give signature $(3,3)$ instead of $(2,2)$.}
+\end{definition}
+
+\begin{proposition}[Support and injectivity of signed induction]\label{Tdg-indInverse}
+\uses{Tdg-induction,Tdg-column,Tdg-collapse,Tdg-signed}
+The image of each generator is a nonempty positive combination in
+$\mathbb Z[\mathrm{SYD}_{s''}(O'')]$. Different source generators
+have disjoint supports, so $I_\kappa$ is injective and reflects
+the coefficientwise order on integral cycles.
+\record{Tdg-indInverse}{BMSZ, p.68, (9.36)--(9.37) with the corrected last insertion. Direct inversion of the table. Compare unipotentrepn, induction}{howeDiagrams.indInverse}
+\evidence{derived}
+\audit{The table uses the source type $\star'$. In both starred cases $u$ is even for a signed input, so $e=0$.}
+\end{proposition}
+\begin{proofnote}{Tdg-indInverse}{complete}
+Every allowed new first or second pair satisfies the row table for
+$\star'$. The parity in starred types follows since every length
+has even total multiplicity. When $\delta_0<0$ there are
+$u-v\ge u-\kappa=m$ singletons. In the split case one can remove
+$m$ of these, two at a time in $C^*$. In the balanced case the
+available number is even, hence at least $m+e$, enough for $[j+e]$.
+Thus some cut always succeeds.
+
+Put $P=\lambda_w E$. The two new pairs give
+\[
+ S(A_a A_b P)=S(E)-w+[u-|w|+|b|]+a,\qquad
+ (c_1,c_2,c_3)=(u-|w|+|b|+|a|,\ u-|w|+|b|,\ u-|w|).
+\]
+In the first and third rows $w=0$ and the signature increment is
+$[u+m]$. In the second row $a=w$ and the increment is $[u-m]$.
+In the fourth $|w|=m+e$, $|b|=2e$ and $a-w=[-e]$, giving
+$[u-m]$ again. These are all $[\kappa]$. The three columns
+are exactly those in \ref{Tdg-collapse}, and larger columns
+are inherited by the shift through two lengths.
+
+Read $a,b$ off the output. The removed pair is fixed by the
+table or equals $a$. Thus deleting the two new pairs and restoring
+$w$ recovers $E$ uniquely. Each generator has a positive coefficient
+somewhere and different generators do not contribute there. This
+proves the two final claims.
+\end{proofnote}
+
+\begin{theorem}[Induced real orbits and the two indices of order two]\label{Tdg-flags}
+\uses{Tdg-indInverse,Tdg-induction,Tdg-collapse,Tdg-realRows,Tdg-ks,Tdg-primitive}
+Let a real nilpotent orbit of $G_{s'}$ have signed diagram $E$.
+Fix a $J_{s''}$-stable isotropic $\kappa$-plane with stabilizer
+$P$ in $G_{s''}$. In the real parabolic slice above this orbit and
+zero on the general linear factor, take the $G_{s''}$-orbits whose
+intersection with the slice is nonempty and relatively open.
+Weight each by
+\[
+                    [Z_{G_{s''}}(X):Z_P(X)]
+\]
+at a point of the intersection. Their sum, in signed notation,
+is exactly $I_\kappa(E)$.
+\record{Tdg-flags}{BMSZ, pp.92--97, Definitions A.1--A.2 and Propositions A.6--A.7. Independent flag proof including the odd case of A.7 and the corrected output in (9.37)}{howeDiagrams.flags}
+\evidence{derived}
+\audit{The flag is an actual real or quaternionic plane, expressed in complex dimensions. The two possibilities in each exceptional case lie in one orbit of the full centralizer.}
+\end{theorem}
+\begin{proofnote}{Tdg-flags}{complete}
+Use $X$ for the real operator and write $B$ for the form on its
+space. Work first downstairs. For a given quotient operator the
+real nilradical is a real form of the complex nilradical, so is
+Zariski dense there. The nonempty maximal-rank conditions of
+\ref{Tdg-collapse} thus give an open dense set also over the reals.
+On this set the real orbits are relatively open. Indeed inside a
+smooth complex orbit the real locus is smooth with tangent the
+real form of the orbit tangent, obtained by averaging infinitesimal
+lifts under conjugation. Thus the orbit differential of the real
+group surjects onto that tangent. Every open slice intersection
+meets the maximal-rank set. It suffices to classify all planes
+$J_0$ for an operator of this maximal shape giving the prescribed
+quotient. Such planes of fixed dimension are conjugate under the
+real isometry group by completion to hyperbolic pairs. The
+centralizer orbit of a plane has size the indicated index.
+
+Put $R_j=\ker X\cap\operatorname{im}X^j$ for $j\ge0$. Then
+$\dim R_j=c_{j+1}(O'')$ and $R_{\ell-1}/R_\ell=P_\ell(X)$.
+All planes in question lie in $R_0$. Use a compatible real string
+decomposition as in \ref{Tdg-ks}. A string shortened by two keeps
+its signed count by \ref{Tdg-realRows}.
+
+Suppose first $\kappa\ge u$. In the ordinary partition case
+$J_0=R_0=R_1$ by dimension. Each old string has grown by two.
+The $\kappa-u$ additional length-two strings disappear on passage
+to the quotient. Their allowed pairs are exactly the $b$ in the
+nonnegative rows of \ref{Tdg-induction} with $a=0$. Conversely
+any such pair gives the required quotient. In the exceptional case
+$R_0$ has dimension $\kappa+1$, radical $R_1$ of dimension
+$\kappa-1$, and a symmetric two-dimensional quotient $P_1$.
+A $\kappa$-plane must contain $R_1$ and project to an isotropic
+line. This case is unstarred, so the real plane $P_1$ must be
+split, of signature $[1]$. Its two isotropic lines are exchanged
+by the full orthogonal group acting on the singleton summand.
+Each choice removes that summand in the quotient. There are
+$\kappa-1-u=2j$ length-two strings, with pair $[j]$.
+This gives index two.
+
+Now let $\kappa<u$. The rank drop from $X$ to $X_0$ is exactly
+$2\kappa$. In particular quotienting its restricted image loses
+all $\kappa$ dimensions, so
+\[
+             J_0\subset X(J_0^\perp)\subset\operatorname{im}X.
+\]
+Thus $J_0\subset R_1$. If $c_2(O'')=\kappa$, then
+$J_0=R_1=R_2$. The singletons remain unchanged and all longer
+strings shorten by two. Their length-one survivors coexist with
+the unchanged singletons. Choosing the latter from $E_1$ gives
+precisely the cuts $w=a$ in the negative rows with $b=0$.
+There is one plane for each resulting orbit.
+
+In the remaining case $\epsilon'=-1$ and $u-\kappa=2j+1$.
+Here $\dim R_1=\kappa+1$, $\dim R_2=\kappa-1$. The image of
+$J_0$ in $P_2$ is isotropic for the symmetric primitive form.
+Indeed for $e,e'\in J_0$ choose $t\in J_0^\perp$ with $Xt=e$.
+Then $B(t,e')=0$. The dimension forces $R_2\subset J_0$ and
+a single isotropic line in $P_2$. Again the real symmetric
+plane must be split. There are two choices interchanged by a
+primitive isometry on the pair of length-two strings. Each
+choice leaves a two-dimensional alternating singleton space
+in the quotient, by the hyperbolic calculation in
+\ref{Tdg-collapse}. This contributes $[1]$ in addition to the
+unchanged $[j]$. Hence $w=[j+1]$, $b=[1]$, $a=[j]$ and the
+index is two.
+
+These constructions give actual planes for every allowed term.
+The quotient forms have the prescribed signatures since an isotropic
+plane and its dual remove signature $[\kappa]$. All comparisons of
+signed forms above are for the normalized real strings. Central
+covers preserve the calculation because their whole kernel belongs
+to both centralizers.
+\end{proofnote}
+
+\begin{theorem}[The external passage from flags to weak associated cycles]\label{Tdg-wave}
+\uses{Tdg-flags,Tdg-induction,Tdg-order,Tdg-ks,Tcy-compare,Tdes-fibre}
+Let $\pi'$ be an $O'$-bounded Casselman--Wallach representation of
+$G_{s'}$ extending to the Levi $G_{s'}\cdot R$ of the indicated
+parabolic in $G_{s''}$. Use this extension, trivial on the
+unipotent radical, in normalized smooth induction. Here $R$ is
+$GL_\kappa(\mathbb R)$ in types $B,C,D$, its indicated double
+cover for $\widetilde C$, and $GL_{\kappa/2}(\mathbb H)$ for
+$C^*,D^*$. In the covered case the two genuine factors have to
+descend to the actual Levi. Then the induction is $O''$-bounded and
+\[
+ \operatorname{AC}_{O''}\!\left(
+        \operatorname{Ind}_{P}^{G_{s''}}\pi'\right)^{\mathrm{weak}}
+   = I_\kappa\!\left(\operatorname{AC}_{O'}(\pi')^{\mathrm{weak}}\right).
+\]
+A character twist on $G_{s'}$ does not change the weak input.
+\record{Tdg-wave}{BMSZ, p.41, (7.11), p.69, Proposition 9.5 and its following remark, p.93, Theorem A.3. Barbasch, Orbital integrals of nilpotent orbits, pp.98,103. Schmid--Vilonen, Annals 151, pp.1071--1072,1075}{howeDiagrams.wave}
+\evidence{source}
+\audit{This representation-theoretic input is taken from BMSZ in their stated group range. The 2000 publications alone do not state their theorems for genuine representations of metaplectic groups.}
+\end{theorem}
+\begin{proofnote}{Tdg-wave}{reference}
+Use the boundedness assertion and the wave front argument in
+Proposition 9.5, with the orbit computation supplied by
+\ref{Tdg-flags}. In that argument there are two external inputs.
+The comparison of Schmid--Vilonen identifies weak associated
+multiplicities with wave front multiplicities via
+\ref{Tdg-ks}. The induction formula in BMSZ Theorem A.3 sends
+a wave front orbit to the real induced orbits with the indices
+of \ref{Tdg-flags}. The general linear factor has zero orbit.
+Indeed for a simple Levi factor of the representation, restriction
+to $G_{s'}$ has finite length. A simple submodule generates under
+the commuting $R$ an isotypic sum filling that factor. Its
+multiplicity space is finite-dimensional. Hence the factor on
+the product before descent is $\sigma\boxtimes F$ with
+$\dim F<\infty$, already counted $\dim F$ times on restriction.
+One can work on compact-finite modules, taking the commuting
+Lie algebra and compact actions of $R$ in this argument.
+Exact induction and additivity at the fixed top stratum give the
+finite-length formula. Lower-dimensional complex orbits remain
+below the indicated dimension under induction, since the dimension
+increment is twice the dimension of the nilradical. Tensoring by a
+character changes the action on each fibre without changing its rank.
+
+For precision, Schmid--Vilonen state Theorem 1.4 on p.1072 for
+the linear setting of pp.1071 and 1075, a real form of a connected
+complex linear reductive group. Barbasch fixes a connected linear
+reductive algebraic group on p.98 and gives Corollary 5.0.10 on
+p.103. For full orthogonal groups use full orbits, grouping
+components with their transported coefficients. For a finite central
+cover the geometric index is unchanged, but a genuine representation
+need not descend. For the full group and cover hypotheses here we
+use the version of the induction statement in BMSZ Theorem A.3 and
+the extension of the cycle comparison recorded in the remark after
+Proposition 9.5. No independent proof of the nonlinear cycle
+comparison is claimed. The corrected last insertion in (9.37) is
+forced by the actual planes, including in the case outside the
+double-lift range.
+\end{proofnote}
+
+\section{Two good descents and recovery of an equivariant cycle}\label{sec:Tdg-double}
+
+\begin{lemma}[The two good descents]\label{Tdg-double}
+\uses{Tdes-good,Tdg-collapse,Tdg-signed}
+Let $N\ge2$ and let $O$ be good for descent from $s$ to $s'$.
+Write $x=c_1(O)$, $y=c_2(O)$, $u=c_1(O')=y+\Delta$,
+$v=c_2(O')=c_3(O)$. Take $\kappa$ of \ref{Tdes-good} and induce
+$O'$ to $O''$ in signature $s''=(\star',p'+\kappa,q'+\kappa)$.
+Then $\kappa>0$, $\kappa\ge v$, with $\kappa$ even in starred types.
+The second descent, from $s''$ to $s$, is good and gives $O$.
+Writing $\Delta_2=N-(N''-c_1(O''))$ we have
+\[
+\begin{array}{c|c|c|c|c}
+ \star&\Delta&\kappa&(c_1,c_2,c_3)(O'')&\Delta_2\\ \hline
+ B,D&0&x-1&(x-1,x-1,y)&1\\
+ C,\widetilde C&0,1&x+1-\Delta&(x+2-\Delta,x,y)&0\\
+ C^*,D^*&0&x&(x,x,y)&0 .
+\end{array}
+\]
+\record{Tdg-double}{BMSZ, pp.69--70, Definition 10.1 and Lemma 10.3. Adapted from unipotentrepn, induction and matching}{howeDiagrams.double}
+\evidence{derived}
+\audit{The columns beyond the third continue with $c_3(O),c_4(O),\ldots$. The type in the left column is the intermediate one. The induction table uses its dual.}
+\end{lemma}
+\begin{proofnote}{Tdg-double}{complete}
+For $B,D$, $x>y$ gives $x-1\ge y\ge v$. If $x=1$ we would have
+$N=1$. The dual is symplectic and $\kappa\ge u$, giving the first
+line of columns by \ref{Tdg-collapse}. For $C,\widetilde C$,
+$x-y$ is even. If $\Delta=0$, $\kappa-u=x+1-y$ is positive
+odd, and the complex orthogonal correction applies. If $\Delta=1$
+then $x=y$ and $\kappa=x=u-1\ge v$, giving the other orthogonal
+case. For the starred types $x=N-N'$ is even and
+$x\ge y=u\ge v$. All first columns are positive.
+Substitution of $N''=N'+2\kappa$ gives the last column of the
+table. Deleting the first column of $O''$ and adding $\Delta_2$
+to the next column gives $O$. The first line has equal leading
+columns and defect one for a symplectic descent, the second has
+strict inequality and defect zero for an orthogonal descent, and
+the starred line has defect zero. These are exactly the three
+goodness tests.
+\end{proofnote}
+
+\begin{lemma}[How much of the source stabilizer can be read back?]\label{Tdg-restrict}
+\uses{Tdg-incidence,Tdg-primitive,Tdg-marked,Tdes-fibre,Tdes-joint,Tdes-exact,Tint-polarization}
+Consider one incident pair for a regular descent. If $\Delta=0$,
+geometric transfer to that target orbit preserves the rank of every
+fibre and takes distinct simple fibres to distinct simple fibres.
+The same holds for a $B,D$ source and $\Delta=1$ on the simple
+fibres trivial on the entire orthogonal group of each grade of
+$P_1(Y)$, and on their span.
+\record{Tdg-restrict}{Direct stabilizer calculation for BMSZ (4.18) and Lemma 10.4. Compare unipotentrepn, matching, lem:second\_nonzero and the graded primitives of moment\_boundary}{howeDiagrams.restrict}
+\evidence{derived}
+\audit{Triviality on a singleton group is a condition on the simple stabilizer representation. It is stronger than a statement about its dimension or its determinant.}
+\end{lemma}
+\begin{proofnote}{Tdg-restrict}{complete}
+Normalize genuine fibres by $\eta^{-1}$ and work with the linear
+stabilizers downstairs. Twisting back on the source, tensoring
+with the vacuum and normalizing on the target gives a common
+one-dimensional factor on the joint stabilizer, independent of the
+source fibre. This descends through both deck groups because each
+genuine factor occurs twice there. If $\Delta=0$ there is no
+remaining kernel downstairs. For the stated deletion the kernel
+is an orthogonal group of a line in $P_1(Y)$. The common character
+on this source kernel is trivial by \ref{Tint-polarization}. The
+source fibre is trivial there by hypothesis. Thus in both cases
+the coinvariant leaves the full vector space.
+
+Use a graded string model on the target. An isometry $k$ centralizing
+$X$ preserves $\ker X$ and the form $B(v,Xw)$ on the quotient.
+It therefore acts on $\operatorname{im}f$, and we extend this
+action by the identity on $A=(\operatorname{im}f)^\perp$.
+This gives a homomorphic choice of partner downstairs. Under it the
+target primitive group in length $\ell+1$ acts on the shortened
+primitive space of length $\ell$ as its entire graded isometry
+group. Indeed in the string models the two primitive pairings are
+identified by
+\[
+       B'(f v,Y^{\ell-1} f w)=B(v,X^\ell w),
+\]
+and the bottom signs agree by \ref{Tdg-incidence}. The identifications
+are independent across the lengths. For a single deletion the length
+one group is reached only on the shortened part. That whole source
+factor is acting trivially by hypothesis.
+
+A simple normalized source representation factors through its
+primitive Levi by the unipotent argument of \ref{Tdg-primitive}.
+The target Levi surjects onto the product of all source factors
+still needed. Restriction along this surjection preserves simplicity
+and separates isomorphism classes. The same is true after the common
+character twist, and simplicity on this subgroup implies simplicity
+on the target stabilizer. Additivity follows from \ref{Tdes-exact}.
+\end{proofnote}
+
+\begin{theorem}[Reflection of the effective order by the second lift]\label{Tdg-reflect}
+\uses{Tdg-double,Tdg-restrict,Tdg-column,Tdg-incidence,Tdg-inverse,Tdg-marked,Tdes-fibre,Tdes-exact,Tint-polarization}
+In the setting of \ref{Tdg-double} fix an intermediate signature.
+Write $P=\check\vartheta^O_{O'}(M')$ and
+$L=\check\vartheta^{O''}_O$ for the first predicted cycle and the
+second geometric lift. For any integral $M'$ and
+$0\le W\le P$ one has
+\[
+                 W\ne0\quad\Longrightarrow\quad
+                 \mathrm{wk}_{s''}(LW)\ne0 .
+\]
+More precisely, on the subgroup generated by the simple fibres that
+can occur in first geometric lifts, $L$ is injective and reflects
+the effective order. On each incident second orbit the rank of an
+individual such fibre is unchanged.
+\record{Tdg-reflect}{BMSZ, pp.70--71, Lemma 10.4. Adapted from unipotentrepn, matching, lem:second\_nonzero and thm:positive\_subcycle. The stronger order embedding is an independent consequence of the primitive group calculation}{howeDiagrams.reflect}
+\evidence{derived}
+\audit{The assertion applies to positive subcycles in the full equivariant Grothendieck group. It does not require a first coefficient to be an admissible line.}
+\end{theorem}
+\begin{proofnote}{Tdg-reflect}{complete}
+First show that a signed orbit $D$ reached from $E$ has at least
+one incident second orbit. For $B,D$ one has $D=A_z E$ with
+$|z|=x-y>0$. For any unit pair $e\le z$ remove one such row and
+prepend zero. This is incident by \ref{Tdg-incidence}, since
+$S(A_0 A_{z-e}E)=S(E)+[x-1]$. For $C,\widetilde C$ with
+$\Delta=0$ we have $D=A_{[(x-y)/2]} E$. The second step prepends
+$[1]$ by \ref{Tdg-column}. With $\Delta=1$ we have
+$D=A_0\lambda_e E$ for a unit pair $e$, and
+$b(D)=S(E)-e+[x]$. Thus prepending the same $e$ works.
+In the starred cases $D=A_z E$ with $|z|=x-y$ and $b(D)=S(E)+[x]$,
+so prepend zero.
+
+In the $B,D$ case the entire isometry group on the length-one
+strings of $D$ fixes the first map on the right. Indeed it acts
+only on a summand of its kernel. Its partner can be the identity,
+and the first target vacuum is trivial. Hence that group acts
+trivially on the first output and on every simple constituent.
+The only second step with positive defect is precisely this one.
+All the preceding second incidences therefore preserve ranks and
+separate simple fibres by \ref{Tdg-restrict}.
+
+Different intermediate orbits cannot share a final signed orbit,
+because signed descent to the fixed intermediate signature recovers
+the intermediate diagram. On a common intermediate orbit the
+simple fibres remain distinct at every incident final orbit. Thus
+each intermediate simple under consideration has at least one
+output coordinate detecting just its coefficient. Positivity of
+the image detects positivity of all those coefficients, and
+vanishing detects zero. A positive $W$ below $P$ is supported on
+these simples, and any nonzero one has positive rank after the
+second step. The argument also works for a virtual $M'$ since
+subtraction cannot create a new simple outside these supports.
+\end{proofnote}
+
+\begin{example}[Failure of unrestricted recovery in the first step]\label{Tdg-rankLoss}
+\uses{Tdg-twoTests,Tdg-reflect,Tdg-primitive,Tdes-fibre,Tdg-incidence}
+For $O(2,0)$ to $Sp(2,\mathbb R)$ take the zero source orbit and
+the target shape $(2)$ in row notation. Distinct simple fibres of
+rank two can have identical geometric lifts even with both
+determinant tests.
+\record{Tdg-rankLoss}{Direct restriction of the two-dimensional representations of the complex orthogonal group in dimension two}{howeDiagrams.rankLoss}
+\evidence{derived}
+\audit{This concerns the first geometric lift with positive defect. The subsequent order reflection and the recovery of surviving marked lines do not imply injectivity on all first fibres.}
+\end{example}
+\begin{proofnote}{Tdg-rankLoss}{complete}
+Here $x=y=1$ and $\Delta=1$. Only the positive singleton can be
+deleted. The source group is $O_2(\mathbb C)$ with identity
+component $\mathbb C^\times$. For $m>0$ take the two weights
+$m,-m$ and let a reflection exchange the two weight lines. This
+gives a simple representation $R_m$. Its restriction to the
+two diagonal signs in an orthogonal basis is determined by the
+action $(-1)^m$ of $-I$ and by the two eigenvalues $1,-1$ of
+one reflection. Thus $R_m$ and $R_{m+2}$ have isomorphic restrictions
+to $O_1\times O_1$. The joint stabilizer uses only this subgroup,
+one factor on the retained line and the other on the deleted line.
+The same equality holds after twisting by determinant, and the
+vacuum is common to both inputs. The two geometric tests therefore
+agree although the full source weights differ.
+\end{proofnote}
+
+\begin{theorem}[The double lift of an arbitrary equivariant cycle]\label{Tdg-match}
+\uses{Tdg-double,Tdg-reflect,Tdg-twoTests,Tdg-inverse,Tdg-induction,Tdg-indInverse,Tdg-column,Tdg-restrict,Tdg-marked,Tdes-fibre,Tdes-exact,Tdg-lift}
+Take $M'\in\mathcal K_{s'}(O')$ in the setting of \ref{Tdg-double}.
+Use the following tests $(s_i,M'_i)$, with repetitions even when
+two inputs are isomorphic. Put $P_i=\mathcal L_i M'_i$, where
+$\mathcal L_i$ and $\mathcal S_i$ denote the geometric lifts
+through $s_i$ and then to $s''$, respectively.
+\[
+\begin{array}{c|c|c|c}
+ \star & (p_i,q_i)&M'_i&m_\star\\ \hline
+ B,D & p_i+q_i=N&M'&2\\
+ C,\widetilde C &[N/2]&M',\ M'\otimes\det&1\\
+ C^*&p_i+q_i=N,\ p_i,q_i\text{ even}&M'&1\\
+ D^*&[N/2]&M'&1
+\end{array}
+\]
+Then
+\[
+       \sum_i \mathrm{wk}_{s''}(\mathcal S_i P_i)
+             =m_\star I_\kappa\bigl(\mathrm{wk}_{s'}(M')\bigr).
+\]
+The corresponding identity on the full marked groups holds
+with the combinatorial lifts of \ref{Tdg-lift} and $U$ in place
+of geometric lifts and $\mathrm{wk}$.
+\record{Tdg-match}{BMSZ, p.71, Proposition 10.5(a)--(d). Adapted from unipotentrepn, matching, thm:double\_matching and thm:double\_map. The proof for arbitrary stabilizer modules uses the two eigenspaces of an actual reflection}{howeDiagrams.match}
+\evidence{derived}
+\audit{Only $B,D$ double the signed induction cycle. For $C,\widetilde C$ both determinant tests together give one induction cycle. Its coefficient can itself be two.}
+\end{theorem}
+\begin{proofnote}{Tdg-match}{complete}
+By additivity work over one signed orbit $E$ with fibre $R$ of
+rank $r$. Whenever the first defect is zero, each incident first
+orbit has rank $r$ by \ref{Tdg-restrict}. All second incidences on
+the resulting support preserve ranks by \ref{Tdg-reflect}. Thus
+we can count signed diagrams, keeping the first deletion of
+defect one separate.
+
+For $B,D$ put $z=(p_i,q_i)-b(E)$. The nonnegative $z$ are exactly
+the splits of $x-y=\kappa-u+1$. Indeed translation by $b(E)$
+reverses this substitution. The first output is $A_z E$.
+The second removes $e=(1,0)$ or $(0,1)$ with $e\le z$ and prepends
+zero. Every resulting split $b=z-e$ of $\kappa-u$ occurs twice,
+from $z=b+e$ for the two unit pairs. The outputs $A_0 A_b E$
+therefore give twice the third row of \ref{Tdg-induction} with
+the common rank $r$.
+
+For $C,\widetilde C$ and $\Delta=0$ the two steps insert
+$[(x-y)/2]$ and then $[1]$. The two source tests have equal
+rank. Since $\kappa-u=x-y+1$ is odd positive, the first row of
+\ref{Tdg-induction} already counts this diagram twice.
+
+For $C,\widetilde C$ and $\Delta=1$ we have $u=x+1$ and
+$\kappa=x$. For each unit pair $e\le E_1$ the first orbit is
+$A_0\lambda_e E$. The source kernel is the order-two group
+reflecting the deleted line. The vacuum is trivial on this
+orthogonal source. The two tests contribute ranks adding to
+$r$ by \ref{Tdg-twoTests}. The second step prepends $e$,
+since the base signature after the first step is
+$S(E)-e+[x]$. Thus each allowed $A_e A_0\lambda_e E$ occurs with
+rank $r$, as in the second row for $\delta_0=-1$.
+
+For $C^*$ the first insertions run over the even splits of
+$x-y=\kappa-u$. Indeed $b(E)$ has even entries for $D^*$ input.
+An odd-length equal pair contributes an even balanced pair to $b$,
+and each even-length pair has both entries even. The second
+insertion is zero, giving the third row with the even splits.
+For $D^*$ the insertions are $[(\kappa-u)/2]$ and then zero,
+giving the first row with even $\delta_0$.
+
+The identical counts for a marked generator use $r=1$. The
+second cut in $B,D$ acts only on the nonnegative first insertion.
+The first cut of defect one in $C,\widetilde C$ requires the
+marked identity of \ref{Tdg-twoTests}. All powers of $T$ and the
+other twists disappear only after the required tests. This proves
+the identities on generators and hence on their integral spans.
+\end{proofnote}
+
+\begin{corollary}[Joint injectivity with the marked outputs retained]\label{Tdg-joint}
+\uses{Tdg-match,Tdg-inverse,Tdg-indInverse,Tdg-order}
+On the full group of marked diagrams above the fixed source shape
+and signature, the list of double tests with marked outputs,
+separated by index $i$, is injective and reflects the coefficientwise
+order. The sum of their signed outputs determines the signed source
+cycle. The corresponding sum on arbitrary equivariant fibres determines
+the weak source cycle.
+\record{Tdg-joint}{Disjoint support and positivity in the two-step formulas of BMSZ, Proposition 10.5. Direct consequence of the three inversion arguments}{howeDiagrams.joint}
+\evidence{derived}
+\audit{The first statement retains the test index. Forgetting it or keeping only final ranks need not recover individual source characters.}
+\end{corollary}
+\begin{proofnote}{Tdg-joint}{complete}
+For every marked generator the right side of \ref{Tdg-match} is
+nonzero by \ref{Tdg-indInverse}. Thus some test gives a marked
+output. In that test use \ref{Tdg-inverse} twice and undo the
+source twist, an involution, to identify its unique source.
+Reading this coefficient detects positivity as well as vanishing.
+For the last two assertions use injectivity of $I_\kappa$ and
+torsion-freeness of the signed group to cancel the common
+multiplicity $m_\star$.
+\end{proofnote}
+
+\begin{corollary}[Recovering each step from an aggregate equality]\label{Tdg-recover}
+\uses{Tdg-match,Tdg-reflect,Tdg-order,Tdes-exact}
+With the tests of \ref{Tdg-match}, suppose there are equivariant
+cycles $A_i,B_i$ satisfying
+\[
+       0\le A_i\le P_i,\qquad
+       0\le B_i\le\mathcal S_i A_i,\qquad
+       \sum_i\mathrm{wk}_{s''}(B_i)
+                   =\sum_i\mathrm{wk}_{s''}(\mathcal S_i P_i).
+\]
+Then for every index $A_i=P_i$ and
+$B_i=\mathcal S_i A_i=\mathcal S_i P_i$ in the equivariant
+groups. It suffices to have equality of the total ranks in the
+last condition.
+\record{Tdg-recover}{BMSZ, pp.71--73, Lemma 10.4 and proof of Theorem 10.2. Adapted from unipotentrepn, integral\_equality, using the full determinant test family}{howeDiagrams.recover}
+\evidence{derived}
+\audit{These are equalities of stabilizer classes at the indicated strata. They do not identify lower-dimensional constituents of the representations.}
+\end{corollary}
+\begin{proofnote}{Tdg-recover}{complete}
+The differences $\mathcal S_i(P_i-A_i)$ and
+$\mathcal S_i A_i-B_i$ are effective. Their total rank, summed
+over both lists, is zero by hypothesis. Each difference is
+therefore zero by \ref{Tdg-order}. Since $0\le P_i-A_i\le P_i$,
+\ref{Tdg-reflect} gives $P_i-A_i=0$ for every $i$. The second
+equalities follow immediately.
+\end{proofnote}
+
+\section{A two-step computation in the order of section 11}\label{sec:Tdg-tail}
+
+\begin{proposition}[The twist and the two possible first pairs]\label{Tdg-tail}
+\uses{Tdg-lift,Tdg-inverse,Tdg-column,Tdg-twist,Tdg-truncate}
+For the recursion (11.2) change roles locally. Start with an
+orthogonal marked term $M$ of signature $(u,v)$ and pass through
+$[n]$ of type $\widetilde C$ or $C$ back to $(p,q)$ of the same
+orthogonal type $B$ or $D$. Suppose both steps are good and
+\[
+          t=(p_t,q_t)=(p-2n+v,q-2n+u)\ge0 .
+\]
+This is the numerical tail condition. Put $\gamma=(p_t-q_t)/2$.
+Allow the prescribed inner determinant twist by using
+$\widetilde M=\rho_{\alpha,\alpha}M$ as the first input. Before
+the final orthogonal twist the result is
+\[
+ \begin{cases}
+     A_t T^\gamma A_{[n_0]}\widetilde M
+                &\text{inner defect zero},\\
+     \displaystyle\sum_{e=(1,0),(0,1)}
+        A_{t-\tau e} T^\gamma A_0\Lambda_e\widetilde M
+                &\text{inner defect one}.
+ \end{cases}
+\]
+Here $2n_0$ is the first minus the second column of the intermediate
+shape. The sum uses the zero convention for failed parameters.
+A final twist $\rho_{0,\beta}$ changes the second entry of each
+new first pair by the factor $(-1)^\beta$ and acts at longer
+lengths by \ref{Tdg-twist}.
+\record{Tdg-tail}{BMSZ, pp.75,77--78, (11.2), (11.7), (11.9)--(11.14) and p.84, (11.25). Adapted from unipotentrepn, lemma\_11\_5, lem:gammaTau\_B and thm:two\_step\_standard, thm:two\_step\_split}{howeDiagrams.tail}
+\evidence{derived}
+\audit{This gives the calculation on each supplied marked term. Extracting $t$ and the character choices from a painted bipartition is a separate input. In (11.13)--(11.14) the inner pre-twist is trivial.}
+\end{proposition}
+\begin{proofnote}{Tdg-tail}{complete}
+In the notation of the tail identities, if
+$(p,q)=(u,v)+t+[c]$ and $2n=c+u+v$, the displayed condition on
+$t$ follows by subtraction. Let $a$ be the first column of the
+intermediate shape. Its descent to $(u,v)$ has defect
+$h=0$ or $1$, so $a=2n-u-v+h$. In the standard case the
+intermediate diagram $D$ is obtained by inserting $[n_0]$.
+By \ref{Tdg-column} we have $b(UD)=(u,v)+[a]$.
+In the split case $D$ is obtained by deleting $e$ and inserting
+zero. Then $b(UD)=(u,v)-e+[a]$. The outer step has defect zero,
+so its two parameters are $t$ and $t+e-[1]=t-\tau e$ respectively.
+
+Both twists act on the same intermediate diagram. Their exponent
+sum for $B$ is
+\[
+       (p-q+1)/2+(u-v+1)/2=\gamma+(u-v+1).
+\]
+Since $u+v$ is odd the last parenthesis is even. For $D$ the
+sum is $\gamma+u-v$ and $u-v$ is even. Thus $T^2=1$ leaves
+$T^\gamma$ in either case. Using the printed minus sign of
+(9.32) or (11.25) would instead produce the extra unit in the
+printed $B$ case of (11.10). The pre-cut signature is essential
+in the split calculation.
+\end{proofnote}
+
+\begin{example}[A two-step sign visible only on the marked diagram]\label{Tdg-tailExample}
+\uses{Tdg-tail,Tdg-metaplectic,Tdg-signed}
+Take the single positive singleton at $(1,0)$, the intermediate
+signature $(1,1)$ of type $\widetilde C$, and the final signature
+$(3,2)$ of type $B$. Use row shapes $(1),(2),(3,1,1)$ respectively
+and no exterior character twists. The final marked diagram is
+\[
+                      ((1,1),(0,0),(1,0)).
+\]
+\record{Tdg-tailExample}{Direct calculation of (11.11) with the exponent of Tdg-tail. Compare unipotentrepn, BMSZ\_combinatorial\_corrections, section 1}{howeDiagrams.tailExample}
+\evidence{derived}
+\audit{The parameters test the two-step operation of section 11. This example does not assert uniqueness of a painting with these parameters.}
+\end{example}
+\begin{proofnote}{Tdg-tailExample}{complete}
+The intermediate columns are $(1,1)$ and the final columns
+$(3,1,1)$. Both defects vanish. The first lift has length-two
+mark $(-1,0)$ by \ref{Tdg-metaplectic}. The outer exponent is
+$(3-2+1)/2=1$, reversing that mark. The final insertion is
+$t=(1,1)$. Thus $\gamma=0$ also gives the stated result directly.
+An extra application of $T$ before the last insertion would give
+$(-1,0)$ in length three without changing the signed diagram.
+\end{proofnote}

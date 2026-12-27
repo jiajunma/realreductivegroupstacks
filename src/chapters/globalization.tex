@@ -4,196 +4,196 @@ Here the analytic existence argument is an alternative to geometric exhaustion. 
 
 \section{Intertwining integrals and leading terms}\label{sec:L-analytic}
 
-\begin{theorem}[标准交织族]\label{L-intertwine}
+\begin{theorem}[Standard intertwining families]\label{L-intertwine}
 \uses{L-induce,S-bruhat}
-在 Wallach II 10.1.1--6 的内型实约化群上，取不可约酉的 Levi 输入 $\sigma$ 及其无穷小特征，把裂中心字符吸收到 $\nu$。对同裂分量的抛物 $P_1,P_2$，标准交织积分从 $I_{P_1}(\sigma,\nu)$ 到 $I_{P_2}(\sigma,\nu)$；在由根的实部大于相应收敛界给出的开域上全纯。在紧有限向量上向全部复参数空间亚纯延拓。以 Weyl 元统一裂分量时同时共轭 Levi 数据。极点处不能直接代值。
+For the real reductive groups of inner type in Wallach II, 10.1.1--6, take an irreducible unitary Levi representation $\sigma$ with its infinitesimal character and absorb the split central character into $\nu$. For parabolic subgroups $P_1,P_2$ with the same split component, the standard intertwining integral maps $I_{P_1}(\sigma,\nu)$ to $I_{P_2}(\sigma,\nu)$. It is holomorphic on the open region where the real parts of the root pairings exceed the corresponding convergence bounds. On compact-finite vectors it extends meromorphically to the entire complex parameter space. When using a Weyl group element to align the split components, conjugate the Levi data at the same time. Direct evaluation at a pole is not defined.
 \record{L-intertwine}{Wallach II, 10.1.1--6, 10.1.9--14, section 10.2; Knapp--Stein}{induction.intertwine}
 \evidence{source}
-\audit{秩一正规化因子依群和核特征；函数方程另证。}
+\audit{Rank-one normalizing factors depend on the group and kernel character. Functional equations require a separate proof.}
 \end{theorem}
 \begin{proofnote}{L-intertwine}{reference}
 \uses{L-stageInduction}
-对相反抛物，Wallach II 10.1.2--3 的紧图像积分估计在足够深的正室及其内的紧参数集上一致可积，给全纯性，群协变由换元得到。10.1.4--5 在内型和指定无穷小特征下构造非零标量多项式 $b(\nu)$、包络代数值多项式 $D(\nu)$，使 $b(\nu)J(\nu)$ 等于在 $\nu+4\rho_P$ 处的交织作用于经代表微分算子变换的输入。沿正方向平移有限步可将任意紧参数邻域送入全纯域，因为对每条正简单根 $\alpha$ 均有 $(\rho_P,\alpha)>0$。迭代后以有限积 $\prod_{j=0}^{r-1}b(\nu+4j\rho_P)$ 清掉分母；不同步数给出的表达在重叠域由原等式相合，得到 10.1.6 的亚纯族。对一般同裂分量抛物，10.1.9--13 取最短相邻链，每一步在相应秩一 Levi 中为相反抛物，因子在公共收敛域用积分分解比较，再用亚纯延拓唯一性，即 10.1.14。深正室估计和差分方程的构造为文献输入；在本书不从纯李代数形式推出任意非线性覆盖的同一归一化。
+For opposite parabolics the compact picture integral estimates of Wallach II, 10.1.2--3, give uniform integrability on compact parameter sets sufficiently deep in the positive chamber and hence holomorphy. Change of variables gives group covariance. Under the inner type and specified infinitesimal character hypotheses, 10.1.4--5 construct a nonzero scalar polynomial $b(\nu)$ and an enveloping algebra valued polynomial $D(\nu)$ such that $b(\nu)J(\nu)$ is the intertwiner at $\nu+4\rho_P$ applied to the input transformed by the corresponding differential operator in the representation. Finitely many positive shifts carry any compact parameter neighborhood into the region of holomorphy, since each positive simple root $\alpha$ satisfies $(\rho_P,\alpha)>0$. After iteration the finite product $\prod_{j=0}^{r-1}b(\nu+4j\rho_P)$ clears denominators. The original identity makes the expressions for different numbers of steps agree on overlaps, giving the meromorphic family of 10.1.6. For general parabolics with the same split component, 10.1.9--13 take a shortest chain of adjacent parabolics. At each step the parabolics are opposite in a suitable rank-one Levi subgroup. Compare the factors by decomposing the integral on the common convergence region, then use uniqueness of meromorphic continuation as in 10.1.14. We invoke the deep chamber estimates and construction of the difference equation from the literature. The Lie algebra formulas alone do not justify the same normalization for arbitrary nonlinear covers.
 \end{proofnote}
 
-\begin{theorem}[反向交织的循环生成元]\label{L-cyclicImage}
+\begin{theorem}[Cyclic generators detected by the opposite intertwiner]\label{L-cyclicImage}
 \uses{L-oppositeJacquetValue,L-rayDetection,H-invariantClosure,L-tempered}
-在本章连通线性半单有限中心范围，若 $\sigma$ 不可约酉且其 $K_M$ 有限模满足 Wallach I 5.1.1 的 tempered 指数判据，$\operatorname{Re}\nu$ 严格 $P$ 正，则同一 Levi 坐标下的反向交织积分 $j:I_P(\sigma,\nu)\to I_{\bar P}(\sigma,\nu)$ 非零。每个像非零的紧有限向量都生成整个标准模，故所有真子模都包含在 $\ker j$ 中。
+In the setting of connected linear semisimple groups with finite center, suppose $\sigma$ is irreducible unitary, its $K_M$-finite module satisfies the tempered exponent criterion of Wallach I, 5.1.1, and $\operatorname{Re}\nu$ is strictly $P$-positive. In the same Levi coordinates the opposite intertwining integral $j:I_P(\sigma,\nu)\to I_{\bar P}(\sigma,\nu)$ is nonzero. Every compact-finite vector with nonzero image generates the whole standard module, so every proper submodule lies in $\ker j$.
 \record{L-cyclicImage}{Wallach I, 5.3.1, 5.3.4 and 5.4.1--2}{induction.cyclicImage}
 \evidence{source}
-\audit{以内室射线的系数极限检测像，与真子模闭包的正交补比较。若缓增输入以弱包含定义，用 \ref{P-temperedSupport} 辨认解析缓增类；指数判据版本直接用 5.1.2 得弱估计。用 Weyl 元将相反抛物重新标准化时须同时作用于两项诱导数据。}
+\audit{Detect the image using coefficient limits along interior rays and compare with the orthogonal complement of the closure of a proper submodule. If temperedness is defined by weak containment, use \ref{P-temperedSupport} to identify the analytic tempered class. The exponent criterion gives the weak estimate directly by 5.1.2. When a Weyl group element brings the opposite parabolic back to standard position, apply it to both parts of the inducing data.}
 \end{theorem}
 \begin{proofnote}{L-cyclicImage}{complete}
 \uses{L-rayDetection,L-oppositeJacquetValue,L-compactTypes,H-invariantClosure}
-取紧有限 $f$ 使 $jf\ne0$，令 $Z=U(\mathfrak g)\operatorname{span}(Kf)$。若 $Z$ 是真子模，其在诱导 Hilbert 图像中的闭包是真闭子空间，由 \ref{H-invariantClosure} 得 $G$ 不变。其正交补在紧群作用下稳定，含有紧有限的非零 $g$。对 $f$ 和 $g$ 分别作适当的右紧平移，可令 $\beta(f)=jf(1)$ 和 $g(1)$ 均非零。取 $D\in U(\mathfrak m)$、$u\in K_M$。向量 $f'=d\pi(D)\pi(u)f$ 仍为 $Z$ 内的紧有限向量。因此沿每条严格内射线有 $\langle\pi(a_t)f',g\rangle=0$。由 \ref{L-rayDetection} 得 $\langle d\sigma(D)\sigma(u)\beta(f),g(1)\rangle=0$。这些第一变量张成整个不可约 Levi 紧有限模：否则其代数生成子模的闭包为真闭子表示，与 Levi 输入不可约矛盾（同样用 \ref{H-invariantClosure}，$K_M$ 遇到 Levi 的每个分支）。这与 $g(1)\ne0$ 矛盾。取微分和紧平移保留第一变量的紧有限性，故只需前项的紧有限射线公式。最后，一个真子模若含有核外向量，便含其生成的全模，故必含于核。
+Take a compact-finite $f$ with $jf\ne0$ and put $Z=U(\mathfrak g)\operatorname{span}(Kf)$. If $Z$ were proper, its closure in the induced Hilbert picture would be a proper closed subspace, invariant under $G$ by \ref{H-invariantClosure}. Its orthogonal complement is stable under the compact group and contains a nonzero compact-finite vector $g$. By suitable right translations of $f$ and $g$ by compact elements separately, arrange that both $\beta(f)=jf(1)$ and $g(1)$ are nonzero. Take $D\in U(\mathfrak m)$ and $u\in K_M$. The vector $f'=d\pi(D)\pi(u)f$ is still compact-finite and belongs to $Z$. Therefore $\langle\pi(a_t)f',g\rangle=0$ along every strictly interior ray. By \ref{L-rayDetection} we have $\langle d\sigma(D)\sigma(u)\beta(f),g(1)\rangle=0$. The vectors in the first argument span the entire irreducible compact-finite Levi module. Otherwise the closure of the algebraic submodule they generate would be a proper closed subrepresentation, contradicting irreducibility of the Levi input. Here we again use \ref{H-invariantClosure}, since $K_M$ meets every component of the Levi subgroup. This contradicts $g(1)\ne0$. Differentiation and compact translations preserve compact finiteness in the first argument, so the compact-finite ray formula of the cited entry suffices. Finally, any proper submodule containing a vector outside the kernel would contain the whole module generated by that vector. Thus every proper submodule lies in the kernel.
 \end{proofnote}
 
 \section{The analytic quotient and disjointness}\label{sec:L-quotient}
 
 For a finite central cover one may induce from the full inverse image of the Levi and the canonical lift of the radical by \ref{S-lift}. The kernel character belongs to the inducing representation. Meromorphic continuation and classification on the covering group require their own hypotheses.
 
-\begin{theorem}[唯一不可约商]\label{L-quotient}
+\begin{theorem}[The unique irreducible quotient]\label{L-quotient}
 \uses{L-cyclicImage}
-对标准 $P$、不可约 tempered $\sigma$（$M$ 上）及复参数 $\nu$ 的实部在 $A_P$ 的开正室，标准模有唯一最大真子模，商 $J(P,\sigma,\nu)$ 不可约。反向交织的核包含每一真子模，故等于唯一最大真子模；其像给出该商。
+For a standard parabolic $P$, an irreducible tempered representation $\sigma$ of $M$ and a complex parameter $\nu$ with real part in the open positive chamber of $A_P$, the standard module has a unique largest proper submodule. The quotient $J(P,\sigma,\nu)$ is irreducible. The kernel of the opposite intertwiner contains every proper submodule and therefore equals the unique largest proper submodule. Its image realizes the quotient.
 \record{L-quotient}{Langlands; Wallach I, 5.4.1(1)--(2)}{induction.quotient}
 \evidence{source}
-\audit{墙上先扩大 Levi；不可用整体化等价来循环证明。}
+\audit{On a wall first enlarge the Levi subgroup. Avoid circular use of the globalization equivalence in the proof.}
 \end{theorem}
 \begin{proofnote}{L-quotient}{complete}
 \uses{L-cyclicImage}
-记标准模为 $I$。$j\ne0$ 保证 $D=\ker j$ 为真子模。若 $U\subset I$ 为真子模且存在 $v\in U$ 满足 $jv\ne0$，L-cyclicImage 给 $U\supset U(\mathfrak g)K v=I$，矛盾。因此所有真子模都在 $D$ 中。若 $I/D$ 有非零真子模，其逆像是真子模但不包含于 $D$，矛盾。得到唯一最大真子模、不可约商及 $I/D\simeq\operatorname{im}j$；此步是核像论证，积分收敛及非零性已在被引前项中使用。
+Write $I$ for the standard module. Since $j\ne0$, the submodule $D=\ker j$ is proper. If a proper submodule $U\subset I$ contained $v\in U$ with $jv\ne0$, L-cyclicImage would imply $U\supset U(\mathfrak g)K v=I$, a contradiction. Thus every proper submodule lies in $D$. A nonzero proper submodule of $I/D$ would have a proper inverse image not contained in $D$, again a contradiction. We obtain the unique largest proper submodule, the irreducible quotient and $I/D\simeq\operatorname{im}j$. This step uses only the kernel and image. Convergence and nonvanishing of the integral enter in the cited prerequisites.
 \end{proofnote}
 
-\begin{theorem}[相反标准模的唯一简单子模]\label{L-oppositeSocle}
+\begin{theorem}[The unique simple submodule of the opposite standard module]\label{L-oppositeSocle}
 \uses{L-quotient,L-cyclicImage,L-compactTypes}
-在上述严格正实部与 tempered 数据的范围，从 $P$ 到 $\bar P$ 的反向交织像是 $I_{\bar P}(\sigma,\nu)$ 的唯一不可约子模。对容许模取逐紧型对偶，可将相反诱导的不可约子模化为其逆否模的不可约商；紧图像上的积分配对将逆否识别为从 $\bar P$ 诱导的对偶数据，参数变为 $-\nu$，其实部严格 $\bar P$ 正。对该标准模用唯一最大子模，再对偶回来。
+With the above strictly positive real part and tempered data, the image of the opposite intertwiner from $P$ to $\bar P$ is the unique irreducible submodule of $I_{\bar P}(\sigma,\nu)$. Dualizing admissible modules one compact type at a time turns an irreducible submodule of opposite induction into an irreducible quotient of its contragredient. The integral pairing in the compact picture identifies that contragredient with induction of the dual data from $\bar P$ with parameter $-\nu$, whose real part is strictly $\bar P$-positive. Apply uniqueness of the largest proper submodule to this standard module and dualize back.
 \record{L-oppositeSocle}{Wallach I, 5.2.4 and 5.4.1(2)}{induction.oppositeSocle}
 \evidence{source}
-\audit{使用双线性配对与紧有限逆否；Hermitian 对偶还需复共轭。此项把极端指数给出的相反嵌入转成正向标准商，毋须预设参数穷尽。}
+\audit{Use the bilinear pairing and the compact-finite contragredient. The Hermitian dual additionally involves complex conjugation. This step turns the opposite embedding obtained from an extremal exponent into a standard quotient in the positive direction without assuming exhaustion of the parameters.}
 \end{theorem}
 \begin{proofnote}{L-oppositeSocle}{complete}
 \uses{H-contragredient,L-quotient,L-unitary}
-记 $Y=I_{\bar P}(\sigma,\nu)_K$。在紧图像中，对 $Y$ 与 $I_{\bar P}(\sigma^\vee,-\nu)_K$ 的函数逐点用 Levi 逆否的双线性评价，再在 $K$ 积分。两边的参数指数互抵，而两个半模字符的积恰为商积分换元的 Jacobian，故配对不变。逐紧型看，紧群的矩阵系数正交性与 Levi 容许模各等型分量上的非退化评价使每个对偶型之间的配对完备，因而后一模是 $Y^\vee$。$-\operatorname{Re}\nu$ 严格 $\bar P$ 正，$\sigma^\vee$ 仍不可约 tempered（酉逆否的矩阵系数与原系数取共轭）。由 L-quotient，$Y^\vee$ 有唯一最大真子模 $D$。任一不可约子模 $U\subset Y$ 对偶为不可约商，故其正交零化子恰为 $D$。有限维紧型分量上取双零化子还原原子空间，因此 $U=D^\perp$，证明唯一性。反向交织已有非零不可约像，故它即是此子模。这里参数不取复共轭。
+Write $Y=I_{\bar P}(\sigma,\nu)_K$. In the compact picture evaluate the Levi contragredient pairing pointwise on functions of $Y$ and $I_{\bar P}(\sigma^\vee,-\nu)_K$, then integrate over $K$. The parameter exponents cancel. The two half-modulus characters multiply to the Jacobian for the change of variables in the quotient integral, giving an invariant pairing. On each pair of dual compact types, orthogonality of compact group matrix coefficients and nondegenerate evaluation on the isotypic components of the admissible Levi module give a perfect pairing. Thus the latter module is $Y^\vee$. The parameter $-\operatorname{Re}\nu$ is strictly $\bar P$-positive, and $\sigma^\vee$ is still irreducible tempered since the matrix coefficients of the unitary contragredient are conjugates of the original ones. By L-quotient, $Y^\vee$ has a unique largest proper submodule $D$. Any irreducible submodule $U\subset Y$ dualizes to an irreducible quotient, so its annihilator is precisely $D$. On each finite-dimensional isotypic component the double annihilator recovers the original subspace. Thus $U=D^\perp$, proving uniqueness. The opposite intertwiner already has a nonzero irreducible image, so it is this submodule. We do not complex conjugate the parameter here.
 \end{proofnote}
 
-\begin{proposition}[反向交织转置的核与正规参数]\label{L-dualStandardArrow}
+\begin{proposition}[The kernel of the transposed opposite intertwiner and standard parameters]\label{L-dualStandardArrow}
 \uses{H-contragredient,L-oppositeSocle,L-quotient,L-parabolicHaar}
-沿用有限长度、紧型容许、不可约 tempered Levi 数据及 $\operatorname{Re}\nu$ 严格 $P$ 正的分类范围。令 $j_P:I_P(\sigma,\nu)\to I_{\bar P}(\sigma,\nu)$ 为紧有限模间的标准交织。记线性紧有限逆否为 $D$，实群的 Hermitian 紧有限对偶为 $D_h=\overline D$；后者的函数元共轭线性。则
+Retain the classification hypotheses of finite length, finite compact type multiplicities, irreducible tempered Levi data and $\operatorname{Re}\nu$ strictly $P$-positive. Let $j_P:I_P(\sigma,\nu)\to I_{\bar P}(\sigma,\nu)$ be the standard intertwiner on compact-finite modules. Write $D$ for the linear compact-finite contragredient and $D_h=\overline D$ for the Hermitian compact-finite dual for the real group. The latter consists of conjugate-linear functionals. Then
 \[
  D J(P,\sigma,\nu)\simeq J(\bar P,D\sigma,-\nu),\qquad
  D_hJ(P,\sigma,\nu)\simeq J(\bar P,D_h\sigma,-\bar\nu).
 \]
-右边以相反室为标准。要换回预先选定的正系，必须将抛物、Levi 模和参数一起共轭。特别地，在紧图像积分配对给出的辨认下，$Dj_P$ 与由 $(\bar P,D\sigma,-\nu)$ 出发的实际标准交织只差非零标量；其核精确为 $\operatorname{im}j_P$ 的零化子。
+The opposite chamber is standard on the right. To return to a previously chosen positive system one must conjugate the parabolic, Levi module and parameter together. In particular, under the identifications by compact picture integral pairings, $Dj_P$ agrees up to a nonzero scalar with the actual standard intertwiner starting from $(\bar P,D\sigma,-\nu)$. Its kernel is exactly the annihilator of $\operatorname{im}j_P$.
 \record{L-dualStandardArrow}{Wallach I, 5.2.4, pp.141--142, and 5.4.1(1)--(2), p.149; transpose comparison and Hermitian version derived here}{induction.dualStandardArrow}
 \evidence{derived}
-\audit{标量取决于交织积分与配对的正规化。离散中心核施行 $\eta$ 时，其线性逆否施行 $\eta^{-1}$，Hermitian 对偶施行 $\bar\eta^{-1}$，故酉核型在后一种对偶中保持。无限核上这两个标量公式仍成立；若无相应的紧型逐次有限性、正合对偶及唯一商定理，不能据此识别核与 Langlands 参数。}
+\audit{The scalar depends on the normalizations of the intertwining integral and pairing. If a discrete central kernel acts by $\eta$, the linear contragredient has kernel character $\eta^{-1}$ and the Hermitian dual has kernel character $\bar\eta^{-1}$. Thus the latter preserves a unitary kernel type. Both scalar formulas still hold for infinite kernels. Identifying the intertwining kernel and Langlands parameter additionally requires finiteness for each compact type, exact duality and the unique quotient theorem.}
 \end{proposition}
 \begin{proofnote}{L-dualStandardArrow}{complete}
-同一抛物的两组截面分别取 $(\sigma,\nu)$ 与 $(D\sigma,-\nu)$；对 Levi 做双线性评价后在 $K$ 上积分。左协变因子的指数抵消，留下 $\delta_P$，恰是紧商的右移 Jacobian。逐型积分给出同一抛物的线性逆否同构，如 \ref{L-oppositeSocle} 的证明。复共轭此配对时，来自实 Lie 群的作用仍按同一群元素，纯指数的复共轭使参数变为 $-\bar\nu$。因原交织像简单且逐型对偶正合，其转置的核为像的零化子，像为该简单模的逆否。转置的源 $I_{\bar P}(D\sigma,-\nu)$ 在严格正室有唯一最大子模；故转置与由此源发出的标准交织具有同一核。二者均在 $I_P(D\sigma,-\nu)$ 中取简单像，该模的简单子模亦唯一，故像相同。从同一个简单商到这一简单子模的两同构由 Schur 引理相差标量，得到结论。再取复共轭给出第二式。壁上可能出现数个不可约投影，以上唯一性论证即失去前提。
+Take the two spaces of sections for the same parabolic with data $(\sigma,\nu)$ and $(D\sigma,-\nu)$, respectively. Apply the bilinear Levi evaluation and integrate over $K$. The exponents in the left covariance factors cancel, leaving $\delta_P$, precisely the right translation Jacobian on the compact quotient. Integration type by type gives the linear contragredient isomorphism for the same parabolic as in the proof of \ref{L-oppositeSocle}. Upon conjugating this pairing, the real Lie group still acts through the same group elements. Conjugation of the exponential changes the parameter to $-\bar\nu$. The original intertwiner has simple image and duality is exact type by type. Thus the transpose has kernel the annihilator of the image and image the contragredient of that simple module. The domain $I_{\bar P}(D\sigma,-\nu)$ of the transpose has a unique largest proper submodule in the strictly positive chamber. Hence the transpose and the standard intertwiner from this domain have the same kernel. Both have simple image in $I_P(D\sigma,-\nu)$, whose simple submodule is also unique. Their images therefore coincide. The two isomorphisms from the same simple quotient to this simple submodule differ by a scalar by Schur's lemma. This proves the assertion. Taking complex conjugates gives the second formula. On a wall several irreducible projections may occur, removing the uniqueness hypothesis of the argument.
 \end{proofnote}
 
-\begin{theorem}[极端指数与相反抛物嵌入]\label{L-extremal}
+\begin{theorem}[Extremal exponents and embedding into opposite parabolic induction]\label{L-extremal}
 \uses{L-stageCoinvariants,L-exponentSpectrum,L-temperedRealize,L-subrepresentation}
-对连通线性半单有限中心群的不可约容许 $V$，可选标准 $P$、不可约 tempered $\sigma$ 及实部严格 $P$ 正的复参数 $\nu$，使 $V$ 嵌入 $I_{\bar P}(\sigma,\nu)$。在单位元取值得从 $Q_{\bar P}(V)$ 到 $\sigma\otimes e^{\nu-\rho_P}$ 的非零 Levi 映射。按极端指数的标准面分步取余不变量，再检验剩余指数在 Levi 的 tempered 锥内。
+For an irreducible admissible module $V$ of a connected linear semisimple group with finite center, one can choose a standard $P$, irreducible tempered $\sigma$ and a complex parameter $\nu$ with strictly $P$-positive real part such that $V$ embeds into $I_{\bar P}(\sigma,\nu)$. Evaluation at the identity gives a nonzero Levi map from $Q_{\bar P}(V)$ to $\sigma\otimes e^{\nu-\rho_P}$. Take coinvariants in stages according to the standard face of the extremal exponent and then check that the remaining exponents lie in the tempered cone of the Levi subgroup.
 \record{L-extremal}{Wallach I, 5.4.4; Langlands-lib, ExtremalParabolicCoinvariantStatement and langlandsExhaustionFromCoinvariants}{induction.extremal}
 \evidence{source}
-\audit{源码要求 inner type，映射取 opposite 的余不变量；FromCoinvariants 输入基本诱导、反向算子、系数极限及极端余不变量。}
+\audit{The source code requires inner type and the map uses opposite coinvariants. The inputs to FromCoinvariants include basic induction, the opposite operator, coefficient limits and extremal coinvariants.}
 \end{theorem}
 \begin{proofnote}{L-extremal}{reference}
 \uses{L-stageCoinvariants,L-subrepresentation}
-Wallach I 5.4.4 先在极小相反抛物的余不变量中选极端实指数，再取使它处在相应正室面内部的标准 Levi。分步取商保证在该 Levi 上继续取极小余不变量所得的指数正是先前候选，因而其余实指数可按 tempered 判据控制。存在目标模并构造相反嵌入的全部估计引用该节；仅知有限指数集及有限主系列嵌入，尚不能推出所选 Levi 因子 tempered。对已经给出的非零嵌入取单位评价不会恒零，否则 $K$ 平移使像在所有 $k\in K$ 上消失，紧图像中像必零。相反诱导协变的系数为 $\delta_{\bar P}^{1/2}=\delta_P^{-1/2}$，故评价经过所列未归一化的余不变量商。
+Wallach I, 5.4.4, first chooses an extremal real exponent in the coinvariants for the opposite minimal parabolic, then the standard Levi making it interior to the corresponding face of the positive chamber. Taking quotients in stages ensures that the exponent obtained by passing further to minimal coinvariants in that Levi is the previous candidate. The tempered criterion thus controls the remaining real exponents. We invoke the estimates of that section for existence of the target module and construction of the opposite embedding. Finiteness of the exponent set and an embedding into a finite sum of principal series alone would not imply temperedness of the chosen Levi factor. Evaluation at the identity of the given nonzero embedding cannot vanish identically. Otherwise $K$-translations would make the image vanish at all $k\in K$, forcing it to vanish in the compact picture. The covariance factor for opposite induction is $\delta_{\bar P}^{1/2}=\delta_P^{-1/2}$, so evaluation factors through the stated unnormalized coinvariant quotient.
 \end{proofnote}
 
-\begin{theorem}[由首项分离标准数据]\label{L-disjoint}
+\begin{theorem}[Separating standard data by leading terms]\label{L-disjoint}
 \uses{L-cyclicImage,L-growth}
-固定同一正室与标准裂环面。若两组标准数据的反向交织像同构，则两抛物相同，复指数相等，且 $M$ 表示等价。沿闭室比较增长上界与非零首项以恢复实指数及其所在面，再比较该面上的系数以识别 Levi 表示与虚部。
+Fix a common positive chamber and standard split torus. If the images of the opposite intertwiners for two sets of standard data are isomorphic, then the parabolics agree, the complex exponents coincide and the $M$-representations are equivalent. Compare growth bounds and nonzero leading terms along the closed chamber to recover the real exponent and its face. Then compare coefficients along that face to identify the Levi representation and imaginary part.
 \record{L-disjoint}{Wallach I, 5.4.1(3) and proof 5.4.3; Langlands-lib, langlandsDisjointnessFromInputs}{induction.disjoint}
 \evidence{source}
-\audit{改用未标准化抛物时取紧共轭。仅比较实部无法分辨不同的酉字符。}
+\audit{For parabolics outside standard position use conjugation by compact elements. Comparing real parts alone cannot separate distinct unitary characters.}
 \end{theorem}
 \begin{proofnote}{L-disjoint}{reference}
 \uses{L-growth,L-cyclicImage}
-采用 Wallach I 5.4.3 的系数比较。在两个同构的不可约商中识别同一向量，分别取到两标准模的提升。利用 5.3.4 对严格室方向的非零首项以及闭室增长界，先恢复指数实部和使其严格为正的标准裂分量。对射线参数变化比较复指数；即使实部已相同，非平凡的虚频率在连续射线上也不会给同一非零常数极限。最后对变化的 Levi 微分算子和紧变量比较首项矩阵系数，恢复 $\sigma$ 的同构类。选择这种系数法可将参数分离用于分类的最后一步，而无需假定分类双射。提取非消失首项、选择能同时比较的提升均使用原文 5.4.3，故仅列作该证明的文献路线。
+Use the coefficient comparison of Wallach I, 5.4.3. Identify a vector in the two isomorphic irreducible quotients and lift it to each standard module. The nonzero leading term along strict chamber directions in 5.3.4 and the closed chamber growth bounds first recover the real part of the exponent and the standard split component on which it is strictly positive. Compare the complex exponents as the ray parameter varies. Even when the real parts agree, a nontrivial imaginary frequency along a continuous ray cannot give the same nonzero constant limit. Finally compare the leading matrix coefficients as the Levi differential operators and compact variables vary to recover the isomorphism class of $\sigma$. This coefficient method allows parameter separation in the last step of the classification without assuming the classification bijection. Extraction of nonvanishing leading terms and choice of lifts permitting simultaneous comparison both use 5.4.3. We give only the route through the cited proof here.
 \end{proofnote}
 
-\begin{theorem}[穷尽与参数唯一]\label{L-classify}
+\begin{theorem}[Exhaustion and uniqueness of parameters]\label{L-classify}
 \uses{L-oppositeSocle,L-extremal,L-disjoint}
-每个不可约容许 HC 模恰为一个标准商。固定正室与标准抛物代表后，两个商同构当且仅当标准抛物和复指数相同且 Levi 的 tempered 数据同构。
+Every irreducible admissible Harish--Chandra module is a standard quotient for exactly one set of standard data up to equivalence. Once a positive chamber and standard parabolic representatives are fixed, two quotients are isomorphic exactly when the standard parabolics and complex exponents coincide and the tempered Levi data are isomorphic.
 \record{L-classify}{Wallach I, 5.4.1(3), 5.4.4}{induction.classify}
 \evidence{source}
-\audit{穷尽依赖 \ref{L-extremal} 的渐近指数与相反嵌入。这里取连通情形，有限分支的分类另见 \ref{L-componentClassification}。}
+\audit{Exhaustion depends on the asymptotic exponents and opposite embedding of \ref{L-extremal}. This is the connected case. For the classification with finitely many components see \ref{L-componentClassification}.}
 \end{theorem}
 \begin{proofnote}{L-classify}{complete}
 \uses{L-extremal,L-oppositeSocle,L-disjoint}
-对给定不可约容许模 $V$，L-extremal 在固定正室中选出一标准抛物、tempered 数据与严格正实部的指数，并给出 $V$ 到相反诱导的非零映射。因 $V$ 简单，此映射单射。L-oppositeSocle 把其中的唯一简单子模识别为标准交织的像，L-quotient 又把该像识别为所求正向标准商。任取两个给出同一 $V$ 的标准商，其交织像同构；L-disjoint 在标准代表内恢复同一抛物、完整复指数与等价 Levi 数据。反向由诱导函子性和唯一最大子模直接得到。选择相反嵌入后再用唯一子模，可使穷尽与参数分离各自沿独立的前项检查。
+For a given irreducible admissible module $V$, L-extremal chooses in the fixed positive chamber a standard parabolic, tempered data and an exponent of strictly positive real part. It gives a nonzero map from $V$ to opposite induction. This map is injective by simplicity of $V$. L-oppositeSocle identifies the unique simple submodule there with the image of the standard intertwiner, and L-quotient identifies this image with the desired positive standard quotient. If two standard quotients realize the same $V$, their intertwining images are isomorphic. L-disjoint recovers the same parabolic and full complex exponent and equivalent Levi data in standard position. The converse follows directly by functoriality of induction and uniqueness of the largest proper submodule. Choosing the opposite embedding and then using the unique submodule allows exhaustion and separation of parameters to be checked through independent prerequisites.
 \end{proofnote}
 
-\begin{theorem}[标准模其他组成因子的参数下降]\label{L-parameterOrder}
+\begin{theorem}[Descent of the parameter for the other constituents of a standard module]\label{L-parameterOrder}
 \uses{L-classify,L-growth}
-按正交补将各 Levi 裂中心的实指数延拓至极小裂代数。若不可约 $W$ 为 $I_P(\sigma,\nu)$ 的组成因子，则 $\operatorname{Re}\nu-\lambda(W)$ 为简单限制根的非负实组合，$\lambda(W)$ 为其 Langlands 实指数。等号成立当且仅当 $W$ 与标准商同构。
+Extend the real exponent of each split Levi center to the minimal split algebra by zero on the orthogonal complement. If an irreducible $W$ is a composition factor of $I_P(\sigma,\nu)$, then $\operatorname{Re}\nu-\lambda(W)$ is a nonnegative real linear combination of simple restricted roots, where $\lambda(W)$ is its real Langlands exponent. Equality holds exactly when $W$ is isomorphic to the standard quotient.
 \record{L-parameterOrder}{Wallach I, Cor. 5.5.3}{induction.parameterOrder}
 \evidence{source}
-\audit{本条只比较同构类型。实际实点群在 ALTV 的标准参数下，组成重数一见 \ref{AT-diagonalOne}，整基见 \ref{AT-standardBasis}。其他标准化需先比较两套标准模。}
+\audit{This assertion compares isomorphism types only. For groups of real points with ALTV standard parameters, see \ref{AT-diagonalOne} for composition multiplicity one and \ref{AT-standardBasis} for the integral basis. For other normalizations first compare the two sets of standard modules.}
 \end{theorem}
 \begin{proofnote}{L-parameterOrder}{reference}
 \uses{L-classify,L-growth}
-按 Wallach I 5.5.2--3，对标准模的紧有限系数先由 5.2.8 得到以 $\operatorname{Re}\nu$ 为边界的闭室估计。将估计传到简单子商，再用其自身的极端首指数检测真实增长，得到按标准根锥比较的弱不等式。处在等号边界时，还需从原文 5.5.3 的非零映射比较识别该子商为同一标准商；仅有实指数相等无法辨别虚部或 Levi 表示。这里所得是同构类的等号条件，组成重数是否等于一还须单独的重数论证。
+Following Wallach I, 5.5.2--3, first apply 5.2.8 to the compact-finite coefficients of the standard module to get a closed chamber bound with boundary $\operatorname{Re}\nu$. Pass the estimate to a simple subquotient and use its own extremal leading exponent to detect actual growth. This gives the weak inequality in the standard root cone. In the equality case the nonzero map comparison of 5.5.3 is still needed to identify this subquotient with the same standard quotient. Equality of real exponents alone does not distinguish the imaginary part or Levi representation. This gives the equality criterion for isomorphism classes. Composition multiplicity one still requires a separate multiplicity argument.
 \end{proofnote}
 
 \section{Minimal globalizations and uniqueness}\label{sec:H-minimal}
 
 Use the linear version of globalization in this section. The inverse image of a compact subgroup in a finite cover is compact by \ref{G-finite}, but this observation alone does not prove globalization in a specified kernel sector.
 
-\begin{theorem}[Schwartz 代数给出的极小整体化]\label{H-minimal}
+\begin{theorem}[The minimal globalization from the Schwartz algebra]\label{H-minimal}
 \uses{H-embedding,H-contragredient,H-schwartzAction}
-取 HC 模 $V$ 的生成元 $v_1,\ldots,v_r$。在 Banach 整体化中，以 $q(f_1,\ldots,f_r)=\sum_i\pi(f_i)v_i$ 定义从 $\mathcal S(G)^r$ 出发的连续映射。$K$ 有限矩阵系数与整体化选择无关，故由与 $V^\vee$ 的配对得到的闭核亦与之无关。带商拓扑的 $\mathcal S(G)^r/\ker q$ 是光滑缓增整体化，从它到每个光滑缓增整体化有唯一连续交织延拓 $\mathrm{id}_V$。
+Take generators $v_1,\ldots,v_r$ of the Harish--Chandra module $V$. In a Banach globalization define the continuous map from $\mathcal S(G)^r$ by $q(f_1,\ldots,f_r)=\sum_i\pi(f_i)v_i$. The $K$-finite matrix coefficients are independent of the choice of globalization, hence so is the closed kernel obtained by pairing with $V^\vee$. With the quotient topology, $\mathcal S(G)^r/\ker q$ is a smooth globalization of moderate growth. From it to any smooth globalization of moderate growth there is a unique continuous intertwiner extending $\mathrm{id}_V$.
 \record{H-minimal}{Bernstein--Krotz 0812.1684v3, sections 2 and 6.1, Lem. 6.1}{modules.minimalSmoothGlobalization}
 \evidence{source}
-\audit{这里 Schwartz 代数以群尺度的所有幂控制函数和微分的衰减。构造给 Fréchet 商拓扑；仅有该泛性质还未证明所有整体化相同。}
+\audit{Here the Schwartz algebra requires decay of functions and their derivatives against every power of the group scale. The construction gives a Fréchet quotient topology. This universal property alone does not yet establish equality of all globalizations.}
 \end{theorem}
 \begin{proofnote}{H-minimal}{reference}
 \uses{H-contragredient,H-embedding,H-schwartzAction,H-matrixAnalytic}
-以 H-embedding 选一个 Banach 整体化并取有限组生成元。在这里 BK 引理 6.1 给出紧有限矩阵系数的实解析性和不同 Banach 整体化所得系数的相等。对 $q(f)$ 与全部紧有限逆否向量配对，得到这些共同系数的积分；它们分离 $q(f)$，因为各紧型投影后在有限维向量空间可用对偶分离。于是核由 $V$、生成元及 $f$ 决定。BK §6.1 在光滑缓增范畴中证明，利用同一组 Schwartz 卷积生成的商拓扑，至任何其他整体化的自然映射连续，紧有限部分回到 $V$；映射在该稠密部分取恒等，故唯一。这里不能将“矩阵系数实解析”换成仅仅知道函数在单位元的一切阶导数。
+Choose a Banach globalization using H-embedding and take a finite generating set. BK Lemma 6.1 gives real analyticity of compact-finite matrix coefficients and equality of the coefficients obtained in different Banach globalizations. Pairing $q(f)$ with all compact-finite contragredient vectors gives integrals of these common coefficients. These pairings separate $q(f)$ since after each compact type projection one can separate vectors by duals in a finite-dimensional space. Thus the kernel is determined by $V$, the generators and $f$. BK, Section 6.1, prove in the smooth moderate growth category that the quotient topology from Schwartz convolution on these same generators gives a continuous natural map to every other globalization, and that the compact-finite part recovers $V$. The map is the identity on this dense subspace and therefore unique. Knowing all derivatives of a function at the identity would not suffice in place of real analyticity of its matrix coefficients.
 \end{proofnote}
 
-\begin{lemma}[由 Schwartz 生成性辨认极小整体化]\label{H-minimalCriterion}
+\begin{lemma}[Recognizing the minimal globalization by Schwartz generation]\label{H-minimalCriterion}
 \uses{H-minimal,H-compactDetect}
-在 H-minimal 的范围，设 $E$ 为 $V$ 的任一 $SF$ 整体化。则自然映射 $j:E_{\min}(V)\to E$ 为同构，当且仅当有限和所成的 $\pi(\mathcal S(G))V$ 等于 $E$。
+In the setting of H-minimal let $E$ be any $SF$ globalization of $V$. The natural map $j:E_{\min}(V)\to E$ is an isomorphism if and only if the space $\pi(\mathcal S(G))V$ of finite sums equals $E$.
 \record{H-minimalCriterion}{BK 0812.1684v3, section 6.1, construction; pp. 36--37, Lem. 9.1}{modules.minimalGenerationTest}
 \evidence{derived}
-\audit{有限卷积和的向量空间相等已足够。单说像在 $E$ 中稠密不能使用 Fréchet 开映射定理。}
+\audit{Equality as vector spaces of finite convolution sums suffices. Mere density of the image in $E$ does not permit the use of the Fréchet open mapping theorem.}
 \end{lemma}
 \begin{proofnote}{H-minimalCriterion}{complete}
 \uses{H-minimal,H-compactDetect}
-极小整体化是从有限组生成元出发的 Schwartz 商，故由紧有限部分的 Schwartz 卷积线性张成。映射 $j$ 延拓 $V$ 上恒等，是连续 $G$ 交织，因而与 Schwartz 积分交换，故像恰为 $\pi(\mathcal S(G))V$。它的闭核与紧有限部分交零；若 $x$ 在核中，所有紧型投影 $P_\tau x$ 也在核中且紧有限，因而全为零。由 H-compactDetect 取闭子空间为零可知 $x=0$。在所述生成条件下 $j$ 遂为 Fréchet 空间间的连续线性双射，由开映射定理逆连续。反向取同构的像立即得生成性。
+The minimal globalization is a Schwartz quotient defined using a finite generating set, hence is linearly spanned by Schwartz convolutions of its compact-finite part. The map $j$ extends the identity on $V$ and is a continuous $G$-intertwiner. It therefore commutes with Schwartz integrals and has image precisely $\pi(\mathcal S(G))V$. Its closed kernel meets the compact-finite part trivially. If $x$ belongs to the kernel, all compact type projections $P_\tau x$ are also in the kernel and compact-finite, so all vanish. Applying H-compactDetect with zero closed subspace gives $x=0$. Under the stated generation condition $j$ is therefore a continuous linear bijection of Fréchet spaces. The open mapping theorem gives continuity of its inverse. Conversely, taking the image of an isomorphism immediately gives generation.
 \end{proofnote}
 
-\begin{lemma}[极小整体化保商]\label{H-minimalQuotient}
+\begin{lemma}[The minimal globalization preserves quotients]\label{H-minimalQuotient}
 \uses{H-minimal,H-exactTypes}
-设 $W\subset V$ 是 HC 子模，$E_{\min}(V)$ 为 BK 的极小整体化。则 $W$ 在其中的闭包给群不变子空间，且商自然同构于 $E_{\min}(V/W)$。
+Let $W\subset V$ be a Harish--Chandra submodule and let $E_{\min}(V)$ be the minimal globalization of BK. The closure of $W$ in it is a group-invariant subspace and the quotient is naturally isomorphic to $E_{\min}(V/W)$.
 \record{H-minimalQuotient}{Bernstein--Krotz 0812.1684v3, Lem. 6.2, section 6.1}{modules.minimalQuotient}
 \evidence{source}
-\audit{商有 Fréchet 商拓扑。仅从 $W$ 的 Lie 代数不变性到闭包的全群不变性已经用整体化的群类和性质。}
+\audit{The quotient has the Fréchet quotient topology. Passing from Lie algebra invariance of $W$ to full group invariance of its closure already uses the class of groups and the properties of the globalization.}
 \end{lemma}
 \begin{proofnote}{H-minimalQuotient}{complete}
 \uses{H-frechetClosure,H-minimalCriterion}
-在 BK 的群范围 $G=G^0K$，H-frechetClosure 给出闭子表示及商整体化。极小整体化由 $\mathcal S(G)V$ 生成，下推给出整个商由 $\mathcal S(G)(V/W)$ 生成。由 H-minimalCriterion，自然映射从 $V/W$ 的极小整体化到该商为拓扑同构。此论证给保商，不自动给任意闭子模的极小性。
+In the class of groups of BK we have $G=G^0K$. H-frechetClosure gives a closed subrepresentation and a quotient globalization. The minimal globalization is generated by $\mathcal S(G)V$. Passing to the quotient shows that $\mathcal S(G)(V/W)$ generates the entire quotient. By H-minimalCriterion the natural map from the minimal globalization of $V/W$ to that quotient is a topological isomorphism. This argument proves preservation of quotients. It does not automatically imply minimality of arbitrary closed submodules.
 \end{proofnote}
 
-\begin{theorem}[唯一整体化对扩张封闭]\label{H-goodExtension}
+\begin{theorem}[Uniqueness of globalization is preserved under extensions]\label{H-goodExtension}
 \uses{H-minimal}
-在 HC 模短正合列 $0\to U\to V\to W\to0$ 中，若 $U,W$ 的每个光滑缓增整体化都经紧有限部分上的恒等与各自的极小整体化相认，则 $V$ 也满足此性质。在任一此类整体化中取 $U$ 的闭包及其商；两端的 Schwartz 生成性给中间项的生成性，Fréchet 开映射定理给拓扑同构。
+Consider a short exact sequence $0\to U\to V\to W\to0$ of Harish--Chandra modules. Suppose every smooth globalization of moderate growth of either of $U,W$ identifies with its respective minimal globalization via the identity on compact-finite vectors. Then $V$ has the same property. In any such globalization take the closure of $U$ and the corresponding quotient. Schwartz generation at both ends gives generation in the middle, and the Fréchet open mapping theorem gives a topological isomorphism.
 \record{H-goodExtension}{Bernstein--Krotz 0812.1684v3, Lemmas 6.2 and 9.1}{modules.globalizationExtension}
 \evidence{source}
-\audit{该唯一性只涉及光滑缓增范畴；闭包与商中的代数对象由有限维等型空间恢复。}
+\audit{Uniqueness here concerns the smooth moderate growth category only. Finite-dimensional isotypic components recover the algebraic objects in the closure and quotient.}
 \end{theorem}
 \begin{proofnote}{H-goodExtension}{complete}
 \uses{H-frechetClosure,H-minimalCriterion,H-exactTypes}
-对任一光滑缓增整体化 $E$ 取 $U$ 的闭包 $E_U$，以及 $E_W=E/E_U$。按 BK 引理 9.1 的群类取 $G=G^0K$，由 H-frechetClosure 知两端分别整体化 $U,W$。任取 $e\in E$，按 $W$ 的唯一性，其商像可写为对 $W$ 的有限个 Schwartz 卷积的和。把所用的紧有限向量由 $W$ 提升至 $V$，再施同样卷积，所得向量与 $e$ 之差在 $E_U$。用 $U$ 的同一生成性质表示这个差，得到 $E=\mathcal S(G)V$。由 H-minimalCriterion，极小整体化到 $E$ 的映射于是为拓扑同构，证毕。
+In any smooth globalization $E$ of moderate growth take the closure $E_U$ of $U$ and the quotient $E_W=E/E_U$. In the class of groups of BK Lemma 9.1 we have $G=G^0K$. By H-frechetClosure the two ends globalize $U,W$, respectively. For any $e\in E$, uniqueness for $W$ expresses the quotient image as a finite sum of Schwartz convolutions on $W$. Lift the compact-finite vectors in this expression from $W$ to $V$ and apply the same convolutions. The resulting vector differs from $e$ by an element of $E_U$. Express the difference by the same generation property for $U$. This gives $E=\mathcal S(G)V$. By H-minimalCriterion the map from the minimal globalization to $E$ is a topological isomorphism.
 \end{proofnote}
 
-\begin{lemma}[抛物诱导传递唯一整体化]\label{H-goodInduce}
+\begin{lemma}[Parabolic induction preserves uniqueness of globalization]\label{H-goodInduce}
 \uses{H-minimal,L-induce}
-在 BK 命题 9.6 的标准抛物设置，对于 $M_P$ 的不可约、具有唯一光滑缓增整体化的 HC 模和 $A_P$ 上任意复微分参数，归一化诱导的 HC 模也具有唯一光滑缓增整体化；其整体化为相应的光滑诱导实现。
+In the standard parabolic setting of BK Proposition 9.6, take an irreducible Harish--Chandra module for $M_P$ with a unique smooth globalization of moderate growth, and any complex differential parameter on $A_P$. The normalized induced Harish--Chandra module also has a unique smooth globalization of moderate growth, realized by the corresponding smooth induction.
 \record{H-goodInduce}{Bernstein--Krotz 0812.1684v3, Prop. 9.6}{modules.goodParabolicInduction}
 \evidence{source}
-\audit{在此处无需诱导模不可约。传递标准模的唯一整体化尚不能直接传给任意子商。}
+\audit{The induced module need not be irreducible. Uniqueness of globalization for a standard module does not directly imply the corresponding property for arbitrary subquotients.}
 \end{lemma}
 \begin{proofnote}{H-goodInduce}{reference}
 \uses{H-embedding,L-induce}
-BK 命题 9.6 先把 Levi 上的不可约输入嵌入其极小主系列。分步诱导在紧模型中给 Hilbert 嵌入，并用紧模型识别目标整体化；再用逆否与极小、极大整体化的对偶比较闭合两端。采用这一结果是为了在 H-global 中使用群的真实标准模，并保留对所有复参数的结论。
+BK Proposition 9.6 first embeds the irreducible Levi input into a minimal principal series. Induction in stages gives a Hilbert embedding in the compact model, which also identifies the target globalization. Duality between contragredients and the minimal and maximal globalizations then completes the comparison at both ends. This result allows H-global to use actual standard modules for the group while retaining the conclusion for all complex parameters.
 \end{proofnote}
 
-\begin{lemma}[可变形交织的像传递唯一整体化]\label{H-goodDeform}
+\begin{lemma}[Uniqueness of globalization for the image of a deformable intertwiner]\label{H-goodDeform}
 \uses{H-minimal,H-goodExtension}
-设 $I_0:U\to W$ 为有唯一光滑缓增整体化的两个 HC 模间的交织。若它有 BK §10.1 意义的全纯变形 $I_s:U_s\to W_s$，在穿孔圆盘可逆，且对某个 $k\ge0$，$s^kI_s^{-1}$ 在零处全纯延拓，则 $\operatorname{im}I_0$ 也有唯一光滑缓增整体化。
+Let $I_0:U\to W$ be an intertwiner between two Harish--Chandra modules with unique smooth globalizations of moderate growth. Suppose it admits a holomorphic deformation $I_s:U_s\to W_s$ in the sense of BK, Section 10.1, invertible on the punctured disc, such that for some $k\ge0$ the family $s^kI_s^{-1}$ extends holomorphically at zero. Then $\operatorname{im}I_0$ also has a unique smooth globalization of moderate growth.
 \record{H-goodDeform}{Bernstein--Krotz 0812.1684v3, section 10.1, Prop. 10.4}{modules.goodDeformationImage}
 \evidence{source}
-\audit{域、陪域及交织族均需满足文中定义。一个孤立参数上的交织不提供有界极阶逆族。}
+\audit{The domain, codomain and intertwining family must all satisfy the definitions of the paper. An intertwiner at an isolated parameter provides no inverse family with bounded pole order.}
 \end{lemma}
 \begin{proofnote}{H-goodDeform}{reference}
 \uses{H-goodExtension}
-BK §10.1 在参数零点取有限阶 jet，得到由原模逐步扩张的模及其上的交织。$s^kI_s^{-1}$ 的全纯延拓控制所需的 jet 阶数。命题 10.4 再识别零点交织像的整体化。选择这个输入能在可约参数上从实际交织的像取得 Langlands 模；若径直断言任意子模都继承唯一整体化，就已使用待证定理。
+BK, Section 10.1, take finite-order jets at parameter zero to obtain modules built by successive extensions of the original modules and an intertwiner between them. Holomorphic extension of $s^kI_s^{-1}$ controls the jet order required. Proposition 10.4 then identifies the globalization of the image of the intertwiner at zero. This input produces the Langlands module as the image of an actual intertwiner at a reducibility parameter. Simply assuming that arbitrary submodules inherit uniqueness of globalization would already use the theorem being proved.
 \end{proofnote}
 
 \begin{theorem}[Smooth moderate-growth globalization for the connected group]\label{H-global}
@@ -207,71 +207,71 @@ For a connected linear real reductive group, taking $K$-finite vectors is an equ
 Use the reduction in Bernstein--Krötz, Theorem 10.6. By finite length and the extension result it suffices to prove uniqueness for irreducibles. The connected Langlands classification writes each as the image of a standard intertwiner. The deformation and induction results reduce uniqueness to the tempered input. The reduction cited there from Wallach I, Theorem 5.2.5, further reduces this to square-integrable data. Bernstein--Krötz, Proposition 10.5 supplies that case. Existence of the minimal globalization and uniqueness give the object correspondence. The functorial statement, including continuous extension of algebraic intertwiners, is the categorical form in their section 10.4. This route replaces a simultaneous comparison of all Banach norms by extension, induction and meromorphic deformation.
 \end{proofnote}
 
-\begin{theorem}[整体化范数的 Sobolev 比较]\label{H-sobolev}
+\begin{theorem}[Sobolev comparison of globalization norms]\label{H-sobolev}
 \uses{H-global,H-smooth}
-在 H-global 的范围，若 HC 模上的范数 $p,q$ 的 Banach 完备化都给该模的连续群整体化，则存在 $k,C$ 使 $p(v)\le Cq_k(v)$ 对所有 $v$ 成立；互换 $p,q$ 也有这样的估计。$q_k$ 对固定 Lie 代数基下所有长度不超过 $k$ 的微分单项式 $D$ 将 $q(Dv)$ 求和。在光滑完备化间延拓恒等，连续性给出每个方向的估计。
+Under H-global suppose the Banach completions for norms $p,q$ on a Harish--Chandra module both give continuous group globalizations of the module. There exist $k,C$ such that $p(v)\le Cq_k(v)$ for every $v$, and a corresponding estimate with $p,q$ interchanged. Here $q_k$ sums $q(Dv)$ over all differential monomials $D$ of length at most $k$ in a fixed Lie algebra basis. Extend the identity between the smooth completions. Continuity gives the estimate in each direction.
 \record{H-sobolev}{Bernstein--Krotz 0812.1684v3, Thm. 1.1, sections 2 and 10.4}{modules.globalizationSobolevEquivalence}
 \evidence{source}
-\audit{比较允许损失有限阶导数；原 Banach 范数可以不等价。}
+\audit{The comparison allows a loss of finitely many derivatives. The original Banach norms need not be equivalent.}
 \end{theorem}
 \begin{proofnote}{H-sobolev}{complete}
 \uses{H-global,H-smooth}
-两个 Banach 完备化的光滑向量空间以相应的微分半范数列拓扑化，同属 H-global 的整体化范围。恒等映射在两方向都有连续延拓。向 $p$ 范数的连续性给有限个 $q_j$ 的线性上界；因为各 $q_j$ 按所有长度至多 $j$ 的单项式求和，可用其中最大阶数的一个 $q_k$ 替代，得 $p\le Cq_k$。互换两拓扑同理。若要比较任意阶的微分范数，对每个单项式 $D$ 的 $Dv$ 应用这个零阶估计，再累加，只会增加有限阶数。
+The smooth vector spaces of the two Banach completions have the topologies defined by their corresponding sequences of differential seminorms. Both are globalizations in the scope of H-global. The identity extends continuously in both directions. Continuity into the norm $p$ gives an upper bound by a linear combination of finitely many $q_j$. Since each $q_j$ sums over all monomials of length at most $j$, one can use the single seminorm $q_k$ of largest order to get $p\le Cq_k$. Interchange the two topologies for the reverse estimate. For differential norms of arbitrary order, apply the order-zero estimate to $Dv$ for each monomial $D$ and sum. This adds only finitely many derivative orders.
 \end{proofnote}
 
-\begin{theorem}[交织延拓与闭像]\label{H-strictExact}
+\begin{theorem}[Extension of intertwiners and closed images]\label{H-strictExact}
 \uses{H-global,H-isotype}
-令 $E,F$ 为 H-global 的两个整体化。限制至紧有限部分给 $\operatorname{Hom}^{\mathrm{cont}}_G(E,F)\simeq\operatorname{Hom}_{(\mathfrak g,K)}(E_{K\text{-fin}},F_{K\text{-fin}})$。每个连续交织 $T$ 的像闭，从 $E/\ker T$ 到像的映射是拓扑同构。先取像闭包；紧型投影与 $T$ 可交换，有限维性给出闭包的紧有限部分就是代数像，再用整体化唯一性比较商与闭包。
+Let $E,F$ be two globalizations in H-global. Restriction to compact-finite vectors gives $\operatorname{Hom}^{\mathrm{cont}}_G(E,F)\simeq\operatorname{Hom}_{(\mathfrak g,K)}(E_{K\text{-fin}},F_{K\text{-fin}})$. Every continuous intertwiner $T$ has closed image and the map from $E/\ker T$ to the image is a topological isomorphism. First take the closure of the image. Compact type projections commute with $T$, so finite-dimensionality identifies the compact-finite part of the closure with the algebraic image. Uniqueness of globalization then compares the quotient with the closure.
 \record{H-strictExact}{Bernstein--Krotz 0812.1684v3, Thm. 10.6 and section 10.4; closure argument}{modules.strictExactGlobalization}
 \evidence{source}
-\audit{测试泛函数或双线性型以范畴外空间为目标时，仍须另证自动连续性。}
+\audit{Automatic continuity for test functionals or bilinear forms with targets outside the category still requires a separate proof.}
 \end{theorem}
 \begin{proofnote}{H-strictExact}{complete}
 \uses{H-global,H-exactTypes}
-Hom 同构取 H-global 的全忠实性。对一个实际连续交织 $T:E\to F$，令 $N=\ker T$、$B=\overline{T(E)}$。两者都是闭的群不变子空间；商 $E/N$ 与 $B$ 带 Fréchet 拓扑。逐紧型，$P_\tau T(E)=T(P_\tau E)$ 有限维，所以 $B[\tau]=T(E[\tau])$，并由 H-exactTypes 得 $(E/N)[\tau]=E[\tau]/N[\tau]$。两边的微分与 $K$ 作用相容，故从商到闭包的映射在紧有限部分为同构。闭子空间与 Fréchet 商仍为光滑缓增表示（在商中每个向量可提升并取光滑轨道的连续像）；两边的紧有限模是原模的子商，故有限生成且容许。由 H-global，该代数逆有连续交织延拓；两次复合在稠密紧有限部分均为恒等，遂在全空间恒等。从而商映到整个 $B$，其拓扑逆连续，且 $T(E)=B$ 闭。
+The Hom isomorphism is the full faithfulness in H-global. For a continuous intertwiner $T:E\to F$ put $N=\ker T$ and $B=\overline{T(E)}$. Both are closed group-invariant subspaces. The quotient $E/N$ and the subspace $B$ have Fréchet topologies. For each compact type the space $P_\tau T(E)=T(P_\tau E)$ is finite-dimensional, hence $B[\tau]=T(E[\tau])$. H-exactTypes gives $(E/N)[\tau]=E[\tau]/N[\tau]$. The differential and $K$ actions on both sides are compatible, so the map from the quotient to the closure is an isomorphism on compact-finite vectors. Closed invariant subspaces and Fréchet quotients remain smooth representations of moderate growth. In the quotient every vector has a lift and its orbit map is the continuous linear image of a smooth orbit map. The compact-finite modules on both sides are subquotients of the original modules and are therefore finitely generated and admissible. By H-global the algebraic inverse extends to a continuous intertwiner. Both composites are the identity on dense spaces of compact-finite vectors and hence on the entire spaces. Thus the quotient maps onto all of $B$, the inverse is continuous and $T(E)=B$ is closed.
 \end{proofnote}
 
-\begin{proposition}[紧方向的字符扭转何时与代数作用相容]\label{H-centralTwistBridge}
+\begin{proposition}[Compatibility of a compact character twist with the Lie algebra action]\label{H-centralTwistBridge}
 \uses{G-periodTwist,H-pair}
-设提升紧群 $\widehat K$ 的中央核 $D$ 在 $\mathfrak g$ 上平凡。给定非零局部群有限的相容模 $(V,\pi,\rho)$，核型为 $\eta$。取连续字符 $\xi$ 使 $\eta_0=\eta/\xi|_D$ 有限像。新作用 $\pi/\xi$、$\rho(X)-\ell(X)I$ 定义紧群 $\widehat K/\ker\eta_0$ 的相容模，当且仅当 $\ell$ 是消去 $[\mathfrak g,\mathfrak g]$ 的 $\widehat K$ 不变线性泛函，限制到 $\mathfrak k_\mathbb C$ 为 $d\xi$。
+Suppose the central kernel $D$ of the lift $\widehat K$ of the compact group acts trivially on $\mathfrak g$. Take a nonzero compatible module $(V,\pi,\rho)$ locally finite for the group, with kernel character $\eta$. Choose a continuous character $\xi$ for which $\eta_0=\eta/\xi|_D$ has finite image. The new actions $\pi/\xi$ and $\rho(X)-\ell(X)I$ define a compatible module for the compact group $\widehat K/\ker\eta_0$ if and only if $\ell$ is a $\widehat K$-invariant linear functional vanishing on $[\mathfrak g,\mathfrak g]$ and restricting on $\mathfrak k_\mathbb C$ to $d\xi$.
 \record{H-centralTwistBridge}{Direct comparison of scalar twists}{modules.centralTwistBridge}
 \evidence{derived}
-\audit{限制到标量微分修正。}
+\audit{Only scalar corrections to the differential action are considered.}
 \end{proposition}
 \begin{proofnote}{H-centralTwistBridge}{complete}
-新算子的交换子不变，故 Lie 关系恰要求消去所有括号。群对算子的共轭也不变，故协变性恰要求 $\ell$ 不变。对新群作用求导为 $d\pi-d\xi\,I$，给限制条件。反向用同三式验证相容，$\ker\eta_0$ 平凡作用，故下降。每个向量的轨道张成不变。特别在 $SL_2(\mathbb R)$ 的通用覆盖，半单代数迫使 $\ell=0$，提升的旋转群连通又迫使 $\xi=1$；无限像核字符不能通过这种修正化为有限像。
+Commutators of the new operators are unchanged, so the Lie algebra relations require precisely vanishing on all brackets. Group conjugation of the operators is also unchanged, so covariance requires precisely invariance of $\ell$. Differentiating the new group action gives $d\pi-d\xi\,I$, which yields the restriction condition. Conversely the same three identities verify compatibility, and triviality of the action of $\ker\eta_0$ gives descent. The span of the orbit of each vector is unchanged. In particular, for the universal cover of $SL_2(\mathbb R)$, semisimplicity of the Lie algebra forces $\ell=0$ and connectedness of the lifted rotation group then forces $\xi=1$. This modification cannot turn a kernel character of infinite image into one of finite image.
 \end{proofnote}
 
 \section{Moderate growth and boundary distributions}\label{sec:H-poissonClass}
 
-\begin{definition}[共用一个增长指数的右紧有限函数]\label{H-poissonClass}
+\begin{definition}[Right compact-finite functions with a common growth exponent]\label{H-poissonClass}
 \uses{G-wallach,H-scale}
-在 Wallach 的实约化群上固定其标准群尺度 $s$。以右平移 $R(x)f(g)=f(gx)$ 微分得到左不变微分算子 $R(D)$，$D\in U(\mathfrak g)$。记 $\mathcal A_{\mathrm{mod}}(G)$ 为满足下述条件的复光滑函数：右 $K$ 轨道张成有限维空间，$Z(U(\mathfrak g))f$ 也有限维，并且存在依赖于 $f$ 的同一 $d\ge0$，对每个 $D$ 均有常数 $C_D$ 使 $|R(D)f(g)|\le C_Ds(g)^d$ 对所有 $g$ 成立。
+On a real reductive group in the sense of Wallach fix his standard group scale $s$. Differentiating right translation $R(x)f(g)=f(gx)$ gives left-invariant differential operators $R(D)$ for $D\in U(\mathfrak g)$. Let $\mathcal A_{\mathrm{mod}}(G)$ denote the space of smooth complex-valued functions satisfying the following conditions. The right $K$-orbit spans a finite-dimensional space, $Z(U(\mathfrak g))f$ is also finite-dimensional and a single exponent $d\ge0$ depending on $f$ works for all derivatives. For each $D$ there is a constant $C_D$ such that $|R(D)f(g)|\le C_Ds(g)^d$ for all $g$.
 \record{H-poissonClass}{Wallach II, 11.9.1, pp.105--106}{modules.uniformGrowthFunction}
 \evidence{source}
-\audit{只要求右侧紧有限。中心有限可容许多个广义无穷小特征；逐微分算子各选一个增长指数是另一条件。}
+\audit{Only compact finiteness on the right is required. Finiteness under the center allows several generalized infinitesimal characters. Choosing a separate growth exponent for each differential operator would impose a different condition.}
 \end{definition}
 
-\begin{theorem}[以诱导表示的连续泛函实现缓增函数]\label{H-poissonRealization}
+\begin{theorem}[Realization of functions of moderate growth by continuous functionals on induced representations]\label{H-poissonRealization}
 \uses{H-poissonClass,H-pair}
-固定 Wallach 的极小抛物对 $(P,A)$。恰对 $f\in\mathcal A_{\mathrm{mod}}(G)$，存在 $P$ 的有限维表示 $W$、光滑诱导 $I^\infty=\operatorname{Ind}_P^G W$ 的紧有限向量 $v$ 及其连续线性泛函 $\Lambda\in(I^\infty)'$，使所有 $g$ 上有 $f(g)=\Lambda(\pi(g)v)$。采用右平移的诱导模型；若改用半密度规范，须将相应模字符半次幂吸收到 $W$。
+Fix Wallach's minimal parabolic pair $(P,A)$. A function satisfies $f\in\mathcal A_{\mathrm{mod}}(G)$ exactly when there exist a finite-dimensional representation $W$ of $P$, a compact-finite vector $v$ in the smooth induction $I^\infty=\operatorname{Ind}_P^G W$ and a continuous linear functional $\Lambda\in(I^\infty)'$ such that $f(g)=\Lambda(\pi(g)v)$ for all $g$. Use the right translation model of induction. For the half-density convention absorb the appropriate half-power of the modulus character into $W$.
 \record{H-poissonRealization}{Wallach II, Thm. 11.9.2 and following note, p.106; 11.6.1 and 11.7.3}{modules.inducedDistributionCoefficient}
 \evidence{source}
-\audit{$W$ 可依赖于函数。$\Lambda$ 在紧图像中是向量丛截面上的分布，不要求它是 Hilbert 向量、光滑向量或紧有限泛函。原文群类之外的无限覆盖仍需另证诱导与整体化输入。}
+\audit{The choice of $W$ may depend on the function. In the compact picture $\Lambda$ is a distribution on sections of a vector bundle. It need not be a Hilbert vector, a smooth vector or a compact-finite functional. Infinite covers outside the group class of the paper require separate induction and globalization inputs.}
 \end{theorem}
 \begin{proofnote}{H-poissonRealization}{reference}
-原文取 $V=U(\mathfrak g)\operatorname{span}(R(K)f)$。右紧有限和中心有限结合 Wallach I 3.3.2 给出有限生成容许模。单位点的取值 $\delta(u)=u(1)$ 在此代数模上是缓增泛函，因为 $u$ 由有限个 $R(D)f$ 的紧平移生成，原函数提供共同的增长指数及相应的系数函数。对逆否模用极小主系列嵌入，再取紧有限逆否，得从有限维抛物输入诱导的紧有限部分到 $V$ 的满射 $T$。这里必须用 Wallach II 11.6.1、11.7.3 的诱导整体化比较，才能把 $\delta T$ 延拓为光滑紧图像上的连续泛函 $\Lambda$。取 $Tv=f$，相应的系数函数在群上就是 $f$，这是 11.9.2 的结论。逆向，右平移中对 $K$ 或对中心作用只改变向量 $v$；它属于诱导表示的 Harish--Chandra 模。用一个连续半范数控制 $|\Lambda|$，缓增估计给出 $|\Lambda(\pi(g)u)|\le s(g)^d p(u)$。取 $u=d\pi(D)v$，得到与 $D$ 无关的指数。这解释了原定理之后附注的逆向。
+The paper takes $V=U(\mathfrak g)\operatorname{span}(R(K)f)$. Right compact finiteness and finiteness under the center together with Wallach I, 3.3.2, give a finitely generated admissible module. Evaluation at the identity $\delta(u)=u(1)$ on this algebraic module is a functional of moderate growth. Indeed $u$ is generated by compact translates of finitely many $R(D)f$, and the initial function supplies a common growth exponent and the corresponding coefficient functions. Embed the contragredient module in a minimal principal series and then take compact-finite contragredients. This gives a surjection $T$ onto $V$ from the compact-finite part of induction with finite-dimensional parabolic data. The comparison of induced globalizations in Wallach II, 11.6.1 and 11.7.3, is essential for extending $\delta T$ to a continuous functional $\Lambda$ on the smooth compact picture. Choose $Tv=f$. The corresponding coefficient function on the group is precisely $f$ by 11.9.2. Conversely, applying the right $K$-action or the center changes only the vector $v$, which belongs to the Harish--Chandra module of the induced representation. Bound $|\Lambda|$ by a continuous seminorm. The moderate growth estimate gives $|\Lambda(\pi(g)u)|\le s(g)^d p(u)$. Setting $u=d\pi(D)v$ gives an exponent independent of $D$. This explains the converse in the remark following the original theorem.
 \end{proofnote}
 
-\begin{proposition}[固定系数向量时边界数据的不唯一性]\label{H-poissonKernel}
+\begin{proposition}[Nonuniqueness of boundary data for a fixed coefficient vector]\label{H-poissonKernel}
 \uses{H-poissonRealization}
-固定上述 $I^\infty,v$，记 $W_v$ 为所有 $\pi(g)v$ 张成空间在光滑 Fréchet 拓扑中的闭包。映射 $\Lambda\mapsto[g\mapsto\Lambda(\pi(g)v)]$ 的核是 $W_v$ 的连续湮灭子，其像作为向量空间自然同构于连续对偶 $W_v'$。当且仅当 $W_v=I^\infty$，所有这些系数函数唯一决定各自的 $\Lambda$。
+Fix $I^\infty,v$ as above and let $W_v$ be the closure of the span of all $\pi(g)v$ in the smooth Fréchet topology. The map $\Lambda\mapsto[g\mapsto\Lambda(\pi(g)v)]$ has kernel the continuous annihilator of $W_v$. Its image is naturally isomorphic as a vector space to the continuous dual $W_v'$. Each coefficient function uniquely determines its $\Lambda$ if and only if $W_v=I^\infty$.
 \record{H-poissonKernel}{Annihilator of a closed cyclic subspace and Hahn--Banach; compare Wallach II, 11.9.2--3}{modules.poissonCyclicKernel}
 \evidence{derived}
-\audit{本条针对固定的实际向量和表示，未涉及改变输入 $W$ 后的唯一性，也未声称函数空间的像拓扑。}
+\audit{The statement fixes an actual vector and representation. It concerns neither uniqueness after changing the input $W$ nor the topology on the image in the function space.}
 \end{proposition}
 \begin{proofnote}{H-poissonKernel}{complete}
-函数恒零恰当且仅当泛函在每一 $\pi(g)v$ 上为零，由线性与连续性即等于在 $W_v$ 上为零。限制 $(I^\infty)'\to W_v'$ 由局部凸空间 Hahn--Banach 延拓满射，所以像可用 $W_v'$ 描述。若闭子空间 $W_v$ 真小，则商空间非零且 Hausdorff 局部凸，其连续对偶分离点；拉回任一非零泛函便得不唯一性。例如取 $SL_2(\mathbb R)$ 未归一的 $I^\infty=C^\infty(P\backslash G)$ 和常数 $v=1$，系数函数在全群恒为 $\Lambda(1)$。两个不同旗点的评价差非零却给同一个零系数。此例中 $W_v$ 只是一维常数线。
+The function vanishes identically precisely when the functional vanishes on each $\pi(g)v$. By linearity and continuity this is equivalent to vanishing on $W_v$. The Hahn--Banach extension theorem for locally convex spaces makes restriction $(I^\infty)'\to W_v'$ surjective, so $W_v'$ describes the image. If $W_v$ is a proper closed subspace, the quotient is a nonzero Hausdorff locally convex space and its continuous dual separates points. Pulling back any nonzero functional gives nonuniqueness. For example take $SL_2(\mathbb R)$ with the unnormalized induction $I^\infty=C^\infty(P\backslash G)$ and constant vector $v=1$. The coefficient function on the entire group is the constant $\Lambda(1)$. The difference of evaluations at two distinct flag points is nonzero but gives the zero coefficient function. Here $W_v$ is just the one-dimensional space of constants.
 \end{proofnote}
 
 \section{Globalizing a crossed action}\label{sec:H-globalComponents}
@@ -295,53 +295,53 @@ defines the full action. It is smooth on every open component. In the connected 
 Conversely restriction of a full object is still in the connected category by \ref{H-componentCategory}. The unique continuous extension of a module morphism for the connected group commutes with every lifted component operator on a dense subspace and hence everywhere. This proves full faithfulness and uniqueness of the reconstructed globalization.
 \end{proofnote}
 
-\begin{theorem}[正定不变型与酉整体化]\label{H-unitaryCompletion}
+\begin{theorem}[Positive definite invariant forms and unitary globalization]\label{H-unitaryCompletion}
 \uses{H-global,H-embedding,H-contragredient,H-continuousDual,H-compactDetect,H-smooth,H-scale}
-设 $N$ 在 \ref{H-global} 的连通线性范围，$V$ 为 Harish--Chandra 模。存在以 $V$ 为紧有限模的连续酉表示，当且仅当存在正定 Hermitian 型 $h$，使 $K_1$ 保持 $h$ 且
+Let $N$ be in the connected linear setting of \ref{H-global} and let $V$ be a Harish--Chandra module. There exists a continuous unitary representation with compact-finite module $V$ if and only if there exists a positive definite Hermitian form $h$ such that $K_1$ preserves $h$ and
 \[
  h(Xv,w)+h(v,Xw)=0\qquad(X\in\mathfrak g_0).
 \]
-取第一变量线性。给定这样的型，酉表示在 $V$ 的 $h$ 完备化上唯一。若 $V$ 简单，所有这样的型只差正倍数，所得表示不可约且酉等价类唯一。
+Use linearity in the first argument. Given such a form, the unitary representation on the $h$-completion of $V$ is unique. If $V$ is simple, all such forms differ by positive scalar multiples, and the resulting representation is irreducible and unique up to unitary equivalence.
 \record{H-unitaryCompletion}{Smooth dual pairing via Bernstein--Krotz, 0812.1684v3, Thms. 4.4 and 10.6; positivity and completion argument}{modules.unitaryCompletion}
 \evidence{derived}
-\audit{紧方向的作用是群作用。单独给出 Lie 代数上形式反自伴的无界算子并不足以积分。这里先有可容许的光滑缓增整体化。}
+\audit{The action in the compact directions is a group action. Formally skew-adjoint unbounded Lie algebra operators alone need not integrate. Here we first have an admissible smooth globalization of moderate growth.}
 \end{theorem}
 \begin{proofnote}{H-unitaryCompletion}{complete}
-必要性由求导。反向，取 \ref{H-embedding} 的 Hilbert 整体化 $B$，其范数不必保持。取连续线性对偶 $B^*$ 的逆否作用。对偶作用强连续，因为光滑卷积像由 \ref{H-continuousDual} 落在连续部分，而消去这些像的 $B^{**}=B$ 中向量由近似单位必为零。紧型投影的转置说明 $B^*$ 的紧有限部分是 $V^\vee$。两者的紧有限向量都光滑，因为投影保持光滑向量，而每个投影的像有限维。紧模型的作用范数有多项式界，对偶用逆元的同一界。对光滑向量各阶半范数再用 $\mathrm{Ad}(g^{-1})$ 的多项式界，得到 $B^\infty$ 和 $(B^*)^\infty$ 两个光滑缓增整体化。
+Necessity follows by differentiation. Conversely, take the Hilbert globalization $B$ of \ref{H-embedding}, whose norm need not be invariant. Give its continuous linear dual $B^*$ the contragredient action. The dual action is strongly continuous. Indeed, by \ref{H-continuousDual} the images of smooth convolutions lie in the continuous part, and an approximate identity forces every vector of $B^{**}=B$ annihilating these images to vanish. Transposes of the compact type projections identify the compact-finite part of $B^*$ with $V^\vee$. The compact-finite vectors in both spaces are smooth since the projections preserve smooth vectors and each projection has finite-dimensional image. The action in the compact model has a polynomial operator norm bound. For the dual use the same bound at the inverse element. The polynomial bounds on $\mathrm{Ad}(g^{-1})$ then give the estimates for every order of smooth vector seminorm, producing two smooth globalizations of moderate growth, $B^\infty$ and $(B^*)^\infty$.
 
-映射 $\overline V\to V^\vee$，$\bar w\mapsto h(-,w)$ 由不变性给出相容模态射。由 \ref{H-global} 延拓到 $\overline{B^\infty}\to(B^*)^\infty$。与 $B^\infty$ 上的向量评价，得到连续的群不变配对。由稠密性它仍为 Hermitian 且半正定。零范数向量的每个紧型投影都有零范数，因为投影关于此型自伴，故所有投影都为零。由紧型检测该向量为零。于是取 Hilbert 完备化得到等距群作用，连续性先在稠密的光滑空间成立，再按等距性推广。紧型有限维和稠密性保证既不增加也不丢失紧型空间。
+Invariance makes the map $\overline V\to V^\vee$ given by $\bar w\mapsto h(-,w)$ a morphism of compatible modules. By \ref{H-global} it extends to $\overline{B^\infty}\to(B^*)^\infty$. Evaluation on vectors of $B^\infty$ gives a continuous group-invariant pairing. By density it is still Hermitian and positive semidefinite. For a vector of zero norm every compact type projection has zero norm, since these projections are self-adjoint for the form. They all vanish by positive definiteness on the compact-finite vectors. Detection by compact types then gives the zero vector. Hilbert completion thus gives an isometric group action, continuous first on the dense space of smooth vectors and then everywhere by isometry. Finite-dimensionality and density on each compact type ensure that no compact type spaces are gained or lost.
 
-任何另一实现的光滑向量也是整体化，光滑等价延拓 $V$ 上的恒等，由配对连续和稠密知它在整个光滑空间等距。完备化即给唯一性。若 $V$ 简单，两个正定型在逐个有限维等型空间的比较算子拼成 $V$ 的自同态，不变性使之与 $\mathfrak g$ 及 $K_1$ 交换。任取非零等型空间上的一个特征值，其特征子模必为全模。故比较算子为正标量。任一非零闭不变子空间都有非零紧有限部分，因简单性必稠密。
+The smooth vectors in any other realization also give a globalization. The smooth equivalence extending the identity on $V$ is isometric on the entire smooth space by continuity of the pairings and density. Completion gives uniqueness. If $V$ is simple, the operators comparing two positive definite forms on the individual finite-dimensional isotypic spaces combine to an endomorphism of $V$. Invariance makes it commute with $\mathfrak g$ and $K_1$. Choose an eigenvalue on any nonzero isotypic space. Its eigensubmodule must be the entire module, so the comparison operator is a positive scalar. Every nonzero closed invariant subspace has a nonzero compact-finite part, which by simplicity must be dense. This gives irreducibility.
 \end{proofnote}
 
-\begin{corollary}[有限分支的可酉性只需检查一个连通因子]\label{H-componentUnitary}
+\begin{corollary}[Unitarizability with finite components reduces to one constituent of the identity component]\label{H-componentUnitary}
 \uses{H-componentClifford,H-componentGlobal,H-unitaryCompletion,H-compactDetect}
-在 \ref{H-componentClifford} 的范围，设全群简单模 $V$ 由 $(W,M)$ 给出。下列条件等价。$V$ 有酉整体化，$V$ 有正定不变型，$W$ 有正定不变型。于是对给定的可酉化 $W$，稳定子的每一个允许的不可约逆乘子表示都给出一个不可约酉类。
+In the setting of \ref{H-componentClifford} let the simple module $V$ of the full group correspond to $(W,M)$. The following conditions are equivalent. The module $V$ has a unitary globalization. The module $V$ has a positive definite invariant form. The module $W$ has a positive definite invariant form. Thus for a given unitarizable $W$ every allowed irreducible representation of the stabilizer with inverse multiplier gives an irreducible unitary class.
 \record{H-componentUnitary}{Positive forms on the restriction and finite averaging of the actual component action}{modules.componentUnitarity}
 \evidence{derived}
-\audit{只把判定可酉性归约到连通简单模。全群的签名、分支迹和相同连通限制下不同酉类仍涉及 $M$。 对实无穷小特征的适用对象，也可用 \ref{HD-componentTest}。}
+\audit{Only the decision of unitarizability reduces to a simple module of the identity component. Signatures for the full group, traces on components and distinct unitary classes with the same restriction still involve $M$. In the applicable cases with real infinitesimal character one can also use \ref{HD-componentTest}.}
 \end{corollary}
 \begin{proofnote}{H-componentUnitary}{complete}
-酉整体化给不变型，限制至一个 $W$ 子模仍正定。反过来，在各连通因子上搬运 $W$ 的型，在各重数空间取任意正定型，正交直和得单位分支不变型 $h_0$。以
+A unitary globalization gives an invariant form, which remains positive definite on restriction to a copy of $W$. Conversely, transport the form on $W$ to each conjugate constituent of the identity component and give each multiplicity space any positive definite form. Their orthogonal sum gives a form $h_0$ invariant under the identity component. Replace it by
 \[
  h(v,w)=|F|^{-1}\sum_{f\in F}h_0(T_f v,T_f w)
 \]
-代替它。各项保持无穷小不变性，右乘任何代表仅重排各项并引入 $K_1$ 作用，所以 $h$ 为全群不变正定型。由 \ref{H-unitaryCompletion} 在该范数下积分到 $N$。$T_f$ 延拓成酉算子，按连通酉整体化的唯一性，延拓后的算子仍把原表示交织到共轭扭转。乘法关系在稠密空间成立，故给出全群作用。不可约性由闭子表示的紧有限部分检测。比较两个型的逐紧型论证同样适用于全群，故无额外选择。
+Every summand retains infinitesimal invariance. Right multiplication by any representative merely permutes the summands and introduces actions of $K_1$, so $h$ is positive definite and invariant under the full group. Use \ref{H-unitaryCompletion} to integrate to $N$ in this norm. The operators $T_f$ extend to unitary operators. By uniqueness of the connected unitary globalization the extensions still intertwine the original representation with its conjugate twist. The multiplication relations hold on the dense subspace and thus give a full group action. Compact-finite vectors detect irreducibility by testing closed subrepresentations. The comparison of two forms one compact type at a time also works for the full group, so no further choice remains.
 \end{proofnote}
 
 \section{Classification across components}\label{sec:L-componentClassification}
 
-\begin{theorem}[由连通 Langlands 参数到全群简单对象]\label{L-componentClassification}
+\begin{theorem}[From connected Langlands parameters to simple objects of the full group]\label{L-componentClassification}
 \uses{L-classify,H-componentClifford,H-componentGlobal,H-strictExact}
-设 $G$ 在 \ref{H-componentGlobal} 的范围内，单位分支 $N$ 满足 \ref{L-classify} 的假设。记 $\mathscr P_N$ 为已取标准代表的连通 Langlands 参数，$J_N(\gamma)$ 为相应简单商。对 $f\in F=G/N$，共轭抛物、Levi 输入和指数，再取回标准代表，得 $f\gamma$。取每个轨道的一名代表 $\gamma$。令 $F_\gamma$ 为参数的稳定子，$\alpha_\gamma$ 为 $J_N(\gamma)$ 上 \ref{H-componentClifford} 的乘子。则全群简单 Harish--Chandra 模及其不可约 Casselman--Wallach 整体化由下列集合分别无重复地参数化
+Let $G$ satisfy the hypotheses of \ref{H-componentGlobal} and suppose its identity component $N$ satisfies those of \ref{L-classify}. Write $\mathscr P_N$ for the connected Langlands parameters in standard position and $J_N(\gamma)$ for the corresponding simple quotient. For $f\in F=G/N$ conjugate the parabolic, Levi data and exponent together, then return to the standard representative to obtain $f\gamma$. Choose one representative $\gamma$ of each orbit. Let $F_\gamma$ be the stabilizer of the parameter and $\alpha_\gamma$ the multiplier on $J_N(\gamma)$ from \ref{H-componentClifford}. The simple Harish--Chandra modules of the full group and their irreducible Casselman--Wallach globalizations are each parametrized without repetition by
 \[
  \coprod_{\gamma\in F\backslash\mathscr P_N}
      \operatorname{Irr}_{\alpha_\gamma^{-1}}(F_\gamma).
 \]
 \record{L-componentClassification}{Transport of normalized parabolic induction, connected Langlands uniqueness and component descent}{induction.componentClassification}
 \evidence{derived}
-\audit{这给出全群简单类的轨道及射影表示参数。把它们换算为一套给定的非连通标准诱导数据，还须比较正规化交织算子及其乘子。}
+\audit{This gives orbit and projective representation parameters for the simple classes of the full group. Conversion to a specified system of standard inducing data for a disconnected group still requires comparison of normalized intertwining operators and their multipliers.}
 \end{theorem}
 \begin{proofnote}{L-componentClassification}{complete}
-代换变量 $n\mapsto k_f^{-1}nk_f$ 将归一化诱导输到共轭抛物的归一化诱导，因为幺幂根基上的绝对行列式在此同构下不变。严格正室和缓增性同步搬运。共轭是正合等价，故将唯一简单商送至新标准对象的唯一简单商。更换代表只带来内共轭。由连通分类的唯一性，$F_\gamma$ 恰是这个简单模同构类的稳定子。现在对每一轨道应用有限分支的不可约参数定理。整体化用 \ref{H-componentGlobal}，闭子对象由限制到 $N$ 后的严格正合性及分支稳定性检测。
+The substitution $n\mapsto k_f^{-1}nk_f$ transports normalized induction to normalized induction from the conjugate parabolic, since the absolute determinant on the unipotent radical is unchanged under this isomorphism. The strict positive chamber and temperedness are transported together. Conjugation is an exact equivalence and carries the unique simple quotient to the unique simple quotient of the new standard object. Changing the representative introduces only inner conjugation. By uniqueness in the connected classification, $F_\gamma$ is exactly the stabilizer of the isomorphism class of this simple module. Apply the irreducible parametrization theorem for finite component groups to each orbit. Use \ref{H-componentGlobal} for globalization. Strict exactness after restriction to $N$, together with stability under components, detects closed subobjects.
 \end{proofnote}

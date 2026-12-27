@@ -8,16 +8,13 @@ import sys
 
 SRC = Path(__file__).resolve().parent / "src"
 KINDS = {
-    "definition": "定义", "theorem": "定理陈述", "problem": "比较任务",
-    "lemma": "引理", "proposition": "命题", "corollary": "推论",
-    "example": "例", "remark": "注记",
+    "definition": "Definition", "theorem": "Theorem", "problem": "Problem", "lemma": "Lemma",
+    "proposition": "Proposition", "corollary": "Corollary", "example": "Example", "remark": "Remark",
 }
-EVIDENCE_NAMES = {
-    "source": "有原文定位", "derived": "推导所得", "conditional": "条件命题",
-    "conjecture": "猜想", "unverified": "原文待核", "gap": "缺口",
-}
+EVIDENCE_NAMES = dict(source="Source located", derived="Derived", conditional="Conditional",
+                      conjecture="Conjecture", unverified="Source pending", gap="Gap")
 EVIDENCE = set(EVIDENCE_NAMES)
-PROOF_NAMES = {"complete": "完整证明", "draft": "证明草案", "reference": "文献论证"}
+PROOF_NAMES = {"complete": "Full proof", "draft": "Proof sketch", "reference": "Proof by reference"}
 PROOF_STATUS = set(PROOF_NAMES)
 PROVABLE = {"theorem", "lemma", "proposition", "corollary", "example"}
 ENV = "(" + "|".join(KINDS) + ")"
@@ -160,8 +157,11 @@ def read_book(src):
         raise ValueError("chapter list and chapter directory differ")
     for mode in ("print", "web"):
         entry = uncomment((src / (mode + ".tex")).read_text())
-        if INPUT.findall(entry) != ["common", "content"]:
-            raise ValueError(f"{mode} must load common and content once")
+        expected = ["common", "content"]
+        if mode == "print" and (src / "reading.tex").is_file():
+            expected.insert(1, "reading")
+        if INPUT.findall(entry) != expected:
+            raise ValueError(f"{mode} must load {expected} in order")
     (src / "common.tex").read_text()
     entries, proofs, sections, proposed_names = {}, {}, {}, {}
     proof_deps = {}
@@ -248,43 +248,43 @@ def dot(nodes):
 
 def markdown(nodes, order):
     lines = []
-    lines.append("# 全书逐条定理与对象索引\n")
-    lines.append("从共用正文生成，按依赖正序排列。条目标题链接到含假设、陈述、出处和待核项的原条目。\n")
-    lines.append("| 稳定编号 | 类型 | 条目 | 直接依赖 |")
+    lines.append("# Theorem and definition index\n")
+    lines.append("This index lists prerequisites first. Follow each title for hypotheses, statements, references and open checks.\n")
+    lines.append("| Tag | Type | Entry | Prerequisites |")
     lines.append("|---|---|---|---|")
     for key in order:
         deps, title, kind, file, line = nodes[key]
         tag = f'<a id="{key}"></a>'
-        url = f"../blueprint/src/chapters/{file.name}#L{line}"
-        parents = "、".join(f"[{d}](#{d})" for d in deps) or "—"
+        url = f"../src/chapters/{file.name}#L{line}"
+        parents = ", ".join(f"[{d}](#{d})" for d in deps) or "—"
         lines.append(f"| {tag}{key} | {KINDS[kind]} | [{title}]({url}) | {parents} |")
     return "\n".join(lines) + "\n"
 
 
 def catalog(book):
     """Print the evidence and proof inventory in the order of the shared source."""
-    lines = ["# 全书逐项证据与证明状态", "",
-             "按共用章源顺序列出稳定编号。证据列来自条目的 evidence 标记，"
-             "证明列来自与该编号关联的 proofnote；文献论证链接到引用所在的章源。", ""]
+    lines = ["# Evidence and proof status", "",
+             "Tags follow the reading order of the manuscript. "
+             "Each proof status links to the corresponding proof note in the TeX source.", ""]
     for number, file in enumerate(book.sections, 1):
         text = uncomment(file.read_text())
         command = re.search(r"\\chapter\*?(?=\s*\{)", text)
         title = arguments(text, command.end(), 1)[0][0] if command else file.stem
-        lines.extend([f"## 第 {number} 章　{title}", "",
-                      "| 稳定编号 | 条目 | 证据 | 关联论证 |", "|---|---|---|---|"])
+        lines.extend([f"## Chapter {number}. {title}", "",
+                      "| Tag | Entry | Evidence | Proof |", "|---|---|---|---|"])
         for key, entry in book.entries.items():
             if entry.file != file:
                 continue
             tag = f"[{key}](THEOREM-INDEX.md#{key})"
             title = entry.title.replace("|", r"\|")
-            target = f"[{title}](../blueprint/src/chapters/{file.name}#L{entry.line})"
-            evidence = EVIDENCE_NAMES.get(entry.evidence, "未标注")
+            target = f"[{title}](../src/chapters/{file.name}#L{entry.line})"
+            evidence = EVIDENCE_NAMES.get(entry.evidence, "Unspecified")
             proof = book.proofs.get(key)
             if proof:
-                proof_url = f"../blueprint/src/chapters/{proof.file.name}#L{proof.line}"
+                proof_url = f"../src/chapters/{proof.file.name}#L{proof.line}"
                 state = f"[{PROOF_NAMES[proof.status]}]({proof_url})"
             else:
-                state = "仅陈述" if entry.kind in PROVABLE else "—"
+                state = "Statement only" if entry.kind in PROVABLE else "—"
             lines.append(f"| {tag} | {target} | {evidence} | {state} |")
         lines.append("")
     return "\n".join(lines)

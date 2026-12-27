@@ -47,7 +47,7 @@ button, input { font: inherit; }
 #reader-contents h2 { font: 650 .94rem var(--sans); margin: .6rem 0; }
 #reader-contents details { counter-increment: chapter; border-top: 1px solid var(--border); padding: .52rem 0; }
 #reader-contents summary { cursor: pointer; font-weight: 530; }
-#reader-contents summary::before { content: counter(chapter,decimal-leading-zero) "　"; color: var(--rule); font-variant-numeric: tabular-nums; }
+#reader-contents summary::before { content: counter(chapter,decimal-leading-zero) "\2003"; color: var(--rule); font-variant-numeric: tabular-nums; }
 #reader-contents details[open] summary { color: var(--ink); font-weight: 650; }
 #reader-contents h3 { margin: 1rem 0 .4rem; font-size: .9rem; }
 #reader-contents ol { margin: .5rem 0; padding: 0 0 0 1.2rem; list-style: none; border-left: 1px solid var(--border); }

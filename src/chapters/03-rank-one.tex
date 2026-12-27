@@ -4,124 +4,124 @@ These calculations test signs, lattices and changes of normalization in the gene
 
 \section{Global coordinates in real rank one}\label{sec:R-section}
 
-\begin{definition}[上半平面截面]\label{R-section}
+\begin{definition}[A section over the upper half-plane]\label{R-section}
 \uses{G-lie}
-对 $G=SL(2,\mathbb R)$，令 $K=G_i$ 为分式线性作用在 $i$ 的稳定子。对 $z=x+iy$，取 $s(z)=\left(\begin{smallmatrix}\sqrt y&x/\sqrt y\\0&1/\sqrt y\end{smallmatrix}\right)$，则 $s(z)i=z$。
+For $G=SL(2,\mathbb R)$ let $K=G_i$ be the stabilizer of $i$ under the fractional linear action. For $z=x+iy$ set $s(z)=\left(\begin{smallmatrix}\sqrt y&x/\sqrt y\\0&1/\sqrt y\end{smallmatrix}\right)$. Then $s(z)i=z$.
 \record{R-section}{mathlib UpperHalfPlane.toSL2R}{rankone.section}
 \evidence{derived}
-\audit{此处 $A$ 取正对角分支。}
+\audit{Here $A$ is the positive diagonal component.}
 \end{definition}
 
-\begin{theorem}[唯一的光滑分解]\label{R-product}
+\begin{theorem}[Unique smooth factorization]\label{R-product}
 \uses{R-section}
-$g\mapsto(gi,s(gi)^{-1}g)$ 与 $(z,k)\mapsto s(z)k$ 互逆，$K=SO(2)$ 由求解 $gi=i$ 得到。两式光滑；写 $s(z)=n(x)a(\frac12\log y)$（$a(t)=\mathrm{diag}(e^t,e^{-t})$） 得 $N\times A\times K\simeq G$。取逆得 KAN。
+The maps $g\mapsto(gi,s(gi)^{-1}g)$ and $(z,k)\mapsto s(z)k$ are inverse. We obtain $K=SO(2)$ by solving $gi=i$. Both maps are smooth. Writing $s(z)=n(x)a(\frac12\log y)$ with $a(t)=\mathrm{diag}(e^t,e^{-t})$ gives $N\times A\times K\simeq G$. Inversion gives the KAN order.
 \record{R-product}{mathlib toSL2R_smul_I; explicit inverse}{rankone.product}
 \evidence{derived}
-\audit{上游连续性与本章显式光滑性分别登记。}
+\audit{We record continuity in the upstream library separately from the explicit smoothness argument here.}
 \end{theorem}
 \begin{proofnote}{R-product}{complete}
-写 $g=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$。解 $(ai+b)/(ci+d)=i$ 得 $a=d,b=-c$，行列式一给 $a^2+c^2=1$，稳定子为 $SO(2)$。截面的定义给 $s(z)i=z$，故 $s(gi)^{-1}g$ 固定 $i$。将其代回乘法映射恢复 $g$；反向在 $s(z)k$ 上作用于 $i$ 恢复 $z$，再左除截面恢复 $k$。分式作用无实上半平面内的极点，平方根在正半轴上光滑。写正对角因子 $a(\log y/2)$ 即得全局坐标；对全式取逆转换次序。
+Write $g=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$. Solving $(ai+b)/(ci+d)=i$ gives $a=d,b=-c$, and determinant one gives $a^2+c^2=1$. Thus the stabilizer is $SO(2)$. By definition of the section $s(z)i=z$, so $s(gi)^{-1}g$ fixes $i$. Substitution into the multiplication map recovers $g$. Conversely, letting $s(z)k$ act on $i$ recovers $z$, and left division by the section recovers $k$. The fractional linear action has no pole in the upper half-plane, and the square root is smooth on the positive half-line. Writing the positive diagonal factor as $a(\log y/2)$ gives global coordinates. Inverting the product reverses the order.
 \end{proofnote}
 
-\begin{theorem}[秩一覆盖的紧方向]\label{R-cover}
+\begin{theorem}[The compact direction of a rank-one cover]\label{R-cover}
 \uses{R-product,G-diff}
-对 $G$ 的每个连通覆盖，截面从单连通上半平面唯一提升（在 $i$ 取单位），同一逆公式给 $E\simeq\mathbb H\times p^{-1}K$。对 $m$ 重连通覆盖，角坐标模 $2\pi m$；通用覆盖角坐标取实数。
+For each connected covering of $G$ the section lifts uniquely from the simply connected upper half-plane with value the identity at $i$. The same inverse formula gives $E\simeq\mathbb H\times p^{-1}K$. In the connected $m$-fold covering the angular coordinate is taken modulo $2\pi m$. In the universal covering it ranges over the real line.
 \record{R-cover}{elementary lifting; Adams04}{rankone.cover}
 \evidence{derived}
-\audit{这是流形乘积，群律仍含因子。}
+\audit{This is a product of manifolds. The group law still involves a factor set.}
 \end{theorem}
 \begin{proofnote}{R-cover}{complete}
-上半平面可缩，$s(i)=1$，从而 $s$ 有唯一保持基点的光滑提升 $\tilde s$。令 $z=p(e)i$，则 $e\mapsto(z,\tilde s(z)^{-1}e)$ 与 $(z,u)\mapsto\tilde s(z)u$ 互逆；第二坐标正落在 $p^{-1}K$。乘积第一因子连通，连通 $E$ 的第二因子也连通。由此 $p^{-1}K$ 是 $SO(2)$ 的连通覆盖；实线向圆群的通用覆盖有核 $2\pi\mathbb Z$，指数 $m$ 的唯一子群是 $2\pi m\mathbb Z$。无限指数时子群为零。这个方法同时给坐标和覆盖周期。
+The upper half-plane is contractible and $s(i)=1$, so $s$ has a unique basepoint-preserving smooth lift $\tilde s$. Put $z=p(e)i$. Then $e\mapsto(z,\tilde s(z)^{-1}e)$ and $(z,u)\mapsto\tilde s(z)u$ are inverse, with the second coordinate ranging precisely over $p^{-1}K$. The first factor of the product is connected, and since $E$ is connected the second factor is connected as well. Thus $p^{-1}K$ is a connected cover of $SO(2)$. The universal cover of the circle by the real line has kernel $2\pi\mathbb Z$, whose unique subgroup of index $m$ is $2\pi m\mathbb Z$. The only subgroup of infinite index is zero. This gives both coordinates and covering periods.
 \end{proofnote}
 
-\begin{theorem}[两种 Cartan 与实 Weyl 群]\label{R-cartans}
+\begin{theorem}[The two Cartans and their real Weyl groups]\label{R-cartans}
 \uses{R-product}
-令 $a(t)=\mathrm{diag}(e^t,e^{-t})$，$r(u)$ 为正向旋转角 $u$ 的矩阵。$SL(2,\mathbb R)$ 的 Cartan 子群有两个共轭类，代表为 $H_s=\{\pm a(t)\}$ 和 $H_c=\{r(u)\}$。$N_G(H_s)/H_s$ 有二元，由 $r(\pi/2)$ 作用 $a(t)\mapsto a(-t)$；$N_G(H_c)/H_c$ 平凡。
-对正则半单 $X\in\mathfrak{sl}_2(\mathbb R)$，$X^2=-\det(X)I$。行列式为负时取实特征基；为正时 $X/\sqrt{\det X}$ 给复结构。对后者可换 $X$ 的符号以选正定向基，再归一化行列式。两类实线的中心化子即上式。交换实特征线可保定向；反转复结构的实反线性同构总反转定向。
+Put $a(t)=\mathrm{diag}(e^t,e^{-t})$ and let $r(u)$ be the matrix of positive rotation through angle $u$. The Cartan subgroups of $SL(2,\mathbb R)$ form two conjugacy classes represented by $H_s=\{\pm a(t)\}$ and $H_c=\{r(u)\}$. The group $N_G(H_s)/H_s$ has two elements, with $r(\pi/2)$ acting by $a(t)\mapsto a(-t)$. The group $N_G(H_c)/H_c$ is trivial.
+For regular semisimple $X\in\mathfrak{sl}_2(\mathbb R)$ we have $X^2=-\det(X)I$. For negative determinant take a real eigenbasis. For positive determinant $X/\sqrt{\det X}$ defines a complex structure. In the latter case one may change the sign of $X$ to choose a positively oriented basis and then normalize its determinant. The centralizers of the two real lines are the groups above. One can exchange the real eigenlines preserving orientation. Every antilinear isomorphism reversing the complex structure reverses real orientation.
 \record{R-cartans}{SL(2,R) matrix computation from Cayley--Hamilton}{rankone.realCartans}
 \evidence{derived}
-\audit{共轭的是 Cartan 子代数及其中心化子；椭圆生成元与其负元虽张成同一条线，却未必共轭。}
+\audit{The conjugacy assertions concern Cartan subalgebras and their centralizers. An elliptic generator and its negative span the same line but need not be conjugate.}
 \end{theorem}
 \begin{proofnote}{R-cartans}{complete}
-实 Cartan 子代数复化为 $\mathfrak{sl}_2(\mathbb C)$ 中的一维 Cartan，故可取非零半单生成元 $X$，其行列式非零。若特征值实且异号，选两个实特征向量，调符号和长度使基的行列式为一。若特征值为非实共轭对，则 $J=X/\sqrt{\det X}$ 满足 $J^2=-I$。以 $v,Jv$ 为基，必要时用 $-X$ 使定向为正，再同时缩放归一化。两种标准线的中心化子分别是行列式一的对角群与复标量单位圆。在分裂端，保持特征线集合的正规化子只多出交换两线的陪集，$r(\pi/2)$ 是代表。椭圆端若反转 $J$，相应映射反复线性，实行列式为负，故该陪集在基群中不存在。
+A real Cartan subalgebra complexifies to a one-dimensional Cartan in $\mathfrak{sl}_2(\mathbb C)$, so it has a nonzero semisimple generator $X$ with nonzero determinant. For real eigenvalues of opposite signs choose two real eigenvectors and adjust their signs and lengths to make the determinant of the basis one. For a nonreal conjugate pair the operator $J=X/\sqrt{\det X}$ satisfies $J^2=-I$. Take the basis $v,Jv$, using $-X$ if necessary to obtain positive orientation, and rescale both vectors together to normalize. The centralizers of the two standard lines are respectively the determinant-one diagonal group and the unit circle of complex scalars. In the split case the normalizer preserves the set of eigenlines and adds only the coset interchanging them, represented by $r(\pi/2)$. In the elliptic case a map reversing $J$ is complex antilinear and has negative real determinant, so this coset is absent in the base group.
 \end{proofnote}
 
-\begin{theorem}[分裂 Cartan 的全逆像与覆盖中心]\label{R-cartansLift}
+\begin{theorem}[The full preimage of the split Cartan and the center of a cover]\label{R-cartansLift}
 \uses{R-cartans,R-cover,G-diff}
-设 $p:E\to SL(2,\mathbb R)$ 为连通覆群。将 $r(u)$ 和 $a(t)$ 各自以单位元为起点提升为一参数子群 $\tilde r(u),\tilde a(t)$，置 $c=\tilde r(\pi)$。则
+Let $p:E\to SL(2,\mathbb R)$ be a connected covering group. Lift $r(u)$ and $a(t)$ from the identity to one-parameter subgroups $\tilde r(u),\tilde a(t)$ and put $c=\tilde r(\pi)$. Then
 \[
  Z(E)=p^{-1}(\{\pm I\})=\langle c\rangle,\quad
  \ker p=\langle c^2\rangle,\quad
  p^{-1}(H_s)=\langle c\rangle\times\tilde a(\mathbb R).
 \]
-在 $m$ 重覆盖中 $c$ 的阶为 $2m$，在通用覆盖中为无限阶。$p^{-1}(H_c)=\tilde r(\mathbb R)$。若 $p(x)$ 在基群中心，$[x,e]$ 对 $e\in E$ 连续取值于离散核，故恒等；中心的反向包含由满射得出。R-cover 给出整个旋转逆像，其中落在 $\pm I$ 上的点正是 $c$ 的幂。两个直积因子仅交于单位元，因为 $a(t)$ 正对角且单射。
+In the $m$-fold cover $c$ has order $2m$, and in the universal cover it has infinite order. We have $p^{-1}(H_c)=\tilde r(\mathbb R)$. If $p(x)$ is central in the base group, then $[x,e]$ varies continuously with $e\in E$ in the discrete kernel and hence is identically one. The reverse inclusion for the center follows by surjectivity. R-cover gives the whole preimage of the rotations. The points above $\pm I$ there are precisely the powers of $c$. The two direct factors intersect only in the identity because $a(t)$ is positive diagonal and injective in its parameter.
 \record{R-cartansLift}{R-cover; lifting over the two Cartans of SL(2,R)}{rankone.cartanPreimages}
 \evidence{derived}
-\audit{两种 Cartan 的全逆像在这个群族中均交换；一般实群的分裂 Cartan 可有多个独立的符号方向。}
+\audit{The full preimages of both Cartans are abelian in this family. A split Cartan for a more general real group may have several independent sign directions.}
 \end{theorem}
 \begin{proofnote}{R-cartansLift}{complete}
 \uses{G-centerPreimage}
-中心的全逆像是中心，可用 G-centerPreimage，或对固定元素用其交换子入离散核及 $E$ 连通。旋转逆像的角参数由 R-cover 决定；其中落在 $I$ 及 $\{\pm I\}$ 上的参数分别为 $2\pi j$ 与 $\pi j$。因而两种全逆像分别由 $c^2$ 和 $c$ 生成。分裂端 $A$ 为实线，其单位提升唯一；任取分裂 Cartan 上方一点，除去与其正对角坐标相同的提升，余下即在 $p^{-1}\{\pm I\}$。中心与该提升相交平凡，因为投影后 $a(t)=\pm I$ 迫使 $t=0$。乘法给直积及所列周期。
+The full preimage of the center is the center by G-centerPreimage, or by taking the commutator with a fixed element and using discreteness of the kernel and connectedness of $E$. R-cover gives the angular parameter of the rotation preimage. The angles above $I$ and $\{\pm I\}$ are respectively $2\pi j$ and $\pi j$. Thus the two preimages are generated by $c^2$ and $c$ respectively. On the split side $A$ is a real line and lifts uniquely from the identity. From any element over the split Cartan divide out the lift with the same positive diagonal coordinate. The remainder lies in $p^{-1}\{\pm I\}$. The center intersects the lifted line trivially, since after projection $a(t)=\pm I$ forces $t=0$. Multiplication gives the direct product and the indicated periods.
 \end{proofnote}
 
-\begin{theorem}[两种 Cartan 的酉参数与四阶元素]\label{R-weights}
+\begin{theorem}[Unitary parameters of both Cartans and elements of order four]\label{R-weights}
 \uses{R-cartansLift}
-在上述 $m$ 重连通覆盖，紧 Cartan 的酉特征为 $\tilde r(u)\mapsto e^{i\lambda u}$，$m\lambda\in\mathbb Z$。分裂 Cartan 的酉特征为 $c^j\tilde a(t)\mapsto\eta^j e^{i\nu t}$，$\eta^{2m}=1$ 且 $\nu\in\mathbb R$。这是圆群及向量群的连续酉特征分类与直积公式。在通用覆盖中 $\lambda\in\mathbb R$ 任取，$\eta\in U(1)$ 任取。两处指定相同核作用时须 $e^{2\pi i\lambda}=\eta^2$。
-二重覆盖中 genuine 要求 $c^2$ 作用为 $-1$，故 $\lambda\in\mathbb Z+\tfrac12$ 且 $\eta=\pm i$。投影到 $-I$ 的两个提升 $c,c^{-1}$ 均有四阶。
+In the connected $m$-fold cover above the unitary characters of the compact Cartan are $\tilde r(u)\mapsto e^{i\lambda u}$ with $m\lambda\in\mathbb Z$. Those of the split Cartan are $c^j\tilde a(t)\mapsto\eta^j e^{i\nu t}$ with $\eta^{2m}=1$ and $\nu\in\mathbb R$. This follows from the classification of continuous unitary characters of the circle and of vector groups and the direct product formula. In the universal cover both $\lambda\in\mathbb R$ and $\eta\in U(1)$ are arbitrary. The two characters agree on the kernel exactly when $e^{2\pi i\lambda}=\eta^2$.
+For a double cover genuineness requires $c^2$ to act by $-1$. Hence $\lambda\in\mathbb Z+\tfrac12$ and $\eta=\pm i$. Both lifts of $-I$, namely $c,c^{-1}$, have order four.
 \record{R-weights}{R-cartansLift; Adams--Trapa, proof of Prop. 6.2 for the order-four root element}{rankone.cartanWeights}
 \evidence{derived}
-\audit{只参数化 Cartan 上的酉特征。对一般离散核应指明具体核字符。}
+\audit{Only unitary characters of the Cartans are parametrized here. For a general discrete kernel specify the actual kernel character.}
 \end{theorem}
 \begin{proofnote}{R-weights}{complete}
-实线的连续酉特征为 $u\mapsto e^{i\lambda u}$，下降到角周期 $2\pi m$ 当且仅当 $\lambda m$ 为整数。对通用覆盖无需施加周期。分裂 Cartan 的两个直积因子可分别给特征；中心生成元值 $\eta$ 的唯一个周期约束是 $c$ 的阶数。核生成元在紧坐标对应 $2\pi$，在分裂坐标为 $c^2$，故相同核型要求 $e^{2\pi i\lambda}=\eta^2$。取 $m=2$ 并令此值为 $-1$ 即得半整数条件；$c$ 与 $c^{-1}$ 是 $-I$ 上的全部提升，平方皆为非平凡核元。
+The continuous unitary characters of the real line are $u\mapsto e^{i\lambda u}$. Such a character descends to angular period $2\pi m$ precisely when $\lambda m$ is integral. There is no period condition on the universal cover. The two direct factors of the split Cartan carry independent characters. The only period constraint on the value $\eta$ at the central generator is the order of $c$. The kernel generator has compact coordinate $2\pi$ and split expression $c^2$. Thus agreement of kernel types requires $e^{2\pi i\lambda}=\eta^2$. Taking $m=2$ and setting this value equal to $-1$ gives the half-integrality condition. The elements $c$ and $c^{-1}$ are all the lifts of $-I$ and both square to the nontrivial element of the kernel.
 \end{proofnote}
 
-\begin{theorem}[长根秩一子群检测连通覆盖]\label{R-longTest}
+\begin{theorem}[A long-root rank-one subgroup detects connected coverings]\label{R-longTest}
 \uses{G-cover,R-cover}
-设 $G$ 是定义在实数上的半单单连通代数群的实点，且 $\mathfrak g_0$ 实单；在 $\theta$ 稳定 Cartan 上取一条长实根或长非紧虚根 $\alpha$。其相应实根群 $M_\alpha\simeq SL(2,\mathbb R)$ 的包含诱导满射 $\pi_1(M_\alpha)\to\pi_1(G)$。因此每个连通覆盖在 $M_\alpha$ 上的拉回仍连通并保留原来的覆盖度，包括无限度：提升根群环路所得的核元素遍历全部核，纤维的每个点都能沿根群内的路连到单位元。
+Let $G$ be the real points of a simply connected semisimple algebraic group defined over the reals, with $\mathfrak g_0$ simple over the reals. On a $\theta$-stable Cartan take a long real or long noncompact imaginary root $\alpha$. Inclusion of the associated real rank-one group $M_\alpha\simeq SL(2,\mathbb R)$ induces a surjection $\pi_1(M_\alpha)\to\pi_1(G)$. Thus the pullback of every connected covering to $M_\alpha$ remains connected with the same covering degree, even in infinite degree. Lifts of loops in the rank-one group reach every kernel element. Each point of the fiber can therefore be connected to the identity by a path above this subgroup.
 \record{R-longTest}{Adams04, IMRN pp. 4032--4033, Thm. 1.5}{rankone.longRootDetectsCover}
 \evidence{source}
-\audit{单连通指代数群。结论使用 Adams 的基本群满射；短根或复根须另算基本群映射。}
+\audit{Simple connectivity here is algebraic. The conclusion uses Adams's surjectivity theorem for fundamental groups. Short or complex roots require a separate calculation of the map on fundamental groups.}
 \end{theorem}
 \begin{proofnote}{R-longTest}{reference}
 \uses{G-monodromy,G-components}
-Adams 2004 印刷 p.4045 把实根先经 Cayley 变换送为长非紧虚根，再将所得紧环面放入基本 Cartan 的极大紧环面 $T_K$。由命题 2.4、(2.11)，目标基本群写成 $R^\vee(G,T_K)/R^\vee(K,T_K)$，这里两个格按该文对紧环面限制根系的规范。由 (5.16)，根群紧方向生成环路在此商中取相应长余根之类。非零性的输入是该文 (3.6)；定理 1.4 给非平凡目标仅能为二阶循环群或无限循环群。前者由非零性即得满射；后者须用文中证明的长非紧余根类为原始生成元，仅有非零性不足。因而 $\pi_1(M_\alpha)\to\pi_1(G)$ 满。现在任取连通覆盖的核元 $d$；它为某个基点环路提升的终点。由满射，可把此环路类选在 $M_\alpha$ 内；同伦提升保证其终点仍为 $d$。根群全逆像中每点先用 $M_\alpha$ 的连通性提升一段路，再乘这样一个核元，故全逆像连通且纤维保留。余根格及原始性两步依赖 Adams 的结构定理；覆盖传递由本书的路径引理给出。
+Adams 2004, printed p. 4045, first sends a real root by a Cayley transform to a long noncompact imaginary root, then places the resulting compact torus in the maximal compact torus $T_K$ of a fundamental Cartan. Proposition 2.4 and (2.11) express the target fundamental group as $R^\vee(G,T_K)/R^\vee(K,T_K)$ with the two lattices in the paper's convention for the root systems restricted to the compact torus. By (5.16) the generating loop in the compact direction of the rank-one group gives the class of the coroot of the corresponding long root in this quotient. Nonvanishing comes from (3.6). Theorem 1.4 leaves as nontrivial possibilities only a cyclic group of order two and an infinite cyclic group. In the former case nonvanishing gives surjectivity. In the latter one needs the proof in the source that the coroot class of the long noncompact root is a primitive generator. Thus $\pi_1(M_\alpha)\to\pi_1(G)$ is surjective. Now take a kernel element $d$ of any connected covering. It is the endpoint of a lift of a based loop. By surjectivity that loop class can be represented in $M_\alpha$, and homotopy lifting keeps the endpoint $d$. Every point in the full preimage of the rank-one group can be obtained by lifting a path using connectedness of $M_\alpha$ and multiplying by such a kernel element. Thus the full preimage is connected and retains the entire fiber. The coroot lattice and primitivity steps use Adams's structure theorem. The passage to coverings uses the path lemma of this book.
 \end{proofnote}
 
 \section{Linearity and splitting}\label{sec:R-linearity}
 
-\begin{theorem}[群内 Weyl 代表的平方]\label{R-weylLift}
+\begin{theorem}[Squares of Weyl representatives in the group]\label{R-weylLift}
 \uses{R-cartans,R-cartansLift}
-设 $E$ 为 $SL(2,\mathbb R)$ 的连通覆盖，记 $w=\tilde r(\pi/2)$。分裂 Cartan 全逆像的正规化子中，非平凡 Weyl 陪集正是 $\{c^j\tilde a(t)w\}$。$w$ 将 $\tilde a(t)$ 共轭成 $\tilde a(-t)$ 且 $w^2=c$，故每个此类代表的平方是 $c^{2j+1}$。因此分裂 Cartan 的正规化子扩张在这些群中均没有群截面。
+Let $E$ be a connected cover of $SL(2,\mathbb R)$ and put $w=\tilde r(\pi/2)$. In the normalizer of the full preimage of the split Cartan the nontrivial Weyl coset is exactly $\{c^j\tilde a(t)w\}$. Conjugation by $w$ sends $\tilde a(t)$ to $\tilde a(-t)$, and $w^2=c$. Thus the square of each such representative is $c^{2j+1}$. In particular, in none of these groups does the normalizer extension of the split Cartan admit a group section.
 \record{R-weylLift}{Explicit normalizer computation from the two SL(2,R) Cartans}{rankone.normalizerSquare}
 \evidence{derived}
-\audit{可靠陈述。正规化子等于基群正规化子的全逆像；$c$ 为中心元，阶为偶数或无限，奇次幂不为单位。根反射在 Weyl 商中有阶二。对 $PSL(2,\mathbb R)$ 基群须重算中心商。}
+\audit{The computation uses that the normalizer is the full preimage of the base normalizer. The central element $c$ has even or infinite order, so its odd powers are nontrivial. The root reflection has order two in the Weyl quotient. For $PSL(2,\mathbb R)$ as base group one must recompute the central quotient.}
 \end{theorem}
 \begin{proofnote}{R-weylLift}{complete}
-满射下 $x$ 正规化全逆像当且仅当 $p(x)$ 正规化基群 Cartan。两个正规化子分别按 Cartan 取商，因此有相同的 Weyl 商。由 R-cartans 的矩阵代表知非单位陪集为 $\langle c\rangle\,\tilde a(\mathbb R)w$。共轭 $w\tilde a(t)w^{-1}$ 和 $\tilde a(-t)$ 都是同一基群路径的单位起点提升，故相等。$w^2=c$ 来自一参数群律。将代表自乘，裂向量与其逆相消，中心幂保留为 $c^{2j+1}$；在偶数阶或无限循环群里均非单位。因此阶二商群的生成元不能按同态截面提升。
+By surjectivity, $x$ normalizes the full preimage exactly when $p(x)$ normalizes the base Cartan. Taking the quotient of each normalizer by its Cartan therefore gives the same Weyl quotient. The matrix representative in R-cartans gives $\langle c\rangle\,\tilde a(\mathbb R)w$ as the nonidentity coset. The conjugate $w\tilde a(t)w^{-1}$ and the path $\tilde a(-t)$ lift the same base path starting at the identity, hence are equal. The equality $w^2=c$ follows from the one-parameter group law. Squaring the representative cancels the split vector with its inverse and leaves the central power $c^{2j+1}$. This is nontrivial both in a cyclic group of even order and in an infinite cyclic group. The generator of the quotient of order two therefore has no lift by a homomorphic section.
 \end{proofnote}
 
-\begin{theorem}[秩一覆盖的最大有限维可见商]\label{R-linearResidual}
+\begin{theorem}[The largest quotient detected by finite-dimensional representations of a rank-one cover]\label{R-linearResidual}
 \uses{R-cartansLift,G-periodDescent}
-对上述任一连通 $p:E\to SL(2,\mathbb R)$，所有有限维连续复表示的核之交恰为 $\langle c^2\rangle=\ker p$。因此 $SL(2,\mathbb R)$ 是由 $p$ 给出的线性商，所有有限维表示均唯一经其分解。任意非平凡连通覆盖均非线性；这包括有限核和无限核。
+For any connected cover $p:E\to SL(2,\mathbb R)$ as above, the intersection of the kernels of all continuous finite-dimensional complex representations is exactly $\langle c^2\rangle=\ker p$. Thus $SL(2,\mathbb R)$ is the linear quotient given by $p$ and every such representation factors through it uniquely. Every nontrivial connected cover is nonlinear, for both finite and infinite kernel.
 \record{R-linearResidual}{Integration of finite-dimensional sl(2,C)-modules to SL(2,C); Knapp I.10--11}{rankone.finiteDimensionalResidual}
 \evidence{derived}
-\audit{可靠陈述。微分并复化后积分到单连通 $SL(2,\mathbb C)$，与原表示在连通 $E$ 上微分相同；拉回标准二维表示则恰有核 $\ker p$。实表示复化给相同判据。无穷维酉表示不受此限制。}
+\audit{Differentiate, complexify and integrate to the simply connected group $SL(2,\mathbb C)$. The resulting pullback has the same differential on connected $E$ as the original representation. Pullback of the defining two-dimensional representation has kernel exactly $\ker p$. Complexifying real representations gives the same criterion. This restriction does not apply to infinite-dimensional unitary representations.}
 \end{theorem}
 \begin{proofnote}{R-linearResidual}{complete}
-设 $\rho:E\to GL(V)$ 是有限维连续复表示。Lie 群之间连续同态自动光滑。微分复线性延拓为 $\mathfrak{sl}_2(\mathbb C)$ 表示，按单连通积分定理得 $SL(2,\mathbb C)$ 的表示；该复群由极分解形变收缩到 $SU(2)\simeq S^3$，确实单连通。经标准实嵌入及 $p$ 拉回，所得表示与 $\rho$ 在指数元处相同，因为二者微分相同；连通群由指数邻域生成，故处处相同。于是 $\ker p$ 包含于每个表示的核。反向取标准二维表示的拉回，其核就是 $\ker p$。此法避免逐一列出所有最高权。
+Let $\rho:E\to GL(V)$ be a continuous finite-dimensional complex representation. Continuous homomorphisms of Lie groups are smooth. The differential extends complex linearly to a representation of $\mathfrak{sl}_2(\mathbb C)$, which integrates by simple connectivity to a representation of $SL(2,\mathbb C)$. Indeed polar decomposition retracts this complex group by deformation onto $SU(2)\simeq S^3$, so it is simply connected. Pulling back by the standard real inclusion and $p$ gives a representation agreeing with $\rho$ on exponentials because their differentials coincide. A connected group is generated by an exponential neighborhood, so they agree everywhere. Hence $\ker p$ lies in every such kernel. Conversely the pullback of the standard two-dimensional representation has kernel exactly $\ker p$. This avoids enumerating the highest weights.
 \end{proofnote}
 
-\begin{theorem}[非紧中心对群上平方可积性的障碍]\label{R-centralIntegrability}
+\begin{theorem}[A noncompact center obstructs square integrability on the group]\label{R-centralIntegrability}
 \uses{R-cartansLift,U-action}
-设局部紧第二可数群 $G$ 的闭中心子群 $Z$ 非紧，强连续酉表示 $\pi$ 中 $Z$ 以一个酉特征作用。则 $\pi$ 的任一非零矩阵系数 $f$ 都不在 $L^2(G,dg)$。特别地，$SL(2,\mathbb R)$ 的通用覆盖上不可约酉表示满足这一障碍。
+Suppose a second countable locally compact group $G$ has a noncompact closed central subgroup $Z$. Let $\pi$ be a strongly continuous unitary representation on which $Z$ acts by a single unitary character. Then no nonzero matrix coefficient of $\pi$, say $f$, belongs to $L^2(G,dg)$. This applies in particular to irreducible unitary representations of the universal cover of $SL(2,\mathbb R)$.
 \record{R-centralIntegrability}{Haar invariance and the unitary Schur lemma; comparison with discrete series modulo center}{rankone.centralIntegrabilityObstruction}
 \evidence{derived}
-\audit{可靠陈述。$|f|$ 在 $Z$ 平移下不变。取紧的正测度邻域使其上 $|f|$ 有正下界，非紧 $Z$ 给该邻域无穷多互不相交的平移。通用覆盖的中心无限离散。模中心平方可积性则考察 $G/Z$ 上 $|f|^2$ 的积分。}
+\audit{The absolute value $|f|$ is invariant under translation by $Z$. Choose a compact neighborhood of positive measure where $|f|$ has a positive lower bound. Noncompactness of $Z$ gives infinitely many disjoint translates of that neighborhood. The center of the universal cover is infinite discrete. Square integrability modulo the center instead concerns the integral on $G/Z$ of $|f|^2$.}
 \end{theorem}
 \begin{proofnote}{R-centralIntegrability}{complete}
 \uses{U-schur}
-矩阵系数连续；在一处不为零则存在紧的正 Haar 测度邻域 $C$ 和 $\epsilon>0$，使 $|f|\ge\epsilon$ 于 $C$。已选 $z_1,\ldots,z_n\in Z$ 后，$\bigcup_i z_i CC^{-1}$ 是紧集；$Z$ 闭且非紧，故可取 $z_{n+1}$ 于其外。于是各 $z_i C$ 两两不交。中心酉特征保证这些平移上仍有同一下界，Haar 不变性遂使平方积分发散。不可约酉表示的中心酉算子由 Schur 引理为标量；R-cartansLift 给通用覆盖的非紧闭中心。
+Matrix coefficients are continuous. A nonzero value therefore gives a compact neighborhood $C$ of positive Haar measure and $\epsilon>0$ with $|f|\ge\epsilon$ on $C$. Given $z_1,\ldots,z_n\in Z$, the union $\bigcup_i z_i CC^{-1}$ is compact. Since $Z$ is closed and noncompact, choose $z_{n+1}$ outside it. The translates $z_i C$ are thus pairwise disjoint. The unitary central character gives the same lower bound on every translate, so Haar invariance forces the squared integral to diverge. In an irreducible unitary representation central unitaries are scalar by Schur's lemma. R-cartansLift gives the noncompact closed center of the universal cover.
 \end{proofnote}
 
 \begin{theorem}[Which global hypotheses survive in the basic examples]\label{G-test}
@@ -139,733 +139,733 @@ The same calculation gives the connected $SL_2$ case. The double cover inherits 
 
 \section{Unitarity along a ladder of compact types}\label{sec:R-principalLattice}
 
-\begin{definition}[实秩一归一化诱导与紧型格]\label{R-principalLattice}
+\begin{definition}[Normalized induction in real rank one and the compact weight lattice]\label{R-principalLattice}
 \uses{R-cartansLift,R-weights,L-induce,L-compactTypes}
-在连通 $m$ 重覆盖 $E\to SL(2,\mathbb R)$，取上三角抛物的全逆像。写 $c=\tilde r(\pi)$；对 $\eta^{2m}=1$、$s\in\mathbb C$，令 $I(\eta,s)$ 为右平移的归一化诱导。具体取满足
+In the connected $m$-fold cover $E\to SL(2,\mathbb R)$ take the full preimage of the upper triangular parabolic. Write $c=\tilde r(\pi)$. For $\eta^{2m}=1$ and $s\in\mathbb C$ let $I(\eta,s)$ be normalized induction by right translation, realized on the smooth functions satisfying
 \[
  f(c^\ell\tilde a(t)\tilde n(x)g)=\eta^\ell e^{(1+s)t}f(g)
 \]
-的光滑函数。$s$ 对应 C-rankPrincipal 的 $\nu$；实数 $1$ 来自 $\delta^{1/2}(a(t))=e^t$。令 $b\in(-1,1]$ 由 $e^{i\pi b}=\eta$ 确定。紧图像的有限向量以 $e_j(\tilde r(u))=e^{iju}$ 为基，$j\in b+2\mathbb Z$。每个权出现一次，$mb\in\mathbb Z$；核元 $c^2$ 作用为 $\eta^2$。
+Here $s$ corresponds to the parameter in C-rankPrincipal denoted by $\nu$. The real number $1$ comes from $\delta^{1/2}(a(t))=e^t$. Let $b\in(-1,1]$ be determined by $e^{i\pi b}=\eta$. In the compact picture the finite vectors have basis $e_j(\tilde r(u))=e^{iju}$ for $j\in b+2\mathbb Z$. Each weight occurs once, $mb\in\mathbb Z$, and the kernel element $c^2$ acts by $\eta^2$.
 \record{R-principalLattice}{This compact picture from L-induce and R-weights; linear parity comparison in Tan--Yao--Yu, sec. 3.2}{rankone.finiteCoverPrincipalSeries}
 \evidence{derived}
-\audit{覆盖次数固定为有限，故紧方向是周期 $2\pi m$ 的圆。在双覆盖上 genuine 当且仅当 $\eta=\pm i$；$\eta=-1$ 的奇整权主系列仍下降到线性底群。}
+\audit{The covering degree is finite, so the compact direction is a circle of period $2\pi m$. On a double cover the principal series is genuine exactly when $\eta=\pm i$. The odd integral weight principal series with $\eta=-1$ still descends to the linear base group.}
 \end{definition}
 
-\begin{lemma}[主系列的升降系数]\label{R-principalLadder}
+\begin{lemma}[Raising and lowering coefficients of the principal series]\label{R-principalLadder}
 \uses{R-principalLattice}
-记 $D=\mathrm{diag}(1,-1)$，$S=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$，$J=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$。取 $X_+=D-iS$ 和 $X_-=D+iS$，则
+Write $D=\mathrm{diag}(1,-1)$, $S=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ and $J=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$. Taking $X_+=D-iS$ and $X_-=D+iS$ we have
 \[
  dI(J)e_j=ij e_j,\qquad dI(X_+)e_j=(1+s+j)e_{j+2},\qquad
  dI(X_-)e_j=(1+s-j)e_{j-2}.
 \]
 \record{R-principalLadder}{Direct differentiation of normalized right translation; compare the linear model in Tan--Yao--Yu, sec. 3.2}{rankone.principalLadder}
 \evidence{derived}
-\audit{逆时针旋转固定 $J$ 的符号。把 $a(t)$ 的对数参数换成根值 $2t$ 时必须同步换算 $s$。}
+\audit{Counterclockwise rotation fixes the sign of $J$. Changing from the logarithmic parameter of $a(t)$ to the root value $2t$ requires a corresponding conversion of $s$.}
 \end{lemma}
 \begin{proofnote}{R-principalLadder}{complete}
-由 $[J,D]=2S$ 与 $[J,S]=-2D$，算子 $X_\pm$ 将权移至 $j\pm2$，每个新权空间一维。求常数只须在单位元求值，各 $e_j(1)=1$。沿 $D$ 求导给 $s+1$。记 $N$ 为右上角等于一的标准幂零矩阵；因 $S=2N+J$，且诱导函数在单位处沿 $N$ 的导数为零，沿 $S$ 的导数是 $ij$。分别取 $D-iS$ 与 $D+iS$ 即得两式。这里在秩一模型中微分，省去高秩正规化交织算子的标量选择。
+By $[J,D]=2S$ and $[J,S]=-2D$ the operators $X_\pm$ shift the weight to $j\pm2$, and each new weight space is one-dimensional. To find the constants it suffices to evaluate at the identity since $e_j(1)=1$ for all the basis vectors. Differentiation along $D$ gives $s+1$. Let $N$ be the standard nilpotent matrix with entry one in the upper right corner. Since $S=2N+J$ and the derivative of an induced function at the identity along $N$ vanishes, the derivative along $S$ is $ij$. Taking $D-iS$ and $D+iS$ gives the two formulas. This differentiation in the rank-one model avoids choosing the scalar of a higher-rank normalized intertwiner.
 \end{proofnote}
 
-\begin{lemma}[Hermitian 型的相邻权比]\label{R-signatureRatio}
+\begin{lemma}[Ratios of a Hermitian form on adjacent weights]\label{R-signatureRatio}
 \uses{R-principalLadder,AT-signature}
-设 $s\in\mathbb R$。取第一变量线性的 Hermitian 型，令 $h_j=(e_j,e_j)\in\mathbb R$。在代数紧有限部分，不变型逐一对应于满足下式的实序列，非等权向量相互正交：
+Let $s\in\mathbb R$. For a Hermitian form linear in its first variable put $h_j=(e_j,e_j)\in\mathbb R$. On the algebraic compact-finite part, distinct weights are orthogonal for any invariant form. The invariant forms correspond bijectively to real sequences satisfying
 \[
  (j+1+s)h_{j+2}=(j+1-s)h_j\qquad (j\in b+2\mathbb Z).
 \]
-当分母不为零且 $h_j\ne0$，相邻系数之比为 $(j+1-s)/(j+1+s)$。在可约壁上保留未除的等式。
+When the denominator is nonzero and $h_j\ne0$ the ratio of successive coefficients is $(j+1-s)/(j+1+s)$. On reducibility walls retain the undivided equation.
 \record{R-signatureRatio}{Invariant form criterion from AT-signature; direct computation with R-principalLadder}{rankone.adjacentHermitianRatio}
 \evidence{derived}
-\audit{每个权的相对符号决定其惯性；整体正负须统一选择。实参数保证共轭标量等于原标量。}
+\audit{The relative signs determine the inertia on the weight lines. Make a single choice of overall sign. Reality of the parameter ensures that conjugating the scalar leaves it unchanged.}
 \end{lemma}
 \begin{proofnote}{R-signatureRatio}{complete}
-紧圆的不同酉特征由某个旋转区分，其上不变性迫使相应矩阵元为零。实 Lie 代数不变性推广到复化后是 $(Xv,w)+(v,\overline X w)=0$。在 $X=X_+$、$v=e_j$、$w=e_{j+2}$ 上代入升降系数就得等式。反向对角型满足这一等式及其共轭，所有非相邻的交叉项自动为零；$J$ 以纯虚系数作用。$J,X_+,X_-$ 张成复化 Lie 代数，故已验证全部不变条件。
+A rotation distinguishes any two different unitary characters of the compact circle. Invariance under this rotation forces the corresponding matrix entry to vanish. Extending invariance for the real Lie algebra to the complexification gives $(Xv,w)+(v,\overline X w)=0$. With $X=X_+$, $v=e_j$ and $w=e_{j+2}$ substitute the raising and lowering coefficients to obtain the relation. Conversely for a diagonal form satisfying this relation and its conjugate, all cross terms between nonadjacent weights vanish automatically. The action of $J$ has purely imaginary coefficients. Since $J,X_+,X_-$ span the complexified Lie algebra this verifies every invariance condition.
 \end{proofnote}
 
-\begin{theorem}[实参数开区间与酉完备化]\label{R-complementaryInterval}
+\begin{theorem}[The open real parameter interval and unitary completion]\label{R-complementaryInterval}
 \uses{R-signatureRatio}
-令 $\delta=\min_{j\in b+2\mathbb Z}|j+1|=1-|b|$。对 $\delta>0$，实参数下整个 $I(\eta,s)$ 的紧有限模具有正定不变型，当且仅当 $|s|<\delta$。在此区间该模不可约，其不变型唯一至实标量；正定型给连通覆盖 $E$ 的强连续酉完备化。对 $\delta=0$（奇整权格），正定型存在当且仅当 $s=0$。
+Put $\delta=\min_{j\in b+2\mathbb Z}|j+1|=1-|b|$. For $\delta>0$ and real parameter, the compact-finite module of the entire $I(\eta,s)$ admits a positive definite invariant form exactly when $|s|<\delta$. In this interval the module is irreducible, its invariant form is unique up to a real scalar and a positive definite form gives a strongly continuous unitary completion for the connected covering group $E$. For $\delta=0$, the odd integral weight lattice, a positive definite form exists exactly at $s=0$.
 \record{R-complementaryInterval}{Derived from R-signatureRatio with the smooth compact model; AT-signature in multiplicity one}{rankone.complementaryInterval}
 \evidence{derived}
-\audit{参数域是实轴。纯虚轴另由归一化酉诱导处理。断言针对整个标准模，第一可约点处的不可约子商须分别检验。}
+\audit{The parameter here is real. The purely imaginary axis is treated separately by normalized unitary induction. This assertion concerns the whole standard module. At the first reducibility point its irreducible subquotients must be tested individually.}
 \end{theorem}
 \begin{proofnote}{R-complementaryInterval}{complete}
-若 $|s|<\delta$，相邻权比处处为正且双向可逆。置 $h_b=1$，向两端递推给唯一正定型。所有升降系数均非零，作用从任一权线生成全模；任一非零代数子模内可用 $J$ 的多项式从有限权和取出其中一条权线，遂得不可约。若 $|s|>\delta$，在达到最小值的边，两系数异号，不能同时取两个正数；若 $|s|=\delta>0$，该边一系数为零另一非零，也无法正定。$\delta=s=0$ 时取全体 $h_j=1$。
-对上述正定型，当 $|j|$ 充分大时，相邻比值及其倒数的对数绝对值均至多为 $C/(1+|j|)$。求和可得 $h_j$ 至多多项式增长。因此对光滑紧图像上的 Fourier 级数，型由快速衰减系数绝对收敛地给出且连续。光滑函数的 Fourier 截断在光滑拓扑稠密；实 Lie 代数沿右平移的微分为连续微分算子，故其斜对称性延及全部光滑函数。沿每个一参数群对两个光滑向量的型求导得零。连通 $E$ 由指数元生成，所以群作用保型并按等距延拓到完备化。光滑向量轨道映射连续，等距性和稠密性给全空间强连续。此论证可用于有限覆盖而无须先证明其酉对偶分类。
+If $|s|<\delta$, all adjacent ratios are positive and invertible in both directions. Setting $h_b=1$ and iterating towards both ends gives the unique normalized positive definite form. All raising and lowering coefficients are nonzero, so the action generates the full module from any weight line. In a nonzero algebraic submodule a polynomial in $J$ extracts one weight line from a nonzero finite weight sum, proving irreducibility. If $|s|>\delta$, the coefficients on an edge attaining the minimum have opposite signs, precluding positive values on both weight lines. If $|s|=\delta>0$, one coefficient vanishes on this edge and the other does not, again ruling out positive definiteness. For $\delta=s=0$ take all $h_j=1$.
+For the positive definite form above and sufficiently large $|j|$, the absolute logarithms of the adjacent ratio and its reciprocal are bounded by $C/(1+|j|)$. Summation shows that $h_j$ grows at most polynomially. Rapid decay of Fourier coefficients therefore gives an absolutely convergent continuous form on the smooth compact picture. Fourier truncations of smooth functions are dense in the smooth topology. Differentiation of right translations by the real Lie algebra gives continuous differential operators, so their skew symmetry extends to all smooth functions. The derivative of the form on a pair of smooth vectors translated along a one-parameter group is zero. The connected group $E$ is generated by exponentials, so the action preserves the form and extends by isometries to the completion. Continuity of the orbit maps of smooth vectors, isometry and density give strong continuity on the entire space. This proof applies to finite covers without a prior classification of their unitary duals.
 \end{proofnote}
 
-\begin{proposition}[第一个壁上的子模、商与半正定型]\label{R-complementaryWall}
+\begin{proposition}[Submodules, quotients and semidefinite forms on the first wall]\label{R-complementaryWall}
 \uses{R-principalLadder,R-signatureRatio,R-complementaryInterval}
-设 $0<b<1$，$\delta=1-b$。在 $s=\delta$，权 $j\le b-2$ 的负端为不可约最高权子模，商为从 $b$ 起的不可约最低权模；在 $s=-\delta$，权 $j\ge b$ 的正端为最低权子模，商为以 $b-2$ 为最高权的模。两端情形的短正合列都不分裂，两个简单因子各自可酉化。$-1<b<0$ 时以 $-b$ 的结论反转全部紧权得到相应陈述。
-若 $b=0$，则 $s=1$ 时权 $j\le-2$ 与 $j\ge2$ 的两端直和为子模，商是平凡模；$s=-1$ 时平凡线是子模，商为两个端模的直和。若 $b=1$，则 $s=0$ 时奇权模自身是权 $j\le-1$、$j\ge1$ 两个不可约酉端模的直和。
+Suppose $0<b<1$ and put $\delta=1-b$. At $s=\delta$ the negative tail of weights $j\le b-2$ is an irreducible highest weight submodule and the quotient is an irreducible lowest weight module starting at $b$. At $s=-\delta$ the positive tail of weights $j\ge b$ is a lowest weight submodule and the quotient has highest weight $b-2$. At both endpoints the short exact sequence is nonsplit and the two simple factors are individually unitarizable. For $-1<b<0$ reverse all the compact weights in the result for $-b$.
+For $b=0$, at $s=1$ the sum of the tails $j\le-2$ and $j\ge2$ is a direct sum submodule with trivial quotient. At $s=-1$ the trivial line is a submodule and the quotient is the direct sum of the two tails. For $b=1$ at $s=0$ the odd weight module itself is the direct sum of the two irreducible unitary tails of weights $j\le-1$ and $j\ge1$.
 \record{R-complementaryWall}{Direct endpoint calculation; Tan--Yao--Yu, secs. 3.2--3.3 for the odd linear zero-parameter example}{rankone.complementaryEndpoints}
 \evidence{derived}
-\audit{壁上的可酉简单商与整个标准模的酉性分开。负 $b$ 的反射由矩阵外自同构实现，改变实际中心型。}
+\audit{Distinguish a unitarizable simple quotient on the wall from unitarity of the entire standard module. For negative $b$ reflection is implemented by an outer automorphism given by matrix conjugation, changing the actual central type.}
 \end{proposition}
 \begin{proofnote}{R-complementaryWall}{complete}
-当 $0<b<1$ 时唯一达到 $\delta$ 的边是 $(b-2,b)$。$s=\delta$ 时其向上系数为零，向下系数为 $2\delta$；$s=-\delta$ 时正好反向。其余边的两个系数均非零。由一维紧型和升降算子可得所列子模与商，且每条端链内由任一权生成全链。若有不变补空间，它必须含商所对应的各条原权线，但非零的横壁箭头会将其中一条送入子模，矛盾。用 $\mathrm{diag}(1,-1)$ 的共轭保上三角抛物和裂坐标，反转紧圆与其中心生成元；该自同构提升到通用覆盖并保存角周期子群，所以 $b$ 与 $-b$ 互换。
-对 $b=0$，两条特殊边是 $(-2,0),(0,2)$。逐一代入可见 $s=1$ 时从 $0$ 到两端的箭头非零，返回的箭头为零；$s=-1$ 时恰相反。$b=1,s=0$ 时 $(-1,1)$ 的两个箭头都为零，得到直和。
-为验证端模的酉性，先对其中每个简单商令被除去的权系数 $h_j=0$，在保留的连通权链内由一条正系数递推。内部比值均为正，壁上未除的等式恰允许上述零值，故在整个光滑紧图像上得到连续半正定不变型；多项式增长与群不变性沿用 R-complementaryInterval。除去根基并完备化就得到该商的酉表示。壁上的简单子模也可在相反参数作为简单商实现：每条链的相邻往返系数的乘积为 $s^2-(j+1)^2$，在 $s$ 与 $-s$ 相同。固定端点的一条权线并逐权缩放基，使沿链向外的一个系数匹配；乘积相等保证反向的系数也匹配。边界上多余的箭头在子模及商中均为零，故这给紧有限模同构。奇权零参数的两端可直接分别取相应投影的半正定型。
+For $0<b<1$ the unique edge attaining $\delta$ is $(b-2,b)$. At $s=\delta$ its upward coefficient vanishes and its downward coefficient is $2\delta$. At $s=-\delta$ the directions reverse. On all other edges both coefficients are nonzero. The one-dimensional compact types and the raising and lowering operators give the listed submodules and quotients. Every weight on either tail generates that entire tail. An invariant complement would have to contain the original weight lines corresponding to the quotient, yet the nonzero arrow across the wall would send one of them into the submodule. Conjugation by $\mathrm{diag}(1,-1)$ preserves the upper triangular parabolic and the split coordinate, reversing the compact circle and its central generator. This automorphism lifts to the universal cover and preserves the angular period subgroup, interchanging $b$ and $-b$.
+For $b=0$ the two special edges are $(-2,0),(0,2)$. Direct substitution at $s=1$ gives nonzero arrows from $0$ towards both tails and zero arrows in the opposite directions. At $s=-1$ the directions reverse. For $b=1,s=0$ both arrows on $(-1,1)$ vanish, giving the direct sum.
+To prove unitarity of the tails, first for each simple quotient set $h_j=0$ on the discarded weights and iterate from a positive coefficient along the remaining connected string. All internal ratios are positive and the undivided equations at the wall permit exactly these zeros. This gives a continuous positive semidefinite invariant form on the full smooth compact picture, by the polynomial growth and group invariance arguments of R-complementaryInterval. Quotienting by the radical and completing gives the unitary representation for that quotient. Each simple submodule at a wall is also a simple quotient at the opposite parameter. Indeed, on each string the product of the adjacent coefficients in the two directions is $s^2-(j+1)^2$, the same at $s$ and $-s$. Fix a basis on the endpoint weight line and rescale the successive basis vectors so that the outward coefficients agree. Equality of products ensures agreement of the reverse coefficients. The extra arrows at the boundary vanish in both the submodule and the quotient, giving an isomorphism of compact-finite modules. For the odd weights at zero parameter take directly the semidefinite forms given by the projections onto the two tails.
 \end{proofnote}
 
-\begin{corollary}[球面、奇权及 genuine 双覆盖的区别]\label{R-metaplecticComplement}
+\begin{corollary}[Spherical and odd principal series and the genuine double cover]\label{R-metaplecticComplement}
 \uses{R-complementaryInterval,R-complementaryWall,R-weights}
-基群的球面主系列取 $b=0$，其实参数互补系列在 $0<|s|<1$；零参数亦酉。第一正端点 $s=1$ 的球面商是平凡表示。基群的奇权主系列 $b=1$ 没有非零实参数的互补区间。对 metaplectic 双覆盖，$\eta=\pm i$ 分别取 $b=\pm\tfrac12$；两种真正中心型的互补系列均在 $0<|s|<\tfrac12$，零参数也正定。在 $s=\tfrac12$，$b=\tfrac12$ 的简单商最低权为 $\tfrac12$，子模最高权为 $-\tfrac32$；$b=-\tfrac12$ 的简单商最高权为 $-\tfrac12$，子模最低权为 $\tfrac32$。这些子商的覆盖核仍作用为 $-1$。
+For the spherical principal series of the base group take $b=0$. Its complementary series has real parameters $0<|s|<1$, and the zero parameter is unitary as well. At the first positive endpoint $s=1$ the spherical quotient is trivial. The odd weight principal series of the base group with $b=1$ has no complementary interval of nonzero real parameters. For the metaplectic double cover $\eta=\pm i$ corresponds respectively to $b=\pm\tfrac12$. Both genuine central types have complementary series for $0<|s|<\tfrac12$ and a positive definite form at zero. At $s=\tfrac12$, for $b=\tfrac12$ the simple quotient has lowest weight $\tfrac12$ and the submodule highest weight $-\tfrac32$. For $b=-\tfrac12$ the simple quotient has highest weight $-\tfrac12$ and the submodule lowest weight $\tfrac32$. The covering kernel still acts by $-1$ on these subquotients.
 \record{R-metaplecticComplement}{Specialization of the real finite-cover calculation; compare AT12, sec. 6 for order-four root elements}{rankone.metaplecticComplementaryTest}
 \evidence{derived}
-\audit{这是实群及其指定双覆盖的归一化实参数。AT-complexRankOne 讨论另一实 Lie 群 $SL(2,\mathbb C)$。此处一维紧型的递推只检查一个根方向，不能据此推出高秩标准模酉性或 FPP 内部分类。}
+\audit{These are the normalized real parameters for this real group and its specified double cover. AT-complexRankOne concerns the different real Lie group $SL(2,\mathbb C)$. The recurrence on one-dimensional compact types tests one root direction only. It gives neither a unitarity criterion for higher-rank standard modules nor a classification inside the FPP.}
 \end{corollary}
 \begin{proofnote}{R-metaplecticComplement}{complete}
-有限核酉字符确定紧型格。把 $b=0,1,\tfrac12,-\tfrac12$ 代入 $\delta=1-|b|$ 得四种范围。双覆盖的正端点 $b=\tfrac12$ 只有 $(-\tfrac32,\tfrac12)$ 这一条壁边；反转紧权即得另一个中心型。子模和商的中心作用继承自母模，$\eta^2=-1$ 保证二者均 genuine。整个端点诱导的正定性则由 R-signatureRatio 的未除等式排除。
+The character of the finite center fixes the compact weight lattice. Its restriction to the covering kernel alone does not distinguish the two genuine central types. Substitute $b=0,1,\tfrac12,-\tfrac12$ into $\delta=1-|b|$ to obtain the four ranges. At the positive endpoint of the double cover with $b=\tfrac12$ the only wall edge is $(-\tfrac32,\tfrac12)$. Reversing compact weights gives the other central type. Submodule and quotient inherit the central action of the ambient module, and $\eta^2=-1$ makes both genuine. The undivided relation in R-signatureRatio rules out positive definiteness for the entire induced module at the endpoint.
 \end{proofnote}
 
-\begin{theorem}[双覆盖第一壁的签名分次]\label{R-genuineSignatureWall}
+\begin{theorem}[Graded signatures on the first wall of the double cover]\label{R-genuineSignatureWall}
 \uses{R-signatureRatio,R-complementaryWall}
-取 $\eta=i$，令 $s$ 在 $\tfrac12$ 附近实解析变化，令 $h_{1/2}(s)=1$。以 $u=s-\tfrac12$ 为有向局部参数，对归一化型按 $u$ 的消失阶取 Jantzen 滤过。第零分次恰含权 $j=\tfrac12+2n$、$n\ge0$，其首项型正定。第一次分次恰含 $j\le-\tfrac32$ 的全部允许权，其首项型负定；以后各层为零。因而 $0<s<\tfrac12$ 时所有权的签名系数为 $1$，在 $\tfrac12<s<\tfrac32$ 时上端为 $1$，下端为 $\zeta$，其中 $\zeta$ 表示单个负方向。$\eta=-i$ 时反转紧权得到结果。
+Take $\eta=i$, let $s$ vary real analytically near $\tfrac12$ and set $h_{1/2}(s)=1$. With oriented local parameter $u=s-\tfrac12$, form the Jantzen filtration by order of vanishing in $u$ of the normalized form. Degree zero consists precisely of the weights $j=\tfrac12+2n$ for $n\ge0$ and has positive definite leading form. Degree one consists of all allowed weights $j\le-\tfrac32$ and has negative definite leading form. All higher layers vanish. Thus for $0<s<\tfrac12$ every weight has signature coefficient $1$. For $\tfrac12<s<\tfrac32$ the upper tail has coefficient $1$ and the lower tail $\zeta$, where $\zeta$ denotes one negative direction. Reverse the compact weights for $\eta=-i$.
 \record{R-genuineSignatureWall}{Rank-one evaluation of vanishing orders; comparison with ALTV 14.8 and Davis--Vilonen DV-M 1.2}{rankone.genuineJantzenTest}
 \evidence{derived}
-\audit{用 AT-crossSignature 的递增参数首项约定。此覆盖的代数递推给出消失阶和惯性；要把分次识别为 HD-jantzen 的纯 Hodge 模，还须构造相应 genuine 等变局部系统、正变形和极化比较。}
+\audit{Use the leading term convention for increasing parameter in AT-crossSignature. The algebraic recurrence for this cover gives the orders of vanishing and the inertia. Identifying the graded pieces as pure Hodge modules in HD-jantzen still requires the corresponding genuine equivariant local systems, positive deformation and comparison of polarizations.}
 \end{theorem}
 \begin{proofnote}{R-genuineSignatureWall}{complete}
-将 R-signatureRatio 用于 $j=-\tfrac32$ 可得
+Applying R-signatureRatio at $j=-\tfrac32$ gives
 \[
  h_{-3/2}(s)=\frac{1/2-s}{1/2+s}.
 \]
-其关于 $u$ 的一次系数为 $-1$。向正端递推及沿负端从 $-\tfrac32$ 向外递推时不再遇到零分母或零分子；在第一壁这些因子的值均为正。因此对每条上端权线，其型为正的解析单位；对每条下端权线，其型为 $u$ 乘以负的解析单位。每个紧型一维且彼此正交，故按整除 $u^k$ 定义的特殊纤维滤过逐权计算即可；允许变形向量时也不能提高非零权分量首项的消失阶。上端无零点，下端仅一阶零点，遂得上述两层和各层首项符号。到下一个可约候选值 $\tfrac32$ 之前全体递推因子未再变号，故惯性在该开区间恒定。此计算直接检验一次消失跨墙交换正负；高秩的多维重数空间仍须比较各阶初始型。
+The coefficient of the linear term in $u$ is $-1$. In the recurrence towards the positive end and outwards from $-\tfrac32$ on the negative tail, no further numerator or denominator vanishes. All these factors are positive at the first wall. Thus the form on each upper weight line is a positive analytic unit and the form on each lower weight line is $u$ times a negative analytic unit. Each compact type is one-dimensional and the types are mutually orthogonal. Consequently the filtration of the special fiber defined by divisibility by $u^k$ can be computed weight by weight. Allowing a vector to deform cannot increase the vanishing order of the leading term of a nonzero weight component. The upper tail has no zero and the lower tail has a simple zero, giving the two layers and their leading signs. The recurrence factors keep their signs up to the next potential reducibility value $\tfrac32$, so inertia is constant on that open interval. This directly checks that crossing a simple zero interchanges the signs. In higher rank one still has to compare the leading forms at each order on higher-dimensional multiplicity spaces.
 \end{proofnote}
 
 \section{The spherical intertwining integral}\label{sec:R-sphericalC}
 
-\begin{lemma}[反幂零积分的球标量]\label{R-sphericalC}
+\begin{lemma}[The spherical scalar of the opposite unipotent integral]\label{R-sphericalC}
 \uses{R-product,R-principalLattice}
-对 $SL_2(\mathbb R)$ 取 $a(t)=\operatorname{diag}(e^t,e^{-t})$，$\rho(\log a(t))=t$。球向量 $f_s$ 属 $I(1,s)$，在 $K$ 上恒为一，左乘 $a(t)$ 时乘 $e^{(1+s)t}$。反幂零群取 $\bar n(x)=\left(\begin{smallmatrix}1&0\\x&1\end{smallmatrix}\right)$，取 Lebesgue 测度 $dx$。反向积分的球标量为
+For $SL_2(\mathbb R)$ take $a(t)=\operatorname{diag}(e^t,e^{-t})$ and $\rho(\log a(t))=t$. The spherical vector $f_s$ in $I(1,s)$ equals one on $K$ and transforms under left multiplication by $a(t)$ by the factor $e^{(1+s)t}$. Parametrize the opposite unipotent group by $\bar n(x)=\left(\begin{smallmatrix}1&0\\x&1\end{smallmatrix}\right)$ with Lebesgue measure $dx$. The spherical scalar of the opposite integral is
 \[
  c_{dx}(s)=\int_{\mathbb R} f_s(\bar n(x))\,dx
  =\sqrt\pi\,\frac{\Gamma(s/2)}{\Gamma((1+s)/2)} .
 \]
-左边绝对收敛恰当且仅当 $\operatorname{Re}s>0$。右边给出亚纯延拓，在非正偶数处有一阶极点，在负奇数处有一阶零点。
+The integral on the left converges absolutely exactly when $\operatorname{Re}s>0$. The right side gives a meromorphic continuation with simple poles at nonpositive even integers and simple zeros at negative odd integers.
 \record{R-sphericalC}{Direct opposite-unipotent integral in the compact picture; Euler beta integral}{rankone.sphericalCIntegral}
 \evidence{derived}
-\audit{测度取 $dx$ 时 $c_{dx}(1)=\pi$。若约定 $c(\rho)=1$，应将此积分的测度取为 $dx/\pi$。}
+\audit{With measure $dx$ one has $c_{dx}(1)=\pi$. The convention $c(\rho)=1$ requires measure $dx/\pi$ in this integral.}
 \end{lemma}
 \begin{proofnote}{R-sphericalC}{complete}
-设 $g$ 的下行为 $(c,d)$，则 $\operatorname{Im}(gi)=(c^2+d^2)^{-1}$，故 $f_s(g)=(c^2+d^2)^{-(1+s)/2}$。代 $\bar n(x)$ 得 $(1+x^2)^{-(1+s)/2}$。其绝对值在无穷远与 $|x|^{-1-\operatorname{Re}s}$ 同阶。取对称两半并代 $u=x^2$，积分化为 $\int_0^\infty u^{-1/2}(1+u)^{-(1+s)/2}\,du=B(1/2,s/2)$，得所列 Gamma 商。Gamma 函数在非正整数处有一阶极点且无零点，分子与分母的极点不重合。
+If $g$ has bottom row $(c,d)$ then $\operatorname{Im}(gi)=(c^2+d^2)^{-1}$, so $f_s(g)=(c^2+d^2)^{-(1+s)/2}$. Substitution of $\bar n(x)$ gives $(1+x^2)^{-(1+s)/2}$. Its absolute value at infinity has the same order as $|x|^{-1-\operatorname{Re}s}$. Combine the symmetric half-lines and put $u=x^2$ to reduce the integral to $\int_0^\infty u^{-1/2}(1+u)^{-(1+s)/2}\,du=B(1/2,s/2)$, giving the displayed quotient of Gamma functions. The Gamma function has simple poles at nonpositive integers and no zeros. The poles of the numerator and denominator are disjoint.
 \end{proofnote}
 
-\begin{proposition}[球函数的 Harish--Chandra 首项]\label{R-sphericalAsymptotic}
+\begin{proposition}[The leading Harish--Chandra term of the spherical function]\label{R-sphericalAsymptotic}
 \uses{R-sphericalC}
-取 $dk=du/(2\pi)$ 为紧圆概率测度，以 $\phi_s(g)=\int_K f_s(kg)\,dk$ 定义双紧不变球函数，$\phi_s(1)=1$。当 $\operatorname{Re}s>0$ 时，
+With probability measure $dk=du/(2\pi)$ on the compact circle define the bi-invariant spherical function for the compact action by $\phi_s(g)=\int_K f_s(kg)\,dk$, so $\phi_s(1)=1$. When $\operatorname{Re}s>0$,
 \[
  \lim_{t\to+\infty}e^{(1-s)t}\phi_s(a(t))=c_{dx}(s)/\pi .
 \]
-故此处首项规范的 $c$ 函数为 $c_{dx}/\pi$。
+Hence the $c$-function in the leading term normalization used here is $c_{dx}/\pi$.
 \record{R-sphericalAsymptotic}{Direct asymptotic of the rank-one compact integral}{rankone.sphericalLeadingC}
 \evidence{derived}
-\audit{在虚轴上不能直接用这一个极限识别首项；两个 Weyl 指数可能有相同实部。}
+\audit{On the imaginary axis this single limit need not identify the leading term, since the two Weyl exponents can have equal real parts.}
 \end{proposition}
 \begin{proofnote}{R-sphericalAsymptotic}{complete}
-$r(u)a(t)$ 下行为 $(e^t\sin u,e^{-t}\cos u)$。被积函数有周期 $\pi$，在 $(-\pi/2,\pi/2)$ 内依次代 $x=\tan u$ 和 $y=e^{2t}x$，得到
+The bottom row of $r(u)a(t)$ is $(e^t\sin u,e^{-t}\cos u)$. The integrand has period $\pi$. On $(-\pi/2,\pi/2)$ substitute $x=\tan u$ and then $y=e^{2t}x$ to obtain
 \[
  e^{(1-s)t}\phi_s(a(t))=\frac1\pi\int_{\mathbb R}
  (1+y^2)^{-(1+s)/2}(1+e^{-4t}y^2)^{(s-1)/2}\,dy .
 \]
-复幂均取正数的实对数。对 $t\ge0$、$\operatorname{Re}s\ge1$，绝对值以 $(1+y^2)^{-1}$ 为界；对 $0<\operatorname{Re}s<1$ 以 $(1+y^2)^{-(1+\operatorname{Re}s)/2}$ 为界。支配收敛将极限还原为前引理的积分。
+Use the real logarithm of a positive number for every complex power. For $t\ge0$ and $\operatorname{Re}s\ge1$ the absolute value is bounded by $(1+y^2)^{-1}$. For $0<\operatorname{Re}s<1$ it is bounded by $(1+y^2)^{-(1+\operatorname{Re}s)/2}$. Dominated convergence reduces the limit to the integral of the preceding lemma.
 \end{proofnote}
 
-\begin{proposition}[紧有限球族上的归一化 Weyl 交织]\label{R-sphericalNormalizedIntertwiner}
+\begin{proposition}[Normalized Weyl intertwining on the compact-finite spherical family]\label{R-sphericalNormalizedIntertwiner}
 \uses{R-sphericalC,R-principalLadder}
-令 $w=r(\pi/2)$，在 $\operatorname{Re}s>0$ 定义 $A_s f(g)=\int_{\mathbb R}f(\bar n(x) w g)\,dx$。该算子从 $I(1,s)$ 交织到 $I(1,-s)$，在球向量上 $A_s f_s=c_{dx}(s)f_{-s}$。置 $M_s=c_{dx}(s)^{-1}A_s$，则紧权 $j=\pm2n$（$n\ge0$）的标量为
+Put $w=r(\pi/2)$ and for $\operatorname{Re}s>0$ define $A_s f(g)=\int_{\mathbb R}f(\bar n(x) w g)\,dx$. This operator intertwines $I(1,s)$ with $I(1,-s)$, and on the spherical vector $A_s f_s=c_{dx}(s)f_{-s}$. Set $M_s=c_{dx}(s)^{-1}A_s$. The scalar for compact weight $j=\pm2n$ with $n\ge0$ is
 \[
  m_{\pm2n}(s)=\prod_{k=0}^{n-1}\frac{2k+1-s}{2k+1+s}.
 \]
-这些有限乘积给紧有限族的逐权亚纯延拓，$M_{-s}M_s=1$ 为亚纯恒等式。未归一化的复合标量则为 $c_{dx}(-s)c_{dx}(s)$。
+These finite products give meromorphic continuation weight by weight on the compact-finite family, with meromorphic identity $M_{-s}M_s=1$. The unnormalized composite has scalar $c_{dx}(-s)c_{dx}(s)$.
 \record{R-sphericalNormalizedIntertwiner}{Rank-one integral and compact-type ladder; compare the odd family in L-wallInvolution}{rankone.sphericalNormalizedIntertwiner}
 \evidence{derived}
-\audit{对固定有限覆盖 $E$，全提升紧群的平凡型要求诱导端 $\eta=1$。此时整族通过底群，反幂零群按单连通提升、$dx$ 不变。非平凡核字符的真正表示没有这个平凡紧型。这些标量尚未固定整个群的 Haar 或 Plancherel 反演常数。}
+\audit{For a fixed finite cover $E$ the trivial type of the full lifted compact subgroup requires inducing character $\eta=1$. The entire family then factors through the base group. The opposite unipotent group lifts by simple connectivity, with $dx$ unchanged. Genuine representations of nontrivial kernel type have no such trivial compact type. These scalars do not yet fix Haar measure on the whole group or the Plancherel inversion constant.}
 \end{proposition}
 \begin{proofnote}{R-sphericalNormalizedIntertwiner}{complete}
-对固定 $g$ 右平移后的光滑诱导函数，其在紧群上的绝对值有界，故前引理的可积函数乘上常数控制反幂零积分。在紧集内变动 $g$ 及作有限次右微分时，也由相应紧图像半范数给出统一界，因此可逐次微分。先记 $J_s f(g)=\int f(\bar n(x)g)\,dx$。左乘 $\bar n(y)$ 只平移 $x$；因 $\bar n(x)a(t)=a(t)\bar n(e^{2t}x)$，$J_s f(a(t)g)=e^{(s-1)t}J_s f(g)$。改在 $w g$ 求值后左协变指数为 $1-s$，且左侧幂零群回到 $N$，有限 Levi 作用仍平凡。积分与右平移交换。球向量在右乘 $w$ 时不变，故在单位处得到 $c_{dx}(s)$。归一化后权零标量为一。交织升降算子给 $(1+j+s)m_{j+2}=(1+j-s)m_j$；从权零分别向正负偶权递推得公式，参数取一般值后按亚纯函数延拓。每一有限权和只需有限多个标量，交换 $s$ 与 $-s$ 两乘积互逆。此证明没有把紧有限向量的逐项延拓提升成所有光滑向量的算子拓扑结论。
+For fixed $g$ the right translate of a smooth induced function is bounded on the compact group. Thus a constant times the integrable function of the preceding lemma controls the opposite unipotent integral. Varying $g$ in a compact set and taking finitely many right derivatives still gives uniform bounds by the corresponding compact picture seminorms, so one can differentiate repeatedly under the integral. First put $J_s f(g)=\int f(\bar n(x)g)\,dx$. Left multiplication by $\bar n(y)$ merely translates $x$. Since $\bar n(x)a(t)=a(t)\bar n(e^{2t}x)$, we get $J_s f(a(t)g)=e^{(s-1)t}J_s f(g)$. Evaluating instead at $w g$ gives left covariance exponent $1-s$ and restores $N$ as the unipotent group on the left. The finite Levi action remains trivial. Integration commutes with right translation. Since the spherical vector is invariant under right multiplication by $w$, evaluation at the identity gives $c_{dx}(s)$. After normalization the weight-zero scalar is one. Intertwining the raising and lowering operators gives $(1+j+s)m_{j+2}=(1+j-s)m_j$. Iterate from weight zero to positive and negative even weights separately, first at generic parameters and then by meromorphic continuation. Each finite weight sum uses only finitely many scalars, and the products at $s$ and $-s$ are reciprocal. This termwise continuation on compact-finite vectors leaves open continuation in an operator topology on all smooth vectors.
 \end{proofnote}
 
-\begin{corollary}[实秩一球面谱密度中的双曲正切]\label{P-aOneSpectralShape}
+\begin{corollary}[The hyperbolic tangent in the real rank-one spherical spectral density]\label{P-aOneSpectralShape}
 \uses{R-sphericalC,R-sphericalNormalizedIntertwiner,P-sphericalCDensity}
-在 $SL_2(\mathbb R)$ 的平凡 Levi 型中，按 \ref{R-sphericalC} 以 $dx$ 和 Weyl 搬运的相同测度取两个未归一化交织。在 $s=i\tau$，$\tau\in\mathbb R\setminus\{0\}$，该对交织的复合标量之倒数为
+For the trivial Levi type of $SL_2(\mathbb R)$ take the two unnormalized intertwiners as in \ref{R-sphericalC} with $dx$ and the same measure transported by the Weyl representative. At $s=i\tau$ with $\tau\in\mathbb R\setminus\{0\}$ the reciprocal of their composite scalar is
 \[
  |c_{dx}(i\tau)|^{-2}=\frac{\tau}{2\pi}\tanh\!\left(\frac{\pi\tau}{2}\right).
 \]
-若两个交织都改用使 $c(\rho)=1$ 的尺度，则新复合标量的倒数是上式的 $\pi^2$ 倍。与全群 Haar、参数 Lebesgue、Weyl 除数和 Levi 形式度数相配后，球面 Plancherel 密度在该轴上正比于 $\tau\tanh(\pi\tau/2)$。
+Rescaling both intertwiners to make $c(\rho)=1$ multiplies the reciprocal composite scalar by $\pi^2$. After accounting for Haar measure on the group, Lebesgue measure on the parameters, the Weyl divisor and the Levi formal degree, the spherical Plancherel density on this axis is proportional to $\tau\tanh(\pi\tau/2)$.
 \record{P-aOneSpectralShape}{Euler reflection and shift formulas applied to the explicitly normalized SL2 integral; Wallach II 13.8.2 for the density comparison}{spectral.realRankOneSphericalShape}
 \evidence{derived}
-\audit{仅读出所定交织的复合标量及谱测度形状。两套 $c$ 依赖相差常数的幂零 Haar 测度，并未确定任意预选 $dg$ 的绝对谱测度。}
+\audit{This identifies the composite scalar for the specified intertwiners and the shape of the spectral measure. The two $c$-functions use unipotent Haar measures differing by a constant factor. The absolute spectral measure for an arbitrary prescribed $dg$ remains to be fixed.}
 \end{corollary}
 \begin{proofnote}{P-aOneSpectralShape}{complete}
-置 $y=\tau/2$。Gamma 函数的反射公式及递推给 $|\Gamma(iy)|^2=\pi/(y\sinh(\pi y))$，并给 $|\Gamma(1/2+iy)|^2=\pi/\cosh(\pi y)$；两式对 $y$ 的两种符号均成立。代入 $c_{dx}(s)=\sqrt\pi\,\Gamma(s/2)/\Gamma((1+s)/2)$ 即得倒数。首项系数规范将每个 $c_{dx}$ 除以 $\pi$，故倒数的平方模乘 $\pi^2$。所得偶函数可连续延至零，近零为 $\tau^2/4+O(\tau^4)$；这是密度代表的极限，毋须在亚纯交织的极点逐个代值。
+Put $y=\tau/2$. The reflection and recurrence formulas for the Gamma function give $|\Gamma(iy)|^2=\pi/(y\sinh(\pi y))$ and $|\Gamma(1/2+iy)|^2=\pi/\cosh(\pi y)$ for either sign of $y$. Substituting into $c_{dx}(s)=\sqrt\pi\,\Gamma(s/2)/\Gamma((1+s)/2)$ gives the stated reciprocal. The leading term normalization divides each $c_{dx}$ by $\pi$, multiplying the inverse squared absolute value by $\pi^2$. The resulting even function extends continuously to zero with expansion $\tau^2/4+O(\tau^4)$. This is a limit of the density representative. It does not require evaluating the meromorphic intertwiners individually at a pole.
 \end{proofnote}
 
 \section{Radial equations on the symmetric space}\label{sec:R-radialMetric}
 
-\begin{proposition}[正 Weyl 室中的不变 Laplace 算子]\label{R-radialMetric}
+\begin{proposition}[The invariant Laplacian in a positive Weyl chamber]\label{R-radialMetric}
 \uses{S-kakHaar,S-weight,S-cartanProjection}
-设 $G/K$ 为连通非紧型 Riemann 对称空间；取各不可约因子标准度量的正倍数及其正交直和。平坦 $\mathfrak a$ 带相应 Euclidean 度量。对 $K$ 不变光滑函数 $f$ 置 $u(H)=f(\exp(H)K)$，$\partial_{\alpha^\sharp}$ 为度量对偶向量的方向导数。取 $\Delta=\operatorname{div}\nabla$，在开正室中
+Let $G/K$ be a connected Riemannian symmetric space of noncompact type. Use an orthogonal sum of positive multiples of the standard metrics on the irreducible factors. Equip the flat $\mathfrak a$ with the corresponding Euclidean metric. For a $K$-invariant smooth function $f$ put $u(H)=f(\exp(H)K)$ and let $\partial_{\alpha^\sharp}$ denote differentiation along the metric dual vector. Take $\Delta=\operatorname{div}\nabla$. In the open positive chamber,
 \[
  (\Delta f)(\exp H K)=\Delta_{\mathfrak a}u(H)+
  \sum_{\alpha\in\Sigma^+}m_\alpha\coth\alpha(H)\,\partial_{\alpha^\sharp}u(H).
 \]
-每个限制正根分别计其重数，可倍根也在和中。
+Count each positive restricted root with its own multiplicity, including both roots whenever a root and its double occur.
 \record{R-radialMetric}{Direct divergence calculation from the root-block Jacobian in Wallach I, Lem. 2.4.2}{rankone.symmetricRadialLaplacian}
 \evidence{derived}
-\audit{此处作用于 $G/K$ 上的 $K$ 不变函数。群共轭特征标的 Cartan 径向部分使用另一轨道与分母，见 \ref{C-radial}。}
+\audit{Here the operator acts on functions on $G/K$ invariant under $K$. The radial part on a Cartan for conjugation-invariant characters of the group uses a different orbit and denominator. See \ref{C-radial}.}
 \end{proposition}
 \begin{proofnote}{R-radialMetric}{complete}
-在平坦上，$H$ 方向的切向量按左平移回原点正是 $\mathfrak a$ 的向量。角方向来自 $\mathfrak k$ 的作用，左移后在 $\mathfrak p$ 中属于各非零限制根对应的方向，与 $\mathfrak a$ 正交。因而两个径向函数的梯度内积就是平坦上梯度的内积。取支撑于正则室内部的径向测试函数 $v$。按前项的 $KAK$ 公式，Green 公式两侧约去同一测度常数，右边成为 $-\int\langle\nabla u,\nabla v\rangle J\,dH$，其中 $J(H)=\prod_{\alpha>0}\sinh(\alpha(H))^{m_\alpha}$。在室内分部积分得到 $J^{-1}\operatorname{div}(J\nabla u)$；逐根求 $\log J$ 的导数即得公式。任一室内紧支撑测试函数可沿极坐标延为正则集上的径向测试函数，故此等式逐点成立。
+On the flat, tangent vectors in the $H$ directions translate back to the origin by left translation as vectors of $\mathfrak a$. Angular directions arise from the action of $\mathfrak k$. After left translation their components in $\mathfrak p$ lie in the nonzero restricted root directions and are orthogonal to $\mathfrak a$. Thus the inner product of the gradients of two radial functions equals that on the flat. Take a radial test function $v$ supported in the interior of the regular chamber. By the preceding $KAK$ formula the same measure constant cancels on both sides of Green's formula. The right side becomes $-\int\langle\nabla u,\nabla v\rangle J\,dH$ with $J(H)=\prod_{\alpha>0}\sinh(\alpha(H))^{m_\alpha}$. Integration by parts in the chamber gives $J^{-1}\operatorname{div}(J\nabla u)$. Differentiating $\log J$ one root at a time gives the formula. Every compactly supported test function inside the chamber extends in polar coordinates to a radial test function on the regular set, so the identity holds pointwise.
 \end{proofnote}
 
-\begin{corollary}[秩一光滑球解在原点的归一化]\label{R-radialOrigin}
+\begin{corollary}[Normalization at the origin of a smooth spherical solution in rank one]\label{R-radialOrigin}
 \uses{R-radialMetric}
-实秩一时选正向单位向量 $H_0\in\mathfrak a$，置 $n=1+\sum_{\alpha>0}m_\alpha=\dim(G/K)$。若 $\Delta f=\lambda f$，$f$ 为光滑径向函数且 $f(eK)=1$，则其偶函数 $u(t)=f(\exp(tH_0)K)$ 满足 $u'(0)=0$ 及 $u''(0)=\lambda/n$。该初值在光滑径向类中至多给一个解。
+In real rank one choose a positive unit vector $H_0\in\mathfrak a$ and put $n=1+\sum_{\alpha>0}m_\alpha=\dim(G/K)$. Suppose $\Delta f=\lambda f$ with $f$ smooth and radial and $f(eK)=1$. Then the even function $u(t)=f(\exp(tH_0)K)$ satisfies $u'(0)=0$ and $u''(0)=\lambda/n$. These initial conditions determine at most one smooth radial solution.
 \record{R-radialOrigin}{Radial divergence and regularity at the origin; direct argument}{rankone.regularRadialOrigin}
 \evidence{derived}
-\audit{使用弧长参数；改用非单位 $H$ 时沿 $tH$ 的二阶导数多出 $\|H\|^2$。这里只断言归一解的唯一性。}
+\audit{The parameter is arc length. For a nonunit $H$ the second derivative along $tH$ acquires a factor of $\|H\|^2$. The assertion concerns only uniqueness of the normalized solution.}
 \end{corollary}
 \begin{proofnote}{R-radialOrigin}{complete}
-Weyl 反射给偶性。置 $J(t)=\prod_{\alpha>0}\sinh(t\alpha(H_0))^{m_\alpha}$，则 $J(t)=c t^{n-1}(1+O(t^2))$，$c>0$。正半轴上方程为 $(Ju')'=\lambda Ju$。光滑性及 $u'(0)=0$ 使原点边界项为零，故 $u'(t)=\lambda J(t)^{-1}\int_0^t J(r)u(r)\,dr$。将上式除以 $t$ 并取极限给出断言。两个解之差 $w$ 在零点为零。在充分小的区间，$J(r)/J(t)\le C(r/t)^{n-1}$ 对 $0<r<t$ 一致，故 $\sup_{[0,t]}|w|\le C|\lambda|t^2\sup_{[0,t]}|w|/(2n)$；缩小 $t$ 迫使差为零。离开原点以常微分方程唯一性延拓。
+Weyl reflection gives evenness. Put $J(t)=\prod_{\alpha>0}\sinh(t\alpha(H_0))^{m_\alpha}$. Then $J(t)=c t^{n-1}(1+O(t^2))$ with $c>0$. On the positive half-line the equation is $(Ju')'=\lambda Ju$. Smoothness and $u'(0)=0$ make the boundary term at the origin vanish, so $u'(t)=\lambda J(t)^{-1}\int_0^t J(r)u(r)\,dr$. Dividing by $t$ and taking the limit gives the derivative formula. The difference $w$ of two solutions vanishes at zero. On a sufficiently short interval $J(r)/J(t)\le C(r/t)^{n-1}$ uniformly for $0<r<t$, so $\sup_{[0,t]}|w|\le C|\lambda|t^2\sup_{[0,t]}|w|/(2n)$. Taking $t$ small forces the difference to vanish. Away from the origin continue by uniqueness for ordinary differential equations.
 \end{proofnote}
 
-\begin{theorem}[零参数球函数的临界衰减与可积指数]\label{R-xiCritical}
+\begin{theorem}[Critical decay and integrability of the spherical function at zero parameter]\label{R-xiCritical}
 \uses{R-sphericalAsymptotic,S-kakHaar}
-取 $G=SL_2(\mathbb R)$、$a(t)=\operatorname{diag}(e^t,e^{-t})$，$\Xi=\phi_0$ 用紧圆概率测度定义。则当 $t\to+\infty$，
+Take $G=SL_2(\mathbb R)$ and $a(t)=\operatorname{diag}(e^t,e^{-t})$, defining $\Xi=\phi_0$ with probability measure on the compact circle. Then as $t\to+\infty$,
 \[
  \Xi(a(t))=e^{-t}\left(\frac4\pi\,t+O(1)\right).
 \]
-因此对有限 $p>0$，$\Xi\in L^p(G)$ 当且仅当 $p>2$。
+Consequently for finite $p>0$ we have $\Xi\in L^p(G)$ precisely when $p>2$.
 \record{R-xiCritical}{Critical rank-one compact integral and Cartan integration; direct estimate}{rankone.sphericalCriticalDecay}
 \evidence{derived}
-\audit{对有限中央覆盖，拉回改变 Haar 的常数而保留此临界指数。无限离散核的全群 Haar 在同一底部开集上有无穷多个等测度的提升；所拉回的非零连续函数在全群不属于任何有限 $L^p$，模核积分才恢复原式。}
+\audit{Pullback to a finite central cover changes a Haar constant and preserves this critical exponent. For an infinite discrete kernel, an evenly covered open set downstairs has infinitely many lifts of equal Haar measure upstairs. The pullback of a nonzero continuous function belongs to no finite $L^p$ space on the full group. Integration modulo the kernel recovers the original formula.}
 \end{theorem}
 \begin{proofnote}{R-xiCritical}{complete}
-前项证明中两次实变量代换在 $s=0$ 及每个有限 $t$ 仍成立。记 $R=e^{2t}$，则 $e^t\Xi(a(t))$ 是 $2/\pi$ 乘以 $\int_0^\infty[(1+y^2)(1+y^2/R^2)]^{-1/2}\,dy$。区间 $[0,1]$ 的积分至多为一，$[R,\infty)$ 上用 $R/y^2$ 控制亦至多为一。在 $[1,R]$，被积函数比 $1/y$ 小，两者之差至多为 $(y^{-2}+(y/R)^2)/(2y)$，因为 $0\le1-(1+x)^{-1/2}\le x/2$ 且两个因子均在 $[0,1]$。这一误差的积分一致有界，主项为 $\log R=2t$。唯一限制正根在 $tH$ 的值是 $2t$，重数一，故 Haar 径向密度为常数乘 $\sinh(2t)dt$。原点附近光滑；无穷端的积分与 $\int_1^\infty t^p e^{(2-p)t}dt$ 同敛散。这也排除了端点 $p=2$。
+The two real substitutions in the proof of R-sphericalAsymptotic remain valid at $s=0$ for every finite $t$. Write $R=e^{2t}$. Then $e^t\Xi(a(t))$ is $2/\pi$ times $\int_0^\infty[(1+y^2)(1+y^2/R^2)]^{-1/2}\,dy$. The integral over $[0,1]$ is at most one, and over $[R,\infty)$ the bound $R/y^2$ gives at most one as well. On $[1,R]$ the integrand is smaller than $1/y$, with difference bounded by $(y^{-2}+(y/R)^2)/(2y)$ since $0\le1-(1+x)^{-1/2}\le x/2$ and both factors lie in $[0,1]$. The integral of this error is uniformly bounded. The main term is $\log R=2t$. At $tH$ the unique positive restricted root takes value $2t$ and has multiplicity one. Thus the radial Haar density is a constant times $\sinh(2t)dt$. The function is smooth near the origin, and convergence at infinity is equivalent to that of $\int_1^\infty t^p e^{(2-p)t}dt$. This also excludes the endpoint $p=2$.
 \end{proofnote}
 
 \section{The compact spectrum of discrete series}\label{sec:R-su21BlattnerFan}
 
-\begin{example}[两个离散参数的全部紧型]\label{R-su21BlattnerFan}
+\begin{example}[All compact types for two discrete series parameters]\label{R-su21BlattnerFan}
 \uses{Q-su21BottomWeights,Q-blattnerPartitions,Q-borelDiscreteSeries}
-在 $SU(2,1)$ 固定紧正根 $e_1-e_2$。对正序 $1>2>3$ 与 $1>3>2$ 各取 $\lambda=\rho$ 的离散系列，用 Blattner 公式。第一支紧最高权为 $B+a(e_1-e_3)$，$B=e_1+e_2-2e_3$，$a$ 非负整数。第二支为 $B+a(e_1-e_3)+b(e_3-e_2)$，$B=e_1-e_2$，$a,b$ 非负整数。两支非零重数均为一。
+In $SU(2,1)$ fix the compact positive root $e_1-e_2$. For each of the orders $1>2>3$ and $1>3>2$ take the discrete series with $\lambda=\rho$ and apply the Blattner formula. For the first series the compact highest weights are $B+a(e_1-e_3)$ with $B=e_1+e_2-2e_3$ and $a$ a nonnegative integer. For the second they are $B+a(e_1-e_3)+b(e_3-e_2)$ with $B=e_1-e_2$ and $a,b$ nonnegative integers. In both series all nonzero multiplicities are one.
 \record{R-su21BlattnerFan}{KV 5.106--108, 11.178; evaluation for SU(2,1)}{rankOne.su21BlattnerSpectrum}
 \evidence{derived}
-\audit{中心参数同全 Weyl 轨道。}
+\audit{The infinitesimal parameters lie in the same full Weyl orbit.}
 \end{example}
 \begin{proofnote}{R-su21BlattnerFan}{complete}
-记紧反射为 $s=(12)$，$\rho_c=(e_1-e_2)/2$。每室的两个非紧正根 $\alpha,\beta$ 线性独立，分拆数是其非负整锥的示性函数。置 $\mu=B+a\alpha+b\beta$，两组非紧根各构成 $A_2$ 根格整基。恒等项取 $(a,b)$；对紧整权 $\mu$，反射使 $\mu+\rho_c$ 改变紧根的整数倍，故两项在同一根格陪集。若 $a,b$ 不是一对整数，两项均无贡献。第一室 $\alpha=e_1-e_3,\beta=e_2-e_3$，$s$ 交换两根且 $s(B+\rho_c)-(B+\rho_c)=-\alpha+\beta$，故反射项取 $(b-1,a+1)$。紧占优即 $a\ge b$。整点处若 $b\ge1$ 两项相消，若 $b<0$ 两项皆零，只剩 $b=0,a\ge0$。第二室 $\alpha=e_1-e_3,\beta=e_3-e_2$，反射送两根到对方的负根，$s(B+\rho_c)-(B+\rho_c)=-3(\alpha+\beta)$。反射项取 $(-3-b,-3-a)$，紧占优要求 $a+b+2\ge0$，不可能两坐标均非负。因此只剩恒等项。
+Write $s=(12)$ for the compact reflection and put $\rho_c=(e_1-e_2)/2$. In each chamber the two noncompact positive roots $\alpha,\beta$ are linearly independent, so the partition function is the indicator of their nonnegative integral cone. Put $\mu=B+a\alpha+b\beta$. In either case the noncompact roots form an integral basis of the $A_2$ root lattice. The identity term uses $(a,b)$. For an integral compact weight $\mu$ the reflection changes $\mu+\rho_c$ by an integral multiple of the compact root, so both terms are in the same root lattice coset. Unless $a,b$ are both integers, neither term contributes. In the first chamber $\alpha=e_1-e_3,\beta=e_2-e_3$, and $s$ exchanges the two roots with $s(B+\rho_c)-(B+\rho_c)=-\alpha+\beta$. Hence the reflected term uses $(b-1,a+1)$. Compact dominance means $a\ge b$. At integral points with $b\ge1$ the two terms cancel. For $b<0$ both vanish, leaving only $b=0,a\ge0$. In the second chamber $\alpha=e_1-e_3,\beta=e_3-e_2$, and reflection sends each root to the negative of the other, with $s(B+\rho_c)-(B+\rho_c)=-3(\alpha+\beta)$. The reflected term uses $(-3-b,-3-a)$. Compact dominance requires $a+b+2\ge0$, precluding two nonnegative reflected coordinates. Thus only the identity term survives.
 \end{proofnote}
 
-\begin{corollary}[紧最高权的渐近方向]\label{R-su21AsymptoticK}
+\begin{corollary}[Asymptotic directions of compact highest weights]\label{R-su21AsymptoticK}
 \uses{R-su21BlattnerFan}
-取实际紧最高权 $\mu_i$ 和 $t_i\to0^+$，则 $t_i\mu_i$ 的所有收敛极限，对两支分别组成 $\mathbb R_{\ge0}(e_1-e_3)$ 与 $\mathbb R_{\ge0}(e_1-e_3)+\mathbb R_{\ge0}(e_3-e_2)$。
+Let $\mu_i$ run through actual compact highest weights and take $t_i\to0^+$. The sets of all limits of convergent sequences $t_i\mu_i$ for the two series are respectively $\mathbb R_{\ge0}(e_1-e_3)$ and $\mathbb R_{\ge0}(e_1-e_3)+\mathbb R_{\ge0}(e_3-e_2)$.
 \record{R-su21AsymptoticK}{Scaling limits of the computed K-types}{rankOne.su21AsymptoticK}
 \evidence{derived}
-\audit{这两个集合位于紧环面的实权空间，与轨道循环及稳定子纤维的比较需额外定理。}
+\audit{These sets lie in the real weight space of the compact torus. Comparison with orbit cycles and stabilizer fibers requires a further theorem.}
 \end{corollary}
 \begin{proofnote}{R-su21AsymptoticK}{complete}
-固定平移 $B$ 经缩放趋于零。根独立，故其张成空间上的坐标连续，非负系数的极限仍非负。反之把非负系数乘整数 $N$ 后分别取整，取前条相应紧型再除以 $N$，即逼近给定组合。
+The fixed shift $B$ tends to zero under scaling. Independence of the roots gives continuous coordinates on their span, and limits of nonnegative coefficients are nonnegative. Conversely multiply the nonnegative coefficients by an integer $N$ and round each down. Taking the corresponding compact type from the preceding entry and dividing by $N$ approximates the given combination.
 \end{proofnote}
 
 \section{Compact types in the Dirac inequality}\label{sec:R-dirac}
 
-\begin{example}[旋转覆盖上的 Dirac 第一壁]\label{U-diracRankOne}
+\begin{example}[The first Dirac wall on a rotation cover]\label{U-diracRankOne}
 \uses{U-diracBound,R-principalLadder,R-complementaryInterval,R-signatureRatio}
-取前述任一有限覆盖上的 $SL_2(\mathbb R)$ 归一化主系列 $I(\eta,s)$，$s$ 为实数。整个主系列若容许正定不变型，则
+On any of the finite covers of $SL_2(\mathbb R)$ above take the normalized principal series $I(\eta,s)$ with $s$ real. If the whole principal series admits a positive definite invariant form, then
 \[
  |s|\le \min_{j\in b+2\mathbb Z}|j+1|=1-|b|,\qquad -1<b\le1,\quad e^{i\pi b}=\eta .
 \]
-在 $b=0$ 与真正二重覆盖的 $b=\pm\tfrac12$ 下，第一壁分别为 $1$ 和 $\tfrac12$。当 $1-|b|>0$，不等式允许的端点恰给出此检验对于整个标准模非充分的例子。
+For $b=0$ and for the genuine double cover types $b=\pm\tfrac12$, the first walls are respectively $1$ and $\tfrac12$. When $1-|b|>0$, the endpoints allowed by the inequality give examples where this test is insufficient for the whole standard module.
 \record{U-diracRankOne}{Direct Casimir and spin weight calculation with the compact principal-series ladder}{unitary.rankOneDiracBound}
 \evidence{derived}
-\audit{在 $b=1,s=0$，奇主系列能正交分裂；不能把它算作非充分的端点例。}
+\audit{At $b=1,s=0$ the odd principal series splits orthogonally. This endpoint therefore supplies no counterexample to sufficiency.}
 \end{example}
 \begin{proofnote}{U-diracRankOne}{complete}
-沿用升降算子条目的矩阵 $D_0=\mathrm{diag}(1,-1),S_0,J$ 及 $X_\pm=D_0\mp iS_0$，用下标区别于 Dirac 算子和 spin 空间。取 $B(A,A')=\tfrac12\operatorname{tr}(AA')$，使 $D_0,S_0$ 正正交，$B(J,J)=-1$。故 $\Omega_g=(X_+X_-+X_-X_+)/2-J^2$。相邻权的系数给前一项在 $e_j$ 上为 $s^2-1-j^2$，$-J^2$ 给 $j^2$。正根在 $-iJ$ 上权为 $2$，故 $Q(\rho_g)=1$，$Q(\Lambda)=s^2$。紧根集为空。旋转角 $u$ 的伴随作用在 $\mathfrak p_0$ 上转动 $2u$，spin 微分 $\alpha(J)=c(D_0)c(S_0)$ 有本征值 $\pm i$；两权 $+1,-1$ 在二维 spin 模中各一次。因此对角紧权为 $j\pm1$。两组权集相同，取绝对值的最小者即得所述界。在 $s=\pm(1-|b|)$ 且 $1-|b|>0$ 时，相邻权递推有一侧系数为零、另一侧非零，正定型不可能使两侧的正范数满足该等式。此时平方检验仍对每个权成立。
+Use the matrices $D_0=\mathrm{diag}(1,-1),S_0,J$ and $X_\pm=D_0\mp iS_0$ from the raising and lowering computation, adding subscripts to distinguish them from the Dirac operator and spin space. Take $B(A,A')=\tfrac12\operatorname{tr}(AA')$ so that $D_0,S_0$ are orthonormal with positive norms and $B(J,J)=-1$. Thus $\Omega_g=(X_+X_-+X_-X_+)/2-J^2$. The adjacent weight coefficients make the first term act on $e_j$ by $s^2-1-j^2$, and $-J^2$ contributes $j^2$. The positive root has weight on $-iJ$ equal to $2$, giving $Q(\rho_g)=1$ and $Q(\Lambda)=s^2$. There are no compact roots. The adjoint action of rotation through $u$ on $\mathfrak p_0$ rotates through $2u$. The spin differential $\alpha(J)=c(D_0)c(S_0)$ has eigenvalues $\pm i$, so each of the two weights $+1,-1$ occurs once in the two-dimensional spin module. The diagonal compact weights are therefore $j\pm1$. The two shifted weight sets coincide, and taking the smallest absolute value gives the bound. At $s=\pm(1-|b|)$ with $1-|b|>0$ the adjacent weight recurrence has a zero coefficient on one side and a nonzero coefficient on the other. Positive squared norms on both sides cannot satisfy this equality. The test from the square of the Dirac operator still holds at every weight.
 \end{proofnote}
 
 \section{Flag modules and intertwiners}\label{sec:X-weightModel}
 
 A kernel can act trivially on the flag variety and nontrivially on a fiber. Pulling back ordinary equivariance supplies only the trivial kernel type.
 
-\begin{theorem}[实秩一的开轨道与两种系数]\label{X-signOrbit}
+\begin{theorem}[The open orbit and its two coefficient systems in real rank one]\label{X-signOrbit}
 \uses{X-intermediateImage}
-取 $G=SL(2,\mathbb R)$ 和未扭曲算子层。对角化 $SO(2,\mathbb C)$ 后，旗簇开轨道 $Q=\mathbb C^\times$ 的坐标 $z$ 按 $t^2z$ 变换，稳定子为 $\mu_2$。平凡系数的中间延拓为常层移位，其左微分模是 $\mathcal O_{\mathbb P^1}$。符号系数的两端局部单值化均为 $-1$；穿孔圆盘的局部上同调由 $T-1$ 的核与余核给出，两者都为零。于是 $j_!\tau[1]\longrightarrow Rj_*\tau[1]$ 为同构，等于中间延拓。
+Take $G=SL(2,\mathbb R)$ and the untwisted sheaf of operators. After diagonalizing $SO(2,\mathbb C)$, the open orbit $Q=\mathbb C^\times$ in the flag variety has coordinate $z$ transforming as $t^2z$ and stabilizer $\mu_2$. The intermediate extension of the trivial coefficient is the shifted constant sheaf with left differential module $\mathcal O_{\mathbb P^1}$. For the sign coefficient the local monodromy at both ends is $-1$. The local cohomology of a punctured disk is given by the kernel and cokernel of $T-1$, both zero. Thus $j_!\tau[1]\longrightarrow Rj_*\tau[1]$ is an isomorphism, with common value the intermediate extension.
 \record{X-signOrbit}{Direct rank-one calculation; HMSW II, section 4, Prop. 4.10 for the parity comparison}{geometry.signOrbit}
-\audit{这里的中心为原线性群的 $\mu_2$。genuine 中心扩张还涉及覆盖 Cartan 及覆盖核在系数上的作用。}
+\audit{The center here is $\mu_2$ of the original linear group. Genuine central extensions also require the covering Cartan and the action of the covering kernel on the coefficients.}
 \evidence{derived}
 \end{theorem}
 \begin{proofnote}{X-signOrbit}{complete}
-取使复化旋转环面对角化的两条特征线。其坐标的商 $z$ 以权二变换，故开轨道是环面模 $\{\pm1\}$，其余恰为两端的固定点。绕任一端一次的环路提升到环面的终点相差 $-1$。符号系数因而有单值化 $T=-1$，圆周的胞腔上链复形的唯一微分 $T-1$ 可逆，两次上同调皆零。标准到余标准延拓的锥支撑于余下两点；两点处 $Rj_*$ 的 stalk 等于刚算得的穿孔圆盘上同调，两点处 $j_!$ 的 stalk 为零。故锥为零。所得延拓在曲线上为 perverse 层，也是中间延拓。平凡系数则延伸为全光滑曲线上的常系数联络；光滑曲线的单位交叉上同调层即常层移位。在全旗簇未扭曲的左模规范下，对应 $\mathcal O_{\mathbb P^1}$。
+Take the two eigenlines diagonalizing the complexified rotation torus. The ratio $z$ of the corresponding coordinates transforms with weight two, so the open orbit is the torus modulo $\{\pm1\}$ and the two endpoints are the remaining fixed points. A loop once around either end lifts to a path in the torus whose endpoints differ by $-1$. Thus the sign coefficient has monodromy $T=-1$. The only differential $T-1$ in the cellular cochain complex of the circle is invertible, so cohomology vanishes in both degrees. The cone of the map from the standard to the costandard extension is supported on the two remaining points. At both points the stalk of $Rj_*$ is the punctured disk cohomology just computed, and the stalk of $j_!$ is zero. Thus the cone vanishes. The resulting extension on the curve is perverse and is the intermediate extension. The trivial coefficient extends to the constant connection on the entire smooth curve. The intersection cohomology sheaf with trivial coefficients on a smooth curve is the shifted constant sheaf. In the untwisted left module convention on the full flag variety it corresponds to $\mathcal O_{\mathbb P^1}$.
 \end{proofnote}
 
-\begin{lemma}[扭曲开轨道的齐次函数权模型]\label{X-weightModel}
+\begin{lemma}[A homogeneous function model for the weights on the twisted open orbit]\label{X-weightModel}
 \uses{X-signOrbit,L-induce}
-取 $G=SL(2,\mathbb R)$，$t\in\mathbb C$，$d=t-1$。无穷小特征为 $t\rho$，几何扭曲为 $d\rho$，其中整数 $d$ 对应线丛 $\mathcal O(d)$。令 $\sigma_\varepsilon(-1)=(-1)^\varepsilon$，$\varepsilon=0,1$。指定中心奇偶的扭曲开轨道标准直像的截面与 $I(\sigma_\varepsilon,-t\rho)$ 的紧有限部分同构。二者的权基 $v_m$（$m\equiv\varepsilon\bmod 2$）满足
+Take $G=SL(2,\mathbb R)$, $t\in\mathbb C$ and $d=t-1$. The infinitesimal character is $t\rho$ and the geometric twist is $d\rho$, where integral $d$ corresponds to the line bundle $\mathcal O(d)$. Put $\sigma_\varepsilon(-1)=(-1)^\varepsilon$ for $\varepsilon=0,1$. The sections of the twisted standard direct image from the open orbit with prescribed central parity are isomorphic to the compact-finite part of $I(\sigma_\varepsilon,-t\rho)$. Their common weight basis $v_m$ for $m\equiv\varepsilon\bmod 2$ satisfies
 \[
  H v_m=-m v_m,\quad E v_m=\tfrac{d+m}{2}v_{m-2},\quad F v_m=\tfrac{d-m}{2}v_{m+2}.
 \]
 \record{X-weightModel}{HMSW II (2025), section 4, Lemma 4.6, p. 734; direct compact-picture computation}{geometry.twistedWeightModel}
-\audit{复扭曲由算子层的转移定义。标准开直像允许两端任意阶极点，简单延拓另需判据。}
+\audit{The transition of operator sheaves defines the complex twist. The standard direct image from the open orbit allows poles of arbitrary order at both ends. A separate criterion is required for the simple extension.}
 \evidence{derived}
 \end{lemma}
 \begin{proofnote}{X-weightModel}{complete}
-在 $z$ 图取 $E=\partial_z$、$F=-z^2\partial_z+d\cdot z$、$H=[E,F]=-2z\partial_z+d$。在 $w=1/z$ 图，$\partial_w$ 按 $F$ 转移；整数次时由 $\mathcal O(d)$ 的转移函数求导即得，任意复 $d$ 的同一公式也保持算子与函数的交换关系。在开轨道置 $\partial_z u=((d+\varepsilon)/2)u/z$。$H$ 在 $u$ 上为整数 $-\varepsilon$，按所得整数权定义环面作用，中心即作用以指定符号。稳定子为 $\mu_2$，故只有这两个相容纤维。仿射开轨道上取代数截面，得到 $v_m=z^{(m-\varepsilon)/2}u$；三个公式随即成立。
+On the $z$ chart take $E=\partial_z$, $F=-z^2\partial_z+d\cdot z$ and $H=[E,F]=-2z\partial_z+d$. On the chart $w=1/z$ the operator $\partial_w$ transforms as $F$. In integral degree this follows by differentiating the transition function of $\mathcal O(d)$. For arbitrary complex $d$ the same formula preserves the commutation relations between operators and functions. On the open orbit put $\partial_z u=((d+\varepsilon)/2)u/z$. The operator $H$ has integral eigenvalue on $u$ equal to $-\varepsilon$. Defining the torus action by the resulting integral weights gives the prescribed central sign. Since the stabilizer is $\mu_2$ there are only these two compatible fibers. Algebraic sections on the affine open orbit give $v_m=z^{(m-\varepsilon)/2}u$, and the three formulas follow.
 
-实行向量写作 $(x,y)=(0,1)g$，利用此模型的正尺度齐次次数 $d$ 与模字符 $\delta_P^{1/2}=a$，得到诱导参数 $-t\rho$。紧有限函数由 $r^d e^{im\theta}$ 张成。在方向圆的可选对数弧上取 $u_\pm=x\pm iy$、$z=u_+/u_-$，权向量等于 $u_-^d z^{(d+m)/2}$。对线性代换微分，公共因子 $u_-^d$ 给 $F$ 的零阶扭曲项，$z$ 给射影向量场，故得到同一组三个公式。绕方向圆一次后无多值性，因为 $m$ 是整数。
+Write a real row vector as $(x,y)=(0,1)g$. Homogeneity of degree $d$ under positive scaling in this model and the modular factor $\delta_P^{1/2}=a$ give inducing parameter $-t\rho$. The compact-finite functions are spanned by $r^d e^{im\theta}$. On arcs of the circle of directions admitting logarithms put $u_\pm=x\pm iy$ and $z=u_+/u_-$. A weight vector is $u_-^d z^{(d+m)/2}$. On differentiating linear substitutions the common factor $u_-^d$ supplies the order-zero twist term of $F$, while $z$ gives the projective vector fields. This gives the same three formulas. One turn around the circle of directions introduces no ambiguity since $m$ is integral.
 \end{proofnote}
 
-\begin{theorem}[非零指数的开轨道简单商]\label{X-openSimpleFamily}
+\begin{theorem}[Simple quotients from the open orbit at nonzero exponent]\label{X-openSimpleFamily}
 \uses{X-weightModel,X-intermediateImage}
-设 $\operatorname{Re}t>0$，若 $d=t-1\notin\varepsilon+2\mathbb Z$，则指定奇偶的开轨道标准层等于中间延拓，截面同构于不可约的正室标准模 $I(\sigma_\varepsilon,t\rho)$，故给其标准商。
+Suppose $\operatorname{Re}t>0$ and $d=t-1\notin\varepsilon+2\mathbb Z$. The standard sheaf from the open orbit of the specified parity then equals the intermediate extension. Its sections are isomorphic to the irreducible positive-chamber standard module $I(\sigma_\varepsilon,t\rho)$, hence realize its standard quotient.
 \record{X-openSimpleFamily}{HMSW II (2025), Lemmas 4.6 and 4.8, Prop. 4.10; weight recurrence}{geometry.openSimpleStandardQuotient}
-\audit{涵盖非整 $t$ 的两种奇偶及正整数 $t$ 的一种奇偶。交织先在紧有限范畴中构造。}
+\audit{This covers both parities for nonintegral $t$ and one parity for positive integral $t$. The intertwiner is constructed first in the compact-finite category.}
 \evidence{derived}
 \end{theorem}
 \begin{proofnote}{X-openSimpleFamily}{complete}
-记 $b_m=(d+m)/2$。在 $0$ 的联络指数模整数为 $b_m$；在 $\infty$ 的 $w$ 图，算子过渡给出指数 $d-b_m$。两者均非整数，故两端单值化均无特征值一。由穿孔圆盘的 $T-1$ 复形，标准与余标准延拓相同。每权一次，升降系数都非零，从任一非零子模用 $H$ 的多项式取出单个权，再沿权链可得所有权。
+Write $b_m=(d+m)/2$. At $0$ the connection exponent modulo integers is $b_m$. At $\infty$ in the chart $w$ the transition of operators gives exponent $d-b_m$. Neither is integral, so neither local monodromy has eigenvalue one. The $T-1$ complex for the punctured disk identifies the standard and costandard extensions. Each weight has multiplicity one and no raising or lowering coefficient vanishes. In any nonzero submodule use a polynomial in $H$ to extract one weight, then move along the string to reach every weight.
 
-令 $d'=-d-2$，这对应 $-t$ 的扭曲，齐次函数给所需的正室诱导。记其基为 $v'_m$，$b'_m=(d'+m)/2$。任意指定一项 $a_m\ne0$，沿整条奇偶格用 $a_m b'_m=b_m a_{m-2}$ 双向递推，所有除数都非零。故 $v_m\mapsto a_m v'_m$ 是交换 $E$ 及紧群的线性同构。先作用 $F$ 再作用 $E$ 的乘积系数为 $((d+1)^2-(m+1)^2)/4$，在 $d\leftrightarrow d'$ 下不变；约去目标权上非零的 $E$ 系数，即知也交换 $F$。所得正室标准模同构无需借用一般参数分类或假设几何比较。
+Put $d'=-d-2$, corresponding to the twist for $-t$. Homogeneous functions give the desired positive-chamber induction. Write $v'_m$ for its basis and put $b'_m=(d'+m)/2$. Fix one $a_m\ne0$ and solve $a_m b'_m=b_m a_{m-2}$ recursively in both directions throughout the parity lattice. No divisor vanishes. Thus $v_m\mapsto a_m v'_m$ gives a linear isomorphism commuting with $E$ and the compact group. The composite coefficient on applying $F$ and then $E$ is $((d+1)^2-(m+1)^2)/4$, invariant under $d\leftrightarrow d'$. Cancelling the nonzero $E$ coefficient at the target weight shows that the isomorphism also commutes with $F$. The comparison with the positive-chamber standard module uses neither the general parameter classification nor an assumed geometric comparison.
 \end{proofnote}
 
-\begin{proposition}[整扭曲下的有限维商]\label{X-polynomialQuotient}
+\begin{proposition}[The finite-dimensional quotient at integral twist]\label{X-polynomialQuotient}
 \uses{X-weightModel,X-intermediateImage}
-若 $d=t-1\in\mathbb Z_{\ge0}$ 且 $d\equiv\varepsilon\bmod 2$，则开轨道简单延拓是带自然微分作用的 $\mathcal O(d)$。截面是 $d$ 次二元齐次多项式模，等于 $I(\sigma_\varepsilon,(d+1)\rho)$ 的唯一简单商。
+If $d=t-1\in\mathbb Z_{\ge0}$ and $d\equiv\varepsilon\bmod 2$, the simple extension from the open orbit is $\mathcal O(d)$ with its natural differential action. Its sections are binary homogeneous polynomials of degree $d$ and give the unique simple quotient of $I(\sigma_\varepsilon,(d+1)\rho)$.
 \record{X-polynomialQuotient}{HMSW II (2025), section 4; Wallach I, Thm. 5.4.1; direct density pairing}{geometry.integralPolynomialQuotient}
-\audit{开轨道允许极点的标准直像通常有更多截面。}
+\audit{The standard direct image from the open orbit allowing poles generally has more sections.}
 \evidence{derived}
 \end{proposition}
 \begin{proofnote}{X-polynomialQuotient}{complete}
-$\mathcal O(d)$ 限制到开轨道的中心作用为 $(-1)^d$。它是简单扭曲微分模，因为局部在该线丛的平凡化中，导数稳定的非零理想不能在任何点有正消失阶。因此它给中间延拓。其截面在次数 $d$ 的齐次函数里为权 $-d,-d+2,\ldots,d$ 的多项式子模；两端的越界系数为零，中间连接非零，故简单。外部的每个权向量也能经非零升降走入该串，故每非零子模均包含它。
+The restriction of $\mathcal O(d)$ to the open orbit has central action $(-1)^d$. It is a simple twisted differential module, since in a local trivialization of the line bundle a nonzero ideal stable under differentiation cannot have positive vanishing order at any point. Thus it gives the intermediate extension. Among homogeneous functions of degree $d$ its sections form the polynomial submodule of weights $-d,-d+2,\ldots,d$. The coefficients leading outside the string vanish at the endpoints and all internal links are nonzero, proving simplicity. Every weight vector outside the string can also enter it by nonzero raising or lowering steps, so every nonzero submodule contains it.
 
-次数 $d$ 与 $-d-2$ 的两齐次函数相乘后给偶的次数 $-2$ 函数。乘 $x\,dy-y\,dx$ 并在方向圆上积分，是不变配对；其在权 $m$ 与 $-m$ 间非退化。逐权有限维逆否遂把刚证明的唯一简单子模换成正室标准模的唯一简单商。有限维多项式模利用行列式配对的对称幂自对偶，给出所需的几何截面。这一步无需先调用 Langlands 分类的唯一性。
+The product of homogeneous functions of degrees $d$ and $-d-2$ is even of degree $-2$. Multiplying by $x\,dy-y\,dx$ and integrating over the circle of directions gives an invariant pairing, nondegenerate between the weights $m$ and $-m$. Taking the contragredient one finite-dimensional weight space at a time therefore turns the unique simple submodule just found into the unique simple quotient of the positive-chamber standard module. The finite-dimensional polynomial module is self-dual via the symmetric power of the determinant pairing and gives the required geometric sections. This does not require prior use of uniqueness in the Langlands classification.
 \end{proofnote}
 
-\begin{lemma}[两个闭点的微分模截面]\label{X-pointSections}
+\begin{lemma}[Sections of differential modules at the two closed points]\label{X-pointSections}
 \uses{X-closedStandard,X-signOrbit}
-仍在上述未扭曲 $\mathbb P^1$ 模型。闭点 $0,\infty$ 的简单直像微分模分别为第一局部上同调层 $\mathcal H^1_{\{0\}}\mathcal O$、$\mathcal H^1_{\{\infty\}}\mathcal O$。其整体截面分别为 $\mathbb C[z^{-1}]/\mathbb C$、$\mathbb C[z]/\mathbb C$（向量空间商）。若 $E=\partial_z,F=-z^2\partial_z,H=-2z\partial_z$，则两模的 $H$ 权分别为 $2,4,\ldots$ 与 $-2,-4,\ldots$，每权一次；两端分别是最低权与最高权简单模。
+Continue in the untwisted $\mathbb P^1$ model. The simple direct image differential modules at the closed points $0,\infty$ are the first local cohomology sheaves $\mathcal H^1_{\{0\}}\mathcal O$ and $\mathcal H^1_{\{\infty\}}\mathcal O$ respectively. Their global sections are $\mathbb C[z^{-1}]/\mathbb C$ and $\mathbb C[z]/\mathbb C$ respectively, as vector space quotients. For $E=\partial_z,F=-z^2\partial_z,H=-2z\partial_z$ the respective $H$-weights of the two modules are $2,4,\ldots$ and $-2,-4,\ldots$, each of multiplicity one. These give a simple lowest weight module and a simple highest weight module respectively.
 \record{X-pointSections}{Principal parts exact sequence on the projective line; HMSW II (2025), section 4 rank-one setup}{geometry.pointSections}
-\audit{这里使用左微分模的闭嵌入直像，正则函数模掉后，最靠近零的非零权为绝对值二。}
+\audit{We use the closed immersion direct image for left differential modules. After quotienting out the regular functions the smallest absolute value of a nonzero weight is two.}
 \evidence{derived}
 \end{lemma}
 \begin{proofnote}{X-pointSections}{complete}
-以点 $0$ 为例。在曲线上对正则函数允许沿该点有限阶极点，主部的商层 $\mathcal O(*0)/\mathcal O$ 就是第一局部上同调层。在点的局部坐标中它由 $z^{-1}$ 的类及各阶导数生成，$z$ 杀掉生成元；这是点的左微分模直像的局部模型。由 $H^1(\mathbb P^1,\mathcal O)=0$，其全局截面是 $\Gamma(\mathcal O(*0))/\mathbb C$。仅在 $0$ 可有极点的有理函数恰是 $z^{-1}$ 的多项式。于是剔除常数项后，对 $n\ge1$，$Hz^{-n}=2n z^{-n}$，$Ez^{-n}=-n z^{-n-1}$，$Fz^{-n}=n z^{-n+1}$；最后一式在 $n=1$ 时为零类。每非零子模先借有限个不同 $H$ 本征值的插值多项式取出单个权向量，再用这两条不消失的边遍历所有权。因此模简单。对点 $\infty$ 换用 $1/z$，即得负偶权的另一条链。
+Consider the point $0$. Allowing poles of finite order at this point on the curve gives the quotient sheaf of principal parts $\mathcal O(*0)/\mathcal O$, the first local cohomology sheaf. In the local coordinate at the point it is generated by the class of $z^{-1}$ and its successive derivatives, with $z$ killing the generator. This is the local model for the left differential module direct image of a point. Since $H^1(\mathbb P^1,\mathcal O)=0$, its global sections are $\Gamma(\mathcal O(*0))/\mathbb C$. The rational functions with poles allowed only at $0$ are precisely polynomials in $z^{-1}$. Thus after removing the constant term, for $n\ge1$ we have $Hz^{-n}=2n z^{-n}$, $Ez^{-n}=-n z^{-n-1}$ and $Fz^{-n}=n z^{-n+1}$. The last expression gives the zero class at $n=1$. Every nonzero submodule contains a weight vector obtained using polynomial interpolation on a finite set of distinct $H$-eigenvalues. The two nonvanishing directions between adjacent weights then reach every weight. Hence the module is simple. For $\infty$ the coordinate $1/z$ gives the other string of negative even weights.
 \end{proofnote}
 
-\begin{corollary}[秩一正室的几何与解析参数纤维]\label{X-positiveFibre}
+\begin{corollary}[Geometric and analytic parameter fibers in the positive chamber in rank one]\label{X-positiveFibre}
 \uses{X-localize,X-simple,X-openSimpleFamily,X-polynomialQuotient,X-pointSections}
-在线性 $SL(2,\mathbb R)$ 的精确无穷小特征 $t\rho$，设 $\operatorname{Re}t>0$。非整 $t$ 时，全部不可约 HC 模为两个不同奇偶的不可约正室主系列。若 $t=d+1$ 为正整数，开轨道给有限维齐次多项式商和异奇偶不可约主系列；另有两闭点，给极值紧型绝对权 $d+2$ 的两支离散系列，各以 $G$ 自身为 Levi。
+For the linear group $SL(2,\mathbb R)$ fix exact infinitesimal character $t\rho$ with $\operatorname{Re}t>0$. For nonintegral $t$ the two irreducible positive-chamber principal series of opposite parity give all irreducible Harish--Chandra modules. If $t=d+1$ is a positive integer, the open orbit gives the finite-dimensional homogeneous polynomial quotient and an irreducible principal series of the other parity. The two closed points give the two discrete series with extremal compact weights of absolute value $d+2$, each with Levi the group $G$ itself.
 \record{X-positiveFibre}{Rank-one twisted flag calculation; HMSW II (2025), Lemma 4.6 and Cor. 4.7; weighted disk model}{geometry.positiveRankOneFibre}
-\audit{虚轴上的 tempered 诱导还须检验可约性。本条未转移到一般中心覆盖。}
+\audit{Tempered induction on the imaginary axis still requires a reducibility test. This statement has not been transferred to general central covers.}
 \evidence{derived}
 \end{corollary}
 \begin{proofnote}{X-positiveFibre}{complete}
-开轨道的两种中心作用穷尽稳定子 $\mu_2$ 的表示，已知其简单延拓的截面。若一个简单模支撑于 $0$，则局部是点的微分模直像；生成元具有主部 $z^{-1}$ 的同一无穷小行为，$H$ 权为 $d+2$。另一端权为 $-(d+2)$。这些权要积分到实际环面，必须 $d$ 为整数；点的稳定子连通，微分指定后各恰有一个系数。因 $t$ 正则且其实部在正室，局部化等价使所有合格简单层均给非零简单截面，各出现一次。此几何穷尽未使用解析 Langlands 分类。
+The two central actions on the open orbit exhaust the irreducible representations of the stabilizer $\mu_2$. The sections of their simple extensions are already known. A simple module supported at $0$ is locally the differential module direct image from that point. Its generator has the same infinitesimal behavior as the principal part $z^{-1}$, with $H$-weight $d+2$. The opposite endpoint has weight $-(d+2)$. These weights integrate to the actual torus only when $d$ is integral. The stabilizer of each point is connected, so fixing the differential leaves exactly one coefficient there. Since $t$ is regular with real part in the positive chamber, the localization equivalence sends all admissible simple sheaves to distinct nonzero simple modules of sections, each occurring once. This gives geometric exhaustion independently of the analytic Langlands classification.
 
-若 $d\ge0$ 整数，在 $\infty$ 支撑的主部截面是 $\mathbb C[z]/\mathbb C[z]_{\le d}$，因 $H^1(\mathbb P^1,\mathcal O(d))=0$。令 $k=d+2$。取 $d+1$ 次导数，$z^{d+1+j}$ 变成 $z^j$ 的非零倍数，该算子与 $\partial_z$ 相交换，并将 $-z^2\partial_z+d\cdot z$ 交织到 $-z^2\partial_z-k\cdot z$，由乘积求导可验。这给出权 $k$ 的圆盘全纯多项式模；换旗坐标给反全纯的另一支。把群共轭为 $SU(1,1)$，以 Möbius 变换分母的 $-k$ 次幂作用，分母的复合定律及整数 $k$ 给实际群表示。其盘上范数用 $(1-|z|^2)^{k-2}dA$ 积分，由 Möbius 导数和 $1-|gz|^2$ 的换元式得酉性。多项式为全部紧有限向量，升降链给不可约性。单项式范数由 beta 积分求出，归一化盘测度总质量为一时，再生核为 $(1-z\bar a)^{-k}$。最低型在群元作用下成为单位相位乘 $(1-|a|^2)^{k/2}(1-z\bar a)^{-k}$，故系数绝对值为 $(1-|a|^2)^{k/2}|h(a)|$。在盘的不变测度 $(1-|a|^2)^{-2}dA$ 上对其平方积分即为原范数的固定倍数，给到 $L^2(G)$ 的等距嵌入。两支遂为离散系列。
+For integral $d\ge0$ the principal part sections supported at $\infty$ are $\mathbb C[z]/\mathbb C[z]_{\le d}$, since $H^1(\mathbb P^1,\mathcal O(d))=0$. Put $k=d+2$. Differentiating $d+1$ times takes $z^{d+1+j}$ to a nonzero multiple of $z^j$. This operator commutes with $\partial_z$ and intertwines $-z^2\partial_z+d\cdot z$ with $-z^2\partial_z-k\cdot z$ by the product rule. This gives the holomorphic polynomial module on the disk of weight $k$. Exchanging the two flag coordinates gives the antiholomorphic counterpart. Conjugate the group to $SU(1,1)$ and use the $-k$ power of the denominator of the Möbius transformation as the automorphy factor. The composition law for denominators and integrality of $k$ give a representation of the actual group. Use the measure $(1-|z|^2)^{k-2}dA$ for the norm on the disk. The Möbius derivative and the transformation formula for $1-|gz|^2$ give unitarity. Polynomials are all the compact-finite vectors, and the raising and lowering string gives irreducibility. The beta integral gives the monomial norms. With disk measure normalized to mass one the reproducing kernel is $(1-z\bar a)^{-k}$. A group element takes the constant unit vector in the minimal compact type to a unit phase times $(1-|a|^2)^{k/2}(1-z\bar a)^{-k}$, so the absolute value of the coefficient is $(1-|a|^2)^{k/2}|h(a)|$. Integrating its square against the invariant disk measure $(1-|a|^2)^{-2}dA$ gives a fixed multiple of the original squared norm, yielding an isometric embedding after rescaling into $L^2(G)$. Both representations are therefore discrete series.
 \end{proofnote}
 
-\begin{example}[旋转双覆盖的两个真正开轨道系数]\label{X-metaplecticOpen}
+\begin{example}[Two genuine open orbit coefficient systems for the rotation double cover]\label{X-metaplecticOpen}
 \uses{X-coverEquivalence,X-signOrbit,X-weightModel,R-cartansLift}
-以 $SL_2(\mathbb R)$ 的连通二重覆盖作检验。在旋转圈的代数双覆盖上取坐标 $s$，$\widehat K=\mathbb C^\times\to SO(2,\mathbb C)$ 写作 $s\mapsto s^2$，在旗坐标上即 $z\mapsto s^4z$。未扭曲算子层的这个开轨道有两种真正的不可约等变局部系统，稳定子 $\mu_4$ 的四个字符中恰为奇幂的两个。二者在 $0,\infty$ 都清洁延拓，截面是两个不等价的简单 genuine $(\mathfrak{sl}_2,\widehat K)$ 模。
+Consider the connected double cover of $SL_2(\mathbb R)$. With coordinate $s$ on the algebraic double covering of the rotation circle, the map $\widehat K=\mathbb C^\times\to SO(2,\mathbb C)$ is $s\mapsto s^2$. On the flag coordinate the action is therefore $z\mapsto s^4z$. For the untwisted operator sheaf this open orbit admits two genuine irreducible equivariant local systems. Of the four characters of the stabilizer $\mu_4$ these correspond exactly to the two odd powers. Both extend cleanly at $0,\infty$, and their sections are two inequivalent simple genuine $(\mathfrak{sl}_2,\widehat K)$ modules.
 \record{X-metaplecticOpen}{Direct calculation for the connected double cover, X-signOrbit with the lifted torus}{geometry.metaplecticOpenSystems}
-\audit{选定了真实旋转圈的双覆盖、其代数复化和未扭曲左算子。结论先在代数 Harish--Chandra 对中。任意多重覆盖的全局几何分类或这些模的 Hilbert 整体化都需要独立比较。}
+\audit{The double covering of the real rotation circle, its algebraic complexification and untwisted left operators are fixed. The conclusion is first a statement for algebraic Harish--Chandra pairs. Global geometric classification for arbitrary covers and Hilbert globalizations of these modules require independent comparisons.}
 \evidence{derived}
 \end{example}
 \begin{proofnote}{X-metaplecticOpen}{complete}
-从开轨道的基点 $1$ 出发，纤维稳定子由 $s^4=1$ 刻画。覆盖核由 $s^2=1$ 给出；第 $r$ 次幂字符在 $-1$ 上取 $(-1)^r$。故取 $r=1,3$。两种局部系统的环路单值化为互逆的原始四次单位根；在两个缺点处 $T-1$ 都可逆，从而标准延拓即简单中间延拓。在 $z$ 图对这两种情形分别取联络生成元 $u$，$\partial_z u=(c/z)u$，其中 $c=1/4$ 或 $3/4$（若换环路方向则两者互换）。全局允许两端极点，权基为 $z^nu$，$n\in\mathbb Z$。未扭曲升降算子系数分别为 $n+c,-(n+c)$，从不为零。覆盖环面的微分为基环面微分的二倍，所以实际紧权为 $-4(n+c)$，都是奇数。两条模的紧权在模四下不同，且各自通过升降不可分，故不可约且互不同构。这一计算直接构造了 genuine 系数，未把线性群的简单层直接拉回。
+At the base point $1$ of the open orbit the stabilizer acting on the fiber is defined by $s^4=1$. The covering kernel is defined by $s^2=1$. The $r$-th power character takes the value at $-1$ given by $(-1)^r$. Thus choose $r=1,3$. The monodromies of the two local systems around a loop are inverse primitive fourth roots of unity. At both punctures $T-1$ is invertible, so the standard extension is the simple intermediate extension. On the $z$ chart take in the two cases a connection generator $u$ with $\partial_z u=(c/z)u$, where $c=1/4$ or $3/4$. Reversing the loop orientation exchanges them. Allowing poles at both ends gives a global weight basis $z^nu$ with $n\in\mathbb Z$. The untwisted raising and lowering coefficients are $n+c,-(n+c)$ and never vanish. The differential of the covering torus map doubles the infinitesimal generator, so the actual compact weights are $-4(n+c)$, all odd. The two modules have different compact weight classes modulo four and the raising and lowering operators connect each weight string, making the modules irreducible and inequivalent. The calculation constructs genuine coefficients directly. Pullback of the simple sheaves for the linear group would preserve trivial action of the kernel.
 \end{proofnote}
 
-\begin{theorem}[复单根的秩一可约障碍]\label{X-rankOneObstruction}
+\begin{theorem}[A rank-one obstruction to irreducibility for a complex simple root]\label{X-rankOneObstruction}
 \uses{X-flag,X-intermediateImage}
-令 $Q$ 是 $K_{\mathbb C}$ 轨道，$\tau$ 是与 HMSW 的 $\lambda+\rho$ 相容的不可约齐性联络。轨道决定抽象 Cartan 上的对合 $\sigma_Q$。若简单正根 $\alpha$ 为 $Q$ 复根（$\sigma_Q\alpha\ne\pm\alpha$），$\sigma_Q\alpha$ 为负根且 $\langle\lambda,\alpha^\vee\rangle\in\mathbb Z$，则标准层 $I(Q,\tau)$ 可约。投影到对应的极小部分旗簇，在射影直线纤维限制标准层即可检测该障碍。
+Let $Q$ be a $K_{\mathbb C}$-orbit and $\tau$ an irreducible homogeneous connection compatible with $\lambda+\rho$ in the convention of HMSW. The orbit determines an involution $\sigma_Q$ of the abstract Cartan. Suppose the simple positive root $\alpha$ is complex for $Q$, meaning $\sigma_Q\alpha\ne\pm\alpha$. If $\sigma_Q\alpha$ is negative and $\langle\lambda,\alpha^\vee\rangle\in\mathbb Z$, the standard sheaf $I(Q,\tau)$ is reducible. Projecting to the corresponding minimal partial flag variety and restricting the standard sheaf to a projective line fiber detects the obstruction.
 \record{X-rankOneObstruction}{HMSW II (2025), p. 777, Lemma 8.1(i)}{geometry.rankOneObstruction}
-\audit{这里只给可约的充分条件；实根另需检查轨道稳定子表示的秩一奇偶性。推广到截面上的可约性需要忠实正合性，奇异参数可杀掉某些因子。}
+\audit{This is a sufficient condition for reducibility. A real root requires an additional rank-one parity check on the orbit stabilizer representation. Transferring reducibility to sections requires faithful exactness. At singular parameters some factors may vanish.}
 \evidence{source}
 \end{theorem}
 \begin{proofnote}{X-rankOneObstruction}{reference}
-沿简单根作部分旗投影，原问题局部化到射影直线的逆像。按轨道的复根分型和负号条件，HMSW II 8.1(i) 在整配对时为相应标准层构造非平凡组成层；此处采用其相对秩一降维与层的比较。其结论属于标准层。正则 D-仿射时截面正合且反映非零，可把一个非平凡子层及商一并送到模。奇异时一侧可能落在 $\ker\Gamma$，故单凭这个充分条件无法判定截面可约。
+Partial flag projection along the simple root reduces the question locally to the projective line fiber. Under the complex root and negativity conditions on the orbit, HMSW II, 8.1(i) constructs nontrivial composition factors of the corresponding standard sheaf when the pairing is integral. We use the relative rank-one reduction and comparison of sheaves in that result. Its conclusion concerns the standard sheaf. In the regular D-affine case sections are exact and reflect nonvanishing, so a nontrivial subsheaf and its quotient both give nonzero modules. At singular parameters one side may lie in $\ker\Gamma$. The sufficient condition on sheaves alone therefore cannot decide reducibility of the sections.
 \end{proofnote}
 
-\begin{theorem}[奇异扭曲的零截面实例]\label{X-vanishingExample}
+\begin{theorem}[Vanishing sections at a singular twist]\label{X-vanishingExample}
 \uses{X-adjunction}
-在 $SL_2(\mathbb C)$ 旗簇 $\mathbb P^1$ 取作用于线丛 $\mathcal O(-1)$ 的微分算子层。该线丛是其非零简单左模，并带紧实形式 $SU(2)$ 所需的代数等变结构。整体截面为零：其截面将是负一次齐次多项式。按本书的 $\lambda-\rho$ 规范，$\mathcal O(-1)$ 的一次负基本权给 $\lambda=0$。故此奇异参数的截面函子不忠实。
+On the flag variety of $SL_2(\mathbb C)$, namely $\mathbb P^1$, take the sheaf of differential operators acting on the line bundle $\mathcal O(-1)$. This bundle is a nonzero simple left module and carries the algebraic equivariant structure required for the compact real form $SU(2)$. Its global sections vanish because they would be homogeneous polynomials of degree minus one. In the $\lambda-\rho$ convention of this book, the negative fundamental weight of $\mathcal O(-1)$ gives $\lambda=0$. Thus the sections functor fails to be faithful at this singular parameter.
 \record{X-vanishingExample}{Direct flag-line calculation; compare HMSW II, section 9}{geometry.vanishingExample}
-\audit{在局部平凡化中，线丛的子微分模对应导数稳定的理想；曲线局部环中取最低消失阶即知简单性。此例即使群连通且线性也会发生。}
+\audit{In a local trivialization of the line bundle, differential submodules correspond to ideals stable under differentiation. Minimal order of vanishing in the local ring of the curve proves simplicity. This example occurs even for a connected linear group.}
 \evidence{derived}
 \end{theorem}
 \begin{proofnote}{X-vanishingExample}{complete}
-在仿射坐标图上用线丛的局部生成元作平凡化，子微分模成为函数环中对坐标导数稳定的理想。非零相干理想在曲线上至多在有限点有正的消失阶；若在某点取阶 $d>0$ 的生成元，导数的消失阶为 $d-1$，矛盾。故非零子模是全模。全局截面可在两个标准图上表示为多项式；负一次转移函数使其只能为零，等价地，全局齐次一次负次数部分为零。该线丛与微分算子层均带 $SL_2$ 的自然等变结构，故反例也在等变范畴内成立。
+Trivialize on an affine chart using a local generator of the line bundle. A differential submodule becomes an ideal of the function ring stable under the coordinate derivative. A nonzero coherent ideal on the curve has positive vanishing order at only finitely many points. If a local generator has order $d>0$ at one such point, its derivative has order $d-1$, a contradiction. Thus any nonzero submodule is the whole module. Global sections are represented by polynomials in the two standard charts. The transition function of degree minus one forces them to vanish. Equivalently, the global homogeneous part of degree minus one is zero. Both the line bundle and the differential operator sheaf have natural $SL_2$-equivariant structures, so the counterexample holds in the equivariant category as well.
 \end{proofnote}
 
-\begin{theorem}[奇权开轨道截面与正室标准商]\label{X-oddComparison}
+\begin{theorem}[Odd weight sections on the open orbit and the positive-chamber standard quotient]\label{X-oddComparison}
 \uses{X-signOrbit,L-induce}
-取 $A=\{\operatorname{diag}(a,a^{-1}):a>0\}$，$\rho(\log a)=\log a$，$M=\{\pm1\}$。在左微分模规范下，符号层的截面是 $\mathbb C[z,z^{-1}]u$，$\partial_z u=u/(2z)$。这是第五、六章意义下的不可约 HC 模，同构于正室标准模 $I(\mathrm{sgn},\rho)$ 自身，故给出其标准商。平凡系数的简单层则给平凡模。
+Take $A=\{\operatorname{diag}(a,a^{-1}):a>0\}$, $\rho(\log a)=\log a$ and $M=\{\pm1\}$. In the left differential module convention the sign sheaf has sections $\mathbb C[z,z^{-1}]u$ with $\partial_z u=u/(2z)$. This is an irreducible Harish--Chandra module in the sense of the chapters on modules and induction. It is isomorphic to the positive-chamber standard module $I(\mathrm{sgn},\rho)$ itself and hence realizes its standard quotient. The simple sheaf with trivial coefficient gives the trivial module.
 \record{X-oddComparison}{Direct homogeneous-function comparison with L-induce; HMSW II, section 4 for rank-one models}{geometry.oddComparison}
-\audit{该结论固定未扭曲算子层、正根与线性实群。选择坐标 $z=e^{2i\theta}$ 后奇权 Fourier 型与 $z^n u$ 一一对应。一般参数须再处理 twist、闭轨道与可约点。}
+\audit{The assertion fixes the untwisted operator sheaf, positive root and linear real group. With coordinate $z=e^{2i\theta}$ the odd Fourier types correspond bijectively to $z^n u$. General parameters also require treatment of the twist, closed orbits and reducibility points.}
 \evidence{derived}
 \end{theorem}
 \begin{proofnote}{X-oddComparison}{complete}
 \uses{L-compactTypes}
-在开轨道符号联络的代数模型取生成元 $u$，$\partial_z u=u/(2z)$。在 $0,\infty$ 的留数模整数均为半整数，延拓允许沿这两点有限阶极点；这是上条已算得的 $j_*=j_{!*}$。故全局截面有基 $v_n=z^nu$，$n\in\mathbb Z$。在由三个向量场 $E=\partial_z,F=-z^2\partial_z,H=-2z\partial_z$ 给出的复 Lie 代数坐标中，$Ev_n=(n+1/2)v_{n-1}$，$Fv_n=-(n+1/2)v_{n+1}$，$Hv_n=-(2n+1)v_n$。权向量插值及相邻系数非零给不可约性。
+In the algebraic model of the sign connection on the open orbit take a generator $u$ with $\partial_z u=u/(2z)$. At $0,\infty$ the residues modulo integers are half-integral. The extension allows finite-order poles at both points, giving the previously computed $j_*=j_{!*}$. Thus the global sections have basis $v_n=z^nu$ with $n\in\mathbb Z$. In the complex Lie algebra coordinates given by the three vector fields $E=\partial_z,F=-z^2\partial_z,H=-2z\partial_z$ we have $Ev_n=(n+1/2)v_{n-1}$, $Fv_n=-(n+1/2)v_{n+1}$ and $Hv_n=-(2n+1)v_n$. Interpolating on weight vectors and using nonvanishing of the adjacent coefficients proves irreducibility.
 
-为与本书左协变、右平移的规范逐项比较，用右行向量 $v=(0,1)g$。上三角元左乘 $g$ 时此行被乘以裂坐标 $a^{-1}$ 和紧分量的符号。如 $f(g)=F(v)$ 且 $F$ 为奇函数，齐次次数 $d$ 给变换因子 $a^{-d}\mathrm{sgn}(m)$；因 $\delta_P^{1/2}=a$，零次对应 $\nu=-\rho$，负二次对应 $\nu=\rho$。零次奇函数限制于方向圆，紧有限部分有基 $e^{i(2n+1)\theta}$。坐标 $z=(v_1+iv_2)/(v_1-iv_2)=e^{2i\theta}$ 将它们逐项对应到 $z^nu$。射影作用微分经该坐标给全体射影向量场，零次函数的导数没有附加密度项，所以三个算子的作用正是上述公式。
+For a termwise comparison with our convention of left covariance and right translation use the row vector $v=(0,1)g$. Under left multiplication of $g$ by an upper triangular element the row is multiplied by the split coordinate $a^{-1}$ and the sign of the compact component. If $f(g)=F(v)$ with $F$ odd, homogeneity of degree $d$ gives the factor $a^{-d}\mathrm{sgn}(m)$. Since $\delta_P^{1/2}=a$, degree zero corresponds to $\nu=-\rho$ and degree minus two to $\nu=\rho$. Restricting degree-zero odd functions to the circle of directions gives compact-finite basis $e^{i(2n+1)\theta}$. The coordinate $z=(v_1+iv_2)/(v_1-iv_2)=e^{2i\theta}$ identifies these vectors termwise with $z^nu$. In this coordinate the differential of the projective action gives all projective vector fields. Degree-zero functions contribute no extra density term on differentiation, so the three operators act precisely by the formulas above.
 
-乘上 $v_1\,dv_2-v_2\,dv_1$ 将负二次奇函数变成奇一形式：它们水平且对正实数伸缩不变，恰好下降到方向圆；标准面积与径向场都受 $SL_2(\mathbb R)$ 保持。外微分从零次奇函数到这些形式是群交织，且把每个紧型乘以 $i(2n+1)$ 后配上 $d\theta$。逐个非零，故在紧有限部分给同构。这直接辨认正室的奇标准模和几何简单模；取其标准商仍为自身。平凡系数的截面是全射影直线上的常数。此路线只需秩一坐标，不以待证的全局参数双射为输入。
+Multiplication by $v_1\,dv_2-v_2\,dv_1$ turns odd functions of degree minus two into odd one-forms. They are horizontal and invariant under positive real dilations, so they descend to the circle of directions. Both the standard area form and the radial field are preserved by $SL_2(\mathbb R)$. Exterior differentiation from degree-zero odd functions to these forms intertwines the group actions. It multiplies each compact type by $i(2n+1)$ and appends $d\theta$. These factors are all nonzero, giving an isomorphism on the compact-finite parts. This identifies the odd positive-chamber standard module directly with the geometric simple module, so it is its own standard quotient. For the trivial coefficient the sections are the constants on the full projective line. The argument uses only rank-one coordinates and is independent of the global parameter bijection to be proved.
 \end{proofnote}
 
-\begin{corollary}[一个完整的正则整几何参数纤维]\label{X-rankOneFibre}
+\begin{corollary}[A complete regular integral geometric parameter fiber]\label{X-rankOneFibre}
 \uses{X-localize,X-oddComparison,X-pointSections}
-对线性群 $SL(2,\mathbb R)$ 与平凡表示的精确无穷小特征，等价类共有四个。开轨道的平凡局部系统给一维平凡模，符号局部系统给奇权的不可约主系列；两闭轨道给上一条的一对极值权模。这对模分别由单位圆盘上的平方可积全纯一形式及其复共轭的紧有限向量实现，为两离散系列。因而在这个整参数处，对两个闭点取 $P=G$ 的缓增数据；开轨道两端分别取 $\sigma=1,\mathrm{sgn}$ 与 $\nu=\rho$ 的标准商，即得完整的诱导参数比较。
+For the linear group $SL(2,\mathbb R)$ at the exact infinitesimal character of the trivial representation there are four equivalence classes. The trivial local system on the open orbit gives the one-dimensional trivial module. The sign local system gives the irreducible odd weight principal series. The two closed orbits give the two extremal weight modules computed above. These are realized by the compact-finite vectors of the square-integrable holomorphic one-forms on the unit disk and their complex conjugates respectively, giving two discrete series. Thus at this integral parameter take tempered data with $P=G$ for the two closed points. For the open orbit use the standard quotients with $\sigma=1,\mathrm{sgn}$ respectively and $\nu=\rho$. This gives the complete comparison with induction parameters.
 \record{X-rankOneFibre}{Projective-line computation; Bergman realization and rank-one Cartan integration; compare C-discrete}{geometry.rankOneFibre}
-\audit{平凡模是偶密度诱导的积分商。两个极值权模互换于实形式的外自同构；固定取向和实际群后它们不同构。这里只计算一个正则整中心特征。}
+\audit{The trivial module is the quotient by integration of the even density induction. An outer automorphism of the real form exchanges the two extremal weight modules. Once the orientation and actual group are fixed, these modules are inequivalent. This computation treats one regular integral infinitesimal character.}
 \evidence{derived}
 \end{corollary}
 \begin{proofnote}{X-rankOneFibre}{complete}
 \uses{X-simple,X-polynomialQuotient}
-旗簇的两固定点、一个开轨道穷尽所有轨道。点的稳定子是连通环面，在未扭曲的等变平坦联络上其微分为零，故在点上各有一个可能的纤维。开轨道的两个可能已由两种 $\mu_2$ 字符穷尽。每个简单层由其稠密支撑轨道及限制恢复，所以四个中间延拓互异且穷尽。中心特征对应 $\lambda=\rho$，正则占优，故局部化等价把这四层逐一送到不同的非零简单模。
+The two fixed points and one open orbit exhaust the flag variety. The stabilizer of each point is a connected torus whose differential on an untwisted equivariant flat connection there vanishes. Thus each point admits only one irreducible fiber. The two characters of $\mu_2$ exhaust the open orbit possibilities. A simple sheaf is recovered from the dense orbit in its support and the restriction there, so the four intermediate extensions are distinct and exhaustive. The central character corresponds to $\lambda=\rho$, regular dominant, so the localization equivalence takes these four sheaves to distinct nonzero simple modules.
 
-对平凡开轨道系数，正室偶主系列仍用次数 $-2$ 的函数表示。乘标准角形式后在方向圆积分是非零的不变泛函，给到一维平凡模的商；有限权链论证在 $d=0$ 时给出该商的唯一性（X-polynomialQuotient）。奇开轨道已由外微分辨认。
+For the trivial open orbit coefficient the even positive-chamber principal series again uses functions of degree $-2$. Multiply by the standard angular form and integrate around the circle of directions to obtain a nonzero invariant functional, giving the one-dimensional trivial quotient. The finite weight string argument at $d=0$ gives uniqueness of this quotient by X-polynomialQuotient. Exterior differentiation has already identified the odd open orbit case.
 
-为认出两极值权模的解析性质，把群共轭成作用在单位圆盘的 $SU(1,1)$。平方可积全纯一形式 $h(w)dw$ 的面积范数在双全纯变量代换下不变。紧型是各单项式 $w^j dw$，$j\ge0$，次数零的一型有绝对权二。向量场微分在一形式上为 $h\mapsto v h'+v'h$；取 $v=1,-w^2$ 分别给系数 $j,-(j+2)$，故链不可约。分部求导的同构 $[w^{j+1}]\mapsto(j+1)w^j dw$ 将多项式模常数的权链逐型辨认到这里；换圆盘的复共轭结构给另一条反向权链。再看它在正则表示中的出现。把面积测度按 $\pi^{-1}$ 归一化，单项式的平方范数为 $1/(j+1)$。于是 $\sum_{j\ge0}(j+1)(w\bar a)^j=(1-w\bar a)^{-2}$ 是 $a$ 点的再生核。常数一形式经把原点送到 $a$ 的 Möbius 变换作用，所得系数函数在单位相位下就是归一化核 $(1-|a|^2)(1-w\bar a)^{-2}$；可直接对逆 Möbius 变换求导。对应矩阵系数的绝对值为 $(1-|a|^2)|h(a)|$。取紧群质量为一，群上积分化为圆盘上常数倍的不变测度 $(1-|a|^2)^{-2}dA$，故该系数的 $L^2(G)$ 范数平方等于 $\|h\|^2$ 的固定正倍数。系数映射因而经重标为到正则表示的等距群交织，像闭；共轭空间同理。两模均是离散系列，可用实际群自身作 Levi。这里仅在已给出的秩一参数空间使用解析标准商唯一性；几何枚举四个对象的步骤独立完成。
+To identify the analytic properties of the two extremal weight modules conjugate the group to $SU(1,1)$ acting on the unit disk. The area norm of a square-integrable holomorphic one-form $h(w)dw$ is invariant under biholomorphic changes of variable. The compact types are the monomials $w^j dw$ for $j\ge0$. The constant one-form has absolute weight two. A vector field acts on one-forms by $h\mapsto v h'+v'h$. Taking $v=1,-w^2$ gives the respective coefficients $j,-(j+2)$, so the string is irreducible. The differentiation isomorphism $[w^{j+1}]\mapsto(j+1)w^j dw$ identifies the weight string of polynomials modulo constants with these types one by one. The conjugate complex structure on the disk gives the other string with reversed weights. To see occurrence in the regular representation normalize the area measure by $\pi^{-1}$. The monomial squared norms are $1/(j+1)$, so $\sum_{j\ge0}(j+1)(w\bar a)^j=(1-w\bar a)^{-2}$ is the reproducing kernel at $a$. A Möbius transformation sending the origin to $a$ acts on the constant one-form to give, up to a unit phase, the normalized kernel $(1-|a|^2)(1-w\bar a)^{-2}$ as coefficient function. This follows directly by differentiating the inverse Möbius transformation. The corresponding matrix coefficient has absolute value $(1-|a|^2)|h(a)|$. For compact subgroup mass one, integration on the group reduces to a constant multiple of the invariant disk measure $(1-|a|^2)^{-2}dA$. Thus the squared $L^2(G)$ norm of this coefficient equals a fixed positive multiple of $\|h\|^2$. The coefficient map after rescaling is therefore an isometric group intertwiner into the regular representation with closed image. The same argument applies to the conjugate space. Both modules are discrete series, with the actual group itself as Levi. This uses analytic uniqueness of the standard quotient only within the indicated rank-one parameter space. The geometric enumeration of the four objects was independent.
 \end{proofnote}
 
 \section{The tempered wall and intertwining endomorphisms}\label{sec:R-tempered}
 
-\begin{proposition}[奇主系列零参数上的两个缓增直和因子]\label{L-oddWallSplit}
+\begin{proposition}[The two tempered summands of the odd principal series at zero]\label{L-oddWallSplit}
 \uses{L-compactTypes,L-unitary,X-weightModel,P-temperedSupport}
-在 $SL(2,\mathbb R)$ 取上三角 $P$，$K=SO(2)$，$M=\{\pm I\}$，正裂方向 $a_t=\operatorname{diag}(e^t,e^{-t})$。令 $I_\nu=I_P(\mathrm{sgn},\nu)$ 使用 $\delta_P^{1/2}(a_t)=e^t$ 和 $e^{\nu t}$。在 $\nu=0$ 时归一化酉诱导正交分解为 $D^+_1\oplus D^-_1$，两项分别有全部正、负奇数紧权，每权一次。它们是不可约、互不同构的离散系列极限。若 $0<|\nu|<2$，奇主系列的紧有限模不可约；特别地，$\nu\in i\mathbb R\setminus\{0\}$ 时无论其大小都不可约。
+In $SL(2,\mathbb R)$ take the upper triangular $P$, $K=SO(2)$, $M=\{\pm I\}$ and the positive split direction $a_t=\operatorname{diag}(e^t,e^{-t})$. Define $I_\nu=I_P(\mathrm{sgn},\nu)$ using $\delta_P^{1/2}(a_t)=e^t$ and $e^{\nu t}$. At $\nu=0$ normalized unitary induction decomposes orthogonally as $D^+_1\oplus D^-_1$, the two summands carrying respectively all positive and all negative odd compact weights, each with multiplicity one. They are inequivalent irreducible limits of discrete series. For $0<|\nu|<2$ the compact-finite module of the odd principal series is irreducible. Irreducibility also holds for all $\nu\in i\mathbb R\setminus\{0\}$ regardless of magnitude.
 \record{L-oddWallSplit}{Wallach I, section 5.6, 5.6.1--4, pp.156--159; rank-one raising and lowering operators}{induction.oddWallSummands}
 \evidence{derived}
-\audit{此处在奇权格上取零参数，首个非零实可约点的绝对值为二。偶主系列及正整数处的有限维商须分别检查。}
+\audit{This is the zero parameter on the odd weight lattice. The first nonzero real reducibility points have absolute value two. The even principal series and finite-dimensional quotients at positive integers require separate checks.}
 \end{proposition}
 \begin{proofnote}{L-oddWallSplit}{complete}
-取紧有限权基 $e_j$（$j$ 为奇整数），连续权空间从左协变函数沿 $K$ 限制得到。在 X-weightModel 的齐次函数规范中令 $t=-\nu$、$j=-m$，再把两根向量同时乘负一，得到（亦参照 Wallach I 5.6.1）
+Take the compact-finite weight basis $e_j$ with $j$ ranging over odd integers. The successive weight spaces arise by restricting left-covariant functions to $K$. In the homogeneous function convention of X-weightModel set $t=-\nu$ and $j=-m$, then negate both root vectors. As in the rank-one calculation of Wallach I, 5.6.1, this gives
 \[
  E e_j=\tfrac12(\nu+1+j)e_{j+2},\qquad F e_j=\tfrac12(\nu+1-j)e_{j-2}.
 \]
-$\nu=0$ 时从 $1$ 向 $-1$ 和从 $-1$ 向 $1$ 的系数同时为零，其余均非零。正、负半串各自稳定，并直接拼成原模。任一非零紧有限子模都包含一个权向量：单个向量只有有限多个权分量，可用紧环面投影取出其中之一。半串内部可反复施升降生成元到达每个权，故两半串都简单，且因紧型集不交而不等价。在归一化酉诱导的 Hilbert 图像中各紧型正交；这两简单模的闭包为不变子空间（容许 Hilbert 实现的子模闭包，Wallach I 3.4、4.2.4），其正交直和为全空间，且每个闭包的紧有限向量正是原半串。两者在 Wallach I 5.6.4 的记号中是两个极限离散系列。在紧模型中，两紧有限函数有界，且酉诱导的相位模为一，故矩阵系数的绝对值至多为两上确界之积乘上球函数 $\Xi(g)=\int_K\delta_P(p(kg))^{1/2}\,dk$（写 $kg=p(kg)\kappa(kg)$）。这给出 Harish--Chandra 的缓增系数界，由 P-temperedSupport 也得弱包含。对 $\nu$ 在所述穿孔圆盘中，两系数不可能为零，因为零点只能是偶整数；对非零纯虚参数亦然。整条权串连通，由同一投影论证得不可约。
+At $\nu=0$ both the coefficient from $1$ to $-1$ and that from $-1$ to $1$ vanish, and all others are nonzero. The positive and negative half-strings are invariant and form the original module by direct sum. Each nonzero compact-finite submodule contains a weight vector, since a single nonzero vector has finitely many weight components and a compact torus projection extracts one. Repeated raising and lowering within each half-string reaches every weight there. Thus both are simple, and disjoint compact types make them inequivalent. In the Hilbert picture of normalized unitary induction the compact types are mutually orthogonal. The closures of the two simple modules are invariant by the closure theorem for submodules in admissible Hilbert realizations, Wallach I, 3.4 and 4.2.4. Their orthogonal direct sum is the full space, and the compact-finite vectors of each closure are exactly the corresponding half-string. In the notation of Wallach I, 5.6.4 these are the two limits of discrete series. In the compact picture both compact-finite functions in a matrix coefficient are bounded and the phase in unitary induction has modulus one. Hence the absolute value of the coefficient is bounded by the product of their sup norms times the spherical function $\Xi(g)=\int_K\delta_P(p(kg))^{1/2}\,dk$, writing $kg=p(kg)\kappa(kg)$. This gives the Harish--Chandra tempered coefficient estimate and, by P-temperedSupport, weak containment. For $\nu$ in the stated punctured disk neither coefficient can vanish, because their zeros are even integers. The same holds at all nonzero purely imaginary parameters. The whole weight string is connected, so the same projection argument gives irreducibility.
 \end{proofnote}
 
-\begin{lemma}[以最低正奇权归一化的 Weyl 交织]\label{L-wallInvolution}
+\begin{lemma}[The Weyl intertwiner normalized on the lowest positive odd weight]\label{L-wallInvolution}
 \uses{L-oddWallSplit,L-intertwine}
-在同一紧图像中把 Weyl 交织 $A_\nu:I_\nu\to I_{-\nu}$ 在权一归一为恒等。对 $|\nu|<2$ 的紧有限向量，该族在零点可去。对 $n\ge0$ 有
+In the same compact picture normalize the Weyl intertwiner $A_\nu:I_\nu\to I_{-\nu}$ to be the identity on weight one. For compact-finite vectors in $|\nu|<2$ the singularity at zero is removable. For $n\ge0$ we have
 \[
  A_\nu e_{\pm(2n+1)}
  =\pm\prod_{k=1}^n\frac{2k-\nu}{2k+\nu}\,e_{\pm(2n+1)} .
 \]
-故 $A_0$ 在两极限离散系列上分别为 $+1$、$-1$。在零点沿非零参数的延拓选择了这个自交织；仅在 $\nu=0$ 要求交织并固定权一上的标量不能确定负半串上的标量。
+Thus $A_0$ acts on the two limits of discrete series by $+1$ and $-1$ respectively. Continuation from nonzero parameters selects this self-intertwiner at zero. At $\nu=0$ alone the intertwining condition and the scalar at weight one do not determine the scalar on the negative half-string.
 \record{L-wallInvolution}{Wallach I, 5.6.1; standard intertwiner and direct normalized compact-type recurrence}{induction.oddWallInvolution}
 \evidence{derived}
-\audit{标量由权一规范固定，改变 Weyl 代表或整体标量会改变本征值标签。本文结论针对紧有限模块，在纯虚轴上各乘子的模为一。}
+\audit{The weight-one normalization fixes the scalar. A change of Weyl representative or overall scalar can change the eigenvalue labels. The statement is for compact-finite modules. On the imaginary axis all multipliers have modulus one.}
 \end{lemma}
 \begin{proofnote}{L-wallInvolution}{complete}
-$K$ 等变迫使算子逐权为标量 $a_j$。取不为零的 $\nu$ 在穿孔圆盘中，升算子的交织条件为 $(1+j+\nu)a_{j+2}=(1+j-\nu)a_j$。下降条件由同一递推得到。在 $j=-1$ 处消去非零 $\nu$，得 $a_{-1}=-a_1$。在两条半串上分别从 $a_1=1,a_{-1}=-1$ 递推，得到所列有限积；这些标量也直接给出交织同构。非零参数上源和靶简单，给定权一规范后交织唯一，因此它与按同一规范取值的标准交织亚纯族相同。每个权上的乘积在所列圆盘分母非零，有限权和可逐项取极限；特别是 $A_0^2=1$ 且不为标量。纯虚轴上的模一性使其延拓到整个酉空间；在零点两符号乘子亦与前条的正交分解一致。
+By $K$-equivariance the operator acts on each weight by a scalar $a_j$. For nonzero $\nu$ in the punctured disk, intertwining the raising operator gives $(1+j+\nu)a_{j+2}=(1+j-\nu)a_j$. The same recurrence gives the lowering condition. At $j=-1$ cancel the nonzero $\nu$ to obtain $a_{-1}=-a_1$. Starting with $a_1=1,a_{-1}=-1$ on the two half-strings, iteration gives the finite products displayed above. The scalars also give an intertwining isomorphism directly. At nonzero parameters in the disk the source and target are simple. The weight-one normalization therefore determines the intertwiner uniquely, identifying it with the meromorphic family of standard intertwiners with the same normalization. On each weight no denominator vanishes in this disk, so finite weight sums admit termwise limits. In particular $A_0^2=1$ and the operator is nonscalar. Modulus one on the imaginary axis gives extension to the full unitary space. At zero the two signs agree with the preceding orthogonal decomposition.
 \end{proofnote}
 
-\begin{corollary}[墙上 R 群的字符与严格正室的标准商]\label{L-wallRGroup}
+\begin{corollary}[Characters of the R-group on the wall and standard quotients in the strict positive chamber]\label{L-wallRGroup}
 \uses{L-wallInvolution,P-intertwiners,L-quotient,L-classify}
-在 $I_0$ 上 Knapp--Zuckerman 的 $R$ 群有两个元素。按 $A_0$ 的规范，两字符对应的幂等元 $(1\pm A_0)/2$ 恰投影到 $D^\pm_1$。各出现一次。$\nu$ 为非零纯虚数时 Weyl 稳定子平凡。若 $0<|\nu|<2$ 且 $\operatorname{Re}\nu>0$，标准商 $J(P,\mathrm{sgn},\nu)$ 就是 $I_\nu$ 本身。到了零点，两个 tempered 因子的严格 Langlands 数据分别取 $P'=G,\ \sigma'=D^\pm_1$ 及零连续参数。
+For $I_0$ the Knapp--Zuckerman $R$-group has two elements. With the normalization of $A_0$ the idempotents $(1\pm A_0)/2$ for its two characters are precisely the projections onto $D^\pm_1$. Each summand occurs once. For nonzero purely imaginary $\nu$ the Weyl stabilizer is trivial. If $0<|\nu|<2$ and $\operatorname{Re}\nu>0$, the standard quotient $J(P,\mathrm{sgn},\nu)$ is $I_\nu$ itself. At zero the strict Langlands data of the two tempered constituents use $P'=G,\ \sigma'=D^\pm_1$ respectively and zero continuous parameter.
 \record{L-wallRGroup}{Knapp--Zuckerman II, Thm. 11.1; Wallach I, 5.4.1 and 5.6.4; direct rank-one decomposition}{induction.wallRGroup}
 \evidence{derived}
-\audit{第一断言是零点的自交织交换代数。相邻纯虚参数处分解已经消失，$A_
-u$ 的靶是反射后的参数。零点全部标准商的唯一性假设要求另选 Levi。}
+\audit{The first assertion concerns the algebra of self-intertwiners at zero. At nearby nonzero imaginary parameters the splitting disappears and $A_\nu$ maps to the reflected parameter. At zero the hypotheses for uniqueness of the standard quotient require a different Levi.}
+
 \end{corollary}
 \begin{proofnote}{L-wallRGroup}{complete}
-$M$ 有限而 $\mathrm{sgn}$ 是其离散系列，且 $SL(2,\mathbb R)$ 连通线性、中心有限，故满足 P-intertwiners 的群类和 cuspidal 输入假设。$W(A)$ 的两元素均保持零参数及 $\mathrm{sgn}$。由半串分解与 Schur 引理，零点的交换代数为 $\mathbb C\oplus\mathbb C$；于是 \ref{P-intertwiners} 的张成界给 $2\le |R|\le |W(A)|=2$，故 $R$ 是完整的二元 Weyl 群。在非平凡反射的交织算子按本章规范取 $A_0$ 后，群代数的幂等元即题中投影。非零纯虚参数在反射下变号，因此稳定子已平凡；对右半圆盘用前条的不可约性和严格正实部的定义即得标准商。最后，零点的两个投影各有非零核并分别给出简单商，两个核不同，故原来的真抛物数据不可能在此给唯一最大真子模。按既有 Langlands 分类，tempered 不可约的正实指数为零，在有限中心群上标准代表取 $G$ 自身；此时两个不同的 tempered 输入各自得到自己的简单标准模。
+The group $M$ is finite and $\mathrm{sgn}$ belongs to its discrete series. The group $SL(2,\mathbb R)$ is connected and linear with finite center, so the group and cuspidal input hypotheses of P-intertwiners hold. Both elements of $W(A)$ preserve the zero parameter and $\mathrm{sgn}$. By the half-string decomposition and Schur's lemma the commutant at zero is $\mathbb C\oplus\mathbb C$. The spanning bound of \ref{P-intertwiners} now gives $2\le |R|\le |W(A)|=2$, so $R$ is the full Weyl group of order two. With the intertwiner for its nontrivial reflection normalized as $A_0$ the group algebra idempotents give the stated projections. Reflection changes the sign of a nonzero imaginary parameter, so the stabilizer is trivial there. In the right half-disk the preceding irreducibility and the strict positivity of the real part give the standard quotient. At zero the two projections have distinct nonzero kernels and give simple quotients, so the original proper parabolic data cannot give a unique maximal proper submodule there. By the Langlands classification a tempered irreducible has zero real exponent in the positive direction. For a finite center the standard representative uses $G$ itself. Thus each of the two distinct tempered inputs gives its own simple standard module.
 \end{proofnote}
 
-\begin{corollary}[同一 Weyl 稳定子下的偶权对照]\label{L-evenWallScalar}
+\begin{corollary}[Even weights with the same Weyl stabilizer]\label{L-evenWallScalar}
 \uses{L-wallRGroup,P-multiplicity,X-weightModel}
-保持 $SL(2,\mathbb R)$ 与零参数不变，将 $M$ 输入改为平凡字符。此时 $W$ 仍有二阶，但 $R$ 平凡，偶权主系列 $I_P(1,0)$ 为不可约 tempered 模。在权零上固定 Weyl 交织为一，其零参数值为恒等。
+Keep $SL(2,\mathbb R)$ and the zero parameter but take the trivial character for the $M$ input. Then $W$ still has order two, while $R$ is trivial and the even principal series $I_P(1,0)$ is irreducible and tempered. The Weyl intertwiner normalized to act by one on weight zero specializes to the identity at zero parameter.
 \record{L-evenWallScalar}{Wallach I, 5.6.1--4; Knapp--Zuckerman II, Prop. 12.4 and Thm. 12.6}{induction.evenWallScalar}
 \evidence{derived}
-\audit{零连续参数固定整个 Weyl 群。两种中心奇偶的零点有不同的自交织代数；这里只用有限 Levi 的平方可积字符。}
+\audit{The entire Weyl group fixes the zero continuous parameter. The two central parities have different self-intertwining algebras at zero. Here only square-integrable characters of the finite Levi are used.}
 \end{corollary}
 \begin{proofnote}{L-evenWallScalar}{complete}
-取偶数 $j$，上一计算的两个微分系数在零参数为 $(1+j)/2$、$(1-j)/2$，均非零。权串连通，于是紧有限模简单；酉性、缓增性沿奇权情形的紧模型范数和球函数估计成立。规范化交织在邻近参数满足相同的标量递推，从 $a_0=1$ 出发沿偶数向两边迭代；在 $\nu=0$ 时每一步的比值都是一，因此只得到恒等算子。不可约性的 Schur 引理给交换代数维数一。此处 $\mathfrak m=0$，P-multiplicity 所需检验的 Levi 根集为空，数据满足非退化条件，故 $|R|$ 等于交换代数维数，确为一。仅凭张成界 $1\le |R|$ 推不出这一步。
+For even $j$ the two differential coefficients computed above become $(1+j)/2$ and $(1-j)/2$ at zero parameter, both nonzero. Connectedness of the weight string makes the compact-finite module simple. The compact picture norm and spherical function estimate of the odd case give unitarity and temperedness. For nearby parameters the normalized intertwiner satisfies the same scalar recurrence. Start with $a_0=1$ and iterate through the even integers in each direction. At $\nu=0$ every ratio is one, giving the identity operator. By irreducibility and Schur's lemma the commutant has dimension one. Here $\mathfrak m=0$, so the Levi root set to be checked for P-multiplicity is empty. The data are nondegenerate, and hence $|R|$ equals the commutant dimension, namely one. The spanning bound $1\le |R|$ alone would not give this conclusion.
 \end{proofnote}
 
 \section{Weyl density and character limits}\label{sec:R-chars}
 
-\begin{example}[实秩一中两类 Cartan 的积分权重]\label{C-WeylSLtwo}
+\begin{example}[Integration weights of the two Cartans in real rank one]\label{C-WeylSLtwo}
 \uses{C-WeylIntegral,R-cartans}
-在 $SL_2(\mathbb R)$ 取裂 Cartan 的测度为两个符号分支各 $dt$，旋转 Cartan 取 $d\theta/(2\pi)$，两个商测度各由同一 $dg$ 和自己的 Cartan 测度决定。裂项积分权重为 $\tfrac12\,4\sinh^2(t)$，积分对 $h=\pm a(t)$ 的两分支求和；旋转项权重为 $4\sin^2(\theta)$。可略去 $t=0$ 和 $\theta=0,\pi$。
+In $SL_2(\mathbb R)$ use measure $dt$ on each sign component of the split Cartan and $d\theta/(2\pi)$ on the rotation Cartan. Each quotient measure is determined by the same $dg$ and its respective Cartan measure. The split integration weight is $\tfrac12\,4\sinh^2(t)$, summed over both components $h=\pm a(t)$. The rotation weight is $4\sin^2(\theta)$. One may omit $t=0$ and $\theta=0,\pi$.
 \record{C-WeylSLtwo}{Direct real Jacobian and normalizer computation for the two Cartans in SL2(R)}{character.weylSLtwo}
 \evidence{derived}
-\audit{这两个密度属于不同的齐性空间；只给参数测度、漏掉相应的商测度不能还原 $dg$。}
+\audit{The two densities belong to different homogeneous spaces. Recovering $dg$ requires the corresponding quotient measures as well as the parameter measures.}
 \end{example}
 \begin{proofnote}{C-WeylSLtwo}{complete}
-裂端在切商上的伴随特征值为 $e^{2t},e^{-2t}$，中心符号不影响它们。两个差因子乘积的绝对值是 $4\sinh^2 t$；交换两实特征线可用行列式一的矩阵实现，Weyl 阶为二。旋转端在复化切商上的特征值为 $e^{2i\theta},e^{-2i\theta}$，其实行列式给 $4\sin^2\theta$。反转旋转方向须反转实平面取向，故实 Weyl 群平凡。这两类已经穷尽正则 Cartan，代回群上积分公式即得。
+On the split side the adjoint eigenvalues on the tangent quotient are $e^{2t},e^{-2t}$, independent of the central sign. The absolute product of the two difference factors is $4\sinh^2 t$. A determinant-one matrix can interchange the two real eigenlines, giving Weyl group order two. On the rotation side the eigenvalues on the complexified tangent quotient are $e^{2i\theta},e^{-2i\theta}$, giving real Jacobian $4\sin^2\theta$. Reversing rotation requires reversing orientation of the real plane, so the real Weyl group is trivial. These two Cartan classes account for all regular semisimple elements up to conjugacy. Substitute into the integration formula on the group.
 \end{proofnote}
 
-\begin{definition}[两条实秩一切片及有向分子]\label{C-rankSlices}
+\begin{definition}[The two real rank-one slices and their oriented numerators]\label{C-rankSlices}
 \uses{C-radial}
-取 $G=SL(2,\mathbb R)$，$a_t=\operatorname{diag}(e^t,e^{-t})$，$k_\theta$ 为逆时针转过 $\theta$ 的实旋转。以 $a_t$ 的第一本征线、$k_\theta$ 的本征值 $e^{i\theta}$ 固定两端分母。记
+Take $G=SL(2,\mathbb R)$ and $a_t=\operatorname{diag}(e^t,e^{-t})$, and let $k_\theta$ be counterclockwise real rotation through $\theta$. Use the first eigenline of $a_t$ and the eigenvalue of $k_\theta$ given by $e^{i\theta}$ to fix the two denominators. Write
 \[
  F_s(t)=2\sinh(t)\Theta(a_t),\qquad F_c(\theta)=2i\sin(\theta)\Theta(k_\theta).
 \]
-每个分子先只在对应正则集定义。$a_t$ 与 $a_{-t}$ 在实群内共轭，故 $F_s$ 是奇函数；一般 $k_\theta$ 与 $k_{-\theta}$ 不在实群内共轭。按 HC 同构取多项式 $x^2$ 所对应的移位 Casimir（$x$ 在裂端按 $t$ 求导）。若本征值为 $\nu^2$，则 $F_s^{\prime\prime}=\nu^2F_s$、$F_c^{\prime\prime}=-\nu^2F_c$；两条实参数的复化相差因子 $i$。
+Each numerator is initially defined only on its corresponding regular set. The elements $a_t$ and $a_{-t}$ are conjugate in the real group, so $F_s$ is odd. In general $k_\theta$ and $k_{-\theta}$ are not conjugate in the real group. Take the shifted Casimir corresponding under the Harish--Chandra isomorphism to the polynomial $x^2$, with $x$ acting on the split side by differentiation in $t$. For eigenvalue $\nu^2$ we have $F_s^{\prime\prime}=\nu^2F_s$ and $F_c^{\prime\prime}=-\nu^2F_c$. The complexifications of the two real parameters differ by a factor of $i$.
 \record{C-rankSlices}{Direct rank-one calculation; Schmid, Two character identities, (1)}{characters.orientedRankOneSlices}
 \evidence{derived}
-\audit{秩一计算均在单位元附近；另一中心元需同时平移两条切片。使用正平方根判别式会将裂端分母换成绝对值，左右极限的符号随之改变。}
+\audit{The rank-one calculations are local at the identity. For the other central element translate the two slices together. Using the positive square root of the absolute discriminant would replace the split denominator by its absolute value and change the signs of the one-sided limits.}
 \end{definition}
 
-\begin{theorem}[主系列和有限维字符的两侧值]\label{C-rankPrincipal}
+\begin{theorem}[Values of principal series and finite-dimensional characters on the two slices]\label{C-rankPrincipal}
 \uses{C-rankSlices,C-induced}
-令 $I_{\epsilon,\nu}$ 为上三角抛物子群的归一化主系列，$\nu\in\mathbb C$，$a_t$ 的诱导字符为 $e^{\nu t}$，$-I$ 的字符为 $\epsilon\in\{1,-1\}$。在 $a_t$ 处，
+Let $I_{\epsilon,\nu}$ be the normalized principal series for the upper triangular parabolic, with $\nu\in\mathbb C$, inducing character on $a_t$ given by $e^{\nu t}$ and character on $-I$ given by $\epsilon\in\{1,-1\}$. At $a_t$,
 \[
  F_s(t)=\operatorname{sgn}(t)(e^{\nu t}+e^{-\nu t}).
 \]
-在非中心 $k_\theta$ 处，$F_c(\theta)=0$。前式来自实射影线上的两条不动本征线：切线特征值为 $e^{\pm 2t}$，将不动点行列式与半密度合并，两项有共同分母 $|e^t-e^{-t}|$。椭圆元没有实不动线。对 $\operatorname{Sym}^{m}(\mathbb C^2)$（$m\ge0$），直接求权和则得 $F_s(t)=2\sinh((m+1)t)$，$F_c(\theta)=2i\sin((m+1)\theta)$。
+At a noncentral $k_\theta$ we have $F_c(\theta)=0$. The first formula comes from the two fixed eigenlines on the real projective line. The tangent eigenvalues are $e^{\pm 2t}$. Combining the fixed point determinants with the half-density gives the two terms a common denominator $|e^t-e^{-t}|$. Regular elliptic elements have no real fixed lines. For $\operatorname{Sym}^{m}(\mathbb C^2)$ with $m\ge0$ a direct sum of weights gives $F_s(t)=2\sinh((m+1)t)$ and $F_c(\theta)=2i\sin((m+1)\theta)$.
 \record{C-rankPrincipal}{C-induced on the real projective line; symmetric-power weight computation}{characters.principalSeriesSlices}
 \evidence{derived}
-\audit{主系列有向裂分子在零处的右极限减左极限为四，有限维字符的对应差为零。主系列在负裂分支 $-a_t$ 的值另乘 $\epsilon$。这两个跳量均按本章分母定义。}
+\audit{The right limit minus the left limit at zero of the oriented split numerator is four for the principal series and zero for the finite-dimensional character. On the negative split component $-a_t$ the principal series value acquires an additional factor $\epsilon$. Both jumps use this chapter's denominators.}
 \end{theorem}
 \begin{proofnote}{C-rankPrincipal}{complete}
 \uses{C-induced,C-rankSlices}
-在 $a_t$ 的两条本征直线上，Levi 投影分别有 $A$ 参数 $t,-t$。Levi 是对角 Cartan，其判别式为空乘积；$a_t$ 在商掉对角代数后的两个根方向给出的判别式绝对平方根为 $|e^t-e^{-t}|$。代入归一化诱导的定点和即得裂端有向分子。正则椭圆元没有实本征线，故固定点和为空。有限维模的旋转迹是 $\sum_{j=0}^m e^{i(m-2j)\theta}$，裂端把 $i\theta$ 换为 $t$；与各自有向分母相乘时除首末项外全部抵消。此法利用实旗空间的两个点，避免重复计算诱导核的迹。
+On the two eigenlines of $a_t$ the Levi projections have respective $A$ parameters $t,-t$. The Levi is the diagonal Cartan, so its discriminant is an empty product. On the two root directions modulo the diagonal algebra, $a_t$ gives absolute discriminant square root $|e^t-e^{-t}|$. Inserting these into the fixed point sum for normalized induction gives the oriented split numerator. A regular elliptic element has no real eigenline, so its fixed point sum is empty. The rotation trace of the finite-dimensional module is $\sum_{j=0}^m e^{i(m-2j)\theta}$, with $i\theta$ replaced by $t$ on the split side. Multiplying by the respective oriented denominators cancels all but the first and last terms. This argument uses two points of the real flag variety and avoids recomputing the trace of the induction kernel.
 \end{proofnote}
 
-\begin{theorem}[可约主系列的三个因子]\label{C-rankFactors}
+\begin{theorem}[Three constituents of a reducible principal series]\label{C-rankFactors}
 \uses{C-rankPrincipal,C-compactFormula}
-取整数 $\ell\ge1$、$\epsilon=(-1)^{\ell+1}$。记 $D^+_{\ell+1}$、$D^-_{\ell+1}$ 为 $SO(2)$ 权从 $\ell+1$ 向上、从 $-\ell-1$ 向下步长二的离散系列。在有限长度范畴的 Grothendieck 群中，
+Take an integer $\ell\ge1$ and put $\epsilon=(-1)^{\ell+1}$. Write $D^+_{\ell+1}$ and $D^-_{\ell+1}$ for the discrete series with $SO(2)$-weights starting at $\ell+1$ and increasing by two, and starting at $-\ell-1$ and decreasing by two, respectively. In the Grothendieck group of the finite-length category,
 \[
  [I_{\epsilon,\ell}]=[D^+_{\ell+1}]+[D^-_{\ell+1}]+[\operatorname{Sym}^{\ell-1}(\mathbb C^2)] .
 \]
-在紧模型的权 $j$（$(-1)^j=\epsilon$）上，升降算子的系数可分别选为 $(\ell+1+j)/2$、$(\ell+1-j)/2$。两个尾部各给不可约子模，中间各权在商中连成维数 $\ell$ 的不可约模。取相反诱导规范须重算子商方向。
+On the compact picture weight $j$ with $(-1)^j=\epsilon$ one can choose raising and lowering coefficients $(\ell+1+j)/2$ and $(\ell+1-j)/2$ respectively. The two tails give irreducible submodules and the middle weights form a connected string in an irreducible quotient of dimension $\ell$. For the opposite induction convention the submodule and quotient directions must be recalculated.
 \record{C-rankFactors}{Compact-picture raising and lowering computation; Tan--Yao--Yu, Mackey analogy via D-module for SL(2,R), pp. 1750055-10--12, 1750055-15 (different parameter convention)}{characters.rankOneComposition}
 \evidence{derived}
-\audit{本章下标取最低或最高紧型的绝对值；Tan--Yao--Yu 的离散系列下标取 Harish--Chandra 参数。只在上述奇偶格点使用；$\ell=0$ 有极限离散系列，需单列。计算仅用两处系数为零及其余系数非零。}
+\audit{The index here is the absolute value of the lowest or highest compact weight. Tan--Yao--Yu index the discrete series by their Harish--Chandra parameters. This formula is for the stated parity only. At $\ell=0$ there are limits of discrete series requiring separate treatment. The calculation uses exactly two zero coefficients and nonvanishing of all the others.}
 \end{theorem}
 \begin{proofnote}{C-rankFactors}{complete}
 \uses{C-rankSlices}
-用 $\mathbb R^2\setminus\{0\}$ 上齐次次数 $-(\ell+1)$ 且有给定奇偶的函数作紧模型，群按自变量的逆矩阵作用。以 $e_j(\theta)=e^{-ij\theta}$ 表示紧权 $j$。取 $H=\operatorname{diag}(1,-1)$，$\exp(-tH)$ 作用于单位向量时，对数半径及角坐标在 $t=0$ 的导数分别为 $-\cos(2\theta)$ 和 $\sin(2\theta)$，所以
+Realize the compact picture by functions on $\mathbb R^2\setminus\{0\}$ of homogeneous degree $-(\ell+1)$ and prescribed parity, with the group acting by the inverse matrix on the argument. Represent the compact weight vector by $e_j(\theta)=e^{-ij\theta}$ for weight $j$. Put $H=\operatorname{diag}(1,-1)$. When $\exp(-tH)$ acts on a unit vector, the logarithmic radius and angle have derivatives at $t=0$ given respectively by $-\cos(2\theta)$ and $\sin(2\theta)$, so
 \[
  d\pi(H)e_j=\tfrac{\ell+1+j}{2}e_{j+2}+\tfrac{\ell+1-j}{2}e_{j-2}.
 \]
-$\mathrm{Lie}(K)$ 与 $H$ 生成实 $\mathfrak{sl}_2$；投影到单个紧型便分离两个方向。格点 $j=\ell+1$ 的降项为零，$j=-\ell-1$ 的升项为零。两个尾部各自稳定，且同一尾部内相邻权间的两个系数均非零。非零子模一旦包含一个权，就包含该尾部的全部紧权。两尾分别具有相应离散系列的最低、最高权；由 $\mathfrak{sl}_2$ 最高权模的唯一简单商（最低权同理）确定同构类，$SO(2)$ 连通保证紧作用相符。中间的商同样不可约，维数为 $\ell$，故为 $\operatorname{Sym}^{\ell-1}$。短正合列给等式。紧模型保留了诱导方向，避免从相反模型误读子商。
+Together $\mathrm{Lie}(K)$ and $H$ generate the real algebra $\mathfrak{sl}_2$. Projection onto individual compact types separates the two directions. At $j=\ell+1$ the lowering term vanishes and at $j=-\ell-1$ the raising term vanishes. Both tails are invariant, and both coefficients between any two adjacent weights of one tail are nonzero. A nonzero submodule containing one weight of that tail therefore contains every weight in it. The tails have the lowest and highest weights of the corresponding discrete series. The unique simple quotient of the $\mathfrak{sl}_2$ highest weight module, and similarly for the lowest weight module, determines each isomorphism class. Connectedness of $SO(2)$ ensures compatibility of the compact actions. The middle quotient is likewise irreducible, of dimension $\ell$, hence is $\operatorname{Sym}^{\ell-1}$. The short exact sequence gives the equality. The compact picture retains the inducing direction so that the roles of submodules and quotients are unambiguous.
 \end{proofnote}
 
-\begin{theorem}[离散系列的两侧导数匹配]\label{C-rankMatching}
+\begin{theorem}[Matching derivatives of discrete series on the two slices]\label{C-rankMatching}
 \uses{C-rankFactors,C-compactFormula}
-沿上述两条切片，$D^+_{\ell+1}$ 的紧分子为 $-e^{i\ell\theta}$，$D^-_{\ell+1}$ 的紧分子为 $e^{-i\ell\theta}$。二者裂分子均为 $\operatorname{sgn}(t)e^{-\ell|t|}$。紧端由紧 Cartan 公式按各自参数选正根，再换回同一分母；裂端因行列式负的对角矩阵共轭互换两个离散系列且固定 $a_t$，两者取值相等。从主系列分子减去有限维分子再除二即得裂端公式。在单位元有
+Along the two slices above, $D^+_{\ell+1}$ has compact numerator $-e^{i\ell\theta}$ and $D^-_{\ell+1}$ has compact numerator $e^{-i\ell\theta}$. Both have split numerator $\operatorname{sgn}(t)e^{-\ell|t|}$. On the compact side apply the compact Cartan formula with positive roots chosen for the respective parameters, then return to the same denominator. On the split side conjugation by a diagonal matrix of negative determinant exchanges the two discrete series and fixes $a_t$, so their values agree. Subtracting the finite-dimensional numerator from the principal series numerator and dividing by two gives the split formula. At the identity we have
 \[
  F_s(0^+)-F_s(0^-)=2,\qquad F'_c(0)=iF'_s(0^+)=-i\ell .
 \]
-这里紧分子经解析延拓取导数，裂端取右导数的极限。主系列及有限维例子也满足 $F'_c(0)=iF'_s(0^+)$，导数分别为零和 $2i(m+1)$。
+Differentiate the analytic continuation of the compact numerator and take the limit of the right derivative on the split side. The principal series and finite-dimensional examples also satisfy $F'_c(0)=iF'_s(0^+)$, with respective common values zero and $2i(m+1)$.
 \record{C-rankMatching}{Schmid, Two character identities, (1); C-rankPrincipal and C-rankFactors}{characters.discreteSeriesWallValues}
 \evidence{derived}
-\audit{计算固定旋转方向及有向分母。半正则元素上的其余根因子、覆盖核作用及一般本征分布的充要拼接条件仍由 C-jump 登记。}
+\audit{The calculation fixes the direction of rotation and the oriented denominators. For the other root factors at semiregular elements, the covering kernel action and necessary and sufficient gluing conditions for general eigendistributions see C-jump.}
 \end{theorem}
 \begin{proofnote}{C-rankMatching}{complete}
 \uses{C-rankPrincipal,C-trace}
-用紧 Cartan 公式的 $q=1$、平凡紧 Weyl 群以及两个互为负的参数，正根改变时同时换回本章所选分母，得到所列两个紧分子。裂端用行列式为负的 $b=\operatorname{diag}(1,-1)$ 共轭：它反转所有紧权并固定 $a_t$，故互换的两个尾部有相同裂端取值。对于 $t>0$，利用三个组成因子的关系和特征标的可加性，这两个裂分子的和是
+In the compact Cartan formula take $q=1$, the trivial compact Weyl group and two opposite parameters. When changing positive roots return to the denominator chosen in this chapter to obtain the stated compact numerators. On the split side conjugate by the negative determinant matrix $b=\operatorname{diag}(1,-1)$. This reverses all compact weights and fixes $a_t$, so the two tails it exchanges have the same split values. For $t>0$ the relation between the three constituents and additivity of characters give the sum of the two split numerators as
 \[
  (e^{\ell t}+e^{-\ell t})-(e^{\ell t}-e^{-\ell t})=2e^{-\ell t}.
 \]
-对 $t<0$ 用有向裂分子的奇性。取单边极限和导数就给匹配式。主系列的裂分子从右边求导在零为零；有限维模从 $\sinh$、$\sin$ 两式分别求导，再乘 $i$ 即匹配。这些论证不调用一般墙条件的充分性。
+For $t<0$ use oddness of the oriented split numerator. The one-sided limits and derivatives give the matching formula. The right derivative at zero of the split numerator of the principal series is zero. For the finite-dimensional module differentiate the $\sinh$ and $\sin$ expressions respectively and multiply the former derivative by $i$ to obtain agreement. These arguments do not invoke sufficiency of the general wall conditions.
 \end{proofnote}
 
-\begin{example}[两支极限离散系列的紧型迹边值]\label{C-rankOneAbelBoundary}
+\begin{example}[Boundary values of compact-type traces for the two limits of discrete series]\label{C-rankOneAbelBoundary}
 \uses{L-oddWallSplit,C-discreteModelTest}
-在 $SL_2(\mathbb R)$ 的旋转圈以 $\theta\bmod 2\pi$ 和概率 Haar 测度书写紧型迹。取奇主系列零参数的两个极限离散系列 $D_1^\pm$，将其紧型重数看成 Fourier 系数得到分布 $\tau_\pm$。在 $\theta\ne0,\pi$ 处它们分别等于 $\mp(2i\sin\theta)^{-1}$，在全圈上 $\tau_++\tau_-=(\delta_0-\delta_\pi)/2$。
+On the rotation circle in $SL_2(\mathbb R)$ use $\theta\bmod 2\pi$ and Haar probability measure to express compact-type traces. Take the two limits of discrete series $D_1^\pm$ of the odd principal series at zero parameter. Their compact-type multiplicities as Fourier coefficients define distributions $\tau_\pm$. At $\theta\ne0,\pi$ the respective values are $\mp(2i\sin\theta)^{-1}$. On the entire circle $\tau_++\tau_-=(\delta_0-\delta_\pi)/2$.
 \record{C-rankOneAbelBoundary}{Wallach I, 5.6.1--4, pp.156--159 for the weight strings; Abel summation here}{character.rankOneAbelBoundary}
 \evidence{derived}
-\audit{这是限制表示的紧型迹。全群上的特征标相加由实际直和给出，此处无需将任意群分布沿环面拉回。}
+\audit{These are the compact-type traces of the restricted representations. Character addition on the whole group follows from the actual direct sum. No pullback of an arbitrary group distribution to the torus is needed.}
 \end{example}
 \begin{proofnote}{C-rankOneAbelBoundary}{complete}
-由 \ref{L-oddWallSplit}，两串权为 $\pm(2n+1)$，$n\ge0$，重数各一。乘入 $r^{2n+1}$，$0<r<1$，两级数分别为 $r e^{\pm i\theta}/(1-r^2e^{\pm2i\theta})$。测试函数的 Fourier 系数速降，故 $r\uparrow1$ 时由控制收敛得到所定义的分布。在远离 $0,\pi$ 的紧集上分母一致有界离零，有理函数一致收敛给出所述值。和分布的奇频率系数为一、偶频率系数为零。$\delta_a$ 的第 $j$ 个系数为 $e^{-ija}$，故右端的系数逐个相同。Fourier 系数唯一性完成证明。
+By \ref{L-oddWallSplit} the two weight strings are $\pm(2n+1)$ for $n\ge0$, with multiplicity one. Insert factors $r^{2n+1}$ with $0<r<1$. The two series sum to $r e^{\pm i\theta}/(1-r^2e^{\pm2i\theta})$ respectively. The Fourier coefficients of test functions decay rapidly, so as $r\uparrow1$ dominated convergence gives the specified distributions. On compact sets away from $0,\pi$ the denominators stay uniformly bounded away from zero. Uniform convergence of the rational functions gives the asserted values. The sum distribution has Fourier coefficient one at odd frequencies and zero at even frequencies. For $\delta_a$ the coefficient at frequency $j$ is $e^{-ija}$, so the coefficients on the right agree individually. Uniqueness of Fourier coefficients completes the proof.
 \end{proofnote}
 
-\begin{corollary}[一般判据在本书秩一坐标中的形式]\label{C-rankNormalization}
+\begin{corollary}[The general criterion in these rank-one coordinates]\label{C-rankNormalization}
 \uses{C-hirai,C-rankSlices}
-在 $SL(2,\mathbb R)$ 的单位元墙，按 $e^\alpha(a_t)=e^{2t}$、$e^\beta(k_\theta)=e^{2i\theta}$ 取两端正根并取相容的 Cayley 方向。若 $G$ 不变正则函数满足前两项，则第三项在此墙成立当且仅当 $F'_c(0)=iF'_s(0^+)$。全群判定还须检查另一中心元。
+At the identity wall in $SL(2,\mathbb R)$ take the positive roots on the two sides according to $e^\alpha(a_t)=e^{2t}$ and $e^\beta(k_\theta)=e^{2i\theta}$, with a compatible Cayley direction. Suppose a $G$-invariant function on the regular set satisfies the first two conditions of C-hirai. Then the third condition holds at this wall exactly when $F'_c(0)=iF'_s(0^+)$. For the full group one must also check the other central element.
 \record{C-rankNormalization}{Adams--Herb (13.2)--(13.4), condition C3; change of denominator}{characters.rankOneHiraiNormalization}
 \evidence{derived}
-\audit{正侧按 $a_t$ 的 $t>0$。中心平移后在 $-I$ 重取同一局部检验；若规定中心字符，两边同时乘其中心标量。}
+\audit{The positive side uses $a_t$ with $t>0$. After central translation repeat the same local test at $-I$. For a prescribed central character both sides acquire its scalar.}
 \end{corollary}
 \begin{proofnote}{C-rankNormalization}{complete}
-在裂端 $\Psi_H(a_t)=\operatorname{sgn}(t)e^{-t}F_s(t)$，移位算子为 $\partial_t+1$，故其两侧导数的差是 $2F_s'(0^+)$，因为 $F_s$ 为奇函数。在紧端实根集为空，$\Psi_J(k_\theta)=e^{-i\theta}F_c(\theta)$。若 $K_0=\left.\tfrac{d}{d\theta}k_\theta\right|_0$，则 $\beta^\vee=-iK_0$，$D_{\beta^\vee}^{\rho_J}=-i\partial_\theta+1$。作用于该分子的边值为 $-iF'_c(0)$。代入第三项并消去因子二即得。先保留 $\rho$ 移位再消去指数，能同时校准相位与跳量系数。
+On the split side $\Psi_H(a_t)=\operatorname{sgn}(t)e^{-t}F_s(t)$, and the shifted operator is $\partial_t+1$. Thus the difference of the two one-sided shifted derivatives is $2F_s'(0^+)$ since $F_s$ is odd. On the compact side the real root set is empty and $\Psi_J(k_\theta)=e^{-i\theta}F_c(\theta)$. With $K_0=\left.\tfrac{d}{d\theta}k_\theta\right|_0$ we have $\beta^\vee=-iK_0$ and $D_{\beta^\vee}^{\rho_J}=-i\partial_\theta+1$. Its boundary value on this numerator is $-iF'_c(0)$. Substituting into the third condition and cancelling the factor two proves the claim. Retaining the $\rho$ shift before cancelling exponentials fixes both the phase and the jump coefficient.
 \end{proofnote}
 
-\begin{corollary}[两个秩一中心元的墙匹配]\label{C-rankOneCentralWalls}
+\begin{corollary}[Wall matching at both central elements in rank one]\label{C-rankOneCentralWalls}
 \uses{C-oneRootDerivative,C-cartanMatching,C-rankNormalization,C-hirai}
-在 $SL_2(\mathbb R)$ 取裂 Cartan 与旋转 Cartan，仍用 $\alpha(a_t)=e^{2t}$ 与 $\beta(k_\theta)=e^{2i\theta}$ 的根字符和相容的正系。对 $z=\varepsilon I$，$\varepsilon=\pm1$，置
+In $SL_2(\mathbb R)$ take the split and rotation Cartans, again with root characters $\alpha(a_t)=e^{2t}$ and $\beta(k_\theta)=e^{2i\theta}$ and compatible positive systems. For $z=\varepsilon I$ with $\varepsilon=\pm1$ set
 \[
  F_{s,z}(t)=2\sinh(t)\Theta(za_t),\qquad
  F_{c,z}(\theta)=2i\sin(\theta)\Theta(zk_\theta).
 \]
-设正则数据共轭不变，并满足 \ref{C-hirai} 的前两个条件及给定的精确中心特征。在每个 $z$ 处，HC 引理 35 要求的边值等式与 (20.17) 要求的边值等式均化为
-$F_{c,z}'(0)=iF_{s,z}'(0^+)$。因而通过两个中心元对应的检验后，即满足本群的全部实根墙条件。
+Suppose the regular data are invariant under conjugation and satisfy the first two conditions of \ref{C-hirai} with the given exact infinitesimal character. At each $z$ the boundary equalities required by Harish--Chandra's Lemma 35 and by (20.17) both reduce to
+$F_{c,z}'(0)=iF_{s,z}'(0^+)$. Passing these tests at the two central elements therefore gives all real root wall conditions for this group.
 \record{C-rankOneCentralWalls}{Harish--Chandra, Lem. 35 pp.487--488; Adams--Herb 0809.1075v1, Lem. 20.18, Def. 20.19, Thm. 20.23; direct calculation on SL2(R)}{characters.rankOneBothCentralWalls}
 \evidence{derived}
-\audit{这里使用标准二维复化积分的 $\rho$ 字符；$z=-I$ 处两端同取负一。高秩群的 $\varpi_H$ 还含其他根的方向，不能用本算例消去它们。}
+\audit{Use the $\rho$ characters integrated in the standard two-dimensional complexification. At $z=-I$ both take value minus one. In higher rank $\varpi_H$ also contains directions of other roots. This calculation cannot eliminate those directions.}
 \end{corollary}
 \begin{proofnote}{C-rankOneCentralWalls}{complete}
-取 $A=\operatorname{diag}(1,-1)$ 并令 $k_\theta=\exp(\theta J)$。$\alpha^\vee=A$，$\beta^\vee=-iJ$。两个 Cartan 上的 Killing 型均来自 $B(X,Y)=4\operatorname{tr}(XY)$，故 $B(A,A)=B(-iJ,-iJ)=8$，其根的 Killing 对偶分别为 $A/4$ 与 $-iJ/4$。秩一时全部正根的微分乘积只有这一因子。
-同一复化中的 $\rho$ 字符在 $za_t,zk_\theta$ 上分别取 $\varepsilon e^t,\varepsilon e^{i\theta}$，故 HC 的有向分子分别为 $\varepsilon F_{s,z}$、$\varepsilon F_{c,z}$。两边所需的有向导数连续值的等式为
-$\varepsilon F_{s,z}'(0^+)/4=-i\varepsilon F_{c,z}'(0)/4$。裂端 Weyl 对称使 $F_{s,z}$ 奇，两侧普通导数在有界极限存在时相等。
-对于 Adams--Herb 未乘实根符号的分子，两端分别为 $e^{-t}F_{s,z}$ 与 $e^{-i\theta}F_{c,z}$；移位余根导数为 $e^{-t}F_{s,z}'$ 与 $-ie^{-i\theta}F_{c,z}'$。极限存在性取自 (20.11) 与紧端的解析延拓，于是 (20.17) 与上式相同。简单正实根只有 $\alpha$，其在裂 Cartan 的字符为一恰在 $\pm I$。紧 Cartan 无实根，这两个 Cartan 的共轭类已穷尽本群。于是第三条件再无别处待查，充分性取自 20.23。
+Take $A=\operatorname{diag}(1,-1)$ and write $k_\theta=\exp(\theta J)$. Then $\alpha^\vee=A$ and $\beta^\vee=-iJ$. The Killing forms on the two Cartans both come from $B(X,Y)=4\operatorname{tr}(XY)$, so $B(A,A)=B(-iJ,-iJ)=8$. The Killing-dual vectors of the roots are respectively $A/4$ and $-iJ/4$. In rank one the differential product over all positive roots has just this factor.
+The $\rho$ characters in the same complexification take the values on $za_t,zk_\theta$ given respectively by $\varepsilon e^t,\varepsilon e^{i\theta}$. Thus Harish--Chandra's oriented numerators are $\varepsilon F_{s,z}$ and $\varepsilon F_{c,z}$. The required equality of limiting values of the two oriented derivatives is
+$\varepsilon F_{s,z}'(0^+)/4=-i\varepsilon F_{c,z}'(0)/4$. Split Weyl symmetry makes $F_{s,z}$ odd, so the ordinary derivatives from the two sides agree when their finite limits exist.
+For the Adams--Herb numerators without the real root sign, the two expressions are $e^{-t}F_{s,z}$ and $e^{-i\theta}F_{c,z}$. Their shifted coroot derivatives are $e^{-t}F_{s,z}'$ and $-ie^{-i\theta}F_{c,z}'$. Existence of limits follows from (20.11) and analytic continuation on the compact side. Thus (20.17) agrees with the preceding equality. The only simple positive real root is $\alpha$ and its character on the split Cartan equals one precisely at $\pm I$. The compact Cartan has no real roots, and these two conjugacy classes exhaust the Cartans of this group. Thus there are no other places to check the third condition. Sufficiency follows by 20.23.
 \end{proofnote}
 
 \section{Solving the radial equations in rank one}\label{sec:C-recover}
 
-\begin{theorem}[实特殊线性二阶群的全部精确本征分布]\label{C-slTwoAllEigen}
+\begin{theorem}[All exact invariant eigendistributions for the real special linear group of degree two]\label{C-slTwoAllEigen}
 \uses{C-rankOneCentralWalls,C-rankSlices,C-hirai,C-unique,R-cartans}
-令 $G=SL_2(\mathbb R)$。固定移位 Casimir 值 $\nu^2$ 及中心元 $-I$ 的平移型 $\epsilon=\pm1$。记 $B(\theta)=F_c(\theta)$，$A(t)=F_s(t)$（$t>0$）。此型的共轭不变本征分布与下述数据线性双射
+Let $G=SL_2(\mathbb R)$. Fix the shifted Casimir value $\nu^2$ and the translation type of the central element $-I$, denoted by $\epsilon=\pm1$. Write $B(\theta)=F_c(\theta)$ and $A(t)=F_s(t)$ for $t>0$. Conjugation-invariant eigendistributions of this type correspond linearly and bijectively to the following data
 \[
  B''=-\nu^2B,\quad B(\theta+\pi)=-\epsilon B(\theta),\qquad
  A(t)=a\cosh(\nu t)+\frac{B'(0)}{i}\frac{\sinh(\nu t)}{\nu}.
 \]
-$a$ 任取复数，$\nu=0$ 时商解释为 $t$。因此在 $\nu\ne0$、$\nu\in\mathbb Z$ 且 $\epsilon=(-1)^{\nu+1}$ 时维数三。在 $\nu=0$、$\epsilon=-1$ 时维数二。其余情形均为一。
+Here $a$ is an arbitrary complex number, and at $\nu=0$ the quotient is interpreted as $t$. Thus the dimension is three when $\nu\ne0$, $\nu\in\mathbb Z$ and $\epsilon=(-1)^{\nu+1}$. It is two when $\nu=0$ and $\epsilon=-1$. In all other cases it is one.
 \record{C-slTwoAllEigen}{Both rank-one central walls, Adams--Herb 20.23 and the two constant-coefficient differential equations}{characters.slTwoAllEigen}
 \evidence{derived}
-\audit{此处没有附加缓增性或正定性。固定的是 $-I$ 的平移型与微分中心特征这两种不同数据。}
+\audit{We impose neither temperedness nor positive definiteness. The translation type of $-I$ and the infinitesimal character are two separate fixed data.}
 \end{theorem}
 \begin{proofnote}{C-slTwoAllEigen}{complete}
-旋转 Cartan 无实根，第二条解析延拓条件使 $B$ 解析穿过全部 $\pi\mathbb Z$。分母随半转变号，给所写准周期。裂端负半轴由奇性确定，负实特征值分支按 $\epsilon$ 平移。单位元处的匹配给 $A'(0^+)=B'(0)/i$，故解常微分方程只余 $a=A(0^+)$。在 $-I$ 采用平移的局部分母，两侧导数同时乘 $\epsilon$，故不再添条件。
+The rotation Cartan has no real roots, so the second condition on analytic continuation makes $B$ analytic across all of $\pi\mathbb Z$. The denominator changes sign under a half turn, giving the stated quasiperiodicity. On the split side oddness determines the negative half-line, and translation by the central character $\epsilon$ determines the component with negative real eigenvalues. Matching at the identity gives $A'(0^+)=B'(0)/i$. Solving the ordinary differential equation leaves only $a=A(0^+)$ free. At $-I$ use the translated local denominators. Both derivatives acquire the same factor $\epsilon$, giving no further condition.
 
-反过来，这两类 Cartan 上所给数据与各自的实 Weyl 群相容，除以有向分母得到全正则集的共轭不变解析函数。径向中心由一个二次元生成，两墙条件均满足，故 \ref{C-hirai} 给唯一分布。$\nu\ne0$ 时两个紧端解为 $e^{\pm i\nu\theta}$，某一个符合准周期就要求 $e^{i\pi\nu}=-\epsilon$，此时两者均可用。零参数时 $B$ 仿射，周期迫使常数，半转再给 $\epsilon=-1$ 或 $B=0$。加上独立的 $a$ 即得维数。
+Conversely the given data on the two Cartans are compatible with their respective real Weyl groups. Division by the oriented denominators gives a conjugation-invariant analytic function on the entire regular set. One quadratic element generates the radial center, and both wall conditions hold. Thus \ref{C-hirai} gives a unique distribution. For $\nu\ne0$ the two compact solutions are $e^{\pm i\nu\theta}$. If one satisfies the quasiperiodicity, then $e^{i\pi\nu}=-\epsilon$ and both solutions qualify. At zero parameter $B$ is affine, hence constant by periodicity. The half turn requires $\epsilon=-1$ or $B=0$. Adding the independent parameter $a$ gives the stated dimensions.
 \end{proofnote}
 
-\begin{corollary}[按实际表示取基及读出重数]\label{C-slTwoCharacterBasis}
+\begin{corollary}[A basis of actual characters and recovery of multiplicities]\label{C-slTwoCharacterBasis}
 \uses{C-slTwoAllEigen,C-rankPrincipal,C-rankFactors,C-rankMatching,L-oddWallSplit,C-linearDictionary}
-一维情形以 $I_{\epsilon,\nu}$ 的特征标为基。三维情形取 $\ell=|\nu|$，以 $D^+_{\ell+1},D^-_{\ell+1},\operatorname{Sym}^{\ell-1}\mathbb C^2$ 的特征标为基。若
-$B=b_+e^{i\ell\theta}+b_-e^{-i\ell\theta}$，其三个坐标依次为
+In dimension one take the character of $I_{\epsilon,\nu}$ as basis. In dimension three put $\ell=|\nu|$ and take the characters of $D^+_{\ell+1},D^-_{\ell+1},\operatorname{Sym}^{\ell-1}\mathbb C^2$ as basis. If
+$B=b_+e^{i\ell\theta}+b_-e^{-i\ell\theta}$, the three coordinates in order are
 \[
  m_+=m_f-b_+,\qquad m_-=m_f+b_-,\qquad
  m_f=(a+b_+-b_-)/2 .
 \]
-二维情形以奇零主系列的两个极限离散系列的特征标为基。对实际有限长度模，上述简单基中的坐标是非负整数。
+In dimension two take the characters of the two limits of discrete series in the odd principal series at zero. For an actual finite-length module of the given type the coordinates in these simple bases are nonnegative integers.
 \record{C-slTwoCharacterBasis}{Rank-one solutions and actual composition factors; principal series ladder and character independence}{characters.slTwoCharacterBasis}
 \evidence{derived}
-\audit{只给紧端 $B$ 少一个自由度。即便全部坐标已知，非分裂扩张也不能由迹区分。}
+\audit{Specifying only the compact numerator $B$ leaves one degree of freedom. Even knowing all the coordinates, traces cannot distinguish nonsplit extensions from their semisimplifications.}
 \end{corollary}
 \begin{proofnote}{C-slTwoCharacterBasis}{complete}
-主系列的 $a=2$，$B=0$，故确实给非零方向。一维情形它若有不同的简单因子便与独立性矛盾，且其每个紧权重数为一，故自身简单。三维情形三个基元的 $(a,b_+,b_-)$ 分别为 $(1,-1,0),(1,0,1),(0,1,-1)$，解方程得到公式。二维情形由 \ref{L-oddWallSplit} 给两个不同简单模，它们有同一指定中心数据，独立性和维数即给基。若在这些基外还存在同参数简单模，其特征标将违反独立性。故所求坐标正是合成重数。
+The principal series has $a=2$ and $B=0$, hence gives a nonzero direction. In dimension one distinct simple constituents would contradict character independence. Since every compact weight present has multiplicity one, the principal series is itself simple. In dimension three the respective values of $(a,b_+,b_-)$ for the three basis elements are $(1,-1,0),(1,0,1),(0,1,-1)$. Solving the equations gives the stated formulas. In dimension two \ref{L-oddWallSplit} gives distinct simples with the prescribed central data, so independence and dimension give a basis. Another simple module with the same parameters outside these bases would violate character independence. Thus the coordinates are exactly the composition multiplicities.
 \end{proofnote}
 
-\begin{theorem}[由负室特征标恢复最低同调指数]\label{C-osborneRecovery}
+\begin{theorem}[Recovering minimal homology exponents from the character in the negative chamber]\label{C-osborneRecovery}
 \uses{C-osborne,C-osborneDomain,C-leading,C-homology,C-exponents}
-在连通线性实半单群取极小抛物 $P=MAN$，$M=Z_K(A)$ 紧。写 $H_j(\mathfrak n,V)_\nu$ 为微分广义权 $\nu+\rho_P$ 的部分，记
-$E_\nu=\sum_j(-1)^j[H_j(\mathfrak n,V)_\nu]$ 为虚 $M$ 模。对 $a=\exp H\in A^-$，有
+In a connected linear real semisimple group take a minimal parabolic $P=MAN$ with $M=Z_K(A)$ compact. For the module of C-homology write $H_j(\mathfrak n,V)_\nu$ for the summand of generalized differential weight $\nu+\rho_P$ and define
+$E_\nu=\sum_j(-1)^j[H_j(\mathfrak n,V)_\nu]$ as a virtual $M$-module. For $a=\exp H\in A^-$ one has
 \[
  e^{-\rho_P(H)}d_P(ma)\theta_V(ma)
    =\sum_{\nu}e^{\nu(H)}\operatorname{tr}_{E_\nu}(m)
 \]
-（先在 $G$ 正则处取值）。左侧决定所有 $E_\nu$。以 \ref{C-leading} 的偏序取非零 $E_\nu$ 中极小的下标，恰为 $H_0$ 的极小下标，且此时 $E_\nu=[H_0(\mathfrak n,V)_\nu]$。
+initially at points regular in $G$. The left side determines all $E_\nu$. In the partial order of \ref{C-leading} the minimal labels among the nonzero $E_\nu$ are exactly the minimal labels of $H_0$, and there $E_\nu=[H_0(\mathfrak n,V)_\nu]$.
 \record{C-osborneRecovery}{Hecht--Schmid (1983), Prop. 2.32 p.60, Thm. 3.6 and Lem. 3.11 pp.64--66; extraction by compact orthogonality}{characters.osborneRecovery}
 \evidence{derived}
-\audit{恢复的是广义权空间作为 $M$ 模的重数。$A$ 的幂零块、各次高同调和单个矩阵系数的对数幂不可从交错迹读出。}
+\audit{This recovers multiplicities of generalized weight spaces as $M$-modules. The alternating trace does not determine nilpotent blocks of $A$, individual higher homology groups or powers of logarithms in single matrix coefficients.}
 \end{theorem}
 \begin{proofnote}{C-osborneRecovery}{complete}
-极小 Levi 的同调模有限维。事实上有限生成元只涉及有限个 $M$ 型，而包络代数中 $\mathfrak a$ 与 $M$ 交换，$\mathfrak m$ 保持各型，容许性使每型有限维。每个广义权上的 $a$ 为指数乘幺幂矩阵，幺幂部分保持每个 $M$ 等型分量且作用在重数空间，故取迹只见该空间的维数。代入 Osborne 公式即得等式。
+The homology modules for the minimal Levi are finite-dimensional. Indeed finitely many generators involve only finitely many $M$-types. In the enveloping algebra $\mathfrak a$ commutes with $M$, while $\mathfrak m$ preserves each type and admissibility makes each type finite-dimensional. On each generalized weight space the element $a$ acts by an exponential times a unipotent matrix. The unipotent part preserves every $M$-isotypic component and acts on the multiplicity space, so its trace records only that dimension. Substitution into the Osborne formula gives the identity.
 
-对固定严格负室 $H$，非 Levi 根方向无特征值一，故在 $M$ 的正则元先得到右侧函数，按右侧有限和连续延至全 $M$。按紧群字符正交对每个 $M$ 型取系数，再选一条分离所有不同指数的负室射线。不同复指数的一元指数函数线性无关，由在同一点逐次微分所得 Vandermonde 行列式可知。对两种可能的有限展开用它们并集选择射线，故系数唯一。最后任一正次同调权下方均有严格更小的零次权。所有零次极小权遂无抵消，其余权下方至少有一个这样的幸存者。
+Fix $H$ strictly inside the negative chamber. The non-Levi root directions have no eigenvalue one, so one obtains the right side first at regular elements of $M$ and then by continuity of the finite sum on all of $M$. Extract the coefficients of the individual $M$-types by compact character orthogonality. Choose a ray in the negative chamber separating all the distinct exponents. One-variable exponentials with distinct complex exponents are linearly independent by the Vandermonde determinant obtained by successive differentiations at a single point. For two candidate finite expansions choose the ray using their union, which proves uniqueness of the coefficients. Finally every weight of positive-degree homology has a strictly smaller weight in degree zero. Thus no minimal degree-zero weight cancels and every remaining weight lies over at least one such surviving weight.
 \end{proofnote}
 
 \section{Kernel characters on the rotation cover}\label{sec:X-allRotationSectors}
 
-\begin{example}[旋转圈任意有限覆盖的非平凡扇区]\label{X-allRotationSectors}
+\begin{example}[Nontrivial sectors on any finite covering of the rotation circle]\label{X-allRotationSectors}
 \uses{X-sectorOnOrbit,X-untwistedSectorList,X-metaplecticOpen}
-对 $SL_2(\mathbb R)$ 的连通 $q$ 重覆盖，$q\ge2$，取旋转群的复代数覆盖 $s\mapsto s^q$。在 $\mathbb P^1$ 上未扭曲，取精确中心特征 $\lambda=\rho$ 和这一强等变 HC 对。每个非平凡核字符 $\eta:\mu_q\to\mathbb C^\times$ 恰有两个简单对象。两者都是开轨道的中间延拓的截面，且两个闭点都不能贡献这种对象。
+For the connected cover of $SL_2(\mathbb R)$ of degree $q$ with $q\ge2$ use the complex algebraic covering of the rotation group $s\mapsto s^q$. On $\mathbb P^1$ use untwisted operators with exact central parameter $\lambda=\rho$ and the corresponding strongly equivariant Harish--Chandra pair. For each nontrivial kernel character $\eta:\mu_q\to\mathbb C^\times$ there are exactly two simple objects. Both are sections of intermediate extensions from the open orbit, and neither closed point contributes an object of this type.
 \record{X-allRotationSectors}{Direct torus action on the rank-one flag; X-coverEquivalence at the untwisted parameter}{geometry.allRotationSectors}
 \evidence{derived}
-\audit{这里是代数对的简单对象计数。非平凡字符可有非平凡核，读作指定扇区；只有忠实核字符才检测每个覆盖层。}
+\audit{This counts simple objects for the algebraic pair. A nontrivial character may have a nontrivial kernel and specifies a sector. Only a faithful kernel character detects every layer of the covering.}
 \end{example}
 \begin{proofnote}{X-allRotationSectors}{complete}
-在旋转特征基底中开轨道坐标变换为 $z\mapsto s^{2q}z$（取倒数坐标只换号）。故开轨道稳定子是 $\mu_{2q}$，两个固定点的稳定子均为整个 $\mathbb C^\times$。后者连通，前引理排除其上的非平凡核型。$\mu_{2q}$ 的角色 $s\mapsto s^j$ 以 $j\bmod 2q$ 编号，限制到 $\mu_q$ 取 $j\bmod q$，恰有两个延拓。在未扭曲的旗簇上 $\widehat K$ 经底环面作用，算子层和全局算子为该代数作用的自然推送；张量局部化与截面具有复合相容性，微分通过导出的向量场作用，与未覆盖强等变规范一致。两个不同的中间延拓于是有互异且简单的整体截面。为独立验证本扇区没有额外简单模，取 $[H,X]=2X$、$[H,Y]=-2Y$、$[X,Y]=H$；实际紧权 $j\in\mathbb Z$ 的 $H$ 权是 $w=j/q$，$X$ 使 $j$ 增加 $2q$。$\lambda=\rho$ 时 Casimir $H^2+2H+4YX$ 与平凡模同值零。故 $YX$ 在该权上为 $-w(w+2)/4$，$XY$ 为 $-w(w-2)/4$。固定非平凡核字符使 $j\bmod q$ 非零，所有 $w$ 均非整数，所有相邻升降互逆到非零标量。从任一非零权向量沿两向生成，每一权处只得一条线，因为任意反向折返都化为上述标量。在简单模中这已张成全模。在一条链上取基使所有 $X$ 为单位移位后，$Y$ 系数由 Casimir 唯一确定。每个 $j\bmod q$ 恰有两个 $j\bmod 2q$ 的链，故至多两个同构类，与前面构造的两个相合。
+In a rotation eigenbasis the open orbit coordinate transforms by $z\mapsto s^{2q}z$. Taking the reciprocal coordinate just reverses the sign of the weight. Thus the stabilizer on the open orbit is $\mu_{2q}$ and at either fixed point it is all of $\mathbb C^\times$. The latter is connected, so the preceding stabilizer argument rules out a nontrivial kernel type there. The characters of $\mu_{2q}$ given by $s\mapsto s^j$ are indexed by $j\bmod 2q$. Restriction to $\mu_q$ takes $j\bmod q$, giving exactly two extensions of each kernel character. On the untwisted flag variety $\widehat K$ acts through the base torus, with the natural induced action on the operator sheaf and on global operators. Tensor localization and sections respect this composition. Differentiation acts by the induced vector fields, as in strong equivariance without a cover. Thus the two distinct intermediate extensions have distinct simple global sections. To verify independently that there are no further simple modules in this sector, take $[H,X]=2X$, $[H,Y]=-2Y$ and $[X,Y]=H$. At actual compact weight $j\in\mathbb Z$ the $H$-weight is $w=j/q$, and $X$ raises $j$ by $2q$. At $\lambda=\rho$ the Casimir $H^2+2H+4YX$ takes the same value zero as on the trivial module. Hence $YX$ acts on this weight by $-w(w+2)/4$, and $XY$ by $-w(w-2)/4$. Fixing a nontrivial kernel character makes $j\bmod q$ nonzero, so all $w$ are nonintegral and the raising and lowering maps between adjacent weights are inverse up to nonzero scalar. Starting from one nonzero weight vector and generating in both directions gives a single line at each weight, since any reversal of direction reduces to one of the indicated scalars. For a simple module this generates the entire module. Once a basis is chosen on a string to make every $X$ a unit shift, the Casimir uniquely determines the coefficients of $Y$. Each $j\bmod q$ has exactly two strings indexed by $j\bmod 2q$, hence at most two isomorphism classes. These are exactly the two already constructed.
 \end{proofnote}
 
 \section{Principal parts and singular central fibers}\label{sec:X-resonantBoundary}
 
-\begin{proposition}[共振系数在两个闭点的子商]\label{X-resonantBoundary}
+\begin{proposition}[Subquotients at the two closed points for resonant coefficients]\label{X-resonantBoundary}
 \uses{X-intermediateImage,X-pointSections,X-weightModel}
-令 $B=\{0,\infty\}$，$j:Q=\mathbb P^1\setminus B\hookrightarrow\mathbb P^1$，$d\in\mathbb Z$。对作用在线丛 $A=\mathcal O(d)$ 上的算子层，取开轨道系数 $A|_Q$。置 $D_x=A(*x)/A$、$D_B=D_0\oplus D_\infty$。标准到余标准的自然映射有四项正合列
+Let $B=\{0,\infty\}$, $j:Q=\mathbb P^1\setminus B\hookrightarrow\mathbb P^1$ and $d\in\mathbb Z$. For the sheaf of operators on the line bundle $A=\mathcal O(d)$ take open orbit coefficient $A|_Q$. Put $D_x=A(*x)/A$ and $D_B=D_0\oplus D_\infty$. The natural map from standard to costandard extension gives a four-term exact sequence
 \[
  0\longrightarrow D_B\longrightarrow j_!(A|_Q)\longrightarrow
  j_*(A|_Q)\longrightarrow D_B\longrightarrow0 .
 \]
-中间的像为 $A$，由此截出的两条短正合列在每个边界点附近均不劈裂。
+The middle image is $A$. Both short exact sequences cut out by this image are nonsplit near each boundary point.
 \record{X-resonantBoundary}{Principal parts on a curve and holonomic duality; compare HTT, section 3.4 (minimal extensions)}{geometry.resonantBoundary}
 \evidence{derived}
-\audit{这里 $j_!,j_*$ 使用相应 holonomic 微分模的约定。整扭曲与其不共振的另一个中心奇偶须分别计算。}
+\audit{Here $j_!,j_*$ use the conventions for the corresponding holonomic differential modules. For an integral twist the other, nonresonant central parity requires a separate calculation.}
 \end{proposition}
 \begin{proofnote}{X-resonantBoundary}{complete}
-先用张量 $A$ 的等价把普通左微分模运到本扭曲范畴。在普通范畴中 $j_*\mathcal O_Q=\mathcal O(*B)$，这是沿除子局部化，由开嵌入的仿射性没有正次直像。普通函数注入其中，商是两点处的主部直和。在点的局部参数 $u$ 下，每个主部由有限个 $u^{-n}$（$n\ge1$）张成，模正则函数取商；$u^{-1}$ 被 $u$ 消灭，其反复求导给所有阶，故为点的简单直像。商的两项支撑不交。局部化模内 $u$ 可逆，故点模到局部化模没有非零映射，局部短列不分裂。普通 holonomic 对偶交换 $j_*$ 与 $j_!$，并固定平凡联络及点的平凡系数直像，得到另一条不分裂短列。两个箭头经平凡联络拼合，在开集上为恒等，即为自然的标准到余标准映射。最后张量 $A$，两端点模同时张量 $A$；此步保留线丛的等变结构，无需假设 $A$ 在扭曲范畴中有通常线丛意义的自对偶。
+First use the equivalence given by tensoring with $A$ to transport ordinary left differential modules to the twisted category. In the ordinary category $j_*\mathcal O_Q=\mathcal O(*B)$ is localization along the divisor. Affineness of the open immersion gives vanishing of the higher direct images. Regular functions inject into the localization with quotient the direct sum of the principal parts at the two points. For a local parameter $u$ each principal part is a finite linear combination of $u^{-n}$ with $n\ge1$ modulo regular functions. The class of $u^{-1}$ is killed by $u$ and its derivatives give all orders, yielding the simple direct image of the point. The two quotient summands have disjoint supports. In the localization $u$ is invertible, so there is no nonzero morphism from the point module into the localization. Thus the local short exact sequence is nonsplit. Ordinary holonomic duality exchanges $j_*$ and $j_!$, fixing the trivial connection and the point direct image with trivial coefficient. This gives the other nonsplit short exact sequence. The two arrows splice through the trivial connection and restrict to the identity on the open set, giving the natural map from standard to costandard extension. Finally tensor with $A$, also tensoring both point modules with $A$. This retains the equivariant structure of the line bundle without assuming ordinary line bundle self-duality of $A$ in the twisted category.
 \end{proofnote}
 
-\begin{theorem}[零参数上的自然映射在截面中消失]\label{X-wallSections}
+\begin{theorem}[Vanishing of the natural map on sections at zero parameter]\label{X-wallSections}
 \uses{X-resonantBoundary,X-vanishingExample,X-weightModel,L-oddWallSplit}
-取 $d=-1$，即无穷小特征 $t\rho=0$。上一条的 $A|_Q$ 对应奇中心型。标准与余标准的整体截面各同构于奇主系列的两个极限离散系列直和，但自然映射在截面上是零。两个边界点的简单对象分别实现最低实际紧权 $+1$ 和最高实际紧权 $-1$ 的简单模。
+Take $d=-1$, corresponding to infinitesimal character $t\rho=0$. The coefficient $A|_Q$ in the preceding entry has odd central type. The global sections of the standard and costandard extensions are each isomorphic to the direct sum of the two limits of discrete series of the odd principal series, but the natural map on sections vanishes. The simple objects at the two boundary points realize the simple modules of lowest actual compact weight $+1$ and highest actual compact weight $-1$ respectively.
 \record{X-wallSections}{Direct principal-part computation at d=-1; Wallach I, section 5.6 for the analytic summands}{geometry.wallSections}
 \evidence{derived}
-\audit{这是两个非零模间指定箭头的计算，不能由它们有相同的组成因子来判定。正室 $t>0$ 的唯一标准商判据在此失去其参数前提。}
+\audit{This computes a specified arrow between two nonzero modules. The equality of their composition factors does not determine that arrow. The parameter hypothesis of the uniqueness criterion for standard quotients in the positive chamber $t>0$ fails here.}
 \end{theorem}
 \begin{proofnote}{X-wallSections}{complete}
-两个仿射图上分别取线丛框架，$e_\infty=z^{-1}e_0$。以 $e_0$ 为单位，第一图的正则截面由非负次幂张成，第二图在交集上的截面由负次幂张成。两者交为零，和为全部 Laurent 多项式，所以 $H^0(A)=H^1(A)=0$。对前条的两条短正合列取上同调，分别得到 $\Gamma j_!\simeq\Gamma D_B$ 和 $\Gamma j_*\simeq\Gamma D_B$，中间的指定箭头因经 $\Gamma A$ 而为零。具体在 $\Gamma j_*$ 上以 $v_n=z^ne_0$ 为基，有 $Hv_n=(-1-2n)v_n$，$Ev_n=nv_{n-1}$，$Fv_n=(-1-n)v_{n+1}$。$n<0$ 的主部映到 $D_0$，$n\ge0$ 的主部映到 $D_\infty$。两串在内端截断，串内系数都不消失，故各自简单。由 \ref{X-weightModel} 这正是零参数奇主系列，\ref{L-oddWallSplit} 给其解析实现。
+Choose frames on the two affine charts with $e_\infty=z^{-1}e_0$. In units of $e_0$ the regular sections on the first chart are spanned by nonnegative powers, and the restrictions of sections on the second chart to the overlap are spanned by negative powers. Their intersection is zero and their sum contains all Laurent polynomials, so $H^0(A)=H^1(A)=0$. Taking cohomology of the two preceding short exact sequences gives $\Gamma j_!\simeq\Gamma D_B$ and $\Gamma j_*\simeq\Gamma D_B$ respectively. The specified middle arrow vanishes because it factors through $\Gamma A$. Explicitly, on $\Gamma j_*$ use the basis $v_n=z^ne_0$. Then $Hv_n=(-1-2n)v_n$, $Ev_n=nv_{n-1}$ and $Fv_n=(-1-n)v_{n+1}$. The principal parts for $n<0$ map to $D_0$ and those for $n\ge0$ to $D_\infty$. The two strings terminate at their inner ends and all their internal coefficients are nonzero, so each is simple. By \ref{X-weightModel} this is exactly the odd principal series at zero parameter. Its analytic realization follows from \ref{L-oddWallSplit}.
 \end{proofnote}
 
-\begin{theorem}[所有有限旋转覆盖的奇异精确中心纤维]\label{X-singularRotationFibre}
+\begin{theorem}[The exact singular central fiber for all finite rotation covers]\label{X-singularRotationFibre}
 \uses{X-wallSections,X-allRotationSectors,X-weightModel,L-evenWallScalar}
-仍取 $t=0$，令 $\widehat K=\mathbb C^\times\to SO(2,\mathbb C)$ 为 $s\mapsto s^q$，$q\ge1$。在这个代数 HC 对中，精确奇异中心特征的简单模按覆盖核 $\mu_q$ 分型。在平凡核型有三种，分别是不可约偶主系列和两个奇权极限离散系列。在每个非平凡核型恰有两个简单模，均由不同的无共振开轨道系数的清洁延拓取截面得到。
+Keep $t=0$ and use $\widehat K=\mathbb C^\times\to SO(2,\mathbb C)$ given by $s\mapsto s^q$ for $q\ge1$. In this algebraic Harish--Chandra pair classify the simple modules of exact singular central character by the action of the covering kernel $\mu_q$. The trivial kernel type has three simples, the irreducible even principal series and the two odd weight limits of discrete series. Every nontrivial kernel type has exactly two simples. Both arise as sections of clean extensions of distinct nonresonant coefficients on the open orbit.
 \record{X-singularRotationFibre}{Direct sl2 Casimir and twisted flag-line calculation; compare HMSW II, section 4 and Wallach I, 5.6 for q=1}{geometry.singularRotationFibre}
 \evidence{derived}
-\audit{固定的作用是复化旋转圈在旗直线上的代数作用，扭曲为 $\mathcal O(-1)$ 的算子层。简单对象的穷尽可在代数对中直接证明，无须假设奇异局部化给出原范畴等价。}
+\audit{Fix the algebraic action of the complexified rotation circle on the flag line and the twist given by the operator sheaf of $\mathcal O(-1)$. Exhaustion of the simples follows directly in the algebraic pair without assuming that singular localization is an equivalence of the original categories.}
 \end{theorem}
 \begin{proofnote}{X-singularRotationFibre}{complete}
-实际紧权 $j\in\mathbb Z$ 的 $H$ 权为 $w=j/q$。令 $[H,E]=2E$、$[H,F]=-2F$、$[E,F]=H$。奇异中心商中 $H^2+2H+4FE=-1$，故 $FE$ 在权 $w$ 上为 $-(w+1)^2/4$，$EF$ 为 $-(w-1)^2/4$。指定核型就是固定 $j\bmod q$，一条升降链是 $j\bmod 2q$。在非平凡核型两条链上的 $w$ 都非整数，边边可逆到非零标量。平凡核型的偶权链同样如此。由任一权向量生成，任意升降词都可消去折返，故每一权只张成一条线。简单时已得全模，选基使各个非零升算子系数为一后，所有降系数均由中心商确定。只余平凡核型的奇权链在 $-1,1$ 间断开：若从 $w=-1$ 处某向量升至非零的 $+1$ 权向量，所得向量必被 $F$ 杀死；其生成子模只有正权，故原模不可能简单。反向同理。简单奇权模恰为两条半链，存在性见 \ref{X-wallSections}。
+An actual compact weight $j\in\mathbb Z$ gives $H$-weight $w=j/q$. Let $[H,E]=2E$, $[H,F]=-2F$ and $[E,F]=H$. In the singular central quotient $H^2+2H+4FE=-1$, so $FE$ acts on weight $w$ by $-(w+1)^2/4$, and $EF$ by $-(w-1)^2/4$. A kernel type fixes $j\bmod q$, and a raising and lowering string fixes $j\bmod 2q$. For a nontrivial kernel type the weights $w$ on both strings are nonintegral, and every edge is invertible up to nonzero scalar. The same holds for the even string of trivial kernel type. Generate from one weight vector. Cancelling all reversals in any word of raising and lowering operators gives a single line at each weight. In a simple module this generates the whole module. Once the nonzero raising coefficients are normalized to one the central quotient determines every lowering coefficient. Only the odd string of trivial kernel type has a break, between $-1,1$. If a vector of weight $w=-1$ is raised to a nonzero vector of weight $+1$, the latter must be killed by $F$. The submodule it generates has only positive weights, contradicting simplicity of the original module. The reverse argument is identical. The simple odd weight modules are exactly the two half-strings, whose existence was shown in \ref{X-wallSections}.
 
-对每条无断边的链，还可直接构造其几何实现。在开轨道以局部框架记 $z\partial_z u=b u$，取 $b=(-1-w)/2$。相应 $H=-2z\partial_z-1$ 给 $H$ 权 $w$；令环面在 $u$ 上按整数 $j$ 作用，在 $z$ 的幂上按实际函数权作用，微分相容成立。$z^n u$ 的指数是 $b+n$，在 $\zeta=1/z$ 图用扭曲转移后指数模整数为 $-1-b$。两端指数皆非整数，故穿孔圆盘的单值化减一可逆，两个延拓等于中间延拓，整体截面是全部 $z^n u$，恰给上述一条链。平凡核的偶权链与 \ref{L-evenWallScalar} 一致。奇权剩下的共振开系数的中间延拓截面为零，其两个几何边界点已各给一个半链。这样在全部核型中同时检验了开限制与截面消失。
+Each unbroken string also has a direct geometric realization. In a local frame on the open orbit write $z\partial_z u=b u$ with $b=(-1-w)/2$. The corresponding operator $H=-2z\partial_z-1$ gives $H$-weight $w$. Let the torus act on $u$ by the integral weight $j$ and on powers of $z$ by their actual function weights, ensuring compatibility with differentiation. The exponent of $z^n u$ is $b+n$. In the chart $\zeta=1/z$ the twisted transition gives exponent $-1-b$ modulo integers. Both exponents are nonintegral, so monodromy minus the identity is invertible on each punctured disk. Both extensions equal the intermediate extension. The global sections are spanned by all $z^n u$, giving precisely one of the strings above. The even string of trivial kernel type agrees with \ref{L-evenWallScalar}. The remaining resonant odd coefficient on the open orbit has intermediate extension with zero sections. Its two geometric boundary points have already supplied one half-string each. This checks restriction to the open orbit and vanishing of sections across all kernel types.
 \end{proofnote}
 
 \section{Nonintegral twists on finite rotation covers}\label{sec:X-nonintegralStrings}
 
-\begin{theorem}[按断边列尽非整精确中心纤维]\label{X-nonintegralStrings}
+\begin{theorem}[Exhaustion of nonintegral exact central fibers by cutting weight strings]\label{X-nonintegralStrings}
 \uses{R-principalLattice,R-principalLadder,X-singularRotationFibre}
-取 $q$ 重连通覆盖、实际旋转圈的代数复化 $s\mapsto s^q$，在其代数 HC 对中固定精确 Casimir 值 $t^2-1$，其中 $t\in\mathbb C\setminus\mathbb Z$。实际整数紧权 $j$ 的 $H=-iJ$ 权记为 $w=j/q$。每个核字符固定 $j\bmod q$，分成两条格 $C=b+2\mathbb Z$，$qb\in\mathbb Z$。一条格上，每两个相邻权之间连边，但删去所有从 $c$ 到 $c+2$ 且 $c=-1+t$ 或 $-1-t$ 的边。简单模与剩下的连通段逐一对应，支撑恰为该段，每权一次。因 $t$ 非整，每格至多删一边。固定核字符的简单模总数是二加上落在这个扇区的断边数。
+For a connected $q$-fold cover use the algebraic complexification of its actual rotation circle $s\mapsto s^q$. In the algebraic Harish--Chandra pair fix the exact Casimir value $t^2-1$ with $t\in\mathbb C\setminus\mathbb Z$. At actual integral compact weight $j$ write the $H=-iJ$-weight as $w=j/q$. Each kernel character fixes $j\bmod q$, giving two lattices $C=b+2\mathbb Z$ with $qb\in\mathbb Z$. On each lattice connect successive weights, then delete every edge from $c$ to $c+2$ for which $c=-1+t$ or $-1-t$. Simple modules correspond bijectively to the remaining connected segments, supported on precisely one such segment with each weight occurring once. Since $t$ is nonintegral, at most one edge is deleted from each lattice. The number of simple modules of a fixed kernel character is two plus the number of deleted edges in that sector.
 \record{X-nonintegralStrings}{Direct sl2 Casimir and weight-module computation in the finite-cover compact convention}{geometry.nonintegralRotationStrings}
 \evidence{derived}
-\audit{若 $qt$ 不是整数，全覆盖都无断边。若 $qt$ 为整数，两个断点各出现一次；当且仅当 $qt$ 是整数且 $2t$ 是奇整数，两断点才同时出现并位于同一核扇区的不同格上。这里只对实际等变紧型取 $j\in\mathbb Z$。}
+\audit{If $qt$ is nonintegral there are no breaks on the whole cover. For integral $qt$ the two possible breaks each occur once. Both occur on distinct lattices of the same kernel sector exactly when $qt$ is integral and $2t$ is an odd integer. We use only actual equivariant compact types with $j\in\mathbb Z$.}
 \end{theorem}
 \begin{proofnote}{X-nonintegralStrings}{complete}
-置 $E=X_+/2,F=X_-/2$，则 $[E,F]=H$，二者使 $w$ 各改变二。在 $w$ 权处 $H^2+2H+4FE=t^2-1$ 给 $FE=(t^2-(w+1)^2)/4$，在邻接的 $w+2$ 权处 $EF$ 是同一标量。若非零，升降互逆到标量。在断边，若有向右的非零像，它被 $F$ 杀死，从像向量生成的子模全在右段；向左的非零像同样生成左段的子模。这由包络代数的重排可见，或把升降词中的折返用中心等式删去。两边都有支撑便与简单性矛盾。两方向都为零时两段是直和。在任一剩余段，从一个权向量出发生成的模在各权至多一维，且值由连通性处处非零，简单时该子模就是全模。沿段选基使非零的 $E$ 系数为一，再把 $F$ 取为相应的折返标量，端点越界取零。由两相邻折返标量之差等于 $w$ 可验 $[E,F]=H$，从而得到一个实际简单模且至多一个，$q w$ 为整数给出代数紧群作用。两个候选断点相差 $2t$，故非整 $t$ 时不能在同一格。计数随之成立。
+Put $E=X_+/2,F=X_-/2$, so $[E,F]=H$ and the two operators change $w$ by two in opposite directions. At weight $w$ the relation $H^2+2H+4FE=t^2-1$ gives $FE=(t^2-(w+1)^2)/4$. At the neighboring weight $w+2$ the operator $EF$ acts by the same scalar. For a nonzero scalar the raising and lowering maps are inverse up to scalar. At a deleted edge a nonzero image to the right is killed by $F$ and generates a submodule confined to the right segment. Likewise a nonzero image to the left generates a submodule on the left. This follows by reordering in the enveloping algebra or by using the central relation to remove reversals in words of raising and lowering operators. Support on both sides would contradict simplicity. If both maps are zero the segments form a direct sum. In each remaining segment the module generated by one nonzero weight vector has dimension at most one at every weight and is nonzero throughout by connectedness. In the simple case this submodule is the full module. Choose a basis along the segment making every nonzero $E$ coefficient one, take the $F$ coefficients to be the corresponding composite scalars, and put zero for any step beyond an endpoint. The difference of successive composite scalars is $w$, verifying $[E,F]=H$. This gives one simple module and determines it uniquely. Integrality of $q w$ gives the algebraic compact action. The two possible breaks differ by $2t$, so for nonintegral $t$ they cannot lie in the same lattice. This proves the count.
 \end{proofnote}
 
-\begin{proposition}[相反参数在断边的两个交织映射]\label{X-nonintegralArrows}
+\begin{proposition}[The two intertwiners for opposite parameters at a broken edge]\label{X-nonintegralArrows}
 \uses{X-nonintegralStrings,R-principalLadder}
-用 \ref{R-principalLadder} 的归一化右平移诱导，固定 $C=b+2\mathbb Z$、$\eta=e^{i\pi b}$，简记紧有限模 $I_+=I(\eta,t)$ 与 $I_-=I(\eta,-t)$。无断边时两模之间的非零交织都是同构。若唯一断边在 $c$，记左右简单段为 $L$（$w\le c$）与 $R$（$w\ge c+2$）。$c=t-1$ 时 $I_+$ 是以 $R$ 为子模、$L$ 为商的非分裂扩张，$I_-$ 的子商次序反转。$c=-1-t$ 时交换 $L,R$。每个方向的交织空间均一维，其非零映射把源的简单商同构到靶的简单子模；有断边时两个方向的复合均为零。
+Use the normalized right translation induction of \ref{R-principalLadder}. Fix $C=b+2\mathbb Z$ and $\eta=e^{i\pi b}$, and abbreviate the compact-finite modules by $I_+=I(\eta,t)$ and $I_-=I(\eta,-t)$. When there is no break every nonzero intertwiner between the two modules is an isomorphism. For a unique break starting at $c$ denote the left simple segment by $L$ with $w\le c$ and the right one by $R$ with $w\ge c+2$. For $c=t-1$ the module $I_+$ is a nonsplit extension with submodule $R$ and quotient $L$, and $I_-$ reverses the order of the factors. For $c=-1-t$ interchange $L,R$. Each direction has a one-dimensional intertwining space. Every nonzero map identifies the simple quotient of the source with the simple submodule of the target. In the presence of a break both composites vanish.
 \record{X-nonintegralArrows}{Finite-cover compact picture; weight-by-weight intertwining recurrence}{geometry.nonintegralStandardArrows}
 \evidence{derived}
-\audit{$\operatorname{Re}t>0$ 时 $I_+$ 是正室所用的标准族。此处求代数 HC 对的全部交织；亚纯交织积分在极点的取值还须指定标量归一化。}
+\audit{For $\operatorname{Re}t>0$ the family $I_+$ supplies the standard modules in the positive chamber. We compute all intertwiners for the algebraic Harish--Chandra pair. Evaluation of a meromorphic intertwining integral at a pole still requires a choice of scalar normalization.}
 \end{proposition}
 \begin{proofnote}{X-nonintegralArrows}{complete}
-在 $I(\eta,s)$ 的权 $w$ 上，升系数为 $(1+s+w)/2$，降系数为 $(1+s-w)/2$。当 $c=t-1$，$I_+$ 在断边向右非零、向左为零，$I_-$ 在该边仅向左非零；$c=-1-t$ 的两方向对换。子模及商由此读出。权空间一维，子模的补若存在，只能取另一段全部权空间，但非零跨边映射使此段不稳定。交织在各权取标量 $a_w$。由 $E$ 得 $(1+t+w)a_{w+2}=(1-t+w)a_w$，非断边上双向递推且与 $F$ 相容，因为折返标量对两参数相同。无断点时选一项确定全体非零项。有断点时，一个端点的系数被迫为零，该侧全零；另一侧可任取一项再递推。跨边的降算子等式给同一条件。因此两个非零映射的像、核恰是上述段，其复合为零。
+In $I(\eta,s)$ at weight $w$ the raising coefficient is $(1+s+w)/2$ and the lowering coefficient is $(1+s-w)/2$. For $c=t-1$ the module $I_+$ has a nonzero arrow to the right and a zero arrow to the left across the break. In $I_-$ only the leftward arrow is nonzero there. For $c=-1-t$ interchange the two directions. This gives the stated submodules and quotients. Since each weight space is one-dimensional, a complement would have to consist of all the weight spaces in the other segment, but the nonzero arrow across the break prevents invariance. An intertwiner acts on weight spaces by scalars $a_w$. Intertwining $E$ gives $(1+t+w)a_{w+2}=(1-t+w)a_w$. This recurrence works in both directions on unbroken edges and is compatible with $F$ since the composite scalars agree for the two parameters. Without a break one nonzero value determines every other nonzero value. At a break the coefficient at one endpoint must vanish, forcing zero on that whole side. On the other side one coefficient may be chosen freely and the rest determined by recurrence. The lowering operator equation across the break gives the same condition. Thus the images and kernels of nonzero maps in the two directions are precisely the indicated segments, and the composites vanish.
 \end{proofnote}
 
-\begin{theorem}[非整参数开轨道的标准层与正室商]\label{X-coverPositiveFibre}
+\begin{theorem}[Open orbit standard sheaves and positive-chamber quotients at nonintegral parameters]\label{X-coverPositiveFibre}
 \uses{X-nonintegralArrows,X-weightModel,X-intermediateImage,X-resonantBoundary,R-principalLadder}
-在前条的每一条格 $C$，置 $d=t-1$。取旗直线 $\mathbb P^1$ 上具有 \ref{X-weightModel} 所给阶一算子转移的扭曲，令开轨道系数有实际 $\widehat K$ 权格 $qC$。则开直像的截面为 $I_-$。其简单中间延拓的截面在无断边时为全 $I_-$，有断边时为 $I_-$ 的唯一简单子模，即 $I_+$ 的唯一简单商。当 $c=t-1$ 时另一因子是 $0$ 点的主部；当 $c=-1-t$ 时是 $\infty$ 点的主部。对 $\operatorname{Re}t>0$ 这就按实际旗轨道和给定中心型认出了非整正室参数的标准商，连同上条点模给出该精确中心纤维的全部简单对象。
+On each lattice $C$ of the preceding entry put $d=t-1$. On the flag line $\mathbb P^1$ take the twist with first-order operator transition of \ref{X-weightModel}. Let the open orbit coefficient have actual $\widehat K$ weight lattice $qC$. Then the sections of the open direct image are $I_-$. The sections of the simple intermediate extension are all of $I_-$ if there is no break. At a break they form the unique simple submodule of $I_-$, which is the unique simple quotient of $I_+$. For $c=t-1$ the other factor consists of principal parts at $0$. For $c=-1-t$ it consists of principal parts at $\infty$. For $\operatorname{Re}t>0$ this identifies the positive-chamber standard quotient at nonintegral parameter using the actual flag orbit and specified central type. Together with the point modules this gives all simple objects in the exact central fiber.
 \record{X-coverPositiveFibre}{Direct twisted flag charts and finite-cover compact model; X-weightModel with fractional compact weights}{geometry.coverPositiveFibre}
 \evidence{derived}
-\audit{此处在开轨道及两个旗坐标图直接给扭曲算子和实际紧群作用。非整 $d$ 时没有使用次数为 $d$ 的代数线丛。两处同时共振是整参数现象，需另作两点计算。}
+\audit{We give the twisted operators and the actual compact action directly on the open orbit and the two flag charts. For nonintegral $d$ no algebraic line bundle of degree $d$ is used. Simultaneous resonance at both ends occurs at integral parameters and requires a separate two-point calculation.}
 \end{theorem}
 \begin{proofnote}{X-coverPositiveFibre}{complete}
-选旗坐标使 $H=-2z\partial_z+d$，两个根算子在该模型上写作 $\partial_z$ 和 $-z^2\partial_z+d\cdot z$。给定 $w_0\in C$，令开轨道局部框架 $u$ 满足 $z\partial_z u=\beta u$，其中 $\beta=(d-w_0)/2$；在 $u$ 上以整数 $qw_0$ 作实际紧群权。于是 $z^nu$ 的 $H$ 权为 $w=w_0-2n$。这些单项式给全部开直像截面。向权 $w+2$、$w-2$ 的系数分别是 $(d-w)/2$、$(d+w)/2$。它们恰与 \ref{R-principalLadder} 中 $s=-t$ 的升降系数同时变号；在单项式与紧图像权基的对应上乘 $(-1)^n$ 即将两者交织，所给核型与相差二的单位旋转字符均保留。
+Choose the flag coordinate so that $H=-2z\partial_z+d$ and the two root operators in this model are $\partial_z$ and $-z^2\partial_z+d\cdot z$. Given $w_0\in C$ take a local frame $u$ on the open orbit satisfying $z\partial_z u=\beta u$ with $\beta=(d-w_0)/2$. On $u$ use the integer $qw_0$ as actual compact weight. Thus $z^nu$ has $H$-weight $w=w_0-2n$. These monomials give all sections of the open direct image. The coefficients towards weights $w+2$ and $w-2$ are respectively $(d-w)/2$ and $(d+w)/2$. They are the negatives of the raising and lowering coefficients of \ref{R-principalLadder} at $s=-t$ after the same division of both root operators by two as above. Multiplying the correspondence from monomials to the compact picture basis by $(-1)^n$ intertwines the two actions, preserving the prescribed kernel type and the rotation characters spaced by two in the normalized weights.
 
-$0$ 端指数是 $\beta$，$\infty$ 端按扭曲转移为 $d-\beta$，均只需模整数。$\beta$ 整当且仅当 $C$ 含 $t-1$；$d-\beta$ 整当且仅当 $C$ 含 $-1-t$。两个指数均非整时，各点的单值化减一可逆，延拓清洁。只有一端整时，该端用整次幂代数换基后取正则格，另一端仍清洁。所得模是中间延拓：共振端的正则格是光滑曲线上的简单联络，没有点子模或点商，另一端的清洁延拓也没有边界子商。共振在 $0$ 时保留 $\beta+n\ge0$ 的单项式，即 $w\le d$，商是该点的负次主部。共振在 $\infty$ 时保留 $d-\beta-n\ge0$，即 $w\ge-d$，商是无穷点主部。每个局部主部只含有限个负次项，可逐项用全局的 $z^nu$ 代表，故对整体截面上述商仍为相应点模的全部截面。现在与 \ref{X-nonintegralArrows} 的两个非分裂扩张比较，正好是由 $I_+$ 向 $I_-$ 的非零交织的像。另一半段由点模实现。用 \ref{X-nonintegralStrings} 的权链穷尽，不需一般几何分类。
+At $0$ the exponent is $\beta$ and at $\infty$ it is $d-\beta$ after the twisted transition, both taken modulo integers. The exponent $\beta$ is integral exactly when $C$ contains $t-1$. The exponent $d-\beta$ is integral exactly when $C$ contains $-1-t$. If both exponents are nonintegral, monodromy minus the identity is invertible at each point and the extension is clean. If just one exponent is integral, take the regular lattice at that end after an algebraic change of basis by an integral power. At the other end the extension remains clean. The resulting module is the intermediate extension. At the resonant end the regular lattice is a simple connection on the smooth curve and has no point submodule or quotient. At the other end the clean extension likewise has no boundary subquotient. For resonance at $0$ retain the monomials with $\beta+n\ge0$, equivalently $w\le d$. The quotient consists of the negative powers in the principal parts at that point. For resonance at $\infty$ retain $d-\beta-n\ge0$, equivalently $w\ge-d$. The quotient consists of principal parts at infinity. Each local principal part has only finitely many negative terms, represented individually by global sections $z^nu$. Thus the quotients on global sections still give all the sections of the respective point modules. Comparing the two nonsplit extensions of \ref{X-nonintegralArrows} now identifies the retained module with the image of a nonzero intertwiner from $I_+$ to $I_-$. The point module realizes the other half-string. The weight string exhaustion of \ref{X-nonintegralStrings} suffices without a general geometric classification.
 \end{proofnote}
 
-\begin{example}[双覆盖第二个半整壁的两个正室商]\label{X-secondGenuineWall}
+\begin{example}[Two positive-chamber quotients at the second half-integral wall of the double cover]\label{X-secondGenuineWall}
 \uses{X-coverPositiveFibre,X-nonintegralArrows,R-signatureRatio,R-principalLadder}
-取 $q=2,t=3/2$ 和非平凡核型。$I(i,t)$ 的简单商是最高 $H$ 权 $1/2$ 的模，其子模的最低权为 $5/2$；$I(-i,t)$ 的简单商是最低权 $-1/2$ 的模，其子模的最高权为 $-5/2$。两个简单商均不容许正定不变 Hermitian 型。
+Take $q=2,t=3/2$ and the nontrivial kernel type. The simple quotient of $I(i,t)$ has highest $H$-weight $1/2$, and the simple submodule of that principal series has lowest weight $5/2$. The simple quotient of $I(-i,t)$ has lowest weight $-1/2$, and the simple submodule of that principal series has highest weight $-5/2$. Neither simple quotient admits a positive definite invariant Hermitian form.
 \record{X-secondGenuineWall}{Direct rank-one computation at the second half-integral wall}{geometry.secondGenuineWall}
 \evidence{derived}
-\audit{两个格在中心元 $\tilde r(\pi)$ 上的标量不同，在覆盖核上同为非平凡字符。上述结论只说此实参数处指定的两个正室商。}
+\audit{The two lattices have different scalars at the central element $\tilde r(\pi)$ and the same nontrivial character on the kernel. This assertion concerns only the two specified positive-chamber quotients at this real parameter.}
 \end{example}
 \begin{proofnote}{X-secondGenuineWall}{complete}
-两个断边起点是 $1/2$ 与 $-5/2$，分别落在 $1/2+2\mathbb Z$ 与 $-1/2+2\mathbb Z$ 上。应用前条的两个子商次序，即得四个端权。对于间接的酉化检验，在 \ref{R-principalLadder} 的实 Lie 代数基中 $X_+$ 与 $X_-$ 共轭，故正定不变型必满足 $E^*=-F$。第一简单商的最高权向量 $v$ 满足 $Ev=0$，因 $EFv=Hv$ 而有 $\|Fv\|^2=-\tfrac12\|v\|^2$。第二商的最低权向量 $u$ 满足 $Fu=0$，因 $FEu=-Hu$ 同样得到 $\|Eu\|^2=-\tfrac12\|u\|^2$。两式都与正定性矛盾。
+The two breaks start at $1/2$ and $-5/2$, lying respectively on $1/2+2\mathbb Z$ and $-1/2+2\mathbb Z$. The two submodule and quotient orders above give the four endpoint weights. To test unitarizability indirectly, in the real Lie algebra basis of \ref{R-principalLadder} the operators $X_+$ and $X_-$ are complex conjugates. Thus an invariant positive definite form must satisfy $E^*=-F$. A highest weight vector $v$ of the first simple quotient satisfies $Ev=0$, so $EFv=Hv$ gives $\|Fv\|^2=-\tfrac12\|v\|^2$. A lowest weight vector $u$ of the second quotient satisfies $Fu=0$, so $FEu=-Hu$ likewise gives $\|Eu\|^2=-\tfrac12\|u\|^2$. Both equalities contradict positive definiteness.
 \end{proofnote}

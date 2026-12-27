@@ -1,0 +1,116 @@
+\chapter{Positive matrices as a global model}
+
+Let $G=GL_n(\mathbb R)$ with its usual topology, and $K=O(n)$.
+We use both determinant components. The formulas below give explicit
+coordinates and an independent maximal compactness argument. Neither
+requires global structure theory for other reductive groups.
+
+\section{From a section to a product}\label{sec:S-sectionProduct}
+
+\begin{lemma}[A continuous section trivializes the coset projection]\label{S-sectionProduct}
+\uses{S-involutionQuotient}
+Let $L$ be a topological group and $H$ a subgroup. Write
+$\pi:L\to L/H$ for the left coset projection. If $s:L/H\to L$ is
+continuous and $\pi s=1_{L/H}$, then
+\[
+ L\simeq (L/H)\times H,\qquad
+ g\longmapsto\bigl(\pi(g),s(\pi(g))^{-1}g\bigr)
+\]
+is a homeomorphism, equivariant for the right action of $H$ on
+the second factor.
+\record{S-sectionProduct}{The equality criterion for left cosets and the universal property of the subspace topology}{Groups.cosetProduct}
+\evidence{derived}
+\audit{A section is a hypothesis and need not be a group homomorphism. Neither normality nor a splitting of an extension is needed.}
+\end{lemma}
+\begin{proofnote}{S-sectionProduct}{complete}
+Equality of the cosets of $s(\pi(g))$ and $g$ puts the second
+coordinate in $H$. The inverse is $(x,h)\mapsto s(x)h$ since
+$\pi(s(x)h)=x$. The two formulas are continuous by continuity
+of the projection, the section and the group operations. Right
+multiplication by an element of $H$ leaves the first coordinate
+unchanged and multiplies the second on the right.
+\end{proofnote}
+
+\begin{theorem}[Polar coordinates for the full real general linear group]\label{S-realPolar}
+\uses{G-linearModels,S-cartanFibers,S-pointReflection,S-sectionProduct}
+Let $\mathcal P_n$ be the space of symmetric positive definite
+$n$ by $n$ real matrices. There are homeomorphisms
+\[
+ G/K\simeq\mathcal P_n,\quad gK\longmapsto gg^{\mathsf T},
+ \qquad
+ G\simeq\mathcal P_n\times K,\quad
+ g\longmapsto (A,A^{-1/2}g),\quad A=gg^{\mathsf T}.
+\]
+The action is $g\cdot A=gAg^{\mathsf T}$ and the point symmetry
+is $s_A(B)=AB^{-1}A$.
+\record{S-realPolar}{Polar factorization by the positive square root and the Cartan identities. Compare \ref{S-cartanMatrix}}{Groups.realGeneralLinear.polar}
+\evidence{derived}
+\audit{The first factor records the square of the positive factor in $g=A^{1/2}k$. The topology on matrices is the operator norm topology, equivalently the finite product topology. Smoothness of the inverse is a separate assertion.}
+\end{theorem}
+\begin{proofnote}{S-realPolar}{complete}
+The transpose inverse involution has fixed group $K$. Its Cartan
+map followed by the open units inclusion gives $gK\mapsto gg^{\mathsf T}$,
+which is continuous and injective. Invertibility of $g^{\mathsf T}$
+gives $v^{\mathsf T}gg^{\mathsf T}v>0$ for $v\ne0$.
+Continuous functional calculus gives a continuous positive
+square root on positive semidefinite matrices. For $A\in\mathcal P_n$
+the square root is invertible and symmetric, and its image is $A$.
+Thus $A\mapsto A^{1/2}K$ is a continuous inverse. The map
+$gK\mapsto(gg^{\mathsf T})^{1/2}$ is a section, so \ref{S-sectionProduct}
+gives the second homeomorphism. Twisted equivariance and the formula
+for the Cartan map of a reflection give the two action formulas.
+\end{proofnote}
+
+\begin{corollary}[Contractibility of the matrix quotient]\label{S-positiveContractible}
+\uses{S-realPolar}
+The space $GL_n(\mathbb R)/O(n)$ is contractible. In particular its
+topology does not retain the two determinant components of $GL_n(\mathbb R)$
+when $n\ge1$.
+\record{S-positiveContractible}{Convexity of the positive definite cone}{Groups.realGeneralLinear.contractible}
+\evidence{derived}
+\audit{This contraction is a statement about the quotient. The group itself has the homotopy type of its orthogonal subgroup by the product formula.}
+\end{corollary}
+\begin{proofnote}{S-positiveContractible}{complete}
+For nonzero $v$ the linear function $A\mapsto v^{\mathsf T}Av$
+is strictly positive throughout the cone. Thus each segment
+$(1-t)A+tI$, $0\le t\le1$, stays in it. Transport this contraction
+to the quotient.
+\end{proofnote}
+
+\section{An explicit maximal compact subgroup}\label{sec:S-compactSymmetricNorm}
+
+\begin{lemma}[A norm bound in a compact matrix subgroup]\label{S-compactSymmetricNorm}
+\uses{G-linearModels}
+In a compact subgroup $C$ of $GL_n(\mathbb R)$, every symmetric
+element $a$ has Euclidean operator norm at most one.
+\record{S-compactSymmetricNorm}{The operator norm identity for a self-adjoint matrix and compactness}{Groups.realGeneralLinear.norm_le_one_of_symmetric}
+\evidence{derived}
+\audit{No commutativity of the subgroup is used. The argument would fail for an arbitrary norm or for unrestricted nonsymmetric elements.}
+\end{lemma}
+\begin{proofnote}{S-compactSymmetricNorm}{complete}
+The symmetric elements form a closed subset of $C$ containing the
+identity. Take one of maximum norm $m$. Its square belongs to the
+same set and has norm $m^2$, by the identity
+$\|a^{\mathsf T}a\|=\|a\|^2$. Hence $m^2\le m$ and $m\le1$.
+\end{proofnote}
+
+\begin{theorem}[Maximal compactness of the orthogonal group]\label{S-orthogonalMaximal}
+\uses{S-realPolar,S-compactSymmetricNorm}
+The fixed subgroup $O(n)$ is maximal among the compact subgroups
+of $GL_n(\mathbb R)$.
+\record{S-orthogonalMaximal}{Compactness of the unitary group over the reals, followed by the norm bound for both polar factors $a$ and $a^{-1}$}{Groups.realGeneralLinear.maximalCompact}
+\evidence{derived}
+\audit{The proof establishes maximality. Conjugacy of arbitrary maximal compact subgroups requires a further argument.}
+\end{theorem}
+\begin{proofnote}{S-orthogonalMaximal}{complete}
+The orthogonal matrices form a closed bounded subset of the
+finite-dimensional matrix space. Its topology as a subgroup of
+the open units is the subspace topology, so $K$ is compact.
+Let a compact subgroup $C$ contain $K$ and take $g\in C$.
+Write $g=ak$ with $a=(gg^{\mathsf T})^{1/2}$ and $k\in K$.
+Both $a=gk^{-1}$ and $a^{-1}$ are symmetric members of $C$.
+The norm bound in both directions gives
+$\|av\|\le\|v\|=\|a^{-1}av\|\le\|av\|$. Preservation of norms
+gives preservation of inner products by polarization. Thus $a$
+is orthogonal and $g=ak\in K$.
+\end{proofnote}
