@@ -1,7 +1,9 @@
-\chapter{从参数枚举到签名算法}
-采用 ALTV 的线性代数实群范围。紧实形式的不变型记为 $c$ 型，实形式的不变型记为 $h$ 型；系数环 $W=\mathbb Z[\zeta]/(\zeta^2-1)$。以下为算法的数学规格。
+\chapter{Atlas parameters and signature characters}
 
-\section{参数枚举}\label{sec:AT-rootdata}
+Work in the real linear group class of ALTV. Keep the invariant form for the compact real structure, denoted by $c$, separate from the form for the given real structure, denoted by $h$. The coefficient ring is $\mathbb Z[\zeta]/(\zeta^2-1)$. Parameter enumeration, deformation, wall crossing and signature recursion have distinct correctness conditions. In particular one must control termination as well as the identities at a single wall.
+
+\section{Enumerating parameters}\label{sec:AT-rootdata}
+
 \begin{definition}[从根数据到单边空间]\label{AT-rootdata}
 \uses{B-based}
 固定基根数据、内类与 pinned 外自同构，在相应扩张中取正规化选定复环面 $H$、平方在中心的强对合。以 $H$ 共轭取商得到单边空间；固定强实形式的纤维参数化其复紧群在旗簇上的轨道。
@@ -17,7 +19,6 @@
 \evidence{source}
 \audit{在对 $(\xi,B')$ 的轨道中固定第一坐标后，剩余共轭群为 $K_i$。同一实形式若有不同强对合仍须分别编号。}
 \end{theorem}
-
 \begin{proofnote}{AT-flagFiber}{complete}
 \uses{AT-rootdata}
 AdC 9.5 将单边空间识别为相容对 $(\xi,B')$ 的同时共轭类。固定其中第一项的 $G$ 共轭类并取代表 $\xi_i$。任一对可共轭到 $(\xi_i,gB)$；两次共轭的差别正好属于 $Z_G(\xi_i)=K_i$。故留下的全部等价关系正是左边的 $K_i$ 轨道。反向由轨道代表配上 $\xi_i$ 即得原来的同时共轭类，两作法互逆。不同第一坐标共轭类之间不能相认，于是取不交并。这里需要引用 9.5 从正规化 Cartan 的原始定义到成对数据的识别；轨道计算本身只是稳定子原则。
@@ -30,7 +31,6 @@ AdC 9.5 将单边空间识别为相容对 $(\xi,B')$ 的同时共轭类。固定
 \evidence{derived}
 \audit{两提升差 $h$，比较平方得到 $h\tau(h)=1$，比较共轭得到分母。分母是核的单位分支，商被二杀死；有限性逐个固定平方成立。}
 \end{theorem}
-
 \begin{proofnote}{AT-squareFiber}{complete}
 \uses{AT-rootdata}
 在固定诱导对合及固定平方的非空纤维内选一提升 $\xi$，任意另一提升写为 $h\xi$。由 $\xi h\xi^{-1}=\tau(h)$，平方相等当且仅当 $h\tau(h)=1$；用 $a\in H$ 共轭正好将 $h$ 乘以 $a\tau(a)^{-1}$。于是换提升给所述商的自由传递作用。对每个核元素，$h^2=h/\tau(h)$，故其类阶除二。核与商的分母均为复代数环面的代数子群；在 Lie 代数上 $\ker(1+\tau)=\operatorname{im}(1-\tau)$，分母为连通环面的像，因而恰是核的单位分支。代数群只有有限个分支，所以商为有限初等二群。最后，$\xi$ 与自身平方交换，故没有 $\tau$ 固定性便无提升。此论证算的是固定一次平方的纤维，未用 Atlas 的后继枚举。
@@ -51,7 +51,6 @@ AdC 9.5 将单边空间识别为相容对 $(\xi,B')$ 的同时共轭类。固定
 \evidence{source}
 \audit{固定 pinning 才有此集合截面；$\sigma_\alpha^2$ 记录长度下降时的修正。一般 $\dot w$ 不给群同态截面。}
 \end{theorem}
-
 \begin{proofnote}{AT-tits}{reference}
 \uses{AT-rootdata}
 在每个简单根的钉扎 $SL_2$ 中取 Weyl 代表，平方在该秩一环面按余根计算，给 $m_\alpha$。AdC 15.2 的实质输入是这些选定代表满足秩二辫关系且由平方生成的环面子群正好是到 $W$ 的核。由约化词的辫变换连通性，同一 $w$ 的约化提升无歧义。固定一个这样的提升，将任意原像左除以它便唯一落入核。最后选能同时正规化此有限群的强对合提升须用 15.3，不能只从 $W$ 上的对合推回一个任意秩一符号。
@@ -64,7 +63,6 @@ AdC 9.5 将单边空间识别为相容对 $(\xi,B')$ 的同时共轭类。固定
 \evidence{source}
 \audit{有限性本身不能推出穷尽。12.18--19 与秩一 Cayley、cross 规则把各所需 Cartan 和其纤维接到初始类。以已发现的 $\tau$ 和每纤维已存的陪集作去重标记，则队列在有限个纤维后耗尽。指定强实形式的根分级是输入。}
 \end{theorem}
-
 \begin{proofnote}{AT-kgbClosure}{reference}
 \uses{AT-tits,AT-squareFiber}
 固定基本 Cartan 的起始强实形式，把候选分为 Cartan 扭曲对合的纤维。先以 cross 作用及纤维二群商比较同一纤维中的候选，后者使等价检验成为有限群运算。简单非紧虚根的 Cayley 变换才生成改变 Cartan 类的边；仅在 Weyl 群中共轭不会生成它们。AdC 12.18--19、14.11、14.17 保证这些操作保持强实形式且能从基本点到达该形式的每个候选。保存已见键，只将首次出现的键加入队列；固定实际强形式后只有有限个扭曲对合和每个有限纤维，因此队列终止。这个终止论证依赖数学键的相等判据，不能证明任意哈希实现的正确性。
@@ -77,40 +75,273 @@ AdC 9.5 将单边空间识别为相容对 $(\xi,B')$ 的同时共轭类。固定
 \evidence{source}
 \audit{先分别计算两侧单边空间，再按负转置条件过滤。其 10.3 固定正则代表族；若只取一个中心特征，须再筛选相应切片。}
 \end{theorem}
-
 \begin{proofnote}{AT-enumerate}{reference}
 \uses{AT-flagFiber,AT-kgbClosure}
 先分别在两侧选择中心类及强实形式，对于每个选择列出已去重的单边轨道。成对阶段只遍历两个有限列表的笛卡儿积，并按 Cartan 格上的负转置条件筛选。穷尽性和两对何时给相同不可约模使用 AdC 10.3、13.4 的双边参数化；有限枚举本身只能保证没有漏遍历某个给定列表，不能替代该参数化。保留强实形式标签，避免把两个同构的实点群上的不同纯内数据提前合并。
 \end{proofnote}
 
-\begin{definition}[环面、格和 rho-cover]\label{AT-torus}
-\uses{S-cartan}
-复环面由 $\operatorname{Hom}(X^*,\mathbb C^\times)$ 恢复。实结构诱导格对合，实 Cartan 分裂为紧方向与向量方向。选正根时用 $\{(h,z):z^2=(2\rho)(h)\}$ 记 rho-cover；真正字符可编码半整移位权。
-\record{AT-torus}{ALTV sections 3--5, Props. 4.2--3}{atlas.torus}
+\section{Standard modules and invariant forms}\label{sec:AT-standard}
+
+Keep the group class of ALTV (3.1). A connected complex algebraic group can have disconnected real points. Passing from those real points to an open subgroup changes the parameter equivalence and requires the separate descent argument.
+
+\begin{lemma}[两种抛物的根条件及 Levi 字符的实际移位]\label{AT-vzShift}
+\uses{AT-parameterLevels,S-man,Q-shift}
+给定 weak 参数。实抛物 $P=MAN$ 的 Levi 取 $MA=Z_G(A)$。称 $P$ 为 L 型，若
+\[
+ \langle d\gamma,\alpha^\vee\rangle\in\mathbb Z_{>0},\quad
+ \langle d\gamma,-\theta\alpha^\vee\rangle\ge0
+ \quad\Longrightarrow\quad \mathfrak g_\alpha\subset\mathfrak n .
+\]
+另取 $L=Z_G(T^0)$，其根为实根。取 Levi 代数为 $\mathfrak l$ 的 $\theta$ 稳定抛物 $\mathfrak q=\mathfrak l+\mathfrak u$。称它为 VZ 型，若 $\mathfrak u$ 含所有正虚根空间，且
+\[
+ \langle d\gamma,\alpha^\vee\rangle\in\mathbb Z_{>0},\quad
+ \langle d\gamma,\theta\alpha^\vee\rangle\ge0
+ \quad\Longrightarrow\quad \mathfrak g_\alpha\subset\mathfrak u .
+\]
+令 $\rho_i$ 为正虚根覆盖上的平方根字符。则
+\[
+ \gamma_{\mathfrak q}|_T=(\gamma/\rho_i)|_T
+  \prod_{\{\alpha,\theta\alpha\}\subset\Delta(\mathfrak u),\ {\rm complex}}
+      \alpha|_T^{-1},\qquad
+ \gamma_{\mathfrak q}|_A=\nu
+\]
+给 $H$ 上的普通字符，每对复根取一次。微分为 $d\gamma-\rho(\mathfrak u)$。对实根 $\beta$，值 $\gamma_{\mathfrak q}(m_\beta)$ 与复根对的正负选择无关。
+\record{AT-vzShift}{ALTV (9.1a--e), (9.3a--e), pp.49--50 and Def. 5.7; character restriction to real two-torsion}{atlas.vzShift}
+\evidence{derived}
+\audit{两条不等式在第二个配对中差一个负号，非负指实非负。$MA$ 与 $L$ 通常不同。虚根平方根需先在同一辅助覆盖上相除。}
+\end{lemma}
+\begin{proofnote}{AT-vzShift}{complete}
+虚根在 $A$ 上平凡，复根 $\alpha,\theta\alpha$ 在 $T$ 上相等，在 $A$ 上互逆。因此每对给出的半和微分在紧方向正是 $\alpha$ 的限制，非紧方向为零。分子分母的核字符相消，故式子确实下降，且给出所写微分。每对改取负对时，所选因子变为其逆，两者在阶至多二的 $m_\beta$ 上相等。两种 Levi 的根描述分别由限制到 $A$ 与 $T^0$ 消失得到。
+\end{proofnote}
+
+\begin{definition}[从弱参数筛出分类参数]\label{AT-langlandsTriple}
+\uses{AT-parameterLevels,AT-vzShift}
+对 weak 参数再要求两件事才是第 6.1 定理的 Langlands 参数。对每个实根 $\alpha$，若 $\langle\nu,\alpha^\vee\rangle=0$，须有 \ref{AT-vzShift} 所给 $\gamma_{\mathfrak q}(m_\alpha)=1$，$m_\alpha=\alpha^\vee(-1)$。对每个简单正虚根 $\beta$，若 $\langle d\gamma,\beta^\vee\rangle=0$，则 $\beta$ 必须非紧，即其根空间在 $\mathfrak p$ 中。取实际 $G$ 共轭类。
+\record{AT-langlandsTriple}{ALTV Theorem 6.1 (4)--(6), Definitions 6.2 and 6.5, pp.30--32}{atlas.langlandsTriple}
 \evidence{source}
-\audit{这是环面的辅助覆盖，与 $p^{-1}H$ 的非交换结构分别比较。}
+\audit{对所有实根测试零配对符号。虚根侧只对正虚根系的简单根检查非紧性。}
 \end{definition}
 
-\section{标准参数及不变型}\label{sec:AT-standard}
+\begin{proposition}[离散参数的 final 条件与连续参数的可取域]\label{AT-continuousLocus}
+\uses{AT-vzShift,AT-parameterLevels,AT-langlandsTriple}
+取固定 $\Lambda$ 满足虚根的弱占优和简单奇异虚根非紧条件。记 $W^\Lambda$ 为真实 Weyl 群中固定 $\Lambda$ 的子群，称 $\alpha^\vee$ 奇若 $\gamma_{\mathfrak q}(m_\alpha)=-1$。与 $\Lambda$ 配合的连续参数类为
+\[
+ \left(\mathfrak a^*\setminus\bigcup_{\alpha^\vee\ {\rm odd}}
+          \ker\alpha^\vee\right)/W^\Lambda .
+\]
+$\Lambda$ 称 final 当且仅当没有奇实余根，等价于零连续参数可取。这里的零配对是复值等于零。
+\record{AT-continuousLocus}{ALTV Definition 6.5 and Proposition 6.6(1),(3), pp.32--33}{atlas.continuousLocus}
+\evidence{derived}
+\audit{一个 Langlands 参数的离散部分可以并非 final。即使原点不在可取域，标准模的连续变形仍可到达弱参数的原点。}
+\end{proposition}
+\begin{proofnote}{AT-continuousLocus}{complete}
+实余根落在裂方向，故其配对只用 $\nu$。二阶元上的值只能是正负一，因而 6.1 的实根条件恰排除所列的复超平面。固定离散部分后保留的共轭恰由 $W^\Lambda$ 实现。所有超平面都经过零，得到 final 判据。
+\end{proofnote}
+
 \begin{theorem}[离散与连续参数]\label{AT-standard}
-\uses{L-classify,AT-torus}
-在 ALTV 的 final 参数范围，$J(\Lambda,\nu)$ 给出容许不可约的无穷小等价类，等价关系包括 Cartan 共轭与离散数据的稳定子对 $\nu$ 的作用。固定 $\Lambda$ 后可在同一紧图像上实现变形到 $t\nu$ 的标准模。
+\uses{L-classify,AT-torus,AT-continuousLocus,AT-langlandsTriple}
+在 \ref{AT-langlandsTriple} 的全部 Langlands 参数范围，$J(\Lambda,\nu)$ 给出容许不可约的无穷小等价类，等价关系包括 Cartan 共轭与离散数据的稳定子对 $\nu$ 的作用。固定 $\Lambda$ 后可在同一紧图像上实现变形到 $t\nu$（$0\le t\le1$）的标准模。$t=0$ 时可能只剩 weak 参数。
 \record{AT-standard}{ALTV sections 2,6,9; Prop. 14.2}{atlas.standard}
 \evidence{source}
 \audit{L-classify 提供连通群分类的接口。具有多个实分支的代数实群需用 ALTV 6.1 完整分类及等价关系。}
 \end{theorem}
-
 \begin{proofnote}{AT-standard}{reference}
 \uses{AT-torus,L-classify}
-在 ALTV 6.1 规定的实点群范围，以标准模的不可约商取得映射；其中的 final 条件排除了应转移到另一个 Cartan 的退化参数。固定离散数据后用 6.6 识别等价关系，只有稳定该离散数据的真实 Weyl 元作用于连续参数。实点非连通时使用 6.1 本身。在固定紧图像内限制诱导函数到 $K$，诱导协变性中的连续 $A$ 字符限制到紧方向消失，故底层紧型空间不随连续参数变化；14.2 在此空间上构造变形交织算子。分类的简单商和紧图像上的解析族承担不同环节。
+在 ALTV 6.1 规定的实点群范围，以标准模的不可约商取得映射；其中条件 (5) 仅在实余根与连续参数配对为零时限制符号。离散部分为 final 的要求更强，它保证零连续参数也可取。固定离散数据后用 6.6 识别等价关系，只有稳定该离散数据的真实 Weyl 元作用于连续参数。实点非连通时使用 6.1 本身。在固定紧图像内限制诱导函数到 $K$，诱导协变性中的连续 $A$ 字符限制到紧方向消失，故底层紧型空间不随连续参数变化；14.2 在此空间上构造变形交织算子。分类的简单商和紧图像上的解析族承担不同环节。
 \end{proofnote}
+
+\begin{theorem}[实抛物和上同调诱导给同一对标准模]\label{AT-twoInductions}
+\uses{AT-vzShift,AT-standard,L-induce,Q-directions,Q-shift,AT-parameterLevels}
+取 weak 参数 $\Gamma$，选相应的 L 型 $P$ 和 VZ 型 $\mathfrak q$。记 $D_M(\Lambda)$ 为 ALTV (6.4) 的离散系列极限输入，允许退化。令 $\Gamma_{\mathfrak q}=(H,\gamma_{\mathfrak q},\varnothing)$。在 $L$ 内用含有所有满足 $\langle\nu,\alpha^\vee\rangle\in\mathbb Z_{>0}$ 的实根空间的 $B_L=TAN_L$，构造归一化主系列
+\[
+ Z_+=\operatorname{Ind}_{B_L}^L\gamma_{\mathfrak q},\qquad
+ Z_-=\operatorname{Ind}_{B_L^{\rm op}}^L\gamma_{\mathfrak q}.
+\]
+取 $\mathcal L_j,\mathcal R^j$ 为 \ref{Q-directions} 中从 $L$ 到 $G$ 的两种方向。则
+\[
+ \begin{aligned}
+ I_{\rm quo}(\Gamma)&\simeq
+ \operatorname{Ind}_{P}^G(D_M(\Lambda)\boxtimes\nu)
+ \simeq \mathcal L_S(Z_+),\\
+ I_{\rm sub}(\Gamma)&\simeq
+ \operatorname{Ind}_{P^{\rm op}}^G(D_M(\Lambda)\boxtimes\nu)
+ \simeq \mathcal R^S(Z_-).
+ \end{aligned}
+\]
+两种构造各自的非 $S$ 次导函子消失。满足上述条件的选择给出相同的相应同构类。weak 参数对应互异标准模的有限直和，可能为空。商型的最大半单商与子模型的最大半单子模相同。
+\record{AT-twoInductions}{ALTV 1212.2192v5, (6.4) p.31, Thms. 9.2, 9.4 and (9.3f--i) pp.49--52; KV Thm. 11.129 pp.708--710}{atlas.twoInductions}
+\evidence{source}
+\audit{两式交换商型与子模型时也交换 $L$ 上的主系列方向。一般输入为主系列，并非定义 $A_{\mathfrak q}(\lambda)$ 所用的一维线。消失来自标准模比较，未假定 KV 严格好范围。}
+\end{theorem}
+\begin{proofnote}{AT-twoInductions}{reference}
+ALTV 9.2 先在实抛物一侧识别两种标准模。按 (9.3f--i) 在另一 Levi 构造主系列，输入中心参数为 $d\gamma-\rho(\mathfrak u)$。由 \ref{Q-shift} 恢复 $d\gamma$，但仅凭中心参数还不能识别标准模。所需的同构及消失采用 ALTV 9.4，其依据 KV 11.129 比较不同型的 Borel 数据，按 (11.130a,b) 同时搬运次数。最后分别取最大半单商和最大半单子模，用 9.2 中的直和说明。
+\end{proofnote}
+
+\begin{theorem}[从 Levi 的最低紧型构造标准模的最低紧型]\label{AT-vzLowest}
+\uses{AT-twoInductions,AT-continuousLocus,Q-bottom}
+将 VZ 型条件加强为对全部 $\alpha\in\Delta(\mathfrak u)$ 有
+$\langle d\Lambda,\alpha^\vee\rangle\ge0$，这里 $d\Lambda$ 在裂方向延为零。置 $J=K\cap L$，选 $J$ 的极大连通环面 $T_f$，其正根系加上 $\mathfrak u\cap\mathfrak k$ 的根给 $K$ 的正系。列出
+$\operatorname{Ind}_T^J(\gamma_{\mathfrak q}|_T)$
+的各最低 $J$ 型 $\tau$，取其最高权 $\phi_\tau$。对每个 $\tau$ 作紧侧中度数左导诱导，扭转用 $\tau\otimes\det\mathfrak u$。该项非零恰当且仅当
+\[
+ \phi_\tau+2\rho(\mathfrak u\cap\mathfrak p)
+\]
+对 $K$ 占优。非零时它不可约，具有该最高权，且由 $\mathfrak u\cap\mathfrak k$ 不变量中出现的 $J$ 型 $\tau\otimes\det(\mathfrak u\cap\mathfrak p)$ 唯一刻画。这些非零项经底层映射给出 $I_{\rm quo}(\Gamma)$ 的全部最低紧型。
+\record{AT-vzLowest}{ALTV (9.6a--h) and Theorem 9.7(1)--(3), pp.53--55, referring to KV Thm. 10.44}{atlas.vzLowest}
+\evidence{source}
+\audit{此处为 ALTV 的 VZLKT 条件。若 $K$ 不连通，单个连通最高权不能替代整个 $J$ 型。所用底层结论取自 9.7，不把 \ref{Q-bottom} 的分支假设自动消去。}
+\end{theorem}
+\begin{proofnote}{AT-vzLowest}{reference}
+按 (9.6e)，$Z_\pm$ 在 $J$ 上的限制均为上述紧诱导。行列式在 $J$ 上分解为紧与非紧两个因子。紧侧的最高权计算吸收紧因子，留下非紧因子所示的位移。占优检验、唯一性和底层映射的穷尽性分别采用 9.7 的前三项。
+\end{proofnote}
+
+\begin{proposition}[标准商作为组成因子的重数一]\label{AT-diagonalOne}
+\uses{AT-standard,AT-continuousLocus,H-exactTypes,H-length}
+对 ALTV 6.1 的 Langlands 参数 $\Gamma=(\Lambda,\nu)$，$I_{\rm quo}(\Gamma)$ 每个最低 $K$ 型均重数一，且出现在 $J(\Gamma)$ 中。因此
+\[
+ [I_{\rm quo}(\Gamma):J(\Gamma)]=
+ [I_{\rm sub}(\Gamma):J(\Gamma)]=1 .
+\]
+\record{AT-diagonalOne}{ALTV Thm. 6.1 p.30 and Prop. 6.6(2) pp.33--34, citing Vogan 6.5.12; (15.1d--e) pp.90--91}{atlas.standardDiagonal}
+\evidence{derived}
+\audit{标准商唯一给出的是模头的陈述。组成列内的重数由共同最低紧型另行控制。这里不要求离散部分 final。}
+\end{proposition}
+\begin{proofnote}{AT-diagonalOne}{complete}
+取任一最低 $K$ 型 $\tau$，其存在由非零标准模的紧型及最低范数取得。采用 ALTV 6.6(2) 的重数一及保留定理。对组成列逐步取 $\operatorname{Hom}_K(\tau,-)$，维数相加。每个与 $J(\Gamma)$ 同构的因子至少贡献一维，全部维数只有一，而标准商确实出现，故恰一次。由 6.1 两种标准模有相同的组成重数。
+\end{proofnote}
+
+\begin{theorem}[固定中心特征的整标准基与特征标反演]\label{AT-standardBasis}
+\uses{AT-diagonalOne,AT-standard,V-block,V-inverse,C-crossedIndependence,C-spectrumFiniteness}
+取上述实际实点群以及固定无穷小特征 $\chi$，令 $\mathcal B(\chi)$ 为全部 Langlands 参数类。按连续参数实部的长度非降排列，同长度任意排序。把
+$m_{\Xi,\Gamma}=[I_{\rm quo}(\Gamma):J(\Xi)]$
+排成简单类为行的矩阵。则 $m$ 为有限上单位三角整矩阵，标准模类给广义 $\chi$ 有限长度范畴的整基。设 $M=m^{-1}$，则
+\[
+ [J(\Psi)]=\sum_{\Gamma} M_{\Gamma,\Psi}[I_{\rm quo}(\Gamma)],\qquad
+ \Theta_{J(\Psi)}
+   =\sum_\Gamma M_{\Gamma,\Psi}\Theta_{I_{\rm quo}(\Gamma)} .
+\]
+\record{AT-standardBasis}{ALTV (15.1a--f), pp.90--91; Langlands real-part order and nilpotent matrix inversion}{atlas.standardBasis}
+\evidence{derived}
+\audit{$\mathcal B(\chi)$ 是一个中心特征的全部参数，可以有多个扩张块。实部长度序已足以反演，较细的 Bruhat 序及 KLV 多项式仍需另外建立。}
+\end{theorem}
+\begin{proofnote}{AT-standardBasis}{complete}
+参数有限性可用 \ref{C-spectrumFiniteness} 加 6.1 的分类，或直接用 ALTV (15.1a--c) 后的界。中心特征给有限 Weyl 轨道，固定微分的实际字符只相差有限分支字符，还只有有限种正虚根系和有限个 Cartan 类。标准模中心作用为标量。采用 (15.1e) 的实部长度不等式及等号条件，所有非对角非零项的行参数长度严格较小。\ref{AT-diagonalOne} 给对角线。若 $r=|\mathcal B(\chi)|>0$，令 $N=m-1$，则 $N^r=0$，故 $M=\sum_{j=0}^{r-1}(-N)^j$ 为整矩阵。空谱时两基皆空。有限长度使广义块的 Grothendieck 群由简单类自由生成，故得到基变换。取实际分布特征标得到第二式。此论证未预用 KLV 正确性。
+\end{proofnote}
+
+\begin{proposition}[用全体 Cartan 数据唯一核对标准展开]\label{AT-characterCoordinates}
+\uses{AT-standardBasis,C-finiteCharacterTest,C-allCartanRecovery,C-linearDictionary,C-realPointsJets}
+取本节 ALTV 的实际实点群，可不连通。固定 $\chi$，按 \ref{AT-standardBasis} 的次序排列 $\mathcal B(\chi)$。对每个标准模取 \ref{C-realPointsJets} 的全分支导数坐标列，合成矩阵 $D_I$。则 $D_I$ 在复数域上满列秩。对任意有限长度广义 $\chi$ 模 $V$，同样的坐标列 $d_V$ 满足
+\[
+ D_I x=d_V,\qquad x\in\mathbb Z^{\mathcal B(\chi)},\qquad
+ \bigl([V:J(\Xi)]\bigr)_\Xi=m x .
+\]
+方程有唯一复解，该解即所写整向量。若 $V$ 已知简单，则 $x$ 等于 $M$ 的唯一一列。在连通群上，也可把 \ref{C-finiteCharacterTest} 的导数坐标替换为 \ref{C-allCartanRecovery} 的全部椭圆同调限制，仍有同样的唯一性。
+\record{AT-characterCoordinates}{Full-column-rank comparison of the standard basis and the finite Cartan derivative map}{atlas.characterCoordinates}
+\evidence{derived}
+\audit{若只给一个候选向量，可用实际特征标数据核对它。该论证没有预先产生未知的标准模特征标、简单特征标或矩阵 $m$。只比较一个基本 Cartan 通常不足。 Integral numerator coordinates and the resulting translation matrix for intermediate real subgroups are given in \ref{AT-integralTransition}.}
+\end{proposition}
+\begin{proofnote}{AT-characterCoordinates}{complete}
+标准类为整基。若其坐标列有复线性关系，Vandermonde 反演及解析延拓给全部 Cartan 上的相同关系。由线性无关性和 $m$ 可逆，关系必平凡。故 $D_I$ 满列秩。将 $V$ 的整标准展开应用导数映射得一解，故为唯一解。换回简单基左乘 $m$，若结果是某个单位向量，则 $x$ 是逆矩阵对应列。对椭圆同调限制，同样的单射性证明逐项允许复系数，故也能检测所有关系。
+\end{proofnote}
+
+\section{Parameters and character coordinates on open subgroups}\label{sec:AT-openParameters}
+
+\begin{proposition}[Descent of weak and Langlands parameters]\label{AT-openParameters}
+\uses{S-componentRealization,C-compactInflation,AT-parameterLevels,AT-vzShift,AT-langlandsTriple}
+For $G$ in \ref{S-componentRealization} impose the continued, weak and Langlands conditions of \ref{AT-parameterLevels} and \ref{AT-langlandsTriple} with the actual Cartans of $G$. Pullback identifies each of the three sets of conjugacy classes with the corresponding set for $G'$ whose auxiliary character is trivial on the canonical lift of $D$. The ordinary character $\gamma_{\mathfrak q}$ for a type VZ parabolic pulls back under this correspondence.
+\record{AT-openParameters}{ALTV 1212.2192v5, Definitions 5.7--5.9, Theorem 6.1 and (9.3), combined with compact central descent}{atlas.openParameters}
+\evidence{derived}
+\audit{The canonical lift used here is $(d,1)$ in the square-root cover. A level one character remains nontrivial on the deck kernel.}
+\end{proposition}
+\begin{proofnote}{AT-openParameters}{complete}
+By \ref{C-compactInflation} the Cartans and their conjugations match and the map of covers is onto with exactly this kernel. Thus descent of characters and conjugacy of the descended triples are both exact. Lie root spaces, coroot pairings, and the compact or noncompact nature of an imaginary root are unchanged by the compact center. The real coroot homomorphisms compose with $p$ to the coroot homomorphisms downstairs, by the isomorphism of derived Lie algebras and uniqueness of a torus homomorphism with a given differential. In particular their values at $-1$ correspond. All root factors in \ref{AT-vzShift} are pulled back, as is the distinguished square root. This proves descent of the ordinary character, hence compatibility of the real parity tests and of both dominance conditions.
+\end{proofnote}
+
+\begin{theorem}[Standard modules and simple classes on intermediate real subgroups]\label{AT-openClassification}
+\uses{AT-openParameters,H-compactDescent,Q-centralDescent,Q-parabolicInflation,AT-twoInductions,AT-standard,AT-standardBasis,AT-diagonalOne,AT-langlandsTriple,AT-vzShift,Q-adjointInflation}
+For the same $G$, construct $I_{\rm quo}$ and $I_{\rm sub}$ from the two principal series on $L=Z_G(T^0)$ by the two degree $S$ functors of \ref{AT-twoInductions}. The vanishings outside $S$ and the comparison with the corresponding standard modules of $G'$ hold under inflation. The Langlands parameters of \ref{AT-openParameters} give every simple Harish--Chandra class of $G$ once. Its representative $J(\Gamma)$ is the simple head of $I_{\rm quo}(\Gamma)$ and the simple socle of $I_{\rm sub}(\Gamma)$. At fixed infinitesimal character the standard basis, composition matrix $m$, and inverse $M$ of \ref{AT-standardBasis} descend unchanged from the inflated central character.
+\record{AT-openClassification}{Descent of the ALTV 6.1 and 9.4 classification and comparison theorems through a compact central torus}{atlas.openClassification}
+\evidence{derived}
+\audit{This proof uses the analytic classification upstairs. The descended construction uses the actual principal series on the real-root Levi, so a discrete-series parameterization of another disconnected Levi is unnecessary.}
+\end{theorem}
+\begin{proofnote}{AT-openClassification}{complete}
+The preimage of $Z_G(T^0)$ is the centralizer of the lifted compact Cartan identity torus, since the derived direction is unchanged. Apply \ref{Q-parabolicInflation} to the two real principal series there, then \ref{Q-centralDescent} to the two derived constructions. Their inflations are exactly the objects in \ref{AT-twoInductions}. The equivalence of \ref{H-compactDescent} reflects zero, subobjects and quotients. It therefore descends the two vanishings and the head and socle assertions.
+
+Conversely inflate any simple module. In its unique parameter upstairs the character restricts trivially to $D$. Indeed the principal series inducing character on $D$ is the restriction of the parameter character by \ref{AT-vzShift}, since all root and modulus factors are trivial there. The determinant twist and the compact adjoints preserve this action by centrality. Its simple quotient has this same action and is trivial on $D$. Now use \ref{AT-openParameters} for existence and uniqueness downstairs. At a fixed inflated infinitesimal character every parameter upstairs already has differential zero on $\mathfrak d$ and thus is trivial on the connected lift of $D$. Hence the entire fixed-character basis descends by an exact equivalence. This last step avoids any assumption that inverting a submatrix commutes with restriction.
+\end{proofnote}
+
+\begin{theorem}[The translation matrix from standard character numerators]\label{AT-integralTransition}
+\uses{AT-openClassification,AT-standardBasis,AT-characterCoordinates,C-openIntegral,C-orientedColumn,C-chamberChange,V-openProjection}
+For $G$ in \ref{AT-openClassification} and a fixed spectrum $\chi_\lambda$, let $D_\lambda$ have as columns the full oriented numerator lists of $I_{\rm quo}(\Gamma)$, with rows indexed by $(H,P,\eta)$ as in \ref{C-orientedColumn}. Choose the same Cartans and compatible signs at the source and target. For an actual finite-dimensional representation $E$ of $G$, let $B_E$ multiply each list by the composition character of $E|_H$, and let $R_\mu$ project to the target rows as in \ref{V-openProjection}. The matrix $T$ of $p_{[\mu]}(E\otimes-)$ in standard bases is the unique solution of
+\[
+ D_\mu T=R_\mu B_E D_\lambda .
+\]
+It is integral. In simple bases the matrix is $m_\mu T M_\lambda$ and has nonnegative integer entries.
+\record{AT-integralTransition}{Injectivity of integral numerator columns and change of basis under an exact tensor projection}{atlas.integralTranslationMatrix}
+\evidence{derived}
+\audit{Use actual finite-dimensional representations, with no nonlinear cover implied. The standard matrix may have negative entries. Computing it by this identity requires the two standard character lists, but does not require the composition matrices.}
+\end{theorem}
+\begin{proofnote}{AT-integralTransition}{complete}
+At a fixed spectrum the lists have finitely many possible rows. The product in the intermediate step has finite support since the multiplier has finite support. The proof of \ref{AT-characterCoordinates} applies to the oriented lists because \ref{C-openIntegral} and \ref{C-chamberChange} give the same joint injectivity. Apply \ref{V-openProjection} separately to each standard column. Since the target standards form an integral basis, these columns give an integral solution and full column rank gives uniqueness even over $\mathbb C$. A simple-basis input first changes to standard coordinates by $M_\lambda$, then to target simple coordinates by $m_\mu$ after applying $T$. Exactness and the existence of actual translated objects give the stated nonnegativity.
+\end{proofnote}
+
+\begin{lemma}[Real-root parity survives passage to the Levi of the real exponent]\label{AT-realExponentParity}
+\uses{AT-openParameters,AT-langlandsTriple,AT-vzShift,AT-continuousLocus,S-faceGrading}
+Take a Langlands parameter $\Gamma=(\Lambda,\nu)$ on $H=TA$ and write $\nu=r+i t$ with $r,t$ real linear on $\mathfrak a_0$. Choose the grading element $Y=r^\sharp\in\mathfrak a_0$ using a positive invariant root metric on the split directions, with the derived part orthogonal to the Lie center. Put $L_Y=Z_G(Y)$. Using the positive imaginary root cover, the triple $\Gamma_Y=(\Lambda,i t)$ on $H$ is a Langlands parameter for $L_Y$. In particular the real-root signs at $m_\alpha$ for roots of $L_Y$ are unchanged.
+\record{AT-realExponentParity}{Root calculation using ALTV Theorem 6.1(5)--(6), Definition 6.5 and (9.3e), pp.30, 33, 50}{atlas.realExponentParity}
+\evidence{derived}
+\audit{The cut is made using $r$ alone. A root with zero real pairing and nonzero imaginary pairing belongs to the Levi but imposes no zero-parameter parity condition.}
+\end{lemma}
+\begin{proofnote}{AT-realExponentParity}{complete}
+The roots retained are exactly those vanishing at $Y$. Every imaginary root is retained. Thus the compact parameter, the imaginary positive system and its singular-root tests are unchanged. The centralizer is the real group obtained by intersecting $G$ with the algebraic Levi centralizing the split torus generated by the one-parameter subgroup of $Y$. This is again an open subgroup of the real points of a geometrically connected reductive group.
+
+For a retained real root $\alpha$, $s_\alpha$ fixes $Y$ and commutes with the Cartan involution. Consequently both the set of all roots with positive value on $Y$ and its subset of real roots are $s_\alpha$-stable. The sum of either set pairs to zero with $\alpha^\vee$. The removed complex roots on this positive side form pairs $\{\beta,-\theta\beta\}$ with equal pairing with $\alpha^\vee$. The sum of the pairings for one representative of each pair is therefore zero. In the product of \ref{AT-vzShift}, each removed quartet $\{\pm\beta,\pm\theta\beta\}$ contributes one factor at $m_\alpha$, independent of the representative and its sign because $m_\alpha$ has order dividing two. The product of these factors is $+1$. Retained quartets give the same signs for the same reason. The factor from the imaginary cover is unchanged. Finally $r(\alpha^\vee)=0$ for a retained real root. Thus $it(\alpha^\vee)=0$ implies $\nu(\alpha^\vee)=0$ and the required sign is $+1$ by \ref{AT-langlandsTriple}.
+\end{proofnote}
+
+\begin{proposition}[The imaginary parameter is already an irreducible tempered standard]\label{AT-imaginaryStandard}
+\uses{AT-openParameters,AT-openClassification,AT-standard,AT-continuousLocus,U-temperedDescent,H-compactUnitary}
+For a Langlands parameter of \ref{AT-openParameters} with purely imaginary continuous parameter, $I_{\rm quo}(\Gamma)$ is irreducible and tempered, hence equals $J(\Gamma)$. This holds for all intermediate real subgroups under consideration.
+\record{AT-imaginaryStandard}{ALTV 1212.2192v5, Proposition 6.6(4), p.33, followed by compact central descent}{atlas.imaginaryStandard}
+\evidence{source}
+\audit{The hypothesis is a Langlands parameter, including every parity test. An arbitrary weak parameter over the same point can give a sum or zero.}
+\end{proposition}
+\begin{proofnote}{AT-imaginaryStandard}{reference}
+For all real points use Proposition 6.6(4), which requires that the imaginary parameter be allowed for the given discrete datum. For an intermediate group inflate by \ref{AT-openParameters}. The added central torus is compact, so the continuous parameter remains purely imaginary. The inflated standard is the standard upstairs by \ref{AT-openClassification} and is therefore irreducible and tempered. The equivalence descends the simple module and the invariant positive form. Apply \ref{H-compactUnitary} and \ref{U-temperedDescent} to the unitary representation to obtain the result.
+\end{proofnote}
+
+\begin{theorem}[From a Cartan label to a strictly positive parabolic datum]\label{AT-strictDatum}
+\uses{AT-realExponentParity,AT-imaginaryStandard,AT-openClassification,AT-twoInductions,AT-openParameters,S-faceGrading,S-man,S-leviProjection,L-stageInduction,L-stageModulus,U-splitTempered,Q-parabolicInflation}
+Keep the notation of \ref{AT-realExponentParity}. Take $Q=L_YN_Y$ with positive grading on $\mathfrak n_Y$ and write $L_Y=M_Y\times A_Y$ in the real Langlands decomposition. Put
+\[
+ \sigma_Y=J^{L_Y}(\Lambda,it)|_{M_Y},\qquad
+ \nu_Y=(r+it)|_{\mathfrak a_{Y,0}} .
+\]
+Then $\sigma_Y$ is irreducible tempered, the real part of $\nu_Y$ is strictly positive for all $A_Y$-weights of $\mathfrak n_Y$, and
+\[
+ I_{\rm quo}^G(\Gamma)\simeq
+ \operatorname{Ind}_Q^G(\sigma_Y\boxtimes e^{\nu_Y}).
+\]
+In particular its unique irreducible quotient is $J^G(\Gamma)$. For $Q=G$ the positivity condition is empty.
+\record{AT-strictDatum}{ALTV (6.4), pp.31--32, Proposition 6.6(4), p.33, and Theorem 9.2, p.49, with normalized induction in stages}{atlas.strictDatum}
+\evidence{derived}
+\audit{The split center $A_Y$ is that of the larger Levi. The full imaginary exponent is first used in $L_Y$. Only its restriction to $A_Y$ is then separated from the tempered representation. The root metric is induced by an invariant bilinear form on the Lie algebra, positive on the split directions and orthogonal between the derived and central directions.}
+\end{theorem}
+\begin{proofnote}{AT-strictDatum}{complete}
+First work with all real points. The connected split center of $L_Y$ is contained in $A$, because it centralizes $H$ and has split Lie algebra. It contains $\exp(\mathbb R Y)$. Choose a small generic perturbation $Y+\varepsilon Y_1$ in $\mathfrak a_0$ keeping every nonzero sign at $Y$. Its parabolic $P$ has Levi $Z_G(A)=MA$ and lies inside $Q$. It makes $r$ weakly dominant. The parabolic $P\cap L_Y$ has the same $MA$ and works for $it$ in $L_Y$, whose real part is zero. Both constructions in ALTV (6.4) use the same $D_M(\Lambda)$, since the compact Cartan, the imaginary roots, and $M$ are unchanged.
+
+By \ref{AT-realExponentParity} and \ref{AT-imaginaryStandard}, induction from $P\cap L_Y$ with the imaginary exponent is already $J^{L_Y}(\Lambda,it)$. Its central character on $A_Y$ is $e^{it|_{\mathfrak a_{Y,0}}}$ by the covariance formula, since a central element acts trivially on the radical. Apply \ref{U-splitTempered}. The functional $r$ vanishes on the derived Cartan directions of $L_Y$ by the grading, so it extends to a positive character of $L_Y$ trivial on $M_Y$ by \ref{S-leviProjection}. Twisting the inner induction by this character inserts the real exponent. By \ref{L-stageInduction} and \ref{L-stageModulus} the outer normalized induction is exactly the displayed module. For every radical weight $\beta$, its pairing with $r|_{\mathfrak a_{Y,0}}$ is $\beta(Y)>0$ under the chosen metric.
+
+For intermediate groups perform this argument in the full group of \ref{AT-openParameters}. The preimages of the grading centralizer and its parabolic are the corresponding subgroups upstairs. The map is an isomorphism on connected split factors, since the kernel is compact and the split directions map onto each other. It maps compact factors and the derived directions onto their counterparts, so the kernel of the split projection is the preimage of $M_Y$. Apply \ref{AT-openClassification} to $G$ and $L_Y$ and use \ref{Q-parabolicInflation} for the last induction. Equality after inflation gives equality downstairs. The simple head assertion follows from \ref{AT-openClassification}.
+\end{proofnote}
+
+\section{Invariant forms and signature characters}\label{sec:AT-signatureForms}
 
 \begin{definition}[型、签名和可酉性]\label{AT-signature}
 \uses{H-pair,U-action}
 若 $h$ 为非退化不变 Hermitian 型，对每个紧型 $\tau$ 取重数空间的正负指数 $p_\tau,q_\tau$，得 $\sum(p_\tau+\zeta q_\tau)[\tau]$。不可约 Hermitian 模可酉化当且仅当选择一次整体符号后每个 $q_\tau=0$。
 \record{AT-signature}{ALTV sections 1,7,8,15}{atlas.signature}
 \evidence{source}
-\audit{在允许无限紧型的完备群中计算。代入 $1$ 给紧型重数，代入 $-1$ 给惯性差。}
+\audit{在允许无限紧型的完备群中计算。代入 $1$ 给紧型重数，代入 $-1$ 给惯性差。 在实际分布迹的范围内，\ref{C-signatureRecovery} 由卷积配对恢复混合紧型的相对符号。}
 \end{definition}
 
 \begin{theorem}[参数的 Hermitian 对偶]\label{AT-hermitian}
@@ -118,9 +349,8 @@ AdC 9.5 将单边空间识别为相容对 $(\xi,B')$ 的同时共轭类。固定
 实形式对偶将连续参数送到 $-\bar\nu$；紧实形式对偶送到 $\bar\nu$。不可约参数同构于相应对偶正是不变非退化型存在条件。等秩且 Cartan 对合由中心紧元素 $x$ 实现时，经 $x$ 及 $x^2$ 中心标量的平方根可把 $c$ 型换成 $h$ 型。
 \record{AT-hermitian}{ALTV sections 10--11, Props. 10.4, 10.7, Thm. 11.2}{atlas.hermitian}
 \evidence{source}
-\audit{判定自对偶须比较整个 Cartan 参数的共轭等价类；固定离散参数后，在其稳定子 $W^\Lambda$ 中比较连续参数及其相应的共轭或负共轭。非等秩比较两种型时用扩张群。}
+\audit{判定自对偶须比较整个 Cartan 参数的共轭等价类；固定离散参数后，在其稳定子 $W^\Lambda$ 中比较连续参数及其相应的共轭或负共轭。非等秩比较两种型时用扩张群。 无须先选 Langlands 参数的分布判据见 \ref{C-hermitianDual}。}
 \end{theorem}
-
 \begin{proofnote}{AT-hermitian}{reference}
 \uses{AT-standard,AT-signature}
 不变型等价于到相应 Hermitian 对偶的交织同构。简单模的非零交织必为同构；取其共轭转置并作 Hermitian 对称化，必要时先乘 $i$，得到非零 Hermitian 型，其根空间为真子模，故为零。再用 ALTV 10.4、10.7 把对偶作用写成全参数上的作用。对已选实结构与紧实结构分别得到所述连续参数，判断等价须同时搬运离散参数。若 Cartan 对合由 $x$ 内实现，$x^2$ 的中心标量固定后用一个平方根正规化 $x$ 的作用，使它成为对合；以此对合作变量变换，经 11.2 核对 Lie 代数的不变性即可换型。
@@ -133,23 +363,9 @@ AdC 9.5 将单边空间识别为相容对 $(\xi,B')$ 的同时共轭类。固定
 \evidence{source}
 \audit{约定实部给正实字符、纯虚部给酉字符。先换到中央化虚部的实际 Levi，再处理其实参数。中心方向可能使 $L_\eta=G$，此时只需酉扭转；任意 nonlinear 覆盖的同一结论需独立输入。}
 \end{theorem}
-
 \begin{proofnote}{AT-imaginaryLevi}{reference}
 \uses{AT-standard,AT-hermitian}
 从完整离散参数的对偶判据出发，将稳定子的方程按 $\xi+i\eta$ 的实、虚部拆开，得到一个同时固定 $\eta$ 且反转 $\xi$ 的 Weyl 元。ALTV 7.1 的关键 Knapp--Zuckerman 输入是固定虚部的 Levi 上所得标准商到 $G$ 的规范化诱导已经不可约，并且实型与该诱导相容。因此可酉性在两端等价。由于 $\eta$ 在该 Levi 的导代数上为零，其对应的纯虚连续因子为中心方向的酉字符；张量其逆保持 Hermitian 型的正性而移去虚部。若先在整个 $G$ 上去除 $i\eta$，这一步未必由 $G$ 的字符实现。
-\end{proofnote}
-
-\begin{theorem}[固定离散参数的酉区域]\label{AT-hermitianFacets}
-\uses{AT-imaginaryLevi,AT-standard}
-固定 ALTV 的离散参数 $\Lambda$ 及其真实 Weyl 稳定子 $W^\Lambda$。从实连续参数空间删去奇实余根给出的禁超平面并模 $W^\Lambda$。Hermitian 参数恰有代表落在某个 $\ker(w+1)$ 中，$w\in W^\Lambda$。把 6.6 的候选可约超平面限制到这些实子空间得到局部有限分层。在每个相对开面上以一致规范选型，Langlands 商的逐紧型签名恒定。对每个 $w$ 有紧有理多面域 $P_w$，是有限多个这样的面的并；可酉化的参数恰为在某个 $P_w$ 中的有效参数。
-\record{AT-hermitianFacets}{ALTV 1212.2192v5, Prop. 6.6 and Cor. 7.2(1)--(4), pp. 35--36}{atlas.unitaryFacets}
-\evidence{source}
-\audit{结论逐个固定 $\Lambda$。面须含低维面，单取开室会漏掉可约端点的商。一般标准族的签名与该点不可约商的签名须分算。}
-\end{theorem}
-
-\begin{proofnote}{AT-hermitianFacets}{reference}
-\uses{AT-imaginaryLevi,AT-crossSignature}
-实连续参数使 Hermitian 方程简化为 $w\nu=-\nu$。由 6.6 的判别式，对于固定离散参数，可能出现新组成因子的条件来自有限个根方向上的算术整超平面；有界集只遇有限个整数，得到局部有限性。仍应去掉非 final 的奇实余根墙。7.2 在每一面上以一致规范选非退化型，给出整个面内 Langlands 商的签名恒定，含处处落在可约墙上的面；单靠穿越单个临界点的惯性局部公式不能推出后者。紧有理多面域的有界性取自 7.2(4)，不能从局部有限直接推出紧性。
 \end{proofnote}
 
 \begin{theorem}[扩张群参数与限制]\label{AT-extended}
@@ -159,13 +375,15 @@ AdC 9.5 将单边空间识别为相容对 $(\xi,B')$ 的同时共轭类。固定
 \evidence{source}
 \audit{这里扩张引入 Cartan 对合；普通中心覆盖不满足同一规格。}
 \end{theorem}
-
 \begin{proofnote}{AT-extended}{complete}
 \uses{AT-hermitian}
 按 ALTV 12.6 的指标二 Clifford 分类，考察扩张商的生成元 $t$ 作用于原群不可约类的轨道。在稳定情形，取实现共轭的交织同构 $T$。$T^2$ 与所需的 $t^2$ 作用只差 Schur 标量，重标定使群乘法成立。平方根的两种选择互差商群的符号字符；任一与原群交换的同构是标量，故两延拓不同构。若轨道有两个元素，诱导后限制到原群为两个不同简单模的直和；任何扩张群子模限制后必须由其中若干项组成，而 $t$ 互换两项，故诱导不可约。由 Frobenius 互反及 12.6 的穷尽性，这给出全部情形；再由 13.15 的扩张 Langlands 分类将它们写回参数。
 \end{proofnote}
 
-\section{滤过与递推}\label{sec:AT-jantzen}
+\section{Jantzen filtrations and recursive computation}\label{sec:AT-jantzen}
+
+The index-two extension records the outer Cartan involution. To work on an additional finite central cover one must reconstruct the orbit parameters, twisted traces and their signs.
+
 \begin{definition}[穿过可约点的滤过]\label{AT-jantzen}
 \uses{AT-standard,L-intertwine}
 固定 $\Lambda$ 及族的同一紧图像，正规化交织算子给随实参数解析的型。点 $t_0$ 处第 $j$ 层由所有可延拓的向量芽构成，它们与所有测试向量配对至少消失 $j$ 阶；首非零阶给商层的非退化型。
@@ -181,7 +399,6 @@ AdC 9.5 将单边空间识别为相容对 $(\xi,B')$ 的同时共轭类。固定
 \evidence{source}
 \audit{在 $k[t]_{(u)}$ 上先整体移去分母，再作 Smith 标准形。对角初等因子的指数分别给层次；移回极点时允许负指数。}
 \end{theorem}
-
 \begin{proofnote}{AT-elementaryDivisors}{complete}
 \uses{AT-jantzen}
 取离散赋值环 $R=k[t]_{(u)}$。乘 $u^b$ 清除 $L$ 的极点。由 Smith 标准形，在源、靶的 $R$ 基 $e_i,f_i$ 中原矩阵满足 $Le_i=u^{a_i}f_i$，其中 $a_i$ 允许为负。若 $a_i<r$，要使像落入 $u^r F_R$，第 $i$ 个系数必被 $u^{r-a_i}$ 整除，所以其初值为零。反之由 $a_i\ge r$ 的基向量张成的任意初值可取常系数提升。因此 $E^r$ 由这些 $\bar e_i$ 张成，$\mathrm{gr}^r E$ 的基恰对应 $a_i=r$。在靶端对 $L^{-1}$ 同算，得到 $\mathrm{gr}^{-r}F$ 的基为同一组指标的 $\bar f_i$。归一化像 $u^{-r}Le(u)$ 的初值若含 $a_i<r$ 的项，该项在靶端下一层中消失，$a_i>r$ 的项初值为零。故剩下的映射只依赖商类，逐基向量互换。取行列式，两个正则换基的行列式均为单位，留下 $\sum_i a_i=\sum_r r\dim\mathrm{gr}^rE$。这一有限维论证在每个紧型上通用。
@@ -194,7 +411,6 @@ AdC 9.5 将单边空间识别为相容对 $(\xi,B')$ 的同时共轭类。固定
 \evidence{source}
 \audit{每种简单组成因子选一个出现的紧型，它们的等型空间之和有限维且检出每个非零子模；故局部的初等因子界给全模统一界。}
 \end{theorem}
-
 \begin{proofnote}{AT-filtrationBound}{complete}
 \uses{AT-elementaryDivisors,AT-standard}
 取标准模的有限组成列，对每一不可约组成因子选取一个出现的紧型；记这些紧型的集合为 $D$。任何非零子模都含一个简单子模，后者属于这张组成列；故每个非零子模都含 $D$ 中的某型。对每个 $\tau\in D$，容许性给出有限维重数空间，上一条给交织算子的所有初等因子之有限最大阶。取 $R$ 严格大于这些最大阶，$I^R$ 就没有 $D$ 中任何型，故必为零。对每个紧型作残余同构，再对紧有限直和取和，得各层同构；映射的群代数相容性由原交织恒等式取首项得到。对零层，正规化使 $L(1)$ 有定义，$\ker L(1)=I^1$。按 ALTV 14.2 的正规化，$L(1)$ 的像就是简单 Langlands 商。若起始交织选自不变型，滤过配对取首非零系数得到不变型；逐型的残余同构表明其根空间在商层为零。此处唯一商的识别沿用 14.2，不靠维数算式推出。
@@ -207,7 +423,6 @@ AdC 9.5 将单边空间识别为相容对 $(\xi,B')$ 的同时共轭类。固定
 \evidence{source}
 \audit{实根的整性和奇偶条件、复根的整性和不等式限定候选点；在紧参数区间只需处理有限点。越墙符号来自首项 $(t-1)^r$。}
 \end{theorem}
-
 \begin{proofnote}{AT-crossSignature}{complete}
 \uses{AT-filtrationBound,AT-elementaryDivisors}
 固定紧型，在其有限维重数空间写出正规化的 Hermitian 矩阵芽 $H(u)$，$u=t-1$。取各矩阵元的最小阶数 $r$，除以 $u^r$ 后的常数矩阵为非零 Hermitian 矩阵，由极化恒等式可选常向量使其自配对非零。换基使该向量为首项，则其自配对为 $u^r a(u)$，$a(0)$ 是非零实数。它整除该行的所有矩阵元，故作正则的合同消元可将该向量与余下空间正交分开。按维数归纳，得到对角项 $u^{r_i}a_i(u)$，$a_i(0)\ne0$。在极点情形先同乘足够大的偶次幂再移回阶数。$r_i=r$ 的项恰给第 $r$ 层；残余型符号为 $a_i(0)$ 的符号。$u>0$ 一侧该符号保持，$u<0$ 一侧只在 $r_i$ 奇时交换正负。求和即两侧惯性公式。ALTV 6.6 限定相邻候选点的无壁区间，14.2 的型在其上非退化；逐紧型的特征值连续且不经零，故结论由小邻域延至整个无壁分支。
@@ -220,41 +435,55 @@ AdC 9.5 将单边空间识别为相容对 $(\xi,B')$ 的同时共轭类。固定
 \evidence{source}
 \audit{奇异参数从正则平移，先判定被杀的简单类。}
 \end{theorem}
-
 \begin{proofnote}{AT-translation}{complete}
 \uses{V-translate,AT-extended}
 取已给扩张群作用的有限维表示 $F$，对扩张模 $V$ 在 $F\otimes V$ 上施对角作用。其广义中心特征直和分解在 $t$ 的作用下按对合置换；目标特征固定时，投影到该分量与 $t$ 交换，因此分量本身有扩张作用。遗忘 $t$ 后的向量、投影和 Lie 代数作用完全相同，故得到普通平移。若把 $V$ 改为其符号扭转，则张量时 $t$ 改变一次符号，投影不改这个符号。这样解释了 ALTV 17.2 所需的相容性，也说明为何不能丢弃延拓标签。
 \end{proofnote}
 
-\begin{theorem}[正则块的两种多项式]\label{AT-klRegular}
-\uses{AT-filtrationBound,V-ic}
-在 ALTV 的正则无穷小特征块，记 $I(\Gamma)$ 为标准类。以上同调定义的特征标多项式 $P_{\Gamma,\Psi}$ 与几何 KLV 的 $P$ 相等。Jantzen 重数多项式 $Q_{\Xi,\Gamma}$ 由逆矩阵带长度符号的正规化给出。于是
+\begin{theorem}[Character and Jantzen polynomials at regular character]\label{AT-klRegular}
+\uses{AT-filtrationBound,V-ic,AT-jantzen}
+Fix a regular infinitesimal character and an ordinary finite block in the linear setting of ALTV. Write $I_\Gamma=I_{\rm quo}(\Gamma)$ with simple quotient $J_\Gamma$ and take its decreasing Jantzen filtration starting at $r=0$. With $L$ the length of ALTV and $P$ the character polynomial defined by nilradical cohomology in 18.9, put
 \[
- [J(\Psi)]=\sum_\Gamma(-1)^{\ell(\Psi)-\ell(\Gamma)}P_{\Gamma,\Psi}(1)[I(\Gamma)],\qquad
- [I(\Gamma)]=\sum_\Xi Q_{\Xi,\Gamma}(1)[J(\Xi)] .
+ A_{\Gamma\Psi}=(-1)^{L(\Psi)-L(\Gamma)}P_{\Gamma\Psi},\qquad
+ Q_{\Xi\Gamma}(u)=\sum_{r\geq 0}
+ [\operatorname{gr}^r I_\Gamma:J_\Xi] u^{(L(\Gamma)-L(\Xi)-r)/2}.
 \]
-若 $J(\Xi)$ 出现在 $I(\Gamma)$ 的第 $r$ 层，则 $\Xi\leq\Gamma$ 且 $r\equiv\ell(\Gamma)-\ell(\Xi)\pmod 2$；对 $\Xi<\Gamma$ 有 $2\deg Q_{\Xi,\Gamma}\leq\ell(\Gamma)-\ell(\Xi)-1$。
+Then $AQ=QA=1$. A nonzero term requires $\Xi\leq\Gamma$, $r\equiv L(\Gamma)-L(\Xi)\pmod 2$ and a nonnegative exponent. For $\Xi<\Gamma$, $2\deg Q_{\Xi\Gamma}\leq L(\Gamma)-L(\Xi)-1$. Thus $A(1)$ expresses simples in standards and $Q(1)$ expresses standards in simples.
 \record{AT-klRegular}{ALTV 1212.2192v5, Defs. 18.8--9, Thms. 18.10--11}{atlas.ordinaryGradedMultiplicity}
 \evidence{source}
-\audit{行标是展开的目标，列标是被展开的类。Bruhat 三角支撑与长度界为有限消元提供顺序；分次重数解释另依赖几何定理。}
+\audit{The signed inverse is in the input-column convention. Equality of the classes of two standard realizations gives no equality of their filtrations. Twisted traces require a separate theorem.}
 \end{theorem}
-
 \begin{proofnote}{AT-klRegular}{reference}
-\uses{V-ic,AT-jantzen}
-ALTV 18.10--11 先把上同调多项式与几何 IC 限制比较；这是从表示进入多项式算法的深层输入。正则块的长度与 Bruhat 次序给单位三角矩阵，记录表示的标准展开时须在第 $(\Gamma,\Psi)$ 项乘长度差符号。取 $q=1$ 后得到第一个变基。反向坐标必须与该矩阵相乘为单位矩阵；单位三角性使逐行递推的逆唯一。它与 Jantzen 次数的比较以及只在规定长度奇偶发生的结论均用 18.11，不能由整数矩阵在一点的逆推出整条分次多项式。
+ALTV 18.10 identifies the cohomology polynomial with the character polynomial in the Kazhdan--Lusztig calculation. The signs appear when the cohomology is read as an Euler characteristic. The Beilinson--Bernstein comparison used in 18.11 identifies the inverse coefficients with the graded Jantzen multiplicities and gives their support, parity and degree bound. The parity makes all exponents integral. On setting $u=1$, additivity along the finite filtration gives the composition column. This last argument alone would lose the distribution among the layers.
 \end{proofnote}
 
-\begin{theorem}[奇异点的重数子矩阵]\label{AT-klSingular}
+\begin{theorem}[Simultaneous restriction to surviving rows and columns]\label{AT-klSingular}
 \uses{AT-klRegular,AT-translation}
-令 $\lambda_0$ 可奇异，按 ALTV (16.8) 选择可积平移权 $\phi$ 使 $\lambda_1=\lambda_0+\phi$ 正则，记 $t$ 为 16.9 的参数嵌入。对奇异块的两个参数，有 $Q_{\Xi_0,\Gamma_0}=Q_{t\Xi_0,t\Gamma_0}$。保留的两个正则指标，其 $\tau$ 不变量均避开在 $\lambda_0$ 上奇异的指定简单整根。
+Let $\lambda_0$ be possibly singular and choose an integrable translation weight $\phi$ as in ALTV (16.8) with $\lambda_1=\lambda_0+\phi$ regular. For the injection $t$ of Corollary 16.9 both labels must survive translation back. In particular their $\tau$-invariants avoid the specified simple integral roots singular at $\lambda_0$. For the corresponding singular parameters
+\[
+ Q^0_{\Xi\Gamma}(u)=Q^1_{t\Xi,t\Gamma}(u).
+\]
 \record{AT-klSingular}{ALTV 1212.2192v5, Cor. 16.9 and Cor. 18.12}{atlas.singularMultiplicityRestriction}
 \evidence{source}
-\audit{须同时筛选行与列。用平移函子及对简单模的消灭判据识别这两个指标；换权格时须重新证明 $\phi$ 可积分。}
+\audit{Check integrability for the actual group lattice. Restriction of $Q$ says nothing by itself about restriction of its inverse.}
 \end{theorem}
-
 \begin{proofnote}{AT-klSingular}{reference}
-\uses{AT-translation,AT-klRegular}
-先选满足 ALTV 16.8 格条件的有限维权，把特征移到同面邻接的正则情形。在正则块作标准基和简单基的变换，再精确平移回奇异点。16.9 说明被杀简单对象由相应 $\tau$ 不变量检出，保留者恰对应奇异块的简单对象；平移标准对象也有相同的参数筛选。18.12 将这一过程提升到所用多项式。因此在正则表中既须删去消失的简单行，又须选择能下降的标准列。非可积位移下没有该有限维张量输入，不能进行这样的删行删列。
+Use the parameter embedding and the simple annihilation test of ALTV 16.9. The comparison of Jantzen multiplicities in Corollary 18.12 applies to these lifted labels and gives the equality degree by degree. Exact translation and deletion of zero factors suffice only after specializing at one.
+\end{proofnote}
+
+\begin{proposition}[Recovering a Jantzen column from a dual IC row]\label{AT-dualStalk}
+\uses{B-mixedInverse,B-regularTranslation,AT-klRegular,AT-klSingular}
+Let a finite closed ordinary regular family have an identification of the ABV labels with the ALTV labels preserving both axes, the grading variable and the signed character polynomial matrix $A$. Write $G=P_g$ in \ref{B-mixedInverse}. Then
+\[
+ Q_{\Xi\Gamma}(u)=G_{\Gamma\Xi}(u).
+\]
+With compatible survivor injections the singular coefficient is $G^1_{t\Gamma,t\Xi}(u)$. For a subset $S$ of the regular labels and complement $T$, the product $A_{SS}Q_{SS}$ equals $1$ precisely when $A_{ST}Q_{TS}=0$.
+\record{AT-dualStalk}{Derived from ABV 16.24 and ALTV 18.10--12}{comparison.dualStalkTranspose}
+\evidence{conditional}
+\audit{The comparison requires an identified graded character matrix. Equivalence of infinitesimal characters, equality at one, or a bijection of unenhanced orbits is insufficient. Verify the dual standard, Cartan character shift, integral length and coefficient for each realization.}
+\end{proposition}
+\begin{proofnote}{AT-dualStalk}{complete}
+Transposing $A^{\mathsf T}G=1$ gives $G^{\mathsf T}A=1$. Thus $G^{\mathsf T}=G^{\mathsf T}(AQ)=(G^{\mathsf T}A)Q=Q$ by \ref{AT-klRegular}. Read the indicated entries for the injection of \ref{AT-klSingular}. For the last assertion compute the $SS$ block of $AQ$ by splitting the contracted index into $S$ and $T$ and cancel $A_{SS}Q_{SS}$ in the additive group. No triangularity assumption is needed for this test.
 \end{proofnote}
 
 \begin{theorem}[扭曲系数的界与奇偶]\label{AT-involutionTrace}
@@ -264,7 +493,6 @@ ALTV 18.10--11 先把上同调多项式与几何 IC 限制比较；这是从表�
 \evidence{derived}
 \audit{在重数空间将对合对角化，$\pm1$ 两侧维数为 $(p_j\pm d_j)/2$。迹的几何识别须用等变层；改变单边延拓会翻转迹。19.4 的陈述针对特征标多项式。}
 \end{theorem}
-
 \begin{proofnote}{AT-involutionTrace}{reference}
 \uses{AT-extended,AT-klRegular}
 选定一对 type one 参数的延拓。按 ALTV 19.4 所引用的等变交上同调描述，$q^j$ 的普通系数是第 $j$ 个有限维重数空间的维数，扭曲系数是所选对合在该空间的迹。几何模型与扭曲多项式的识别在此引用该定理。给定此输入，在特征零上对合可对角化；若两特征空间维数为 $n_+,n_-$，则 $p_j=n_++n_-$，$d_j=n_+-n_-$。立得两整数同奇偶及绝对值界。只改一个延拓的符号会交换 $n_+$ 与 $n_-$，故界保持而迹变号。独立求迹是关键：仅有维数不足以判定两个空间各有多大。
@@ -277,23 +505,24 @@ ALTV 18.10--11 先把上同调多项式与几何 IC 限制比较；这是从表�
 \evidence{source}
 \audit{不同延拓改变迹符号；扭曲矩阵须有独立初值与递推。}
 \end{theorem}
-
 \begin{proofnote}{AT-twisted}{complete}
 \uses{AT-involutionTrace,AT-klSingular}
 固定稳定参数、其延拓及某一分次，重数空间带一个平方为一的线性算子 $T$。在特征零域中，$(1+T)/2$ 与 $(1-T)/2$ 是互补幂等元。其秩之和为普通重数，秩之差为拓展端的迹，故两个延拓的重数分别为普通重数加、减迹后除以二。迹改变符号时两者互换。将这个计算应用到由 AT-involutionTrace 的几何比较确定的每个次数，再合并同种参数，即得稳定部分；对奇异参数仍需先行平移筛选。这个还原没有给出迹的初始值，计算迹须输入独立的扭曲递推。
 \end{proofnote}
 
-\begin{theorem}[签名重数公式]\label{AT-signed}
-\uses{AT-twisted,AT-jantzen}
-对 ALTV 20.6 的实无穷小特征参数，$c$ 型签名多项式由普通重数多项式作 $q\mapsto\zeta q$ 并乘取决于两参数 orientation number 差一半的 $\zeta$ 次幂得到。
-\record{AT-signed}{ALTV section 20, Thm. 20.6}{atlas.signed}
+\begin{theorem}[The ordinary signature polynomial with compact normalization]\label{AT-signed}
+\uses{AT-klRegular,AT-klSingular,AT-jantzen,AT-signature}
+For real infinitesimal character in ALTV 20.6 use the positive-on-lowest-types compact forms and the ring $\mathbb Z[\zeta]/(\zeta^2-1)$. For two parameters in the same ordinary block the orientation numbers $o$ have the same parity and
+\[
+ Q^c_{\Xi\Gamma}(u,\zeta)=\zeta^{(o(\Xi)-o(\Gamma))/2} Q_{\Xi\Gamma}(\zeta u).
+\]
+This records the two signs on multiplicity spaces of the Jantzen layers.
+\record{AT-signed}{ALTV 1212.2192v5, Thm. 20.6, p. 136}{atlas.signed}
 \evidence{source}
-\audit{以 $\ell_o$ 记取向数，同一块内其奇偶相同，精确式为 $Q^c_{\Xi,\Gamma}(q)=\zeta^{(\ell_o(\Xi)-\ell_o(\Gamma))/2}Q_{\Xi,\Gamma}(\zeta q)$。整体符号用最低紧型固定。}
+\audit{At $\zeta=1$ one recovers multiplicity. At $\zeta=-1$ one reads the difference of the signs. The passage from a compact form to the invariant Hermitian form requires the Cartan operator.}
 \end{theorem}
-
 \begin{proofnote}{AT-signed}{reference}
-\uses{AT-twisted,AT-jantzen}
-ALTV 定理 20.6 对每一对参数比较规范 Jantzen 型的正负重数和普通分次重数。固定离散参数、扩张和一套定向数后，在第 $j$ 次以 $\zeta^j$ 记录交替符号，再乘与 $j$ 无关的两参数定向数差造成的整体校准。对普通多项式逐单项实施此运算，正是代入 $\zeta q$ 并乘陈述中的因子。确定校准指数是该定理的实质，单凭越墙奇层换号无法求出。对于 DV-M 适用的 relevant 参数，还可独立地经 HD-multiplicity 的纯性与最低层正号推得这个校准；此处的 ALTV 路线不以前一结论为假设。
+Apply ALTV Theorem 20.6 with their normalization of orientation numbers and of the quotient standard form. Comparing coefficients gives the sign exponent $k+(o(\Xi)-o(\Gamma))/2$ on the coefficient of $u^k$. The common parity makes this an integer. Reversing the orientation difference gives the same element since $\zeta^{-1}=\zeta$. A Hodge derivation is developed separately in the next chapter.
 \end{proofnote}
 
 \begin{theorem}[归约到零连续参数]\label{AT-deform}
@@ -303,7 +532,6 @@ ALTV 定理 20.6 对每一对参数比较规范 Jantzen 型的正负重数和普
 \evidence{source}
 \audit{固定 $K$ 谱的表示等式与逐紧型可计算性分别核验；处理端点与多墙交点。}
 \end{theorem}
-
 \begin{proofnote}{AT-deform}{reference}
 \uses{AT-crossSignature,AT-signed}
 使用 ALTV 21.5 的变形恒等式作为输入；它包办每个临界点的奇层签名修正及其 Bruhat 指标限制。对实参数路径 $t\nu$，从 $t=1$ 到 $0$ 只有有限个可约候选点。依次使用该恒等式得到 (21.6)：留下一项同离散参数的零连续参数标准模，每个其余签名项的参数 $\Phi$ 都属于某个候选点的有限块。若 $\nu\ne0$，这些点的无穷小特征平方范数至多等于初始总界 $M$；由 21.5(5) 的严格 Bruhat 条件有 $\|d\Lambda(\Phi)\|^2>\|d\Lambda\|^2$。这两个不等式方向不同，单靠总界不会给出归纳。
@@ -317,7 +545,6 @@ ALTV 定理 20.6 对每一对参数比较规范 Jantzen 型的正负重数和普
 \evidence{source}
 \audit{先将非 final 的零连续参数项按最低紧型展开。共同的 $a$ 只允许一次整体换号，不能逐参数选择。此处 $b$ 是中心标量的平方根，$\zeta$ 则是签名环生成元。}
 \end{theorem}
-
 \begin{proofnote}{AT-finiteUnitaryTest}{complete}
 \uses{AT-deform,AT-extended,AT-hermitian}
 在扩张群上，以 ALTV 21.3 的变基公式将简单模的规范 $c$ 型写为零连续参数标准项的有限组合，对非 final 项按最低扩张紧型拆成 final 项。以 $b^2=\eta$ 为一次选定的平方根，在一个变量上施 $b^{-1}x$ 即由 $c$ 型取得实际不变型（ALTV 12.9）。在 final 项的唯一最低扩张紧型上 $b^{-1}x$ 取值 $(-1)^{e(\Lambda')}$，故以该型校准的展开在换型后将系数乘 $\zeta^{e(\Lambda')}$；零参数不可约缓增项采用其正定型。这一步使用 21.4(1)--(4) 的换型识别。将系数写为 $a_{\Lambda'}+\zeta d_{\Lambda'}$。正负指标因而分别是这些正定项的紧型特征标按 $a_{\Lambda'}$、$d_{\Lambda'}$ 的组合。零参数 final 项的紧型特征标线性无关，可依最低扩张紧型及长度分离（21.2 的零参数基）。所有紧型的负指标为零恰在所有 $d_{\Lambda'}=0$ 时，正指标同理。输入不可约，满足其中之一即能以总体符号取得正定型；反向由正定或负定即得。代回 $\zeta^{e(\Lambda')}B_{\Lambda',\Psi}$ 就是陈述的条件。此证明检验一次有限展开，免去寻找覆盖全部紧型的数值截断。
@@ -330,7 +557,6 @@ ALTV 定理 20.6 对每一对参数比较规范 Jantzen 型的正负重数和普
 \evidence{source}
 \audit{参数以原文的非零偶整数为可约候选点。此条只检验球主系列的一条实射线；不以紧型截断或数值计算外推其他参数。}
 \end{theorem}
-
 \begin{proofnote}{AT-complexRankOne}{complete}
 \uses{AT-finiteUnitaryTest,AT-crossSignature}
 用 ALTV (22.5a--b) 已算出的秩一签名系数，分别在开区间和端点作共同纯性测试。对 $0<t<2$，(22.5a) 中校正和为空，且 $t=0$ 是正定缓增项。在 $t=2$，由 (22.5b) 的 $p=1$，求和仍空，末项系数 $-\zeta^{2}=-1$；所有系数仍是整数，因此商可酉化。对 $2p<t<2p+2$ 且 $p\ge1$，与第一非零修正参数对应的系数含 $(1-\zeta)\zeta$，不是单一整数或整数乘 $\zeta$。在 $t=2p$ 且 $p\ge2$，同一修正保留在 $j=1$ 的项中，与端点的 $j=p$ 项的键不同，不能消掉。因此这些区间和端点都失败。已知的秩一显式系数使这一证法免于重建任意群的签名递推。
@@ -343,7 +569,6 @@ ALTV 定理 20.6 对每一对参数比较规范 Jantzen 型的正负重数和普
 \evidence{conditional}
 \audit{条件命题。已读该版本的脚本末端，它在 Hermitian 判定后对 KTypePol 的整个系数列表作共同纯性测试。余下接口是 Hermitian 参数识别、键与基的双射、等秩或扭曲变形、从紧型到实型的符号及相同键的系数相加；该检查没有验证这些输入。}
 \end{theorem}
-
 \begin{proofnote}{AT-commonPurity}{complete}
 \uses{AT-finiteUnitaryTest}
 在整数群上 $W$ 以 $1,\zeta$ 为基，每个合并系数有唯一坐标 $(a_i,d_i)$。若所有 $d_i=0$，所有系数均落在 $\mathbb Z$，用全局符号指数 $0$；若所有 $a_i=0$，它们均落在 $\mathbb Z\zeta$，用指数 $1$。反之，数学判据中存在的同一个指数只能取这两个值之一，相应地消去全体系数的同一坐标。在陈述的键及系数一致假设下，程序与数学测试枚举同一有限集，所以真假相同。两键取 $1,\zeta$ 时对应整数对为 $(1,0),(0,1)$，逐键均有一个零，而两个全称量词都不成立。这直接定位了程序测试的逻辑层级；与算子或 Hodge 层的比较须在系数生成步骤承担。
@@ -422,7 +647,6 @@ $(1+\zeta)\zeta=1+\zeta$，$(1-\zeta)\zeta=-(1-\zeta)$。故乘这两个因子�
 \evidence{derived}
 \audit{这里逐项识别程序的算术候选壁，假定中间整数可表示。将候选列表解释成给定群及参数的实际表示论壁，仍须可约性定理及局部变形公式。同一缩放因子可由多根给出，局部块仍需同时处理这些根。}
 \end{proposition}
-
 \begin{proofnote}{AT-rayFractions}{complete}
 解释器将参数交给根数据例程，按返回次序构造有理数列。实根循环的 \texttt{colevel} 是 $\langle\rho,\alpha^\vee\rangle$，正实根半和与实余根配对为整数。复根循环分别使用 $u-v$ 与 $u+v$ 的绝对值，前者给 $M$，后者除以 $d$ 给严格下界。两张表按奇偶分开，均以 $M$ 为键。对固定 $(M,b)$，放宽下界只会扩大候选集合，所以同键的并等于保留最小下界。程序先插入实根零下界，再以更小的复根下界更新该键。偶数表从 $L+2$ 开始。奇数表的正下界为奇数，亦从 $L+2$ 开始；若下界是来自实根的零，则从一开始。每次加二，直到 $dk>M$，恰遍历所述整数。有理数的有序集合消去跨根、跨键的重复分数。例如单个分裂实简单根满足 $\langle\gamma,\alpha^\vee\rangle=5$ 时，$\langle\ell,\alpha^\vee\rangle$ 偶给 $1/5,3/5,1$，奇给 $2/5,4/5$。它们是相对于原参数的缩放因子，壁处连续坐标为这些分数的五倍。
 \end{proofnote}
@@ -438,7 +662,6 @@ $(1+\zeta)\zeta=1+\zeta$，$(1-\zeta)\zeta=-(1-\zeta)$。故乘这两个因子�
 \evidence{derived}
 \audit{整数运算限于实现可表示的范围。这里比较一次实际调用的输出与递归数据。跨不同缓存键或不同代表复用同一数学变形公式仍需 alcove 比较。$F(1)$ 是忘却正负的紧型数据；仅用这一半无法判酉。}
 \end{proposition}
-
 \begin{proofnote}{AT-deformSpecialisations}{complete}
 普通分支逐项把零缩放后 final 化的整数系数加入 $B$；扭曲分支以扩张参数对紧群的限制初始化。两分支随后都只作有限和。实际的 \texttt{Split\_integer} 将 $a+b\zeta$ 存为 $(a+b,a-b)$，加法与乘法均逐坐标进行。在普通调用，累加项乘 $c_i(1-\zeta)$。扭曲调用的两个翻转位相同时乘同一系数，不同时乘其负。因此每项在 $+1$ 的坐标为零，在 $-1$ 的坐标为 $2(-1)^{e_i}c_i$ 倍的子项。按紧型键合并是有限次加法，故两个坐标都保留此恒等式。以扩张参数调用解释器时，外层还可能为一个 final 项整体乘 $\zeta$，这保留该项的第一坐标而反转第二坐标，见 \texttt{atlas-types.w} 第 8229--8250 行。这一步与表项内部更新发生在不同层。
 \end{proofnote}
@@ -450,7 +673,6 @@ $(1+\zeta)\zeta=1+\zeta$，$(1-\zeta)\zeta=-(1-\zeta)$。故乘这两个因子�
 \evidence{derived}
 \audit{这是固定源码版本的纸面执行。多项式重载、单参数重载、解释器入口用了三种不同的调用约定；该反例只否定第一种重载的线性。}
 \end{example}
-
 \begin{proofnote}{AT-zeroOverload}{complete}
 环面的半单秩为零，正根集为空，参数与紧型的两个 final 化循环均无根可处理，只将原键及系数一输出。可约点扫描也没有可添加的分数。多项式类型为以参数为键、以签名环为系数的自由模；$2[z]$ 存成一个键及系数二。\texttt{repr.cpp} 第 1174--1185 行的外层循环只取键，内层用同名迭代器遍历该键的紧型项，累加的系数是内层项的整数一，外层的二没有进入乘法。对 $[z]$ 路径相同，得所述非线性。反观普通变形的解释器入口，它先对单一参数 final 化，再调用变形并乘回该次 final 化系数；实际变形基步调单参数重载，直接取 $t$。在此空根例中壁循环也为空，所以真实入口给平凡紧表示的正型。
 \end{proofnote}
@@ -462,7 +684,6 @@ $(1+\zeta)\zeta=1+\zeta$，$(1-\zeta)\zeta=-(1-\zeta)$。故乘这两个因子�
 \evidence{derived}
 \audit{缺失上邻在局部表中按零处理。要把这种零解释为完整块中的零，须另给该区间已完整的证明。此处采用代码实际选择的首个生成元。}
 \end{lemma}
-
 \begin{proofnote}{AT-twistedPrimitive}{complete}
 对 $D$ 固定一行，索引表按键的降序填入。一次有像上升给更大的序号，其表项已经存在；程序复制它的原始索引，并将翻转位与边号是否为负作异或。程序先用上述五种无邻类型的掩码判死端，直接写入哨兵索引。其余选中的单值上升若在局部块查不到上邻，也写入同一哨兵。若一开始没有任何可选上升，则给原始键独立编号。归纳得到目标及符号积，严格上升和有限性给终止。最后的重排只反转活索引的相对次序。读取列时，原始对角索引译为常数一，其余可取索引直接读多项式池，越界译为零。应用翻转位正好乘上累积边号。
 \end{proofnote}
@@ -474,7 +695,6 @@ $(1+\zeta)\zeta=1+\zeta$，$(1-\zeta)\zeta=-(1-\zeta)$。故乘这两个因子�
 \evidence{derived}
 \audit{须比较同一块及相同的延拓方向；同一形式行编号不足以对齐由两套 block modifier 表示的参数。代码的长度是底块真长度，不能换成折叠生成元的步数。}
 \end{proposition}
-
 \begin{proofnote}{AT-twistedCondense}{complete}
 在第一个奇异下降处连边到每个下降子键。若选中上述五种无邻下降之一，矩阵端跳过该行且不列为幸存行，列端将该行的贡献列表保留为空。因此虚紧型与两种像被交换的实下降均贡献零。若无奇异下降则到达幸存行。矩阵端的倒序行操作对每条边使用 $-\epsilon$，故一项对终点 $v$ 的贡献是其初始行多项式乘所有路径权的和。各子键均在母键之前，处理完母键后不再需要原行。列端正序构造 $z$ 到各幸存行的贡献，每条边用 $\epsilon(-1)^{[h=2]}$。对 $h=1,2,3$ 都有 $(-1)^h(-1)^{[h=2]}=-1$。沿 $z$ 至 $v$ 的路径相乘即把矩阵端的边号积变为列端边号积乘 $(-1)^{\ell(z)-\ell(v)}$。于是矩阵端最后乘 $(-1)^{\ell(y)-\ell(v)}$，等于列端起初乘 $(-1)^{\ell(y)-\ell(z)}$ 的效果。该恒等式逐路径成立，双像的两支相加亦成立。矩阵只留下幸存行列，且其对角由单位矩阵初始化。取 $q=\zeta$ 与上述有限线性组合交换，证明完成。
 \end{proofnote}
@@ -490,7 +710,6 @@ $(1+\zeta)\zeta=1+\zeta$，$(1-\zeta)\zeta=-(1-\zeta)$。故乘这两个因子�
 \evidence{derived}
 \audit{这是外部交换对合的入口。换基公式允许反转指定延拓的符号；默认基的数值可由构造边号的整数运算独立检验。}
 \end{example}
-
 \begin{proofnote}{AT-swappedRankOne}{complete}
 单因子的复旗簇是 $\mathbb P^1\times\mathbb P^1$，复化紧群 $SL_2$ 对角作用，两点相等与相异恰为两个轨道；稳定子分别为 Borel 与对角环面，均连通，未扭曲系数只有平凡系统。从闭轨道改变一面旗得单个复上升。双因子乘积中有四个键，交换对合只固定闭闭与开开。成对的两个复上升先到不同中间键且相互可交换，同作两步即由 $x$ 到 $y$。这给扩张块的双复上升，其反向是 $y$ 的下降；任一这样的首选折叠生成元将 $x$ 原始化到 $y$，故上三角系数为该边号。正则性使两行均幸存。两个轨道在单因子维数相差一，乘积相差二，长度差符号为正。翻转一个端点的延拓改变该非对角系数的符号，对角系数仍是常数一。
 \end{proofnote}
@@ -502,7 +721,6 @@ $(1+\zeta)\zeta=1+\zeta$，$(1-\zeta)\zeta=-(1-\zeta)$。故乘这两个因子�
 \evidence{derived}
 \audit{使用两个同构复群的直积和纯交换对合。其他内扭曲、中心商、非默认延拓或一般 block modifier 仍需重算边号。此值来自源码纸面执行。}
 \end{proposition}
-
 \begin{proofnote}{AT-defaultSwapEdge}{complete}
 在一个复因子上，绝对根系是 $A_1\times A_1$，以两基本权作格基。闭轨道和开轨道处的 $\theta$ 都交换两个绝对根系，至多同乘负号，因为其平方是恒等。若 $\theta(u,v)=(v,u)$，反不变整向量为 $(a,-a)=(1-\theta)(a,0)$；若 $\theta(u,v)=(-v,-u)$，则为 $(a,a)=(1-\theta)(a,0)$。此结论对直积仍成立。$a=\gamma-\lambda$ 在 $\gamma=\rho$ 时为整权，由参数相容式 $(1+\theta)a=0$ 得 $a\in(1-\theta)X^*$。构造模参数的 \texttt{real\_unique} 将 $(1-\theta)a=2a$ 在像格的基上模二约化，各坐标均为偶数，故代表 $g=0$。在构造块的复根 cross 中没有实根半和修正，反射仍将零送到零，因此闭、开两端送入默认延拓的 $g$ 都是零。默认延拓以 $g-\delta g$ 为右端求 $(1-\theta)\tau=g-\delta g$ 的特解；源码对齐次右端补零并回代，实际选 $\tau=0$，初始翻转位亦为零。
 
@@ -524,17 +742,28 @@ $(1+\zeta)\zeta=1+\zeta$，$(1-\zeta)\zeta=-(1-\zeta)$。故乘这两个因子�
 \evidence{derived}
 \audit{只对普通变形、给定 $x,\ell$ 和正参数比较。此缓存存的是返回的紧型展开；其相等不表示参数等价。扭曲分支另有代表变化时的延拓翻转。}
 \end{example}
-
 \begin{proofnote}{AT-rankOneAlcoveKey}{complete}
 分裂时 $\theta=-1$，故高度由 $(1+\theta)\gamma=0$ 决定，固定的 $x$ 及 $\ell$ 的离散位也不随 $t$ 变。恢复的 $\lambda-\rho$ 来自相同离散位和为零的正投影；其简单余根配对与 $j$ 同奇偶。唯一正根是实根，变形键的实根判据中两倍权为 $2(\lambda-\rho)$，因为没有非实正根。所用除法是向下取整，$2j$ 模四非零时比较 $\lfloor t/2\rfloor$，否则比较 $\lfloor(t+1)/2\rfloor$，其余输入均相同。零点紧型以恢复的同一权和 $x$ 构造，所以 final 化后的列表相同。由 \ref{AT-rayFractions}，各缩放因子为 $k/t$；$j$ 偶时 $k$ 遍历不超过 $t$ 的正奇数，$j$ 奇时遍历不超过 $t$ 的正偶数。两种情况下数目正是 $a_j(t)$，故同一键所遇的正整数序列相同。该处缩放只改 $\gamma$，变成 $k\omega$ 并保留离散位，随后重新调整、查块与求局部修正都收到同一标准参数。因而在相同下游块及递归值下，整个有限和逐项相等。例中的缩放列表分别只有 $2/3$ 或 $1/2$，两者给出同一壁 $k=1$。两起点 $3/2$ 与 $2$ 不在同一 Weyl 轨道，严格参数及标准参数等价比较仍将它们区分。
 \end{proofnote}
 
-\begin{problem}[算法输出的正确性]\label{AT-correct}
-\uses{AT-commonPurity,AT-firstWallReplay,AT-parameterKeys,AT-fixedHalving,AT-imaginaryLevi,AT-hermitianFacets,AT-rayFractions,AT-deformSpecialisations,AT-zeroOverload,AT-twistedCondense,AT-swappedRankOne,AT-defaultSwapEdge,AT-rankOneAlcoveKey}
-将具体 Atlas 实现的输出与上述数学判据逐步比较：参数等价与枚举、延拓标签、普通及扭曲多项式、正规化型与平方根的选取均须相符。给定实无穷小特征参数时，最终有限列表应与 AT-finiteUnitaryTest 的系数和最低扩张紧型奇偶一致。每个访问参数可记录 final 键、AT-deform 的整数高度、所遇壁、每个后继的键及签名环系数，并记录无壁时的零参数展开。若逐键验证壁列表穷尽、每步合并后的系数等于 21.5 的局部公式、后继高度严格下降且终点符合零参数基，则对高度作强归纳，任一缓存或处理顺序都得到同一个数学展开。要把这个条件结论用于现存程序，还须从程序状态提取这些数据并证明键相等恰对应参数等价。球主系列的首个壁及其两侧可由 AT-complexRankOne 检验。
+\begin{theorem}[固定离散参数的酉区域]\label{AT-hermitianFacets}
+\uses{AT-imaginaryLevi,AT-standard}
+固定 ALTV 的离散参数 $\Lambda$ 及其真实 Weyl 稳定子 $W^\Lambda$。从实连续参数空间删去奇实余根给出的禁超平面并模 $W^\Lambda$。Hermitian 参数恰有代表落在某个 $\ker(w+1)$ 中，$w\in W^\Lambda$。把 6.6 的候选可约超平面限制到这些实子空间得到局部有限分层。在每个相对开面上以一致规范选型，Langlands 商的逐紧型签名恒定。对每个 $w$ 有紧有理多面域 $P_w$，是有限多个这样的面的并；可酉化的参数恰为在某个 $P_w$ 中的有效参数。
+\record{AT-hermitianFacets}{ALTV 1212.2192v5, Prop. 6.6 and Cor. 7.2(1)--(4), pp. 35--36}{atlas.unitaryFacets}
+\evidence{source}
+\audit{结论逐个固定 $\Lambda$。面须含低维面，单取开室会漏掉可约端点的商。一般标准族的签名与该点不可约商的签名须分算。}
+\end{theorem}
+\begin{proofnote}{AT-hermitianFacets}{reference}
+\uses{AT-imaginaryLevi,AT-crossSignature}
+实连续参数使 Hermitian 方程简化为 $w\nu=-\nu$。由 6.6 的判别式，对于固定离散参数，可能出现新组成因子的条件来自有限个根方向上的算术整超平面；有界集只遇有限个整数，得到局部有限性。仍应去掉非 final 的奇实余根墙。7.2 在每一面上以一致规范选非退化型，给出整个面内 Langlands 商的签名恒定，含处处落在可约墙上的面；单靠穿越单个临界点的惯性局部公式不能推出后者。紧有理多面域的有界性取自 7.2(4)，不能从局部有限直接推出紧性。
+\end{proofnote}
+
+\begin{problem}[Comparing an Atlas implementation with the mathematical expansion]\label{AT-correct}
+\uses{AT-commonPurity,AT-firstWallReplay,AT-parameterKeys,AT-fixedHalving,AT-imaginaryLevi,AT-hermitianFacets,AT-rayFractions,AT-deformSpecialisations,AT-zeroOverload,AT-twistedCondense,AT-swappedRankOne,AT-defaultSwapEdge,AT-rankOneAlcoveKey,AT-finiteUnitaryTest,AT-deform,AT-complexRankOne}
+For an input with real infinitesimal character, compare the computed list with \ref{AT-finiteUnitaryTest}, including coefficients and the parity of the lowest extended compact types. Recover the equivalence keys, extension labels, ordinary and twisted polynomials, normalizing forms and choices of square roots used by the implementation.
+
+At each visited parameter record its final key, the integer height of \ref{AT-deform}, all walls, successor keys and signature coefficients. Record the zero-parameter expansion at a terminal state. If the walls are exhaustive, merged coefficients agree with ALTV 21.5, every successor has strictly smaller nonnegative height, and the leaves agree with the zero-parameter basis, strong induction on height identifies the expanded sum with the mathematical recursion. Indeed the leaf value is prescribed and the internal sum is determined by the strictly lower values. Reusing a cached value then preserves the sum provided equality of keys represents precisely parameter equivalence.
 \record{AT-correct}{ALTV sections 1,21--22}{atlas.correct}
 \evidence{gap}
-\audit{ALTV 的数学算法有正确性定理；实现的输入、整数运算和去重与该定理的比较仍待完成。一般参数已有 AT-imaginaryLevi 的数学归约；程序须核 Levi 计算和中心酉扭转的选择。}
+\audit{The remaining step is to extract these data from actual program states and justify integer operations, equality of keys and completeness of enumeration. The mathematical algorithm of ALTV and the first spherical wall test of \ref{AT-complexRankOne} are insufficient for that comparison. For a general parameter the implementation must also match the Levi and central unitary twist in \ref{AT-imaginaryLevi}.}
 \end{problem}
-
-ALTV 的指标二扩张是为记录外 Cartan 对合。非连通实点已在其群类内，任意有限中心 Lie 覆盖仍须重建 KGB 参数、twisted 迹与谱的符号。

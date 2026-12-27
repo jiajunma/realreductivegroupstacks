@@ -6,11 +6,12 @@ import hashlib
 from lxml import html
 from preview import source_digest, SRC
 from tex_source import snippets
-from site_ui import LEAN, LEAN_MAP, REPO
+from site_ui import LEAN, LEAN_MAP, REPO, source_url
 
 root = Path(__file__).resolve().parent/'docs'
 manifest = json.loads((root/'tags.json').read_text(encoding='utf8'))
 assert source_digest(SRC) == manifest['tex_sha256']
+assert hashlib.sha256((root/"book.html").read_bytes()).hexdigest() == manifest["reader_sha256"]
 tags = manifest['tags']
 tex = snippets()
 assert tags.keys() == tex.keys()
@@ -27,7 +28,8 @@ for path in sorted(root.rglob('*.html')):
     raw = path.read_text(encoding='utf8')
     doc = html.fromstring(raw)
     assert doc.get('lang') == 'en'
-    assert doc.xpath('//*[@data-set]/@data-set') == ['en','zh']
+    if path.parent.name != 'lean':
+        assert doc.xpath('//*[@data-set]/@data-set') == ['en','zh']
     anchors[path] = set(doc.xpath('//@id'))
     for url in doc.xpath('//@href | //@src'):
         target = urlsplit(url)
@@ -37,13 +39,15 @@ for path in sorted(root.rglob('*.html')):
             raise ValueError(url)
         dest = (path.parent/unquote(target.path)).resolve() if target.path else path
         links.append((path,dest,unquote(target.fragment)))
+    if path.parent.name in ('archive','lean'):
+        continue
     if path.name == 'index.html':
         listed = doc.xpath('//div[@class="row"]/a/@href')
         assert listed == [f'tag/{tag}.html' for tag in tags]
         continue
     if path.name != 'book.html':
         assert doc.xpath('//div[@class="lean"]/a/@href') == [
-            f'{LEAN}{file}#L{line}' for file,line,_ in LEAN_MAP.get(path.stem,[])]
+            url if url.startswith('https:') else '../'+url for file,line,_ in LEAN_MAP.get(path.stem,[]) for url in [source_url(file,line)]]
         assert doc.xpath('string(//details[not(@id)]/pre/code)') == tex[path.stem], path
         name, local = pdf['tags'][path.stem]
         first,last = pdf['chapters'][name]

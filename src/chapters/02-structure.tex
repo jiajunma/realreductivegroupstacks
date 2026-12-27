@@ -1,565 +1,625 @@
-\chapter{从 Cartan 对合到抛物子群}
-先取连通半单、有限中心的 $G$ 陈述整体结构。带裂中心的连通线性约化群可沿中心和半单因子分别处理。非连通定理必须说明额外分支对正室的作用。
-本章 Knapp 的定理号和印刷页码取《Lie Groups Beyond an Introduction》第二版（2002）。
+\chapter{Symmetric spaces, roots and real parabolics}
 
-\section{Cartan 对合与极分解}\label{sec:S-theta}
+The involution identifies the tangent space at the base point of $G/K$. Its maximal abelian subspaces supply the flats, and their restricted roots cut out the chambers. A chamber fixes $N$ and the coordinates $KAN$. Its faces determine the larger parabolics and the split centers that occur in normalized induction. For a reductive group add the Euclidean factor of the split center, which no restricted root detects.
 
-\begin{definition}[对合与正定型]\label{S-theta}
+\section{Cartan involutions and polar coordinates}\label{sec:S-theta}
+
+\begin{definition}[Cartan involutions and the metric form]\label{S-theta}
 \uses{G-class}
-在半单部分要求实 Lie 代数对合 $\theta$ 使 $-B(X,\theta Y)$ 正定，$B$ 是 Killing 型。在约化中心上另选非退化不变型及与紧环面、向量方向相容的符号。群对合 $\Theta$ 须光滑且 $d\Theta=\theta$。记 $K=G^\Theta$，$\mathfrak k_0,\mathfrak p_0$ 为微分的正、负特征空间。
+On the semisimple ideal a Cartan involution is an involutive Lie algebra automorphism $\theta$ such that $B_\theta(X,Y)=-B(X,\theta Y)$ is positive definite for the Killing form $B$. Extend $B$ orthogonally over the center, choosing negative and positive forms on the compact and split directions respectively. Write $\mathfrak k_0,\mathfrak p_0$ for the $+1,-1$ eigenspaces. A group involution $\Theta$ must have differential $\theta$. Put $K=G^\Theta$.
 \record{S-theta}{Knapp, Lie Groups, VI; ABPTV CartanInvolution}{Structure.CartanInvolution}
 \evidence{source}
-\audit{中心上 Killing 型退化；非连通群另核对所选对合是否延拓到各分支。}
+\audit{The Killing form vanishes on the center. On a disconnected group an involution of the Lie algebra need not specify an action on the components.}
 \end{definition}
 
-\begin{theorem}[对合分次]\label{S-split}
+\begin{theorem}[The bracket grading of an involution]\label{S-split}
 \uses{S-theta}
-对任意实 Lie 代数的对合自同构，每个 $X$ 唯一写成 $(X+\theta X)/2+(X-\theta X)/2$。符号为 $i,j$ 的空间的括号落入符号 $ij$ 的空间。此步只用 $2$ 可逆及括号相容。
+For any Lie algebra with involution over a ring in which $2$ is invertible, the algebra is the direct sum of its two eigenspaces. Bracketing elements of signs $i,j\in\{1,-1\}$ gives an element of sign $ij$. In particular
+$[\mathfrak p_0,\mathfrak p_0]\subseteq\mathfrak k_0$.
 \record{S-split}{ABPTV CartanDecomposition; elementary projections}{Structure.CartanGrading}
 \evidence{derived}
-\audit{此投影论证适用于 2 可逆的底环，不需要半单性及群的连通性。}
+\audit{Only the involution and its compatibility with the bracket enter this step.}
 \end{theorem}
-
 \begin{proofnote}{S-split}{complete}
-\uses{S-theta}
-令 $p_\pm=(1\pm\theta)/2$。展开乘法并用 $\theta^2=1$ 得 $p_\pm^2=p_\pm$、$p_+p_-=0$、$p_++p_-=1$。$p_\pm$ 的像正是相应的特征空间；应用两投影于任一分解即给唯一性。若 $\theta X=iX,\theta Y=jY$，其中 $i,j\in\{1,-1\}$，则 $\theta[X,Y]=[\theta X,\theta Y]=ij[X,Y]$。这里无须 Killing 型非退化。
+Set $p_\pm=(1\pm\theta)/2$. The equation $\theta^2=1$ gives $p_\pm^2=p_\pm$, $p_+p_-=0$ and $p_++p_-=1$. The image of each projector is precisely its eigenspace. Applying the projectors to a proposed decomposition proves uniqueness. Finally $\theta[X,Y]=[\theta X,\theta Y]=ij[X,Y]$ for eigenvectors of the stated signs.
 \end{proofnote}
 
-
-\begin{theorem}[整体极分解与极大紧性]\label{S-global}
-\uses{S-split}
-每个连通半单有限中心实群有 Cartan 对合；对每个这样的对合，$(k,X)\mapsto k\exp X$ 是 $K\times\mathfrak p_0\to G$ 的微分同胚，$K$ 紧。每个紧子群共轭到 $K$ 中，所有极大紧子群共轭。极分解对闭、自伴、连通的矩阵群可先用极分解与正定对数；仍须证矩阵因子留在子群中。共轭性可另用 $G/K$ 非正曲率及紧轨道不动点。
-\record{S-global}{Knapp, Lie Groups, VI, global Cartan decomposition}{Structure.GlobalCartan}
+\begin{theorem}[The global polar map]\label{S-polarMap}
+\uses{S-split,G-kv,C-linearProduct}
+For a connected semisimple real group with finite center, a Cartan
+involution exists, integrates to the group, and gives a compact fixed
+group $K$ and a diffeomorphism $K\times\mathfrak p_0\to G$ by
+$(k,X)\mapsto k\exp X$. For the connected linear reductive group
+in \ref{C-linearProduct} the same conclusion holds with the
+Cartan involution chosen on the central factor as in the proof.
+\record{S-polarMap}{Knapp, Lie Groups Beyond an Introduction, second edition, Corollary 6.18, p.358 and Theorem 6.31, p.362 ff. Central descent as in C-linearProduct}{Structure.PolarMap}
 \evidence{source}
-\audit{普通矩阵的极分解不足以证明因子留在闭子群；有限中心保证当前半单群的紧方向。}
+\audit{This is the global Lie group input to the construction of the symmetric space. No maximality or fixed-point argument is used here.}
 \end{theorem}
+\begin{proofnote}{S-polarMap}{reference}
+Knapp's Corollary 6.18 gives the Lie algebra involution. Theorem 6.31
+provides integration to the given semisimple group, the smooth polar
+coordinates, and compactness of the fixed group for finite center.
+These are the facts about the semisimple factor imported here.
 
-\begin{proofnote}{S-global}{reference}
-\uses{S-split}
-Knapp 第二版推论 6.18（p.358）给实半单代数的 Cartan 对合，定理 6.31(a)--(g)（p.362 起）将它积分至给定群，识别整个不动群，证明极分解的全局光滑性，并把该不动群的紧性等价到中心有限。此处采用这一群级定理；仅从一般矩阵的极分解无法判定两个因子均在所考察的群内。
-对最后的共轭结论，可在相应的完备单连通非正曲率对称空间 $G/K$ 上采用 Cartan 不动点定理。紧子群的轨道有界，从而有不动陪集 $gK$，共轭入 $K$；若原紧子群极大，则共轭后就是 $K$。此步另用对称空间的曲率及完备性定理。
+Write the connected central torus of real points in its Lie group
+decomposition $Z=K_Z\times\exp\mathfrak a_{Z,0}$ with vector second
+factor. Act by the identity on $K_Z$ and inversion on the vector
+factor. A finite central element in the semisimple group is fixed
+by its Cartan involution. Indeed uniqueness in polar coordinates
+forces its noncompact coordinate to be invariant under $K$.
+If $X\in\mathfrak p_0$ is such a vector, invariance of the form gives
+$B([X,Y],Z')=B(Y,[Z',X])=0$ for every $Y\in\mathfrak p_0$ and
+$Z'\in\mathfrak k_0$. Thus $X$ is central and hence zero in the
+semisimple algebra. The finite diagonal kernel of central multiplication
+therefore lies entirely in the fixed compact factor. Quotienting the
+product polar map acts only on that factor. In the resulting coordinates
+the involution sends $(k,X)$ to $(k,-X)$, so no additional fixed points
+appear on the quotient.
 \end{proofnote}
 
+\section{The Riemannian symmetric space and its flats}\label{sec:S-symmetricSpace}
 
-\section{限制根、正则方向与 Weyl 群}\label{sec:S-root}
-
-\begin{definition}[两种 Cartan 与根]\label{S-root}
-\uses{S-split}
-选 $\mathfrak p_0$ 中极大交换子空间 $\mathfrak a_0$。对 $\alpha\in\mathfrak a_0^*$ 置 $\mathfrak g_\alpha=\{X\in\mathfrak g_0:[H,X]=\alpha(H)X\ \forall H\in\mathfrak a_0\}$。$\Sigma$ 取非零且空间非零者。另对 Cartan 子代数 $\mathfrak h_0$（幂零且自正规化）以 $Z_G(\mathfrak h_0)$ 为此处的 Cartan 群；全复根用 $\mathfrak h$ 计算。
-\record{S-root}{Knapp, VI; mathlib LieModule.weightSpace}{Structure.RestrictedRoot}
-\evidence{source}
-\audit{限制根可非约化。覆盖 Cartan 的单位切空间不能决定其交换子。}
+\begin{definition}[The invariant metric and curvature convention]\label{S-symmetricSpace}
+\uses{S-polarMap,S-theta}
+Let $M=G/K$ with base point $o=K$ and let $L_g$ denote left
+translation. Identify $T_oM$ with $\mathfrak p_0$ by the quotient
+differential. The metric at $o$ is $B|_{\mathfrak p_0}$, extended
+by left translation. It is well defined since $K$ preserves $B$ and
+$\mathfrak p_0$. Write
+$R(X,Y)Z=\nabla_X\nabla_Y Z-\nabla_Y\nabla_X Z-\nabla_{[X,Y]}Z$.
+\record{S-symmetricSpace}{Invariant metric on a reductive homogeneous space and the polar datum}{Structure.SymmetricSpace}
+\evidence{derived}
+\audit{The metric fixes the lengths of split central directions as well as the scale on each simple factor.}
 \end{definition}
 
-\begin{theorem}[限制权空间的直和]\label{S-weight}
+\begin{proposition}[Point symmetries and global geodesic coordinates]\label{S-geodesics}
+\uses{S-symmetricSpace,S-polarMap}
+The map $s_o(gK)=\Theta(g)K$ is an involutive isometry with differential
+$-1$ at $o$. The geodesic with initial velocity $X\in\mathfrak p_0$ at
+$o$ is $\exp(tX)K$. The exponential of the Riemannian metric at $o$
+is a diffeomorphism. The space is complete and simply connected.
+\record{S-geodesics}{Polar decomposition, invariance of the Levi-Civita connection under isometries and Hopf--Rinow}{Structure.SymmetricGeodesics}
+\evidence{derived}
+\audit{The two exponential maps agree after projection on the noncompact summand. The group exponential need not be injective on the whole algebra.}
+\end{proposition}
+\begin{proofnote}{S-geodesics}{complete}
+The fixed subgroup condition makes $s_o$ well defined. At $o$ its
+differential is the negative identity and hence isometric. The relation
+$s_oL_g=L_{\Theta(g)}s_o$ propagates this to every point. The map
+$L_gs_oL_{g^{-1}}$ gives the point symmetry at $gK$.
+
+For $c(t)=\exp(tX)K$ the symmetry at $c(t_0)$ obtained using
+$g=\exp(t_0X)$ sends $c(t_0+t)$ to $c(t_0-t)$. Covariant acceleration
+is preserved by isometries and unchanged at the middle point by reversal
+of the parameter. But the symmetry acts by $-1$ on that acceleration.
+It must vanish. Since $c'(0)=X$, uniqueness of geodesics identifies
+the required exponential.
+
+Taking inverses in the polar map gives unique smooth coordinates
+$g=\exp(Y)k$. Right translation by $K$ changes only $k$, so the
+quotient is diffeomorphic to the vector space of $Y$. This proves
+simple connectivity. All geodesics through $o$ exist for all real time,
+and translations yield the same fact at every point. Hopf--Rinow
+gives metric completeness.
+\end{proofnote}
+
+\begin{theorem}[Curvature and maximal flats]\label{S-curvature}
+\uses{S-symmetricSpace,S-split,S-geodesics}
+At $o$ the curvature satisfies
+\[
+ R(X,Y)Z=-[[X,Y],Z],\qquad
+ \langle R(X,Y)Y,X\rangle=B([X,Y],[X,Y])\le0 .
+\]
+A tangent plane has zero curvature exactly when its vectors commute.
+The complete connected totally geodesic flat submanifolds through $o$
+are the images of abelian subspaces of $\mathfrak p_0$ by
+$X\mapsto\exp X\,K$. Each is Euclidean with the restricted metric.
+\record{S-curvature}{Maurer--Cartan equation for the reductive splitting and the associated tangent bundle}{Structure.SymmetricCurvature}
+\evidence{derived}
+\audit{The split center contributes a Euclidean factor. Nonpositive curvature permits higher-dimensional flats.}
+\end{theorem}
+\begin{proofnote}{S-curvature}{complete}
+On the principal bundle $G\to G/K$ write the left Maurer--Cartan
+form as $\omega+e$ in the compact and noncompact summands.
+The first component reproduces the generators of vertical curves
+$g\exp(tZ)$ and transforms by $\operatorname{Ad}(k^{-1})$ under
+right translation by $k$. It is a principal connection. The form $e$
+identifies the tangent bundle with $G\times_K\mathfrak p_0$.
+The induced covariant derivative preserves the metric because
+$\operatorname{ad}(\mathfrak k_0)$ acts by skew operators.
+
+Project the Maurer--Cartan equation to the two summands. The grading
+gives
+\[
+ de+[\omega,e]=0,\qquad
+ d\omega+\tfrac12[\omega,\omega]=-\tfrac12[e,e].
+\]
+The first equation says that the torsion is zero. Thus this metric
+connection is Levi-Civita. The second equation evaluated on horizontal
+lifts of $X,Y$ gives $-[X,Y]$. Its action on the associated tangent
+space is the bracket with $Z$, giving the curvature formula.
+Invariance of $B$ gives the displayed scalar. Negative definiteness
+on $\mathfrak k_0$ identifies equality with $[X,Y]=0$.
+
+For an abelian subspace $E$, multiplication of exponentials in $E$
+is addition. The induced translation action preserves the metric, so
+the image has the constant metric on $E$. Every line is a translate of
+a geodesic through $o$, proving total geodesy. Conversely a totally
+geodesic flat has zero ambient curvature on tangent planes by the
+Gauss equation. Its tangent space at $o$ is therefore abelian.
+Completeness puts the entire exponential image in the flat, and
+Hopf--Rinow within the flat joins every point to $o$ by a geodesic
+in it. This gives equality.
+\end{proofnote}
+
+\begin{lemma}[A common fixed point for a compact subgroup]\label{S-compactFixedPoint}
+\uses{S-geodesics,S-curvature}
+Every compact subgroup $C$ of $G$ fixes a point of $G/K$.
+\record{S-compactFixedPoint}{Squared-distance convexity on a Hadamard manifold, applied to the compact orbit of the base point}{Structure.CompactFixedPoint}
+\evidence{derived}
+\audit{The geometric input is the midpoint inequality for a complete simply connected Riemannian manifold of nonpositive curvature.}
+\end{lemma}
+\begin{proofnote}{S-compactFixedPoint}{complete}
+With probability Haar measure put $F(x)=\int_C d(x,co)^2\,dc$.
+If the orbit is contained in the radius $R$ ball at $o$, then for
+$d(x,o)\ge R$ one has $F(x)\ge(d(x,o)-R)^2$. Compactness of closed
+bounded balls and continuity therefore give a minimum.
+The Hadamard midpoint inequality applied to $co$ and integrated in $c$
+gives
+\[
+ F(m)\le\tfrac12(F(x)+F(y))-\tfrac14d(x,y)^2
+\]
+at the midpoint of $x,y$. Two distinct minimizers are impossible.
+Left invariance of Haar measure makes $F$ invariant under $C$,
+so its unique minimizer is fixed.
+\end{proofnote}
+
+\begin{theorem}[Polar decomposition and the maximal compact subgroup]\label{S-global}
+\uses{S-split,S-polarMap,S-compactFixedPoint}
+A connected semisimple real Lie group with finite center admits a Cartan involution. For every such involution the fixed group $K$ is compact and the map
+\[
+ K\times\mathfrak p_0\longrightarrow G,\qquad (k,X)\longmapsto k\exp X
+\]
+is a diffeomorphism. Every compact subgroup is conjugate into $K$, and all maximal compact subgroups are conjugate.
+\record{S-global}{Knapp, Lie Groups, VI, global Cartan decomposition}{Structure.GlobalCartan}
+\evidence{derived}
+\audit{We isolate the polar diffeomorphism below so that the argument by fixed points never assumes the conjugacy it proves. Existence of a matrix polar decomposition alone would not show that its factors remain in the chosen group.}
+\end{theorem}
+\begin{proofnote}{S-global}{complete}
+Use \ref{S-polarMap} for the diffeomorphism and compactness. Let $C$ be any compact subgroup. By \ref{S-compactFixedPoint}, $C$ fixes some $gK$ in $G/K$. The equation $cgK=gK$ for every $c\in C$ says exactly $g^{-1}Cg\subseteq K$.
+
+To see maximality of $K$, let $C$ contain $K$. Conjugate $C$ into $K$ as above. Since the polar diffeomorphism and connectedness of $G$ make $K$ connected, the conjugate of $K$ inside $K$ is a closed subgroup of the same dimension and hence equals $K$. The inclusions force $C=K$. A maximal compact subgroup conjugated into $K$ must likewise be all of $K$.
+\end{proofnote}
+
+\section{Restricted root spaces and the reflection group}\label{sec:S-root}
+
+\begin{definition}[Restricted roots and real Cartans]\label{S-root}
+\uses{S-split}
+Choose a maximal abelian subspace $\mathfrak a_0$ of $\mathfrak p_0$. For $\alpha\in\mathfrak a_0^*$ let
+\[
+ \mathfrak g_\alpha=\{X\in\mathfrak g_0:[H,X]=\alpha(H)X
+                    \text{ for all }H\in\mathfrak a_0\}.
+\]
+The nonzero weights with nonzero spaces form the restricted root system $\Sigma$. Put $A=\exp\mathfrak a_0$. Separately, a real Cartan subalgebra $\mathfrak h_0$ is nilpotent and self-normalizing. Use its centralizer in $G$ as Cartan subgroup and use its complexification for absolute roots.
+\record{S-root}{Knapp, VI; mathlib LieModule.weightSpace}{Structure.RestrictedRoot}
+\evidence{source}
+\audit{Restricted roots can be nonreduced. The absolute roots and the actual group of a Cartan carry different information.}
+\end{definition}
+
+\begin{theorem}[Simultaneous restricted weight decomposition]\label{S-weight}
 \uses{S-root}
-在实半单 Lie 代数的 Cartan 正定型下，各 $\mathrm{ad}(H)$（$H\in\mathfrak a_0$）自伴且两两交换。对 $\mathfrak a_0$ 的一组基同时对角化，零权空间为 $Z_{\mathfrak g_0}(\mathfrak a_0)$，其正交补是所有 $\mathfrak g_\alpha$（$\alpha\in\Sigma$）的直和。$\theta$ 互换 $\alpha$ 与 $-\alpha$ 的空间，故相反权重数相等。
+For a real semisimple Lie algebra with Cartan involution,
+\[
+ \mathfrak g_0=Z_{\mathfrak g_0}(\mathfrak a_0)
+       \oplus\bigoplus_{\alpha\in\Sigma}\mathfrak g_\alpha
+\]
+orthogonally for $B_\theta$. The involution exchanges opposite root spaces, preserving multiplicities.
 \record{S-weight}{Knapp, Lie Groups Beyond an Introduction, VI, restricted roots}{Structure.RestrictedWeightDecomposition}
 \evidence{derived}
-\audit{自伴性来自不变型与 $\theta H=-H$。此线性代数步骤不依赖整体极分解或群的中心。}
+\audit{The same argument allows an orthogonal central summand, on which every adjoint operator is zero.}
 \end{theorem}
-
 \begin{proofnote}{S-weight}{complete}
-\uses{S-root}
-写 $\langle X,Y\rangle=-B(X,\theta Y)$。若 $H\in\mathfrak a_0$，则由不变性和 $\theta H=-H$，
-$\langle[H,X],Y\rangle=B(X,[H,\theta Y])=-B(X,\theta[H,Y])=\langle X,[H,Y]\rangle$。
-在 $\mathfrak a_0$ 的一个实基上，各伴随算子两两交换且自伴。逐个取其正交谱分解；交换性保证后来算子保持先前的特征空间，故得到共同的实权分解。对基中每个算子特征值都为零恰等于中心化 $\mathfrak a_0$。应用 $\theta$ 到 $[H,X]=\alpha(H)X$，得 $[H,\theta X]=-\alpha(H)\theta X$，于是相反根的重数相等。
+Invariance of $B$ shows that the adjoint of $\operatorname{ad}H$ for $B_\theta$ is $-\operatorname{ad}(\theta H)$. For $H\in\mathfrak a_0$ this equals $\operatorname{ad}H$. Since $\mathfrak a_0$ is abelian, these self-adjoint operators commute. Diagonalize a basis of them successively inside the eigenspaces already obtained. Their simultaneous eigenvalues are real linear functionals on $\mathfrak a_0$. The joint zero space is its centralizer. Applying $\theta$ to $[H,X]=\alpha(H)X$ and using $\theta H=-H$ gives the last assertion.
 \end{proofnote}
 
-
-\begin{theorem}[从一个根向量构造反射代表]\label{S-reflect}
+\begin{theorem}[Real root triples and representatives of reflections]\label{S-reflect}
 \uses{S-weight,S-theta}
-对 $\alpha\in\Sigma$ 选非零 $E\in\mathfrak g_\alpha$，置 $F=-\theta E$。$H=[E,F]$ 同时在零权空间与 $\mathfrak p_0$ 中，故在极大交换空间 $\mathfrak a_0$ 中。对 $H'\in\mathfrak a_0$ 有 $B(H,H')=B(E,F)\alpha(H')$，而 $B(E,F)>0$。缩放 $E$ 使 $\alpha(H)=2$，得实 $\mathfrak{sl}_2$ 三元组 $(E,H,F)$。若 $G$ 上的 Cartan 对合提升了 $\theta$，则
-\[
- k_\alpha=\exp_G\bigl(\tfrac{\pi}{2}(E-F)\bigr)\in K
-\]
-逐点固定 $\ker\alpha$（在伴随作用下）且把 $H$ 送至 $-H$，从而代表 $N_K(A)/Z_K(A)$ 中的正交反射。
+For $\alpha\in\Sigma$ take $0\ne E\in\mathfrak g_\alpha$ and $F=-\theta E$. After simultaneous positive scaling, $H=[E,F]$ belongs to $\mathfrak a_0$ and $(E,H,F)$ is an $\mathfrak{sl}_2$ triple. For a group Cartan involution integrating $\theta$, the element $\exp_G(\pi(E-F)/2)$ belongs to $K$ and acts on $\mathfrak a_0$ by reflection in $\ker\alpha$.
 \record{S-reflect}{Knapp, Lie Groups Beyond an Introduction, Prop. 6.52(a--c)}{Structure.RestrictedReflectionRepresentative}
 \evidence{derived}
-\audit{在三元组中 $\mathrm{ad}(E-F)$ 把 $H$ 送到 $-2(E+F)$，把 $E+F$ 送到 $2H$，指数在此平面转过半周。构造仅取群指数，不要求对应的秩一群同构于 $SL(2,\mathbb R)$；$\alpha$ 与 $2\alpha$ 若均为根则给同一反射。}
+\audit{The adjoint calculation avoids any choice of a global embedding of $SL(2,\mathbb R)$ into $G$.}
 \end{theorem}
-
 \begin{proofnote}{S-reflect}{complete}
-\uses{S-weight,S-theta}
-取 $F=-\theta E$；由权的加法律 $[E,F]$ 在零权，且 $\theta[E,F]=-[E,F]$。故其与 $\mathfrak a_0$ 交换而属于 $\mathfrak p_0$，即在 $\mathfrak a_0$ 内。对 $H'\in\mathfrak a_0$，不变性给 $B([E,F],H')=B(E,[F,H'])=\alpha(H')B(E,F)$，其中 $B(E,F)=\langle E,E\rangle>0$。因 $B$ 在 $\mathfrak a_0$ 上正定，$\alpha([E,F])>0$，可将 $E$ 与 $F$ 同作正实缩放令它为二。于是以 $H=[E,F]$ 有 $[H,E]=2E$、$[H,F]=-2F$。
-$E-F$ 固定于 $\theta$，其群指数固定于群对合。对 $A=E-F$，$\mathrm{ad}(A)$ 在 $H,E+F$ 两方向分别取 $-2(E+F),2H$，且在 $\ker\alpha\subset\mathfrak a_0$ 上为零。故在时间 $\pi/2$，前两方向的指数为负恒等，而 $\ker\alpha$ 不动。由于 $H$ 正交于该核，所得在 $\mathfrak a_0$ 上的作用正是根反射。此构造通过群本身的指数，避开对秩一子群的全局同构类型作选择。
+The bracket has weight zero and is negated by $\theta$. By maximality of $\mathfrak a_0$ it belongs to $\mathfrak a_0$. For $H'\in\mathfrak a_0$ invariance gives
+\[
+ B([E,F],H')=B(E,[F,H'])=\alpha(H')B(E,F).
+\]
+Since $B(E,F)=B_\theta(E,E)>0$, the bracket is a positive multiple of the metric dual of $\alpha$. Scaling $E,F$ together makes $\alpha(H)=2$, giving the three required bracket equations. The vector $E-F$ is fixed by $\theta$, centralizes $\ker\alpha$, and sends $H$ to $-2(E+F)$ and $E+F$ to $2H$ by the bracket. Exponentiation for time $\pi/2$ therefore negates $H$ and fixes its orthogonal complement in $\mathfrak a_0$.
 \end{proofnote}
 
-
-\begin{theorem}[正则元的切向中心化子]\label{S-regularCentralizer}
+\begin{theorem}[The centralizer of a regular split vector]\label{S-regularCentralizer}
 \uses{S-weight}
-若 $H\in\mathfrak a_0$ 在所有限制根上非零，则 $Z_{\mathfrak g_0}(H)=\mathfrak m_0\oplus\mathfrak a_0$，其中 $\mathfrak m_0=Z_{\mathfrak k_0}(\mathfrak a_0)$。在非零权空间上 $\mathrm{ad}(H)$ 可逆；零权空间的 $\mathfrak p_0$ 部分由极大交换性恰等于 $\mathfrak a_0$。
+Put $\mathfrak m_0=Z_{\mathfrak k_0}(\mathfrak a_0)$. If $\alpha(H)\ne0$ for all $\alpha\in\Sigma$ then
+$Z_{\mathfrak g_0}(H)=\mathfrak m_0\oplus\mathfrak a_0$.
 \record{S-regularCentralizer}{Knapp, Lie Groups Beyond an Introduction, Lem. 6.50}{Structure.RegularCentralizer}
 \evidence{derived}
-\audit{在墙上须加入满足 $\alpha(H)=0$ 的全部根空间。}
+\audit{At a singular point add all restricted root spaces with $\alpha(H)=0$.}
 \end{theorem}
-
 \begin{proofnote}{S-regularCentralizer}{complete}
-\uses{S-weight}
-在已得的权分解上 $\mathrm{ad}(H)$ 逐个非零权块为非零标量，故其核正是共同零权块。此块被 $\theta$ 保存，可以分别取其紧、非紧分量。紧分量由定义是 $\mathfrak m_0$，非紧分量的任一元若不在 $\mathfrak a_0$，与 $\mathfrak a_0$ 张成的更大非紧交换空间将矛盾于极大性。因此其非紧分量就是 $\mathfrak a_0$。
+In the simultaneous decomposition $\operatorname{ad}H$ acts by a nonzero scalar on each nonzero weight space. Its kernel is thus the common zero space. The latter is stable under $\theta$, and its compact part is $\mathfrak m_0$. A noncompact vector therein commutes with all of $\mathfrak a_0$. Adjoining it to $\mathfrak a_0$ leaves an abelian subspace of $\mathfrak p_0$, so maximality puts it in $\mathfrak a_0$.
 \end{proofnote}
 
-
-\begin{theorem}[极大裂方向的共轭]\label{S-maxFlat}
+\begin{theorem}[Conjugacy of maximal abelian tangent subspaces]\label{S-maxFlat}
 \uses{S-regularCentralizer,S-global}
-设 $\mathfrak a_0,\mathfrak a'_0\subset\mathfrak p_0$ 极大交换，分别取正则 $H,H'$。在紧群 $K^0$ 上取 $B(H,\mathrm{Ad}(k)H')$ 的极值点。沿 $\mathfrak k_0$ 微分，由 $B$ 在 $\mathfrak k_0$ 上非退化，得 $[H,\mathrm{Ad}(k)H']=0$。故 $\mathrm{Ad}(k)H'\in\mathfrak a_0$；其 $\mathfrak p_0$ 中心化子 $\mathrm{Ad}(k)\mathfrak a'_0$ 包含 $\mathfrak a_0$。极大性给出相等。
+Any two maximal abelian subspaces of $\mathfrak p_0$ are conjugate by $K^0$.
 \record{S-maxFlat}{Knapp, Lie Groups Beyond an Introduction, Thm. 6.51}{Structure.MaximalSplitConjugacy}
 \evidence{source}
-\audit{取极值只需 $\mathrm{Ad}(K^0)$ 紧。}
+\audit{The argument only requires compactness of the connected adjoint action and the invariant form with its indicated signs.}
 \end{theorem}
-
 \begin{proofnote}{S-maxFlat}{complete}
-\uses{S-regularCentralizer,S-global}
-对两个极大交换空间各选避开其有限根超平面并的 $H$ 与 $H'$。在紧群 $K^0$ 上最大化 $k\mapsto B(H,\mathrm{Ad}(k)H')$。记极值处的第二自变量为 $Y$。沿 $\exp(tZ)$ 微分得 $B(Z,[Y,H])=0$ 对所有 $Z\in\mathfrak k_0$ 成立。因 $[Y,H]\in\mathfrak k_0$，且 $B$ 在此处负定，故 $[Y,H]=0$。正则中心化子在 $\mathfrak p_0$ 中只剩 $\mathfrak a_0$，所以 $Y\in\mathfrak a_0$。于是 $\mathfrak a_0\subset Z_{\mathfrak p_0}(Y)=\mathrm{Ad}(k)\mathfrak a_0'$，再由极大性得等号。
+Choose regular $H\in\mathfrak a_0$ and $H'\in\mathfrak a'_0$ by avoiding finitely many proper hyperplanes. Maximize $B(H,\operatorname{Ad}(k)H')$ on $K^0$. Write $Y=\operatorname{Ad}(k)H'$ at a maximum. Varying $k$ by left multiplication by $\exp tZ$ gives $B(Z,[Y,H])=0$ for every $Z\in\mathfrak k_0$. The bracket belongs to $\mathfrak k_0$, where $B$ is nondegenerate. Thus $Y$ commutes with $H$. By \ref{S-regularCentralizer}, $Y\in\mathfrak a_0$. Now $\mathfrak a_0\subseteq Z_{\mathfrak p_0}(Y)=\operatorname{Ad}(k)\mathfrak a'_0$ by regularity of $H'$. The right side is abelian, so maximality turns inclusion into equality.
 \end{proofnote}
 
-
-\begin{theorem}[子环面在紧连通群中的中心化子]\label{S-torusConnected}
+\begin{theorem}[Connectedness of a torus centralizer]\label{S-torusConnected}
 \uses{G-lie}
-若 $U$ 紧连通且 $T\subset U$ 为子环面，则 $Z_U(T)$ 连通。取 $z\in Z_U(T)$。由紧连通 Lie 群的极大环面定理，$z$ 落在 $U$ 的一个环面内，故属于 $V=Z_U(z)^0$。连通的 $T$ 也包含于 $V$。取 $V$ 中含 $T$ 的极大环面 $D$。因 $z$ 在 $V$ 中心，极大环面的共轭性及每个元素可入环面说明 $z$ 属于每个极大环面，特别属于 $D$。于是 $z$ 在包含于 $Z_U(T)$ 的连通群 $D$ 内可连到单位。
+For a compact connected Lie group $U$ and a subtorus $T$, the centralizer $Z_U(T)$ is connected.
 \record{S-torusConnected}{Knapp, Lie Groups Beyond an Introduction, Cor. 4.51; maximal torus theorem}{Structure.CompactTorusCentralizerConnected}
 \evidence{source}
-\audit{对连通交换子群可先取闭包环面。单个有限阶元素的中心化子在紧连通群中仍可能非连通。}
+\audit{This uses the compact maximal torus theorem, also inside a connected centralizer. The centralizer of an arbitrary finite subgroup need not be connected.}
 \end{theorem}
-
 \begin{proofnote}{S-torusConnected}{complete}
-\uses{G-lie}
-采用紧连通 Lie 群的极大环面定理（Knapp IV，对子群也应用同一定理）。任取 $z\in Z_U(T)$。在含 $z$ 的某一极大环面中可从单位连到 $z$，这条路径位于 $Z_U(z)$，所以 $z\in V=Z_U(z)^0$。$T$ 连通且中心化 $z$，亦在 $V$ 中。在紧连通群 $V$ 中把 $T$ 延入极大环面 $D$，又取含 $z$ 的极大环面 $D'$。两个极大环面在 $V$ 内共轭，而 $z$ 在 $V$ 的中心，故 $z\in D$。$D$ 连通且交换，包含 $T$ 和 $z$，于是 $z\in Z_U(T)^0$。该论证只调用紧群定理，避免借用下文关于实限制 Weyl 群的单传递。
+Take $z\in Z_U(T)$. A torus containing $z$ gives a path from $1$ to $z$ inside $Z_U(z)$, so $z\in V=Z_U(z)^0$. Since $T$ is connected it too lies in $V$. Extend $T$ to a maximal torus $D$ of $V$. The element $z$ is central in $V$ and belongs to some maximal torus of $V$. Conjugacy of maximal tori then puts it in every one, including $D$. A path to $z$ in $D$ is a path inside $Z_U(T)$. This works for every $z$.
 \end{proofnote}
 
-
-\begin{theorem}[正室稳定子的核]\label{S-chamberKernel}
+\begin{theorem}[The stabilizer of a restricted chamber]\label{S-chamberKernel}
 \uses{S-regularCentralizer,S-global,S-torusConnected}
-设 $G$ 连通半单，$C$ 是限制根超平面补集的一个室。若 $k\in N_K(\mathfrak a_0)$ 保持 $C$，则它逐点固定 $\mathfrak a_0$。它置换张成 $\mathfrak a_0^*$ 的有限根集，故在 $\mathfrak a_0$ 上为有限阶。将一个室内点在其有限轨道上平均，得固定正则元 $H$。在 $\mathfrak u_0=\mathfrak k_0\oplus i\mathfrak p_0$ 的紧连通伴随群 $U$ 内，$\mathrm{Ad}(k)$ 中心化 $\exp(t\,\mathrm{ad}(iH))$ 的闭包 $T$。子环面的中心化子 $Z_U(T)$ 连通，Lie 代数为 $\mathrm{ad}(\mathfrak m_0\oplus i\mathfrak a_0)$，逐点中心化 $i\mathfrak a_0$，故整个群也如此。
+Let $G$ be connected semisimple with finite center. If $k\in N_K(\mathfrak a_0)$ preserves a restricted chamber $C$, it fixes $\mathfrak a_0$ pointwise.
 \record{S-chamberKernel}{Knapp, Lie Groups Beyond an Introduction, Cor. 4.51 and proof of Thm. 6.57, pp. 383--384}{Structure.ChamberStabilizerKernel}
 \evidence{source}
-\audit{平均法免选根半和。此处独立输入是紧连通群的子环面中心化子连通；对外分支须先检验紧伴随像的内性。}
+\audit{Connectedness puts the compact adjoint action in the connected compact inner group. An outer automorphism can preserve a chamber while permuting its walls.}
 \end{theorem}
-
 \begin{proofnote}{S-chamberKernel}{complete}
-\uses{S-regularCentralizer,S-global,S-torusConnected}
-$N_K(\mathfrak a_0)$ 置换非零限制根；它们张成 $\mathfrak a_0^*$，因为同时被所有根消去的 $H$ 在整个 $\mathfrak g_0$ 上伴随作用平凡。故 $k$ 在 $\mathfrak a_0$ 上的线性作用有有限阶 $d$。对 $H_1\in C$，取 $H=d^{-1}\sum_{j=0}^{d-1}\mathrm{Ad}(k)^jH_1$。每个加数都满足定义同一室的严格线性不等式，平均后仍严格。于是 $H$ 正则且被固定。
-把 $\mathfrak u_0=\mathfrak k_0+i\mathfrak p_0$ 看成复化代数的紧实形式，$U$ 取其连通伴随群。由极分解和 $G$ 连通，$K$ 连通，其伴随作用可写成 $\exp(\mathrm{ad}\,Y)$（$Y\in\mathfrak k_0$）的乘积，故给出 $U$ 中的元素 $u$。$u$ 固定 $iH$，遂中心化 $\exp(t\,\mathrm{ad}(iH))$ 的环面闭包 $T$。$\operatorname{Lie}Z_U(T)$ 由与 $\mathrm{ad}(iH)$ 对易的元组成；在 $\mathfrak u_0$ 的两个实直和分量上检验，其原像正是 $\mathfrak m_0+i\mathfrak a_0$。这里用正则元中心化子的结论及伴随代数表示单射。此代数中每个元与 $i\mathfrak a_0$ 交换。由前项 $Z_U(T)$ 连通，且连通群由单位附近指数像生成，故 $u$ 逐点固定 $i\mathfrak a_0$。回到实代数得 $\mathrm{Ad}(k)|_{\mathfrak a_0}=1$。非连通例中 $u\in U$ 这一步须另给理由。
+The restricted roots span $\mathfrak a_0^*$, since an element annihilated by every root commutes with all weight spaces and is therefore central. The action of $k$ has finite order there since it permutes those roots. Averaging a point of the convex open chamber over this finite cyclic action gives a fixed regular $H$.
+
+The polar map makes $K$ connected. Its adjoint action belongs to the connected compact inner group $U$ of $\mathfrak u_0=\mathfrak k_0\oplus i\mathfrak p_0$. The closure of $\exp(t\,\operatorname{ad}(iH))$ is a torus $T$. The element $\operatorname{Ad}(k)$ centralizes $T$. By \ref{S-regularCentralizer} its centralizer in $U$ has Lie algebra $\operatorname{ad}(\mathfrak m_0\oplus i\mathfrak a_0)$, which kills $i\mathfrak a_0$. By \ref{S-torusConnected} the entire centralizer fixes that subspace. Hence $k$ fixes $\mathfrak a_0$.
 \end{proofnote}
 
-
-\begin{theorem}[限制根的整性与可倍性]\label{S-rootInteger}
+\begin{theorem}[Cartan integers and divisible restricted roots]\label{S-rootInteger}
 \uses{S-reflect}
-在实半单 Lie 代数中，以 $B$ 在 $\mathfrak a_0$ 上诱导的内积辨认根和向量。对 $\alpha,\beta\in\Sigma$，有 $\beta(H_\alpha)=2(\beta,\alpha)/(\alpha,\alpha)\in\mathbb Z$，其中 $\alpha(H_\alpha)=2$。若 $t>0$ 且 $t\alpha$ 也是根，则 $t\in\{1/2,1,2\}$。
+If $\alpha,\beta\in\Sigma$, then $\beta(H_\alpha)=2(\beta,\alpha)/(\alpha,\alpha)\in\mathbb Z$, using the metric dual normalized by $\alpha(H_\alpha)=2$. If $t\alpha\in\Sigma$ and $t>0$, then $t\in\{1/2,1,2\}$.
 \record{S-rootInteger}{Knapp, Lie Groups Beyond an Introduction, VI.5, Cor. 6.53, pp. 380--381}{Structure.RestrictedCartanInteger}
 \evidence{source}
-\audit{可靠陈述。整性用三元组在有限维复化伴随表示中的整数权；反射保持实根重数来自群的伴随作用。若 $\mathfrak g_0$ 有中心，限制根仅张满非中心的裂方向的对偶。}
+\audit{The integer condition permits a double root. Root multiplicities remain part of the restricted data.}
 \end{theorem}
-
 \begin{proofnote}{S-rootInteger}{complete}
-\uses{S-reflect}
-取前项中的三元组 $(E,H_\alpha,F)$，将 $\mathfrak g$ 限制到其 $\mathfrak{sl}_2(\mathbb C)$ 上。有限维 $\mathfrak{sl}_2$ 表示的最高权定理给出 $H_\alpha$ 的特征值为整数；而在 $\mathfrak g_\beta$ 上它的特征值恰是 $\beta(H_\alpha)$。由 $B(H_\alpha,H')$ 正比于 $\alpha(H')$，再代入 $\alpha(H_\alpha)=2$ 得所写 Cartan 整数公式。若 $\beta=t\alpha$ 且 $t>0$，互换这两个根后得到 $2t,2/t$ 同为正整数且乘积为四，枚举其正因子便得结论。这里的有限维输入来自实际三元组的伴随作用，故无需假设限制根系约化。
+Restrict the complexified adjoint representation to the triple in \ref{S-reflect}. The eigenvalues of its diagonal element are integers by the finite-dimensional representation theory of $\mathfrak{sl}_2$. On the $\beta$-space this gives the stated pairing. Applying the formula in both orders to $\alpha,t\alpha$ shows that $2t$ and $2/t$ are positive integers of product four. Listing their possibilities gives the assertion.
 \end{proofnote}
 
-
-\begin{theorem}[限制 Weyl 群的生成]\label{S-weyl}
-\uses{S-rootInteger,S-chamberKernel,S-maxFlat}
-在本章连通半单有限中心范围，各极大 $\mathfrak a_0$ 在 $K$ 下共轭。对 $A=\exp\mathfrak a_0$，$N_K(A)/Z_K(A)$ 在 $\mathfrak a_0$ 上的作用忠实，由简单限制根的反射生成，并在限制根室的集合上简单传递。
+\begin{theorem}[The restricted Weyl group and its chambers]\label{S-weyl}
+\uses{S-rootInteger,S-chamberKernel,S-maxFlat,S-reflect}
+For connected semisimple $G$ with finite center, $W=N_K(A)/Z_K(A)$ acts faithfully on $\mathfrak a_0$, is generated by the simple restricted root reflections, and acts simply transitively on chambers.
 \record{S-weyl}{Knapp, Lie Groups Beyond an Introduction, Cor. 6.53 and Thm. 6.57}{Structure.RestrictedWeyl}
 \evidence{source}
-\audit{避开余维二墙交的折线逐墙给出从起始室到任意室的反射乘积，各新墙反射由起始墙反射共轭得到。故反射子群传递，保室元由 S-chamberKernel 逐点固定。非连通群的分支可能给额外的室稳定子。}
+\audit{The chamber statement uses the connected-group stabilizer result. The reflection construction works also for a nonreduced system.}
 \end{theorem}
-
 \begin{proofnote}{S-weyl}{complete}
-\uses{S-rootInteger,S-chamberKernel,S-maxFlat}
-极大裂空间的共轭已有前项。正规化子在 $\mathfrak a_0$ 上正交且置换有限根集；作用之核正是中心化子。固定一室 $C$，其墙为简单限制根的镜面。给定另一室 $C'$，取两室内点，用稍加扰动的线段连接，使路只经过墙的相对内部且一次只穿一面（秩一时只有原点墙）。每次穿越到相邻室恰是该面上的正交反射，因为该反射保持根超平面安排、固定墙面并交换两侧。在已到达的室为 $wC$ 时，该面反射由 $C$ 的某面反射经 $w$ 共轭得到。由根向量构造，这些面反射都有紧正规化子代表。归纳得到简单反射生成的子群在全部室上传递。任一正规化子作用与某简单反射乘积把 $C$ 送至同一室；二者之商稳室，故由前项在 $\mathfrak a_0$ 上恒等。商群遂由所说反射生成且稳定子平凡。此处非约化根的倍根给同一墙，只算一次。
+The kernel of the normalizer action on the Lie algebra centralizes its exponentials, hence is precisely $Z_K(A)$. Every root reflection has a compact representative by \ref{S-reflect}. Join points of two chambers by a polygonal path avoiding intersections of distinct walls and crossing walls transversely. A reflection across the next wall takes the current chamber to the adjacent one. Inductively each wall of the current chamber is the image of an initial wall by the product already constructed, so its reflection is conjugate to an initial simple reflection by that product. Thus the initial simple reflections act transitively. By \ref{S-chamberKernel} a chamber stabilizer is trivial in the quotient. Transitivity therefore supplies all of $W$.
 \end{proofnote}
 
-
-\begin{lemma}[全紧群的伴随像落在连通紧内群]\label{S-compactInner}
+\begin{lemma}[The compact inner action on the derived algebra]\label{S-compactInner}
 \uses{S-global,S-theta}
-取 Knapp VII.2 的五项群数据。记 $\mathfrak s=[\mathfrak g,\mathfrak g]$，$\mathfrak u_s$ 为其由 $\mathfrak k_0+i\mathfrak p_0$ 取得的紧实形式。对全 $K$，$\mathrm{Ad}(K)|_{\mathfrak s}\subset\mathrm{Int}(\mathfrak u_s)$，而 $\mathrm{Ad}(K)$ 在复中心上恒等。这里右边是紧实形式的连通伴随群。
+Assume the group data of Knapp VII.2(i)--(v), in particular polar coordinates, an invariant form with Cartan signs, and complex innerness of the full adjoint action. Put $\mathfrak s=[\mathfrak g,\mathfrak g]$ and let $\mathfrak u_s$ be its compact real form from $\mathfrak k_0+i\mathfrak p_0$. Then $\operatorname{Ad}(K)|_{\mathfrak s}\subseteq\operatorname{Int}(\mathfrak u_s)$ and $K$ fixes the complex center pointwise.
 \record{S-compactInner}{Knapp, Lie Groups Beyond an Introduction, 2nd ed., VII.2 (i)--(v), Prop. 7.19(c), Lem. 7.24, p. 451}{Structure.CompactInnerImage}
 \evidence{derived}
-\audit{紧性本身只保证保紧实形式；外自同构也可能保该形式。内性用于进入复伴随群的整体极分解。}
+\audit{The assertion concerns all components of $K$. Innerness on the complexification is essential.}
 \end{lemma}
-
 \begin{proofnote}{S-compactInner}{complete}
-\uses{S-global,S-theta}
-令 $C=\mathrm{Int}(\mathfrak s)$，视作实连通半单伴随群。紧实形式的共轭给其 Cartan 对合；紧李代数为 $\mathrm{ad}(\mathfrak u_s)$，非紧部分为 $i\,\mathrm{ad}(\mathfrak u_s)$。其紧群由该紧李代数生成（极分解及 $C$ 连通），即 $U=\mathrm{Int}(\mathfrak u_s)$。在 $\mathfrak s$ 上用不变型的 Cartan 正定 Hermitian 延拓，则 $\mathrm{ad}(\mathfrak u_s)$ 斜 Hermitian，$i\,\mathrm{ad}(\mathfrak u_s)$ Hermitian。由整体极分解，每个 $c\in C$ 的矩阵写成酉元 $u$ 乘正定 Hermitian 元 $\exp Y$。若 $c$ 酉，则 $\exp Y$ 也酉；谱定理迫使 $\exp Y=1$，故 $c\in U$。
-对 $k\in K$，共轭保持 $\mathfrak k_0$；由不变型正交分解也保持 $\mathfrak p_0$，从而与 $\theta$ 交换并保持上述 Hermitian 型。同时复内性使它在 $\mathfrak s$ 的矩阵属于 $C$，所以属于 $U$，不需 $k\in K^0$。内自同构由 $\exp(\mathrm{ad}X)$ 生成，逐个固定中心。
+Apply the polar theorem to the connected complex adjoint group $\operatorname{Int}(\mathfrak s)$ viewed as a real group. Its compact factor for conjugation relative to $\mathfrak u_s$ is the connected group $\operatorname{Int}(\mathfrak u_s)$. For the Hermitian form of the compact real form the two Lie algebra summands act by skew-Hermitian and Hermitian operators. Consequently each element factors as $u\exp Y$ with $u$ compact and $Y$ Hermitian. If the element is unitary then $\exp Y$ is both positive and unitary, hence the identity. Every $k\in K$ preserves the compact real form since it preserves the compact summand and its orthogonal complement. It preserves the Killing form, so its complex adjoint action on $\mathfrak s$ is unitary. Innerness puts it in the group just considered and forces trivial action on the center.
 \end{proofnote}
 
-\begin{theorem}[内性与非连通群的限制 Weyl 群]\label{S-componentWeyl}
-\uses{S-compactInner,S-maxFlat,S-weyl}
-设 $(G,K,\theta,B)$ 为 Knapp 第 VII 章第 2 节条件 (i)--(v) 的实约化群，特别是 $K$ 紧、整体极分解成立且 $\mathrm{Ad}(G)\subset\mathrm{Int}(\mathfrak g)$（在复化上）。自然映射 $N_{K^0}(A)/Z_{K^0}(A)\to N_K(A)/Z_K(A)$ 是同构，$M=Z_K(A)$ 遇到 $G$ 的每个分支。复化内性保证紧伴随像在紧内自同构群内且在中心上平凡。于是正室稳定子逐点固定 $\mathfrak a_0$，所有墙反射已有 $K^0$ 的代表。从任意 $k\in K$ 出发，用 $K^0$ 将 $\mathrm{Ad}(k)\mathfrak a_0$ 共轭回 $\mathfrak a_0$，再消去其 Weyl 元，即在同一分支内取得 $M$ 的元素。
+\begin{theorem}[Restricted Weyl groups in the presence of inner components]\label{S-componentWeyl}
+\uses{S-compactInner,S-maxFlat,S-weyl,S-chamberKernel}
+Under the hypotheses of \ref{S-compactInner}, the map
+$N_{K^0}(A)/Z_{K^0}(A)\to N_K(A)/Z_K(A)$
+is an isomorphism. The group $M=Z_K(A)$ meets every component of $G$.
 \record{S-componentWeyl}{Knapp, Lie Groups Beyond an Introduction, VII.2, Lem. 7.24, Props. 7.32--33}{Structure.ComponentRestrictedWeyl}
 \evidence{derived}
-\audit{两份 $SL(2,\mathbb R)$ 的积再以交换因子的二阶群作半直积，交换元保持两个正半轴的乘积而交换裂方向；复化内性在此失效。}
+\audit{An outer permutation of isomorphic factors need not have a representative centralizing the split algebra.}
 \end{theorem}
-
 \begin{proofnote}{S-componentWeyl}{complete}
-\uses{S-compactInner,S-maxFlat,S-weyl,S-chamberKernel}
-$\mathfrak a_0$ 含 $\mathfrak p_0$ 中的全部中心；它分成这个中心与半单部分的极大裂空间。中心被全群固定。在半单方向，各简单限制根的代表由紧方向指数给出，因而都属于 $K^0$。对 $k\in N_K(A)$，先乘上这些代表的乘积，把 $k$ 所送到的室带回正室。得到的 $k'$ 稳定此室。由 S-compactInner，其在半单部分的作用属于连通紧内群；在室内取有限轨道平均，再对正则元的紧子环面取连通中心化子，S-chamberKernel 的论证遂给 $\mathrm{Ad}(k')|_{\mathfrak a_0}=1$。所以每个限制 Weyl 元有单位分支代表。两边中心化子相交为 $Z_K(A)\cap K^0=Z_{K^0}(A)$，故自然映射也单。
-任取 $k\in K$。其所送到的极大裂空间可在 $K^0$ 下送回 $\mathfrak a_0$（中心方向固定，半单方向用紧群极值证明）。将这个正规化子元素的 Weyl 作用用 $K^0$ 代表消去，就在 $k$ 所在分支得到 $m\in M$。由整体极分解每一 $G$ 分支均含某个 $k$。这样的 $m$ 逐点固定 $A$，并保持每个 $\mathfrak g_\alpha$，所以正规化正根群 $N$。它在根空间内部可有非平凡作用；单位分支的代表结论不等于分支作用处处平凡。
+The noncompact center lies in every maximal abelian subspace of $\mathfrak p_0$ and is fixed pointwise. On the semisimple summand \ref{S-compactInner} permits the compact centralizer argument of \ref{S-chamberKernel} for every component. Thus the chamber stabilizer again acts trivially on the split algebra. All reflections are already represented by exponentials in $K^0$. Transitivity proves surjectivity of the map, and the kernel is trivial by definition.
+
+Polar coordinates put a representative $k$ of each component in $K$. By \ref{S-maxFlat} multiply it on the left by an element of $K^0$ so that it normalizes $\mathfrak a_0$. Cancel the resulting Weyl action by a representative in $K^0$. What remains is in $M$ and in the original component.
 \end{proofnote}
 
+\section{Real Cartan subgroups}\label{sec:S-maxSplitCartan}
 
-\section{实 Cartan 的选择}\label{sec:S-maxSplitCartan}
-
-\begin{theorem}[极大裂 Cartan 与两类根的限制]\label{S-maxSplitCartan}
+\begin{theorem}[Full roots above a restricted root]\label{S-maxSplitCartan}
 \uses{S-regularCentralizer}
-令 $\mathfrak t_0$ 为 $\mathfrak m_0=Z_{\mathfrak k_0}(\mathfrak a_0)$ 的极大交换子代数。则 $\mathfrak h_0=\mathfrak t_0\oplus\mathfrak a_0$ 是 $\theta$ 稳定的极大裂 Cartan 子代数。其绝对根限制到 $\mathfrak a_0$ 后的非零值给出 $\Sigma$；固定 $\beta\ne0$，限制为 $\beta$ 的绝对根空间之和恰为 $(\mathfrak g_\beta)_{\mathbb C}$，故相应绝对根的个数为真实重数。
+If $\mathfrak t_0$ is maximal abelian in $\mathfrak m_0$, then $\mathfrak h_0=\mathfrak t_0\oplus\mathfrak a_0$ is a maximally split $\theta$-stable Cartan subalgebra. For each nonzero restricted root $\beta$ the complexification of $\mathfrak g_\beta$ is the sum of the absolute root spaces restricting to $\beta$. The number of such absolute roots is its real multiplicity.
 \record{S-maxSplitCartan}{Knapp VI.4, Prop. 6.47 and (6.48a--c), pp. 376--377}{Structure.MaximallySplitCartan}
 \evidence{source}
-\audit{可靠陈述。极大裂 Cartan 在此按裂部分维数选定；通常称 fundamental Cartan 的是极大紧 Cartan。绝对根限制为零者属于零权中心化子的分析。}
+\audit{Absolute roots restricting to zero contribute to the centralizer and are omitted from the restricted root system.}
 \end{theorem}
-
 \begin{proofnote}{S-maxSplitCartan}{complete}
-\uses{S-regularCentralizer}
-$\mathfrak h_0$ 内元素交换，且其中心化子必须先在 $Z_{\mathfrak g_0}(\mathfrak a_0)=\mathfrak m_0+\mathfrak a_0$ 内。在此分解中再中心化 $\mathfrak t_0$，凭 $\mathfrak t_0$ 在 $\mathfrak m_0$ 中的极大交换性恰只剩 $\mathfrak h_0$。$\mathrm{ad}(\mathfrak t_0)$ 对 Cartan 内积斜自伴而 $\mathrm{ad}(\mathfrak a_0)$ 自伴；它们在复化上是两两交换的可对角化算子。故 $\mathfrak h$ 是自中心化的环面子代数，从而是复半单代数的 Cartan 子代数（极大环面子代数判据）。其裂部分就是所选 $\mathfrak a_0$。将绝对根分解限制到 $\mathfrak a_0$，同一个非零限制权的所有直和项均为一维绝对根空间；零权的 Cartan 项没有贡献。数维数并用实权空间复化不改变维数，即得重数公式。
+The two summands commute and act by commuting skew-adjoint and self-adjoint maps for $B_\theta$. Thus their complexification is toral. Its real centralizer first lies in $\mathfrak m_0\oplus\mathfrak a_0$ by \ref{S-regularCentralizer}, and centralizing $\mathfrak t_0$ then forces the compact part into $\mathfrak t_0$ by maximality. This self-centralizing toral algebra is Cartan, with maximal split part by construction. Now decompose the complexified adjoint representation into absolute root spaces and collect the weights with the same restriction. Each absolute root space has complex dimension one, and complexification preserves the stated dimension count.
 \end{proofnote}
 
-
-\begin{theorem}[一般 Cartan 的选择]\label{S-cartan}
+\begin{theorem}[Stable representatives of real Cartan subalgebras]\label{S-cartan}
 \uses{S-global,S-root}
-在本章群类，每个实 Cartan 子代数共轭于一个 $\theta$ 稳定者。对稳定者有 $\mathfrak h_0=(\mathfrak h_0\cap\mathfrak k_0)\oplus(\mathfrak h_0\cap\mathfrak p_0)$，各 Cartan 未必彼此共轭。覆盖的 Cartan 取整个 $p^{-1}H$；其 Lie 代数比较只决定单位分支的局部结构。
+For connected real semisimple $G$ with finite center, each real Cartan subalgebra is conjugate to a $\theta$-stable one. A stable representative splits as
+$\mathfrak h_0=(\mathfrak h_0\cap\mathfrak k_0)\oplus(\mathfrak h_0\cap\mathfrak p_0)$.
 \record{S-cartan}{Knapp, Lie Groups Beyond an Introduction, Props. 6.59, 6.61, 6.64; VII.8}{Structure.StableCartan}
 \evidence{source}
-\audit{Cartan 子代数共轭到稳定者不等于全体 Cartan 互相共轭。}
+\audit{Conjugacy to a stable representative does not imply conjugacy of all real Cartans. For a finite cover take the whole inverse image of the Cartan subgroup.}
 \end{theorem}
-
 \begin{proofnote}{S-cartan}{reference}
-\uses{S-global,S-root}
-Knapp 第二版命题 6.59（p.386）在复化代数中比较实形式的共轭与保持指定 Cartan 的紧实形式共轭，通过共轭两对合构造把给定 Cartan 送到 $\theta$ 稳定者的实内自同构。这一专门的存在性结论在本章按文献使用。因 $G$ 连通，内自同构可由群元素实现。稳定后分别施加 $(1\pm\theta)/2$ 就得到两直和项；这一步不需要重新选择 Cartan。在覆盖上取全逆像的分支和群律须用覆盖数据恢复。
+The existence step is Knapp, Proposition 6.59, p.386. Comparison of the conjugation defining the given real form with a compact conjugation preserving the Cartan produces a real inner automorphism carrying it to a stable subalgebra. Such an inner automorphism is realized by a product of adjoint exponentials in the connected group. The two projectors $(1\pm\theta)/2$ then preserve the resulting Cartan and give the direct sum.
 \end{proofnote}
 
-
-\begin{theorem}[实 Cartan 共轭类为何有限]\label{S-cartanFinite}
+\begin{theorem}[Finiteness of real Cartan classes]\label{S-cartanFinite}
 \uses{S-cartan,S-maxFlat,S-weight}
-在连通实半单群中，把 $\theta$ 稳定 Cartan 子代数的裂部分 $\mathfrak b=\mathfrak h_0\cap\mathfrak p_0$ 移入固定 $\mathfrak a_0$。令 $I(\mathfrak b)=\{\alpha\in\Sigma:\alpha|_{\mathfrak b}=0\}$，则 $\mathfrak b=\bigcap_{\alpha\in I(\mathfrak b)}\ker\alpha$（交取在 $\mathfrak a_0$ 内）。右边由权空间分解中心化 $Z_{\mathfrak g_0}(\mathfrak b)$，故中心化 $\mathfrak h_0$，于是包含于自中心化的 $\mathfrak h_0$。反向包含直接成立。固定 $\mathfrak b$ 后，$\mathfrak h_0\cap\mathfrak k_0$ 是 $Z_{\mathfrak k_0}(\mathfrak b)$ 内极大交换子代数，所有选择在紧中心化子的单位分支下共轭。有限根集只有有限多个子集，故实 Cartan 子代数只有有限多个共轭类。
+After conjugating a stable Cartan, its split part $\mathfrak b$ lies in the fixed $\mathfrak a_0$ and satisfies
+\[
+ \mathfrak b=\bigcap_{\alpha\in\Sigma,\ \alpha|_{\mathfrak b}=0}\ker\alpha .
+\]
+The split part determines the Cartan up to compact conjugacy inside its centralizer. Consequently there are finitely many conjugacy classes of real Cartans.
 \record{S-cartanFinite}{Knapp, Lie Groups Beyond an Introduction, Lems. 6.62--63, Prop. 6.64}{Structure.RealCartanFiniteClasses}
 \evidence{source}
-\audit{这是有限性而非对根子集的双射。提升 Cartan 群之后还要计算群的分支、中心扩张及稳定子表示。}
+\audit{Distinct intersections can still give conjugate Cartans. This argument bounds the number of classes without counting them.}
 \end{theorem}
-
 \begin{proofnote}{S-cartanFinite}{complete}
-\uses{S-cartan,S-weight,S-maxFlat}
-把 Cartan 换成 $\theta$ 稳定的，再把其裂部分 $\mathfrak b$ 放入固定极大裂空间。设 $D$ 为所有在 $\mathfrak b$ 上为零的限制根的核在 $\mathfrak a_0$ 内的交。若 $X\in D$，则按权分解，它既中心化整个零权块，又中心化每个根在 $\mathfrak b$ 上消失的权块。因此它中心化 $Z_{\mathfrak g_0}(\mathfrak b)$，特别是其中的 Cartan。实半单代数的 Cartan 自中心化，故 $X$ 在该 Cartan 中，又属于 $\mathfrak p_0$，于是 $X\in\mathfrak b$。反包含由 $D$ 的定义得到。由于根集有限，可取的 $\mathfrak b$ 只有有限多个。固定 $\mathfrak b$ 后，Cartan 的紧部分是 $Z_{\mathfrak k_0}(\mathfrak b)$ 中极大交换的，因为与两部分均交换者中心化整个 Cartan。用紧连通群 $Z_K(\mathfrak b)^0$ 的极大环面共轭定理，使各紧部分共轭且固定 $\mathfrak b$。这给所需的有限性，不必把每个根子集都实现为裂部分。
+Use \ref{S-cartan}, extend the split part to a maximal abelian subspace and use \ref{S-maxFlat}. The right-hand side centralizes the entire centralizer of $\mathfrak b$ by the restricted weight decomposition. In particular it centralizes $\mathfrak h_0$. The Cartan is self-centralizing, so that side lies in $\mathfrak h_0\cap\mathfrak p_0=\mathfrak b$. The opposite inclusion follows from the definition. Now the compact part is maximal abelian in $Z_{\mathfrak k_0}(\mathfrak b)$, again by self-centralization. The maximal torus theorem for $Z_K(\mathfrak b)^0$ conjugates any two choices while preserving $\mathfrak b$. Finitely many subsets of $\Sigma$ give the finiteness assertion.
 \end{proofnote}
 
+\section{Nilpotent coordinates and the Iwasawa decomposition}\label{sec:S-nilBCH}
 
-\section{三角坐标与 Iwasawa 分解}\label{sec:S-nilBCH}
-
-\begin{theorem}[正权括号与幂零指数坐标]\label{S-nilBCH}
+\begin{theorem}[Nilpotent exponential coordinates]\label{S-nilBCH}
 \uses{S-weight}
-取正则 $H_0\in\mathfrak a_0$，以 $\alpha(H_0)>0$ 定义正根，令 $\mathfrak n$ 为正权空间之和。伴随算子 $\mathrm{ad}\,X$（$X\in\mathfrak n$）在按权值下降排列的基中严格上三角。令 $N$ 为对应的连通解析子群；对任意有该半单 Lie 代数的连通群，$\exp:\mathfrak n\to N$ 是微分同胚，群乘法在此坐标下是有限 BCH 多项式。
+Order the restricted roots by a regular $H_0$ and let $\mathfrak n$ be the sum of the positive spaces. In any connected group with the given semisimple algebra, $\exp:\mathfrak n\to N$ is a diffeomorphism onto the connected analytic subgroup. Multiplication in these coordinates is the finite Baker--Campbell--Hausdorff polynomial.
 \record{S-nilBCH}{Knapp VI.4, Prop. 6.40, Lemma 6.45 and Thm. 6.46, pp. 373--376}{Structure.PositiveNilpotentChart}
 \evidence{derived}
-\audit{可靠陈述。正权严格上升及有限个权保证幂零；半单性保证伴随代数表示忠实。一般幂零 Lie 群的指数可能有周期。}
+\audit{The nilpotent subgroup is simply connected even if the ambient group is not.}
 \end{theorem}
-
 \begin{proofnote}{S-nilBCH}{complete}
-\uses{S-weight}
-按 $\alpha(H_0)$ 从大到小给所有实权空间（含零权）排序。若 $X\in\mathfrak g_\alpha$，则 Jacobi 恒等式给 $[X,\mathfrak g_\beta]\subset\mathfrak g_{\alpha+\beta}$，不存在的权空间作零。每个正根分量都严格升高权值，故 $\mathrm{ad}(\mathfrak n)$ 在此排序下是严格上三角矩阵李代数的子代数。半单性使 $\mathrm{ad}$ 单射；严格上三角矩阵的足够长乘积为零，所以 $\mathfrak n$ 的足够长迭代括号也为零。
-在严格上三角矩阵和上幺三角矩阵间，指数和对数是互逆的有限多项式。对 $X,Y\in\mathfrak n$，BCH 恒等式此时截断，给
-$\log(\exp(\mathrm{ad}X)\exp(\mathrm{ad}Y))=\mathrm{ad}(\mathrm{BCH}(X,Y))$。
-因此 $\exp_G X\exp_G Y$ 与 $\exp_G(\mathrm{BCH}(X,Y))$ 之比在 $\ker\mathrm{Ad}$。这个核的 Lie 代数为零，故它离散；上述比值连续依赖 $(X,Y)$，在 $(0,0)$ 取单位，因而恒为单位。指数像遂是连通子群，并生成实际解析子群 $N$。其逆是先取伴随矩阵的有限对数，再用 $\mathrm{ad}$ 在线性像上的逆；这同时给单射和光滑性。这个证明保留 $G$ 中的指数，故在非线性覆盖上也可用。
+Order all weight spaces, including zero, by decreasing value on $H_0$. The bracket adds weights, so $\operatorname{ad}X$ is strictly upper triangular for $X\in\mathfrak n$. Brackets of sufficiently large length vanish. The finite Baker--Campbell--Hausdorff law integrates $\mathfrak n$ on its underlying vector space. Its homomorphism into $G$ is $X\mapsto\exp_G X$ and has image $N$. From the image recover $\operatorname{ad}X$ by the finite logarithm of the unipotent adjoint matrix. The adjoint differential is injective by semisimplicity. This provides a smooth inverse and excludes any hidden period.
 \end{proofnote}
 
-\begin{theorem}[三角坐标确定闭的可解子群]\label{S-closedAN}
-\uses{S-nilBCH}
-设 $G$ 连通、$\mathfrak g_0$ 半单。在上述选择下，$(H,X)\mapsto\exp_G H\exp_G X$ 将 $\mathfrak a_0\times\mathfrak n$ 微分同胚到闭嵌入子群 $AN$；$A$ 正规化 $N$ 且 $A\cap N=\{1\}$。在伴随像中，各正对角块读出 $e^{\alpha(H)}$；除去对角部分，在幺幂矩阵上取有限对数得到 $\mathrm{ad}\,X$。
+\begin{theorem}[The closed triangular subgroup]\label{S-closedAN}
+\uses{S-nilBCH,S-weight}
+For connected real semisimple $G$, multiplication in exponential coordinates is a diffeomorphism
+$\mathfrak a_0\times\mathfrak n\to AN$ onto a closed embedded subgroup. The split group normalizes $N$ and $A\cap N=\{1\}$.
 \record{S-closedAN}{Knapp VI.4, Lemma 6.45 and proof of Thm. 6.46, pp. 374--376}{Structure.ClosedSolvableAN}
 \evidence{derived}
-\audit{可靠陈述。这里限制权张满裂方向的对偶。可先在伴随矩阵群取对角与对数，再由群中指定的指数恢复坐标；没有将总群预设为线性。}
+\audit{The semisimple hypothesis lets the diagonal adjoint entries recover every split coordinate. A separate projection is needed for the split center.}
 \end{theorem}
-
 \begin{proofnote}{S-closedAN}{complete}
-\uses{S-nilBCH,S-weight}
-$A$ 的共轭乘每个正权空间以正标量，所以 $A$ 正规化 $N$，且 $AN$ 是群。在上一条的有序权基中，$\mathrm{Ad}(\exp_G H\exp_G X)$ 上三角，$\beta$ 权块对角值为 $e^{\beta(H)}$。限制根张满 $\mathfrak a_0^*$：若 $H$ 被所有根消去，则 $\mathrm{ad}(H)$ 在零权和所有非零权上都为零，半单性给 $H=0$。由一组线性无关限制根的对角值取实对数可光滑恢复 $H$。删去 $\mathrm{Ad}(\exp_G H)$ 后由幺幂对数光滑恢复 $X$。于是参数单值且光滑嵌入；若 $A$ 中的元素也在 $N$ 中，其所有对角值均为一，故 $H=0$。
-若 $\exp_G H_j\exp_G X_j$ 在 $G$ 收敛，则伴随矩阵收敛到可逆的上三角矩阵。各对角极限非零且为正，上述实对数给 $H_j\to H$。剥去对角部分后，幺幂矩阵的有限对数使 $\mathrm{ad}(X_j)$ 收敛到闭线性子空间 $\mathrm{ad}(\mathfrak n)$ 的一个元，故 $X_j\to X\in\mathfrak n$。群中原极限即为 $\exp_G H\exp_G X$。Lie 群一阶可数，序列判据给闭性。
+Conjugation by $\exp H$ multiplies the $\alpha$-space by $e^{\alpha(H)}$, proving normalization. In the ordered weight basis the matrix of $\operatorname{Ad}(\exp H\exp X)$ is triangular with diagonal blocks $e^{\alpha(H)}$. Their logarithms recover $H$ because the roots span the split dual. Dividing out that diagonal and applying the unipotent logarithm recovers $X$ by \ref{S-nilBCH}. This proves smooth inversion, uniqueness and trivial intersection.
+
+If such products converge in $G$, their adjoint matrices converge to an invertible triangular matrix. The limiting diagonal entries are positive since they are nonnegative and none can vanish. The two recovery formulas therefore converge. Continuity of multiplication identifies the original limit with the product of the recovered limits. This proves closedness in $G$ itself.
 \end{proofnote}
 
-\begin{theorem}[可解子群在对称空间上的单传递]\label{S-openClosedAN}
-\uses{S-closedAN,S-global}
-对本章连通半单有限中心群，$AN\to G/K,\ b\mapsto bK$ 是微分同胚。$\mathfrak g_0=\mathfrak k_0\oplus(\mathfrak a_0+\mathfrak n)$ 是实向量空间直和；轨道开，且 $AN$ 闭、$K$ 紧使 $ANK$ 闭。稳定子平凡由紧正交矩阵与正对角上三角矩阵的交及伴随坐标的单射得到。
+\begin{theorem}[Simple transitivity of the triangular subgroup]\label{S-openClosedAN}
+\uses{S-closedAN,S-global,S-weight}
+For connected semisimple $G$ with finite center the orbit map $AN\to G/K$, $b\mapsto bK$, is a diffeomorphism.
 \record{S-openClosedAN}{Knapp VI.4, Lemmas 6.44--45, Thm. 6.46; orbit form of the argument}{Structure.SolvableTransitiveAction}
 \evidence{derived}
-\audit{可靠陈述。此处用总群内的紧性作闭像；无限中心时应在伴随群应用此论证，再提升。商的单传递与 Weyl 群的反射生成是独立步骤。}
+\audit{Closedness of the orbit uses compactness of $K$. Openness alone gives only a local coordinate chart.}
 \end{theorem}
-
 \begin{proofnote}{S-openClosedAN}{complete}
-\uses{S-closedAN,S-global,S-weight}
-先验算单位陪集处的微分。零权空间在 $\mathfrak p_0$ 的部分是 $\mathfrak a_0$，因为任一与 $\mathfrak a_0$ 交换的 $\mathfrak p_0$ 元都在该极大交换空间内。每对相反的非零权空间被 $\theta$ 互换，负权元 $V$ 可写为 $(V+\theta V)-\theta V\in\mathfrak k_0+\mathfrak n$。比较正负根分量以及零权两种符号，得 $\mathfrak g_0=\mathfrak k_0\oplus(\mathfrak a_0+\mathfrak n)$。故 $b\mapsto bK$ 在单位处微分为同构；平移表明在每点亦然。
-伴随表示中取适配权分解的 Cartan 正交基。$K$ 的像正交，$AN$ 的像上三角且对角正。上三角正交矩阵的首列只有首项非零，其范数为一，首项为正故为一；与其余列正交再在余块归纳即得恒等矩阵。由上条坐标恢复，$AN\cap K=\{1\}$，故轨道映射单射。
-轨道由局部逆定理是开集。其在 $G$ 中的全逆像为 $ANK$；若 $b_j k_j$ 收敛，由紧性取 $k_j$ 的收敛子列，所得 $b_j$ 子列收敛到闭群 $AN$ 中，故 $ANK$ 闭。由于 $G/K$ 连通，非空开闭轨道覆盖全空间。双射的局部微分同胚有光滑逆。此法仅用限制根的线性分解；Bruhat 分解无需先行。
+The zero restricted space is $\mathfrak m_0\oplus\mathfrak a_0$. In each pair of opposite spaces the fixed vectors of $\theta$ are the $X+\theta X$ with $X$ in the positive space. Thus $\mathfrak g_0=\mathfrak k_0\oplus(\mathfrak a_0+\mathfrak n)$ as vector spaces. The orbit differential is invertible at $1$, hence everywhere. The orbit is open. Its preimage $ANK$ is closed since $AN$ is closed and $K$ compact. Connectedness of $G/K$ proves transitivity. In an orthonormal weight basis a matrix both orthogonal and triangular with positive diagonal is the identity. By the recovery formulas of \ref{S-closedAN} this forces $AN\cap K=\{1\}$. The orbit map is a bijective local diffeomorphism.
 \end{proofnote}
 
-
-\begin{theorem}[Iwasawa 坐标]\label{S-kan}
-\uses{S-openClosedAN}
-选正则 $H_0$ 取 $\Sigma^+=\{\alpha:\alpha(H_0)>0\}$，$\mathfrak n=\bigoplus_{\alpha>0}\mathfrak g_\alpha$。根空间括号相加给出幂零性。对应解析子群 $A,N$ 闭且单连通，指数在二者上分别给出全局坐标；乘法 $K\times A\times N\to G$ 为微分同胚。先由根分解证微分可逆，再用正对角、上幺三角与紧因子的交及闭像完成整体步骤。
+\begin{theorem}[The Iwasawa diffeomorphism]\label{S-kan}
+\uses{S-openClosedAN,S-closedAN}
+For connected semisimple $G$ with finite center and a fixed positive restricted system, multiplication is a diffeomorphism $K\times A\times N\to G$. Both $A$ and $N$ are closed and simply connected with global exponential coordinates.
 \record{S-kan}{Knapp, Lie Groups Beyond an Introduction, VI.4, Thm. 6.46}{Structure.Iwasawa}
 \evidence{source}
-\audit{对 AN 到 G/K 的轨道坐标取逆并重排 N、A 得 KAN；若紧方向不紧，先下推到伴随群再参见 S-lift。}
+\audit{The order of the factors is fixed. Subsequent changes of variables track the corresponding modular factor.}
 \end{theorem}
-
 \begin{proofnote}{S-kan}{complete}
-\uses{S-openClosedAN,S-closedAN}
-给 $g\in G$，将 $g^{-1}K$ 送入上条的逆映射得唯一 $b\in AN$，故 $g^{-1}=bk$，$k=b^{-1}g^{-1}\in K$。对 $b^{-1}\in AN$ 应用闭嵌入坐标，唯一写成 $an$，遂得 $g=k^{-1}an$。所用取逆、商投影和两个逆坐标均光滑，因此这是所求乘法映射的光滑逆。分别令另一个坐标为零，$A$ 与 $N$ 即为闭子空间的指数坐标像，均单连通。限于伴随群的线性短证也可给出此结论，但回到非线性总群必须再恢复中心方向；上述方法直接保留 $K$ 的全部元素。
+Apply \ref{S-openClosedAN} to $g^{-1}K$. There is a unique $b\in AN$ with $g^{-1}=bk$ for some $k\in K$, and both $b$ and $k=b^{-1}g^{-1}$ depend smoothly on $g$. Invert to get $g=k^{-1}b^{-1}$ and factor $b^{-1}$ uniquely by \ref{S-closedAN}. The two coordinate axes of its global chart are closed vector spaces, giving the assertions about $A,N$.
 \end{proofnote}
 
-
-\begin{theorem}[双紧陪集与闭正室]\label{S-cartanProjection}
-\uses{S-global,S-maxFlat,S-weyl}
-在本章群类中，对每个 $g\in G$，唯一 $H\in\overline C$ 使 $g=k_1\exp(H)k_2$。极分解和极大裂方向共轭给存在；同一双陪集的两个裂因子由极分解唯一性在 $K$ 下共轭。在其中一个裂因子的中心化子内共轭两个极大裂方向，得到原来两个裂因子在 $N_K(A)$ 下共轭。每个 Weyl 轨道只与闭正室相交于一点。若 $H$ 正则，则固定 $H$ 的紧因子对仅差 $(k_1,k_2)\mapsto(k_1m,m^{-1}k_2)$，$m\in Z_K(A)$。
+\begin{theorem}[The Cartan projection as a distance coordinate]\label{S-cartanProjection}
+\uses{S-global,S-maxFlat,S-weyl,S-geodesics}
+Fix a positive chamber $C$. For connected semisimple $G$ with finite center every $g$ has a unique $\mu(g)\in\overline C$ such that $g=k_1\exp(\mu(g))k_2$. One has
+\[
+ d(o,go)=\|\mu(g)\|,\qquad
+ d(gK,hK)=\|\mu(g^{-1}h)\|.
+\]
+For a regular middle factor the only freedom in the compact factors is $(k_1,k_2)\mapsto(k_1m,m^{-1}k_2)$ with $m\in M=Z_K(A)$.
 \record{S-cartanProjection}{Knapp, Lie Groups Beyond an Introduction, VII.3, Lem. 7.38, Thm. 7.39}{Structure.CartanProjection}
 \evidence{source}
-\audit{奇异 $H$ 的紧稳定子扩大到 $Z_K(H)$。本条中间因子是 Cartan 投影，区别于单侧 Iwasawa 坐标。}
+\audit{At a singular point the stabilizer is $Z_K(\mu(g))$. The one-sided Iwasawa coordinate generally differs from the Cartan projection.}
 \end{theorem}
-
 \begin{proofnote}{S-cartanProjection}{complete}
-\uses{S-global,S-maxFlat,S-weyl}
-由极分解写 $g=k\exp X$，再将含 $X$ 的极大非紧交换空间共轭入 $\mathfrak a_0$。由 Weyl 群在室上传递并取闭包，可把指数移入 $\overline C$，得存在性。若 $\exp X=k_1\exp Y\, k_2$，$X,Y\in\mathfrak a_0$，右边写为 $k_1k_2\exp(\mathrm{Ad}(k_2^{-1})Y)$。极分解唯一性给 $k_1k_2=1,\ X=\mathrm{Ad}(k_2^{-1})Y$。
-在 $Z_{\mathfrak g_0}(X)\cap\mathfrak p_0$ 中，$\mathfrak a_0$ 与 $\mathrm{Ad}(k_2^{-1})\mathfrak a_0$ 都极大交换。前项的紧群极值论证在此仍适用：用紧群 $Z_K(X)^0$，正则元只须在该中心化子代数中正则，不变型在其紧部分仍负定。故可用固定 $X$ 的紧元将后一个空间送回前一个。由此 $X,Y$ 属于一个限制 Weyl 轨道。若 $Y,wY$ 同在闭室，则 $Y$ 在 $\overline C\cap w^{-1}\overline C$。取 $Y$ 的充分小邻域避开不经过 $Y$ 的墙，在这个邻域内逐墙从 $C$ 走到 $w^{-1}C$；每个反射固定 $Y$，乘积由室的单传递必为 $w^{-1}$。故 $wY=Y$。这证明中间坐标唯一。若该点正则，中心化它的紧元保持 $\mathfrak a_0$（其在 $\mathfrak p_0$ 中的中心化子），且在开室中固定一点，故限制 Weyl 元为一。由极分解的同一比较，两组紧因子相差所述的 $m$。
+Polar coordinates and \ref{S-maxFlat} put the noncompact vector into $\mathfrak a_0$. The reflection group moves it into the closed chamber. Conversely if $\exp X$ and $\exp Y$ lie in one double coset, uniqueness of the polar factors shows that $X,Y$ are compact-conjugate. Inside the centralizer of $X$, the original maximal abelian subspace and the one transported from $Y$ are both maximal. Apply the extremum argument of \ref{S-maxFlat} in this centralizer with $Z_K(X)^0$. It applies since the invariant form still has the required signs there. We can therefore choose the conjugating element to normalize $\mathfrak a_0$.
+
+If $Y,wY$ both lie in $\overline C$, move between $C$ and $w^{-1}C$ in a small ball about $Y$ meeting only walls through $Y$. The product of successive wall reflections fixes $Y$ and equals $w^{-1}$ by simple transitivity. Thus $wY=Y$. For regular $Y$ its compact stabilizer normalizes its tangent centralizer $\mathfrak a_0$ and stabilizes the unique chamber containing $Y$. The stabilizer in $K$ is therefore $M$, giving the stated freedom.
+
+Finally $K$ fixes $o$. By \ref{S-geodesics} and Hopf--Rinow the unique geodesic segment from $o$ to $\exp Y\,o$ is minimizing and has length $\|Y\|$. Translation gives the second distance identity.
 \end{proofnote}
 
+\section{Bruhat orbits, faces and standard parabolics}\label{sec:S-nilOrbit}
 
-\section{Bruhat 轨道与实抛物}\label{sec:S-nilOrbit}
-
-\begin{theorem}[幂零坐标中的正规化方程]\label{S-nilOrbit}
+\begin{theorem}[Triangular inversion along a regular split orbit]\label{S-nilOrbit}
 \uses{S-kan,S-weight}
-对限制正则 $H\in\mathfrak a_0$，$N\to\mathfrak n,\ n\mapsto\mathrm{Ad}(n)H-H$ 是微分同胚。用指数写 $n=\exp X$，按相对于简单限制根的高度排列 $X$ 的分量。输出的 $\alpha$ 分量等于 $-\alpha(H)X_\alpha$ 加只含较低高度分量的多项式。按高度解一次线性方程即可给出全局逆。
+For restricted regular $H\in\mathfrak a_0$, the map
+$N\to\mathfrak n$, $n\mapsto\operatorname{Ad}(n)H-H$,
+is a diffeomorphism with polynomial inverse in exponential coordinates.
 \record{S-nilOrbit}{Knapp, Lie Groups Beyond an Introduction, Lem. 7.42, proof of Thm. 7.40}{Structure.NilpotentConjugationChart}
 \evidence{source}
-\audit{只需 $\mathrm{ad}(H)$ 在 $\mathfrak n$ 可逆及正分次；在墙上相应高度方程可能退化。}
+\audit{The inverse divides by $\alpha(H)$ and therefore requires regularity.}
 \end{theorem}
-
 \begin{proofnote}{S-nilOrbit}{complete}
-\uses{S-kan,S-weight}
-对 $n=\exp X$，沿高度分解 $X=\sum X_\alpha$。用 $\exp(\mathrm{ad} X)H-H$ 的有限展开，首项 $[X,H]$ 在权 $\alpha$ 上为 $-\alpha(H)X_\alpha$。每个二次及以上项在此权处均由两个或更多正根相加给出，其各自高度严格小于 $\alpha$ 的高度。指定目标 $Y$ 后，从最小高度开始，递归把已求得分量代入高次项，再除以 $-\alpha(H)$，每步唯一求出 $X_\alpha$。有限高度给出多项式逆，指数坐标把它搬回 $N$。
+Write $n=\exp X$. In the finite expansion of $\exp(\operatorname{ad}X)H-H$ the component of root $\alpha$ has linear term $-\alpha(H)X_\alpha$. Each term of degree at least two is formed from positive roots adding up to $\alpha$. Each of those roots has strictly smaller height. In order of increasing height, subtract the already determined terms and divide the remaining component by $-\alpha(H)$. This gives exactly one solution in every root space and constructs the inverse polynomial.
 \end{proofnote}
 
-
-\begin{theorem}[Bruhat 胞腔]\label{S-bruhat}
+\begin{theorem}[Bruhat cells of the real flag manifold]\label{S-bruhat}
 \uses{S-kan,S-weyl,S-nilOrbit}
-令 $M=Z_K(A)$，$P_0=MAN$。对 $W=N_K(A)/M$ 中每个 $w$ 任选代表 $\dot w$。$G$ 是 $P_0\dot w P_0$ 的无交并；$N\cap\dot w N^-\dot w^{-1}$ 到相应 $G/P_0$ 胞腔的映射 $n\mapsto n\dot w P_0$ 是微分同胚。其维数为 $\sum_{\alpha>0,\,w^{-1}\alpha<0}\dim_{\mathbb R}\mathfrak g_\alpha$。对最长元所在的开胞腔，维数等于 $\dim_{\mathbb R}\mathfrak n$。
+For connected semisimple $G$ with finite center put $M=Z_K(A)$ and $P_0=MAN$. The double cosets $P_0\dot w P_0$ for $w\in W=N_K(A)/M$ partition $G$. The corresponding cell of $G/P_0$ is parametrized diffeomorphically by
+\[
+ N\cap\dot wN^-\dot w^{-1}\longrightarrow G/P_0,\qquad
+ n\longmapsto n\dot wP_0 .
+\]
+Its real dimension is $\sum_{\alpha>0,\ w^{-1}\alpha<0}\dim_{\mathbb R}\mathfrak g_\alpha$. The longest element gives an open cell of dimension $\dim\mathfrak n$.
 \record{S-bruhat}{Knapp, Lie Groups Beyond an Introduction, VII.4, Thm. 7.40, Lems. 7.42--44}{Structure.BruhatCells}
 \evidence{source}
-\audit{Weyl 群、正根与最小实抛物均按同一 A、N 取定；分支情形待扩展。}
+\audit{Lengths count reflecting hyperplanes. The dimension calculation counts all real root spaces including multiple roots.}
 \end{theorem}
-
 \begin{proofnote}{S-bruhat}{reference}
-\uses{S-kan,S-weyl,S-nilOrbit}
-采用 Knapp VII.4 定理 7.40（p.461）及其引理 7.42--44，对极小抛物得双陪集的穷尽和按 Weyl 元的无重复性。这里的文献输入包含把任一旗送到某个代表元轨道的步骤；单靠 $N$ 上的三角坐标尚不能给出这种穷尽。
-在 $\dot wP_0$ 的 $N$ 轨道上，稳定子的李代数为正根中满足 $w^{-1}\alpha>0$ 的空间直和。正根按 $w^{-1}\alpha<0$ 和 $w^{-1}\alpha>0$ 分两组，每组在根相加成根时封闭。把前组和后组按此顺序各取一个指数，BCH 后逐高度恢复两组坐标，因此相应两子群的乘积给 $N$ 的全局坐标。稳定子在这些指数坐标中恰是第二子群（下推至 $\dot w^{-1}N\dot w$，用相应根三角分解）。故第一子群参数化该胞腔，实维数按第一组实际根重数求和。
+The global partition and disjointness are Knapp VII.4, Theorem 7.40 and Lemmas 7.42--44. The triangular orbit calculation alone would not establish exhaustion. The factors $M,A$ stabilize $\dot wP_0$, leaving an $N$-orbit. Its stabilizer is $N\cap\dot wN\dot w^{-1}$ by the root description of the minimal parabolic in that theorem.
+
+Separate the positive roots according to the sign of $w^{-1}\alpha$. Each part is closed under sums which are roots. Multiply the exponential of an element of the negative-sign part by one of the positive-sign part. In the logarithm of the product, the height-$h$ term is the sum of their height-$h$ components plus terms determined at lower heights. Projection to the two disjoint sets of root spaces recovers these components uniquely and smoothly. The second factor is exactly the stabilizer. The first therefore gives global coordinates on the cell. Summing its real root dimensions proves the formula.
 \end{proofnote}
 
-
-\begin{theorem}[非约化秩一的胞腔维数]\label{S-nonreducedCell}
+\begin{theorem}[The contribution of a double root to a real cell]\label{S-nonreducedCell}
 \uses{S-bruhat,S-rootInteger}
-令 $G=SU(J)$，其中 $J_{13}=J_{31}=J_{22}=1$ 而其余元为零。对通常 Cartan 对合，$H=\operatorname{diag}(1,0,-1)$ 张成极大裂方向。令 $\alpha(H)=1$，则 $\mathfrak g_\alpha=\{zE_{12}-\bar z E_{23}:z\in\mathbb C\}$，$\mathfrak g_{2\alpha}=\{itE_{13}:t\in\mathbb R\}$。非恒等 Weyl 元的 Coxeter 长度为一，对应的实 Bruhat 胞腔维数为三。
+Let $J$ have entries $J_{13}=J_{31}=J_{22}=1$ and all others zero. In $SU(J)$, $H=\operatorname{diag}(1,0,-1)$ spans a maximal split direction. For $\alpha(H)=1$ the positive spaces are
+\[
+ \mathfrak g_\alpha=\{zE_{12}-\overline z E_{23}:z\in\mathbb C\},
+ \quad \mathfrak g_{2\alpha}=\{itE_{13}:t\in\mathbb R\}.
+\]
+The nontrivial Weyl element has length one but its real Bruhat cell has dimension three.
 \record{S-nonreducedCell}{Knapp VI.4, SU(p,q) example after Prop. 6.40 and VI.5, remark after Cor. 6.53; explicit matrix model}{Structure.NonreducedCellDimension}
 \evidence{derived}
-\audit{可靠算例。由 $X^*J+JX=0$ 及迹零直接核算；与 $H$ 对易的 Hermitian 元只有该实直线。在使用 Coxeter 长度作为几何次数前，必须指明实旗流形还是复旗簇。}
+\audit{This calculation explains the multiplicities in the preceding formula.}
 \end{theorem}
-
 \begin{proofnote}{S-nonreducedCell}{complete}
-\uses{S-bruhat,S-rootInteger}
-$J^2=1$ 且特征值为两个 $1$ 与一个 $-1$，通常的 $X\mapsto-X^*$ 保持 $\mathfrak{su}(J)$。$H^*J+JH=0$，故 $H$ 在其 $\mathfrak p_0$ 内。在全矩阵代数中与 $H$ 对易的只有对角矩阵；其中 Hermitian 者的三个对角项为实数。代入 $X^*J+JX=0$ 得首尾相反且中间为零，所以在 $\mathfrak p_0$ 中的中心化子为 $\mathbb RH$。这证明极大性。
-$\mathrm{ad}(H)E_{ij}=(H_{ii}-H_{jj})E_{ij}$。权一候选为 $zE_{12}+wE_{23}$，幺正条件给 $w=-\bar z$；权二候选 $uE_{13}$ 满足 $u+\bar u=0$。两类均迹零，重数分别为二与一，无其他正权。秩一的反射使这两个权同时变负。旗空间轨道公式因而给 $2+1=3$；Coxeter 长度只数一个简单反射。因此不能将复旗簇维数读法照移至实旗流形。
+The eigenvalue of $\operatorname{ad}H$ on $E_{ij}$ is the difference of the diagonal entries. The relation $X^*J+JX=0$ couples the two entries of weight one by negative conjugation and makes the entry of weight two imaginary. A Hermitian matrix commuting with $H$ is real diagonal, and the same relation forces it to be a multiple of $H$. Thus the split subspace is maximal. The single reflection reverses both positive roots, so \ref{S-bruhat} gives dimension $2+1$.
 \end{proofnote}
 
-
-\begin{theorem}[由一个面元读出实抛物子代数]\label{S-faceGrading}
+\begin{theorem}[A face and its Levi grading]\label{S-faceGrading}
 \uses{S-weight,S-weyl}
-令 $F$ 为简单限制根子集，取 $H_F$ 在闭正室中，恰在 $F$ 上为零。按 $\mathrm{ad}(H_F)$ 的实特征值分次。零次部分 $\mathfrak l_F=Z_{\mathfrak g_0}(H_F)$ 等于 $Z_{\mathfrak g_0}(\mathfrak a_F)$，其中 $\mathfrak a_F=\bigcap_{\alpha\in F}\ker\alpha$。正次部分 $\mathfrak n_F$ 为幂零理想（在非负次部分内）；非负次部分 $\mathfrak q_F=\mathfrak l_F\oplus\mathfrak n_F$ 与其 $\theta$ 像的交为 $\mathfrak l_F$。$\mathfrak q_F$ 自正规化，因为对其正规化子的任一元素 $Y$，$[H_F,Y]\in\mathfrak q_F$ 消去了 $Y$ 的所有负次分量。
+For a subset $F$ of the simple restricted roots put $\mathfrak a_F=\bigcap_{\alpha\in F}\ker\alpha$ and choose $H_F$ in the closed chamber vanishing exactly on $F$ among the simple roots. The zero and positive parts for $\operatorname{ad}H_F$ are $\mathfrak l_F=Z_{\mathfrak g_0}(\mathfrak a_F)$ and a nilpotent algebra $\mathfrak n_F$. The nonnegative part $\mathfrak q_F=\mathfrak l_F\oplus\mathfrak n_F$ is self-normalizing, $\mathfrak n_F$ is an ideal there, and $\mathfrak q_F\cap\theta\mathfrak q_F=\mathfrak l_F$.
 \record{S-faceGrading}{Knapp, Lie Groups Beyond an Introduction, VII.7, (7.70)--(7.71), (7.77), Prop. 7.78}{Structure.StandardParabolicGrading}
 \evidence{derived}
-\audit{根在 $H_F$ 上消失恰为根在 $F$ 张成空间中；同一相对开面给同一分解。Lie 代数自正规化只决定群正规化子的 Lie 代数，其分支需用整体定理。}
+\audit{The extreme choices give the minimal subalgebra and the whole Lie algebra. Split central directions belong to every $\mathfrak a_F$.}
 \end{theorem}
-
 \begin{proofnote}{S-faceGrading}{complete}
-\uses{S-weight,S-weyl}
-简单根展开的系数对正根皆非负，对负根皆非正。于是根在 $H_F$ 上为零，当且仅当其展开支撑于 $F$；这也等价于在 $\mathfrak a_F$ 上恒为零。权分解给两个中心化子相同。若两空间的 $\mathrm{ad}(H_F)$ 度数为 $a,b$，则 Jacobi 恒等式把其括号置于 $a+b$ 度。故正度数部分是非负度数部分内的理想；足够长的正度数括号超过最大出现度数而为零。$\theta$ 交换相反度数，故非负部分与其 $\theta$ 像之交就是零度。若 $Y$ 正规化非负部分，则 $[H_F,Y]$ 亦在非负部分，因为 $H_F$ 的度为零。在负度数块上 $\mathrm{ad}(H_F)$ 可逆，推出 $Y$ 无负度数分量。相反包含由子代数性质成立，得到自正规化。
+Every positive root is a sum of simple roots with nonnegative coefficients. It vanishes on $H_F$ precisely when supported on $F$, equivalently when it vanishes on $\mathfrak a_F$. This proves the centralizer description, also for negative roots. The bracket adds eigenvalues. Thus the positive part is an ideal in the nonnegative part, and repeated positive brackets eventually exceed the largest eigenvalue. The involution reverses degrees, proving the intersection formula. If $Y$ normalizes $\mathfrak q_F$, then $[H_F,Y]\in\mathfrak q_F$. Each negative component of $Y$ is multiplied in this bracket by its nonzero degree, hence vanishes.
 \end{proofnote}
 
-
-\begin{lemma}[标准抛物代数的完整根空间与根集]\label{S-standardRootSets}
+\begin{lemma}[The subalgebras containing a minimal real parabolic]\label{S-standardRootSets}
 \uses{S-faceGrading,S-reflect,S-maxSplitCartan}
-令 $\mathfrak q_{\min}=Z_{\mathfrak g_0}(\mathfrak a_0)\oplus\mathfrak n$。对于包含 $\mathfrak q_{\min}$ 的实子代数 $\mathfrak q$，存在唯一简单限制根子集 $F$，使 $\mathfrak q$ 为 $\mathfrak q_F$。对非约化限制根和高重数根空间仍取整个实根空间。反过来这些子代数都是真实抛物代数（复化为抛物）。
+Let $\mathfrak q_{\min}=Z_{\mathfrak g_0}(\mathfrak a_0)\oplus\mathfrak n$. Each real subalgebra containing $\mathfrak q_{\min}$ is $\mathfrak q_F$ for a unique subset of the simple restricted roots. These subalgebras have parabolic complexifications.
 \record{S-standardRootSets}{Knapp VII.7, Lemmas 7.73--75 and Prop. 7.76, pp. 476--478}{Structure.StandardRootSaturation}
 \evidence{derived}
-\audit{此处尚未取群正规化子。回到群时以全正规化子为抛物的约定另见 S-man。}
+\audit{The proof treats all root multiplicities and nonreduced restricted systems. The full normalizer at group level will be calculated separately.}
 \end{lemma}
-
 \begin{proofnote}{S-standardRootSets}{complete}
-\uses{S-faceGrading,S-reflect,S-maxSplitCartan}
-$\mathfrak q$ 包含 $\mathfrak a_0$，故沿同时权分解为其与各权块的交。设 $Y$ 是某负根 $\beta$ 的交中的非零元。对 $Y$ 取实秩一三元组，使它（相差非零标量）为升算子。由有限维 $\mathfrak{sl}_2$ 字符串，升算子的平方在权 $-2,2$ 间为同构。将它用到沿 $\mathbb Z\beta$ 的根空间直和（零处含全部零权）得 $(\mathrm{ad}Y)^2\mathfrak g_{-\beta}=\mathfrak g_\beta$，故 $\mathfrak q$ 收入整个 $\mathfrak g_\beta$。这与已知包含的正权、零权合起来说明 $\mathfrak q$ 由完整根块组成。
-若 $\gamma,\beta,\beta+\gamma$ 皆为根，以非零 $X\in\mathfrak g_\gamma$ 为升算子，对 $\bigoplus_{j\in\mathbb Z}\mathfrak g_{\beta+j\gamma}$ 的复化作同一有限维分解。若 $\beta(H_\gamma)<0$，升算子在此权上单；若 $\beta(H_\gamma)\ge0$，它满射至下一权。两块非零，故括号非零。结合整块性，已收入之根的和只要为根亦收入。
-令 $F$ 为负简单根块亦收入的那些简单根。任一非简单正根 $\delta$ 可减去某个其支撑中的简单根 $\alpha$ 仍为正根：因 $(\delta,\delta)>0$ 可选 $(\alpha,\delta)>0$，秩一降算子在正权上单，给出 $\delta-\alpha$。若 $-\delta$ 已收入，上述加法闭性分别与正根 $\alpha,\delta-\alpha$ 相加，得 $-(\delta-\alpha),-\alpha$ 均收入；按高度下降得 $\delta$ 的支撑在 $F$。反向则在支撑内逐次减根，再用加法闭性合回所有负根。这样 $\mathfrak q$ 正是面分次的非负部分且 $F$ 唯一。选极大裂 Cartan，将绝对正根序取成先比较裂方向，再决定限制为零的正根。所得复 Borel 已包含在 $\mathfrak q_{\min,\mathbb C}$ 中，故各 $\mathfrak q_F$ 确为实抛物代数。
+A subalgebra $\mathfrak q$ as above is stable under the split algebra, so it decomposes by restricted weights. If it contains a nonzero $Y$ of negative root $\beta$, form the triple of \ref{S-reflect} with raising vector proportional to $Y$. On the sum of spaces of weights in $\mathbb Z\beta$, including the zero space, the square of the raising operator is an isomorphism from diagonal weight $-2$ to weight $2$ by finite-dimensional $\mathfrak{sl}_2$ theory. These two spaces are exactly the restricted spaces for $-\beta$ and $\beta$. Because the former lies in $\mathfrak q$, the whole latter space does too.
+
+The roots included in $\mathfrak q$ are closed under sums which are roots. Indeed for $\gamma,\beta,\beta+\gamma$ roots use a raising vector in the $\gamma$-space on the string $\bigoplus_j\mathfrak g_{\beta+j\gamma}$. At a negative diagonal weight the raising operator is injective. At a nonnegative weight it surjects onto the next weight space. Since both adjacent spaces are nonzero, their connecting bracket is nonzero, and the preceding full-space argument applies.
+
+Let $F$ consist of simple roots whose negatives occur. A nonsimple positive root $\delta$ admits a simple root $\alpha$ in its support with $(\delta,\alpha)>0$, since $(\delta,\delta)>0$. The lowering operator for $\alpha$ is injective at that positive weight, giving the positive root $\delta-\alpha$. If $-\delta$ occurs, adding $\alpha$ and $\delta-\alpha$ separately proves occurrence of $-(\delta-\alpha)$ and $-\alpha$. Induction on height gives support in $F$. Conversely the same subtraction and induction, followed by addition of negative roots, gives every negative root supported on $F$. This is exactly \ref{S-faceGrading} and determines $F$. Finally order the absolute roots of \ref{S-maxSplitCartan} by their split restriction first. The resulting complex Borel lies in the complexified minimal subalgebra. Every listed complexification is therefore parabolic.
 \end{proofnote}
 
-\begin{lemma}[裂中心的实字符坐标与 Levi 分支]\label{S-leviProjection}
+\begin{lemma}[Separating the split center of a Levi subgroup]\label{S-leviProjection}
 \uses{S-faceGrading,S-weight,S-theta}
-对具有全局 Cartan 坐标 $K\times\mathfrak p_0\simeq G$ 的 Knapp VII.2 群，令 $L=Z_G(\mathfrak a_F)$、$K_L=K\cap L$。有光滑满同态 $\Phi:L\to(\mathfrak a_F,+)$，满足 $\Phi(\exp H)=H$。其核是全部连续正实字符的共同核 $M_F$；乘法 $M_F\times A_F\to L$ 是 Lie 群同构，且 $K_L\subset M_F$ 遇到 $L$ 的每一分支。
+For a group with the polar data of Knapp VII.2 put $L=Z_G(\mathfrak a_F)$ and $K_L=K\cap L$. There is a smooth homomorphism $\Phi:L\to(\mathfrak a_F,+)$ with $\Phi(\exp H)=H$. Its kernel $M_F$ is the intersection of the kernels of all continuous positive real characters of $L$. Multiplication identifies $M_F\times A_F$ with $L$ for $A_F=\exp\mathfrak a_F$. The compact subgroup $K_L$ lies in $M_F$ and meets every component of $L$.
 \record{S-leviProjection}{Knapp VII.2, Prop. 7.27, VII.7, Prop. 7.82, pp. 453--454, 481--482; period argument for the retraction}{Structure.LeviRealCharacterProjection}
 \evidence{derived}
-\audit{微分的正实方向包含基群自身的裂中心；用这一投影无需假定非零根张满全裂方向，也无需挑选字符格。}
+\audit{This recovers central split coordinates that cannot be read from the adjoint representation.}
 \end{lemma}
-
 \begin{proofnote}{S-leviProjection}{complete}
-\uses{S-faceGrading,S-weight,S-theta}
-先限制极分解。令 $T=\mathrm{Ad}(g)$，对 Cartan 正定型有 $T^*=\theta T^{-1}\theta$（由 $B$ 的不变性）。若 $g=k\exp X\in L$，则 $T$ 固定任意 $H\in\mathfrak a_F$，$\theta H=-H$ 故 $T^*$ 也固定 $H$。$\mathrm{Ad}(k)$ 正交而 $\mathrm{ad}(X)$ 自伴，于是 $T^*T=\exp(2\mathrm{ad}X)$ 固定 $H$。在实谱上 $e^{2t}=1$ 仅当 $t=0$，故 $[X,H]=0$。随即 $k\in K_L$，得到 $L=K_L\exp(\mathfrak l\cap\mathfrak p_0)$ 的极坐标及向 $K_L$ 的变形收缩。
-$\mathfrak l=Z_{\mathfrak g_0}(\mathfrak a_F)$ 约化：其复化是紧实形式中相应中心化子代数的复化，紧型 Lie 代数为约化。其中心在 $\mathfrak p_0$ 内恰为 $\mathfrak a_F$；因 $\mathfrak l$ 含 $\mathfrak a_0$，非紧中心元必先在 $\mathfrak a_0$ 内，再由 $F$ 的各根块消去 $F$ 的配对，反包含由定义。令 $\lambda:\mathfrak l\to\mathfrak a_F$ 为沿导代数和紧中心的投影。它消去括号及 $\mathfrak k\cap\mathfrak l$，在 $K_L$ 共轭下不变（$K_L$ 逐点固定 $\mathfrak a_F$ 且与 $\theta$ 交换）。将 $\lambda$ 左平移所得向量值一形式在 $L^0$ 上闭，且沿 $K_L^0$ 为零。极收缩把任意基点环路同伦到 $K_L^0$ 内，故其全部周期为零。由单位积分至各点得到 $\Phi_0$；左不变性给加法同态，微分为 $\lambda$，因而 $\Phi_0(\exp H)=H$。
-$L=K_L L^0$ 且 $K_L\cap L^0=K_L^0$。因 $\Phi_0$ 在 $K_L^0$ 上为零并在 $K_L$ 共轭下不变，置 $\Phi(ku)=\Phi_0(u)$（$k\in K_L,u\in L^0$）即良定且乘法变加法。每一个连续正实字符的对数在紧群 $K_L$ 上为零，微分杀导代数及紧中心，所以由 $\mathfrak a_F$ 上的线性泛函与 $\Phi$ 的复合给出。全部这样的泛函又都给字符，故共同核等于 $\ker\Phi$。由于 $A_F$ 在 $L$ 中心，映射 $\ell\mapsto(\ell\exp(-\Phi(\ell)),\exp\Phi(\ell))$ 是乘法的光滑逆。
+First restrict the polar coordinates to $L$. For $g=k\exp X$ in $L$ put $T=\operatorname{Ad}(g)$. The adjoint for $B_\theta$ is $\theta T^{-1}\theta$. Hence $T$ and $T^*$ both fix every $H\in\mathfrak a_F$. The compact factor is orthogonal and $\operatorname{ad}X$ self-adjoint, so $T^*T=\exp(2\operatorname{ad}X)$. On the real spectrum the equality $e^{2t}=1$ forces $t=0$. Thus $[X,H]=0$ and $k\in K_L$. Polar contraction retracts $L$ to $K_L$.
+
+The Levi algebra is reductive because its complexification is the complexification of the centralizer of $i\mathfrak a_F$ in the compact form. Its noncompact central summand is exactly $\mathfrak a_F$. Indeed such a vector commutes with $\mathfrak a_0$ and hence belongs to it, and it commutes with the root spaces of $F$. Conversely the definition of $L$ gives centrality. Project its Lie algebra to this summand along the derived algebra and compact center. The projection kills brackets and the compact algebra and is invariant under $K_L$.
+
+Left translate the projection into a closed vector-valued one-form on $L^0$. Its periods vanish because polar contraction takes every based loop into $K_L^0$, where the form vanishes. Integration from $1$ gives a homomorphism $\Phi_0$ by left invariance, with $\Phi_0(\exp H)=H$. Since $L=K_LL^0$, $K_L\cap L^0=K_L^0$ and the projection is $K_L$-invariant, $\Phi(ku)=\Phi_0(u)$ is well defined and additive on products.
+
+The logarithm of a continuous positive character vanishes on $K_L$ and its differential kills brackets and the compact center. It therefore factors through $\Phi$. All linear functionals on $\mathfrak a_F$ conversely give such logarithms. This identifies the common kernel. The inverse to multiplication is
+$\ell\mapsto(\ell\exp(-\Phi(\ell)),\exp\Phi(\ell))$.
+The second factor is central, proving the direct product assertion.
 \end{proofnote}
 
-\begin{proposition}[带裂中心及分支的 Iwasawa 坐标]\label{S-fullIwasawa}
+\begin{proposition}[Iwasawa coordinates with split center and components]\label{S-fullIwasawa}
 \uses{S-closedAN,S-openClosedAN,S-leviProjection,S-compactInner}
-在上述 Knapp 群类与极坐标假设下，对全 $K$ 有光滑分解 $G=KAN$，其中 $\mathfrak a_0$ 包含 $\mathfrak z(\mathfrak g_0)\cap\mathfrak p_0$，$A,N$ 单连通且 $AN\cap K=\{1\}$。这也适用于导解析子群未预设闭的情形。
+Under Knapp VII.2(i)--(v), multiplication $K\times A\times N\to G$ is a diffeomorphism for the full compact group and the split space containing the noncompact center. The two groups $A,N$ are simply connected and $AN\cap K=\{1\}$.
 \record{S-fullIwasawa}{Knapp VII.2, Props. 7.27 and 7.31, pp. 453--456; central projection proof}{Structure.ReductiveFullIwasawa}
 \evidence{derived}
-\audit{中心对角值不能从伴随表示读出。用实字符投影恢复此坐标；覆盖群需先提供紧 K 与整体极分解才适用这一版本。}
+\audit{No prior closedness of the connected derived analytic subgroup is needed. The central coordinate must be recovered separately.}
 \end{proposition}
-
 \begin{proofnote}{S-fullIwasawa}{complete}
-\uses{S-closedAN,S-openClosedAN,S-leviProjection,S-compactInner}
-记 $\mathfrak a_z=\mathfrak z(\mathfrak g_0)\cap\mathfrak p_0$，$\mathfrak a_s=\mathfrak a_0\cap[\mathfrak g_0,\mathfrak g_0]$。中心全被复内自同构固定，故在 $F$ 取全体简单根时，上条的 $L=G$、$\mathfrak a_F=\mathfrak a_z$。$\Phi_G$ 在 $\exp H$ 上读出 $H$ 的中心分量，并杀 $N$（其微分杀导代数）及 $K$。
-在 $\mathfrak a_s$ 上限制根张满对偶，所有正根空间均在导代数内。幂零代数的单连通 BCH 群由 Lie 群积分定理映到 $G$；复合伴随表示的有限对数给 $\mathrm{ad}|_{\mathfrak n}$，它单射，所以这张群映射也是单射并给 $N$ 的指数坐标。现对 $an$，从伴随矩阵取对角与幺幂对数恢复 $\mathfrak a_s,\mathfrak n$ 两个分量，从 $\Phi_G$ 恢复 $\mathfrak a_z$。三组连续光滑坐标同时给单射、闭像与光滑逆，正如 S-closedAN 的收敛序列论证。若 $an\in K$，则伴随像既紧正交又正对角上三角，只能为单位；$\Phi_G(an)=0$ 又去掉中心分量，故 $an=1$。
-权分解仍给 $\mathfrak g_0=\mathfrak k_0\oplus(\mathfrak a_0+\mathfrak n)$；$AN$ 的单位陪集轨道开，由闭性和 $K$ 紧也闭。极分解使 $G/K$ 连通（每一陪集均可沿其极坐标连至单位陪集），故该轨道为全空间。用平凡稳定子取商逆坐标，再对群元取逆，得到全 $K$ 的 $KAN$ 分解。
+Put $\mathfrak a_z=\mathfrak z(\mathfrak g_0)\cap\mathfrak p_0$ and let $\mathfrak a_s$ be the summand in the derived algebra. By \ref{S-compactInner} all components fix the center. Apply \ref{S-leviProjection} with all simple roots in $F$. Then $L=G$ and $\Phi$ recovers the central coordinate of $\exp H\exp X$. On the remaining summand the adjoint diagonal entries determine $H_s$ and the unipotent logarithm determines $X$ exactly as in \ref{S-closedAN}. The latter argument applies since the positive spaces lie in the derived algebra. The recovery formulas prove closedness and smooth inversion. In the intersection with $K$, the central coordinate vanishes and orthogonality forces all remaining coordinates to vanish.
+
+The differential of the orbit of $AN$ at $K$ is invertible by the same root decomposition as in \ref{S-openClosedAN}, with the split center included. The orbit is open and closed. Polar coordinates identify $G/K$ with a vector space, hence it is connected even when $G$ is disconnected. The orbit is all of $G/K$ and has trivial stabilizer. Inverting the resulting $ANK$ decomposition gives the asserted order.
 \end{proofnote}
 
-\begin{lemma}[稳定面分次的紧群逐点固定裂中心]\label{S-faceCompact}
-\uses{S-faceGrading,S-componentWeyl,S-maxFlat,S-leviProjection}
-在同一群类，$N_K(\mathfrak q_F)=Z_K(\mathfrak a_F)$。即使 $K$ 非连通，也需取这个全中心化子。它逐个保持 $\mathfrak a_F$ 的权空间，所以正规化而未必逐点固定 $N_F$。
+\begin{lemma}[The full compact normalizer of a parabolic algebra]\label{S-faceCompact}
+\uses{S-faceGrading,S-componentWeyl,S-maxFlat,S-leviProjection,S-cartanProjection}
+Under the inner-action hypotheses of \ref{S-componentWeyl}, one has $N_K(\mathfrak q_F)=Z_K(\mathfrak a_F)$. The latter group preserves the $\mathfrak a_F$-weight spaces and normalizes $N_F$.
 \record{S-faceCompact}{Knapp VII.7, proof of Prop. 7.83(b), p. 483; face-stabilizer argument}{Structure.CompactParabolicNormalizer}
 \evidence{derived}
-\audit{此处使用全 $K$ 的限制 Weyl 商等于反射群；若允许交换同型单因子的外分支，稳定面未必意味着逐点固定。}
+\audit{An outer component can preserve a face without fixing it pointwise. The assertion uses the full Weyl quotient computed above.}
 \end{lemma}
-
 \begin{proofnote}{S-faceCompact}{complete}
-\uses{S-faceGrading,S-componentWeyl,S-maxFlat,S-leviProjection}
-右边中心化 $H_F$，从而保持所有分次，已包含在左边。反之，若 $k$ 正规化 $\mathfrak q_F$，因 $k\in K$ 与 $\theta$ 交换，亦正规化 $\mathfrak q_F\cap\theta\mathfrak q_F=\mathfrak l_F$。$\mathfrak a_0$ 与 $\mathrm{Ad}(k)\mathfrak a_0$ 都是 $\mathfrak l_F\cap\mathfrak p_0$ 的极大交换子空间。由 S-maxFlat 同一极值论证，在 $K_L^0$ 上取极值即可使后二者共轭：其微分只用 $\mathfrak l_F\cap\mathfrak k_0$，而 $\mathfrak l_F$ 已约化并具有所需正定型。乘以这样的 $h\in K_L^0$ 后，$hk$ 正规化 $\mathfrak a_0$ 且仍保持 $\mathfrak q_F$。
-其 Weyl 作用 $w$ 保持定义非负根块的符号集合；同时保持相反根也属此集合的零根集合。因此 $w$ 保持闭正室中由 $F$ 给出的相对开面。对该面内任一 $H$，$H$ 与 $wH$ 都在同一闭正室内且同轨，故相等：在 $H$ 附近，从闭包含 $H$ 的原室走到 $w^{-1}$ 的室，只须跨越过 $H$ 的墙，逐墙反射的乘积即 $w^{-1}$，每因子固定 $H$。此处用全 Weyl 商在室上的单传递，不能只用正规化子有有限像。相对开面张满 $\mathfrak a_F$（中心方向在面内自由），因而 $hk$ 逐点固定 $\mathfrak a_F$。$h$ 本已中心化此空间，故 $k$ 亦然。
+Centralizing $\mathfrak a_F$ preserves all degrees of $H_F$. Conversely a compact element preserving $\mathfrak q_F$ commutes with $\theta$ and therefore preserves $\mathfrak l_F=\mathfrak q_F\cap\theta\mathfrak q_F$. Both $\mathfrak a_0$ and its image are maximal abelian in $\mathfrak l_F\cap\mathfrak p_0$. The compact extremum argument of \ref{S-maxFlat}, now inside $K_L^0$, sends the second back to the first by a multiplier already centralizing $\mathfrak a_F$.
+
+The resulting Weyl element preserves the nonnegative root blocks and the blocks whose negatives are also present. It thus preserves the relatively open face determined by $F$. Each point of that face and its image lie in the same closed chamber. The wall argument of \ref{S-cartanProjection} forces equality. Since the face spans $\mathfrak a_F$, the element fixes the entire subspace, and removing the compact multiplier preserves this property.
 \end{proofnote}
 
-\begin{theorem}[标准抛物的 Langlands 分解]\label{S-man}
-\uses{S-standardRootSets,S-leviProjection,S-fullIwasawa,S-faceCompact}
-在上述有全局极坐标的 Knapp 群类，令 $A_F=\exp\mathfrak a_F$，$L_F=Z_G(A_F)$，$M_F$ 为 $L_F$ 的全部连续正实字符的共同核。令 $N_F$ 为正度数部分的连通解析子群。则 $P_F=N_G(\mathfrak q_F)=L_FN_F$，乘法给 Lie 群同构 $(M_F\times A_F)\ltimes N_F\simeq P_F$，其中作用为共轭。约定实抛物群取实抛物代数的全群正规化子，包含 $P_0$ 的实抛物逐一对应简单限制根子集 $F$。
+\begin{theorem}[The Langlands decomposition of a real parabolic]\label{S-man}
+\uses{S-standardRootSets,S-leviProjection,S-fullIwasawa,S-faceCompact,S-faceGrading}
+Under the hypotheses of \ref{S-fullIwasawa} define real parabolic subgroups to be the full normalizers of real parabolic algebras. For $L_F=Z_G(A_F)$, $M_F$ as in \ref{S-leviProjection} and $N_F$ the connected positive-degree subgroup,
+\[
+ P_F=N_G(\mathfrak q_F)=L_FN_F
+       \simeq(M_F\times A_F)\ltimes N_F
+\]
+with conjugation action. The subgroups containing the minimal $P_0=Z_K(A)AN$ correspond bijectively to the subsets $F$ of simple restricted roots.
 \record{S-man}{Knapp, Lie Groups Beyond an Introduction, VII.7, Prop. 7.76, (7.77), Prop. 7.83}{Structure.StandardParabolic}
 \evidence{source}
-\audit{取全部正实字符的共同核时须保留 Levi 的分支；有裂中心的 G 还须包含中心方向。}
+\audit{The full Levi retains its components. A different convention taking selected components of a normalizer requires a new classification statement.}
 \end{theorem}
-
 \begin{proofnote}{S-man}{complete}
-\uses{S-standardRootSets,S-leviProjection,S-fullIwasawa,S-faceCompact,S-faceGrading}
-$L_F$ 逐点固定 $\mathfrak a_F$，故保存 $H_F$ 的分次，正规化 $\mathfrak q_F$ 及其正次群 $N_F$。$N_F$ 本身由 $\mathfrak q_F$ 中的指数生成，也正规化 $\mathfrak q_F$。反向取 $g\in N_G(\mathfrak q_F)$，用全分支坐标写 $g=kan$。$A$ 与 $N$ 均由 $\mathfrak q_F$ 中的指数生成，故 $k$ 也正规化此代数；S-faceCompact 给 $k\in L_F$。$A\subset L_F$。在 $\mathfrak n$ 内，$\mathfrak n_F$ 是理想，零 $H_F$ 度的正根块组成补子代数 $\mathfrak n_L\subset\mathfrak l_F$。写 $n=\exp(Y_L+Y_F)$，则 $\exp(-Y_L)n$ 的 BCH 对数模 $\mathfrak n_F$ 为零。于是 $n\in L_FN_F$，得正规化子的群等式。
-若 $\exp Y\in L_F\cap N_F$，$e^{\mathrm{ad}Y}$ 固定 $H_F$，而 $\mathrm{ad}Y$ 幂零。$e^T-1=T(1+T/2+\cdots)$ 中括号在幂零算子处可逆，故 $[Y,H_F]=0$。但 $\mathrm{ad}(H_F)$ 在 $\mathfrak n_F$ 上可逆，故 $Y=0$。群乘法遂给 $L_F\ltimes N_F$ 到正规化子的双射。其在单位处的微分为直和分解，因正规化子的 Lie 代数是 $\mathfrak q_F$ 的 Lie 代数正规化子，后者由分次的自正规化等于 $\mathfrak q_F$。由平移及逆函数定理得全局光滑逆。再用裂中心投影给 $L_F=M_F\times A_F$ 即得所求。
-取 $F$ 为空时 $\mathfrak a_F=\mathfrak a_0$，$Z_{\mathfrak p_0}(\mathfrak a_0)=\mathfrak a_0$；由中心化子的极坐标得 $L_F=Z_K(A)A$，故最小群为 $P_0=Z_K(A)AN$。每个 $\mathfrak q_F$ 都含最小代数，$P_0$ 的这三个因子逐项正规化它。反之若全正规化子的抛物 $Q=N_G(\mathfrak q)$ 含 $P_0$，则 $\mathfrak q$ 等于 $\operatorname{Lie}(Q)$：任何实抛物代数自正规化，因为它的复化为复抛物，而复抛物含 Borel，在 Cartan 根分解中对正规化子的每个不属抛物的根分量取与 Cartan 的括号即可排除。故 $\mathfrak q$ 包含 $\operatorname{Lie}(P_0)$。S-standardRootSets 给唯一 $F$，再取全正规化子即得 $Q=P_F$。若另选只取某些分支的子群，上述分类结语不自动成立。
+The centralizer $L_F$ preserves the grading. Both $L_F$ and $N_F$ normalize $\mathfrak q_F$. For the reverse inclusion write a normalizing element as $kan$. Since $A,N$ are generated by exponentials from $\mathfrak q_F$, the compact factor normalizes the algebra and lies in $L_F$ by \ref{S-faceCompact}. Also $A\subset L_F$. Inside $\mathfrak n$ the zero-degree positive roots span a subalgebra $\mathfrak n_L$ complementary to the ideal $\mathfrak n_F$. If $n=\exp(Y_L+Y_F)$, the logarithm of $\exp(-Y_L)n$ is zero modulo this ideal by the finite Baker--Campbell--Hausdorff formula. This proves the group equality.
+
+For $\exp Y\in L_F\cap N_F$ the nilpotent operator $T=\operatorname{ad}Y$ satisfies $(e^T-1)H_F=0$. Factoring off $T$ leaves an invertible polynomial in $T$ with constant term one. Thus $[Y,H_F]=0$, forcing $Y=0$ in positive degree. Multiplication is now bijective. By \ref{S-faceGrading} the Lie algebra of the normalizer is precisely $\mathfrak q_F$, so the differential of multiplication from the semidirect product is invertible at the identity and hence everywhere. Use the smooth direct product of \ref{S-leviProjection} for $L_F$.
+
+For $F$ empty the polar decomposition of $L_F$ gives $Z_K(A)A$. Every listed group contains $P_0$. Conversely any full normalizer containing $P_0$ has an algebra containing the minimal algebra. By \ref{S-standardRootSets} it is a unique $\mathfrak q_F$. Taking full normalizers finishes the classification.
 \end{proofnote}
 
+\section{The radial Jacobian and invariant measure}\label{sec:S-kakRootBlock}
 
-\section{离散中心覆盖上的提升}\label{sec:S-lift}
-
-\begin{theorem}[提升整体坐标]\label{S-lift}
-\uses{G-diff,G-finite,S-kan,S-man}
-给定上述 $G$ 的离散中心 Lie 覆盖，$A,N$ 有规范的单位提升，逆像 $\widetilde K=p^{-1}K$。乘法 $\widetilde K\times A\times N\to E$ 为微分同胚：下推得唯一的 $a,n$，除去提升即得唯一的 $\tilde k$。同法 $p^{-1}P_F=(p^{-1}M_F)A_FN_F$；$A_F$ 的提升与 $p^{-1}M_F$ 交换，由连通性及核离散可知。只有有限核自动给紧 $\widetilde K$。
-\record{S-lift}{cover lifting; Knapp VI applied downstairs}{Structure.CoverIwasawa}
-\evidence{derived}
-\audit{取整个紧子群逆像而不是单位分支。A、N 的提升单值来自单连通性。}
-\end{theorem}
-
-\begin{proofnote}{S-lift}{complete}
-\uses{G-diff,S-kan,S-man,G-finite}
-因 $A,N$ 单连通，它们的包含映射各有唯一取单位为单位的提升。对每一提升，比较定义在相应连通乘积群上的“乘积的提升”与“提升的乘积”，由唯一性得群同态。下推与提升复合为包含，故两提升嵌入。给定 $e\in E$，分解 $p(e)=kan$ 后，由 $e\,\widetilde n^{-1}\widetilde a^{-1}\in p^{-1}K$ 得唯一三个因子；分解坐标和覆盖逆支均光滑。对抛物在基群的分解作同一操作，$A_F,N_F$ 也单连通。固定 $x\in p^{-1}M_F$，$a\mapsto [x,\widetilde a]$ 是 $A_F$ 到离散核的连续映射且在单位取一，故恒一。两群相交只可能在提升的单位，遂得所述乘法坐标。有限覆盖是 proper，故有限核时紧群全逆像紧。
-\end{proofnote}
-
-
-\begin{theorem}[覆盖下的 Weyl 商与旗商]\label{S-coverFlag}
-\uses{S-lift,S-bruhat}
-设 $p:E\to G$ 为离散中心 Lie 覆盖，取全逆像 $\widetilde K=p^{-1}K$ 和规范提升的连通 $\widetilde A$。在 $\widetilde K$ 内，$\widetilde A$ 的正规化子和中心化子分别是 $N_K(A)$ 和 $Z_K(A)$ 的全逆像。因此两端的 Weyl 商同构。对每个标准抛物 $P_F$，映射 $e\,p^{-1}(P_F)\mapsto p(e)P_F$ 是等变微分同胚，将全逆像抛物的 Bruhat 轨道送到基群的对应轨道。
-\record{S-coverFlag}{Lie covering and homogeneous quotient; deduction from Knapp VII.4, VII.7 downstairs}{Structure.CoverWeylAndFlag}
-\evidence{derived}
-\audit{正规化由唯一连通提升得到；中心化由 $\widetilde A$ 连通、交换子连续且取值于离散核得到。商流形用投影的局部截面核实光滑逆。无限核也可用，但 $\widetilde K$ 此时可非紧。商空间上核作用平凡，齐性向量丛的纤维仍可承载 genuine 表示。}
-\end{theorem}
-
-\begin{proofnote}{S-coverFlag}{complete}
-\uses{S-lift,S-bruhat}
-正规化 $\widetilde A$ 的元下推后正规化 $A$。反过来，$x\in\widetilde K$ 若下推正规化 $A$，则 $x\widetilde A x^{-1}$ 与 $\widetilde A$ 是有同一 Lie 代数的连通解析子群，因而相等。若下推作用在 $A$ 上平凡，$a\mapsto[x,\widetilde a]$ 以离散核为值，因连通且单位处为一，恒为一。得到两个全逆像等式，商去中心化子便得 Weyl 商。对实际旗商，覆盖满射使 $E/p^{-1}P_F\to G/P_F$ 满；两像相等即两元素之比在 $p^{-1}P_F$，所以单。用 $G\to G/P_F$ 的光滑局部截面及覆盖在截面上局部的提升，得逆映射光滑。轨道对应由等变性和满射得出；以上未用有限核。
-\end{proofnote}
-
-
-结构链的后续检验是为 $\widetilde M_F$ 构造表示。即使李代数根空间全部搬运成功，群的交换子取值仍可能落在覆盖核中。
-
-\section{双紧坐标的 Haar 积分}\label{sec:S-kakRootBlock}
-
-\begin{lemma}[正则双紧坐标上的微分块]\label{S-kakRootBlock}
+\begin{lemma}[The radial Jacobian from two-dimensional root blocks]\label{S-kakRootBlock}
 \uses{S-split,S-weight,S-cartanProjection}
-在本章连通半单有限中心的设置，记 $C$ 为限制根开正室，$M=Z_K(A)$。取正定内积 $(X,Y)=-B(X,\theta Y)$，以其在各子空间的限制计量体积。令
+For connected semisimple $G$ with finite center put $M=Z_K(A)$ and take $C$ to be the open positive chamber. The map
 \[
- \Phi([k_1,k_2],H)= k_1\exp(H)k_2^{-1},
- \qquad ([k_1,k_2],H)\in ((K\times K)/\operatorname{diag}M)\times C
+ ((K\times K)/\operatorname{diag}M)\times C\longrightarrow G,\qquad
+ ([k_1,k_2],H)\longmapsto k_1\exp(H)k_2^{-1}
 \]
-其中 $M$ 同时右乘两因子。此映射为到正则双陪集并的微分同胚。以第一紧方向的 $\mathfrak m_0^\perp\cap\mathfrak k_0$（$\mathfrak m_0=\operatorname{Lie}(M)$）、第二方向的全 $\mathfrak k_0$ 及 $dH$ 为局部坐标，Jacobian 绝对值为
-\[
- J(H)=\prod_{\alpha>0}\sinh(\alpha(H))^{m_\alpha},\qquad
- m_\alpha=\dim_{\mathbb R}\mathfrak g_\alpha .
-\]
+is a diffeomorphism onto the union of regular double cosets. Use $B_\theta$ and local angular coordinates from the orthogonal complement of $\mathfrak m_0$ in the first compact algebra and the full second compact algebra. The absolute Jacobian is
+$J(H)=\prod_{\alpha>0}\sinh(\alpha(H))^{m_\alpha}$ with $m_\alpha=\dim_{\mathbb R}\mathfrak g_\alpha$.
 \record{S-kakRootBlock}{Wallach I, Lem. 2.4.2, pp.61--62; orthonormal root blocks for the stated polar map}{Structure.KakRootJacobian}
 \evidence{derived}
-\audit{取各个正限制根，包括可能的倍根。微分同胚的正则性指上式开室，与元素作共轭分类时的正则集分别定义。}
+\audit{The angular density uses a local section of the first quotient by $M$. Simultaneous right multiplication fixes the represented element.}
 \end{lemma}
 \begin{proofnote}{S-kakRootBlock}{complete}
-第一因子在 $K/M$ 上用单位处水平的局部截面，随所选截面调节第二紧因子。按 \ref{S-cartanProjection} 的紧因子唯一性，此商恰去掉正则纤维。用左移把 $\exp H$ 的切空间搬回单位元，角方向 $(X,Y)$ 与径向 $V$ 的像为 $\operatorname{Ad}(\exp(-H))X-Y+V$。对每个正根取 $\mathfrak g_\alpha$ 的实正交归一基 $E$，写 $U=(E+\theta E)/\sqrt 2$、$P=(E-\theta E)/\sqrt 2$。限制权空间由实自伴族同时对角化，$\theta$ 等距地交换 $\alpha,-\alpha$，故所有 $U,P$ 连同 $\mathfrak m_0,\mathfrak a_0$ 的正交归一基给出目标正交归一基。此处 $\mathfrak m_0=\operatorname{Lie}(M)$。在角输入 $(U,0),(0,U)$ 上输出分别为 $\cosh(\alpha(H))U-\sinh(\alpha(H))P$ 与 $-U$，二维绝对行列式为 $\sinh(\alpha(H))$。剩下的 $\mathfrak m_0$ 方向由第二因子取负，$\mathfrak a_0$ 方向恒等。乘起各块得 $J(H)>0$。两侧的紧移动保持密度，故计算在每个角点有效。开室上的双射因微分处处可逆而为微分同胚。
+The map is bijective on this locus by \ref{S-cartanProjection}. Translate the differential at $(1,1,H)$ back to the identity to obtain
+$(X,Y,V)\mapsto\operatorname{Ad}(\exp(-H))X-Y+V$.
+For each orthonormal positive root vector $E$ put $U=(E+\theta E)/\sqrt2$ and $P=(E-\theta E)/\sqrt2$. The orthogonal restricted weight decomposition shows that these are orthonormal compact and noncompact vectors. The two angular inputs $(U,0)$ and $(0,U)$ give
+$\cosh(\alpha(H))U-\sinh(\alpha(H))P$ and $-U$.
+This block has absolute determinant $\sinh(\alpha(H))$. The remaining compact centralizer directions contribute minus identity and the split directions contribute identity. Multiplying the determinants gives $J(H)>0$. Compact translations preserve the chosen densities. The inverse function theorem now makes the bijection a diffeomorphism.
 \end{proofnote}
 
-\begin{theorem}[双紧积分与 Haar 倍数]\label{S-kakHaar}
+\begin{theorem}[Haar integration in double compact coordinates]\label{S-kakHaar}
 \uses{S-kakRootBlock,S-cartanProjection}
-在前条群类，取两份 $dk$ 均为 $K$ 上概率 Haar，$dH$ 为前条内积的 Lebesgue 测度。令 $dg_0$ 为由该内积在单位元定出并左移的密度，$\operatorname{vol}_0(K),\operatorname{vol}_0(M)$ 用限制的内积定体积，包括全部分支。对 $dg=t\,dg_0$ 和任意非负 Borel 函数或 $L^1(dg)$ 函数，
+Let $dk$ be probability Haar on $K$, $dH$ Lebesgue measure for $B_\theta$, and $dg=t\,dg_0$ where $dg_0$ is the left translate of the metric density at the identity and $t>0$. For nonnegative Borel or integrable $f$,
 \[
  \int_G f(g)\,dg=
  t\frac{\operatorname{vol}_0(K)^2}{\operatorname{vol}_0(M)}
- \int_C J(H)\int_{K\times K} f(k_1\exp(H)k_2^{-1})\,dk_1\,dk_2\,dH .
+ \int_C J(H)\int_{K\times K}f(k_1\exp(H)k_2^{-1})\,dk_1\,dk_2\,dH.
 \]
+Volumes use the restricted metric on all components.
 \record{S-kakHaar}{Wallach I, Lem. 2.4.2, pp.61--62; density constant evaluated in the indicated metrics}{Structure.KakHaar}
 \evidence{derived}
-\audit{Wallach 2.4.2 取 inner type 并选择 $dg$ 的倍数。此处明确两份 $dk$ 与 $dH$ 后得所写常数。对更广群类，相同证明要求紧 $K$、同一正则坐标的存在与唯一、权分解、以及所取内积对全 $K$ 不变。若外分支给额外室稳定子，应先重新求正则纤维。}
+\audit{The normalization records both compact integrations and the single diagonal stabilizer. The wall set contributes no Haar mass.}
 \end{theorem}
 \begin{proofnote}{S-kakHaar}{complete}
-取第一紧因子在 $K/M$ 上的局部截面。商上的角坐标于是由 $K/M$ 和一份 $K$ 给出；截面变更时，第二因子在固定的第一坐标上右乘 $M$ 元素，保 Haar。两份概率的推前给 $K/M$ 的不变概率乘第二份概率。按内积的 Riemann 商密度，大分子 $K$ 的水平密度是 $K/M$ 体积元，垂直密度是 $M$ 的限制体积元，故 $\operatorname{vol}_0(K/M)=\operatorname{vol}_0(K)/\operatorname{vol}_0(M)$。改用两份概率时，前条的局部角密度因此须乘 $\operatorname{vol}_0(K/M)\operatorname{vol}_0(K)$。开室上的换元给公式。闭室边界是有限个较低维面的并；对每个面，仍可从同一光滑角商乘该面映入 $G$，源的维数小于 $\dim G$，故其像零测。闭室的双陪集穷尽使余集全部计入这些零测像。最后由非负函数的测度换元及正负分解得到所述可积形式。
-\end{proofnote}
+Choose a local section of $K\to K/M$ in the first coordinate. The second coordinate then ranges over $K$, with a change of section acting by a right translation that preserves Haar measure. The quotient metric splits the volume density of $K$ into its horizontal density on $K/M$ and the density on $M$. Hence $\operatorname{vol}_0(K/M)=\operatorname{vol}_0(K)/\operatorname{vol}_0(M)$. Replacing both angular measures by probabilities introduces the product of the volumes of $K/M$ and $K$. Apply \ref{S-kakRootBlock} to the regular locus.
 
-\begin{example}[倍根对径向球体积的贡献]\label{S-su21RadialVolume}
-\uses{S-nonreducedCell,S-kakHaar}
-在 \ref{S-nonreducedCell} 的 $SU(2,1)$ 反对角模型取 $H_0=\operatorname{diag}(1,0,-1)$，将开射线写作 $tH_0$，$t>0$。则径向因子为 $\sinh^2(t)\sinh(2t)$。令 $B_R=K\exp([0,R]H_0)K$，$R>0$，使用 \ref{S-kakHaar} 的 $dg_0$ 时有
-\[
- \operatorname{vol}_{dg_0}(B_R)
- =\frac{\operatorname{vol}_0(K)^2}{\operatorname{vol}_0(M)}
-    \frac{\|H_0\|}{2}\sinh^4(R).
-\]
-\record{S-su21RadialVolume}{Wallach I, 2.4.2 applied to the direct restricted-root calculation in S-nonreducedCell}{Structure.SU21RadialVolume}
-\evidence{derived}
-\audit{$R$ 是按 $H_0$ 的坐标；弧长坐标还要乘 $\|H_0\|$。}
-\end{example}
-\begin{proofnote}{S-su21RadialVolume}{complete}
-两正限制根分别在 $tH_0$ 上取 $t,2t$，实重数为二与一。角平均对这个双紧不变集合的指示函数只剩区间条件，$dH=\|H_0\|dt$。由 $\sinh(2t)=2\sinh(t)\cosh(t)$ 积分即得结论。在原点密度的最低阶是 $2t^3$，显示短根的两个实方向和倍根的一个实方向均有贡献。
-\end{proofnote}
-
-\begin{corollary}[有限覆盖的积分常数与无限覆盖的商空间]\label{S-coverKakHaar}
-\uses{G-cover,S-lift,S-kakHaar}
-设 $p:E\to G$ 是连通中心 Lie 覆盖，$G$ 如 \ref{S-kakHaar}。令 $\widetilde K=p^{-1}(K)$ 并提升裂环面 $A$。若核有 $n$ 个元素，在 $E$ 上取由 $dp$ 拉回的单位元密度和两份 $\widetilde K$ 概率 Haar，则其双紧积分公式的 $J(H)$ 不变，常数为 $G$ 上常数的 $n$ 倍。若 $p$ 的核无限，商 $E/\widetilde K\simeq G/K$ 仍承接 $G/K$ 的径向测度，而 $\widetilde K$ 上没有 Haar 概率可供群上公式使用。
-\record{S-coverKakHaar}{Volume of a finite Riemannian covering and the polar formula on the base}{Structure.CoverKakHaar}
-\evidence{derived}
-\audit{群上的积分取决于所选总群 Haar。若再用核阶除去拉回密度，有限覆盖的常数就与底群一致。无限核时仍可在商上积分。}
-\end{corollary}
-\begin{proofnote}{S-coverKakHaar}{complete}
-$A$ 单连通，其提升与投影互逆。$\widetilde M=p^{-1}(M)$ 正是提升 $A$ 的紧方向中心化子：任一提升对 $\widetilde A$ 的共轭与恒等在基群相同，单位处相同，故沿连通 $\widetilde A$ 相同。底群的正则极坐标提升后，一个核元可以吸收入第一紧因子，稳定子仍是对角 $\widetilde M$。有限核时拉回内积使 $\widetilde K,\widetilde M$ 各自成为原群的 $n$ 层局部等距覆盖，因而各自体积乘 $n$。根块及 $dH$ 只用微分，保持不变，于是常数比为 $n^2/n$。一般离散核下，$p$ 在上述两个齐性商之间诱导双射的局部微分同胚。若核无限，闭离散子群 $D\subset\widetilde K$ 排除 $\widetilde K$ 紧，故不存在归一化 Haar 概率。
-\end{proofnote}
-
-\begin{corollary}[内型群的全分支双紧积分]\label{S-innerKakHaar}
-\uses{S-componentWeyl,S-global,S-maxFlat,S-kakHaar}
-对 \ref{S-componentWeyl} 中满足 Knapp VII.2 条件的内型实约化群，在中心上采用其约化 datum 给定的相容非退化形式。用 $K$ 全群的概率测度取角平均，以全 $M=Z_K(A)$ 定常数。则 \ref{S-kakHaar} 的公式成立，包括裂中心及非连通 $K$。
-\record{S-innerKakHaar}{Wallach I, 2.4.2 for inner type; component and metric comparison above}{Structure.InnerKakHaar}
-\evidence{derived}
-\audit{裂中心给 $\mathfrak a_0$ 中的自由 Lebesgue 方向，所有限制根在其上为零。紧中心留在角坐标的 $M$ 中。}
-\end{corollary}
-\begin{proofnote}{S-innerKakHaar}{complete}
-整体极分解把存在性归结到将 $\mathfrak p_0$ 中的元素共轭入 $\mathfrak a_0$，这由半单部分的紧连通方向共轭及裂中心在全群下固定得到。由 \ref{S-componentWeyl}，每个 $k\in K$ 可写作 $k_0m$，$k_0\in K^0,m\in M$。故两个裂因子在 $K$ 下共轭时已在 $K^0$ 下共轭，闭室唯一性及正则纤维的稳定子描述继续成立。相容内积在中心及各根平面上仍正定；紧中心的对角冗余由商去 $M$ 消除，其余一份紧中心以绝对 Jacobian 一进入；裂中心由 $dH$ 计量。两者都不增加根因子。全 $K/M$ 与全 $K$ 的角密度比照前一证明取商，奇异面仍零测，得到所述公式。
+Each proper face of the closed chamber times the same angular quotient has dimension smaller than $\dim G$. Its smooth image is Haar null. There are finitely many faces, and \ref{S-cartanProjection} accounts for the whole complement by these images. The measure identity extends to nonnegative functions and then to integrable ones by linearity.
 \end{proofnote}

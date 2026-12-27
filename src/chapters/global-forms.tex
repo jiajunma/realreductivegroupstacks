@@ -1,0 +1,398 @@
+\chapter{Central isogenies, finite covers and components}
+
+The same local root spaces can belong to several global groups. First determine the kernel and the induced action on the identity component. Then lift the structural decompositions and calculate the effect on Haar measure. A commutator of lifts of commuting elements can be a nonidentity kernel element. For this reason representations of the full lifted Levi enter induction. The period computations at the end record the limits of compactness arguments.
+
+\section{Covering homomorphisms, periods and components}\label{sec:G-coverings}
+
+\begin{definition}[Central extensions and Lie group coverings]\label{G-cover}
+\uses{G-lie}
+An exact sequence $1\to D\to E\xrightarrow{p}G\to1$ is central if $D$ lies in $Z(E)$. A Lie covering homomorphism is smooth and locally a disjoint union of diffeomorphisms over a neighborhood of each base point. Its kernel is discrete. For a double cover denote the nonidentity kernel element by $z$. Splitting requires a smooth homomorphic section. Nonlinearity means that every continuous finite-dimensional representation has nontrivial kernel.
+\record{G-cover}{Adams04, covering groups; project G05--G07}{Groups.CentralLieCover}
+\evidence{derived}
+\audit{The covering condition concerns the actual topologies and smooth structures. A splitting and a faithful linear representation are different requirements.}
+\end{definition}
+
+\begin{theorem}[Differentiation and canonical lifts]\label{G-diff}
+\uses{G-cover}
+For a Lie covering $p:E\to G$, the differential $dp_1$ is a Lie algebra isomorphism intertwining $\operatorname{Ad}(e)$ with $\operatorname{Ad}(p(e))$. The inclusion of any connected simply connected Lie subgroup $U$ of $G$ has a unique identity-preserving smooth lift $U\to E$, and this lift is a homomorphism.
+\record{G-diff}{covering space lifting; Lie functor}{Groups.CoverDifferential}
+\evidence{derived}
+\audit{The simple connectivity assumption belongs to the source of the lift. The kernel need only be discrete.}
+\end{theorem}
+\begin{proofnote}{G-diff}{complete}
+Use an inverse chart at the identity to see that $dp_1$ is invertible. Differentiating the homomorphism and conjugation identities gives preservation of the bracket and the adjoint actions. Lift paths from $1$ in $U$. Homotopy lifting and simple connectivity make the endpoint depend only on the endpoint in $U$. Local inverse charts make the lift $s$ smooth. The maps $(u,v)\mapsto s(uv)$ and $(u,v)\mapsto s(u)s(v)$ lift the same map on the connected space $U\times U$ and agree at $(1,1)$. Uniqueness of lifts makes them equal everywhere.
+\end{proofnote}
+
+\begin{theorem}[The action of components on a discrete kernel]\label{G-componentAction}
+\uses{G-lie}
+For any discrete normal subgroup $D$ of a Lie group $E$, conjugation on $D$ factors through $\pi_0(E)=E/E^0$. The subgroup is central exactly when this component action is trivial. In particular every discrete kernel in a connected covering group is central.
+\record{G-componentAction}{Knapp, Lie Groups Beyond an Introduction, I.11, Prop. 1.93(d); component argument}{Groups.ComponentActionOnKernel}
+\evidence{derived}
+\audit{A finite cover of disconnected Lie groups need not be central. The issue is already present in dimension zero.}
+\end{theorem}
+\begin{proofnote}{G-componentAction}{complete}
+For fixed $d\in D$ the map $e\mapsto ede^{-1}$ is continuous from $E^0$ to $D$. Its image is connected and contains $d$, so it is constant. Thus two elements of the same component induce the same automorphism of $D$. Triviality of all these automorphisms means exactly that every element of $D$ commutes with every element of $E$.
+
+For the semidirect product $C_3\rtimes C_2$ with inversion action, projection onto $C_2$ is a finite Lie group cover in the discrete topology. The nonidentity element of the second factor inverts a generator of the kernel, so the kernel is not central.
+\end{proofnote}
+
+\begin{theorem}[Connected covering groups and subgroups of the fundamental group]\label{G-monodromy}
+\uses{G-cover,G-componentAction}
+For connected $G$ and a chosen point over $1$, the universal covering $q:\widehat G\to G$ carries a unique lifted Lie group structure with that point as identity. Lifting based loops and taking endpoints gives
+$\pi_1(G,1)\simeq\ker q\subseteq Z(\widehat G)$.
+Connected covering groups up to isomorphism over $G$ are exactly
+$\widehat G/\Gamma\to G$ for subgroups $\Gamma\subseteq\pi_1(G,1)$. Their kernels are $\pi_1(G,1)/\Gamma$.
+\record{G-monodromy}{Knapp, Lie Groups Beyond an Introduction, I.11, covering properties 3--8, 1.95--1.98}{Groups.ConnectedCoverClassification}
+\evidence{derived}
+\audit{This classification fixes the base group. Marking a specified abstract kernel $D$ also requires an identification with the quotient. For a disconnected base one must add component data.}
+\end{theorem}
+\begin{proofnote}{G-monodromy}{complete}
+Realize $\widehat G$ by endpoint-preserving homotopy classes of paths starting at $1$. Pointwise multiplication and inversion descend to the classes. Covering charts supply smoothness. Uniqueness of lifts on the connected product and on $\widehat G$ gives uniqueness of both operations. In the identity fiber, pointwise loop multiplication is homotopic to concatenation by reparametrizing the two loops in opposite halves of the interval. The fiber is therefore the usual fundamental group. It is central by \ref{G-componentAction}.
+
+For a connected covering group $E$ the based lift $\widehat G\to E$ of $q$ is a homomorphism by uniqueness on the product. Its image contains an identity neighborhood, hence is all of $E$. Its kernel $\Gamma$ lies in $\ker q$. The induced bijective local diffeomorphism from $\widehat G/\Gamma$ is an isomorphism. Conversely any subgroup of the closed discrete central fiber is closed, discrete and central, and its quotient gives a connected covering group. An isomorphism over $G$ preserves the loops lifting to loops, recovering $\Gamma$.
+\end{proofnote}
+
+\begin{theorem}[Components of a covering group and monodromy]\label{G-components}
+\uses{G-cover}
+Let $p:E\to G$ be a Lie group cover with kernel $D$. Then $p(E^0)=G^0$, and $D_0=D\cap E^0$ is the set of endpoints of lifts starting at $1$ of loops based at $1$ in $G^0$. There is an exact sequence
+\[
+ 1\longrightarrow D/D_0\longrightarrow\pi_0(E)
+ \longrightarrow \pi_0(G)\longrightarrow1 .
+\]
+The same assertions hold for the inverse image of any closed Lie subgroup $H$ of $G$.
+\record{G-components}{Knapp, Lie Groups Beyond an Introduction, I.11, path lifting; kernel computation here}{Groups.CoverComponentSequence}
+\evidence{derived}
+\audit{For connected $H$, its full inverse image is connected precisely when every point over $1$ is reached by such a lift in $H$. Exactness supplies no splitting.}
+\end{theorem}
+\begin{proofnote}{G-components}{complete}
+Components of Lie groups are path connected. Lifting paths from $1$ to arbitrary points of $G^0$ proves the image assertion. A lifted loop ends in both $D$ and $E^0$. Conversely any path from $1$ to a point of their intersection projects to a loop.
+
+The map $D\to E/E^0$ has kernel $D_0$. If $p(x)\in G^0$, choose $y\in E^0$ over $p(x)$. Then $xy^{-1}\in D$ represents the component of $x$. Hence precisely the image of $D$ dies in $\pi_0(G)$. Surjectivity follows from that of $p$. Intersecting the local sheets with $p^{-1}H$ gives covering charts over $H$, so the proof applies there as well.
+\end{proofnote}
+
+\begin{theorem}[The center above a connected base]\label{G-centerPreimage}
+\uses{G-cover,G-components}
+For a central Lie cover $p:E\to G$ with $G$ connected one has $Z(E)=p^{-1}Z(G)$, even if $E$ is disconnected.
+\record{G-centerPreimage}{Knapp, Lie Groups Beyond an Introduction, I.11; discrete commutator argument here}{Groups.ConnectedBaseCenterPreimage}
+\evidence{derived}
+\audit{Commuting downstairs with a subgroup only gives the analogous calculation on the identity component of its inverse image. In particular the other components of a lifted Cartan can have nontrivial commutators.}
+\end{theorem}
+\begin{proofnote}{G-centerPreimage}{complete}
+If $p(x)\in Z(G)$ then $e\mapsto xex^{-1}e^{-1}$ takes values in the discrete kernel and equals $1$ on $E^0$ by continuity. For arbitrary $y\in E$, \ref{G-components} gives $e\in E^0$ with $p(e)=p(y)$. The two elements differ by a central kernel element, so $x$ commutes with $y$ as well. Conversely if $x\in Z(E)$, lifting any $g\in G$ proves $[p(x),g]=1$.
+\end{proofnote}
+
+\begin{theorem}[Compactness and the Harish-Chandra class under finite covers]\label{G-finite}
+\uses{G-class,G-diff,G-components}
+Let $p:E\to G$ be a Lie covering homomorphism with finite kernel $D$. Then $p$ is proper, the full inverse image of each compact subgroup is compact, and $|\pi_0(E)|\le |D|\,|\pi_0(G)|$ when the base has finitely many components. If $G$ is in the Harish-Chandra class then so is $E$.
+\record{G-finite}{Knapp, covering groups; elementary lifting argument}{Groups.FiniteCoverClass}
+\evidence{derived}
+\audit{A compact inverse image containing the closed discrete kernel forces that kernel to be finite. This is the obstruction to dropping finiteness in the compactness assertion.}
+\end{theorem}
+\begin{proofnote}{G-finite}{complete}
+For each point of a compact set choose a compact neighborhood inside an evenly covered open set. Finitely many interiors suffice to cover the set. The finitely many sheets over these compact neighborhoods are compact, and the inverse image in question is closed in their union. This proves properness. The component bound follows from \ref{G-components}.
+
+By \ref{G-diff} the Lie algebras identify and the adjoint actions correspond. It remains to check the center of the connected derived analytic subgroup. This subgroup maps onto its counterpart in $G$, since both are generated by the exponentials of their derived Lie algebras. Its center maps into the finite center downstairs by surjectivity. Every fiber has at most $|D|$ elements. Its center is therefore finite as well.
+\end{proofnote}
+
+\begin{theorem}[Descent of a representation and its periods]\label{G-periodDescent}
+\uses{G-monodromy}
+A continuous representation of a Lie covering group descends to the base precisely when the entire kernel acts trivially. Smooth orbit maps then descend to smooth orbit maps. In the notation of \ref{G-monodromy}, suppose a finite-dimensional real or complex Lie algebra action has been integrated on $\widehat G$. Its periods on $\Gamma$ must all be identity operators for it to descend to $\widehat G/\Gamma$, and this condition suffices.
+\record{G-periodDescent}{Knapp, Lie Groups Beyond an Introduction, I.10--11; integration and quotient universal property}{Groups.PeriodDescent}
+\evidence{derived}
+\audit{The quotient criterion works in arbitrary dimension and on disconnected groups. The existence of the integration upstairs is a separate input. A nonzero genuine representation of a double cover cannot descend because the kernel involution acts by minus the identity.}
+\end{theorem}
+\begin{proofnote}{G-periodDescent}{complete}
+If a representation comes by pullback, the kernel acts trivially. Conversely choose a lift of each base point and use its operator. Two choices differ by a kernel element, so give the same operator. Multiplication of lifts proves the group law. Local smooth sections express the descended action as a composition with the original action, giving joint continuity and smoothness of each descended smooth orbit. Surjectivity gives uniqueness. Apply this calculation to the quotient of $\widehat G$ by $\Gamma$. The period operators are exactly the operators at the endpoints of lifted loops representing $\Gamma$.
+\end{proofnote}
+
+\section{Linearity, realization and reconstruction}\label{sec:G-realizations}
+
+\begin{theorem}[Recognizing a covering homomorphism]\label{G-coverCriterion}
+\uses{G-lie,G-componentAction}
+For a smooth surjective homomorphism $p:E\to G$ of Lie groups the following conditions are equivalent. The kernel is discrete. The differential $dp_1$ is an isomorphism. The map is a covering by local diffeomorphisms. With trivial component action on the discrete kernel this gives a central Lie cover.
+\record{G-coverCriterion}{Lie homomorphism constant rank; Sard theorem; Knapp I.11 for covering homomorphisms}{Groups.DiscreteKernelCoverCriterion}
+\evidence{derived}
+\audit{The implication from a discrete kernel requires an actual smooth surjection. An abstract extension alone specifies neither Lie structures nor local charts.}
+\end{theorem}
+\begin{proofnote}{G-coverCriterion}{complete}
+Translations identify all differentials, so the rank is constant. If it were less than the target dimension, Sard's theorem on the second countable source would give a measure-zero image, contradicting surjectivity. If the kernel is discrete, $dp_1v=0$ makes $p(\exp(tv))=1$ for every $t$. The path in the kernel is constant, so $v=0$. This proves the isomorphism.
+
+Conversely choose an identity neighborhood $U$ mapped diffeomorphically onto an open $V$ by the inverse function theorem. Every $e$ above $V$ has a unique expression $ud$ with $u=(p|_U)^{-1}p(e)$ and $d\in\ker p$. The sets $Ud$ are disjoint open sheets. Translation supplies sheets at all other points. A covering has discrete fibers, completing the equivalence. Centrality follows from \ref{G-componentAction}.
+\end{proofnote}
+
+\begin{theorem}[The adjoint matrix model for a semisimple group]\label{G-adjointModel}
+\uses{G-class,G-wallach,G-coverCriterion}
+For $G$ connected with semisimple Lie algebra and finite center,
+$\operatorname{Ad}:G\to\operatorname{Aut}(\mathfrak g_0)^0$
+is a finite covering with kernel $Z(G)$. Choosing a Cartan involution and an orthonormal basis for $-B_{\rm Kill}(X,\theta Y)$ makes the complex automorphism group stable under conjugate transpose, giving the matrix base of Wallach's model.
+\record{G-adjointModel}{Wallach, Real Reductive Groups I, Lemma 2.1.3, p. 43}{Groups.AdjointWallachModel}
+\evidence{source}
+\audit{This uses existence of the Cartan involution at Lie algebra level. A positive-dimensional center prevents a discrete adjoint kernel. Extra components can act by outer automorphisms.}
+\end{theorem}
+\begin{proofnote}{G-adjointModel}{complete}
+Preserving the bracket is a finite system of polynomial equations inside the general linear group. The Lie algebra of the real automorphism group consists of derivations, which for a semisimple algebra are inner. Thus the differential of the adjoint homomorphism is onto and its image is an open subgroup of the identity component, hence the whole component. A trivial adjoint action fixes all exponentials and therefore fixes all of $G$ by conjugation. This identifies the kernel. Apply \ref{G-coverCriterion}.
+
+A complex bracket automorphism $A$ preserves the complexified Killing form. In the chosen real orthonormal basis its conjugate transpose is $\theta\overline A^{-1}\theta$. Each factor preserves the bracket. This gives stability under conjugate transpose.
+\end{proofnote}
+
+\begin{theorem}[Faithful finite-dimensional representations and finite index]\label{G-finiteIndexLinear}
+\uses{G-lie}
+For an open subgroup $H$ of finite index in a Lie group $G$, a faithful continuous finite-dimensional real representation of $G$ exists precisely when one exists for $H$. In particular for a finite component group it suffices to test $G^0$.
+\record{G-finiteIndexLinear}{Finite-index induction on cosets; elementary consequence for Lie groups}{Groups.FiniteIndexLinearity}
+\evidence{derived}
+\audit{The assertion concerns faithfulness. Closedness of the image in a matrix group requires its own argument.}
+\end{theorem}
+\begin{proofnote}{G-finiteIndexLinear}{complete}
+Restriction proves necessity. Given a faithful representation $\rho$ of $H$ on a nonzero finite-dimensional $V$, choose representatives $s(xH)$ with $s(H)=1$. Place a copy of $V$ at each left coset. Send the copy at $xH$ to the one at $gxH$ by
+$\rho(s(gxH)^{-1}g s(xH))$.
+Successive changes of representative cancel, giving the group law. The coefficients depend continuously on $g$ because the coset index is locally constant. The sum has finite dimension. An element acting trivially must fix the summand at $H$, so lies in $H$. Its action on that summand is $\rho(g)$, and faithfulness forces $g=1$.
+\end{proofnote}
+
+\begin{theorem}[Polar coordinates under a finite Lie cover]\label{G-polarPullback}
+\uses{G-kv,G-coverCriterion}
+Let $(G,K,\theta,B)$ satisfy \ref{G-kv} and let $p:E\to G$ be a finite Lie group covering homomorphism. Pull back $\theta,B$ along $dp_1$ and put $K_E=p^{-1}K$. These data satisfy the same reductive group conditions. For $p(e)=k\exp X$ the inverse polar coordinates are
+\[
+ (e\exp_E(-Y),Y),\qquad Y=(dp_1)^{-1}X.
+\]
+\record{G-polarPullback}{Knapp--Vogan, IV.3, Def. 4.29; lifting the polar coordinates}{Groups.FiniteCoverPolarData}
+\evidence{derived}
+\audit{Centrality of the kernel is unnecessary here. Innerness of the adjoint action transfers when imposed on the base. Finiteness gives compactness of the full inverse image.}
+\end{theorem}
+\begin{proofnote}{G-polarPullback}{complete}
+A finite covering is proper, so $K_E$ is compact. The differential identifies its Lie algebra with the positive eigenspace of $\theta$. Invariance of the form transfers by differentiation of conjugation. The displayed formula gives $p(e\exp_E(-Y))=k$, so the first coordinate belongs to $K_E$. Conversely project $k_E\exp_E(Y)$ to $G$ and use uniqueness of polar coordinates there to recover $Y$. Multiplication by $\exp_E(-Y)$ on the right then recovers $k_E$. Both formulas are smooth and require no choice of a lift of $k$.
+\end{proofnote}
+
+\begin{theorem}[Reconstructing a reductive group from its pair]\label{G-kvReconstruct}
+\uses{G-kvPair,G-monodromy}
+Every reductive pair of \ref{G-kvPair} is realized by a reductive group in the sense of Knapp--Vogan, unique up to an isomorphism respecting the given pair. The connected compact group specifies the period kernel. The action of the entire compact group specifies how the remaining components are attached.
+\record{G-kvReconstruct}{Knapp--Vogan, IV.3, Prop. 4.31, pp. 247--248}{Groups.ReductiveGroupFromPair}
+\evidence{source}
+\audit{The given action on the whole Lie algebra is essential in proving that the compact period kernel is central in the simply connected group. A Lie algebra alone does not specify these periods.}
+\end{theorem}
+\begin{proofnote}{G-kvReconstruct}{reference}
+Use the construction of Knapp--Vogan, Proposition 4.31. Let $\widehat G$ integrate the real Lie algebra simply connectedly and $\widehat K_0$ be the connected analytic subgroup of the compact algebra. The connected structure theorem used there gives polar coordinates and simple connectivity of $\widehat K_0$. Thus it maps onto the specified $K^0$. Denote its kernel by $\Gamma$.
+
+The adjoint action of $\widehat K_0$ on the whole Lie algebra has the same differential as the given action of $K^0$ pulled back to $\widehat K_0$. Connectedness gives equality. Each element of $\Gamma$ therefore acts trivially on the Lie algebra and commutes with all exponentials. Hence $\Gamma$ is central in $\widehat G$. Form $G_0=\widehat G/\Gamma$ as in \ref{G-monodromy}.
+
+Each automorphism specified by $K$ integrates on $\widehat G$. On $\widehat K_0$ it covers conjugation by that element on $K^0$, since both maps to $K^0$ have the same differential. Thus the action preserves $\Gamma$ and descends to $G_0$. The action of $t\in K^0$ there is inner conjugation by its image in $G_0$. Consequently the pairs $(t^{-1},t)$ form a closed normal subgroup of $G_0\rtimes K$. Dividing by it identifies the two copies of $K^0$. This leaves one copy of $K$ and the polar coordinates $K\times\mathfrak p_0$.
+
+In any realization, the identity component has this same period kernel by polar coordinates. Conjugation by each compact element has the prescribed differential and hence the prescribed action on the connected group. Multiplication then identifies the same quotient of the semidirect product with the proposed realization. This proves uniqueness.
+\end{proofnote}
+
+\begin{theorem}[The Cartan involution on all components]\label{G-kvInvolution}
+\uses{G-kv,G-kvReconstruct}
+In the setting of \ref{G-kv}, $\theta$ integrates to a unique smooth group involution fixing every point of $K$. In polar coordinates it is
+\[
+ \Theta(k\exp X)=k\exp(-X).
+\]
+\record{G-kvInvolution}{Knapp--Vogan, IV.3, text preceding Def. 4.30, p. 246}{Groups.GlobalCartanInvolutionKV}
+\evidence{source}
+\audit{The formula on components depends on fixing all of $K$. Compatibility with the conjugation action must be verified before extending the connected involution.}
+\end{theorem}
+\begin{proofnote}{G-kvInvolution}{complete}
+Use the realization in \ref{G-kvReconstruct}. The integrated automorphism of the simply connected group has square equal to the identity since its square has identity differential. It fixes the connected subgroup $\widehat K_0$ because its differential there is the identity. In particular it preserves the period kernel, giving an involution of $G_0$.
+
+Every $k\in K$ preserves $\mathfrak k_0$ and its orthogonal complement for $B$. Hence its adjoint action commutes with $\theta$ and the two integrated automorphisms commute on $G_0$. The involution on the first factor and the identity on the second define an involution of $G_0\rtimes K$. It fixes each element $(t^{-1},t)$ used in forming the quotient. The descended map has the displayed formula, which also proves uniqueness.
+\end{proofnote}
+
+\section{Lifting the real flag and its stabilizer}\label{sec:S-lift}
+
+\begin{theorem}[Lifting Iwasawa and parabolic coordinates]\label{S-lift}
+\uses{G-diff,G-finite,S-kan,S-man}
+For a discrete central Lie group cover $p:E\to G$ of the group in \ref{S-kan}, the factors $A,N$ lift uniquely through $1$. With $\widetilde K=p^{-1}K$, multiplication is a diffeomorphism
+$\widetilde K\times A\times N\to E$.
+Likewise $p^{-1}P_F=(p^{-1}M_F)A_FN_F$ in smooth product coordinates. The lifted $A_F$ centralizes the full $p^{-1}M_F$. For compact $K$, $\widetilde K$ is compact exactly when the kernel is finite.
+\record{S-lift}{cover lifting; Knapp VI applied downstairs}{Structure.CoverIwasawa}
+\evidence{derived}
+\audit{One must retain every component of the inverse image. Single-valued lifts use simple connectivity of the split and unipotent factors.}
+\end{theorem}
+\begin{proofnote}{S-lift}{complete}
+Each of $A,N,A_F,N_F$ is simply connected. Lift its inclusion through $1$. The two maps on the product of this factor with itself obtained by multiplying before or after lifting agree at $(1,1)$ and lift the same multiplication map. Uniqueness of lifts gives a homomorphism. Projection restricts to its smooth inverse on the image.
+
+For $e\in E$ write $p(e)=kan$. The unique compact-side factor is $e\widetilde n^{-1}\widetilde a^{-1}$. This is smooth in $e$ by the downstairs decomposition and smoothness of the lifts. The same formula recovers the first factor of the parabolic product by \ref{S-man}. For fixed $x\in p^{-1}M_F$ the commutator with $\widetilde a$ lies in a discrete kernel and depends continuously on $a\in A_F$. It equals $1$ at the identity and hence everywhere. Finally a finite covering is proper, and conversely a compact inverse image has compact discrete fiber over $1$, hence finite fiber.
+\end{proofnote}
+
+\begin{theorem}[Restricted Weyl groups and real flag quotients under a cover]\label{S-coverFlag}
+\uses{S-lift,S-bruhat}
+For a discrete central Lie cover $p:E\to G$ put $\widetilde K=p^{-1}K$ and use the connected lift $\widetilde A$ of \ref{S-lift}. Then
+\[
+ N_{\widetilde K}(\widetilde A)=p^{-1}N_K(A),\qquad
+ Z_{\widetilde K}(\widetilde A)=p^{-1}Z_K(A).
+\]
+The restricted Weyl quotients agree. For each standard parabolic the map $e\,p^{-1}P_F\mapsto p(e)P_F$ gives an equivariant diffeomorphism from the upstairs flag quotient onto $G/P_F$ carrying the Bruhat orbits of full inverse images to their base orbits.
+\record{S-coverFlag}{Lie covering and homogeneous quotient; deduction from Knapp VII.4, VII.7 downstairs}{Structure.CoverWeylAndFlag}
+\evidence{derived}
+\audit{The kernel acts trivially on the flag base. It may act genuinely on the fibers of a homogeneous bundle. The diffeomorphism alone gives no equivalence of twisted coefficient categories.}
+\end{theorem}
+\begin{proofnote}{S-coverFlag}{complete}
+The normalizer projects into the downstairs normalizer. Conversely if $p(x)$ normalizes $A$, the two connected analytic subgroups $x\widetilde A x^{-1}$ and $\widetilde A$ have the same Lie algebra, so coincide. If $p(x)$ centralizes $A$, the commutator $[x,\widetilde a]$ is continuous in $a$ with values in the discrete kernel. It starts at $1$ and stays there by connectedness. Dividing the two inverse images gives the Weyl isomorphism.
+
+The flag map is onto by surjectivity and injective since equality of images says exactly that the ratio lies in $p^{-1}P_F$. Local smooth sections of $G\to G/P_F$ lift locally through the cover, proving smoothness of the inverse. Equivariance and surjectivity give the orbit correspondence of \ref{S-bruhat}.
+\end{proofnote}
+
+\section{Lifting the radial measure}\label{sec:S-liftedMeasure}
+
+\begin{corollary}[The polar integration constant under a finite cover]\label{S-coverKakHaar}
+\uses{G-cover,S-lift,S-kakHaar,S-coverFlag}
+For a connected central covering group $p:E\to G$ with $G$ as in \ref{S-kakHaar}, let $\widetilde K=p^{-1}K$. If the kernel has order $n$, use the locally pulled-back group density on $E$ and probability Haar measures on both compact factors. The radial Jacobian $J(H)$ is unchanged and the integration constant is multiplied by $n$. For any discrete kernel the quotient $E/\widetilde K\simeq G/K$ retains the radial measure of the base symmetric space.
+\record{S-coverKakHaar}{Volume of a finite Riemannian covering and the polar formula on the base}{Structure.CoverKakHaar}
+\evidence{derived}
+\audit{Dividing the upstairs group density by the degree instead preserves the integration constant. The compact angular probability requires compactness of the lifted group.}
+\end{corollary}
+\begin{proofnote}{S-coverKakHaar}{complete}
+By \ref{S-lift} and \ref{S-coverFlag} the split subgroup lifts isomorphically and its compact-side centralizer is $\widetilde M=p^{-1}M$. Over a regular chamber element any discrepancy of two lifts by a kernel element can be absorbed in the first compact factor. The redundancy in the two angular factors is precisely the diagonal action of $\widetilde M$ with inverse on one side.
+
+For a finite cover the two compact groups $\widetilde K,\widetilde M$ have the locally pulled-back metrics and hence respectively $n$ times the volumes of $K,M$. The root blocks and $dH$ depend only on the differential. The ratio of constants for probability angular measures is therefore $n^2/n=n$. For the quotient, the same local sections as in \ref{S-coverFlag} give a diffeomorphism for any discrete kernel. A compact group cannot contain an infinite closed discrete kernel, which explains the limit on probability normalization.
+\end{proofnote}
+
+\begin{corollary}[Polar integration on all components of an inner group]\label{S-innerKakHaar}
+\uses{S-componentWeyl,S-global,S-maxFlat,S-kakHaar}
+Let $G$ satisfy the inner-action assumptions of \ref{S-componentWeyl} and the hypotheses of Knapp VII.2. Use the compatible nondegenerate form of its reductive datum on the center. Then the formula of \ref{S-kakHaar} holds with probability angular averages over all of $K$ and the constant computed from the full $M=Z_K(A)$. This includes a split center and a disconnected $K$.
+\record{S-innerKakHaar}{Wallach I, 2.4.2 for inner type; component and metric comparison above}{Structure.InnerKakHaar}
+\evidence{derived}
+\audit{The split center contributes Lebesgue directions to the flat. Every restricted root vanishes on them. The compact center contributes to the centralizer in the angular variables.}
+\end{corollary}
+\begin{proofnote}{S-innerKakHaar}{complete}
+By global polar coordinates it suffices to conjugate a tangent vector into the chosen maximal flat. On the semisimple factor this follows by compact connected conjugation of maximal flats. The split center is fixed under the whole group. By \ref{S-componentWeyl} every $k\in K$ is $k_0m$ for $k_0\in K^0$ and $m\in M$. Thus two flat elements conjugate under $K$ were already conjugate under $K^0$. Closed chamber uniqueness and the regular stabilizer calculation persist.
+
+The compact central diagonal is removed by dividing by $M$. The remaining copy contributes a block of absolute Jacobian one. The split center is measured by $dH$. Neither introduces a new restricted root factor. Taking quotient densities on the full angular spaces $K/M$ and $K$ gives the same computation as for \ref{S-kakHaar}. The singular faces still have measure zero.
+\end{proofnote}
+
+\section{Realizing components by compact central quotients}\label{sec:S-componentRealization}
+
+\begin{definition}[The obstruction to a real lift]\label{S-realLift}
+\uses{G-class}
+Write $\sigma$ for complex conjugation relative to the real form. For a commutative real algebraic group $\mathbf F$, put
+\[
+ H^1(\mathbb R,\mathbf F)=
+ \{z\in\mathbf F(\mathbb C):z\sigma(z)=1\}/
+ \{a^{-1}\sigma(a):a\in\mathbf F(\mathbb C)\}.
+\]
+For a surjective central morphism $\mathbf C\to\mathbf G$ with kernel $\mathbf F$, define $\partial(g)$ for $g\in\mathbf G(\mathbb R)$ by lifting to $c\in\mathbf C(\mathbb C)$ and taking the class of $c^{-1}\sigma(c)$. Changing the lift multiplies this cocycle by a coboundary. Centrality makes $\partial$ a homomorphism. Its kernel consists exactly of the points with real lifts, since a coboundary can be removed by changing $c$.
+\record{S-realLift}{Connecting map for central extensions over the reals, compare Timashev, arXiv:2203.14024v1, sections 2 and 3.2}{structure.realLiftObstruction}
+\evidence{derived}
+\audit{The map need not be onto. All algebraic groups in this section are defined over the reals.}
+\end{definition}
+
+\begin{proposition}[A finite central obstruction detecting the identity component]\label{S-componentObstruction}
+\uses{S-realLift,G-class}
+Let $\mathbf G$ be geometrically connected reductive, $\mathbf Z=Z(\mathbf G)^0$ its connected algebraic center, and $\pi:\mathbf G_{\rm sc}\to\mathbf G_{\rm der}$ the simply connected central isogeny. Put
+\[
+ \mathbf C=\mathbf G_{\rm sc}\times\mathbf Z,\qquad
+ f(s,z)=\pi(s)z^2,\qquad \mathbf F=\ker f.
+\]
+Then $\mathbf F$ is finite of multiplicative type, and
+$f(\mathbf C(\mathbb R))=\mathbf G(\mathbb R)^0$.
+Thus $\partial$ embeds the component group in $H^1(\mathbb R,\mathbf F)$, a finite elementary abelian $2$-group.
+\record{S-componentObstruction}{Cartan connectedness as recalled in Timashev, On the component group of a real reductive group, arXiv:2203.14024v1, p.6, section 3.2 before (8). Finite isogeny with the squaring map on the center derived here}{structure.finiteComponentObstruction}
+\evidence{derived}
+\audit{The connectedness theorem is a literature input. The finite kernel used here differs from the fundamental group used in Timashev (9). Algebraic simple connectedness of the semisimple group is essential to that input.}
+\end{proposition}
+\begin{proofnote}{S-componentObstruction}{reference}
+Use the central product decomposition of a connected reductive algebraic group. Multiplication of the derived group and the connected center is onto with finite central kernel. Both $\pi$ and squaring on a torus are isogenies, so $f$ is a central isogeny. The kernel is contained in a product of centers of multiplicative type. By Cartan's theorem $\mathbf G_{\rm sc}(\mathbb R)$ is connected. For a real $z$, choose a path in the complex torus from $1$ to $z$. Multiplying the path pointwise by its conjugate gives a real path to $z^2$. Thus the real image lies in the identity component. The differential is onto, so the image is an open subgroup there and equals the whole component. Apply \ref{S-realLift}. Finiteness follows from finiteness of $\mathbf F(\mathbb C)$, and a cocycle $b$ satisfies $b^2=(b^{-1})^{-1}\sigma(b^{-1})$.
+\end{proofnote}
+
+\begin{lemma}[Circle characters that detect real cocycles]\label{S-circleDetection}
+\uses{S-realLift}
+Let $\mathbf F$ be finite of multiplicative type and let $\mathbf U$ be the norm-one torus for $\mathbb C/\mathbb R$. Put $X=X^*(\mathbf F_{\mathbb C})$ with involution $\sigma$. The characters $x\in\ker(1+\sigma:X\to X)$ define real maps $\mathbf F\to\mathbf U$. Under
+$H^1(\mathbb R,\mathbf U)=\{\pm1\}$,
+their induced homomorphisms exhaust the dual of $H^1(\mathbb R,\mathbf F)$ over $\mathbb F_2$.
+\record{S-circleDetection}{Direct computation with the character group of a finite group of multiplicative type and the real norm-one torus}{structure.circleDetection}
+\evidence{derived}
+\audit{The involution on the character group is the Galois action. The involution on the complex points of the target torus is $u\mapsto\bar u^{-1}$.}
+\end{lemma}
+\begin{proofnote}{S-circleDetection}{complete}
+The target has cocycles $\mathbb R^\times$ and coboundaries $\mathbb R_{>0}$, so the class is the sign. Identify $\mathbf F(\mathbb C)$ with $\operatorname{Hom}(X,S^1)$, since values on a finite group are roots of unity. Conjugation sends $b$ to the homomorphism $x\mapsto b(\sigma x)^{-1}$. Thus a cocycle is a homomorphism satisfying $b(\sigma x)=b(x)$. A coboundary has the form $x\mapsto a((1+\sigma)x)^{-1}$. On the kernel of $1+\sigma$ the values of $b$ are signs, and these signs are precisely the evaluations under the stated real morphisms, by equivariance of their character maps.
+
+If all evaluations are trivial, $b$ factors through $(1+\sigma)X$. Extend the inverse of the resulting character of this subgroup to $X$. Indeed, on adjoining a generator whose coset has order $m$, choose an $m$-th root in $S^1$ of the prescribed value on its $m$-fold multiple. This gives a well-defined extension at each step. The extension exhibits $b$ as a coboundary. The evaluations therefore separate classes. They form a subspace of the dual because adding characters multiplies signs. In a finite elementary abelian group a separating subspace is the whole dual.
+\end{proofnote}
+
+\begin{theorem}[A full real group mapping onto any prescribed union of components that is a subgroup]\label{S-componentRealization}
+\uses{S-componentObstruction,S-circleDetection,S-realLift}
+For any
+$\mathbf G(\mathbb R)^0\subseteq G\subseteq\mathbf G(\mathbb R)$
+as in \ref{S-componentObstruction}, let $r$ be the dimension of $\mathbf G(\mathbb R)/G$ over $\mathbb F_2$. There is a geometrically connected reductive group $\mathbf G'$ with an algebraic central exact sequence
+\[
+ 1\longrightarrow\mathbf U^r\longrightarrow\mathbf G'
+ \xrightarrow{p}\mathbf G\longrightarrow1
+\]
+whose real points have image exactly $G$. In particular
+$1\to D\to G'\to G\to1$
+is exact for $G'=\mathbf G'(\mathbb R)$ and the compact connected central torus $D=\mathbf U^r(\mathbb R)$.
+\record{S-componentRealization}{Pushout of the finite central isogeny in S-componentObstruction by the detecting characters in S-circleDetection}{structure.realComponentRealization}
+\evidence{derived}
+\audit{The target is an open subgroup of the real points of a geometrically connected group. This does not treat arbitrary diagram automorphisms or a nonlinear finite covering group. No lift of individual elements has been chosen multiplicatively.}
+\end{theorem}
+\begin{proofnote}{S-componentRealization}{complete}
+Choose a basis of the annihilator of $G/\mathbf G(\mathbb R)^0$ in the dual of the component group. Extend each functional from its embedded image in $H^1(\mathbb R,\mathbf F)$ to the whole vector space by extending a basis. By \ref{S-circleDetection} these extensions come from one morphism $\phi:\mathbf F\to\mathbf U^r$. Take the quotient
+\[
+ \mathbf G'=(\mathbf C\times\mathbf U^r)/
+ \{(a,\phi(a)^{-1}):a\in\mathbf F\}.
+\]
+The subgroup is finite central. The quotient is a connected reductive algebraic group over the reals. Projection through $f$ has kernel represented uniquely over $\mathbb C$ by $(1,u)$, giving the asserted central torus. For $g\in\mathbf G(\mathbb R)$ lift to $c$ as in \ref{S-realLift}. In the quotient the cocycle of $[(c,1)]$ is represented by $(1,\phi(c^{-1}\sigma(c)))$. Its class vanishes exactly when all the chosen functionals vanish on the component of $g$, equivalently when $g\in G$. This proves the real image claim. The real map is a submersion by surjectivity of its Lie algebra map. For $r=0$ the same quotient identifies with $\mathbf G$.
+\end{proofnote}
+
+\section{Periods and compact directions}\label{sec:G-centralPeriodMap}
+
+The connected linear theory uses the compact group supplied by polar decomposition. The period tests below record the scope of that assumption. The classification chapters require no extension to infinite covers.
+
+\begin{lemma}[The real period map over a compact base]\label{G-centralPeriodMap}
+\uses{G-cover}
+Let $q:H\to K$ be a central Lie cover of a compact Lie group with finitely generated discrete kernel $D$. Put $V=D\otimes_{\mathbb Z}\mathbb R$ and $j(d)=d\otimes1$. There is a unique continuous homomorphism $p:H\to(V,+)$ extending $j$. It is proper.
+\record{G-centralPeriodMap}{Direct Haar averaging of the factor set of a cover of a compact group}{Groups.CentralPeriodMap}
+\evidence{derived}
+\audit{The compact base can be disconnected. The real period space is determined by the kernel.}
+\end{lemma}
+\begin{proofnote}{G-centralPeriodMap}{complete}
+Cover $K$ by finitely many open sets with closures contained in trivializing neighborhoods. Use the local sections successively on the parts not previously covered. This gives a Borel section $s$ with relatively compact image. Arrange $s(1)=1$ and write $B=\overline{s(K)}$. Then
+\[
+ c(x,y)=j\big(s(x)s(y)s(xy)^{-1}\big)
+\]
+takes finitely many values since $D\cap BBB^{-1}$ is finite. Centrality and associativity give $c(x,y)+c(xy,z)=c(y,z)+c(x,yz)$. Integrate in $z$ with probability Haar measure. For $b(x)=\int_K c(x,z)\,dz$ this gives $c(x,y)=b(x)+b(y)-b(xy)$. Every $h$ has a unique expression $d s(x)$. Thus $p(d s(x))=j(d)+b(x)$ is a homomorphism extending $j$ since $b(1)=0$.
+
+For a compact identity neighborhood $U$ only finitely many $d\in D\cap UB^{-1}$ can occur. Since $b$ is bounded, $\|p(h)\|\le M$ on $U$. For each positive integer $n$, a neighborhood of $1$ has $h^n\in U$, so there $\|p(h)\|\le M/n$. This proves continuity without continuity of the chosen section.
+
+If $p(h)$ is in a fixed compact set, $j(d)$ is bounded. The subgroup $j(D)$ is a lattice and $\ker j$ finite. Hence the inverse image is closed in a finite union of compact sets $dB$, proving properness. The difference of two continuous extensions factors through $K$ and has compact image in a vector group, so vanishes.
+\end{proofnote}
+
+\begin{corollary}[The largest compact subgroup and the residual torus]\label{G-compactDefect}
+\uses{G-centralPeriodMap,G-components}
+In \ref{G-centralPeriodMap} the subgroup $C=\ker p$ is compact normal and contains every compact subgroup of $H$. Also $C\cap D=D_{\rm tors}$. If $H$ has finitely many components the finite generation hypothesis on $D$ is automatic and
+\[
+ H/C\simeq V,\qquad K/q(C)\simeq V/j(D).
+\]
+\record{G-compactDefect}{Central period map and the covering homotopy sequence}{Groups.CompactDefect}
+\evidence{derived}
+\audit{The universal cover of the circle shows that the compact subgroup need not map onto the base. Without finiteness of the component group the period map need not be onto.}
+\end{corollary}
+\begin{proofnote}{G-compactDefect}{complete}
+First suppose $H$ has finitely many components. By \ref{G-components} the group $D\cap H^0$ is a quotient of $\pi_1(K^0)$. The compact Lie group $K^0$ has finite CW type, so its fundamental group is finitely generated. The remaining quotient $D/(D\cap H^0)$ embeds in the finite component group. This proves finite generation.
+
+Whenever the period map exists, properness makes its kernel compact and every compact subgroup has zero image in the real vector group. Restriction to $D$ gives the torsion assertion. For finite component group, $p(H^0)$ is a vector subspace since one-parameter groups generate $H^0$ and their images are vector lines or zero. The image of $H$ in the quotient by this subspace is finite, hence zero. The subspace contains the lattice $j(D)$ and is therefore all of $V$. A surjective Lie homomorphism is open. Dividing first by the kernel and then by the image of $D$ gives the two topological isomorphisms.
+\end{proofnote}
+
+\begin{example}[The effect of inversion on the deck group]\label{G-invertingDeck}
+\uses{G-cover,G-compactDefect}
+Let the two-element group act by inversion on $\mathbb R$ and $S^1$. The exponential map gives a noncentral cover
+$\mathbb R\rtimes\{\pm1\}\to O(2)=S^1\rtimes\{\pm1\}$.
+The covering group has no compact subgroup containing all compact subgroups.
+\record{G-invertingDeck}{Direct calculation with the inversion action on the circle cover}{Groups.InvertingDeckExample}
+\evidence{derived}
+\audit{The kernel is $2\pi\mathbb Z$. The component action inverts it even though the base is compact and there are only two components.}
+\end{example}
+\begin{proofnote}{G-invertingDeck}{complete}
+The elements $(0,-1)$ and $(1,-1)$ each generate a compact group of order two. Their product $(-1,1)$ is a nonzero translation with unbounded powers. No compact subgroup contains both elements. Conjugation by a reflection negates every kernel element, showing where centrality in \ref{G-compactDefect} fails.
+\end{proofnote}
+
+\begin{proposition}[Compact type decomposition after a scalar twist]\label{G-periodTwist}
+\uses{G-centralPeriodMap,G-compactDefect}
+For the cover in \ref{G-centralPeriodMap}, every unitary character $\eta$ of $D$ can be expressed as $\eta=(\xi|_D)\eta_0$, where $\xi$ is a continuous unitary character of $H$ and $\eta_0$ has finite image. A continuous unitary representation of $H$ with this scalar kernel action is a Hilbert sum of finite-dimensional irreducible $H$-modules. Its $H$-finite vectors are dense.
+\record{G-periodTwist}{Central period map and Peter--Weyl on a finite cover of the compact base}{Groups.FixedKernelCompactTypes}
+\evidence{derived}
+\audit{Infinite multiplicities are allowed. When $H$ is a compact subgroup's full inverse image inside a larger group, this construction supplies $\xi$ only on $H$.}
+\end{proposition}
+\begin{proofnote}{G-periodTwist}{complete}
+Choose a free summand complementary to the torsion of $D$. Let $\eta_0$ equal $\eta$ on torsion and be trivial on this free summand. Then $\eta/\eta_0$ factors through $j(D)$. Choose real arguments on a lattice basis and extend linearly to $L:V\to\mathbb R$. The character $\xi(h)=\exp(iL(p(h)))$ has the required restriction.
+
+Twisting by $\xi^{-1}$ makes the representation factor through $H/\ker\eta_0$, a finite cover of $K$ and hence compact. Peter--Weyl gives the Hilbert sum and density. Twisting back leaves every orbit span unchanged. Taking finite vectors only for $C$ in \ref{G-compactDefect} can give a larger space. For the covering of the circle by $\mathbb R$, $C$ is trivial. In the pulled-back regular representation a vector of infinite Fourier support is $C$-finite but fails to be $\mathbb R$-finite.
+\end{proofnote}

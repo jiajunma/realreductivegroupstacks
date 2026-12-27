@@ -1,652 +1,528 @@
-\chapter{光滑向量与 Harish--Chandra 模}
-先从实际作用构造模。整体化定理排在诱导分类之后使用。
+\chapter{From group actions to Harish-Chandra modules}
 
-\section{光滑向量与相容对}\label{sec:H-smooth}
-\begin{definition}[光滑化与微分]\label{H-smooth}
+Differentiate on smooth vectors, then take those with finite-dimensional compact orbit span. Admissibility controls multiplicities. Finite generation supplies the other condition needed for the finite-length category. Restricted duals and analytic matrix coefficients let us detect invariant submodules. The reverse construction of a globalization will come after the classification input used in its proof.
+
+\section{Smooth vectors and compatible actions}\label{sec:H-smooth}
+
+\begin{definition}[Smooth vectors and differentiation]\label{H-smooth}
 \uses{G-lie,U-action}
-在连续 Banach 表示上取 $V^\infty=\{v:g\mapsto\pi(g)v\text{ 光滑}\}$；$d\pi(X)v$ 是 $\pi(\exp tX)v$ 在零的导数。以所有有限阶微分半范数拓扑化。
+For a continuous Banach representation $(\pi,E)$ of a Lie group set
+\[
+ E^\infty=\{v\in E:g\mapsto\pi(g)v\ \text{is smooth}\},
+ \qquad d\pi(X)v=\left.\frac{d}{dt}\right|_{0}\pi(\exp tX)v .
+\]
+Use the seminorms $\|d\pi(X_1)\cdots d\pi(X_j)v\|$ for finite words in a real Lie algebra basis, including the empty word. Extend differentiation complex linearly.
 \record{H-smooth}{Wallach I, smooth vectors}{modules.smooth}
 \evidence{source}
-\audit{一般局部凸空间另需选定微分演算。}
+\audit{For a general locally convex space one must specify the calculus and recheck existence of the required integrals.}
 \end{definition}
 
-\begin{theorem}[平滑卷积的稠密性]\label{H-density}
+\begin{theorem}[Smoothing by compactly supported functions]\label{H-density}
 \uses{H-smooth}
-每个 $f\in C_c^\infty(G)$ 的积分算子把 Banach 向量送入光滑向量；单位附近的光滑近似恒等族强趋于恒等，故光滑向量稠密。
+For a continuous Banach representation of a Lie group each $\pi(f)$ with $f\in C_c^\infty(G)$ takes values in $E^\infty$. A nonnegative smooth approximate identity of mass one and shrinking supports converges strongly to the identity. In particular $E^\infty$ is dense.
 \record{H-density}{Garding; Wallach I}{modules.density}
 \evidence{source}
-\audit{不需约化性；强于此的因子分解另见 Dixmier--Malliavin。}
+\audit{Neither reductivity nor unimodularity is required. Factorization of every smooth vector is a further theorem.}
 \end{theorem}
 \begin{proofnote}{H-density}{complete}
-\uses{H-smooth}
-取左 Haar 测度，记 $v_f=\int f(g)\pi(g)v\,dg$。这是紧支撑连续函数的 Banach 值积分。对 $h\in G$ 有 $\pi(h)v_f=\int f(h^{-1}g)\pi(g)v\,dg$。令 $h$ 在某紧邻域内变化，所有被积函数的支撑落在共同紧集；各阶关于 $h$ 的导数都只作用在光滑标量因子上，有一致的可积上界，故可在积分内求导。取非负、积分为一且支撑缩至单位的光滑函数 $f_j$，则 $\|v_{f_j}-v\|\le\sup_{g\in\operatorname{supp}f_j}\|\pi(g)v-v\|\to0$。论证只用连续性，既无约化性也无幺模性要求。
+With left Haar measure, the compactly supported continuous integrand gives a Banach integral $v_f=\int f(g)\pi(g)v\,dg$. Left invariance gives
+\[
+ \pi(h)v_f=\int f(h^{-1}g)\pi(g)v\,dg .
+\]
+For $h$ in a compact neighborhood all supports lie in a common compact set. Derivatives in $h$ act only on the scalar factor and are bounded there at every fixed order. Continuity bounds the other factor. Differentiation under the integral therefore gives a smooth orbit map. Finally
+$\|v_{f_j}-v\|\le\sup_{g\in\operatorname{supp}f_j}\|\pi(g)v-v\|\to0$
+by continuity at $1$.
 \end{proofnote}
 
-\begin{definition}[相容对与模]\label{H-pair}
-\uses{G-lie,S-theta}
-给定紧 Lie 群 $K$、$\mathfrak k_\mathbb C\hookrightarrow\mathfrak g$、相容的 $K$ 自同构作用。模同时有 $\mathfrak g$ 作用与局部有限 $K$ 作用，每个有限维 $K$ 子表示连续，$k(Xv)=(\mathrm{Ad}(k)X)(kv)$ 且 $d\pi_K(Y)v=Yv$。HC 模再要求 $U(\mathfrak g)$ 有限生成和所有不可约 $K$ 型重数有限。
-\record{H-pair}{KV ch. I; Vogan section 0.3}{modules.pair}
-\evidence{derived}
-\audit{非连通 $K$ 须保留全群作用；无限覆盖的逆像可能非紧。}
-\end{definition}
-
-\begin{theorem}[紧型投影与光滑性]\label{H-isotype}
+\begin{theorem}[Compact type projections and smoothness]\label{H-isotype}
 \uses{H-density,H-pair}
-令 $K$ 为紧 Lie 子群，归一化其 Haar 测度。对不可约酉紧型 $\tau$，算子 $P_\tau v=(\dim\tau)\int_K\overline{\chi_\tau(k)}\pi(k)v\,dk$ 连续且幂等，像为 $\tau$ 等型子空间。若 $\pi$ 是强连续 Banach 表示且每个等型子空间有限维，则每个 $K$ 有限向量在 $G$ 方向光滑。事实上 $P_\tau$ 保持光滑向量（在紧集上对轨道映射微分），故其像内光滑向量稠密；有限维使之等于整个像。
+Let $K$ be a compact Lie subgroup and normalize its Haar measure to mass one. For a continuous Banach representation of $G$ and an irreducible unitary $K$-type $\tau$, the continuous idempotent
+\[
+ P_\tau v=(\dim\tau)\int_K\overline{\chi_\tau(k)}\pi(k)v\,dk
+\]
+has image the $\tau$-isotypic subspace $E[\tau]$. If each such space is finite dimensional, every $K$-finite vector is smooth for $G$.
 \record{H-isotype}{Peter--Weyl; Bernstein--Krotz 0812.1684v3, Rem. 4.1(a)}{modules.isotypicSmooth}
 \evidence{derived}
-\audit{此论证只需紧子群、轨道连续及有限重数。无限覆盖中基群紧子群的全逆像可能不满足紧性。}
+\audit{The projection requires compactness. The density argument for smoothness uses finite multiplicities.}
 \end{theorem}
 \begin{proofnote}{H-isotype}{complete}
-\uses{H-density}
-不可约紧型的矩阵系数正交关系给 $P_\tau^2=P_\tau$。平移其定义中的核 $\chi_\tau$ 只在有限维矩阵系数空间中变化，故每个像向量生成有限维 $K$ 模。将这个有限维模分解，Schur 正交性在其 $\tau$ 型上给恒等，在其余型上给零。反过来任意 $\tau$ 型子表示均被投影逐点固定。这就确定了像。对光滑 $v$ 在紧群积分中微分可见 $P_\tau v$ 仍光滑；$P_\tau(E^\infty)$ 在 $P_\tau E$ 中稠密，而后者此时有限维，故两者相等。有限个这样的向量之和仍光滑。
+Translations of the scalar kernel span a finite-dimensional space of matrix coefficients. Changing variables in the integral shows that every output generates a finite-dimensional $K$-module. On any finite-dimensional $K$-module Schur orthogonality gives identity on $\tau$ and zero on the other simple summands. Alternatively, convolution of the normalized kernel with itself gives the same kernel by the same orthogonality. Thus every output is fixed by the projection, belongs to the indicated type, and every copy of that type is fixed.
+
+For smooth $v$ one can differentiate the orbit of $P_\tau v$ inside the compact integral. Consequently $P_\tau E^\infty\subseteq E^\infty$. It is dense in $P_\tau E$ by \ref{H-density} and continuity. A dense linear subspace of a finite-dimensional space is the whole space. Finite sums of these spaces contain every compact finite vector.
 \end{proofnote}
 
-\begin{theorem}[紧有限部分保持短正合]\label{H-exactTypes}
-\uses{H-isotype}
-设 $K$ 紧，$0\to E'\to E\to E''\to0$ 是复 Banach 空间上强连续 $K$ 表示的代数正合列，映射连续且 $K$ 等变。取每个紧型的等型空间仍然正合，于是取 $K$ 有限部分也正合。确切地说，对商空间中的 $\tau$ 等型向量任选线性原像，再在 $E$ 中施以 $P_\tau$ 就得到同型原像。一个等型向量的轨道由 $\tau$ 的有限多个矩阵系数张成有限维空间，故有限个这样的提升仍为紧有限向量。
-\record{H-exactTypes}{H-isotype; naturality of the Peter--Weyl projections}{modules.exactCompactFinite}
-\evidence{derived}
-\audit{此处无紧型重数上界。Fréchet 表示也适用，只用紧群平均存在和商映射满射。商映射仅有稠密像时，任意选原像这一步失效。}
-\end{theorem}
-\begin{proofnote}{H-exactTypes}{complete}
-\uses{H-isotype}
-设原列的映射为 $i,q$。平均与连续线性映射交换，故 $qP_\tau=P_\tau q$ 及 $iP_\tau=P_\tau i$。对 $w\in E''[\tau]$ 取 $qv=w$，便有 $qP_\tau v=w$。若 $v\in E[\tau]$ 且 $qv=0$，写作 $v=iu$，则 $v=iP_\tau u$。单射保持单射。最后紧有限向量等于各等型子空间的代数直和，每个待提升向量仅需有限多个原像。
-\end{proofnote}
-
-\begin{theorem}[缺少紧型重数条件的反例]\label{H-smoothBoundary}
+\begin{theorem}[Failure of smoothness at infinite compact multiplicity]\label{H-smoothBoundary}
 \uses{H-smooth,H-isotype}
-取 $G=(\mathbb R,+)$，$K=\{0\}$，以平移酉作用于 $L^2(\mathbb R)$。每个向量都是 $K$ 有限的，但 $v=1_{[0,1]}$ 的轨道在单位元不可微。对 $0<|t|<1$ 有 $\|\pi(t)v-v\|^2=2|t|$，故差商范数无界。
+Let $G=(\mathbb R,+)$ act by translation on $L^2(\mathbb R)$ and take $K=\{0\}$. Every vector is compact finite. The orbit of $v=1_{[0,1]}$ is not differentiable at the identity.
 \record{H-smoothBoundary}{Explicit translation model; scope test for BK 0812.1684v3, Rem. 4.1(a)}{modules.translationNonsmooth}
 \evidence{derived}
-\audit{此例唯一紧型有无限重数；同时平移表示确有稠密的光滑向量。}
+\audit{The only compact type has infinite multiplicity. The representation still has a dense space of smooth vectors.}
 \end{theorem}
 \begin{proofnote}{H-smoothBoundary}{complete}
-\uses{H-smooth}
-平移后的区间与原区间的对称差测度为 $2|t|$。两个示性函数之差的平方范数正是该测度，故差商的范数为 $\sqrt{2/|t|}$，不可能在 $L^2$ 中收敛。平凡群作用生成的轨道线性张成至多一维。
+A trivial group generates a span of dimension at most one from any vector. For $0<|t|<1$ the squared norm of $\pi(t)v-v$ is the measure of the symmetric difference of the two intervals, equal to $2|t|$. Thus the difference quotients have norm $\sqrt{2/|t|}$, precluding convergence in the Hilbert space.
 \end{proofnote}
 
-\begin{theorem}[从群作用到相容模]\label{H-finite}
-\uses{H-density,H-pair}
-取 $V^\infty$ 内 $K$ 轨道张成有限维的向量。由 $\mathrm{Ad}(K)X$ 落在有限维空间知它们对微分稳定，且两项相容式由共轭求导得出。若此模容许且有限生成即为 HC 模。
+\begin{theorem}[Smooth compact finite vectors form a compatible module]\label{H-finite}
+\uses{H-density,H-pair,H-smooth}
+For a continuous Banach representation of a Lie group $G$ and a compact Lie subgroup $K$, let $V$ consist of the smooth vectors whose $K$-orbits span finite-dimensional spaces. Then $V$ is stable under differentiation and is a compatible $(\mathfrak g,K)$-module. It is a Harish-Chandra module when it is admissible and finitely generated.
 \record{H-finite}{Wallach I; KV ch. I}{modules.finite}
 \evidence{derived}
-\audit{由 Peter--Weyl 得紧方向的稠密性；不自动有限生成。}
+\audit{Compact approximation alone does not give a finite set of enveloping algebra generators.}
 \end{theorem}
 \begin{proofnote}{H-finite}{complete}
-\uses{H-smooth,H-pair}
-若 $v$ 光滑且 $Kv$ 张在有限维空间 $W$ 内，则 $k\,d\pi(X)v=d\pi(\mathrm{Ad}(k)X)\pi(k)v$，这是把共轭恒等式沿 $\exp(tX)$ 求导所得。右端属于有限维空间 $d\pi(\mathfrak g)W$。微分保持光滑向量，由左不变向量场的括号恒等式给出 Lie 代数作用。将轨道映射限制到 $K$ 后求导，得到所需的 $\mathfrak k$ 微分相容性。因此两种作用保留同一紧有限子空间。有限生成和容许性另按定义检验。
+Differentiation of a smooth orbit along invariant vector fields preserves smoothness and the bracket identity gives the Lie action. For $v\in V$ let $W$ be its finite compact span. Differentiating the conjugation identity along $\exp(tX)$ gives
+\[
+ \pi(k)d\pi(X)v=d\pi(\operatorname{Ad}(k)X)\pi(k)v .
+\]
+All right sides belong to the finite-dimensional image of $\mathfrak g\otimes W$. Thus $d\pi(X)v$ is compact finite. Restricting the orbit to $K$ before differentiating gives the required differential equality on $\mathfrak k$. The resulting module has exactly the compatibility in \ref{H-pair}.
 \end{proofnote}
 
-\begin{theorem}[子模与有限维张量保持有限性]\label{H-noetherianTensor}
-\uses{H-pair,H-exactTypes}
-设 $\mathfrak g$ 是有限维复 Lie 代数，$V$ 是本章定义的 HC 模。每个相容子模及商模仍为 HC 模。若 $F$ 是有限维相容模，则对角作用的 $V\otimes F$ 亦为 HC 模。前一断言的有限生成性来自 PBW 过滤和多项式代数的 Noether 性；对后一断言，若有限集生成 $V$，其张上 $F$ 便生成张量积，因为 $(Xv)\otimes f=X(v\otimes f)-v\otimes (Xf)$。给定 $\tau$ 的重数由 $\operatorname{Hom}_K(\tau\otimes F^*,V)$ 计算，此域只含有限多个紧型。
-\record{H-noetherianTensor}{PBW filtration and Hilbert basis theorem; tensor-Hom adjunction for compact K}{modules.subquotientTensor}
-\evidence{derived}
-\audit{这里仅用实际相容的 $F$。Lie 代数有限维模能否积分到选定的非线性覆盖、是否给所需的中心核作用，平移时需另行验证。子模无需由中心条件重新证明有限生成。}
-\end{theorem}
-\begin{proofnote}{H-noetherianTensor}{complete}
-\uses{H-pair}
-PBW 的次数过滤给出 $\mathrm{gr}\,U(\mathfrak g)=S(\mathfrak g)$。每个左理想的伴随分次理想有有限齐次生成元，将其提升后按次数减去首项，归纳得到原左理想的有限生成集。因此 $U(\mathfrak g)$ 左 Noether，有限生成模的子模与商模均有限生成。在局部有限的紧群模中，每个有限维 $K$ 子空间可按紧型分解；给商中有限维子表示选有限个原像，取它们的有限维轨道张成，再在这个有限维模内用不变内积劈裂，故商的各型重数也有限。对张量积取 $V$ 的有限生成集及 $F$ 的一组基；由陈述中的对角 Leibniz 恒等式按包络代数次数归纳，得到各 $uv\otimes f$。由紧群张量对偶和 $V$ 的容许性，各紧型重数有限。
-\end{proofnote}
-
-\begin{theorem}[微分交织与群分支]\label{H-integrateMap}
+\begin{theorem}[When a continuous map intertwines the group action]\label{H-integrateMap}
 \uses{H-density,H-finite}
-令 $E,F$ 为同一有限维 Lie 群的连续 Banach 表示，$T:E\to F$ 为连续线性映射。若 $T$ 是群交织，它把 $E^\infty$ 送入 $F^\infty$ 并与微分交换。反之若这两条在 $E^\infty$ 上成立，则 $T$ 与单位分支 $G^0$ 交换。对 $v\in E^\infty$ 求 $t\mapsto\pi_F(\exp(-tX))T\pi_E(\exp(tX))v$ 的导数得到零，再用指数生成 $G^0$ 与稠密性。若还与每个分支的一名代表交织，则与全群交织。
+Let $E,F$ be continuous Banach representations of a Lie group and $T:E\to F$ continuous linear. A group intertwiner maps $E^\infty$ into $F^\infty$ and commutes there with differentiation. Conversely these two properties imply equivariance under $G^0$. Equivariance on one representative of each component then implies full group equivariance.
 \record{H-integrateMap}{Differentiation of smooth orbit maps; BK 0812.1684v3, section 1 for the globalization functor}{modules.intertwineComponents}
 \evidence{derived}
-\audit{此处已给定连续线性延拓 $T$。只有 HC 模上的代数映射时，构造该延拓是整体化定理的内容。分支代表条件可由整个 $K$ 的等变性及 $G=K G^0$ 保证。}
+\audit{The operator is already continuous on the whole space here. Extending a morphism given only on Harish-Chandra modules requires a globalization theorem. Equivariance on $K$ suffices for the component check if $G=G^0K$.}
 \end{theorem}
 \begin{proofnote}{H-integrateMap}{complete}
-\uses{H-density}
-若 $T$ 连续且与群作用交换，向量轨道经 $T$ 复合即是像向量轨道；连续线性映射与各阶微分交换。反向对光滑 $v$ 与 $X\in\mathfrak g_0$，记 $w(t)=T\pi_E(\exp tX)v$。则 $w'(t)=d\pi_F(X)w(t)$。对 $\pi_F(\exp(-tX))w(t)$ 求导得零；在差商展开中，变动的有界算子在紧 $t$ 区间一致有界，所以可将 $w(t)$ 的导数移到左侧。故指数的一参数群与 $T$ 在稠密的光滑子空间上交换，连续性给全空间上的等式。指数像生成单位分支，再乘一个分支代表即遍历任意给定分支。
+For a group intertwiner, the orbit of $Tv$ is the composition of $T$ with the orbit of $v$. Continuous linear maps commute with differentiation of every order.
+
+Conversely fix $X$ in the real Lie algebra and a smooth $v$. Put $w(t)=T\pi_E(\exp tX)v$. Then $w'(t)=d\pi_F(X)w(t)$. Differentiate $\pi_F(\exp(-tX))w(t)$. The term obtained by differentiating the orbit with $w(t)$ fixed cancels the term from $w'(t)$. This product rule follows by separating the two differences in the difference quotient, using local uniform boundedness of $\pi_F(\exp(-tX))$. The expression is constant with value $Tv$. Thus $T$ intertwines the one-parameter group on a dense subspace by \ref{H-density} and hence everywhere by continuity. Exponentials generate $G^0$, and multiplying by the given representatives gives the full assertion.
 \end{proofnote}
 
-\section{中心与有限性}\label{sec:H-center}
-\begin{definition}[两种无穷小特征]\label{H-center}
-\uses{H-pair}
-令 $Z=Z(U\mathfrak g)$，$\mathfrak m_\chi=\ker\chi$。精确特征要求 $\mathfrak m_\chi V=0$；广义分量由每个向量被某次 $\mathfrak m_\chi^n$ 杀掉定义。若全模被有限余维理想消灭，有限维交换中心商是局部 Artin 代数的有限直积，相应幂等元给出作为 Lie 代数模的广义分量直和与正合投影。若 $K$ 在中心上作用非平凡，$k$ 将 $\chi$ 分量送到 $\chi\circ\mathrm{Ad}(k^{-1})$ 分量；整条 $K$ 轨道的和才自动为相容子模。
-\record{H-center}{Vogan section 0.3; Wallach I}{modules.center}
+\begin{theorem}[Exactness of the compact finite part]\label{H-exactTypes}
+\uses{H-isotype}
+Let $0\to E'\xrightarrow{i}E\xrightarrow{q}E''\to0$ be algebraically exact with continuous equivariant maps of continuous Banach representations of a compact Lie group $K$. Taking any single isotypic space preserves exactness. So does taking the algebraic space of $K$-finite vectors.
+\record{H-exactTypes}{H-isotype; naturality of the Peter--Weyl projections}{modules.exactCompactFinite}
 \evidence{derived}
-\audit{扩张可能出现非零幂零中心作用。}
-\end{definition}
-
-\begin{theorem}[分支互换两个中心特征的简单模]\label{H-centerOrbit}
-\uses{H-pair,H-center}
-在 $G=\mathbb R\rtimes\{1,w\}$ 中令 $wtw^{-1}=-t$，取 $K=\{1,w\}$。固定 $a\in\mathbb R\setminus\{0\}$，在 $\mathbb C^2$ 上令 $t$ 按对角元 $e^{iat},e^{-iat}$ 作用，令 $w$ 交换两坐标。该相容模简单，因为微分有两个不同特征值且 $K$ 交换两条特征直线。其复包络代数中心为 $\mathbb C[X]$，中心支撑为两个点 $ia,-ia$，单点投影不与 $K$ 交换。
-\record{H-centerOrbit}{Explicit semidirect-product example; H-center and G-componentAction}{modules.componentCentralOrbit}
-\evidence{derived}
-\audit{此例的恒等分支是裂实环面（取对数坐标），总群的分支在复化 Lie 代数上为外作用，不属于 G-class 所要求的内作用群类。}
+\audit{No multiplicity bound is needed. The proof works for Fréchet spaces with compact averaging. A dense image alone would not provide the required lifts.}
 \end{theorem}
-\begin{proofnote}{H-centerOrbit}{complete}
-\uses{H-center}
-换位矩阵将 $t$ 的对角矩阵共轭为 $-t$ 的对角矩阵，故确有半直积的连续作用。微分算子有互异特征值。对任一非零不变子空间，可用该算子的线性多项式投影得到非零特征向量，再作用 $w$ 就得到另一条特征线。因此没有非零真相容子模。中心由该微分生成，每个单特征投影被 $w$ 共轭成另一个。
+\begin{proofnote}{H-exactTypes}{complete}
+Averaging commutes with continuous linear maps. For $w\in E''[\tau]$, choose $v$ with $qv=w$. Then $qP_\tau v=P_\tau w=w$. For $v\in E[\tau]\cap\ker q$ write $v=iu$. Then $v=P_\tau iu=iP_\tau u$, proving exactness in the middle. Injectivity is inherited. Every compact finite vector is a finite sum of isotypic vectors by finite-dimensional complete reducibility, and every isotypic vector is compact finite by \ref{H-isotype}. Taking the algebraic direct sum of the exact sequences proves the last assertion.
 \end{proofnote}
 
-\begin{lemma}[三角投影给出最高权上的中心作用]\label{H-pbwCharacter}
-\uses{H-center}
-取复约化代数 $\mathfrak g=\mathfrak n^-\oplus\mathfrak h\oplus\mathfrak n^+$，以正根空间张成 $\mathfrak n^+$。将 PBW 单项式依此次序排列，保留两端次数皆为零的项，定义线性投影 $p:U(\mathfrak g)\to U(\mathfrak h)=S(\mathfrak h)$。在 $\mathfrak h$ 的伴随零权子代数上，$p$ 保乘法。特别地，中心元 $z$ 在任意最高权为 $\mu$ 的循环最高权模上以 $p(z)(\mu)$ 作用。
-\record{H-pbwCharacter}{Humphreys, BGG Category O, sections 1.3 and 1.9; Introduction, section 23.2}{modules.pbwHighestLine}
-\evidence{source}
-\audit{最高权记为 $\mu$，本书无穷小参数为 $\mu+\rho$。只在零权子代数上声称乘法性。}
-\end{lemma}
-\begin{proofnote}{H-pbwCharacter}{complete}
-在 Verma 模 $M(\mu)=U(\mathfrak g)\otimes_{U(\mathfrak h+\mathfrak n^+)}\mathbb C_\mu$ 上记生成向量为 $v_\mu$，正根向量消灭它。零权 PBW 单项式若含负根因子，则一定也含正根因子：单由若干负根相加不可能得到零。因此零权元素 $a$ 在 $v_\mu$ 上只留下 $p(a)(\mu)v_\mu$。对两个零权元素先后作用，得到 $p(ab)(\mu)=p(a)(\mu)p(b)(\mu)$；此对所有 $\mu\in\mathfrak h^*$ 成立，所以是多项式恒等式。中心元与生成该模的包络代数作用交换，故同一标量作用在全模及其商上。
-\end{proofnote}
-
-\begin{lemma}[秩一奇异向量与半和移位]\label{H-reflectionShift}
-\uses{H-pbwCharacter}
-令 $\rho$ 为绝对正根的半和。对简单根 $\alpha_i$、任意 $z\in Z(U(\mathfrak g))$，有
-\[
- p(z)(\mu)=p(z)\bigl(s_i(\mu+\rho)-\rho\bigr)\qquad(\mu\in\mathfrak h^*).
-\]
-因而 $\gamma(z)(\lambda)=p(z)(\lambda-\rho)$ 在绝对 Weyl 群下不变。
-\record{H-reflectionShift}{Humphreys, BGG Category O, sections 1.4, 1.9, twisted Harish-Chandra map}{modules.centralRankOneShift}
-\evidence{source}
-\audit{只在 Verma 模里用整非负单根配对构造向量，多项式恒等式覆盖所有复参数；无需假设它们能积分为实群权。}
-\end{lemma}
-\begin{proofnote}{H-reflectionShift}{complete}
-\uses{H-pbwCharacter}
-取 $[e_i,f_i]=h_i=\alpha_i^\vee$，先令 $m=\mu(h_i)$ 为非负整数。PBW 使 $f_i^{m+1}v_\mu$ 非零；秩一括号给 $e_if_i^rv_\mu=r(m-r+1)f_i^{r-1}v_\mu$，故 $e_i$ 杀掉此向量。其余简单正根向量与 $f_i$ 交换，也杀掉它。简单正根向量生成 $\mathfrak n^+$，故得到最高权 $\mu-(m+1)\alpha_i=s_i(\mu+\rho)-\rho$ 的向量。中心在它所在的 Verma 模和它生成的最高权子模上必须给同一标量，从 H-pbwCharacter 得等式。在与 $h_i$ 横截的坐标任意固定后，两边之差是 $\mu(h_i)$ 的一元多项式，有所有非负整数为根，故恒零。最后简单反射生成绝对 Weyl 群。
-\end{proofnote}
-
-\begin{lemma}[迹幂所需的有限维最高权输入]\label{H-weightTraceInput}
-对复半单 Lie 代数、固定简单根和任意占优整权 $\eta$，有有限维不可约最高权模 $L(\eta)$。其最高权空间为一维，其他权都以 $\eta$ 减去非负整数简单根和的形式出现，且权重数在绝对 Weyl 群轨道上恒定。
-\record{H-weightTraceInput}{Humphreys, Introduction to Lie Algebras and Representation Theory, sections 20--21, Thm. 21.2, Prop. 21.3}{modules.finiteWeightTraceInput}
-\evidence{source}
-\audit{取 Lie 代数的全部整权格，实群的可积权格可能更小。此输入须用独立于中心同构的有限维理论，Humphreys 的 21.2--3 在 23.3 之前建立。}
-\end{lemma}
-\begin{proofnote}{H-weightTraceInput}{reference}
-PBW 与循环最高权向量给出最高层及其余权的下降。有限维性取 Humphreys §21.2 对占优整权的存在结果；在每个简单根的秩一子代数中，把权串分解成有限维的 $\mathfrak{sl}_2$ 串，串中关于反射对称的位置具有相同重数，故得到全部 Weyl 轨道上的不变性。下文只需这些性质，不调用 Weyl 特征标公式或依赖中心同构的 Category O 分类。
-\end{proofnote}
-
-\begin{lemma}[用迹幂实现 Chevalley 限制]\label{H-chevalleyRestriction}
-\uses{H-weightTraceInput}
-对复约化代数与 Cartan，限制给多项式函数代数同构 $\mathbb C[\mathfrak g]^{\mathfrak g}\to\mathbb C[\mathfrak h]^{W_\mathbb C}$。取在半单部分为 Killing 型、在中心另取非退化型的正交直和，得到等价的对称代数同构 $S(\mathfrak g)^{\mathfrak g}\to S(\mathfrak h)^{W_\mathbb C}$。
-\record{H-chevalleyRestriction}{Humphreys, Introduction, section 23.1; BGG Category O, section 1.10, restriction theorem}{modules.chevalleyTraceRestriction}
-\evidence{source}
-\audit{基域取复数；对称代数限制是沿 $\mathfrak h^*\hookrightarrow\mathfrak g^*$ 延拓为在根空间上零。半单部分用非退化形式，约化中心不使用 Killing 型。}
-\end{lemma}
-\begin{proofnote}{H-chevalleyRestriction}{complete}
-\uses{H-weightTraceInput}
-先取半单代数。取连通伴随群；无穷小不变的多项式沿其轨道恒定，正规化子代表简单反射，故限制为 Weyl 不变。取 $H$ 避开全部根超平面，共轭映射 $(g,T)\mapsto\mathrm{Ad}(g)T$ 在 $(1,H)$ 的微分像包含 $[\mathfrak g,H]+\mathfrak h=\mathfrak g$。故共轭像含开集，任何限制为零的不变多项式在该开集上零，从而恒零。
-
-固定次数 $d\ge1$。整权的幂 $\eta^d$ 张成 $S^d(\mathfrak h^*)$：若一个线性泛函杀掉它们，在整权格的基上将 $\eta$ 的各坐标作自变量，所得齐次多项式在整个整数格为零。逐变量用一元多项式定理得到所有系数为零，展开幂的多项式系数又给出泛函在全部基单项式上的值。对 Weyl 群平均，故不变部分由互异轨道权的幂和张成。各轨道选占优代表 $\eta$。在 $L(\eta)$ 中，$X\mapsto\operatorname{tr}(L(\eta)(X)^d)$ 是不变多项式，其限制由权空间分解给出所有权幂的带重数和。最高轨道重数一；其余轨道的占优代表 $\eta'$ 也为该模的权且严格低于 $\eta$。这样的下降是良基的：以正余根半和的两倍作线性泛函，与占优整权配对为非负整数，在减去非零简单根正整组合时严格降低。归纳减去低轨道幂和的已知提升，即提升了每个所需轨道和。常数直接提升。最后约化代数是中心与半单部分之和，每个中心变量都可原样提升；按中心单项式逐系数应用半单情形即得断言。
-\end{proofnote}
-
-\begin{lemma}[对称化提升与中心的最高次项]\label{H-centralSymbol}
-\uses{H-pbwCharacter}
-在 PBW 次数过滤下，$\mathrm{gr}\, Z(U(\mathfrak g))=S(\mathfrak g)^{\mathfrak g}$，而移位投影 $\gamma$ 的分次映射是该不变量环到 $S(\mathfrak h)$ 的限制。
-\record{H-centralSymbol}{Humphreys, BGG Category O, section 1.10; PBW symmetrization}{modules.centralAssociatedGraded}
+\begin{theorem}[Subquotients and finite-dimensional tensor products]\label{H-noetherianTensor}
+\uses{H-pair,H-exactTypes,H-pbwBasis}
+Let $\mathfrak g$ be finite dimensional over $\mathbb C$. Every compatible submodule and quotient of a Harish-Chandra module $V$ is again a Harish-Chandra module. For any finite-dimensional compatible module $F$, the same holds for $V\otimes F$ with diagonal actions.
+\record{H-noetherianTensor}{PBW filtration and Hilbert basis theorem; tensor-Hom adjunction for compact K}{modules.subquotientTensor}
 \evidence{derived}
-\audit{对称化只要求是过滤的等变线性映射；这里不把它用成乘法映射。}
-\end{lemma}
-\begin{proofnote}{H-centralSymbol}{complete}
-\uses{H-pbwCharacter}
-若中心元 $z$ 的次数为 $d$，则 $[X,z]=0$ 在次数 $d$ 的符号正给 $X$ 对主符号的导子作用；故符号不变。反向对不变齐次多项式取 PBW 对称化，即将 $d$ 个因子的所有次序平均。交换子逐因子作用并与置换平均交换，所以对称化所得与每个 $X$ 交换，故为中心元；其主符号恰是原多项式。在有序 PBW 基上取 $p$ 只保留 Cartan 单项式，故分次后将所有根空间变量置零。平移 $-\rho$ 不改变齐次最高次项，从而分次映射是陈述中的限制。
-\end{proofnote}
-
-\begin{theorem}[中心的 Harish--Chandra 同构]\label{H-hciso}
-\uses{H-center,H-pbwCharacter,H-reflectionShift,H-centralSymbol,H-chevalleyRestriction}
-对复约化 Lie 代数、Cartan 与绝对正根，$\gamma(z)(\lambda)=p(z)(\lambda-\rho)$ 给过滤代数同构 $Z(U\mathfrak g)\simeq S(\mathfrak h)^{W_\mathbb C}$。因此 $\lambda$ 和 $\lambda'$ 给同一中心特征恰在一个 Weyl 轨道上。
-\record{H-hciso}{Humphreys, BGG Category O, Thm. 1.10 and section 1.9; Introduction, section 23.3; ABV Lem. 15.4 for parameter conventions}{modules.hciso}
-\evidence{source}
-\audit{最高权 $\mu$ 的中心特征由 $\gamma(z)(\mu+\rho)$ 给出，半和只取一次。}
+\audit{For translation one needs the actual compact action on the tensor factor, including its central periods. A Lie algebra action by itself need not suffice.}
 \end{theorem}
-\begin{proofnote}{H-hciso}{complete}
-\uses{H-pbwCharacter,H-reflectionShift,H-centralSymbol,H-chevalleyRestriction}
-乘法性与不变性由前两个引理给出。若非零中心元映到零，则其非零最高符号的限制为零，违反 H-centralSymbol 与 H-chevalleyRestriction 的单射性。对任一非零不变多项式 $q$，其最高齐次部分 $q_d$ 可由同次的 $\mathfrak g$ 不变符号提升；对称化给中心元 $z_d$。于是 $q-\gamma(z_d)$ 仍不变且次数下降，有限归纳给出原像。这也给同构的过滤逆。有限群的两个不同轨道是不相交有限集；在其并上取分别为零与一的多项式（有限个不同点的极大理想两两互素），对群平均得到分离这两个轨道的不变多项式。故轨道恰为中心参数的纤维。这里走分次限制这条路线，可复用最高权输入及整格稠密性；它无需以中心特征分类 Verma 子商作先验条件。
+\begin{proofnote}{H-noetherianTensor}{complete}
+By \ref{H-pbwBasis}, $\operatorname{gr}U(\mathfrak g)=S(\mathfrak g)$ is noetherian. For a left ideal choose homogeneous generators of its graded ideal and lift them. Subtraction of multiples of the lifts lowers the filtration degree, so induction proves that the lifts generate the ideal. Thus $U(\mathfrak g)$ is left noetherian. Submodules and quotients of $V$ are finitely generated. To lift a finite compact subrepresentation of a quotient, lift a basis and take the finite-dimensional compact span of the lifts. An invariant inner product splits the resulting finite-dimensional surjection. This proves the required multiplicity bound for quotients. For submodules the bound is inherited.
+
+Take generators $v_i$ of $V$ and a basis $f_j$ of $F$. The identity
+$(Xv)\otimes f=X(v\otimes f)-v\otimes(Xf)$
+proves by induction on word length that the $v_i\otimes f_j$ generate. The multiplicity space of $\tau$ is $\operatorname{Hom}_K(\tau\otimes F^*,V)$ by tensor adjunction. Its source contains only finitely many compact types, each of finite multiplicity, so the space is finite dimensional.
 \end{proofnote}
 
-\begin{theorem}[固定中心特征的简单模有限性]\label{H-centralFiber}
-\uses{H-pair}
-在 Bernstein--Krötz 第四节的线性实约化群设置（紧群的伴随作用在包络代数中心平凡）中，每个简单 $(\mathfrak g,K)$ 模的所有紧型重数有限，中心以一个特征作用。固定这个特征的简单同构类只有有限多个。中心的标量性可由复数上可数维简单模的 Schur 引理得到；有限纤维另用 Harish--Chandra 定理。
-\record{H-centralFiber}{Bernstein--Krotz 0812.1684v3, Thm. 4.2; Wallach I, ch. 3}{modules.finiteCentralFiber}
+\section{Admissibility, finite length and duality}\label{sec:H-lengthTheory}
+
+\begin{lemma}[Contraction in the minus space of a symmetric pair]\label{H-contractMinus}
+\uses{H-pair,H-pbwBasis,H-center}
+Let $\mathfrak g=\mathfrak k\oplus\mathfrak p$ be the eigenspace decomposition of an algebraic involution $\theta$ of a connected complex reductive group $\mathbf G$. Use a faithful algebraic representation together with its $\theta$-translate, and identify $\mathfrak g^*$ with $\mathfrak g$ by its trace form. Let $M$ be a finitely generated compatible module for $(\mathfrak g,\widehat K_c)$ with rational compact action, where $\widehat K_c$ maps by a finite surjective algebraic homomorphism to an open subgroup of $\mathbf G^\theta$. Assume a finite-codimensional ideal of $Z(U(\mathfrak g))$ kills $M$. Take the PBW filtration from a finite-dimensional stable generating subspace. Every point $x$ of the support of $\operatorname{gr}M$ lies in $\mathfrak p$, is nilpotent in this representation and has $0$ in the closure of $\widehat K_c^0 x$.
+\record{H-contractMinus}{PBW symbols of central elements and the trace form on a faithful representation. Direct contraction without a choice of a normal triple}{modules.contractMinus}
 \evidence{derived}
-\audit{若外自同构分支移动中心特征，须先研究中心特征的分支群轨道。此处不由线性版本断言所有非线性覆盖的有限纤维。}
-\end{theorem}
-\begin{proofnote}{H-centralFiber}{reference}
-\uses{H-pair}
-在中心元作用与整个 $K$ 交换的前提下，它们定义简单相容模的自交织。该模由一个非零向量的有限紧轨道张成在包络代数下生成，因而复维数至多可数。Dixmier 的 Schur 引理给标量作用。每个紧型重数有限及固定中心特征只有有限多个简单模，则引用 BK 4.2(i),(ii) 的 Harish--Chandra 定理；只凭中心标量性得不到这两项有限性。此步骤在证明有限生成的判据之前使用。
+\audit{The compact action is rational and satisfies the differential identity of \ref{H-pair}. Finite-dimensional generating spaces exist by local finiteness. No admissibility or classification is used.}
+\end{lemma}
+\begin{proofnote}{H-contractMinus}{complete}
+The trace form is invariant and $\theta$-invariant. It is nondegenerate since on a compact real form a unitary realization makes the trace of the square strictly negative for every nonzero element, and one can complexify. Hence $\mathfrak k^\perp=\mathfrak p$. Write $M_j=U_j(\mathfrak g)E$ for the generating space $E$. Compatibility gives $\mathfrak k M_j\subset M_j$. Thus the linear symbols from $\mathfrak k$ kill $\operatorname{gr}M$.
+
+Regard the functions $x\mapsto\operatorname{tr}(x^r)$ for $1\le r\le\dim V$, with $V$ the chosen faithful space, as invariant elements of $S(\mathfrak g)$. Their PBW symmetrizations are central by equivariance of symmetrization. Each central element satisfies a monic polynomial on $M$ by the finite-dimensional central quotient. The leading symbols show that a power of each positive-degree trace function kills $\operatorname{gr}M$. Thus every trace of the indicated powers vanishes at $x$. Newton identities give nilpotence, including the absence of any nonzero central semisimple part.
+
+For $z$ commuting with $x$, the product $xz$ is nilpotent, so $\operatorname{tr}(xz)=0$. Invariance and nondegeneracy give $\operatorname{im}(\operatorname{ad}x)=(\ker\operatorname{ad}x)^\perp$. Thus there is $h$ with $[h,x]=x$. Since $\theta x=-x$, the element $h_0=(h+\theta h)/2$ lies in $\mathfrak k$ and still satisfies $[h_0,x]=x$. The curve $\exp(-t h_0)x=e^{-t}x$ for real $t\ge0$ is in the identity-component orbit, using the lift of $h_0$ in the compact Lie algebra complexification. Its limit is zero. Analytic closure implies the required Zariski closure.
 \end{proofnote}
 
-\begin{lemma}[包络代数的 Osborne 有限分解]\label{H-osborneFactor}
+\begin{lemma}[Finite covariants on a contracting support]\label{H-finiteCovariants}
+\uses{H-pair}
+Let $L$ be a linearly reductive complex algebraic group acting linearly on $W$, and let $N$ be a finite $S(W)$-module with compatible rational $L$-action. Suppose the origin is in the orbit closure of every point of the support in $W^*$. Then $\dim\operatorname{Hom}_L(E,N)<\infty$ for every finite-dimensional rational $E$.
+\record{H-finiteCovariants}{Reynolds projection, noetherianity and the Nullstellensatz. A module version of the finite generation argument for invariants}{modules.finiteCovariants}
+\evidence{derived}
+\audit{The argument keeps the scheme structure of the support. Vanishing on the reduced support yields nilpotence on the module.}
+\end{lemma}
+\begin{proofnote}{H-finiteCovariants}{complete}
+The assertion is immediate for $N=0$. Let $A=S(W)/\operatorname{Ann}(N)$. For any finite rational $A$-module $B$ in the sense of finite generation over $A$, the submodule $A B^L$ is generated by finitely many invariant elements by noetherianity. If $v=\sum a_i b_i$ is invariant with each $b_i$ among these generators, Reynolds projection gives $v=\sum R(a_i)b_i$. Indeed multiplication by $b_i$ is equivariant and Reynolds projection is natural. Thus $B^L$ is finite over $A^L$.
+
+In $A^L$ the ideal $\mathfrak m$ of elements vanishing at zero consists of nilpotents. An invariant function has at every point the value it takes at zero by the orbit closure hypothesis, so apply the Nullstellensatz. The ideal is finitely generated in $A^L$ since $A\mathfrak m$ has finitely many generators in $\mathfrak m$ and the same projection argument applies. A finitely generated ideal of nilpotents in a commutative ring is nilpotent. As $A^L/\mathfrak m=\mathbb C$, the filtration by powers of $\mathfrak m$ gives finite dimension of $A^L$. Now take $B=E^*\otimes N$. Its invariant space is the required multiplicity space.
+\end{proofnote}
+
+\begin{theorem}[Admissibility before localization or classification]\label{H-coverAdmissible}
+\uses{H-contractMinus,H-finiteCovariants,H-pair,H-center}
+For the algebraic symmetric pair and finite map in \ref{H-contractMinus}, every finitely generated compatible module annihilated by a finite-codimensional central ideal has finite multiplicities for all compact types. The assertion includes every character of a finite central kernel.
+\record{H-coverAdmissible}{Filtered contraction and finite covariants. Algebraic alternative to the admissibility step for a fixed generalized infinitesimal character}{modules.coverAdmissible}
+\evidence{derived}
+\audit{One needs the algebraic compact action with the right Lie algebra. This step gives admissibility independently of any existence theorem for globalizations.}
+\end{theorem}
+\begin{proofnote}{H-coverAdmissible}{complete}
+The identity component of the fixed group is reductive. A finite isogeny preserves reductivity of the identity component, and a finite component group in characteristic zero preserves exactness of invariants by averaging. Thus $\widehat K_c$ is linearly reductive. The associated graded is finite over $S(\mathfrak g)$ by the choice of the filtration. Apply \ref{H-contractMinus} and \ref{H-finiteCovariants} to it. The functor $\operatorname{Hom}_{\widehat K_c}(E,-)$ is exact and commutes with this ascending union because $E$ is finite dimensional. The successive increments of its dimension on the filtered pieces sum to the finite multiplicity on the associated graded. This bounds the multiplicity on the whole module. For an actual compact real form the same multiplicities result by Zariski density.
+\end{proofnote}
+
+\begin{lemma}[The finite middle factor in the enveloping algebra]\label{H-osborneFactor}
 \uses{S-kan,H-pair}
-在 BK 定理 4.3 的实约化线性群范围，取与 Iwasawa 分解相容的极小幂零代数 $\mathfrak n$，令 $Z=Z(U(\mathfrak g))$。存在有限维线性子空间 $D\subset U(\mathfrak g)$，使 $U(\mathfrak n)\otimes D\otimes Z\otimes U(\mathfrak k)\to U(\mathfrak g)$ 的有序乘法满射。
+In the linear setting of Bernstein--Krötz, Theorem 4.3, take the complexified minimal nilradical $\mathfrak n$ of an Iwasawa decomposition and put $Z=Z(U(\mathfrak g))$. There is a finite-dimensional subspace $D\subset U(\mathfrak g)$ such that multiplication maps
+\[
+ U(\mathfrak n)\otimes D\otimes Z\otimes U(\mathfrak k)
+ \longrightarrow U(\mathfrak g)
+\]
+onto.
 \record{H-osborneFactor}{Bernstein--Krotz 0812.1684v3, proof of Thm. 4.3, p. 22; cites Wallach I, Prop. 3.7}{modules.osborneFiniteSpan}
 \evidence{source}
-\audit{BK 原文核到的是有限张成。这里不要求乘法单射，不取消有限空间 $D$，也不使用群上 Osborne 特征标恒等式。}
+\audit{Only spanning is asserted. The Osborne character identity in Lie algebra homology is a different result.}
 \end{lemma}
 \begin{proofnote}{H-osborneFactor}{reference}
-\uses{S-kan}
-采用 BK 定理 4.3 证明中引用的 Osborne 包络代数分解。它控制的是 $\mathfrak n$ 与 $\mathfrak k$ 之间尚需的有限多个方向。单靠 PBW 把 Iwasawa 基排序，中间会留下任意次数的裂方向单项式；将它们模中心约减到有限空间是此文献输入的内容。
+Use the enveloping algebra factorization invoked in the proof of Bernstein--Krötz, Theorem 4.3. Ordering an Iwasawa basis by PBW would leave all monomials in the split directions between the two end factors. The cited input reduces those monomials to a finite-dimensional span after allowing central factors. Since these commute with $U(\mathfrak k)$, the order in the display follows.
 \end{proofnote}
 
-\begin{theorem}[有限生成与中心有限性]\label{H-finiteness}
-\uses{H-center,H-centralFiber,S-kan}
-在上述线性范围令 $V$ 为各紧型有限重的相容模，$\mathfrak n$ 是极小实抛物幂零根基的复化。下列条件等价：$V$ 在 $U(\mathfrak g)$ 上有限生成，$Z$ 的某个有限余维理想消灭全模，$V$ 在 $U(\mathfrak n)$ 上有限生成。由有限多个生成紧型得到共同中心湮灭理想。反向可用固定中心特征的简单模有限性。由 Osborne 的包络代数分解 $U(\mathfrak g)=U(\mathfrak n)FZU(\mathfrak k)$（某个有限维 $F$）即得最后一种生成性。
+\begin{theorem}[Three equivalent finiteness conditions]\label{H-finiteness}
+\uses{H-center,H-centralFiber,S-kan,H-osborneFactor}
+Let $V$ be an admissible compatible module in the linear setting of \ref{H-centralFiber}, with $K$ fixing $Z$ pointwise. The following conditions are equivalent. The module is finitely generated over $U(\mathfrak g)$. A single ideal of finite codimension in $Z$ kills $V$. The module is finitely generated over $U(\mathfrak n)$ for the minimal nilradical.
 \record{H-finiteness}{Bernstein--Krotz 0812.1684v3, Thm. 4.3 and proof}{modules.generationCriteria}
 \evidence{source}
-\audit{中心有限要求对全模使用同一个理想；逐向量中心有限不够。这里的 Osborne 分解属于包络代数，与特征标的同调公式分别使用。}
+\audit{The central annihilator is uniform on the module. Local finiteness for individual vectors alone gives no such bound.}
 \end{theorem}
 \begin{proofnote}{H-finiteness}{complete}
-\uses{H-center,H-centralFiber,H-osborneFactor}
-先设 $V$ 有限生成。生成向量所在的有限多个紧型的整个等型空间的和 $B$ 有限维。中心保持各紧型，故 $Z$ 在 $B$ 上作用的核是有限余维理想。它消灭 $U(\mathfrak g)B=V$。此处用到 $K$ 作用保持中心元。
-   
-反之设有限余维理想 $I$ 消灭 $V$。有限维代数 $Z/I$ 只有有限多个简单特征，故由 H-centralFiber，能作 $V$ 简单子商的同构类只有有限多个。各从中选一个确实出现的紧型，令 $B$ 为 $V$ 中这些型的所有等型空间之和。令 $N=U(\mathfrak g)B$；相容性使 $N$ 是相容子模。若 $V/N$ 非零，取其中非零向量的有限维紧轨道张成 $T$。$U(\mathfrak g)T$ 有简单相容商：真相容子模链的并仍为真，否则有限生成元全落在链中某一项。因此极大真相容子模存在。该简单商属于起初列出的类，含一个选定紧型。局部有限 $K$ 模上取等型是正合的（给商中向量选原像，再在其有限维轨道张成内投影），故该紧型必在 $V/N$ 中出现。然而选定型的全等型空间已包含在 $N$ 中，矛盾。故 $V=N$ 有限生成。
-   
-同时具备有限 $U(\mathfrak g)$ 生成和 $Z$ 有限性后，取含生成集的有限维 $K$ 子模 $T$。$U(\mathfrak k)T=T$，$ZT$ 亦有限维。由 H-osborneFactor，有限维空间 $DZT$ 在 $U(\mathfrak n)$ 下生成全模。最后 $U(\mathfrak n)$ 的生成集当然也是 $U(\mathfrak g)$ 的生成集。这一归约先用有限中心纤维，故无需预先知道 $V$ 有限长度。
+Suppose first that $V$ is finitely generated. Let $B$ be the sum of the entire isotypic spaces meeting a compact type of a generator. There are finitely many and they are finite dimensional by admissibility. Since $Z$ preserves $B$, the kernel of $Z\to\operatorname{End}(B)$ has finite codimension. Centrality makes it kill $U(\mathfrak g)B=V$.
+
+Conversely suppose $IV=0$ for such an ideal. The finite-dimensional algebra $Z/I$ has finitely many characters. By \ref{H-centralFiber} there are only finitely many possible simple subquotients up to isomorphism. Choose one occurring compact type in each possible simple. Let $B$ now be the sum of these entire isotypic spaces in $V$ and put $N=U(\mathfrak g)B$. It is compatible. If $V/N\ne0$, take the finite-dimensional compact span $T$ of a nonzero vector there. The module generated by $T$ has a simple compatible quotient. Indeed the union of a chain of proper compatible submodules cannot contain a basis of $T$, so a maximal proper submodule exists. The resulting simple contains a selected type. That type lifts to $V/N$ and then to $V$ by lifting vectors and projecting inside their finite compact spans. This contradicts the inclusion of its full isotypic space in $N$. Thus $V=N$ is finitely generated.
+
+Take a finite compact span $T$ containing generators. Then $U(\mathfrak k)T=T$ and $ZT$ is finite dimensional. By \ref{H-osborneFactor} the finite-dimensional space $DZT$ generates $V$ over $U(\mathfrak n)$. Generators over this smaller algebra also generate over $U(\mathfrak g)$. No finite length assumption has entered.
 \end{proofnote}
 
-\begin{theorem}[有限长度]\label{H-length}
+\begin{theorem}[A bound on strict chains and finite length]\label{H-length}
 \uses{H-finiteness,H-centralFiber,H-exactTypes}
-在 H-finiteness 的线性实约化群范围，对有限生成容许模存在有限简单列，其简单因子及重数唯一至排列。可用如下有限维判据：若 $V$ 的所有简单子商只涉及有限集合，选取每一个简单类中出现的一个紧型，将所选紧型在 $V$ 中的等型空间维数求和。每个非零子商都有简单子商且至少贡献一维，故任意严格子模链长度有统一上界。唯一性再用 Jordan--Hölder。
+In the linear setting of \ref{H-finiteness} every Harish-Chandra module $V$ has a composition series, unique in simple factors and multiplicities up to permutation. More generally, for an admissible compatible module suppose a finite set of compact types meets every simple subquotient. The sum of their isotypic dimensions in $V$ bounds the length of every strict chain.
 \record{H-length}{Wallach I, ch. 3; Bernstein--Krotz 0812.1684v3, Thms. 4.2--4.3 for linear groups}{modules.length}
 \evidence{source}
-\audit{线性版所用有限集合由 H-centralFiber 和中心有限性得到。对 HC 类的其余成员须独立核实有限中心纤维或主系列有限长度；使用该判据还可改用有限个紧型贯穿所有简单子商的任何独立证明。}
+\audit{For another group class the same argument requires a finite detecting set of types. The proof here obtains one from finiteness of central fibers.}
 \end{theorem}
 \begin{proofnote}{H-length}{complete}
-\uses{H-finiteness,H-centralFiber}
-由 H-finiteness 取消灭 $V$ 的共同有限余维中心理想 $I$。由 H-centralFiber，简单子商的候选同构类有限。从每个类选一出现紧型，对每个子商 $W$ 记 $d(W)$ 为这些不同型的等型维数之和。$d$ 对短正合列可加，因为局部有限紧群模的向量可在有限维紧子模内提升和投影。若 $W\ne0$，用一个非零紧有限向量生成的相容子模，再对其有限生成性用极大子模论证，便得到一个简单子商。因此 $d(W)\ge1$。任何严格链中每个非零相邻商都会消耗至少一个单位，而 $d(V)$ 有限，极大长度的严格链相邻项间再不能插入子模，故它就是组成列。一般模范畴的 Jordan--Hölder 定理给因子及重数的唯一性。
+For a Harish-Chandra module the common central ideal of \ref{H-finiteness} leaves only finitely many characters. By \ref{H-centralFiber} one can choose a detecting type for each possible simple and discard repetitions. Now take any finite detecting set and let $d(W)$ be the indicated sum for a subquotient. It is additive on short exact sequences, since lifting and projecting inside a finite compact span gives exactness on isotypic spaces.
+
+Every nonzero $W$ has a simple subquotient. Generate a submodule from a nonzero finite compact span and take a maximal proper compatible submodule as in \ref{H-finiteness}. Hence $d(W)\ge1$. Every strict step of a finite chain spends at least one unit of $d(V)$. A chain of largest length therefore exists and admits no intermediate submodule. Its factors are simple. Jordan--Hölder gives uniqueness of the multiset.
 \end{proofnote}
 
-\begin{theorem}[Banach 对偶的连续部分]\label{H-continuousDual}
+\begin{theorem}[The norm-continuous part of the Banach dual]\label{H-continuousDual}
 \uses{H-smooth,H-density}
-对连续 Banach 表示 $E$，在 $E^*$ 上令 $(\pi^*(g)\ell)(v)=\ell(\pi(g^{-1})v)$。轨道映射按对偶范数连续者形成闭的不变子空间 $E^*_c$；对每个光滑紧支撑测度 $\mu$，积分对偶作用把全 $E^*$ 送入 $E^*_c$，这些像的张成在 $E^*_c$ 中稠密。$E^*_c$ 可以真小于 $E^*$：圆群在 $C(S^1)$ 上平移时，两个不同点的 Dirac 测度之差的全变差范数为二。
+For a continuous Banach representation $E$, define $(\pi^*(g)\ell)(v)=\ell(\pi(g^{-1})v)$. The functionals with norm-continuous orbit form a closed invariant subspace $E^*_c\subseteq E^*$. Integration of the dual action against a compactly supported smooth density maps all of $E^*$ into $E^*_c$. The span of these images is dense in $E^*_c$. This space can be proper.
 \record{H-continuousDual}{Bernstein--Krotz 0812.1684v3, section 3.1, Lem. 3.1, pp. 13--14; circle example}{modules.continuousDual}
 \evidence{derived}
-\audit{向量值弱积分先对每个 $v\in E$ 与 $\ell$ 配对定义。此处使用对偶范数拓扑；代数 HC 逆否模采用对偶中的紧有限部分。}
+\audit{First define the weak integral by pairing with vectors of the original space. The topology here is the dual norm topology. Restricted algebraic duality uses compact finite vectors.}
 \end{theorem}
 \begin{proofnote}{H-continuousDual}{complete}
-\uses{H-density}
-局部紧集上 $\pi(g)$ 的算子范数由一致有界原理控制，故范数连续轨道的泛函在范数极限下仍有连续轨道；用群乘法得该空间不变。对紧支撑光滑密度 $f$，以标量积分在 $E$ 上定义 $\pi^*(f)\ell$。其受到 $h$ 平移的差的范数由相应紧集上的算子范数上界乘 $\|L_h f-f\|_1\,\|\ell\|$ 控制，故在单位连续。对已连续的泛函，用质量为一的光滑近似恒等族，积平均按范数趋于该泛函，得到所述稠密性。圆上的点质量在任何非平凡的小平移下移至不交点，互奇异单位测度的差的全变差为二。
+On compact subsets the operator norms of $\pi(g)$ are bounded by uniform boundedness. Hence a norm limit of functionals with continuous orbits has continuous orbit by local uniform convergence. Invariance follows from the group law. For a smooth compactly supported density $f$, define $\pi^*(f)\ell$ by integrating its scalar pairings. Near $1$ the norm of its change under $h$ is at most $C\|\ell\|\|L_h f-f\|_1$ with a common bound $C$ on the compact set of inverse translates. Translation continuity in $L^1$ proves the inclusion. For a norm-continuous orbit the usual approximate identity converges in norm, giving density.
+
+For circle translations on $C(S^1)$ a nonidentity rotation moves a point mass to a distinct point. The total variation norm of the difference of those two mutually singular probability measures is two. Thus a point mass is outside the continuous part.
 \end{proofnote}
 
-\begin{theorem}[Harish--Chandra 逆否模]\label{H-contragredient}
+\begin{theorem}[Restricted duality on Harish-Chandra modules]\label{H-contragredient}
 \uses{H-finiteness}
-在 HC 模 $V$ 的代数对偶中取 $K$ 有限部分 $V^\vee$，令 $(X\ell)(v)=-\ell(Xv)$，$(k\ell)(v)=\ell(k^{-1}v)$。对各等型空间取有限维对偶，再逐型取代数直和，得到 $V^\vee$。此构造反变正合且 $V\to(V^\vee)^\vee$ 为同构。包络代数的反自同构转运中心湮灭理想，由中心有限性恢复有限生成性。
+In the setting of \ref{H-finiteness} put $V^\vee=(V^*)_{K\text{-finite}}$, where $V^*$ is the algebraic complex linear dual. Set
+\[
+ (X\ell)(v)=-\ell(Xv),\qquad (k\ell)(v)=\ell(k^{-1}v).
+\]
+Then $V^\vee=\bigoplus_\tau V[\tau]^*$ is a Harish-Chandra module. The functor is contravariant and exact, and evaluation identifies $V$ with $V^{\vee\vee}$.
 \record{H-contragredient}{Bernstein--Krotz 0812.1684v3, section 4 following Thm. 4.3}{modules.contragredient}
 \evidence{source}
-\audit{此处不作复共轭。中心核按 $\eta$ 作用时逆否模上按 $\eta^{-1}$ 作用。}
+\audit{No complex conjugation is used. A central kernel character $\eta$ becomes $\eta^{-1}$.}
 \end{theorem}
 \begin{proofnote}{H-contragredient}{complete}
-\uses{H-finiteness}
-将 $V$ 写作有限维等型空间的代数直和，则 $V^*$ 是其对偶的直积。若 $\ell$ 的 $K$ 轨道张成有限维空间 $T$，有限多个坐标投影的核在 $T$ 中交为零（否则可逐步降低该交的维数）。故 $T$ 是有限维连续紧群模，仅含有限多个型，投至其他对偶紧型的投影按 Schur 引理为零。反向的包含显然。这将受限对偶认作各等型对偶的直和。逐型有限维对偶使双对偶映射为双射，并将短正合列反向为正合列。相容关系由逆群作用和 Lie 代数反自同构 $X\mapsto-X$ 直接得到；后者把中心的共同有限余维湮灭理想送到对偶的湮灭理想。最后以 H-finiteness 恢复有限生成。
+The full dual of the direct sum of isotypic spaces is the product of their duals. Let $T$ be the finite-dimensional compact span of a functional in the product. Finitely many coordinate projections already separate $T$, since one may decrease the dimension of their common kernel until it is zero. Thus $T$ embeds equivariantly in a finite sum of continuous finite-dimensional modules. It has finitely many compact types. Projections to all other dual types vanish by Schur's lemma. Conversely every finite sum of dual types is compact finite.
+
+The Lie action preserves this subspace since the compact translates of $X\ell$ lie in the image of $\mathfrak g\otimes T$. The two formulas imply compatibility by differentiation and conjugation. Finite-dimensional duality on each isotypic space gives exactness and biduality. The antiautomorphism extending $X\mapsto-X$ carries the common central annihilator to a finite-codimensional central ideal killing the dual. Its multiplicities are finite, so \ref{H-finiteness} gives finite generation.
 \end{proofnote}
 
-\begin{lemma}[紧有限矩阵系数的解析性]\label{H-matrixAnalytic}
+\begin{lemma}[Analyticity and independence of compact finite coefficients]\label{H-matrixAnalytic}
 \uses{H-contragredient,H-isotype}
-取 BK 引理 6.1 群类中的 HC 模 $V$ 与一个连续 Banach 整体化 $E$。若 $v\in V$ 且 $\xi\in V^\vee$，则 $g\mapsto\xi(\pi(g)v)$ 在 $G$ 上实解析，其中 $\xi$ 按其有限个对偶紧型延拓到 $E$。对两个这样的整体化，该矩阵系数相同。
+Let $E$ be a continuous Banach globalization of a Harish-Chandra module $V$ in the setting of Bernstein--Krötz, Lemma 6.1. For $v\in V$ and $\xi\in V^\vee$ the function $g\mapsto\xi(\pi(g)v)$ is real analytic, with $\xi$ extended using the compact projections. It is independent of the globalization under its given identification of compact finite vectors.
 \record{H-matrixAnalytic}{Bernstein--Krotz 0812.1684v3, Lem. 6.1; cites Casselman, Canonical extensions}{modules.compactFiniteAnalyticCoefficient}
 \evidence{source}
-\audit{解析性要求向量和泛函两端都是紧有限的；一般 Banach 向量、连续对偶中任意元素都超出此断言。}
+\audit{Both arguments are compact finite. This statement gives no real analyticity for arbitrary pairs of a Banach vector and a continuous functional.}
 \end{lemma}
 \begin{proofnote}{H-matrixAnalytic}{reference}
-\uses{H-isotype,H-contragredient}
-在每个有限维等型空间上取对偶，再与对应连续投影复合，便使 $\xi$ 成为连续泛函。紧有限系数的实解析性用 BK 引理 6.1，它比光滑性更强。在单位处分支内，两种整体化的系数有相同的全部 Lie 微分，因为那些导数是 $\xi(d\pi(D)v)$。用实解析唯一性得到该分支上的一致；若 $G=G^0K$，其余分支将 $v$ 换成 $kv$ 即可比较。该文也直接给出了系数独立于所选 Banach 整体化的表述。
+Use \ref{H-contragredient} to write $\xi$ as a finite sum of functionals on finite-dimensional isotypic spaces. Composition with the continuous projections of \ref{H-isotype} extends them. Real analyticity is the input from Bernstein--Krötz, Lemma 6.1. For any globalization the derivatives at $1$ along invariant differential operators are $\xi(Dv)$ for $D\in U(\mathfrak g)$. They determine the Taylor series because the invariant fields form a frame. Analytic uniqueness gives equality on the identity component. For $g=g_0k$ replace $v$ by $kv$ and use the same argument at $g_0$. The compact group meets all components in the stated setting.
 \end{proofnote}
 
-\begin{lemma}[用紧型检测闭子空间]\label{H-compactDetect}
+\begin{lemma}[Detecting a closed subspace by compact projections]\label{H-compactDetect}
 \uses{H-isotype}
-设 $E$ 为连续紧群 $K$ 表示的 Banach 或 Fréchet 空间，$W\subset E$ 为 $K$ 稳定线性子空间，$B=\overline W$。则 $x\in B$ 当且仅当对每个不可约紧型 $\tau$ 都有 $P_\tau x\in B$。若 $W$ 由紧有限向量组成且各 $W[\tau]$ 有限维，则 $B$ 的紧有限部分恰为 $W$。
+Let a compact Lie group $K$ act continuously on a Banach or Fréchet space $E$. For a stable linear subspace $W$ let $B=\overline W$. Then $x\in B$ if and only if $P_\tau x\in B$ for every irreducible type $\tau$. If $W$ consists of compact finite vectors and every $W[\tau]$ is finite dimensional, the compact finite part of $B$ equals $W$.
 \record{H-compactDetect}{Compact Peter--Weyl theorem on the quotient by a closed K-subspace}{modules.closureIsotypicDetection}
 \evidence{derived}
-\audit{此处只形成紧群商表示 $E/B$；$B$ 的全群不变性将由 H-invariantClosure 单独处理。}
+\audit{Only the compact group acts on the quotient at this step.}
 \end{lemma}
 \begin{proofnote}{H-compactDetect}{complete}
-\uses{H-isotype}
-闭子空间 $B$ 在 $K$ 下稳定，因而在连续紧型投影下也稳定，投影下降到 $E/B$。令 $z$ 为 $x$ 的商像。若各投影 $P_\tau z$ 均为零，则对任一连续泛函 $\ell$ 考察连续函数 $k\mapsto\ell(kz)$。在右正则作用下将此函数投影到 $\tau$ 型得到 $k\mapsto\ell(kP_\tau z)$，故所有 Peter--Weyl 分量消失。该函数在 $L^2(K)$ 中为零，连续性和 Haar 测度的全支撑使它处处为零。在单位元取值，利用连续泛函分离点，得 $z=0$。这证明等价。又因 $W$ 局部有限时 $P_\tau W=W[\tau]$，有限维性使之闭，故 $P_\tau B=W[\tau]$。每个紧有限向量是有限多个这样的分量之和，第二句随即成立。
+The closed invariant space $B$ is preserved by averaging. The projections therefore descend to $E/B$. Suppose all projections of $z=x+B$ vanish. For any continuous functional $\ell$ on the quotient consider $k\mapsto\ell(kz)$. Its right regular projection of type $\tau$ is $k\mapsto\ell(kP_\tau z)$, identically zero. Peter--Weyl gives vanishing in $L^2(K)$, hence everywhere by continuity and full support of Haar measure. Evaluation at $1$ and separation by continuous functionals give $z=0$. The reverse implication follows by invariance of $B$.
+
+In the second assertion $P_\tau W=W[\tau]$ is closed by finite dimensionality. Thus $P_\tau B=W[\tau]$ by continuity and the inclusion $W\subseteq B$. Every compact finite vector in $B$ is a finite sum of these projections.
 \end{proofnote}
 
-\begin{theorem}[从 Banach 整体化的代数子模到闭群子表示]\label{H-invariantClosure}
+\begin{theorem}[Recovering a closed invariant subspace from a submodule]\label{H-invariantClosure}
 \uses{H-matrixAnalytic,H-compactDetect}
-在 H-matrixAnalytic 的范围，令 $W$ 为 $V$ 的相容子模。其在 $E$ 中的闭包在 $G^0K$ 下稳定，且闭包的紧有限部分等于 $W$。当 $K$ 遇到每个分支时，这给出全群闭子表示。
+In the setting of \ref{H-matrixAnalytic}, let $W$ be a compatible submodule of $V$. Its closure in $E$ is stable under $G^0K$ and has compact finite part $W$. If $K$ meets all components this closure is a closed subrepresentation of $G$.
 \record{H-invariantClosure}{Consequence of BK 0812.1684v3, Lem. 6.1, and compact isotypic detection}{modules.banachSubmoduleClosure}
 \evidence{derived}
-\audit{Lie 代数只产生单位分支，$K$ 作用补足它所遇到的分支。例如在离散二元群的交换两坐标表示上，若只取平凡 $K$，两条坐标线都满足零 Lie 代数不变，却都不在全群下稳定。}
+\audit{The Lie algebra alone controls the identity component. A two-element group interchanging two coordinates preserves neither coordinate line, although each line is stable under the zero Lie algebra and the trivial compact subgroup.}
 \end{theorem}
 \begin{proofnote}{H-invariantClosure}{complete}
-\uses{H-matrixAnalytic,H-compactDetect}
-固定 $w\in W$ 与紧型 $\tau$。在有限维 $E[\tau]$ 上任取一个消灭 $W[\tau]$ 的线性泛函 $\lambda$。复合 $\xi=\lambda P_\tau$ 即为紧有限连续泛函；它在 $W$ 上为零。函数 $m(g)=\xi(\pi(g)w)$ 由 H-matrixAnalytic 实解析。对任意 $D\in U(\mathfrak g)$，它在单位元沿不变微分算子的对应导数为 $\xi(d\pi(D)w)=0$，因为 $W$ 对 Lie 代数稳定。这些导数控制全 Taylor 系数：不变向量场给单位元的切空间基，其乘积的最高阶符号张成各阶对称幂，低阶项按阶数归纳。实解析唯一性遂给 $m|_{G^0}=0$。在 $g\in G^0$ 处让 $\lambda$ 遍历上述湮灭子，经有限维双湮灭关系得 $P_\tau\pi(g)w\in W[\tau]$。遍历紧型再用 H-compactDetect 得 $\pi(g)w\in\overline W$。利用作用连续性延至 $\overline W$ 并对 $g^{-1}$ 同用此论证；$K$ 已保持 $W$。紧有限部分的辨认亦由 H-compactDetect 给出。
+Fix $w\in W$ and a type $\tau$. Choose any functional $\lambda$ on the finite-dimensional $E[\tau]$ vanishing on $W[\tau]$. Then $\xi=\lambda P_\tau$ is compact finite and vanishes on $W$. The function $m(g)=\xi(\pi(g)w)$ is analytic by \ref{H-matrixAnalytic}. All its invariant derivatives at $1$ vanish since $Dw\in W$. These determine the ordinary derivatives by induction on degree, as the top symbols of products of a frame span each symmetric power. Hence $m$ vanishes throughout $G^0$.
+
+Varying $\lambda$ and taking the double annihilator in $E[\tau]$ gives $P_\tau\pi(g)w\in W[\tau]$ for $g\in G^0$. By \ref{H-compactDetect}, $\pi(g)w\in\overline W$. Continuity extends this to the closure. Applying the same argument to $g^{-1}$ gives equality. The compact group already preserves $W$, and the last assertion of \ref{H-compactDetect} recovers the compact finite part.
 \end{proofnote}
 
-\begin{theorem}[极小主系列嵌入]\label{H-embedding}
-\uses{H-pair,S-man}
-在 BK 定理 4.4 的线性实约化群范围，每个 HC 模 $V$ 都嵌入由某个有限维极小抛物 $P$ 模 $W$ 光滑诱导所得表示的紧有限部分。取 $f(pg)=p f(g)$ 且右平移。紧模型是 $M\backslash K$ 上关联丛的截面；在其 $L^2$ 空间中取 $V$ 的闭包得到 Hilbert 整体化。
+\begin{theorem}[A Hilbert globalization from an embedding in a principal series]\label{H-embedding}
+\uses{H-pair,S-man,H-invariantClosure,H-isotype}
+In the linear setting of Bernstein--Krötz, Theorem 4.4, every Harish-Chandra module $V$ embeds in the compact finite part of a smooth induction from some finite-dimensional representation $W$ of a minimal parabolic $P$. Use $f(pg)=p f(g)$ and right translation. Taking the closure in the compact $L^2$ model gives a continuous Hilbert space globalization. Its smooth vectors have compact finite part $V$.
 \record{H-embedding}{Bernstein--Krotz 0812.1684v3, Thm. 4.4 and section 5.1; cites Wallach I, Cor. 4.2.4}{modules.principalSeriesEmbedding}
 \evidence{source}
-\audit{归一化诱导须吸收模字符，$W$ 可以有扩张。Hilbert 范数只要求紧群不变。}
+\audit{The Hilbert norm is required to be invariant under $K$. The inducing module can have extensions. For normalized induction absorb the modular half character into the inducing data.}
 \end{theorem}
 \begin{proofnote}{H-embedding}{reference}
-\uses{S-man,H-invariantClosure}
-BK 定理 4.4 引用 Casselman 嵌入定理给出代数单射至有限维 $P$ 数据的诱导紧有限部分。取紧模型的 Hilbert 完备化。在其中取原模的闭包时仍可逐型计算：给定 $\tau$，连续投影后所得只是原模的有限维等型空间，取闭包不能增添这种紧型。在有限维抛物数据的主系列 Hilbert 模型已给其诱导 HC 模的 Banach 整体化时，H-invariantClosure 将嵌入像的代数稳定性提升为 $G^0K$ 稳定性；在 BK 的 Cartan 分解范围这就是全群。代数嵌入的存在和环境主系列的性质仍取 BK 定理 4.4、§5.1。
+Use the Casselman embedding theorem in Bernstein--Krötz, Theorem 4.4, for the algebraic inclusion. Their section 5.1 gives the ambient Hilbert model on the bundle over $(P\cap K)\backslash K$ with fiber $W$. Each compact type has finite multiplicity, since its multiplicity space is a space of $(P\cap K)$-maps between finite-dimensional representations. In the ambient model \ref{H-invariantClosure} applies to the embedded submodule. Its closure is stable under $G^0K=G$ and has exactly the prescribed compact finite part. Finally every compact finite vector of the closure is smooth by \ref{H-isotype}. Passing to smooth vectors therefore retains all of $V$ and cannot add compact types.
 \end{proofnote}
 
-\begin{lemma}[紧 Casimir 与最高权的二次界]\label{H-compactCasimir}
-设 $K$ 为连通紧 Lie 群，固定 $\mathrm{Ad}(K)$ 不变欧氏内积及其正交基 $Y_1,\ldots,Y_r$。则 $\Omega_K=-\sum_jY_j^2$ 在紧型 $\tau$ 上按标量 $b_\tau\ge0$ 作用，且存在独立于 $\tau$ 的 $C$ 使 $b_\tau\le C(1+\|\lambda_\tau\|)^2$。
+\section{Topologies, growth and convolution}\label{sec:H-growth}
+
+\begin{lemma}[A quadratic upper bound for the compact Casimir]\label{H-compactCasimir}
+\uses{H-pbwCharacter}
+Let $K$ be connected compact with an invariant Euclidean inner product and orthonormal Lie algebra basis $Y_1,\ldots,Y_r$. On a compact type $\tau$ of highest weight $\lambda_\tau$, the operator $\Omega_K=-\sum_j Y_j^2$ acts by a scalar $b_\tau$ with
+\[
+ 0\le b_\tau\le C(1+\|\lambda_\tau\|)^2
+\]
+for a constant independent of the type.
 \record{H-compactCasimir}{Humphreys, Introduction, section 22.1 on the semisimple part; compact central torus by differentiation}{modules.compactCasimirGrowth}
 \evidence{derived}
-\audit{整权在紧 Cartan 方向以 $i$ 倍实数微分。中心方向也计入权范数，不能只用退化的 Killing 型。}
+\audit{Include the compact central directions in the norm. The Killing form alone can be degenerate. Use the imaginary differential of a character in compact directions.}
 \end{lemma}
 \begin{proofnote}{H-compactCasimir}{complete}
-\uses{H-pbwCharacter}
-二次张量 $\sum_jY_j\otimes Y_j$ 不变，故 $\Omega_K$ 与 Lie 代数交换。在不可约紧型上其像是标量，由 $\sum_j\|d\tau(Y_j)v\|^2=b_\tau\|v\|^2$ 知非负。对复化代数及紧 Cartan 用 H-pbwCharacter：$b_\tau=p(\Omega_K)(\lambda_\tau)$。PBW 投影不增次数，因为交换取序的括号项使次数下降，故这是固定的至多二次多项式，给出所述统一界。这样无须先对每个根长选出 Casimir 公式中的系数。
+The quadratic tensor $\sum_jY_j\otimes Y_j$ is invariant, so the corresponding operator is central and acts by a scalar. In a unitary model the scalar satisfies $\sum_j\|d\tau(Y_j)v\|^2=b_\tau\|v\|^2$, proving nonnegativity. By \ref{H-pbwCharacter} it is the evaluation of the Cartan projection on the highest weight. PBW projection does not increase degree since each commutator term lowers word length. The resulting polynomial is fixed and has degree at most two, giving the uniform bound for any fixed norm.
 \end{proofnote}
 
-\begin{lemma}[紧齐性丛的低能量维数上界]\label{H-localEnergyCount}
-令紧 Lie 群 $K$ 传递作用于紧 $d$ 维齐性空间 $X=K/M$，$\mathcal E=K\times_M F$ 为秩有限的齐性复向量丛。取不变体积与紧群平均的 Hermitian 度量，$\mathcal L_j$ 为 $Y_j$ 所诱导的一阶截面算子。若光滑截面的线性子空间 $T$ 满足对所有 $u\in T$ 有 $\sum_j\|\mathcal L_j u\|_2^2\le R\|u\|_2^2$，其中 $R\ge0$，则
+\begin{lemma}[Dimension bounds from local averages of low-energy sections]\label{H-localEnergyCount}
+Let $X=K/M$ be a compact homogeneous space of real dimension $d$ for a compact Lie group, and let $\mathcal E=K\times_M F$ be a finite-rank complex homogeneous bundle with invariant volume and Hermitian metric. Let $\mathcal L_j$ be the first order operators on sections induced by a Lie algebra basis. Suppose a linear subspace $T$ of smooth sections satisfies
 \[
- \dim T\le C_{X,\mathcal E}(1+R)^{d/2}
+ \sum_j\|\mathcal L_j u\|_2^2\le R\|u\|_2^2 \quad(u\in T),\qquad R\ge0 .
 \]
-（常数亦依赖所固定的 Lie 代数基）。此断言不需预设 $T$ 有限维或是单一特征空间。
+Then $\dim T\le C(1+R)^{d/2}$ with $C$ depending only on the fixed geometry, bundle and basis. No prior finite dimension or common eigenvalue is required.
 \record{H-localEnergyCount}{Local cube Poincare estimate and finite chart sampling; alternative analytic input for BK Thm. 4.5}{modules.homogeneousBundleEnergyBound}
 \evidence{derived}
-\audit{须对整个线性子空间有同一 Rayleigh 上界，仅对一组生成元逐个估计不足。核在底上平凡而可作用于纤维时，零阶项也应保留。}
+\audit{The energy inequality must hold on the entire subspace. Separate bounds on a generating family would not suffice. Operators trivial on the base may still contribute a fiber action.}
 \end{lemma}
 \begin{proofnote}{H-localEnergyCount}{complete}
-$d=0$ 时截面空间有限维。设 $d>0$，取有限个丛平凡化坐标盒与其内部紧支撑截断 $\chi_a$，使 $\sum_a\chi_a^2=1$。记 $v_a$ 为 $\chi_a u$ 在此图的分量，延零至固定欧氏盒。紧支撑上的体积和纤维范数与欧氏范数一致等价。$Y_j$ 的基底向量场在每个点张满切空间；局部选其中一组作切空间基，缩小图使表示坐标偏导的系数在截断支撑上有界。$\mathcal L_j$ 与相应基底向量场作用于分量只差光滑零阶矩阵。因此有常数 $c,C>0$ 使
+For $d=0$ the base is a finite set. Otherwise take finitely many trivializing coordinate boxes with smooth cutoffs $\chi_a$ compactly supported in them and $\sum_a\chi_a^2=1$. Extend the local components $v_a$ of $\chi_a u$ by zero to Euclidean boxes. The infinitesimal base fields span each tangent space by transitivity. On sufficiently small boxes choose a frame among them. Express coordinate derivatives in this frame with bounded coefficients on the cutoff support. Each $\mathcal L_j$ differs from its base field acting on the components by a smooth matrix of order zero. Equivalence of norms and densities on compact sets therefore gives
 \[
  c\|u\|_2^2\le\sum_a\|v_a\|_2^2,\qquad
  \sum_a\|\nabla v_a\|_2^2
- \le C\left(\|u\|_2^2+\sum_j\|\mathcal L_j u\|_2^2\right).
+ \le C_1\left(\|u\|_2^2+\sum_j\|\mathcal L_j u\|_2^2\right).
 \]
-其中 $\|u\|_2^2$ 吸收截断微分及纤维作用。
+The first term on the right absorbs derivatives of the cutoffs and the fiber matrices.
 
-用边长 $h\le1$ 的网格记录每个 $v_a$ 每个分量在相交小立方体上的平均值，延零后可在整个小立方体上积分。此线性映射至多使用 $C' h^{-d}$ 个复数。若所有平均为零，则 $\sum_a\|v_a\|_2^2\le C_d h^2\sum_a\|\nabla v_a\|_2^2$：一维时由基本定理和 Cauchy--Schwarz 得函数与均值的均方差受 $h^2$ 乘导数平方积分控制；在小立方体上逐坐标平均，平均算子对 $L^2$ 收缩，对各坐标差逐项用一维界即可。取 $h=\epsilon(1+R)^{-1/2}$，令固定 $\epsilon$ 足够小，使 $C_d C h^2(1+R)<c$。于是 $T$ 中平均全零必有 $u=0$。线性测量在 $T$ 上单射，测量个数即给维数界。
+Record each component average on every grid cube of side $h\le1$ meeting a box. This is a linear map with at most $C_2 h^{-d}$ scalar coordinates. On its kernel the cube Poincaré inequality gives
+$\sum_a\|v_a\|_2^2\le C_d h^2\sum_a\|\nabla v_a\|_2^2$.
+Indeed on an interval integrate the derivative between two points, apply Cauchy--Schwarz and average in the second point. On a cube subtract successive one-coordinate averages and use that averaging contracts the $L^2$ norm and commutes with derivatives in the remaining coordinates.
+
+Set $h=\epsilon(1+R)^{-1/2}$ with $0<\epsilon\le1$ and $C_d C_1\epsilon^2<c$. The two estimates force every element of the kernel in $T$ to vanish. The number of scalar measurements bounds the dimension, as claimed.
 \end{proofnote}
 
-\begin{theorem}[紧等型空间的增长界]\label{H-typeGrowth}
-\uses{H-embedding}
-设 $K$ 连通，$M=Z_K(A)$，固定正根与权格上的欧氏范数。对每个上述 HC 模 $V$ 存在 $C>0$，使每个最高权 $\lambda_\tau$ 的不可约紧型满足 $\dim V[\tau]\le C(1+\|\lambda_\tau\|)^{\dim K-\dim M}$。先嵌入有限维 $W$ 所给紧模型，再控制 $K/M$ 上截面的紧型增长。左端是重数乘以 $\dim\tau$。
+\begin{theorem}[Growth of the entire compact isotypic space]\label{H-typeGrowth}
+\uses{H-embedding,H-compactCasimir,H-localEnergyCount}
+Assume the linear hypotheses of \ref{H-embedding}, with $K$ connected, $M=Z_K(A)$ and fixed positive roots and norm on weights. For each Harish-Chandra module $V$ there is $C$ such that
+\[
+ \dim V[\tau]\le C(1+\|\lambda_\tau\|)^{\dim K-\dim M}
+\]
+for every irreducible compact type. The dimension counts the multiplicity times $\dim\tau$.
 \record{H-typeGrowth}{Bernstein--Krotz 0812.1684v3, Thms. 4.4--4.5}{modules.isotypePolynomialBound}
 \evidence{source}
-\audit{连通 $K$ 使最高权记号唯一；非连通 $K$ 需另说明限制到单位分支的参数及常数。}
+\audit{The highest weight labels require connectedness here. For a disconnected compact group one must compare the constituent weights on the identity component.}
 \end{theorem}
 \begin{proofnote}{H-typeGrowth}{complete}
-\uses{H-embedding,H-compactCasimir,H-localEnergyCount}
-由 H-embedding，$V[\tau]$ 嵌入有限秩齐性丛在 $K/M$ 上的 $\tau$ 型截面。前面的紧图像采用 $M\backslash K$ 上右平移，取逆得到这里的左作用模型，底维数均为 $d=\dim K-\dim M$。紧图像的光滑紧有限截面在所选 $L^2$ 中给同一单射。设其像为 $T$，在 $T$ 中每份不可约 $K$ 模都同型于 $\tau$。因此对 $u\in T$，
+Embed $V$ by \ref{H-embedding} into the compact finite sections of a finite-rank bundle. Inversion changes right translation on $M\backslash K$ to left translation on $K/M$ without changing the dimension $d=\dim K-\dim M$. The image $T$ of $V[\tau]$ consists of smooth sections and is a sum of copies of $\tau$. For its invariant inner product and every $u\in T$,
 \[
- \sum_j\|\mathcal L_j u\|_2^2=\langle d\pi(\Omega_K)u,u\rangle=b_\tau\|u\|_2^2.
+ \sum_j\|\mathcal L_j u\|_2^2
+  =\langle d\pi(\Omega_K)u,u\rangle=b_\tau\|u\|_2^2.
 \]
-用 H-localEnergyCount 取 $R=b_\tau$，再以 H-compactCasimir 估计，得到 $\dim T\le C(1+\|\lambda_\tau\|)^d$。维数计整个等型空间，常数可依赖所嵌入的丛。BK 定理 4.5 本身可直接提供此界；在此展开局部平均路线，是因为它只要计数上界且可复用于其他紧齐性丛，无需完整 Weyl 谱渐近或显式分支重数。
+Apply \ref{H-localEnergyCount} with $R=b_\tau$ and then \ref{H-compactCasimir}. This gives the required power $d$ uniformly in $\tau$. The local averaging argument also applies to other homogeneous bundles. It avoids the need for a full eigenvalue asymptotic formula in this use of Bernstein--Krötz, Theorem 4.5.
 \end{proofnote}
 
-\begin{definition}[群尺度与缓增光滑范畴]\label{H-scale}
+\begin{definition}[Scales and smooth Fréchet representations of moderate growth]\label{H-scale}
 \uses{G-lie,H-smooth}
-固定群尺度 $s\ge1$，在紧集有界且满足 $s(gh)\le s(g)s(h)$；互由常数乘对方的幂支配的两个尺度视作等价。取 BK §2 的尺度类（线性实约化群用代数尺度）。$F$ 表示的 Fréchet 拓扑由一族可数连续半范数给出，对每个这样的 $p$，相应的半范商有连续群作用，且 $p(\pi(g)v)\le Cs(g)^Np(v)$。若同时每个向量光滑且光滑向量拓扑给回原拓扑，就得到 $SF$ 表示。
+A scale $s:G\to[1,\infty)$ is bounded on compact sets and satisfies $s(gh)\le s(g)s(h)$. Two scales are equivalent if each is bounded by a constant times a positive power of the other. Fix the class of scales of Bernstein--Krötz, section 2, using the algebraic scale in the linear case. An $F$-representation has a Fréchet topology given by a countable family of seminorms $p$ with continuous action on the associated normed quotients and
+\[
+ p(\pi(g)v)\le C_p s(g)^{N_p}p(v).
+\]
+An $SF$-representation is such a representation in which all vectors are smooth and the topology of smooth vectors recovers the given topology.
 \record{H-scale}{Bernstein--Krotz 0812.1684v3, sections 2.1--2.4, Def. 2.6}{modules.growthScale}
 \evidence{source}
-\audit{固定尺度等价类才能比较不同整体化的增长条件。允许非线性时应明确所选尺度是否仍与所需的 Schwartz 衰减条件相容。}
+\audit{Keep the scale class fixed when comparing globalizations. For a different group class check compatibility with the prescribed Schwartz decay.}
 \end{definition}
 
-\begin{lemma}[缓增 Fréchet 整体化的 Banach 半范商]\label{H-seminormQuotient}
+\begin{lemma}[Compact finite vectors in a seminorm completion]\label{H-seminormQuotient}
 \uses{H-scale,H-isotype,H-noetherianTensor}
-令 $E$ 为 H-scale 范畴中一个 HC 模 $V$ 的光滑整体化。取定义拓扑的一个群连续半范数 $p$（或这些半范数的有限最大值），令 $q:E\to E_p$ 为半范商到其 Banach 完备化的自然映射。则 $E_p$ 是 $q(V)$ 的 Banach 整体化，$q(V)$ 是 $V$ 的 HC 商模。给定 $E$ 上一个连续紧有限泛函，某个这样的 $p$ 可使泛函在 $E_p$ 上连续延拓且仍紧有限。
+Let $E$ be an $SF$ globalization of a Harish-Chandra module $V$. Take a defining group-continuous seminorm $p$ of \ref{H-scale}, or a finite maximum of them. Let $q:E\to E_p$ be the map to the completion of $E/\ker p$. Then $E_p$ is a Banach globalization of the Harish-Chandra quotient $q(V)$. Every continuous compact finite functional on $E$ extends through some such $E_p$ and remains compact finite.
 \record{H-seminormQuotient}{BK 0812.1684v3, Def. 2.6, together with finite multiplicities and compact projections}{modules.globalizationSeminormQuotient}
 \evidence{derived}
-\audit{任意连续半范数未必给出群作用的完备化。本条用定义族保证完备化可承载连续群作用。}
+\audit{An arbitrary continuous seminorm need not define a quotient with a continuous group action.}
 \end{lemma}
 \begin{proofnote}{H-seminormQuotient}{complete}
-\uses{H-scale,H-isotype,H-noetherianTensor}
-群连续性给 $E_p$ 上的连续表示。有限个半范数的最大值可通过把 $E$ 对角送入相应 Banach 完备化的有限乘积、取闭包来处理。对每个 $\tau$，$P_\tau q=q P_\tau$ 且 $q(E)$ 稠密，所以 $q(E[\tau])$ 在 $E_p[\tau]$ 中稠密。这个像有限维，故等于整个等型空间。对紧型取直和说明 $q(V)$ 正是 $E_p$ 的紧有限部分；它又是 $V$ 的相容商，故是 HC 模。连续泛函受定义拓扑的某有限组半范数最大值的常数倍控制，故下降到半范商并延拓。由于 $q(E)$ 稠密，原泛函各个 $K$ 平移间的所有线性关系在延拓后仍成立，紧有限性得以保留。
+The scale inequality extends the group operators to the completion with locally bounded norms. Orbit continuity on the dense image and these bounds give joint continuity. For a finite maximum one can equivalently close the diagonal image in the finite product of the corresponding completions.
+
+For every type $\tau$, averaging commutes with $q$, so $q(E[\tau])$ is dense in $E_p[\tau]$. The image is finite dimensional, hence closed. Taking the direct sum gives exactly $q(V)$ as the compact finite part. Differentiation of the orbit after applying $q$ shows that this is a compatible quotient. It is a Harish-Chandra module by \ref{H-noetherianTensor}.
+
+A continuous functional is bounded by a constant times a finite maximum of defining seminorms. It therefore factors through the normed quotient and extends uniquely to its completion. Any linear relation among its compact translates still holds on the dense image and thus everywhere. Compact finiteness is preserved.
 \end{proofnote}
 
-\begin{theorem}[光滑缓增整体化内的子模闭包]\label{H-frechetClosure}
-\uses{H-matrixAnalytic,H-seminormQuotient,H-compactDetect}
-设 $E$ 为上述 $SF$ 整体化，所有 Banach 半范商属于 H-matrixAnalytic 所用的群类。若 $W\subset E_{K\text{-fin}}$ 是相容子模，则 $B=\overline W$ 在 $G^0K$ 下稳定，$B_{K\text{-fin}}=W$。若 $G=G^0K$，则 $B$ 与 $E/B$ 分别是 $W$ 与 $V/W$ 的光滑缓增整体化。
+\begin{theorem}[Closures and quotients of smooth moderate-growth globalizations]\label{H-frechetClosure}
+\uses{H-matrixAnalytic,H-seminormQuotient,H-compactDetect,H-invariantClosure,H-exactTypes}
+Let $E$ be an $SF$ globalization of $V$ whose defining Banach completions lie in the group class of \ref{H-matrixAnalytic}. For a compatible submodule $W\subset V$, the closure $B=\overline W$ in $E$ is $G^0K$-stable and its compact finite part is $W$. If $G=G^0K$, then $B$ and $E/B$ are $SF$ globalizations of $W$ and $V/W$ respectively.
 \record{H-frechetClosure}{BK 0812.1684v3, Lem. 6.1 and Def. 2.6; closure step used in Lemmas 6.2 and 9.1}{modules.smoothSubmoduleClosure}
 \evidence{derived}
-\audit{取闭包时的拓扑是原 Fréchet 拓扑；不要求它能由单个范数给出，也未使用整体化的唯一性。}
+\audit{This uses the original Fréchet topology and does not require uniqueness of a globalization.}
 \end{theorem}
 \begin{proofnote}{H-frechetClosure}{complete}
-\uses{H-invariantClosure,H-seminormQuotient,H-compactDetect,H-exactTypes}
-在每个 Banach 半范商中，$q(W)$ 是 $q(V)$ 的相容子模。由 H-invariantClosure，$\pi_p(g)q(w)$ 属于 $q(W)$ 的范数闭包，对每个 $g\in G^0K$ 成立。给定原空间中 $\pi(g)w$ 的基本邻域，由有限多个半范数的最大值取一个 $p$，在 $E_p$ 中取足够接近 $q(\pi(g)w)$ 的 $q(w')$（$w'\in W$），便有 $w'$ 属于所给邻域。故 $\pi(g)w\in B$，由连续性得到闭包稳定。H-compactDetect 给出 $B$ 的实际紧有限部分，H-exactTypes 识别商的紧有限部分。若此为全群稳定，$B$ 是闭 Fréchet 子空间，$E/B$ 是 Fréchet 商。$B$ 中轨道的各阶导数是闭子空间内差商的极限；商中轨道可从原空间向量的光滑轨道投影得到。连续线性微分算子限制至 $B$，并因保持 $B$ 而连续下降至商，故两端均保留其光滑拓扑。取限制半范数及商半范数保留尺度的幂界，得到所述整体化。
+In each completion $q(W)$ is a compatible submodule of $q(V)$ by \ref{H-seminormQuotient}. For $w\in W$ and $g\in G^0K$, \ref{H-invariantClosure} places $q(\pi(g)w)$ in the norm closure of $q(W)$. Given a basic neighborhood of $\pi(g)w$, combine the finitely many controlling seminorms by a scaled maximum. Approximate in its completion by $q(w')$ for $w'\in W$. This places $w'$ in the prescribed neighborhood, so $\pi(g)w\in B$. Continuity gives stability of $B$. The identification of compact finite vectors follows from \ref{H-compactDetect} and \ref{H-exactTypes}.
+
+For full group stability, $B$ is a closed Fréchet subspace and $E/B$ a Fréchet quotient. All orbit derivatives for a vector in $B$ stay in $B$ by closedness and difference quotients. The orbit of a quotient vector is the projection of a smooth orbit. Continuous differential operators restrict to $B$ and descend continuously to $E/B$ because they preserve $B$. Thus the smooth vector topology is continuous for the respective given topology and includes the order-zero seminorms, proving equality. Use a directed family of finite maxima of the defining seminorms. Restrictions and quotient seminorms then give the two topologies and inherit the same scale inequalities, for the quotient by taking infima over representatives.
 \end{proofnote}
 
-\begin{theorem}[光滑作用的卷积分解]\label{H-factorization}
+\begin{theorem}[Finite convolution factorization of smooth vectors]\label{H-factorization}
 \uses{H-smooth,H-density}
-设 $G$ 为 Lie 群，$E$ 为光滑 Fréchet 表示。对每个 $v\in E$ 存在有限多个 $f_i\in C_c^\infty(G)$ 和 $v_i\in E$，使 $v=\sum_i\pi(f_i)v_i$。特别对连续 Banach 表示的光滑向量空间取其微分拓扑也适用。
+For a smooth Fréchet representation $E$ of a Lie group $G$ every $v\in E$ is a finite sum $\sum_i\pi(f_i)v_i$ with $f_i\in C_c^\infty(G)$ and $v_i\in E$. This includes the smooth vectors of a continuous Banach representation with their topology of differentiation.
 \record{H-factorization}{Dixmier--Malliavin factorization; Bernstein--Krotz 0812.1684v3, Rem. 2.19}{modules.finiteSmoothFactorization}
 \evidence{source}
-\audit{此结论的有限和强于近似恒等给出的稠密张成。形式上还要区别光滑向量的输入与 Banach 空间内任意向量的输入。}
+\audit{The vectors in the sum may themselves be chosen smooth. An approximate identity alone gives convergence and does not give finite factorization.}
 \end{theorem}
 \begin{proofnote}{H-factorization}{reference}
-\uses{H-smooth}
-采用 Dixmier--Malliavin 的有限卷积分解，以 BK 备注 2.19 对光滑 Fréchet 表示的表述为准。Gårding 稠密定理只给极限，这里需要的是空间中每个向量的有限和，因此极小整体化路线上保留因子分解输入。
+Apply the Dixmier--Malliavin theorem in the form stated by Bernstein--Krötz, Remark 2.19, to the smooth Fréchet representation. In the Banach case take $E^\infty$ with the seminorms of \ref{H-smooth}. Convolution there agrees with convolution in the original Banach space by the continuous inclusion. The finite sum statement is the external input needed in the construction of the minimal globalization.
 \end{proofnote}
 
-\begin{theorem}[Schwartz 作用重建光滑表示]\label{H-schwartzAction}
+\begin{theorem}[Recovering smooth actions from the Schwartz measure algebra]\label{H-schwartzAction}
 \uses{H-scale,H-factorization}
-在 BK §2.5 的群、尺度及其 Schwartz 测度代数 $\mathcal S(G)$ 设置下，积分作用把 $SF$ 表示范畴等价到 Fréchet 空间上的连续、非退化 $\mathcal S(G)$ 代数表示范畴。非退化在此要求 $\mathcal S(G)E$ 的代数张成为 $E$。反向由 Schwartz 测度因子上的左平移在完成投射张量积上作群作用，再经给定乘法映射下降至 $E$。
+For the group, scale and Schwartz measure algebra $\mathcal S(G)$ of Bernstein--Krötz, section 2.5, integration gives an equivalence between $SF$-representations and continuous nondegenerate $\mathcal S(G)$-modules on Fréchet spaces. Here nondegenerate means that the algebraic span of $\mathcal S(G)E$ equals $E$.
 \record{H-schwartzAction}{Bernstein--Krotz 0812.1684v3, Prop. 2.20 and proof, pp. 12--13}{modules.schwartzEquivalence}
 \evidence{source}
-\audit{此处包含实现卷积分解的分析输入。$\mathcal S(G)$ 是该文相对尺度的 Schwartz 代数；采用 Harish--Chandra 球函数衰减定义的其他代数须先证比较。}
+\audit{This uses the Schwartz algebra attached to the fixed scale. Identifying it with an algebra defined using spherical decay would require a separate comparison.}
 \end{theorem}
 \begin{proofnote}{H-schwartzAction}{reference}
-\uses{H-factorization,H-scale}
-在正向，以缓增半范数估计积分，并用 H-factorization 得代数非退化。反向在 $\mathcal S(G)\widehat\otimes E$ 上取左平移，连续乘法的核为闭子空间。BK 命题 2.20 证明此核对左平移稳定，商出的 Fréchet 空间经满乘法映射和开映射定理与 $E$ 相认，并给出相同的积分代数作用。此构造说明逆方向需要非退化条件及原文的 Schwartz 代数拓扑。
+The moderate growth inequalities bound every defining seminorm of the integrated action. Compactly supported smooth densities belong to the Schwartz algebra, so \ref{H-factorization} gives algebraic nondegeneracy.
+
+Conversely let $m:\mathcal S(G)\widehat\otimes E\to E$ be the continuous multiplication on the completed projective tensor product. It is onto by nondegeneracy. Translate the first factor on the left. Bernstein--Krötz, Proposition 2.20 proves stability of the closed kernel under these translations and verifies the smooth moderate growth estimates on the resulting quotient. The open mapping theorem identifies this quotient topologically with $E$. Integration of the quotient action gives the specified multiplication. A module map commutes with the tensor translations and descends to the corresponding group intertwiner. The cited proposition supplies the analytic details for the particular Schwartz topology.
 \end{proofnote}
 
-\section{整体化}\label{sec:H-minimal}
-\begin{theorem}[Schwartz 代数给出的极小整体化]\label{H-minimal}
-\uses{H-embedding,H-contragredient,H-schwartzAction}
-取 HC 模 $V$ 的生成元 $v_1,\ldots,v_r$。在 Banach 整体化中，以 $q(f_1,\ldots,f_r)=\sum_i\pi(f_i)v_i$ 定义从 $\mathcal S(G)^r$ 出发的连续映射。$K$ 有限矩阵系数与整体化选择无关，故由与 $V^\vee$ 的配对得到的闭核亦与之无关。带商拓扑的 $\mathcal S(G)^r/\ker q$ 是光滑缓增整体化，从它到每个光滑缓增整体化有唯一连续交织延拓 $\mathrm{id}_V$。
-\record{H-minimal}{Bernstein--Krotz 0812.1684v3, sections 2 and 6.1, Lem. 6.1}{modules.minimalSmoothGlobalization}
-\evidence{source}
-\audit{这里 Schwartz 代数以群尺度的所有幂控制函数和微分的衰减。构造给 Fréchet 商拓扑；仅有该泛性质还未证明所有整体化相同。}
-\end{theorem}
-\begin{proofnote}{H-minimal}{reference}
-\uses{H-contragredient,H-embedding,H-schwartzAction,H-matrixAnalytic}
-以 H-embedding 选一个 Banach 整体化并取有限组生成元。在这里 BK 引理 6.1 给出紧有限矩阵系数的实解析性和不同 Banach 整体化所得系数的相等。对 $q(f)$ 与全部紧有限逆否向量配对，得到这些共同系数的积分；它们分离 $q(f)$，因为各紧型投影后在有限维向量空间可用对偶分离。于是核由 $V$、生成元及 $f$ 决定。BK §6.1 在光滑缓增范畴中证明，利用同一组 Schwartz 卷积生成的商拓扑，至任何其他整体化的自然映射连续，紧有限部分回到 $V$；映射在该稠密部分取恒等，故唯一。这里不能将“矩阵系数实解析”换成仅仅知道函数在单位元的一切阶导数。
-\end{proofnote}
+\section{Actions of components on compatible modules}\label{sec:H-componentDescent}
 
-\begin{lemma}[由 Schwartz 生成性辨认极小整体化]\label{H-minimalCriterion}
-\uses{H-minimal,H-compactDetect}
-在 H-minimal 的范围，设 $E$ 为 $V$ 的任一 $SF$ 整体化。则自然映射 $j:E_{\min}(V)\to E$ 为同构，当且仅当有限和所成的 $\pi(\mathcal S(G))V$ 等于 $E$。
-\record{H-minimalCriterion}{BK 0812.1684v3, section 6.1, construction; pp. 36--37, Lem. 9.1}{modules.minimalGenerationTest}
-\evidence{derived}
-\audit{有限卷积和的向量空间相等已足够。单说像在 $E$ 中稠密不能使用 Fréchet 开映射定理。}
-\end{lemma}
-\begin{proofnote}{H-minimalCriterion}{complete}
-\uses{H-minimal,H-compactDetect}
-极小整体化是从有限组生成元出发的 Schwartz 商，故由紧有限部分的 Schwartz 卷积线性张成。映射 $j$ 延拓 $V$ 上恒等，是连续 $G$ 交织，因而与 Schwartz 积分交换，故像恰为 $\pi(\mathcal S(G))V$。它的闭核与紧有限部分交零；若 $x$ 在核中，所有紧型投影 $P_\tau x$ 也在核中且紧有限，因而全为零。由 H-compactDetect 取闭子空间为零可知 $x=0$。在所述生成条件下 $j$ 遂为 Fréchet 空间间的连续线性双射，由开映射定理逆连续。反向取同构的像立即得生成性。
-\end{proofnote}
+For a linear group with finitely many components put $N=G^0$ and $K_1=K^0$. The polar diffeomorphism identifies $G/N$ with $K/K_1$. Keep the factor set of a section of this quotient. Neither splitting nor an inner action on $N$ is required for the categorical construction.
 
-\begin{lemma}[极小整体化保商]\label{H-minimalQuotient}
-\uses{H-minimal,H-exactTypes}
-设 $W\subset V$ 是 HC 子模，$E_{\min}(V)$ 为 BK 的极小整体化。则 $W$ 在其中的闭包给群不变子空间，且商自然同构于 $E_{\min}(V/W)$。
-\record{H-minimalQuotient}{Bernstein--Krotz 0812.1684v3, Lem. 6.2, section 6.1}{modules.minimalQuotient}
-\evidence{source}
-\audit{商有 Fréchet 商拓扑。仅从 $W$ 的 Lie 代数不变性到闭包的全群不变性已经用整体化的群类和性质。}
-\end{lemma}
-\begin{proofnote}{H-minimalQuotient}{complete}
-\uses{H-frechetClosure,H-minimalCriterion}
-在 BK 的群范围 $G=G^0K$，H-frechetClosure 给出闭子表示及商整体化。极小整体化由 $\mathcal S(G)V$ 生成，下推给出整个商由 $\mathcal S(G)(V/W)$ 生成。由 H-minimalCriterion，自然映射从 $V/W$ 的极小整体化到该商为拓扑同构。此论证给保商，不自动给任意闭子模的极小性。
-\end{proofnote}
-
-\begin{theorem}[唯一整体化对扩张封闭]\label{H-goodExtension}
-\uses{H-minimal}
-在 HC 模短正合列 $0\to U\to V\to W\to0$ 中，若 $U,W$ 的每个光滑缓增整体化都经紧有限部分上的恒等与各自的极小整体化相认，则 $V$ 也满足此性质。在任一此类整体化中取 $U$ 的闭包及其商；两端的 Schwartz 生成性给中间项的生成性，Fréchet 开映射定理给拓扑同构。
-\record{H-goodExtension}{Bernstein--Krotz 0812.1684v3, Lemmas 6.2 and 9.1}{modules.globalizationExtension}
-\evidence{source}
-\audit{该唯一性只涉及光滑缓增范畴；闭包与商中的代数对象由有限维等型空间恢复。}
-\end{theorem}
-\begin{proofnote}{H-goodExtension}{complete}
-\uses{H-frechetClosure,H-minimalCriterion,H-exactTypes}
-对任一光滑缓增整体化 $E$ 取 $U$ 的闭包 $E_U$，以及 $E_W=E/E_U$。按 BK 引理 9.1 的群类取 $G=G^0K$，由 H-frechetClosure 知两端分别整体化 $U,W$。任取 $e\in E$，按 $W$ 的唯一性，其商像可写为对 $W$ 的有限个 Schwartz 卷积的和。把所用的紧有限向量由 $W$ 提升至 $V$，再施同样卷积，所得向量与 $e$ 之差在 $E_U$。用 $U$ 的同一生成性质表示这个差，得到 $E=\mathcal S(G)V$。由 H-minimalCriterion，极小整体化到 $E$ 的映射于是为拓扑同构，证毕。
-\end{proofnote}
-
-\begin{lemma}[抛物诱导传递唯一整体化]\label{H-goodInduce}
-\uses{H-minimal,L-induce}
-在 BK 命题 9.6 的标准抛物设置，对于 $M_P$ 的不可约、具有唯一光滑缓增整体化的 HC 模和 $A_P$ 上任意复微分参数，归一化诱导的 HC 模也具有唯一光滑缓增整体化；其整体化为相应的光滑诱导实现。
-\record{H-goodInduce}{Bernstein--Krotz 0812.1684v3, Prop. 9.6}{modules.goodParabolicInduction}
-\evidence{source}
-\audit{在此处无需诱导模不可约。传递标准模的唯一整体化尚不能直接传给任意子商。}
-\end{lemma}
-\begin{proofnote}{H-goodInduce}{reference}
-\uses{H-embedding,L-induce}
-BK 命题 9.6 先把 Levi 上的不可约输入嵌入其极小主系列。分步诱导在紧模型中给 Hilbert 嵌入，并用紧模型识别目标整体化；再用逆否与极小、极大整体化的对偶比较闭合两端。采用这一结果是为了在 H-global 中使用群的真实标准模，并保留对所有复参数的结论。
-\end{proofnote}
-
-\begin{lemma}[可变形交织的像传递唯一整体化]\label{H-goodDeform}
-\uses{H-minimal,H-goodExtension}
-设 $I_0:U\to W$ 为有唯一光滑缓增整体化的两个 HC 模间的交织。若它有 BK §10.1 意义的全纯变形 $I_s:U_s\to W_s$，在穿孔圆盘可逆，且对某个 $k\ge0$，$s^kI_s^{-1}$ 在零处全纯延拓，则 $\operatorname{im}I_0$ 也有唯一光滑缓增整体化。
-\record{H-goodDeform}{Bernstein--Krotz 0812.1684v3, section 10.1, Prop. 10.4}{modules.goodDeformationImage}
-\evidence{source}
-\audit{域、陪域及交织族均需满足文中定义。一个孤立参数上的交织不提供有界极阶逆族。}
-\end{lemma}
-\begin{proofnote}{H-goodDeform}{reference}
-\uses{H-goodExtension}
-BK §10.1 在参数零点取有限阶 jet，得到由原模逐步扩张的模及其上的交织。$s^kI_s^{-1}$ 的全纯延拓控制所需的 jet 阶数。命题 10.4 再识别零点交织像的整体化。选择这个输入能在可约参数上从实际交织的像取得 Langlands 模；若径直断言任意子模都继承唯一整体化，就已使用待证定理。
-\end{proofnote}
-
-\begin{theorem}[缓增光滑整体化]\label{H-global}
-\uses{H-goodExtension,H-length,L-classify}
-对连通实约化线性群，取可容许、有限生成的光滑 Fréchet 缓增表示及连续交织；取 $K$ 有限向量给到 HC 模的范畴等价。缓增要求每个半范数的群平移由另一半范数乘固定群范数的幂控制。
-\record{H-global}{Wallach II, ch. 11; Bernstein--Krotz 0812.1684v3, Thms. 1.1 and 10.6}{modules.global}
-\evidence{source}
-\audit{此处 L-classify 限连通群。非连通版本须依据相应群类的分类或另证有限扩张下的下降。向非线性群推广须重设群范数。}
-\end{theorem}
-\begin{proofnote}{H-global}{reference}
-\uses{H-goodExtension,H-goodInduce,H-goodDeform,L-classify,H-length}
-按 BK 定理 10.6 的归约，先由 H-length、H-goodExtension 对组成列归纳，只需处理不可约模。用 Langlands 分类将它写成标准交织的像；变形交织的结论与抛物诱导的结论使问题归约到缓增输入。再按该文引用的 Wallach I 5.2.5 将缓增情形归约至平方可积数据，BK 命题 10.5 建立此基例。由极小整体化存在性与各步的唯一性取得对象层面的对应；函子性以及代数交织的连续延拓取 BK §10.4 对范畴形式的说明。此路线把无穷多个 Banach 范数的直接比较改为平方可积基例、归纳与有界极阶变形。在先证明 Langlands 分类的章节不可反向调用本路线。
-\end{proofnote}
-
-\begin{theorem}[整体化范数的 Sobolev 比较]\label{H-sobolev}
-\uses{H-global,H-smooth}
-在 H-global 的范围，若 HC 模上的范数 $p,q$ 的 Banach 完备化都给该模的连续群整体化，则存在 $k,C$ 使 $p(v)\le Cq_k(v)$ 对所有 $v$ 成立；互换 $p,q$ 也有这样的估计。$q_k$ 对固定 Lie 代数基下所有长度不超过 $k$ 的微分单项式 $D$ 将 $q(Dv)$ 求和。在光滑完备化间延拓恒等，连续性给出每个方向的估计。
-\record{H-sobolev}{Bernstein--Krotz 0812.1684v3, Thm. 1.1, sections 2 and 10.4}{modules.globalizationSobolevEquivalence}
-\evidence{source}
-\audit{比较允许损失有限阶导数；原 Banach 范数可以不等价。}
-\end{theorem}
-\begin{proofnote}{H-sobolev}{complete}
-\uses{H-global,H-smooth}
-两个 Banach 完备化的光滑向量空间以相应的微分半范数列拓扑化，同属 H-global 的整体化范围。恒等映射在两方向都有连续延拓。向 $p$ 范数的连续性给有限个 $q_j$ 的线性上界；因为各 $q_j$ 按所有长度至多 $j$ 的单项式求和，可用其中最大阶数的一个 $q_k$ 替代，得 $p\le Cq_k$。互换两拓扑同理。若要比较任意阶的微分范数，对每个单项式 $D$ 的 $Dv$ 应用这个零阶估计，再累加，只会增加有限阶数。
-\end{proofnote}
-
-\begin{theorem}[交织延拓与闭像]\label{H-strictExact}
-\uses{H-global,H-isotype}
-令 $E,F$ 为 H-global 的两个整体化。限制至紧有限部分给 $\operatorname{Hom}^{\mathrm{cont}}_G(E,F)\simeq\operatorname{Hom}_{(\mathfrak g,K)}(E_{K\text{-fin}},F_{K\text{-fin}})$。每个连续交织 $T$ 的像闭，从 $E/\ker T$ 到像的映射是拓扑同构。先取像闭包；紧型投影与 $T$ 可交换，有限维性给出闭包的紧有限部分就是代数像，再用整体化唯一性比较商与闭包。
-\record{H-strictExact}{Bernstein--Krotz 0812.1684v3, Thm. 10.6 and section 10.4; closure argument}{modules.strictExactGlobalization}
-\evidence{source}
-\audit{测试泛函数或双线性型以范畴外空间为目标时，仍须另证自动连续性。}
-\end{theorem}
-\begin{proofnote}{H-strictExact}{complete}
-\uses{H-global,H-exactTypes}
-Hom 同构取 H-global 的全忠实性。对一个实际连续交织 $T:E\to F$，令 $N=\ker T$、$B=\overline{T(E)}$。两者都是闭的群不变子空间；商 $E/N$ 与 $B$ 带 Fréchet 拓扑。逐紧型，$P_\tau T(E)=T(P_\tau E)$ 有限维，所以 $B[\tau]=T(E[\tau])$，并由 H-exactTypes 得 $(E/N)[\tau]=E[\tau]/N[\tau]$。两边的微分与 $K$ 作用相容，故从商到闭包的映射在紧有限部分为同构。闭子空间与 Fréchet 商仍为光滑缓增表示（在商中每个向量可提升并取光滑轨道的连续像）；两边的紧有限模是原模的子商，故有限生成且容许。由 H-global，该代数逆有连续交织延拓；两次复合在稠密紧有限部分均为恒等，遂在全空间恒等。从而商映到整个 $B$，其拓扑逆连续，且 $T(E)=B$ 闭。
-\end{proofnote}
-
-有限中心 Lie 覆盖可沿 G-finite 取得紧群，并在其逆像上保留核特征。无限覆盖要先重新选择紧模中心的范畴；H-global 此处只取线性版本。
-
-\begin{proposition}[紧方向的字符扭转何时与代数作用相容]\label{H-centralTwistBridge}
-\uses{G-periodTwist,H-pair}
-设提升紧群 $\widehat K$ 的中央核 $D$ 在 $\mathfrak g$ 上平凡。给定非零局部群有限的相容模 $(V,\pi,\rho)$，核型为 $\eta$。取连续字符 $\xi$ 使 $\eta_0=\eta/\xi|_D$ 有限像。新作用 $\pi/\xi$、$\rho(X)-\ell(X)I$ 定义紧群 $\widehat K/\ker\eta_0$ 的相容模，当且仅当 $\ell$ 是消去 $[\mathfrak g,\mathfrak g]$ 的 $\widehat K$ 不变线性泛函，限制到 $\mathfrak k_\mathbb C$ 为 $d\xi$。
-\record{H-centralTwistBridge}{Direct comparison of scalar twists}{modules.centralTwistBridge}
-\evidence{derived}
-\audit{限制到标量微分修正。}
-\end{proposition}
-
-\begin{proofnote}{H-centralTwistBridge}{complete}
-新算子的交换子不变，故 Lie 关系恰要求消去所有括号。群对算子的共轭也不变，故协变性恰要求 $\ell$ 不变。对新群作用求导为 $d\pi-d\xi\,I$，给限制条件。反向用同三式验证相容，$\ker\eta_0$ 平凡作用，故下降。每个向量的轨道张成不变。特别在 $SL_2(\mathbb R)$ 的通用覆盖，半单代数迫使 $\ell=0$，提升的旋转群连通又迫使 $\xi=1$；无限像核字符不能通过这种修正化为有限像。
-\end{proofnote}
-
-
-\section{缓增函数与诱导表示的边界分布}\label{sec:H-poissonClass}
-
-\begin{definition}[共用一个增长指数的右紧有限函数]\label{H-poissonClass}
-\uses{G-wallach,H-scale}
-在 Wallach 的实约化群上固定其标准群尺度 $s$。以右平移 $R(x)f(g)=f(gx)$ 微分得到左不变微分算子 $R(D)$，$D\in U(\mathfrak g)$。记 $\mathcal A_{\mathrm{mod}}(G)$ 为满足下述条件的复光滑函数：右 $K$ 轨道张成有限维空间，$Z(U(\mathfrak g))f$ 也有限维，并且存在依赖于 $f$ 的同一 $d\ge0$，对每个 $D$ 均有常数 $C_D$ 使 $|R(D)f(g)|\le C_Ds(g)^d$ 对所有 $g$ 成立。
-\record{H-poissonClass}{Wallach II, 11.9.1, pp.105--106}{modules.uniformGrowthFunction}
-\evidence{source}
-\audit{只要求右侧紧有限。中心有限可容许多个广义无穷小特征；逐微分算子各选一个增长指数是另一条件。}
-\end{definition}
-
-\begin{theorem}[以诱导表示的连续泛函实现缓增函数]\label{H-poissonRealization}
-\uses{H-poissonClass,H-pair}
-固定 Wallach 的极小抛物对 $(P,A)$。恰对 $f\in\mathcal A_{\mathrm{mod}}(G)$，存在 $P$ 的有限维表示 $W$、光滑诱导 $I^\infty=\operatorname{Ind}_P^G W$ 的紧有限向量 $v$ 及其连续线性泛函 $\Lambda\in(I^\infty)'$，使所有 $g$ 上有 $f(g)=\Lambda(\pi(g)v)$。采用右平移的诱导模型；若改用半密度规范，须将相应模字符半次幂吸收到 $W$。
-\record{H-poissonRealization}{Wallach II, Thm. 11.9.2 and following note, p.106; 11.6.1 and 11.7.3}{modules.inducedDistributionCoefficient}
-\evidence{source}
-\audit{$W$ 可依赖于函数。$\Lambda$ 在紧图像中是向量丛截面上的分布，不要求它是 Hilbert 向量、光滑向量或紧有限泛函。原文群类之外的无限覆盖仍需另证诱导与整体化输入。}
-\end{theorem}
-
-\begin{proofnote}{H-poissonRealization}{reference}
-原文取 $V=U(\mathfrak g)\operatorname{span}(R(K)f)$。右紧有限和中心有限结合 Wallach I 3.3.2 给出有限生成容许模。单位点的取值 $\delta(u)=u(1)$ 在此代数模上是缓增泛函，因为 $u$ 由有限个 $R(D)f$ 的紧平移生成，原函数提供共同的增长指数及相应的系数函数。对逆否模用极小主系列嵌入，再取紧有限逆否，得从有限维抛物输入诱导的紧有限部分到 $V$ 的满射 $T$。这里必须用 Wallach II 11.6.1、11.7.3 的诱导整体化比较，才能把 $\delta T$ 延拓为光滑紧图像上的连续泛函 $\Lambda$。取 $Tv=f$，相应的系数函数在群上就是 $f$，这是 11.9.2 的结论。逆向，右平移中对 $K$ 或对中心作用只改变向量 $v$；它属于诱导表示的 Harish--Chandra 模。用一个连续半范数控制 $|\Lambda|$，缓增估计给出 $|\Lambda(\pi(g)u)|\le s(g)^d p(u)$。取 $u=d\pi(D)v$，得到与 $D$ 无关的指数。这解释了原定理之后附注的逆向。
-\end{proofnote}
-
-\begin{proposition}[固定系数向量时边界数据的不唯一性]\label{H-poissonKernel}
-\uses{H-poissonRealization}
-固定上述 $I^\infty,v$，记 $W_v$ 为所有 $\pi(g)v$ 张成空间在光滑 Fréchet 拓扑中的闭包。映射 $\Lambda\mapsto[g\mapsto\Lambda(\pi(g)v)]$ 的核是 $W_v$ 的连续湮灭子，其像作为向量空间自然同构于连续对偶 $W_v'$。当且仅当 $W_v=I^\infty$，所有这些系数函数唯一决定各自的 $\Lambda$。
-\record{H-poissonKernel}{Annihilator of a closed cyclic subspace and Hahn--Banach; compare Wallach II, 11.9.2--3}{modules.poissonCyclicKernel}
-\evidence{derived}
-\audit{本条针对固定的实际向量和表示，未涉及改变输入 $W$ 后的唯一性，也未声称函数空间的像拓扑。}
-\end{proposition}
-
-\begin{proofnote}{H-poissonKernel}{complete}
-函数恒零恰当且仅当泛函在每一 $\pi(g)v$ 上为零，由线性与连续性即等于在 $W_v$ 上为零。限制 $(I^\infty)'\to W_v'$ 由局部凸空间 Hahn--Banach 延拓满射，所以像可用 $W_v'$ 描述。若闭子空间 $W_v$ 真小，则商空间非零且 Hausdorff 局部凸，其连续对偶分离点；拉回任一非零泛函便得不唯一性。例如取 $SL_2(\mathbb R)$ 未归一的 $I^\infty=C^\infty(P\backslash G)$ 和常数 $v=1$，系数函数在全群恒为 $\Lambda(1)$。两个不同旗点的评价差非零却给同一个零系数。此例中 $W_v$ 只是一维常数线。
-\end{proofnote}
-
-\section{由连通线性群恢复有限分支的表示范畴}\label{sec:H-componentDescent}
-
-取有限分支的线性实约化群 $G$，$K$ 为与 Cartan 分解相容的极大紧群。令 $N=G^0$、$K_1=K^0$、$F=G/N=K/K_1$。这些等式由 $K\times\mathfrak p_0\simeq G$ 给出。设 $N$ 在本章连通线性群的整体化范围内。以下并不要求 $F$ 的作用为内，也不要求分支扩张分裂。
-
-\begin{definition}[分支代表作用与乘法因子]\label{H-componentData}
+\begin{definition}[Descent data for compact components]\label{H-componentData}
 \uses{G-kv,H-pair}
-选 $k_f\in K$ 代表各 $f\in F$，$k_1=1$。记 $c(f,g)=k_fk_gk_{fg}^{-1}\in K_1$。给 $(\mathfrak g,K_1)$ 模 $V$，分支数据为可逆线性映射 $T_f$，$T_1=1$，满足
+Suppose $G=G^0K$ and $K_1=K\cap G^0$ is maximal compact in $G^0$. Write $F=K/K_1$ and assume $F$ finite. Choose representatives $k_f$ with $k_1=1$ and put $c(f,g)=k_fk_gk_{fg}^{-1}\in K_1$. On a compatible $(\mathfrak g,K_1)$-module component data consist of invertible operators $T_f$ with $T_1=1$ satisfying
 \[
- T_f X T_f^{-1}=\mathrm{Ad}(k_f)X,\quad
- T_f\pi(k)T_f^{-1}=\pi(k_fk k_f^{-1}),\quad
+ T_f X T_f^{-1}=\operatorname{Ad}(k_f)X,\qquad
+ T_f\pi(k)T_f^{-1}=\pi(k_fk k_f^{-1}),\qquad
  T_fT_g=\pi(c(f,g))T_{fg}.
 \]
-第一式是在模上的作用等式，$k\in K_1$。换代表 $k_f'=a_fk_f$ 时取 $T_f'=\pi(a_f)T_f$。
+The first equality is an equality of actions. In the second, $k\in K_1$. Replacing $k_f$ by $a_fk_f$ with $a_f\in K_1$ replaces $T_f$ by $\pi(a_f)T_f$.
 \record{H-componentData}{Direct descent data for a finite component group acting on a Harish-Chandra pair}{modules.componentData}
 \evidence{derived}
-\audit{$c(f,g)$ 一般不是标量。只有在固定简单同构类并与实际交织算子比较之后才产生标量乘子。}
+\audit{The group element $c(f,g)$ need not be central. A scalar multiplier arises only after comparison of intertwiners of a fixed simple module.}
 \end{definition}
 
-\begin{proposition}[相容模的下降与有限长度]\label{H-componentCategory}
+\begin{proposition}[Reconstruction and exact restriction to the identity component]\label{H-componentCategory}
 \uses{H-componentData,H-length,H-exactTypes}
-限制到 $(\mathfrak g,K_1)$ 并记录分支数据，给出全群 Harish--Chandra 模与带上述数据的单位分支 Harish--Chandra 模的正合等价。态射须与全部 $T_f$ 交换。遗忘这些数据保守且正合。特别，全群模仍有有限长度。
+In the setting of \ref{H-componentData}, restriction with the operators $T_f$ is an exact equivalence between Harish-Chandra modules for the full pair and Harish-Chandra modules for the connected pair equipped with these data. Morphisms commute with every $T_f$. Forgetting the operators is exact and conservative. When \ref{H-length} holds for the connected pair, full modules also have finite length.
 \record{H-componentCategory}{Finite-index compact induction, Peter--Weyl projections and reconstruction of the compact action}{modules.componentCategory}
 \evidence{derived}
-\audit{保守意为一个已经与分支相容的态射，在遗忘后是同构就原本是同构。遗忘并不反映两个对象是否同构。}
+\audit{Conservativity tests whether a given compatible map is invertible. Two inequivalent extensions may have isomorphic restrictions.}
 \end{proposition}
 \begin{proofnote}{H-componentCategory}{complete}
-写 $k=a k_f$，令其作用为 $\pi(a)T_f$。两项共轭关系与第三项相乘规则给群律和微分相容性。每一片开闭，有限个平移保持局部有限性。反向以实际 $k_f$ 作用取回数据。有限生成性只涉及包络代数。限制后各 $K_1$ 型的重数由它诱导到 $K$ 的有限维表示和互反性控制。反过来，$K$ 型的重数由它在 $K_1$ 上有限个型的重数控制。故两侧容许性等价。遗忘不改变向量空间及核、像、商，严格子模链在限制后仍严格，故长度有界。
+Define $\pi(ak_f)=\pi(a)T_f$ for $a\in K_1$. In a product $(ak_f)(bk_g)$ the first factor in $K_1$ becomes $a(k_fbk_f^{-1})c(f,g)$. The last two identities in \ref{H-componentData} give this multiplication law for the operators. The first gives Lie compatibility. Differentiation at the identity is unchanged. The cosets are open and closed and only finitely many translates of each finite compact span occur. This proves continuity on finite spans and local finiteness. Restriction and evaluation at the chosen representatives invert the construction.
+
+Finite generation involves the same enveloping algebra. A $K_1$-type induces to a finite-dimensional $K$-representation by finite index. Compact reciprocity thus bounds its multiplicity on restriction. Conversely a $K$-intertwiner is in particular an intertwiner on the finite sum of $K_1$-types in its source, which proves the reverse bound. Forgetting the operators preserves kernels and cokernels and an inverse of a bijective compatible map still commutes with all operators. Strict chains remain strict on restriction, giving the asserted length bound.
 \end{proofnote}
 
-\begin{theorem}[Casselman--Wallach 等价的有限分支下降]\label{H-componentGlobal}
-\uses{H-componentCategory,H-global,H-integrateMap}
-对以上 $G$，取 $K$ 有限向量给出有限生成容许的光滑 Fréchet 缓增表示范畴与 $(\mathfrak g,K)$ 的 Harish--Chandra 模范畴的等价。全群的范数取固定线性实现给出的
-$\|g\|=\max(1,\|g\|_{\mathrm{op}},\|g^{-1}\|_{\mathrm{op}})$，连通定理使用其限制或与之互为多项式界的范数。
-\record{H-componentGlobal}{Descent of the connected Bernstein--Krotz equivalence by full faithfulness and finite many compact representatives}{modules.componentGlobalization}
-\evidence{derived}
-\audit{此证明只从单位分支调用整体化定理，未使用非连通群的 Langlands 分类。}
-\end{theorem}
-\begin{proofnote}{H-componentGlobal}{complete}
-取单位分支整体化 $(\Pi,E)$。对 $f$ 将 $N$ 作用改为 $n\mapsto\Pi(k_fn k_f^{-1})$，其紧有限部分正是相应扭转，缓增性由范数的次乘性保持。$T_f$ 是原紧有限模到该扭转的交织，由连通等价唯一延拓为连续可逆交织 $\widehat T_f$。在稠密紧有限部分成立的乘法公式由连续性提升到 $E$。于是
-$\widehat\Pi(nk_f)=\Pi(n)\widehat T_f$
-满足群律。每个分支上分别光滑。对给定半范数，在连通估计中把输入换为 $\widehat T_f v$，再对有限个新半范数求和，且 $\|n\|\le\|nk_f\|\|k_f^{-1}\|$，故全群缓增。有限指标保证 $K$ 有限部分与 $K_1$ 有限部分相同。
-
-反向，全群对象限制到 $N$ 仍在连通范畴中。任何相容模态射的连通延拓，在稠密子空间上与分支算子交换，故处处交换。这同时给出全忠实性和构造的唯一性。
-\end{proofnote}
-
-\begin{theorem}[有限分支的不可约参数与射影重数]\label{H-componentClifford}
-\uses{H-componentCategory,H-noetherianTensor,H-center}
-让 $F$ 通过 $k_f$ 共轭作用于单位分支的简单模同构类。每个轨道取一个代表 $W$，稳定子为 $F_W$。对 $f\in F_W$ 选实现前两条共轭关系的算子 $A_f$，$A_1=1$。定义标量 $\alpha(f,g)$ 使
+\begin{theorem}[Simple modules over a component orbit]\label{H-componentClifford}
+\uses{H-componentCategory,H-noetherianTensor,H-center,H-componentData}
+Assume \ref{H-componentCategory} with finite length on the connected side. Let $F$ act on simple classes by conjugation. Choose one $W$ per orbit and let $F_W$ be its stabilizer. Choose $A_f$ implementing the first two identities of \ref{H-componentData} on $W$ for $f\in F_W$, with $A_1=1$. Then
 \[
- A_fA_g=\alpha(f,g)\pi_W(c(f,g))A_{fg}.
+ A_fA_g=\alpha(f,g)\pi_W(c(f,g))A_{fg}
 \]
-则 $\alpha$ 为二上闭链，换交织算子只改一个余边界。全群简单模以所选 $W$ 和一个不可约的 $\alpha^{-1}$ 射影 $F_W$ 模 $M$ 参数化。限制到单位分支后，轨道内每个简单模出现 $\dim M$ 次，轨道外均不出现。
+defines a scalar two-cocycle, well defined up to coboundary. Simple full modules correspond bijectively to the chosen $W$ and a simple projective $F_W$-module $M$ of multiplier $\alpha^{-1}$. Each connected simple in the orbit occurs with multiplicity $\dim M$ on restriction. No other class occurs.
 \record{H-componentClifford}{Clifford argument on the compact component extension with the actual factor c(f,g)}{modules.componentClifford}
 \evidence{derived}
-\audit{仅按连通参数取分支轨道会漏掉重数空间。若交织算子改乘标量，重数空间算子须反向改乘。}
+\audit{A component orbit alone loses the multiplicity representation. Rescaling the chosen intertwiners rescales the multiplicity operators inversely.}
 \end{theorem}
 \begin{proofnote}{H-componentClifford}{complete}
-简单相容模的自同态保持每个有限维紧型，取一个非零型上的特征值并考察对应核即知自同态为标量。故两条实现同一共轭的算子只差标量。比较三项乘法并用
-$c(f,g)c(fg,h)=k_fc(g,h)k_f^{-1}c(f,gh)$，
-得到 $\alpha(f,g)\alpha(fg,h)=\alpha(g,h)\alpha(f,gh)$。
+An endomorphism of a simple admissible module preserves each finite-dimensional isotypic space. On a nonzero such space it has an eigenvalue. The corresponding eigenspace in the whole module is stable and hence is the entire module. Thus the two implementations of the same conjugation differ by a scalar. Associativity and the identity
+\[
+ c(f,g)c(fg,h)=k_fc(g,h)k_f^{-1}c(f,gh)
+\]
+give $\alpha(f,g)\alpha(fg,h)=\alpha(g,h)\alpha(f,gh)$. Rescaling $A_f$ by $a_f$ multiplies $\alpha(f,g)$ by $a_fa_g/a_{fg}$.
 
-限制全群简单模到单位分支后有有限长度。取其中一个简单子模，全体有限个分支平移的和为全群子模，故等于原模。简单子模之和半单，只有同一轨道出现。$W$ 等型块由评价识别为 $W\otimes M$，其中 $M=\operatorname{Hom}_{(\mathfrak g,K_1)}(W,V)$。稳定子的作用在此块为 $A_f\otimes B_f$，第三条关系化为 $B_fB_g=\alpha(f,g)^{-1}B_{fg}$。若有真非零不变重数子空间，取其整个轨道的和便给真全群子模，矛盾。
+Restrict a simple full module $V$. Finite length gives a simple connected submodule. Its translates span a nonzero full submodule, hence span $V$. A sum of simples is semisimple, here supported on one orbit. Evaluation identifies the $W$-isotypic block with $W\otimes M$ for $M=\operatorname{Hom}_{(\mathfrak g,K_1)}(W,V)$. On that block $A_f^{-1}T_f$ commutes with the connected pair, so $T_f=A_f\otimes B_f$. The product rule forces $B_fB_g=\alpha(f,g)^{-1}B_{fg}$. A nonzero proper stable subspace of $M$ and its translates would give a nonzero proper full submodule. Thus $M$ is simple.
 
-反过来在 $K_W$（$F_W$ 在 $K$ 中的原像）上用上述张量算子，再沿 $K_W\subset K$ 有限诱导。具体取左陪集代表 $r$ 的各份 $r\otimes(W\otimes M)$，$X$ 在该份按 $\mathrm{Ad}(r^{-1})X$ 作用，$k r=r'h$ 时 $k$ 把该份送到 $r'$ 份并施 $h\in K_W$。这给相容模，有限份保证有限生成及容许性。各份为互异等型块。任一非零子模在某块非零，按稳定子上的不可约性包含整块，再经群平移包含全模。取回 $W$ 块的重数空间即反解参数，故无重复。
+Conversely the tensor operators give an action of the inverse image $K_W$ of $F_W$ in $K$. Induce along this finite-index inclusion. Use copies $r\otimes(W\otimes M)$ for representatives of $K/K_W$. On the copy at $r$, $X$ acts by $\operatorname{Ad}(r^{-1})X$. When $kr=r'h$, the action of $k$ carries that copy to the one at $r'$ by $h\in K_W$. Multiplication and compatibility follow from the group law in $K_W$. There are finitely many copies, so admissibility and finite generation persist. These copies are distinct connected isotypic blocks. Any nonzero submodule contains a connected simple and therefore meets one block nontrivially. Simplicity of the multiplicity representation gives the whole block, and translation gives every block. Recovering the multiplicity space of $W$ inverts this construction.
+\end{proofnote}
+
+\section{Simple modules for products and finite central quotients}\label{sec:H-simpleProduct}
+
+\begin{proposition}[Simple modules for a product of connected groups]\label{H-simpleProduct}
+\uses{H-pair,H-length,H-exactTypes,H-center}
+Let $N_1,N_2$ be connected linear real reductive groups with maximal compacts $K_i$ in the range of \ref{H-length}. The simple Harish-Chandra modules of $N_1\times N_2$ are exactly the algebraic external products $W_1\boxtimes W_2$ of simple Harish-Chandra modules. Both simple classes are unique.
+\record{H-simpleProduct}{Admissibility on a fixed compact type of the other factor and the evaluation pairing for simple modules}{modules.simpleProduct}
+\evidence{derived}
+\audit{Restriction to a single factor can have infinite multiplicities. Fix a compact type of the other factor before applying finite length.}
+\end{proposition}
+\begin{proofnote}{H-simpleProduct}{complete}
+Let $V$ be simple and choose a nonzero $K_2$-isotypic space $V[\tau]$. The multiplicity of a $K_1$-type $\sigma$ in it equals the multiplicity of $\sigma\boxtimes\tau$ in $V$ times $\dim\tau$. This space is therefore admissible for the first factor. Generate a submodule from the $K_1$-span of a nonzero vector in it. The submodule has finite length, so contains a simple $W_1$.
+
+Set $M=\operatorname{Hom}_{(\mathfrak g_1,K_1)}(W_1,V)$. The second factor acts on values. Evaluation on finitely many enveloping generators embeds $M$ in finitely many copies of $V$ as a module for that factor, proving local compact finiteness and differential compatibility. Evaluation $W_1\otimes M\to V$ is injective. Indeed a nonzero kernel on copies indexed by finitely many linearly independent maps would contain a simple copy of $W_1$. Since its endomorphisms are scalar by the eigenvalue argument on a compact type, the inclusion of this copy would give a nontrivial linear relation among the maps. The image is nonzero and stable under both factors, so is all of $V$.
+
+Any nonzero proper submodule of $M$ would now give one of $V$. Fixing a nonzero compact type in $W_1$ and comparing product multiplicities proves admissibility of $M$. Simplicity gives generation by a single finite compact span. Conversely the product of two simple modules is finitely generated and admissible. As a module for the first factor it is a sum of copies of $W_1$. Every submodule for both factors is therefore $W_1\otimes M'$ by evaluation, with $M'$ stable in $W_2$. This proves simplicity. The first simple class and its multiplicity module are intrinsic to $V$, proving uniqueness.
+\end{proofnote}
+
+\begin{corollary}[Finite central descent for a product decomposition]\label{H-productDescent}
+\uses{H-simpleProduct,C-linearProduct,H-componentClifford}
+Suppose a connected linear real reductive group $N$ has a finite central covering
+\[
+ p:Z\times\prod_{i=1}^m S_i\longrightarrow N
+\]
+compatible with maximal compacts, with $Z$ a connected central factor and $S_i$ connected linear semisimple groups as in \ref{H-simpleProduct}. A simple module pulls back to $\zeta\boxtimes\bigboxtimes_i W_i$. Such data descend precisely when
+\[
+ \zeta(d_0)\prod_i\omega_{W_i}(d_i)=1
+ \quad\text{for every }(d_0,d_1,\ldots,d_m)\in\ker p ,
+\]
+where $\omega_{W_i}$ is the central character. If an automorphism lifts to isomorphisms and permutations of the factors preserving the compacts, it fixes the simple class precisely when it preserves $\zeta$ and transports each $W_i$ to the corresponding simple class.
+\record{H-productDescent}{Finite central descent and uniqueness of the external factors under transport}{modules.productDescent}
+\evidence{derived}
+\audit{Fixing a class supplies individual intertwiners. Simultaneous extension across components also needs the multiplier condition of \ref{H-componentClifford}.}
+\end{corollary}
+\begin{proofnote}{H-productDescent}{complete}
+The differential of $p$ identifies Lie algebras. Take the full inverse image of the compact group. Pullback preserves submodules and finite generation. Compact representations descend uniquely when the kernel acts trivially, with the same multiplicities for corresponding types. Apply \ref{H-simpleProduct} successively. The connected abelian factor acts on its simple module by a character, since every action commutes with the pair and compatible endomorphisms are scalar. Its vector part integrates by exponentiation, and the compact action already specifies the periods. The kernel acts on the product by the displayed scalar, proving necessity and sufficiency. Transport of the external product transports its factors, so uniqueness gives the automorphism criterion.
+\end{proofnote}
+
+\section{Descent along a compact central torus}\label{sec:H-compactDescent}
+
+\begin{proposition}[Inflation identifies the trivial central summand]\label{H-compactDescent}
+\uses{S-componentRealization,H-pair,H-exactTypes,H-center}
+Let $p:G'\to G$ be the real surjection of \ref{S-componentRealization}, $D=\ker p$, $K'=p^{-1}K$ for a maximal compact $K$ of $G$. Use primes for Lie algebras upstairs and put $\mathfrak d=\operatorname{Lie}(D)_{\mathbb C}$. Then $K'$ is maximal compact. Inflation is an exact equivalence from compatible $(\mathfrak g,K)$ modules to the direct summand of $(\mathfrak g',K')$ modules on which $D$ acts trivially. It restricts to Harish--Chandra modules and preserves simple objects, lengths, and composition multiplicities. It identifies the generalized $\chi$ category with the generalized $\chi\circ U(dp)$ category upstairs, where the map on centers is understood.
+\record{H-compactDescent}{Descent of compatible actions under a compact central quotient and decomposition by central compact types}{modules.compactCentralDescent}
+\evidence{derived}
+\audit{All assertions concern the actual group action. The statement about the generalized center uses connectedness of $D$. For a finite central kernel the differentiated action alone does not detect the kernel character.}
+\end{proposition}
+\begin{proofnote}{H-compactDescent}{complete}
+The submersion admits smooth local sections. The inverse image of a compact set is compact by a finite cover by compact subsets of section charts and compactness of $D$. Hence $K'$ is compact, and maximality follows by taking images of compact overgroups. Every compatible module upstairs is a direct sum of $D$-character spaces, since every vector lies in a finite-dimensional compact submodule. Centrality makes each space a submodule for both actions. Projection to the trivial character is exact by compact averaging.
+
+In that summand the differentiated action kills $\mathfrak d$, and the compact action factors through $K$. These factorizations are unique and preserve the compatibility equalities. The irreducible $K'$ types occurring are precisely inflations of $K$ types with their original multiplicities. The map on enveloping algebras is onto, so the same generating families work. Submodules and morphisms correspond in both directions. Choose a Lie algebra splitting using the derived algebra and a vector space complement in the center. Then
+\[
+ Z(U(\mathfrak g'))\simeq Z(U(\mathfrak g))\otimes S(\mathfrak d),
+\]
+and the map on centers is evaluation at zero in the second factor. Generalized zero action of $\mathfrak d$ on compact types is zero action, because all its operators are semisimple there. The torus is connected, so this forces $D$ to act trivially. The central ideal conditions now agree.
+\end{proofnote}
+
+\begin{corollary}[Descent of invariant forms and the unitary dual]\label{H-compactUnitary}
+\uses{H-compactDescent,S-componentRealization}
+Inflation along $p$ is a bijection from the irreducible continuous unitary representations of $G$ up to equivalence to those of $G'$ trivial on $D$. On the corresponding compatible modules it preserves the entire space of invariant Hermitian forms, their radicals, and the two signature multiplicities on each matching compact type.
+\record{H-compactUnitary}{Quotient topology, invariance of forms and identification of compact isotypic spaces}{modules.compactCentralUnitary}
+\evidence{derived}
+\audit{The bijection is stated for equivalence classes. No assertion about the topology on a unitary dual is needed. This comparison does not identify different extensions of the same representation of $G^0$.}
+\end{corollary}
+\begin{proofnote}{H-compactUnitary}{complete}
+The map $p$ is open and onto. Every continuous action trivial on its kernel descends continuously by local sections. The two actions on the same Hilbert space have the same operator image, hence the same closed invariant subspaces and intertwiners. On compatible modules, $dp$ is onto and $p(K')=K$. Invariance under the real Lie algebra and compact group therefore imposes the very same equations. By \ref{H-compactDescent} the identified compact isotypic subspaces carry the same form.
 \end{proofnote}

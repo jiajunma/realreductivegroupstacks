@@ -1,0 +1,329 @@
+\chapter{Discrete series, temperedness and asymptotic exponents}
+
+The compact Cartan detects the discrete series. For general tempered modules we instead examine exponents along real parabolics. The negative chamber permits a homological character formula. Its signs and the split half trace will be used again when selecting the inducing parabolic. Keep the unitary weak-containment definition and the exponent criterion separate until the comparison theorem applies.
+
+\section{Temperedness and coefficient bounds}\label{sec:L-tempered}
+
+\begin{definition}[Temperedness and square integrability modulo the center]\label{L-tempered}
+\uses{U-fell}
+An irreducible unitary representation is tempered if it is weakly contained in the left regular representation. With unitary central character, square integrability modulo the center means that the absolute square of a nonzero matrix coefficient is integrable on $G/Z(G)$. For ordinary discrete series the integral uses Haar measure on $G$.
+\record{L-tempered}{Knapp, discrete series; Wallach I}{induction.tempered}
+\evidence{source}
+\audit{A noncompact split center changes the integrability test. Moderate growth of a smooth globalization is a different condition.}
+\end{definition}
+
+\begin{theorem}[A simultaneous coefficient estimate in the closed chamber]\label{L-growth}
+\uses{L-exponentSpectrum,H-contragredient}
+Let $G$ be connected linear semisimple with finite center. Choose simple restricted roots $\alpha_i$ of a minimal $P$ and the dual basis $H_i$. Let $V$ be the finitely generated admissible compact finite module of a Hilbert representation $\pi$. For $V\ne0$ set
+\[
+ \Lambda_V(H_i)=\max_{\mu\in E(P,V^\vee)}(-\operatorname{Re}\mu(H_i)).
+\]
+There is $d$ such that for each compact finite dual vector $\ell$ a continuous seminorm $q_\ell$ on smooth vectors satisfies
+\[
+ |\ell(\pi(\exp H)v)|\le q_\ell(v)(1+\|H\|)^d e^{\Lambda_V(H)}
+\]
+for every smooth $v$ and every $H$ in the closed positive chamber.
+\record{L-growth}{Wallach I, 4.3.4--5, 5.1.1--2}{induction.closedChamberGrowth}
+\evidence{source}
+\audit{These are unshifted weights of the restricted dual. The tempered bound $\Lambda_V(H_i)\le-\rho_P(H_i)$ means exactly that every $\operatorname{Re}(\mu-\rho_P)$ lies in the positive simple-root cone. A split center has additional growth in both directions.}
+\end{theorem}
+\begin{proofnote}{L-growth}{reference}
+Use Wallach I, 4.3.5. Starting from a group norm estimate for the Hilbert representation, that theorem improves the bound one simple coordinate at a time. For a fixed $H_j$ project the functional to generalized weights in the corresponding parabolic coinvariants of the contragredient and choose lifts. Modulo nilradical terms the lifts satisfy a constant coefficient system with Jordan blocks. The sign in the dual action makes the homogeneous exponent the negative of the weight. Nilpotent parts of the blocks produce polynomial factors.
+
+The inhomogeneous terms contain a positive root vector. Commuting it past $\exp H$ gains decay in that coordinate. Integration of the system with the seminorm estimates of 4.3.5 gives one polynomial bound on the entire closed chamber. The comparison of parabolic and minimal weights uses 4.3.4. Uniform control up to every wall is the essential external estimate here. Limits along separate regular rays would leave this step open.
+\end{proofnote}
+
+\begin{theorem}[Tempered modules admit a unitary realization before classification]\label{L-temperedRealize}
+\uses{L-growth,L-unitary,L-stageCoinvariants,L-exponentSpectrum,H-length,H-contragredient}
+Work in the real reductive class of Wallach I, 5.1.1, with no split central direction. Use the minimal parabolic $P_0$. Let $V$ be simple admissible and suppose every weight $\mu$ of $Q_{P_0}(V^\vee)$ satisfies
+\[
+ \operatorname{Re}(\mu-\rho_0)\in\sum_j\mathbb R_{\ge0}\alpha_j .
+\]
+Then $V$ is a direct summand of some $I_P(\delta,i\xi)$, with $\delta$ the compact finite module of an irreducible square-integrable unitary representation of the corresponding $M$ and $\xi$ real. In particular $V$ has an irreducible unitary realization.
+\record{L-temperedRealize}{Wallach I, 5.1.1--3, 5.2.3--6, especially Proposition 5.2.5 and Corollary 5.2.6, p.142}{induction.temperedRealize}
+\evidence{source}
+\audit{The criterion applies to a full Levi in this class after its split factor has been removed. It uses weights of $V^\vee$. The argument selects a summand of a unitary induction and does not use the strict Langlands quotient theorem.}
+\end{theorem}
+\begin{proofnote}{L-temperedRealize}{reference}
+We give the signs in the convention of \ref{L-growth}. Apply Wallach I, 5.2.5 to the finite set of normalized minimal weights of $V^\vee$. Choose a weight for which the real part has the fewest strictly positive simple-root coefficients and let $F$ be the set of those roots. Its real part vanishes on the split center $\mathfrak a_F$ of the corresponding Levi, so the restricted normalized weight $\eta$ is purely imaginary.
+
+By \ref{L-stageCoinvariants} its generalized space in the normalized $N_F$-coinvariants of $V^\vee$ is nonzero. Choose a simple quotient $W\otimes\mathbb C_\eta$ there. The reciprocity of Wallach 5.2.3 embeds $V^\vee$ in $I_{P_F}(W,\eta)$. Every normalized minimal weight of $W$ lifts by right exactness and coinvariants in stages to one of $V^\vee$ with the same outer restriction. The real part of each lift is a nonnegative combination supported on $F$, since it vanishes on $\mathfrak a_F$. A zero coefficient within $F$ would contradict the initial minimality. Thus all remaining inequalities are strict for the weights of $W$, which is the rapid decrease criterion for $W^\vee$.
+
+Wallach 5.1.3 gives the square-integrable realization of $W^\vee$. The compact pairing of 5.2.4 makes $V$ a quotient of $I_{P_F}(W^\vee,-\eta)$. This induction is unitary by \ref{L-unitary}. In its compact finite module the invariant Hermitian form splits the kernel by orthogonal complements on each finite isotypic space. Invariance makes the complement stable under the Lie algebra as well. This gives the claimed summand and the unitary realization of 5.2.6.
+\end{proofnote}
+
+\section{Discrete series and the character of induction}\label{sec:C-rank-one}
+
+\begin{theorem}[When the discrete series exists]\label{C-discrete}
+\uses{S-cartan,L-tempered,C-radial,G-adjointModel}
+Let $G$ be connected semisimple with finite center. An irreducible unitary representation in the discrete spectrum of $L^2(G)$ exists if and only if $G$ has a compact Cartan $T$. For a fixed positive system, the parameters are regular $\lambda\in i\mathfrak t_0^*$ with $\lambda-\rho$ the differential of a character of $T$, modulo $W_K=N_K(T)/T$.
+\record{C-discrete}{Wallach I, 6.8.3, 7.6.1, 7.7.1 pp.259--260, 8.7.1--4 pp.323--325; HC, Discrete series I, II}{characters.discrete}
+\evidence{source}
+\audit{For noncompact center the corresponding statement needs square integrability modulo the center and a unitary central character. The ordinary group lattice matters even at fixed Lie algebra.}
+\end{theorem}
+\begin{proofnote}{C-discrete}{reference}
+Use the discrete series theorem in Wallach I, Chapters 6--8. Vanishing in the absence of a compact Cartan is the necessity statement. Existence with the specified lattice condition and exhaustion by these parameters are separate parts of the theorem. Changing the positive system shifts $\rho$ by a root-lattice element, hence preserves integrability. The compact Weyl group identifies equivalent parameters. Replacing it by the full complex Weyl group would identify distinct terms in a packet. The original Harish--Chandra papers require a separate normalization check.
+\end{proofnote}
+
+\begin{theorem}[The sign on a compact Cartan]\label{C-compactFormula}
+\uses{C-discrete}
+In \ref{C-discrete} assume acceptability as in Schmid, so that $\rho$ exponentiates. Choose the positive roots making the integral regular $\lambda$ dominant, and put $q=\dim_{\mathbb R}(G/K)/2$ and $\Delta(t)=e^\rho(t)\prod_{\alpha>0}(1-e^{-\alpha}(t))$. Then on $T_{\rm reg}$
+\[
+ \Delta(t)\theta_\lambda(t)=(-1)^q\sum_{w\in W_K}\det(w)e^{w\lambda}(t).
+\]
+These compact Cartan values characterize the tempered invariant eigendistribution of the prescribed regular infinitesimal character.
+\record{C-compactFormula}{Schmid, Two character identities for semisimple Lie groups, pp. 196--198, (1)}{characters.compactCartanFormula}
+\evidence{source}
+\audit{The uniqueness statement uses temperedness. The character on a compact Cartan can vanish for a nonzero induced representation.}
+\end{theorem}
+\begin{proofnote}{C-compactFormula}{reference}
+Use the compact Cartan formula and tempered uniqueness theorem in Schmid's normalization. The denominator changes by the sign of the change of positive system. The compact Weyl alternant changes by the determinant under a change of representative. With the positive system transported at the same time these two signs cancel. The common discrete series factor is $(-1)^q$.
+\end{proofnote}
+
+\begin{theorem}[Real fixed points in the character of normalized induction]\label{C-induced}
+\uses{L-induce,C-trace,S-bruhat,L-compactTypes,S-faceGrading}
+In the linear reductive setting of \ref{L-induce}, let $P=LN$, $L=MA$, let $\sigma$ be finite length and admissible on $L$, and let $g$ be regular semisimple. For $xP\in(G/P)^g$ write $l_x$ for the Levi projection of $x^{-1}gx$. Put $d_J(h)=|\det(1-\operatorname{Ad}(h)|_{\mathfrak j/\mathfrak j_h})|$. Then
+\[
+ \sqrt{d_G(g)}\,\theta_{\operatorname{Ind}_P^G\sigma}(g)
+ =\sum_{xP\in(G/P)^g}\sqrt{d_L(l_x)}\,\theta_\sigma(l_x).
+\]
+The sum is finite and vanishes if $g$ is not conjugate into $L$.
+\record{C-induced}{Wallach II, 12.1.1 pp.134--136 and 12.A.1.1; Knapp, Representation Theory of Semisimple Groups, X.3 (10.27); regular change of variables}{characters.induced}
+\evidence{derived}
+\audit{Sum over real fixed flags. Use the same quotient densities in the compact picture and the group integral. The trace is taken after smoothing.}
+\end{theorem}
+\begin{proofnote}{C-induced}{complete}
+In the compact realization of \ref{L-compactTypes}, use the distribution trace of Wallach II 12.1.1 and its diagonal kernel formula 12.A.1.1. In a local section $k_x$ over $G/P$, write $p=nl$. The trace is the pushforward under $(x,p)\mapsto k_xpk_x^{-1}$ of
+\[
+ \theta_\sigma(l)\delta_P(l)^{-1/2}\,dn\,dl\,dx,
+ \qquad \delta_P(l)=|\det(\operatorname{Ad}(l)|_{\mathfrak n})|.
+\]
+Here $dn\,dl$ is right Haar density in these coordinates. The formula first uses the Levi distribution and becomes a function near regular Levi elements. Additivity in \ref{C-trace} and exact induction extend the irreducible formula to finite length.
+
+For fixed $g$ the fiber over $g$ consists of its fixed flags, each determining $p$. Right-trivialize the derivative. The $p$ block is the identity and the quotient block is $1-B$, with $B$ induced by $\operatorname{Ad}(p)$ on $\mathfrak g/\mathfrak p$. On the grading of \ref{S-faceGrading} the unipotent factor acts trivially on the associated graded. The Levi has full complex rank, so regularity leaves no eigenvalue one on the quotient or the nilradical and $l$ is regular in $L$. Thus the fixed points are isolated. Compactness of $G/P$ makes their number finite and excludes additional inverse branches near $g$.
+
+Each inverse branch contributes $\delta_P(l)^{-1/2}\theta_\sigma(l)/|\det(1-B)|$. Duality of the quotient with the nilradical gives $|\det B|=\delta_P(l)^{-1}$ and
+\[
+ d_G(g)/d_L(l)=|\det(1-B)|\,|\det(1-B^{-1})|
+              =|\det(1-B)|^2/|\det B|.
+\]
+This proves the sum formula. Finally $1-\operatorname{Ad}(l)$ is invertible on each quotient of the lower central series of $N$. Conjugate successively in those quotients to remove $n$ from $nl$. Hence a fixed flag implies conjugacy into $L$.
+\end{proofnote}
+
+\section{Elliptic coefficients and the discrete spectrum}\label{sec:C-ellipticCoefficient}
+
+\begin{proposition}[Recovering a virtual discrete series coefficient]\label{C-ellipticCoefficient}
+\uses{C-compactFormula}
+For \ref{C-compactFormula} take pairwise distinct regular compact Weyl orbits with representatives $\lambda_j$, dominant systems $P_j$ and a common positive system $P_0$. Write $\epsilon_j=\Delta_{P_0}/\Delta_{P_j}$. For a finite sum $\Theta=\sum_j n_j\Theta_{\lambda_j}$ the function $F=\Delta_{P_0}\theta$ on $T_{\rm reg}$ extends continuously to $T$. With Haar probability measure,
+\[
+ n_j=(-1)^q\epsilon_j\int_T F(t)\overline{e^{\lambda_j}(t)}\,dt.
+\]
+\record{C-ellipticCoefficient}{Schmid, Two character identities, p. 197 (1); orthogonality on the compact torus}{character.ellipticDiscreteCoefficient}
+\evidence{derived}
+\audit{The input must be in the indicated span. Elliptic restriction may lose parabolically induced summands of other virtual classes.}
+\end{proposition}
+\begin{proofnote}{C-ellipticCoefficient}{complete}
+Each denominator ratio is a constant sign, by successive simple reflections. The formula for $F$ is a finite sum of alternants, giving extension and uniqueness by density. Distinct characters on $T$ are orthogonal by translation invariance. The orbit of $\lambda_j$ is free and disjoint from all the other orbits. Only its identity term remains in the integral. Its coefficient is $(-1)^q\epsilon_j n_j$, which yields the result.
+\end{proofnote}
+
+\begin{lemma}[What vanishes on a compact root wall]\label{C-singularAlternant}
+\uses{C-compactFormula}
+For any integral weight on the torus of \ref{C-compactFormula} put $A_\lambda=\sum_{w\in W_K}\det(w)e^{w\lambda}$. If $\lambda$ is on a compact root wall then $A_\lambda=0$. Otherwise its squared norm for Haar probability measure is $|W_K|$, even when $\lambda$ is singular for the full root system.
+\record{C-singularAlternant}{Schmid, Two character identities, p.197 (1) for regular parameters; Weyl alternant calculation}{character.singularAlternant}
+\evidence{derived}
+\audit{Vanishing of this numerator alone does not decide whether a coherent continuation is zero on other Cartans.}
+\end{lemma}
+\begin{proofnote}{C-singularAlternant}{complete}
+If a compact reflection $s$ fixes $\lambda$, pair $w$ with $ws$. The characters agree and their signs cancel. Off those walls the compact stabilizer is trivial. Integrate the squared absolute value of the sum. Orthogonality removes all off-diagonal products, leaving one for each group element.
+\end{proofnote}
+
+\section{The negative chamber and the Osborne formula}\label{sec:C-asymptotics}
+
+\begin{theorem}[Nilradical homology in the Levi category]\label{C-homology}
+\uses{G-characterScope,H-pair,S-man}
+Use Hecht--Schmid (2.1)--(2.2). The group has reductive Lie algebra and finitely many components, its adjoint action is complex inner, and the derived group in their convention has finite center. For a real parabolic $P=MAN$, set $\mathfrak n=\operatorname{Lie}(N)_{\mathbb C}$. For a Harish--Chandra module $V$ in their category, all $H_j(\mathfrak n,V)$ and $H^j(\mathfrak n,V)$ are Harish--Chandra modules of $MA$ for the natural action of $(\mathfrak m\oplus\mathfrak a,M\cap K)$.
+\record{C-homology}{Hecht--Schmid, Characters, asymptotics and n-homology, (2.1)--(2.2), Prop. 2.24}{characters.nilradicalHomology}
+\evidence{source}
+\audit{Check the derived group convention on every component. Chain spaces still contain $V$, so finite length of the output needs proof.}
+\end{theorem}
+\begin{proofnote}{C-homology}{reference}
+The Levi normalizes the nilradical. Its diagonal action on the Chevalley--Eilenberg complex commutes with the differential, as follows from the derivation rule for the bracket. The finiteness theorem is Hecht--Schmid Proposition 2.24. The cohomology statement also follows by finite-dimensional exterior duality with the top exterior twist. These conclusions make the distribution characters on the Levi meaningful.
+\end{proofnote}
+
+\begin{theorem}[Minimal exponents survive in degree zero]\label{C-leading}
+\uses{C-homology}
+Write $\rho_P=\tfrac12\sum_\alpha \dim(\mathfrak g_\alpha)\alpha$ for the half sum of the $\mathfrak a$-weights in $\mathfrak n$ with multiplicities. Use $\nu$ to label generalized weight $\nu+\rho_P$. Put $\nu<\mu$ if $\mu-\nu$ is a nonzero sum of these positive weights with nonnegative integral coefficients. If $j>0$ and the $\mu$ summand in $H_j(\mathfrak n,V)$ is nonzero, there is $\nu<\mu$ in $H_0(\mathfrak n,V)$. Thus minimal labels occur only in degree zero.
+\record{C-leading}{Hecht--Schmid, (2.28)--(2.31), Prop. 2.32, p. 60}{characters.leadingHomologyExponent}
+\evidence{source}
+\audit{This is a partial order. For a virtual difference cancellation may still occur between the two degree-zero modules.}
+\end{theorem}
+\begin{proofnote}{C-leading}{reference}
+Apply the weight comparison of Hecht--Schmid Proposition 2.32 to the nonzero generalized weight. Translating both weights by $-\rho_P$ leaves their difference unchanged. A minimal weight in a higher degree contradicts the strict inequality. The finiteness in \ref{C-homology} makes descent among the occurring weights finite.
+\end{proofnote}
+
+\begin{definition}[The open set for the Osborne character identity]\label{C-osborneDomain}
+\uses{S-man}
+For $P=MAN$ let $A^-=\{\exp H:\alpha(H)<0\ \text{for every weight of }\mathfrak n\}$. Define
+\[
+ d_P(y)=\det(1-\operatorname{Ad}(y)|_{\mathfrak n}),\qquad
+ (MA)^-=\operatorname{int}_{MA}\{y\in MA: d_P(ya)\geq0\text{ for every }a\in A^-\}.
+\]
+The determinant is real, being computed on the complexification of a real operator. It is the alternating sum of traces on the exterior powers of $\mathfrak n$.
+\record{C-osborneDomain}{Hecht--Schmid, (3.1)--(3.5), p. 64}{characters.osborneDomain}
+\evidence{source}
+\audit{This determinant has a sign. Neither its absolute value nor the square root of the full Weyl discriminant gives the same formula.}
+\end{definition}
+
+\begin{theorem}[The Osborne formula for an arbitrary real parabolic]\label{C-osborne}
+\uses{C-homology,C-osborneDomain,C-regularity}
+For $V$ in \ref{C-homology}, every real parabolic $P=MAN$ and $y\in(MA)^-$ regular semisimple in $G$,
+\[
+ d_P(y)\theta_V(y)=
+ \sum_{j=0}^{\dim_{\mathbb C}\mathfrak n}(-1)^j
+       \theta^{MA}_{H_j(\mathfrak n,V)}(y).
+\]
+This extends by additivity to virtual modules. The open set includes $ma$ for a compact element $m\in M$ and $a\in A^-$.
+\record{C-osborne}{Hecht--Schmid, Thm. 3.6, Lem. 3.11, (3.13), pp. 64--66}{characters.osborne}
+\evidence{source}
+\audit{Use the regular representative. The right side uses the unnormalized Levi action. Restriction of an arbitrary distribution to a subgroup would require a separate argument.}
+\end{theorem}
+\begin{proofnote}{C-osborne}{reference}
+Hecht--Schmid Theorem 3.6 proves the identity first for a minimal parabolic and then for general parabolics. Lemma 3.11 and (3.13) give the domain assertion. For the indicated compact $m$, its eigenvalues have absolute value one and $a$ contracts every weight space. This strict bound persists for nearby Levi elements on the finitely many weight spaces, and further multiplication by $A^-$ preserves it. The determinant stays positive since nonreal eigenvalues occur in conjugate pairs. Finally in the long exact homology sequence each image occurs twice with opposite signs. Additivity of the Levi traces gives the assertion for virtual modules.
+\end{proofnote}
+
+\begin{theorem}[Leading exponents of matrix coefficients]\label{C-exponents}
+\uses{H-pair,S-kan}
+For a connected semisimple group with finite center take a minimal parabolic, positive roots from $\mathfrak n$ and a finitely generated admissible module $V$. For $K$-finite vectors in $V$ and its contragredient the expansion of the matrix coefficient on $\exp H$ in the negative chamber uses $x^s(\log x)^m$, where $x_\alpha=e^{\alpha(H)}$ for simple roots. Its coefficient functionals are unique, with exponents in a finite union of translates of the nonnegative simple-root monoid. Each leading character of $V$ occurs among the unshifted $A$-weights of $H_0(\mathfrak n,V)$. In the positive chamber use the negatives of the leading characters for $V^\vee$.
+\record{C-exponents}{Casselman--Milicic, Duke Math. J. 49 (1982), Thms. 5.6, 6.2, 8.8, Cor. 8.10 and Thm. 8.22, pp.910,914--915}{characters.exponents}
+\evidence{source}
+\audit{Normalized coinvariants shift the differential weight by $-\rho_P$. A particular matrix coefficient may miss a leading term of the module.}
+\end{theorem}
+\begin{proofnote}{C-exponents}{reference}
+Apply the regular singular expansion and uniqueness in Casselman--Milicic 5.6, 6.2 and 8.8 to the chosen chamber variables. Corollary 8.10 and Theorem 8.22 identify the finite set of leading characters through the quotient by $\mathfrak n V$. For the opposite chamber transpose the coefficient pairing and replace $\exp H$ by $\exp(-H)$ in the contragredient representation. This replaces each exponent by its negative.
+\end{proofnote}
+
+\begin{theorem}[The first homogeneous character term at the identity]\label{C-germ}
+\uses{C-regularity}
+In the linear real reductive setting of Schmid--Vilonen let $\Theta$ be the character of an irreducible admissible representation. In an exponential chart its first nonzero homogeneous term under positive dilation is a finite sum of Fourier transforms of invariant measures on real nilpotent coadjoint orbits. With symplectic measures and Fourier convention fixed, its orbit coefficients define the wave front cycle.
+\record{C-germ}{Barbasch--Vogan; Schmid--Vilonen, Characteristic cycles and wave front cycles (2000), p.1072, (1.2)}{characters.germ}
+\evidence{source}
+\audit{This is the leading term. A local expansion to all orders, descent at a general semisimple point and the recovery of equivariant fibers require additional theorems.}
+\end{theorem}
+\begin{proofnote}{C-germ}{reference}
+Use the Barbasch--Vogan character asymptotics in the normalization of Schmid--Vilonen (1.2). Pullback to a sufficiently small exponential chart allows dilation of test densities. At the leading homogeneous degree, Fourier inversion separates the invariant orbital measures. Indeed distinct orbits of the same dimension have disjoint open pieces relative to the union of their closures after deleting lower-dimensional boundaries. Testing there determines the individual coefficients.
+\end{proofnote}
+
+\section{Recovering all Cartans from cuspidal Levi subgroups}\label{sec:C-cuspidalLevi}
+
+\begin{theorem}[Which homology characters a chamber determines]\label{C-ellipticHomology}
+\uses{C-cartanLevi,C-osborne,C-osborneDomain,C-homology,L-exponentSpectrum,C-frequencySeparation,H-length}
+Use $H=T A$, $P=MAN$ and $\mathcal D$ from \ref{C-cartanLevi}. For a virtual finite-length module in \ref{C-homology} put
+\[
+ E_{P,\nu}(V)=\sum_j(-1)^j
+ [H_j(\mathfrak n,V)_{\nu+\rho_P}]\quad\text{in }K_0(M).
+\]
+There are finitely many nonzero terms. For $t\in T_{\rm reg,M}$ and $Y\in\mathcal D$,
+\[
+ e^{-\rho_P(Y)}d_P(t\exp Y)\theta_V(t\exp Y)
+  =\sum_\nu e^{\nu(Y)}\theta^M_{E_{P,\nu}(V)}(t).
+\]
+Knowing the left side throughout this region determines the indicated restrictions of the coefficient characters, with a missing term read as zero.
+\record{C-ellipticHomology}{Hecht--Schmid (1983), pp.56,58--60, (3.3)--(3.6) p.64 and Cor. 3.32 p.68; spectral separation}{characters.ellipticHomology}
+\evidence{derived}
+\audit{The Levi factor $M$ may be noncompact and disconnected. Its elliptic restrictions alone need not determine its virtual classes.}
+\end{theorem}
+\begin{proofnote}{C-ellipticHomology}{complete}
+Every simple factor of a finite-length $MA=M\times A$ module has scalar $A$-action and remains simple on $M$. A composition series gives finitely many generalized weights and finite-length restrictions. Taking traces along that series kills the nilpotent part of each generalized weight. The chosen $t$ is compact and $Y$ contracts every nilradical weight. Thus no non-Levi root contributes an additional fixed direction and \ref{C-osborne} applies. Remove the common exponential $e^{\rho_P(Y)}$ to get the formula. For fixed $t$, compare two finite sums on the open chamber and use \ref{C-frequencySeparation} on the union of their distinct frequencies. Each difference of coefficients vanishes.
+\end{proofnote}
+
+\begin{corollary}[Joint injectivity of the elliptic homology restrictions]\label{C-allCartanRecovery}
+\uses{C-ellipticHomology,C-cartanLevi,C-linearDictionary,C-linearRegularity,S-cartanFinite}
+For each conjugacy class of real Cartans in the connected linear setting of \ref{C-cartanLevi}, choose one stable representative. Use every open split chamber with its parabolic. The assignment
+\[
+ [V]\longmapsto
+ \bigl(\theta_{E_{P,\nu}(V)}^M|_{T_{\rm reg,M}}\bigr)_{H,\mathcal D,\nu}
+\]
+is injective on the finite-length Grothendieck group in \ref{C-linearDictionary}. Every virtual module has finite support in these coordinates.
+\record{C-allCartanRecovery}{Osborne formula on a dense subset of every real Cartan and character independence}{characters.allCartanRecovery}
+\evidence{derived}
+\audit{The empty split root system contributes one chamber. The theorem uses all Cartans, so the elliptic kernel for a single Levi is harmless.}
+\end{corollary}
+\begin{proofnote}{C-allCartanRecovery}{complete}
+If all coordinates vanish, \ref{C-ellipticHomology} gives zero wherever the split variable avoids the finitely many weight hyperplanes. The determinant there is nonzero by contraction. At any regular $t\exp Y$, Levi roots are trivial on $A$, hence $t$ is already regular in the Levi. Perturb $Y$ off those hyperplanes while staying regular. Continuity of the regular representative and \ref{C-linearDictionary} give injectivity. There are finitely many Cartan classes, chambers and weights of the homology of each input.
+\end{proofnote}
+
+\section{Finite tests for virtual characters}\label{sec:C-singularCharacters}
+
+Use the connected linear group of \ref{C-linearProduct}. Fix a real Cartan $H$, its absolute Weyl group $W$, the root lattice $Q_{\rm rt}$ and $b\in H_{\rm reg}$. Near $b\exp X$ denote by $F_V(X)$ the regular character multiplied by a chosen local denominator of \ref{C-traceConventions}. Changing its branch multiplies all coefficients by one constant. A virtual module is a class in the Grothendieck group of the finite-length category.
+
+\begin{lemma}[Root-lattice orbit sums as virtual group characters]\label{C-orbitTensor}
+\uses{H-weightTraceInput,H-noetherianTensor,C-linearTrace,C-linearRegularity,G-adjointModel,C-characterMultiplier}
+For $G=\mathbf G(\mathbb R)^0$ in the connected linear setting, a smooth finite-dimensional group module $E$ and finite-length $V$ in \ref{C-linearTrace}, one has $\Theta_{E\otimes V}=\operatorname{tr}_E\Theta_V$. On a chosen real Cartan $H$, every root-lattice weight $\eta$ gives a virtual finite-dimensional group module $E_\eta$ with
+\[
+ \operatorname{tr}_{E_\eta}|_H=\sum_{\xi\in W\eta}e^\xi
+\]
+over the distinct weights of the full complex Weyl orbit.
+\record{C-orbitTensor}{Highest-weight triangularity on the root lattice; compare Hecht--Schmid (1983), (3.38) and the note to (3.41), pp.69--70}{characters.orbitTensor}
+\evidence{derived}
+\audit{Using the root lattice makes the weights honest characters on every component of $H$. Integrability of arbitrary finite-dimensional Lie algebra modules is a separate question.}
+\end{lemma}
+\begin{proofnote}{C-orbitTensor}{complete}
+Use a basis of $E$. Integration against a test density gives a matrix of operators on $V$, with entries obtained by multiplying the density by the respective matrix coefficients of $E$. Taking the diagonal traces proves the tensor formula. The highest-weight module of dominant highest weight $\eta^+$ has all weights in the root lattice. Its simply connected complex semisimple group action therefore kills the center and pulls back along the adjoint map. The top orbit occurs with multiplicity one and all remaining orbits have strictly lower dominant highest weights. Subtract their orbit sums inductively. Each strict drop decreases pairing with the half sum of positive coroots by a positive integer. This terminates because the pairing stays nonnegative. For an empty root system take the trivial representation.
+\end{proofnote}
+
+\begin{theorem}[Constant coefficients even at singular character]\label{C-singularModes}
+\uses{C-orbitTensor,C-frequencySeparation,C-chamberPolynomial,C-regularChamberModes,C-linearTrace,C-linearProduct,H-hciso}
+Let $V$ be finite length or virtual in the connected linear setting of \ref{C-linearProduct}. On the chart $b\exp X$ in a regular Cartan fix one oriented denominator and write $F_V$ for its product with the regular character. Let $\Lambda$ contain the full complex Weyl orbits of the infinitesimal characters of the factors. There is a unique expansion over distinct frequencies
+\[
+ F_V(X)=\sum_{\mu\in\Lambda}c_V(b,\mu)e^{\mu(X)},\qquad c_V(b,\mu)\in\mathbb C .
+\]
+No positive-degree polynomial occurs, including at a singular infinitesimal character.
+\record{C-singularModes}{Hecht--Schmid, Acta Math. 151 (1983), (3.40)--(3.43), pp.70--71 and footnote 2; root-lattice tensor argument expanded here}{characters.singularModes}
+\evidence{derived}
+\audit{At a repeated Weyl frequency only the sum of coefficients is intrinsic. General invariant eigendistributions need not share this property. Hecht--Schmid credit the tensor argument to Fomin--Shapovalov.}
+\end{theorem}
+\begin{proofnote}{C-singularModes}{complete}
+By additivity reduce to simple factors with exact infinitesimal character. The radial equations in \ref{C-chamberPolynomial} first give polynomials $P_\mu(X)$. Regular central orbits give constants by \ref{C-regularChamberModes} and the first-order scalar equations in the central directions. This suffices if there are no roots.
+
+Otherwise choose a regular root-lattice weight $\eta$, for instance twice the half sum of positive roots. For all sufficiently large positive integers $n$ the frequencies $\mu+n\xi$ for $\xi\in W\eta$ are regular and pairwise distinct as the ordered pair varies. Each coroot equation excludes at most one $n$ because its slope is nonzero. Two distinct slopes can collide at most once, and equal slopes with distinct initial values never collide. Multiply by the actual virtual character of \ref{C-orbitTensor}. The resulting numerator is
+\[
+ \sum_{\mu,\xi} e^{n\xi}(b)e^{(\mu+n\xi)(X)}P_\mu(X).
+\]
+In a second expansion by the composition factors of the tensor product, every regular frequency has constant coefficient. Singular orbits cannot supply those frequencies. The uniqueness in \ref{C-frequencySeparation} and $e^{n\xi}(b)\ne0$ now force each $P_\mu$ to be constant. Uniqueness follows from the same separation lemma.
+\end{proofnote}
+
+\begin{lemma}[Removing one frequency at a time]\label{C-momentSeparation}
+\uses{C-frequencySeparation}
+Let $S$ be a finite set, $a:S\to F$ injective over a field, and $c_s\in F$. Put $m_j=\sum_{s\in S}c_s a_s^j$. If $m_0,\dots,m_{|S|-1}$ vanish, every $c_s$ is zero. Equivalently the first $|S|$ moments determine all coefficients. Over $\mathbb C$, for $a_s=\mu_s(Y)$ these moments are the successive derivatives at zero of $\sum_s c_s e^{t\mu_s(Y)}$.
+\record{C-momentSeparation}{Finite elimination in the frequency separation argument}{characters.momentSeparation}
+\evidence{derived}
+\audit{The algebraic argument needs only cancellation of a nonzero scalar. Repeated frequencies must first be combined.}
+\end{lemma}
+\begin{proofnote}{C-momentSeparation}{complete}
+Induct on the cardinality. The empty assertion is vacuous. Choose $i\in S$. For $0\le j<|S|-1$, subtract $a_i m_j$ from $m_{j+1}$. The $i$ term disappears, leaving the moments of $c_s(a_s-a_i)$ on the smaller set. By induction they are zero and by separation $c_s=0$ for $s\ne i$. The equation $m_0=0$ gives $c_i=0$. Apply the result to a difference for uniqueness. The last assertion follows by differentiating each of finitely many exponentials.
+\end{proofnote}
+
+\begin{corollary}[Finite derivative coordinates at fixed infinitesimal spectrum]\label{C-finiteCharacterTest}
+\uses{C-singularModes,C-momentSeparation,C-linearDictionary,S-cartanFinite,S-cartan,C-linearProduct}
+In \ref{C-linearProduct} fix a nonempty finite set of infinitesimal characters. On each Cartan representative $H$ let $\Lambda_H$ be the set of distinct frequencies in the corresponding Weyl orbits. On each connected component of $H_{\rm reg}$ choose $b$ and a real tangent direction $Y$ separating these frequencies. Fix a common oriented local denominator. For finite-length modules in this spectrum, equality of semisimplifications is equivalent to equality of the coordinates
+\[
+ \left.\frac{d^j}{dt^j}F_V(tY)\right|_{t=0},\qquad 0\leq j<|\Lambda_H|.
+\]
+\record{C-finiteCharacterTest}{Finite Cartan conjugacy, semialgebraic connected components, Vandermonde inversion and character independence}{characters.finiteCharacterTest}
+\evidence{derived}
+\audit{A test for equality on a known spectrum supplies no existence theorem for an arbitrary list of numbers.}
+\end{corollary}
+\begin{proofnote}{C-finiteCharacterTest}{complete}
+Each difference of distinct complex linear forms restricts nontrivially to the real form. A finite union of their proper real kernels cannot exhaust it, so $Y$ exists. By \ref{C-singularModes} the derivatives are precisely the moments of \ref{C-momentSeparation}. Thus equality on the line determines every coefficient in the full neighborhood of $b$. Divide by the common nonvanishing denominator and use analytic continuation on the connected regular component. The equivalence now follows from \ref{C-linearDictionary}. Conversely equal semisimplifications give equal traces and hence equal derivatives. Finiteness of the list uses finite Cartan conjugacy and the finitely many components of each semialgebraic regular locus.
+\end{proofnote}
+
+\begin{corollary}[A bound on the number of simple characters]\label{C-spectrumFiniteness}
+\uses{C-finiteCharacterTest,C-linearDictionary,H-componentClifford,H-center,C-linearProduct}
+Use the hypotheses and notation of \ref{C-finiteCharacterTest}. Let $r_H$ be the number of connected components of $H_{\rm reg}$. The number of simple isomorphism classes in this spectrum is at most $\sum_{[H]} r_H|\Lambda_H|$. For a finite component extension satisfying \ref{H-componentClifford}, finiteness persists after allowing the finite component orbit of the spectrum.
+\record{C-spectrumFiniteness}{Finite jets of actual characters, distributional independence and finite Clifford theory; compare ALTV (15.1b--c) for a different bound}{characters.spectrumFiniteness}
+\evidence{derived}
+\audit{The bound uses only separation by character coordinates. Weyl symmetry and patching impose additional constraints. The displayed numerical bound is for the connected group.}
+\end{corollary}
+\begin{proofnote}{C-spectrumFiniteness}{complete}
+Choose any finite set of distinct simples. A complex linear dependence of their coordinate columns would give a linear combination of regular characters vanishing near the chosen points, by the moment argument. Continuation and \ref{C-linearDictionary} contradict independence. Thus there cannot be more such columns than coordinates. For a component extension first apply this bound on the identity component. Each resulting orbit has a finite stabilizer quotient. Its twisted group algebra for the inverse multiplier is finite dimensional, with finitely many simple modules. Apply \ref{H-componentClifford}.
+\end{proofnote}

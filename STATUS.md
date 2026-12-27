@@ -28,3 +28,9 @@ Seven tags link to specific algebraic declarations in three Lean files at upstre
 SLURM job 4861929 ran build_pdf.py, export.py and verify.py successfully after the first typesetting pass in job 4861900. The build produced a 347-page A4 book and 18 chapter PDFs. Each of the 796 tag pages has a chapter PDF destination. The PDF checks compared each chapter's text and link counts with the full book and found all 796 return links. The site checks covered 798 HTML pages and 37,927 links and resource references.
 
 The final XeLaTeX log reports no missing glyphs. One line extends 3.71 pt into the margin. This is the original Chinese manuscript with an English interface and print navigation. No new mathematical or Lean verification is implied.
+
+## Five-part release on 2026-12-27
+
+The TeX snapshot was taken at 22:16 Asia/Shanghai from the upstream working tree based on ccd3527. It includes uncommitted material and excludes later edits to the Vogan chapter. The five parts contain 32 chapters, 207 sections, 1,155 tags, 1,028 proof notes and 3,559 direct dependencies. All 796 earlier tags remain available. The previous Chinese reader is preserved at docs/archive/book.html. Thirteen entries link to Lean sources, including two explicitly marked source snapshots. These links make no claim of Lean verification.
+
+Job 4867492 produced the PDFs. After correcting TeX conversion and a digest variable collision found during export and job 4868291, job 4868324 passed the export, verification and interface tests. Checks covered 1,160 HTML pages, 76,404 links and resource references, 2,183 statements and proofs, the 572-page book, all 32 chapter PDFs and 1,155 return links. The XeLaTeX log contains one 3.71 pt overfull line and no missing glyphs.

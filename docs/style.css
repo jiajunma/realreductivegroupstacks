@@ -46,3 +46,5 @@ details:target{border:1px solid #397695}
 .chapters>div{display:flex;align-items:baseline;justify-content:space-between;gap:.65rem;border-bottom:1px solid #d7ded9;padding:.3rem 0}
 .pdf{display:inline-block;font:600 .78rem/1.4 system-ui,sans-serif;color:#8c401f;border:1px solid #cfa790;border-radius:.25rem;text-decoration:none;padding:.08rem .38rem;white-space:nowrap}
 .pdf:hover,.pdf:focus-visible{background:#fbeee8}
+.chapters h2,.part{grid-column:1/-1;font-size:1.15rem;font-weight:600;margin:1.2rem 0 .3rem;color:#17394a}
+.part{background:#edf4f1;padding:.7rem}

@@ -1,0 +1,724 @@
+\chapter{Harish-Chandra regularity and patching across Cartans}
+
+Start with analytic functions on regular chambers. There are three distinct questions. Do the functions agree on overlaps? Can they cross a simple wall without creating a distribution supported on that wall? Once assembled, do they come from virtual characters? We handle the first two here. The third requires representation-theoretic information. Throughout, the signed full denominator and the denominator without the half-sum character have different radial operators.
+
+\section{Analytic extension and the exact jump condition}\label{sec:C-wall-boundary}
+
+\begin{definition}[The full denominator and the real walls]\label{C-rootWalls}
+\uses{C-radial}
+Use Harish-Chandra's acceptable connected semisimple group setting. On an actual Cartan $H$ write $\xi_\alpha$ for the character on the root line. For a positive system $P$ fix the character $\xi_\rho$ of the half sum supplied by a common acceptable complexification. Put
+\[
+ D_H=\xi_\rho\prod_{\alpha\in P}(1-\xi_\alpha^{-1}),\qquad
+ H_{\rm rw}=\{h\in H:\xi_\alpha(h)\ne1\text{ for every positive real root }\alpha\}.
+\]
+Here real means real-valued on the real Cartan algebra. For a compact Cartan all roots are imaginary and $H_{\rm rw}=H$.
+\record{C-rootWalls}{HC (1965), secs. 18--19 pp.483--485}{characters.realRootWalls}
+\evidence{source}
+\audit{The set $H_{\rm rw}$ can contain singular elements. The choice of $\xi_\rho$ is part of this convention.}
+\end{definition}
+
+\begin{theorem}[Analytic extension off the real walls]\label{C-wallAnalytic}
+\uses{C-rootWalls,C-regularity,C-sliceTests}
+Let $T$ be an invariant center-finite distribution on a completely invariant open set $\Omega$ in the setting of \ref{C-rootWalls}, and $F$ its regular representative. The oriented numerator $\Phi_H=D_H F$ extends uniquely as a real analytic function to $H_{\rm rw}\cap\Omega$.
+\record{C-wallAnalytic}{HC (1965), sec. 19 Lem. 31 p.484, proof pp.485--487}{characters.numeratorAnalyticExtension}
+\evidence{source}
+\audit{An absolute-value denominator changes the assertion. No analytic continuation through a real wall is claimed.}
+\end{theorem}
+\begin{proofnote}{C-wallAnalytic}{reference}
+Use Harish-Chandra, Lemma 31. At $h\in H_{\rm rw}\cap\Omega$ descend to $Z_G(h)$ by \ref{C-sliceTests}. Lemma 32 gives the normalized function and Jacobian in the exponential chart. Lemma 33 identifies the group and Lie algebra numerators up to a nonzero constant. The Lie algebra extension theorem at a point with no vanishing real root therefore gives a local extension. On overlaps the extensions agree on the dense regular subset. Continuity gives gluing and uniqueness. This reasoning applies to every center-finite invariant distribution.
+\end{proofnote}
+
+\begin{theorem}[Anti-invariant derivatives with continuous boundary values]\label{C-wallDerivative}
+\uses{C-wallAnalytic}
+Fix $h\in H\cap\Omega$. Suppose $u\in S(\mathfrak h)$ satisfies $s_\alpha u=-u$ for every real root with $\xi_\alpha(h)=1$. Then $\partial(u)\Phi_H$ has a continuous extension near $h$. In particular put
+\[
+ \varpi_H=\prod_{\alpha\in P}H_\alpha,\qquad
+ B(H_\alpha,X)=\alpha(X).
+\]
+The function $\partial(\varpi_H)\Phi_H$ extends continuously on $H\cap\Omega$. Denote this extension by $B_H^{\rm HC}$.
+\record{C-wallDerivative}{HC (1965), sec. 19 Lem. 34 p.487; Some results on an invariant integral (1964), sec. 4 p.554}{characters.skewDerivativeBoundary}
+\evidence{source}
+\audit{In this chapter $H_\alpha$ is the Killing dual, whereas $\alpha^\vee$ is normalized by $\alpha(\alpha^\vee)=2$. The two vectors need not agree.}
+\end{theorem}
+\begin{proofnote}{C-wallDerivative}{reference}
+In the same centralizer chart as in \ref{C-wallAnalytic}, Harish-Chandra's Lemma 34 applies the Lie algebra boundary theorem to the roots of the centralizer. The required reflection signs there are precisely the signs for the real roots vanishing at $h$. The nonzero constant in the numerator comparison transports continuity back to the group. For the special product, the product of positive roots transforms by the determinant character. Invariance of the Killing form gives the same transformation for their dual vectors. Every reflection has determinant $-1$, so the criterion applies at every point. The local extensions agree by density.
+\end{proofnote}
+
+\begin{theorem}[Matching the differentiated numerators of an existing distribution]\label{C-cartanMatching}
+\uses{C-wallDerivative,C-descent,C-sliceTests,C-wallAnalytic}
+Let $H,H'$ be Cartans in the same acceptable group with the same complexification and Killing form. If both regular functions come from a single $T$ as in \ref{C-wallAnalytic}, then $B_H^{\rm HC}=B_{H'}^{\rm HC}$ on $H\cap H'\cap\Omega$. Each Cartan may use its own positive system.
+\record{C-cartanMatching}{HC (1965), sec. 19 Lem. 35 pp.487--488; sec. 20 Lem. 37 p.489}{characters.commonCartanBoundary}
+\evidence{source}
+\audit{This is a necessary identity. To construct distributions from assigned data use \ref{C-eigenAssembly} or \ref{C-finitePatching} in their respective ranges.}
+\end{theorem}
+\begin{proofnote}{C-cartanMatching}{reference}
+At a common semisimple point descend the given $T$ once to its centralizer. Both Cartans are now Cartans of this same centralizer. Factor each differential product into centralizer-root and remaining directions. Harish-Chandra's Lemma 35 compares the resulting boundary operators on the centralizer Lie algebra, with the constants fixed by Lemma 33. This proves equality at the point. A change of positive system changes the denominator and the differential product by the same Weyl sign. Their combination remains unchanged.
+\end{proofnote}
+
+\begin{theorem}[A distributional boundary term in one real coordinate]\label{C-boundaryTerms}
+Suppose $f$ is $C^2$ up to each side of $0$ on an interval and $f''=cf$ on both open halves for $c\in\mathbb C$. Put $[g]=g(0+)-g(0-)$. In the sense of distributions
+\[
+ (\partial_t^2-c)f=[f']\delta_0+[f]\delta_0'.
+\]
+The homogeneous equation holds on the interval precisely when both jumps vanish.
+\record{C-boundaryTerms}{Distributional differentiation by parts on two half intervals}{characters.scalarJumpTerms}
+\evidence{derived}
+\audit{A Cayley wall involves two Cartan slices and orbital measures. This calculation explains the possible singular terms before the two slices are combined.}
+\end{theorem}
+\begin{proofnote}{C-boundaryTerms}{complete}
+Integrate $f\varphi''$ twice by parts on each half against a compactly supported test. The interior terms give $\int cf\varphi$. The endpoints at zero contribute $[f']\varphi(0)-[f]\varphi'(0)$, yielding the two displayed distributions. A cutoff constant near zero and that cutoff multiplied by $t$ prescribe the two test jets independently. This also explains why $|t|$ solves the equation with $c=0$ off zero but has second derivative $2\delta_0$.
+\end{proofnote}
+
+\begin{definition}[Signed numerators without a global half-sum character]\label{C-hiraiData}
+\uses{H-hciso}
+Let $\nu$ be a character of $\mathcal Z$ and $\Theta$ a $G^0$-invariant function on the regular semisimple set. For each Cartan $H$ and positive system $P$ with real part $P_r$ put
+\[
+ \Delta_P^0=\prod_{\alpha\in P}(1-e^{-\alpha}),\quad
+ \epsilon_{r,P}=\operatorname{sgn}\prod_{\alpha\in P_r}(1-e^{-\alpha}),\quad
+ \Psi_H^0=\Delta_P^0\Theta,\quad\Psi_H=\epsilon_{r,P}\Psi_H^0.
+\]
+Extend $D_X^\rho=\partial_X+\rho(X)$ multiplicatively to the symmetric algebra. Use \ref{H-hciso} to view $\nu$ as a character of $S(\mathfrak h)^W$.
+\record{C-hiraiData}{Adams--Herb 0809.1075v1, (5.1), (13.1)--(13.4), pp.63--65}{characters.shiftedHiraiData}
+\evidence{source}
+\audit{Multiplication by a local $e^\rho$ converts shifted differentiation to ordinary differentiation. The signed numerator $\Psi_H$ and the differentiated boundary function $B_H^{\rm HC}$ are distinct objects.}
+\end{definition}
+
+\begin{theorem}[The exact eigendistribution criterion of Hirai and Adams--Herb]\label{C-hirai}
+\uses{C-hiraiData}
+Let $G$ be reductive and satisfy Adams--Herb condition A, meaning that the adjoint action lies in the connected complex inner group and fixes the center pointwise. In the notation of \ref{C-hiraiData}, the function $\Theta$ is the regular restriction of a $G^0$-invariant eigendistribution of character $\nu$ exactly under the following conditions.
+\begin{enumerate}
+\item On every regular Cartan chart $\Psi_H$ is analytic and $D_u^\rho\Psi_H=\nu(u)\Psi_H$ for every $u\in S(\mathfrak h)^W$.
+\item It extends analytically across the nonreal walls to $H_{\rm rw}$. Impose these first two conditions also on Cartans without real roots.
+\item For each real root $\alpha$ choose $P$ making $\alpha$ simple among the positive real roots. Use the Cayley transform of Adams--Herb (4.14a,b) with other Cartan $J$, $\beta=c^*\alpha$, $P_J=c^*P$. At each $h$ where exactly $\pm\alpha$ have character one require
+\[
+ \lim_{t\downarrow0}D_{\alpha^\vee}^{\rho}\Psi_H(h\exp(t\alpha^\vee))
+ -\lim_{t\uparrow0}D_{\alpha^\vee}^{\rho}\Psi_H(h\exp(t\alpha^\vee))
+ =2D_{\beta^\vee}^{\rho_J}\Psi_J(h).
+\]
+Use complex-linear differentiation on $J$, whose real normal is $i\beta^\vee$.
+\end{enumerate}
+The resulting distribution is locally integrable and unique.
+\record{C-hirai}{Adams--Herb 0809.1075v1, Thm. 13.5, Lems. 20.8,10,14--18, Def. 20.19, Thms. 20.20,23 pp.98--105}{characters.hiraiCriterion}
+\evidence{source}
+\audit{Adams--Herb 20.22 addresses compatibility of separately assigned Cartan functions. Full invariance also needs component conjugation as in 20.21. Their Appendix gives the condition A version. Hirai's original statement has additional hypotheses and has not been independently inspected here.}
+\end{theorem}
+\begin{proofnote}{C-hirai}{reference}
+Use the necessity and sufficiency theorem in Adams--Herb 20.23. Its group reductions lead to the acceptable case with the additional condition B, where the authors invoke Hirai. Lemmas 20.8 and 20.10 compare the formulations with and without the half sum. The identity $\partial_X(e^\rho F)=e^\rho D_X^\rho F$ explains the change in operators. Lemma 20.18 converts the matching of unsigned derivatives in (20.17) to the two-sided signed formula above. It also explains the permitted choices of positive system. Thus the three stated conditions are exactly the ones to which the cited theorem applies. The sufficiency across intersections of several walls is a substantive part of that input. Uniqueness follows from local integrability and determination almost everywhere by the regular part.
+\end{proofnote}
+
+\section{What an existing distribution determines}\label{sec:C-patchingHistory}
+
+\begin{theorem}[What Harish-Chandra patches on the group]\label{C-hcPatching}
+\uses{C-finiteDistribution,C-regularity,C-rootWalls,C-wallAnalytic,C-wallDerivative,C-cartanMatching,C-descent,C-regularDiscriminant}
+Use Harish-Chandra's connected acceptable semisimple setting, a completely invariant open set $\Omega$, and an invariant distribution $T$ with finite-dimensional center orbit. For each $z\in Z(U(\mathfrak g))$ let $F_z$ be the regular representative of $zT$. With a common acceptable complexification and Killing normalization, put
+\[
+ B_{H,z}=\partial\!\left(\prod_{\alpha>0}H_\alpha\right)(D_H F_z)
+ \quad\text{on }H_{\rm reg}\cap\Omega .
+\]
+There is an invariant analytic differential operator $\nabla_G$ on the regular set inducing this operation along every Cartan. The functions $B_{H,z}$ extend compatibly and give the restrictions of a unique continuous invariant function on $\Omega$ extending $\nabla_G F_z$.
+\record{C-hcPatching}{Harish-Chandra, Invariant eigendistributions on a semisimple Lie group (1965), sections 19--20, Lemmas 34--37, pp.487--490}{characters.hcPatching}
+\evidence{source}
+\audit{The assertion concerns the differentiated numerator of an existing distribution. It neither asserts continuity of the character itself nor gives a converse by matching only this one derivative. Hirai's converse for an exact central character enters separately in \ref{C-hirai}.}
+\end{theorem}
+\begin{proofnote}{C-hcPatching}{reference}
+Changing a positive root to its negative changes both the alternating denominator and the differential product by a sign. Thus the operation is invariant under the real normalizer. On each open regular Cartan saturation, transport the tangential differential operator through the conjugation charts. The normalizer invariance makes the result independent of the chart, and a regular element determines a unique Cartan. This is the construction of Lemma 36. By \ref{C-wallDerivative} each Cartan restriction extends continuously. By \ref{C-cartanMatching} these extensions agree on intersections.
+
+The remaining continuity on the group is a separate step. Lemma 37 descends near a semisimple point to the Lie algebra of its centralizer. The denominator splits into the singular root factors there and a nonvanishing analytic factor. The Lie algebra continuation theorem used in that lemma supplies a continuous function on a slice, which is transported by the submersion of \ref{C-descent}. Uniqueness on the dense regular subset patches these local extensions. Complete invariance and closure of conjugacy orbits reduce the open-set assertion to the semisimple points. The same argument applies to $zT$ because its center orbit is still finite dimensional.
+\end{proofnote}
+
+\begin{proposition}[Gluing local invariant distributions from their regular restrictions]\label{C-openPatch}
+\uses{C-regularity,C-finiteDistribution,C-regularDiscriminant}
+Let $\Omega$ be a completely invariant open set in a connected semisimple group. Cover it by completely invariant open sets $\Omega_i$. Fix an ideal $I\subset Z(U(\mathfrak g))$ of finite codimension. Suppose $T_i$ on $\Omega_i$ are invariant and killed by $I$. They are restrictions of a single such distribution on $\Omega$ if and only if their analytic functions agree on the regular part of every overlap. In fact, it suffices to check each regular Cartan component on a nonempty open subset, with the representatives transported by conjugation.
+\record{C-openPatch}{Local regularity of Harish-Chandra, Theorem 2, and descent for distributions on an open cover}{characters.openPatch}
+\evidence{derived}
+\audit{The same finite ideal on the cover is important for the global finiteness assertion. This argument presupposes distributions on neighborhoods of the singular strata. Chamber functions alone do not supply them.}
+\end{proposition}
+\begin{proofnote}{C-openPatch}{complete}
+An intersection is again completely invariant. Real analytic uniqueness on each connected regular Cartan piece propagates the proposed equality. By \ref{C-regularity} the difference on an overlap is locally integrable. Its complement of regular points has measure zero, so it is the zero distribution. For a compactly supported test density sum the $T_i$ on its pieces under a locally finite subordinate smooth partition of unity. Refining two such partitions by their products proves independence and the restriction assertion. The equations $IT=0$ are local, and the invariance follows by uniqueness after conjugation since the open sets themselves are invariant. A distribution with zero restriction everywhere in the cover is zero by the same partition argument.
+\end{proofnote}
+
+\section{Cartan coordinates and chamber germs}\label{sec:C-chamberGerms}
+
+\begin{proposition}[Exponential polynomials on a logarithmic chamber]\label{C-chamberPolynomial}
+\uses{C-radial,H-hciso,C-hiraiData}
+Let $F$ be analytic on a connected logarithmic chamber, killed under constant-coefficient differentiation by an ideal $I$ of finite codimension in $S(\mathfrak h)^W$. Set $B=S(\mathfrak h)/I S(\mathfrak h)$. Then
+$F(X)=\sum_\mu e^{\mu(X)}P_\mu(X)$,
+where the frequencies belong to finitely many Weyl orbits over $I$, and $\deg P_\mu<\dim B_\mu$ for the local factor at $\mu$ when $P_\mu\ne0$. Each term satisfies the system.
+\record{C-chamberPolynomial}{Finite Weyl quotient and commuting derivative matrices; compare Harish-Chandra (1965), proof of Lemma 25, pp.477--478}{characters.chamberPolynomial}
+\evidence{derived}
+\audit{Use the full local denominator to put a radial equation into this unshifted form. Singular central fibers may carry nilpotents even at an exact infinitesimal character.}
+\end{proposition}
+\begin{proofnote}{C-chamberPolynomial}{complete}
+Each coordinate $x$ is integral over the invariants by the monic equation $\prod_{w\in W}(T-wx)$ at $T=x$. Reduction of high powers in finitely many generators proves $B$ finite dimensional. The invariants separate orbits by finite interpolation and averaging. The space generated by all derivatives of $F$ is a cyclic quotient of $B$. On each local summand the derivatives are the scalar frequency plus commuting nilpotents. The maximal ideal of a local Artin algebra of dimension $b$ has $b$th power zero, since successive powers strictly decrease until zero by Nakayama's lemma. After removing the exponential all order-$b$ mixed derivatives vanish. Taylor expansion on open boxes and connectedness give a single polynomial of degree below $b$. The idempotents projecting onto the summands commute with the equations, proving the last claim.
+\end{proofnote}
+
+\begin{lemma}[Independence of distinct exponential frequencies]\label{C-frequencySeparation}
+\uses{C-chamberPolynomial}
+If distinct complex linear functionals $\mu$ and polynomials of degree below $r$ satisfy $\sum_\mu e^{\mu(X)}P_\mu(X)=0$ on a nonempty real open set, then every $P_\mu$ vanishes.
+\record{C-frequencySeparation}{Primary projections for one separating real directional derivative}{characters.frequencySeparation}
+\evidence{derived}
+\audit{A finite radial expansion can therefore be separated into its distinct frequency orbits.}
+\end{lemma}
+\begin{proofnote}{C-frequencySeparation}{complete}
+Choose a real vector $Y$ for which the numbers $\mu(Y)$ are distinct, avoiding finitely many proper real subspaces. Fix $\mu$ and apply $\prod_{\nu\ne\mu}(\partial_Y-\nu(Y))^r$. All terms other than the chosen one vanish. After division by its exponential the surviving operator is a product of powers of a nonzero scalar plus the nilpotent operator $\partial_Y$ on polynomials of degree below $r$. It is invertible there. The resulting polynomial vanishes on an open set, hence identically. Invert the operator and repeat for each frequency.
+\end{proofnote}
+
+\begin{lemma}[Converting a Killing derivative into a shifted coroot derivative]\label{C-oneRootDerivative}
+\uses{C-wallDerivative,C-hiraiData}
+On a single real wall in the common acceptable connected semisimple setting, assume only the roots $\pm\alpha$ have value one at $h$. For the regular function of an invariant center-finite distribution, $D_{\alpha^\vee}^\rho\Psi_H^0$ has a common two-sided limit there. Multiplying that limit by $\xi_\rho(h)B(H_\alpha,H_\alpha)/2$ gives the boundary value of $\partial_{H_\alpha}\Phi_H$.
+\record{C-oneRootDerivative}{Harish--Chandra, Invariant eigendistributions on a semisimple Lie group, Lem. 34 p.487; Adams--Herb 0809.1075v1 (20.11)--(20.12), Lem. 20.18(3)}{characters.singleWallDerivativeComparison}
+\evidence{derived}
+\audit{This uses the unsigned numerator on a single Cartan. Crossing to a different Cartan is a separate comparison.}
+\end{lemma}
+\begin{proofnote}{C-oneRootDerivative}{complete}
+The linear polynomial $H_\alpha$ is anti-invariant under the sole relevant reflection. Apply \ref{C-wallDerivative}. The relations
+$H_\alpha=\tfrac12 B(H_\alpha,H_\alpha)\alpha^\vee$ and $\Phi_H=\xi_\rho\Psi_H^0$ give
+$\partial_{H_\alpha}\Phi_H=\tfrac12 B(H_\alpha,H_\alpha)\xi_\rho D_{\alpha^\vee}^\rho\Psi_H^0$.
+The scalar factor is smooth and nonvanishing near $h$, so both one-sided values agree.
+\end{proofnote}
+
+\begin{lemma}[The Levi subgroup selected by a real Cartan chamber]\label{C-cartanLevi}
+\uses{S-cartan,S-cartanFinite,S-maxFlat,S-global,S-faceGrading,S-leviProjection,S-man,C-linearProduct}
+Let $G$ be as in \ref{C-linearProduct}, with stable Cartan $\mathfrak h_0=\mathfrak t_0\oplus\mathfrak b_0$ in compact and noncompact directions. Put $H=Z_G(\mathfrak h_0)$, $A=\exp\mathfrak b_0$, $T=H\cap K$. Each chamber $\mathcal D$ of the nonzero adjoint weights on $\mathfrak b_0$ is $\log A^-$ for a real parabolic $P=MAN$ with $Z_G(A)=MA$. Then
+$H=T\times A$ and $T=Z_M(\mathfrak t_0)$ is a compact Cartan of $M$.
+\record{C-cartanLevi}{Knapp VII.7, (7.70)--(7.77), Prop. 7.83; split-part intersection argument and polar decomposition}{characters.cartanLevi}
+\evidence{derived}
+\audit{Use the whole compact Cartan, including its components. The radical can be zero.}
+\end{lemma}
+\begin{proofnote}{C-cartanLevi}{complete}
+Place $\mathfrak b_0$ in a maximal split subspace. The intersection-of-kernels argument in \ref{S-cartanFinite}, with the split center adjoined, identifies $\mathfrak b_0$ as the common kernel of the roots vanishing on it. For $Y\in\mathcal D$ choose positives with $-Y$ in the closed positive chamber. Precisely those roots vanishing identically on $\mathfrak b_0$ vanish at $Y$. The face parabolic of \ref{S-man} therefore has split algebra $\mathfrak b_0$ and all radical weights are negative on $\mathcal D$.
+
+For $h=k\exp X$ in $H$, both $h$ and $\Theta(h)$ fix $\mathfrak h_0$ pointwise. Thus $\Theta(h)^{-1}h=\exp(2X)$ fixes it too. Self-adjointness of $\operatorname{ad}X$ forces $X$ to centralize the Cartan, hence $X\in\mathfrak b_0$. Now $k\in T$, proving the direct product by uniqueness in polar coordinates. The projection of \ref{S-leviProjection} kills $T$. An element of $M$ centralizing $\mathfrak t_0$ automatically centralizes $\mathfrak b_0$ and consequently lies in $H\cap M=T$. Conversely every element of $T$ does so. The compact algebra is Cartan in the remaining Levi algebra, since its centralizer there is exactly itself.
+\end{proofnote}
+
+\section{Global assembly at one infinitesimal character}\label{sec:C-eigenAssembly}
+
+Fix an exact infinitesimal character $\chi$. The symbol $\Psi_{H,P}$ here means the numerator of \ref{C-hiraiData}, including the real-root sign. The coordinates include the actual Cartan components, periods, real Weyl action and Cayley identifications. The space to recover consists of all invariant eigendistributions.
+
+\begin{definition}[The finite algebra at an exact central character]\label{C-eigenFiber}
+\uses{H-hciso,C-hiraiData,C-chamberPolynomial}
+Identify $\chi$ with a character of $S(\mathfrak h)^W$. Write
+\[
+ B_H=S(\mathfrak h)/(\ker\chi)S(\mathfrak h),\quad b_H=\dim B_H,
+ \quad U_P(X)=\exp_{B_H}([X]-\rho_P(X)\mathbf1).
+\]
+Here brackets denote classes in the finite-dimensional algebra, and $P$ is a positive system. The exponential uses the ordinary convergent power series in this algebra.
+\record{C-eigenFiber}{Finite Harish-Chandra fiber algebra and the shifted operators of Adams--Herb 0809.1075v1, (13.1)--(13.3)}{characters.eigenFiber}
+\evidence{derived}
+\audit{Keep the entire ideal, including its scheme multiplicities. By \ref{H-invariantFree} one has $b_H=|W|$ even at singular characters. A nonreduced fiber may have fewer than $|W|$ distinct points.}
+\end{definition}
+
+\begin{lemma}[Recovering a chamber solution from its shifted derivatives]\label{C-eigenJetModel}
+\uses{C-eigenFiber,C-hiraiData,C-chamberPolynomial,C-frequencySeparation}
+On a connected logarithmic domain containing $0$, an analytic $F$ satisfies $D_z^\rho F=\chi(z)F$ for every $z\in S(\mathfrak h)^W$ precisely when there is a unique $\ell\in B_H^*$ with
+\[
+ F(X)=\ell(U_P(X)),\qquad
+ D_u^\rho F(X)=\ell([u]U_P(X))\quad(u\in S(\mathfrak h)).
+\]
+It has a unique entire continuation in the logarithmic variables. Its frequency polynomials are constant exactly when $\ell$ kills the nilradical of $B_H$.
+\record{C-eigenJetModel}{Taylor expansion of the shifted radial system and the local decomposition of a finite commutative algebra}{characters.eigenJetModel}
+\evidence{derived}
+\audit{A continuation of this germ does not force the distribution to use that continuation as its data on the far side of a real wall.}
+\end{lemma}
+\begin{proofnote}{C-eigenJetModel}{complete}
+Put $\ell([u])=D_u^\rho F(0)$. The commuting equations imply that this vanishes on the extended character ideal. Conversely differentiating the algebra exponential and adding the shift multiplies by the class of the differentiating direction. This proves the equations and recovers every shifted derivative. Ordinary derivatives are linear combinations of shifted derivatives and conversely by the binomial formula. Equality of Taylor expansions and connectedness prove uniqueness.
+
+In the local factor at $\mu$ write $[X]=\mu(X)+n_X$ with $n_X$ nilpotent. Its contribution is $e^{(\mu-\rho_P)(X)}\ell_\mu(\exp n_X)$. This coefficient is constant exactly when $\ell_\mu$ kills all positive powers $n_X^j$. Polarization then gives vanishing on their mixed products. Such products span the maximal ideal since the classes of the linear functions generate the local algebra. Use \ref{C-frequencySeparation} to exclude cancellation between distinct frequencies. Taking the direct sum of the maximal ideals gives precisely the nilradical.
+\end{proofnote}
+
+\begin{proposition}[Real chambers and the compact period equations]\label{C-realWallAtlas}
+\uses{C-cartanLevi,C-eigenJetModel,C-hiraiData,S-cartanFinite}
+Write $H=TA$ as in \ref{C-cartanLevi}. For each component $t_cT^0$ of $T$ use the chambers $\mathcal D$ of
+\[
+ \mathfrak a_0\setminus\bigcup_{\alpha\ {\rm real},\ e^\alpha(t_c)=1}\ker\alpha .
+\]
+The connected components of $H_{\rm rw}$ are $U=t_cT^0\exp\mathcal D$. Choose $h_U\in U$ and express the solution near $h_U$ as $\ell(U_P(X))$ at $h_U\exp X$. It is single-valued on $U$ precisely when
+\[
+ \ell((U_P(Y)-\mathbf1)b)=0
+\]
+for a basis of $b\in B_H$ and every lattice generator $Y$ of $\ker(\exp:\mathfrak t_0\to T^0)$.
+\record{C-realWallAtlas}{Polar decomposition of a real Cartan, real-root signs and monodromy of constant-coefficient solutions; Adams--Herb (C2) p.64}{characters.realWallAtlas}
+\evidence{derived}
+\audit{A real root with compact sign $-1$ creates no wall on that component. Nonreal roots provide no further cuts for this numerator.}
+\end{proposition}
+\begin{proofnote}{C-realWallAtlas}{complete}
+Real root characters are signs on the compact factor and positive exponentials on the vector factor. This gives the specified hyperplane arrangement with finitely many convex chambers. The logarithmic covering of $U$ is a product of the compact Lie algebra with a translated chamber. Its deck translations are the indicated periods.
+
+If a function descends, so do all shifted derivatives. Compare their values at $0$ and $Y$ using \ref{C-eigenJetModel}. The resulting equations hold for each $b=[u]$ and hence for every $b$. Conversely these equations imply invariance at every $X$ by taking $b=U_P(X)$. Invariance under generators gives invariance under the entire lattice by composition and inversion.
+\end{proofnote}
+
+\begin{lemma}[How many derivatives detect a matrix exponential]\label{C-jetIdentity}
+Let $E$ have complex dimension $d>0$ and $L$ be finite dimensional over $\mathbb R$. Suppose the real linear map $A:L\to\operatorname{End}(E)$ has commuting image. Then $Y\mapsto\ell(\exp(A(Y))v)$ vanishes identically if and only if all its partial derivatives through total order $d-1$ vanish at zero. For a sum of such functions use the direct sum of the spaces.
+\record{C-jetIdentity}{Stabilization of the subspaces generated by commuting linear operators}{characters.jetIdentity}
+\evidence{derived}
+\audit{The test uses all multi-indices in the directions under consideration. The upper bound need not be sharp.}
+\end{lemma}
+\begin{proofnote}{C-jetIdentity}{complete}
+For $v=0$ there is nothing to prove. Otherwise let $E_j$ be spanned by all products of at most $j$ operators from the image applied to $v$, including the empty product. The space $E_0$ has dimension one. If $E_{j+1}=E_j$ then $E_j$ is invariant under every operator and the sequence stabilizes. Thus $E_{d-1}$ already contains every product. Commutativity identifies the derivatives in a basis of $L$ with $\ell$ applied to those products. Their vanishing through degree $d-1$ annihilates the entire cyclic space, so every term of the exponential series vanishes. The reverse implication is immediate. Block diagonal action proves the sum assertion.
+\end{proofnote}
+
+\begin{proposition}[Compatibility under changes of roots and Cartan representatives]\label{C-cartDataGlue}
+\uses{C-realWallAtlas,C-jetIdentity,C-hiraiData,C-eigenJetModel,C-regularDiscriminant}
+For each representative of a Cartan class, each component $U$ of $H_{\rm rw}$ and each absolute positive system $P$, prescribe a period-compatible solution $\Psi_{H,P}$ of \ref{C-eigenJetModel}. They give the signed numerators of a single conjugation-invariant regular function precisely when
+\[
+ \begin{aligned}
+ \Psi_{H,wP}(h)&=\frac{\epsilon_{r,wP}(h)}{\epsilon_{r,P}(h)}
+          \det(w)e^{\rho_P-w\rho_P}(h)\Psi_{H,P}(h) &&(w\in W),\\
+ \Psi_{H,sP}(sh)&=\Psi_{H,P}(h) &&(s\in N_G(H)/H).
+ \end{aligned}
+\]
+Each equation on each component is determined by jets of total order at most $2b_H-1$ at one point.
+\record{C-cartDataGlue}{Weyl denominator transformation and actual Cartan conjugacy; Adams--Herb Lemmas 20.8, 20.10 and Remark 20.22}{characters.cartDataGlue}
+\evidence{derived}
+\audit{The first equation changes positive roots at a fixed point. The second transports both the roots and the point by a real conjugation. The exponential in the first equation is a root-lattice character.}
+\end{proposition}
+\begin{proofnote}{C-cartDataGlue}{complete}
+Each flipped positive root changes its factor in $\Delta^0$ by $-e^\alpha$. Multiplying the changed factors yields the determinant and the exponential shown. Restoring the two real-root signs gives the first equality. Real conjugation transports the whole product and its sign, giving the second. Conversely divide out the signed denominator on the regular set. The first relation removes the choice of positives and the second removes the choice of Cartan conjugator, since the fixed Cartan algebra is unique by \ref{C-regularDiscriminant}.
+
+In logarithmic coordinates, an affine change of variables precomposes the commuting operators by its linear part and changes the initial vector. Multiplication by a character adds a scalar linear functional to those operators. Signs are constant on the component. The difference of the two sides is therefore a matrix exponential coefficient on a direct sum of dimension $2b_H$. Apply \ref{C-jetIdentity} and continue on the component.
+\end{proofnote}
+
+\begin{lemma}[Finite equations for a Cayley wall]\label{C-cayleyJetRows}
+\uses{C-hirai,C-eigenJetModel,C-realWallAtlas,C-jetIdentity,C-cartDataGlue}
+Use the data of \ref{C-hirai} with $\alpha$ simple among the positive real roots. Take $h_*$ in a connected component of
+\[
+ H(\alpha)=\{h:e^\alpha(h)=1,\ e^\gamma(h)\ne1\text{ for }\gamma\ne\pm\alpha\}.
+\]
+Transport $J$ to its chosen representative together with its point and roots. Write $\ell_\pm$ for the data of the chambers approached on $H$ with $t>0,t<0$ in $h_*\exp(t\alpha^\vee)$, and $\ell_J$ for the data at the other Cartan. Let $X_+,X_-,X_J$ be logarithms from the chosen base points to $h_*$. On the common tangent $\mathfrak d_0=\ker(\alpha|_{\mathfrak h_0})$ put
+\[
+ \begin{aligned}
+ R(Y)={}&\ell_+([\alpha^\vee]U_P(X_++Y))
+        -\ell_-([\alpha^\vee]U_P(X_-+Y))\\
+       &-2\ell_J([\beta^\vee]U_{P_J}(X_J+Y)).
+ \end{aligned}
+\]
+The wall equation on that component holds precisely when all tangential derivatives of $R$ through total order $2b_H+b_J-1$ vanish at zero.
+\record{C-cayleyJetRows}{Adams--Herb (4.14), (13.4), (C3) pp.64--65 and Lemmas 20.14--20.18 pp.102--103; finite tangential jet argument}{characters.cayleyJetRows}
+\evidence{derived}
+\audit{The class $[\beta^\vee]$ belongs to $B_J$. The shifted derivative it represents is $-i$ times the shifted derivative along $i\beta^\vee$. The two-sided difference uses the signed numerator.}
+\end{lemma}
+\begin{proofnote}{C-cayleyJetRows}{complete}
+Only the root pair in question vanishes. Hence small tangential translations remain on the wall and the transformed point belongs to $J_{\rm rw}$. The Cayley map fixes the tangential variables. Evaluate the one-sided shifted derivatives by the entire continuations of \ref{C-eigenJetModel}. This gives the first two terms and the ordinary interior derivative on $J$ gives the third. Period invariance in \ref{C-realWallAtlas} makes this independent of all choices of logarithms.
+
+The three terms form a single coefficient on the direct sum $B_H\oplus B_H\oplus B_J$. The normal multipliers change only the initial vectors. Apply \ref{C-jetIdentity}. The difference is analytic along the connected wall component, so vanishing near the chosen point implies vanishing everywhere there. When the tangent space is zero only the constant equation remains.
+\end{proofnote}
+
+\begin{theorem}[Invariant eigendistributions as the kernel of a finite matrix]\label{C-eigenAssembly}
+\uses{C-hirai,C-eigenFiber,C-realWallAtlas,C-cartDataGlue,C-cayleyJetRows,S-cartanFinite,C-linearProduct}
+For $G$ of \ref{C-linearProduct} fix an exact character $\chi$, possibly singular. On the direct sum of the chamber coefficient spaces $B_H^*$ indexed by Cartan, component and positive system, let $L_\chi$ consist of the period equations in \ref{C-realWallAtlas}, the changes of coordinates in \ref{C-cartDataGlue} and the wall rows of \ref{C-cayleyJetRows}. Taking the regular restriction and its shifted derivatives at the chosen base points gives a linear isomorphism
+\[
+ \{T\in\mathcal D'(G)^G:zT=\chi(z)T\ \text{for all }z\in\mathcal Z\}
+     \simeq \ker L_\chi .
+\]
+\record{C-eigenAssembly}{Finite reduction of the Adams--Herb form of Hirai's criterion, Theorem 20.23, Definition 20.19 and Theorem 13.5}{characters.eigenAssembly}
+\evidence{derived}
+\audit{The matrix requires actual Cartans, periods, conjugators and Cayley transforms. A solution need not be a virtual character. Finiteness does not provide an effective equality test for unspecified complex input parameters.}
+\end{theorem}
+\begin{proofnote}{C-eigenAssembly}{complete}
+There are finitely many Cartan classes by \ref{S-cartanFinite} and the central product. The compact component sets, chamber arrangements, Weyl groups and lists of positive systems are finite, and the period lattices have finite rank. Each single-root locus is semialgebraic in the real points of an algebraic Cartan, with only finitely many connected components. Choose one compatible Cayley transform per root as in Adams--Herb (4.14). Real Weyl compatibility absorbs a change of representative. Thus the number of rows is finite.
+
+By \ref{C-hirai} the regular data of an eigendistribution satisfy the differential and extension conditions on every chamber. The coefficient functionals record exactly the shifted jets and obey the wall equations. Conversely period equations give single-valued solutions across the nonreal walls. The two coordinate changes reconstruct a conjugation-invariant function on the whole regular set. The finite tangential test supplies the full jump equality on every single-root locus. These are exactly the three conditions in \ref{C-hirai}, including the first two on Cartans without real roots. The connected group satisfies condition A. The cited sufficiency theorem gives a unique global distribution, including at wall intersections. The two operations are inverse because the local solution is determined by its shifted jets.
+\end{proofnote}
+
+\begin{theorem}[Polynomial dependence on the connected split center]\label{C-centralJets}
+\uses{C-linearProduct,C-linearRegularity,C-eigenAssembly,C-finiteDistribution}
+Use $m:Z\times G_s\to G$ and $D=Z\cap G_s$ as in \ref{C-linearProduct}. Write $Z=K_Z\exp\mathfrak a_{Z,0}$. Fix an exact character $\chi_s$ of the derived enveloping center, $\xi\in\mathfrak z^*$ and $n\ge1$. For invariant distributions of derived character $\chi_s$ killed by $\mathfrak m_\xi^n$ in $S(\mathfrak z)$, the space is zero unless $\xi$ takes compact periods into $2\pi i\mathbb Z$. Otherwise let $\zeta$ be its integrated character. All solutions have a unique expansion
+\[
+ m^*T(k\exp Y,s)=\zeta(k\exp Y)
+     \sum_{|a|<n}\frac{Y^a}{a!}T_a(s),
+\]
+where $T_a$ are invariant eigendistributions on $G_s$ of character $\chi_s$ satisfying $L_d^*T_a=\zeta(d)T_a$ for $d\in D$, with $L_d(s)=ds$. If their common allowed space has dimension $b$ the total dimension is $b\binom{\dim\mathfrak a_{Z,0}+n-1}{n-1}$.
+\record{C-centralJets}{Constant coefficient system in the center, compact periods and finite central descent; derived-factor input from Adams--Herb Thm. 20.23}{characters.centralJets}
+\evidence{derived}
+\audit{The compact period and finite central intersection conditions are separate. Polynomial freedom occurs only along the split vector center.}
+\end{theorem}
+\begin{proofnote}{C-centralJets}{complete}
+On the universal covering vector space of $Z$, remove $e^{\xi}$ in the formula of \ref{C-linearRegularity}. All central derivatives of total order $n$ vanish. The remaining distribution is polynomial of degree below $n$, with distribution coefficients on the derived group. Translation by a period acts unipotently on the finite polynomial space. For a nonzero result this forces the exponential multiplier to equal one. A periodic polynomial is constant along that line, removing all compact variables.
+
+Each coefficient has the prescribed derived character since those operators commute with the central variables. Deck invariance under $(d,d^{-1})$ is exactly the displayed condition by comparing independent monomials. Conversely those conditions give a descended distribution, and the product rule verifies the annihilating equations. Coefficient uniqueness follows by polynomial independence after testing in the derived variable. Counting the monomials gives the dimension.
+\end{proofnote}
+
+\begin{corollary}[A finite test with semisimple derived central action]\label{C-centralAssembly}
+\uses{C-centralJets,C-eigenAssembly,C-jetIdentity,C-finiteDistribution,C-frequencySeparation}
+Prescribe finite sets of derived central characters and central Lie algebra weights, with bounds on their nilpotence orders in the latter variables. Assume the derived enveloping center acts semisimply on the finite central orbit. A regular function comes from this space of invariant distributions exactly when its pullback is a finite sum as in \ref{C-centralJets} whose coefficients satisfy the derived $L_{\chi_s}$ equations and the finite kernel tests. These conditions are finite and linear.
+\record{C-centralAssembly}{Primary decomposition of the finite center orbit and componentwise finite wall equations}{characters.centralAssembly}
+\evidence{derived}
+\audit{The spectrum and nilpotence bounds are inputs. The case of a nonsemisimple action of the derived center is treated by a separate argument in \ref{C-patchReductive}.}
+\end{corollary}
+\begin{proofnote}{C-centralAssembly}{complete}
+Split the finite central orbit by its primary idempotents, using ordinary eigenspaces for the derived center. Apply \ref{C-centralJets} to each summand. By \ref{C-eigenAssembly} its coefficients belong to finite-dimensional matrix kernels. Each element of the finite intersection acts by translation on those spaces since central translation commutes with the differential operators. Its eigencondition is therefore another finite matrix equation. Conversely the permitted coefficients descend by the same lemma and their finite sum has the required central orbit. Frequencies with different weights are independent by \ref{C-frequencySeparation}. Different derived characters separate by the central idempotents.
+\end{proofnote}
+
+\section{Cancelling tangential factors at regular parameters}\label{sec:C-regularChamberModes}
+
+\begin{lemma}[Pure exponential solutions at a regular infinitesimal character]\label{C-regularChamberModes}
+\uses{C-radial,C-hiraiData,H-invariantFree,C-eigenFiber}
+On a connected logarithmic chamber of a real Cartan let a smooth $F$ solve $\partial(u)F=u(\lambda)F$ for every $u\in S(\mathfrak h)^W$ with regular $\lambda$. Then $F$ is a linear combination of $e^{\mu(X)}$, $\mu\in W\lambda$, with constant coefficients. This expression and every derivative extend from the given side to an adjacent wall.
+\record{C-regularChamberModes}{Joint constant-coefficient equations from the radial centre; spectral projectors and separation of finite Weyl orbits}{character.regularChamberModes}
+\evidence{derived}
+\audit{The conclusion concerns the continuation of one chamber solution. Crossing a real wall may change the coefficients.}
+\end{lemma}
+\begin{proofnote}{C-regularChamberModes}{complete}
+The character fiber has dimension $|W|$ by \ref{H-invariantFree}. Regularity gives $|W|$ distinct evaluation points in $W\lambda$. The Chinese remainder theorem makes evaluation onto the product of their scalar fields surjective. Equality of dimensions makes it an isomorphism. Its idempotents act by differential operators on the space generated by derivatives of $F$. On the summand for $\mu$ every $\partial_X$ acts by $\mu(X)$. Removing the corresponding exponential gives a function with all first derivatives zero, hence a constant by connectedness. This also proves the extension assertion for smooth initial data.
+\end{proofnote}
+
+\begin{lemma}[Removing the even normal derivatives from the full root product]\label{C-WeylTangentialFactor}
+\uses{C-regularChamberModes,C-wallDerivative}
+For a positive root $\alpha$ put $L=\ker\alpha$, $A=H_\alpha$ and $b=B(A,A)\ne0$. On an exact chamber eigensolution of parameter $\lambda$ there is a polynomial $R_\lambda$ in tangential derivatives such that
+\[
+ \partial(\varpi_P)F=R_\lambda(\partial_L)\partial_A F,\qquad
+ R_\lambda(\mu|_L)=\prod_{\gamma\in P,\ \gamma\ne\alpha}\mu(H_\gamma)
+ \quad(\mu\in W\lambda).
+\]
+At regular $\lambda$ it is invertible on the span of the resulting wall exponentials.
+\record{C-WeylTangentialFactor}{Skew Weyl product and the quadratic invariant of the Killing form; substitution on the joint eigencharacter}{character.weylTangentialFactor}
+\evidence{derived}
+\audit{The quadratic substitution is valid for exact eigenvalues. Invertibility uses regularity.}
+\end{lemma}
+\begin{proofnote}{C-WeylTangentialFactor}{complete}
+Both $\varpi_P$ and $A$ reverse sign under $s_\alpha$. Their polynomial quotient is therefore even in the normal variable and lies in $S(L)[A^2]$. The inverse Killing quadratic decomposes as $Q=Q_L+A^2/b$. On the exact joint solution replace $A^2$ by $b(Q(\lambda)-Q_L)$, since all the derivatives commute. This constructs $R_\lambda$. For $\mu\in W\lambda$ the equality $Q(\mu)=Q(\lambda)$ gives the displayed value. This value depends only on the tangential restriction, even when two frequencies restrict equally. At a regular parameter every factor is nonzero. By \ref{C-regularChamberModes} the wall functions lie in a span on which this operator acts diagonally with nonzero eigenvalues.
+\end{proofnote}
+
+\begin{theorem}[When the full derivative recovers the first wall derivative]\label{C-regularCayleyCancellation}
+\uses{C-WeylTangentialFactor,C-oneRootDerivative,C-cartanMatching,C-hirai,C-regularChamberModes}
+In the common connected acceptable semisimple range of Harish-Chandra Lemma 35 and Adams--Herb (20.17) take an open single-real-root wall patch. Assume the complex Cayley identification preserves the Killing form, fixes the common tangent $L$ pointwise, and transports $\alpha,P,\lambda$ to $\beta,P_J,\lambda_J$. Use a common origin on the wall and compatible half-sum phases $\xi_\rho=\xi_{\rho_J}$ there. For conjugation-compatible data satisfying the first two conditions of \ref{C-hirai}, at regular exact character the full root-product boundary identity on that patch is equivalent to the first shifted coroot identity of Adams--Herb (20.17).
+\record{C-regularCayleyCancellation}{HC Lem.35 pp.487--488; Adams--Herb (20.11),(20.16)--(20.17), Lem.20.18(3); finite-frequency cancellation here}{character.regularCayleyCancellation}
+\evidence{conditional}
+\audit{This compares functions on an open wall, not their values at a single point. The phase and root identifications are hypotheses. At a singular parameter the tangential factor may have kernel.}
+\end{theorem}
+\begin{proofnote}{C-regularCayleyCancellation}{complete}
+Remove the real-root signs inside each chamber and restore $\xi_\rho$. The resulting functions satisfy the unshifted exact equations. By \ref{C-regularChamberModes} their derivatives have analytic one-sided traces. The unsigned first derivative on the real side has a common limit by Adams--Herb (20.11). Let $D$ be the difference of the traces of $\partial_{H_\alpha}\Phi_H$ and $\partial_{H_\beta}\Phi_J$, interpreting the latter complex linearly. The conversion in \ref{C-oneRootDerivative} is an identity of differentiations on each regular side. The common phase and Killing normalization identify $D=0$ with (20.17).
+
+The difference of the two full product derivatives equals $R_\lambda(\partial_L)D$ by \ref{C-WeylTangentialFactor}, since the Cayley transformation preserves the quadratic form, positive systems and tangent variables. The function $D$ belongs to the finite span of the restricted exponentials. Invertibility there makes the two zero conditions equivalent.
+\end{proofnote}
+
+\section{Patching and simultaneous central equations}\label{sec:C-patching}
+
+The proof starts with the signed Weyl pairing. After estimating the two factors we isolate one wall by test functions. The constant class function calibrates the two fluxes for the Casimir. Applying the same identity to central derivatives propagates the cancellation to every term in a polynomial Green identity. This last step is needed for a general finite central quotient.
+
+\begin{definition}[Chamber functions for a finite central ideal]\label{C-patchData}
+\uses{C-rootWalls,C-hiraiData,H-hciso,H-invariantFree,C-eigenFiber,C-realWallAtlas}
+For the next results take $G$ connected linear acceptable semisimple with finite center, with the Cartan and denominator conventions of \ref{C-rootWalls}. Let $I\subset Z=Z(U(\mathfrak g))$ be any proper finite-codimensional ideal. It can contain powers of maximal ideals. Start with a conjugation invariant analytic function $\theta$ on $G_{\rm reg}$. For a Cartan $H$ and positive system use
+\[
+ U_H=\epsilon_{r,H}D_H\theta,\qquad
+ O_H(f)=\epsilon_{r,H}D_H\int_{G/H} f(ghg^{-1})\,d\dot g ,
+ \qquad \epsilon_{r,H}=\operatorname{sgn}\prod_{\alpha>0\ {\rm real}}(1-e^{-\alpha}).
+\]
+In the second expression the integration variable is $gH$ and $h$ is the Cartan argument. Call the numerator data admissible for $I$ if $U_H$ extends analytically off the real root walls and satisfies
+$\gamma_H(I)(\partial)U_H=0$
+on each such chamber. Here $\gamma_H$ is the shifted Harish--Chandra isomorphism, so derivatives act without an additional shift on the full denominator. Write
+$U_{H,z}=\gamma_H(z)(\partial)U_H$.
+\record{C-patchData}{Harish-Chandra (1965), sections 18--19 and 22, with a finite central quotient in place of one eigencharacter}{characters.patchData}
+\evidence{derived}
+\audit{The sign belongs to both factors in the Weyl pairing. Dropping it on one side changes the flux. In the convention without an actual half-sum character, the factor $e^{\rho(X)}$ has to be restored on a logarithm chart.}
+\end{definition}
+
+\begin{lemma}[One-sided smoothness on the two sides of the Weyl pairing]\label{C-patchBounds}
+\uses{C-patchData,H-invariantFree,C-eigenJetModel,C-WeylIntegral,C-regularDiscriminant,C-radial}
+Let $U_H$ be admissible for $I$. All its derivatives have smooth one-sided limits on closed chamber faces, locally including corners. For $f\in C_c^\infty(G)$ the functions $O_H(f)$ have compact support in the Cartan after taking closures, are smooth away from the noncompact imaginary root walls, and have bounded derivatives of every order on the regular set. Their one-sided derivatives extend to the faces of each local imaginary chamber. At a single noncompact imaginary wall all odd normal derivatives have equal limits. On regular points
+\[
+ O_H(z f)=\gamma_H(z)(\partial)O_H(f).
+\]
+The extension by integration of $\theta$ defines an invariant distribution $T$, and for compatible quotient densities
+\[
+ T(f)=\sum_{[H]}\frac1{|W_H|}\int_{H_{\rm reg}}
+       \epsilon_H U_H\, O_H(f)\,dh,\qquad
+ \epsilon_H=|D_H|^2/D_H^2 .
+\]
+The last sign is constant on each Cartan component.
+\record{C-patchBounds}{Harish-Chandra (1965), section 22, Lemma 40 and the radial formula, pp.491--492, Theorem 3 and its use with the invariant integral seminorm, pp.493--494. Chamber extension by the finite Cartan algebra}{characters.patchBounds}
+\evidence{derived}
+\audit{The two regularity statements are different. The numerator may break across real walls. The normalized orbital integral may break across noncompact imaginary walls. All estimates here concern compactly supported tests.}
+\end{lemma}
+\begin{proofnote}{C-patchBounds}{reference}
+The algebra $S(\mathfrak h)/\gamma_H(I)S(\mathfrak h)$ has dimension $|W|\dim(Z/I)$ by \ref{H-invariantFree}. On a logarithm chart the Taylor functional on this algebra gives $U_H(h_0\exp X)=\ell(\exp[X])$, by the argument of \ref{C-eigenJetModel} with the half-sum already absorbed. This is entire on the covering vector space. Each chamber thus has smooth boundary values of all orders. The same holds after applying any central polynomial.
+
+For $O_H$ use the cited radial identity and Harish-Chandra's Lemma 40. At a single imaginary wall a differential monomial with odd normal degree and arbitrary tangential degree is anti-invariant under the corresponding reflection, hence has a continuous extension there. The derivative bounds use Theorem 3 with the full center and the seminorm on p.494. In small logarithm boxes the imaginary walls are affine hyperplanes. Bounded derivatives one order higher make each derivative uniformly Lipschitz within each convex piece, giving the one-sided limits even at intersections. Compactness of the support in $H$ follows because on a conjugacy class meeting the test support the eigenvalues of the adjoint action and their inverses are bounded. Their logarithmic absolute values bound the split coordinate, since the roots span on a semisimple group. The remaining factor is compact.
+
+The Weyl Jacobian equals $|D_H|^2$. Indeed the root factors pair with their negatives, and $D_H^2$ differs from the signed determinant by a constant sign. Complex conjugation permutes the roots, so $\overline{D_H}/D_H$ is locally a constant sign extending across the root hyperplanes by the denominator identity. For a compact set dominate its indicator by a nonnegative smooth compactly supported test. The Weyl formula for $|\theta|$ times that test is bounded by the integrals of $|U_H|\,|O_H(f)|$ on bounded Cartan sets. This proves local integrability, and the bilinear formula follows by the same change of variables.
+\end{proofnote}
+
+\begin{definition}[The two traces at a rank-one wall]\label{C-patchNormals}
+\uses{C-patchData,C-patchBounds,C-hirai,C-oneRootDerivative}
+At a semisimple point $a$ where precisely one root pair is trivial and the derived centralizer is split of rank one, write $H_s,H_i$ for the split and elliptic Cartan choices in that centralizer, with the common central directions denoted by $\mathfrak d_0$. Choose a complex Cayley identification fixing $\mathfrak d$ with corresponding roots $\alpha,\beta$ and corresponding positive systems. Use coordinates
+\[
+ h_j(y,t)=a\exp(y+b_jt Z_j),\qquad
+ (Z_s,b_s)=(\alpha^\vee,1),\quad (Z_i,b_i)=(\beta^\vee,i),
+ \qquad D_j=b_j^{-1}\partial_t .
+\]
+Here $t$ is real, $y\in\mathfrak d_0$, and $D_j$ denotes the complex normal derivative only in these wall coordinates. The Weyl denominator continues to be denoted by $D_{H_j}$. For the constant function $1$ put
+\[
+ c_j(y)=D_j(\epsilon_{r,H_j}D_{H_j})(y,0+).
+\]
+Define $A_j(U)=D_j U_{H_j}(y,0+)/c_j(y)$. The test-function traces are
+\[
+ J_s(O)=2 O_{H_s}(f)(y,0),\qquad
+ J_i(O)=O_{H_i}(f)(y,0+)-O_{H_i}(f)(y,0-).
+\]
+For higher odd derivatives on the function side write $A_{j,m}(U)=D_j^{2m+1}U_{H_j}(y,0+)/c_j(y)$. Thus $A_{j,0}=A_j$.
+\record{C-patchNormals}{Cayley coordinates of Adams--Herb (20.11)--(20.19) with the normal scale fixed by the constant class function}{characters.patchNormals}
+\evidence{derived}
+\audit{The normal derivative on the compact side is $-i\partial_t$. The traces $J_s,J_i$ have different definitions because the normalized test orbital integral is smooth on the split Cartan and can jump on the elliptic Cartan.}
+\end{definition}
+
+\begin{lemma}[The normal scales and the split reflection]\label{C-patchScales}
+\uses{C-patchNormals,C-patchBounds,C-hiraiData,C-rootWalls,C-patchData}
+Let the numerator data be admissible in the sense of \ref{C-patchData}. On a sufficiently small one-root patch, $c_s$ and $c_i$ are nowhere zero with constant ratio. On the split side $U_{H_s}$ and $O_{H_s}(f)$ are even in $t$, with the latter smooth through the wall. On the elliptic side $U_{H_i}$ is analytic and the odd normal derivatives of $O_{H_i}(f)$ agree from both sides. In particular $A_s(U)=A_i(U)$ is independent of the local sign choices.
+\record{C-patchScales}{Root-line computation in a real rank-one centralizer and Harish-Chandra (1965), Lemma 40}{characters.patchScales}
+\evidence{derived}
+\audit{The comparison of denominators is made only along the common wall. The statement does not identify the two Cartan neighborhoods as real manifolds with the same normal parameter.}
+\end{lemma}
+\begin{proofnote}{C-patchScales}{complete}
+In the complexified rank-one group the Cayley element centralizes $a\exp y$ under the adjoint action. It identifies the root-line eigenvalues there, including those of all other positive roots. Differentiation of the vanishing factor $1-e^{-\alpha}$ or $1-e^{-\beta}$ along the corresponding coroot gives $2$. All other factors are nonzero. The ratio of the two half-sum characters has square one on the common wall, because their squares are the corresponding products of root characters. The two real-root signs on the chosen sides are locally constant. This proves the assertion about $c_j$.
+
+The real rank-one reflection is realized in the connected split centralizer. It fixes the wall pointwise and reverses $t$. The denominator is odd under it and the sign of the vanishing real factor also changes. Conjugation preserves both the class function and the unnormalized orbital integral. This proves evenness. The split test function is smooth by \ref{C-patchBounds}, since the vanishing pair there is real. The elliptic numerator is analytic by admissibility, since the vanishing pair there is imaginary. The assertion about odd test derivatives on that side uses the anti-invariant derivative statement of \ref{C-patchBounds}. A change of the denominator or of the real-root sign multiplies the numerator and the corresponding scale by the same locally constant factor. Reversing a normal changes both derivatives by the same sign, using the one-sided parity on the split side. These changes preserve the normalized equality.
+\end{proofnote}
+
+\begin{lemma}[Localization and separation of a single wall in the Weyl integral]\label{C-patchIsolation}
+\uses{C-patchNormals,C-patchBounds,C-sliceTests,C-descent,C-cartanConjugationDegree,C-WeylIntegral,L-iwasawaHaar}
+At a generic point of an open one-root wall, group the terms of the Weyl integral over that wall up to conjugacy, using the two charts of \ref{C-patchNormals}. The two signed measures in the bilinear pairing are $m_j\,dy\,dt$, with $m_j$ nonzero constants on a sufficiently small patch. They include $\epsilon_{H_j}$, the compatible Haar constants and the real normalizer multiplicities. A boundary integral over that patch which vanishes for all tests localized to the patch can be tested against arbitrary smooth cutoffs in $y$. In particular a continuous boundary density so tested vanishes pointwise. At any prescribed wall point some nonnegative test supported in a slice neighborhood has $O_{H_s}(f)(y,0)\ne0$.
+\record{C-patchIsolation}{Harish-Chandra (1965), proof of Lemma 40, p.491, centralizer compactness and orbital descent. Localization of the wall variables and the rank-one lower bound are given here}{characters.patchIsolation}
+\evidence{derived}
+\audit{Generic excludes extra normalizer identifications on the wall and further root equalities. Equalities of continuous traces extend along the open one-root wall. The assertion about arbitrary cutoffs is local, with both Cartan charts retained.}
+\end{lemma}
+\begin{proofnote}{C-patchIsolation}{complete}
+Write $L=Z_G(a)$. In the Lie algebra of $L$ the central directions are $\mathfrak d_0$ and the remaining factor is $\mathfrak{sl}_2(\mathbb R)$. Near $a$, use a local transversal to $L$ in $G$ and the conjugation map of \ref{C-descent}. This gives coordinates $(v,y,X)$ representing a conjugate of $a\exp(y+X)$ with $X$ in the rank-one factor. Shrink so that no other root becomes trivial. The two Cartan types in the slice are precisely the two Cartans of the rank-one factor. Distinct representatives of a common Cartan type are identified by its finite real normalizer. Remove the fixed loci of elements acting nontrivially on the wall and shrink once more. The remaining identifications fix the tangential coordinate and can only reverse the normal. Consequently the number of copies of each chart in the Weyl sum is constant, and logarithm coordinates give the asserted constant measures.
+
+Here is the needed localization detail for orbital integrals. For $h$ near $a$ on either Cartan, if $ghg^{-1}$ stays in a fixed compact set then $gL$ stays in a compact set, by the compactness statement used on p.491 of Harish-Chandra. Along a sequence approaching $a$ we may therefore remove a convergent sequence of conjugating elements and work inside $L$. There the central factor tends to $a$ and the rank-one factor has unipotent limit if the conjugates converge. Such a limit can be conjugated arbitrarily near the identity by the split torus in the rank-one group. Thus every point of the test support contributing to a wall limit lies in a conjugate of a slice chart as above. A finite partition on the compact support reduces the computation to these charts. Terms supported away from this closed set of possible limits give zero germ. The same argument at a nearby wall point shows that its semisimple part in the chart is conjugate to $a\exp y$. Distinct nearby $y$ are distinguished up to the finite identifications already removed. Equivalently one can read $y$ from the central projection of the logarithm in the slice. Multiplying a test in that chart by a smooth cutoff in this coordinate therefore multiplies the wall values of both orbital integrals by the same cutoff. More explicitly, fix a smaller wall patch. Let $\psi$ be a smooth cutoff supported there and let $f$ have compact support inside one such chart. If a sequence in the support lies on conjugacy classes tending to the wall parameter $y_0$, any limiting point has central projection $y_0$. Otherwise the preceding description of its semisimple part would give a different parameter for the same class. Compactness therefore forces $\psi(y)$ on the contributing part of the support to converge uniformly to $\psi(y_0)$. Choose a nonnegative test $f_0$ dominating $|f|$. The absolute error after replacing the cutoff by $\psi(y_0)$ in the normalized integral is bounded by that uniform difference times $|O_{H_j}(f_0)|$. This last quantity is bounded by \ref{C-patchBounds}. Passing to either one-sided limit gives multiplication by $\psi(y_0)$ exactly. The partition argument works for every test. Vanishing against all these cutoffs implies pointwise vanishing of a continuous boundary density. Only undifferentiated orbital values are localized this way.
+
+Finally choose $f$ positive near $a$. In the split factor use a short compact angular interval and the unipotent subgroup $n(u)$ in Iwasawa coordinates modulo the split Cartan. For the quotient by the split Cartan, take the order $k n(u) a$ in the rank-one factor. In the order $k a n(v)$ the Haar density has factor $\delta(a)$ by \ref{L-iwasawaHaar}. Moving $a$ to the right replaces $v$ by $u=\operatorname{Ad}(a)v$ with Jacobian $\delta(a)$, which cancels this factor. Thus the quotient density on the angular interval is a positive constant times $dk\,du$. Finite central identifications only change the constant. A fixed small transversal in $G/L$ adds a positive smooth density. Conjugation of $\exp(t\alpha^\vee)$ by $n(u)$ introduces the coordinate $(1-e^{2t})u$. For small $t>0$ the whole interval $|u|\le c/t$ stays in the chosen neighborhood after conjugation, for a fixed small $c>0$. The orbital integral of $f$ is thus bounded below by a positive constant times $1/t$. The denominator has a simple zero, and the smooth normalized limit exists. Its absolute value is nonzero.
+\end{proofnote}
+
+\begin{proposition}[The Casimir boundary pairing and calibration by the constant function]\label{C-patchCasimir}
+\uses{C-patchIsolation,C-patchScales,C-patchNormals,C-patchBounds,C-radial,H-hciso}
+Let $\Omega_B$ be the quadratic Casimir for the Killing form. In the two normal coordinates the common radial polynomial has the form
+\[
+ p_B(\partial)=q(\partial_y)+a_2 D_j^2,\qquad a_2\ne0,
+\]
+where $q$ includes the constant term. With $m_j$ as in \ref{C-patchIsolation}, put $w_j=m_j/b_j$. Then for every test,
+\[
+ w_s c_s J_s(O)+w_i c_i J_i(O)=0 .
+\]
+For admissible data let $T_B$ be the locally integrable distribution obtained by using $p_B(\partial)U_H$ in place of $U_H$. One has
+\[
+ \Omega_B T=T_B
+ \quad\Longleftrightarrow\quad A_s(U)=A_i(U)
+ \quad\text{on every split rank-one wall}.
+\]
+\record{C-patchCasimir}{Weyl integration and the quadratic Green identity using Harish-Chandra (1965), sections 19, 22--23. The calibration argument is a deduction here}{characters.patchCasimir}
+\evidence{derived}
+\audit{All statements are for the signed, fully denominated numerators of this section. The constant character fixes the relative normalization of the two test traces. No absolute normalization of a rank-one orbital measure is assumed.}
+\end{proposition}
+\begin{proofnote}{C-patchCasimir}{complete}
+The Killing form identifies the common tangent algebra with the orthogonal complement of the coroot line. The complex Cayley identification preserves this form, so the coefficient of the complex normal square is the same on both sides. Pair the difference of the two distributions with $f$. On each piece of a Cartan the quadratic expression is the divergence of the Green field. In the real normal coordinate the flux is
+\[
+ a_2 b_j^{-1}
+  \bigl((D_j U_{H_j})O_{H_j}-U_{H_j}D_j O_{H_j}\bigr),
+\]
+up to the common choice of which distribution is subtracted. One-sided derivatives are bounded by \ref{C-patchBounds}. One can apply the divergence theorem on pieces cut by the real and imaginary hyperplanes in logarithm charts. The induced field is defined intrinsically on each piece using the Killing form. Internal chart boundaries cancel, or one can use a partition whose derivatives sum to zero. Test orbital integrals have compact support. Intersections of distinct walls have zero face measure. A pair of genuinely complex conjugate roots gives a codimension at least two zero set whenever it is not already on a wall. No boundary is required there because both normalized factors extend smoothly off their respective wall sets. At a compact imaginary wall the two factors extend, so its flux cancels.
+
+By \ref{C-patchScales}, the jump of $U_{H_j}D_j O_{H_j}$ is zero. On the split side $D_s O_{H_s}$ vanishes and on the elliptic side both relevant traces are continuous. The remaining two fluxes sum, apart from one common nonzero constant, to
+\[
+ \sum_{j=s,i}w_j c_j A_j(U) J_j(O).
+\]
+Apply the same calculation first to the constant class function. Its two $A_j$ are one. Its Casimir identity holds distributionally since the class function is smooth. For tests in a slice chart, \ref{C-patchIsolation} allows arbitrary cutoffs in the common tangential coordinate. This proves the first displayed relation pointwise. A partition over the contributing charts gives it for general tests.
+
+For arbitrary data the sum consequently reduces to
+$w_s c_s J_s(O)(A_s(U)-A_i(U))$. Equality of the two traces suffices. Conversely the same localization applied to the zero distributional difference gives zero for this expression at every generic wall point. Use a test with nonzero split limit from \ref{C-patchIsolation}, then extend by continuity along each open one-root wall. This proves necessity.
+\end{proofnote}
+
+\begin{lemma}[Propagation to every odd normal order]\label{C-patchHigher}
+\uses{C-patchCasimir,C-patchScales,C-patchNormals,C-patchBounds}
+Suppose $A_s(U_z)=A_i(U_z)$ for every $z\in Z$. Then on each one-root patch for every $m\ge0$,
+\[
+ A_{s,m}(U)=A_{i,m}(U),\qquad
+ w_s c_s J_s(D_s^{2m}O)+w_i c_i J_i(D_i^{2m}O)=0 .
+\]
+The first equality also holds for $U_z$. In both comparisons any tangential constant-coefficient derivatives may be applied to the unnormalized traces on both sides while keeping the same ratios.
+\record{C-patchHigher}{Iteration of the common quadratic radial polynomial on numerator data and on test functions}{characters.patchHigherNormals}
+\evidence{derived}
+\audit{Only the odd orders on the numerator and even orders on the orbital integral enter this pair of identities. A single first derivative of the original function need not control its central derivatives in a nonreduced central fiber.}
+\end{lemma}
+\begin{proofnote}{C-patchHigher}{complete}
+On the numerator side the relation before dividing is
+$D_s U_{H_s}=(c_s/c_i)D_i U_{H_i}$ at the respective positive limits. The ratio is constant by \ref{C-patchScales}. Apply the same relation to $\Omega_B z$. Subtract the tangential operator $q(\partial_y)$ applied to the relation for $z$ and divide by $a_2$. This gives the next odd derivative. Iterating gives all odd orders for all $z$. Tangential derivatives commute with this comparison because the ratio is constant.
+
+On the test side divide the calibration identity by $c_i$. All remaining coefficients are constant. Replace $f$ by $\Omega_B f$, use the test radial identity of \ref{C-patchBounds}, subtract the tangential operator applied to the original relation and divide by $a_2$. This gives the next even order on the two test traces. Repeat and allow tangential derivatives. The smooth one-sided extensions justify all differentiations on the open patch.
+\end{proofnote}
+
+\begin{lemma}[A Green identity compatible with a Cayley wall]\label{C-patchGreen}
+\uses{C-patchHigher,C-patchCasimir,C-patchBounds,C-patchNormals,H-hciso}
+Assume the hypotheses of \ref{C-patchHigher}. For $z\in Z$ put $p=\gamma_H(z)$ in each Cartan. Then, with $d\mu_H=\epsilon_H\,dh/|W_H|$,
+\[
+ \sum_{[H]}\int_{H_{\rm reg}}
+ \left((p(\partial)U_H)O_H(f)-U_H p(-\partial)O_H(f)\right)d\mu_H=0 .
+\]
+\record{C-patchGreen}{Polarized polynomial divergence and rank-one cancellation. Derived using the orbital estimates of Harish-Chandra (1965), Theorem 3}{characters.patchGreenIdentity}
+\evidence{derived}
+\audit{The derivatives on the test side are transposed, including for odd degree central generators. The integration is a single divergence calculation, so it creates no unevaluated integrations by parts along edges of faces.}
+\end{lemma}
+\begin{proofnote}{C-patchGreen}{complete}
+For covectors $X,Y$ in commuting formal variables define the vector polynomial
+\[
+ Q(X,Y)=\int_0^1 dp(-Y+t(X+Y))\,dt .
+\]
+Here the differential of a polynomial on covectors is a vector. The fundamental theorem of calculus gives
+$\langle X+Y,Q(X,Y)\rangle=p(X)-p(-Y)$.
+Act with $X$ on the first factor and $Y$ on the second, multiplying after differentiation. The product rule identifies the integrand with the divergence of this bilinear vector field. This construction commutes with linear changes of chart, in particular with the complex Cayley map. Apply the same one-sided divergence theorem as in \ref{C-patchCasimir}.
+
+At a single wall the polynomial $p$ is invariant under the reflection of the normal coordinate and the two tangential systems agree. Hence the normal component of $Q$ is odd under simultaneous reversal of the two normal variables. Each term has either even numerator order and odd test order in the normal direction, or odd numerator order and even test order. Tangential differential factors can be left as they stand. In the first case the flux jump vanishes. On the split side the odd derivative of the smooth even test orbital integral vanishes. On the elliptic side the numerator is smooth and the odd test derivative is continuous.
+
+In the second case write $U_j^{(2m+1)}$ for the one-sided odd normal derivative, with any indicated tangential derivatives, and use the same convention for an even test derivative $O_j^{(2n)}$. The split jump is twice the right numerator trace times the common test value. The elliptic jump is the common numerator trace times the test jump. Changing from the complex normal to the real parameter contributes $b_j^{-1}$ to the normal component of the vector field. Thus the sum to cancel for the given monomial is
+\[
+ w_s U_s^{(2m+1)}J_s(O_s^{(2n)})
+ +w_i U_i^{(2m+1)}J_i(O_i^{(2n)}).
+\]
+The two identities of \ref{C-patchHigher}, with the tangential factors included, make this zero. The normalizer multiplicities were included in $w_j$. This accounts for all codimension-one contributions.
+\end{proofnote}
+
+\begin{theorem}[Patching modulo a finite-codimensional ideal of the enveloping center]\label{C-finitePatching}
+\uses{C-patchData,C-patchBounds,C-patchNormals,C-patchCasimir,C-patchGreen,C-regularity,C-radial,C-hcPatching,H-hciso,C-wallAnalytic}
+In the connected acceptable semisimple setting of \ref{C-patchData}, let
+$z_1,\ldots,z_d$ lift a vector space basis of $Z/I$. A conjugation invariant
+analytic function $\theta$ on the regular semisimple set is the regular
+restriction of an invariant distribution killed by $I$ precisely when
+its signed numerators are admissible for $I$ and
+\[
+ A_s(U_{z_\ell})=A_i(U_{z_\ell})\qquad(1\le\ell\le d)
+\]
+on each paired one-root wall of \ref{C-patchNormals}. The distribution
+is unique and is given by integration against $\theta$.
+\record{C-finitePatching}{Deduction from the preceding Green identities and Harish-Chandra (1965), Theorems 2 and 3}{characters.finitePatching}
+\evidence{derived}
+\audit{This is a manuscript deduction for a possibly nonreduced central quotient. It requires the orbital estimates and the localization of tests at a rank-one slice. The exact-character theorem of Hirai alone gives no assertion for a nilpotent central action.}
+\end{theorem}
+\begin{proofnote}{C-finitePatching}{complete}
+Suppose $IT=0$. Harish-Chandra regularity identifies $T$ with its
+locally integrable representative. Radial restriction gives the
+equations on each chamber. The analytic continuation assertion for
+the signed numerator away from real walls is the input of
+\ref{C-wallAnalytic}, used in \ref{C-hcPatching}. Apply these facts to $zT$ as well. Its regular
+numerator is $U_z$, and the numerator of $\Omega_B zT$ is obtained by
+applying $p_B(\partial)$ to $U_z$. Both distributions are determined
+by their regular restrictions. Hence the distributional identity in
+\ref{C-patchCasimir} holds for $U_z$, giving each required equality.
+
+Conversely, admissibility makes the operation $z\mapsto U_z$ factor
+linearly through $Z/I$. The basis equations therefore hold for all
+$z$. By \ref{C-patchBounds}, integration defines $T$ and likewise a
+distribution $T_z$ with numerator $U_z$. The issue is whether applying
+$z$ to $T$ creates an extra distribution on the singular set.
+
+Use bilinear distribution pairing. Formal transpose on a unimodular
+group is the anti-involution sending $X$ to $-X$ on Lie algebra
+generators. It sends the shifted central polynomial $p(\xi)$ to
+$p(-\xi)$. Indeed the transpose reverses the two nilpotent factors
+in the triangular projection and negates the Cartan variable.
+Reversing the positive system changes the sign of the half sum,
+so after the shift only negation remains. Thus radial restriction on
+the test side and \ref{C-patchGreen} give
+\[
+ (zT)(f)=T(z^\top f)
+  =\sum_{[H]}\int U_H p(-\partial)O_H(f)\,d\mu_H
+  =\sum_{[H]}\int U_{H,z} O_H(f)\,d\mu_H=T_z(f).
+\]
+In particular $z\in I$ gives zero. This proves existence without
+assuming regularity of an unknown singular error. Regularity now
+applied to the difference of two solutions proves uniqueness.
+\end{proofnote}
+
+\begin{corollary}[A finite tangential test for each pair of chamber germs]\label{C-patchRows}
+\uses{C-finitePatching,C-patchScales,C-patchNormals,H-invariantFree,C-jetIdentity,C-eigenJetModel,C-hirai}
+Put $b=|W|\dim_{\mathbb C}(Z/I)$ for the absolute Weyl group. Fix a pair
+of chamber germs along a connected one-root patch. For each $z_\ell$
+it suffices to test at one point all tangential derivatives through
+total order $2b-1$ of
+\[
+ D_s U_{s,z_\ell}(y,0+)-(c_s/c_i)D_i U_{i,z_\ell}(y,0+).
+\]
+For a maximal ideal the choice $z_1=1$ suffices, even at a singular
+infinitesimal character. On the common group range this gives the
+same space of global solutions as \ref{C-hirai}.
+\record{C-patchRows}{Finite Cartan algebra and stabilization of the cyclic subspace of tangential derivatives}{characters.patchRows}
+\evidence{derived}
+\audit{A local wall test presupposes consistent chamber data, including periods and real Weyl transport. The bound is per pair of germs. It is not a count of all charts.}
+\end{corollary}
+\begin{proofnote}{C-patchRows}{complete}
+Freeness over the invariant polynomials gives dimension $b$ for the
+Cartan polynomial algebra modulo the extended ideal. The derivatives
+of a chamber solution at a point define a functional on this algebra.
+Translation in a tangential direction is the exponential of the dual
+multiplication operator. Normal differentiation and multiplication by
+$\gamma(z_\ell)$ only change the functional. These formulas continue
+to a one-sided face by the exponential formula in \ref{C-eigenJetModel}.
+The ratio $c_s/c_i$ is constant by \ref{C-patchScales}. Thus the
+difference is one matrix coefficient on a direct sum of dimension
+$2b$. Apply \ref{C-jetIdentity} and analytic continuation in the
+patch. For a maximal ideal every $U_z$ is a scalar multiple of $U$.
+Both criteria in the last assertion characterize regular restrictions
+of the same invariant eigendistributions, after dividing out their
+respective denominators. This comparison does not require identifying
+individual rows in different sign conventions.
+\end{proofnote}
+
+\begin{theorem}[The split center and simultaneous generalized equations]\label{C-patchReductive}
+\uses{C-linearProduct,S-componentObstruction,C-centralJets,C-finitePatching,C-patchRows,C-patchData}
+Let $G=\mathbf G(\mathbb R)^0$ for a connected reductive algebraic
+group over $\mathbb R$. Use the finite central multiplication
+$m:Z_0\times S\to G$ with $Z_0=Z(G)^0=K_Z\exp\mathfrak a_{Z,0}$ and
+$S=\mathbf G_{\rm sc}(\mathbb R)$ covering the connected derived group.
+Write $Z_s=Z(U(\mathfrak g_s))$ and
+$Z_{\rm tot}=S(\mathfrak z)\otimes Z_s$. For a proper finite-codimensional
+ideal $I$ in $Z_{\rm tot}$ put $I_s=I\cap Z_s$.
+The invariant distributions killed by $I$ correspond bijectively to
+coefficient systems on the product of the following form.
+\[
+ m^*T(k\exp Y,s)=
+ \sum_\xi \zeta_\xi(k\exp Y)
+       \sum_{|a|<n_\xi}\frac{Y^a}{a!}\,T_{\xi,a}(s).
+\]
+Use the weights of $S(\mathfrak z)$ on $Z_{\rm tot}/I$ and choose
+$n_\xi$ killing the corresponding primary summand by
+$\mathfrak m_\xi^{n_\xi}$. Retain only differentials of characters
+$\zeta_\xi$ of $Z_0$. Each coefficient satisfies \ref{C-finitePatching}
+for $I_s$ on $S$. Impose invariance of the sum under $\ker m$ and
+impose $I$ on each polynomial by letting a central vector $X$ act as
+$\xi(X)+\partial_{X_{\rm split}}$ and $z_s$ act on the coefficients.
+\record{C-patchReductive}{Central multiplication, primary decomposition and the rank-one patching criterion on the simply connected derived factor}{characters.patchReductive}
+\evidence{derived}
+\audit{Mixed equations in the two centers remain necessary. Disconnected groups with an outer action require a separate twisted calculation.}
+\end{theorem}
+\begin{proofnote}{C-patchReductive}{complete}
+By \ref{S-componentObstruction} the simply connected factor maps
+onto the connected derived group. Its complex algebraic torus weight
+lattices contain the half sums of positive roots, so the denominator
+characters used on its real Cartans exist. The multiplication map
+is a finite local isomorphism by \ref{C-linearProduct}. Distributions
+on the base pull back to deck-invariant distributions, as one sees
+by descending in local inverse charts. Surjectivity identifies the
+two conjugation invariance conditions.
+
+The cyclic space of central derivatives of the pullback is a quotient
+of $Z_{\rm tot}/I$. Split this finite-dimensional space into joint
+generalized weight spaces for the vector center. On the universal
+cover of $Z_0$ divide each part by its exponential. Every central
+derivative of total order $n_\xi$ then vanishes. Testing against a
+compactly supported function of $s$ gives a polynomial distribution
+of degree below $n_\xi$ in the central coordinates, by successive
+integration of the constant derivative equations. Its coefficients
+are distributions in $s$ since one can extract them by finitely many
+test functions dual to the monomials on a small ball.
+
+Translation by a compact period acts unipotently on the polynomials.
+It can cancel the exponential multiplier on a nonzero polynomial
+only if the multiplier is one. A periodic polynomial is constant in
+that direction, leaving exactly the displayed split variables. This
+also proves uniqueness of the coefficients. The algebra $Z_s/I_s$
+injects into $Z_{\rm tot}/I$, so $I_s$ has finite codimension.
+Applying $I_s$ coefficientwise gives the asserted semisimple problem.
+The product rule gives exactly the remaining mixed equations.
+Conversely the patched coefficients solve these equations on the
+product and the deck condition descends their sum. This proves both
+directions, including the case of a trivial derived group where the
+semisimple coefficient is a scalar.
+\end{proofnote}

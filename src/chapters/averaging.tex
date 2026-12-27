@@ -1,0 +1,353 @@
+\chapter{Equivariant derived categories and geometric averaging}
+
+To change equivariance, start with the forgetful functor and construct its right adjoint. The compatibility of its derived global sections with the algebraic right adjoint fixes the degree shift. This identifies the operation used in the full-flag standard object. A later comparison on partial flags will instead start with a specified Levi module.
+
+\section{Full flags and the dual standard complex}\label{sec:X-standardComplex}
+
+\begin{theorem}[Dualizing the upper extension in the connected semisimple case]\label{X-dualityBridge}
+\uses{X-affineOrbit,X-matsuki,H-contragredient,L-cohomological}
+In the connected real semisimple finite-center setting of HMSW I, let $Q$ be an orbit of the complexified compact group and $S$ its dual real orbit. Fix compatible twisted differential operators and an irreducible homogeneous connection $\tau$. Write $I(Q,\tau)=j_+\tau$. Take $x\in Q\cap S$, the stable Cartan, root convention and fiber $U$ of that paper. Put $s=\dim_{\mathbb C}(\mathfrak k\cap\mathfrak n_x)$ with $\mathfrak n_x$ the nilradical of the Borel. Then the Harish-Chandra dual of $H^q(X,I(Q,\tau))$ is the standard Zuckerman module in degree $s-q$ for the fiber $U^\vee\otimes(\Omega_X)_x$. Here $\Omega_X$ is the canonical line. At a regular twist with exact sections this compares the actual upper standard in degree zero.
+\record{X-dualityBridge}{HMSW I, Invent. Math. 90 (1987), Thm. 4.3, p. 320; introduction pp. 298--299}{geometry.dualityBridge}
+\evidence{source}
+\audit{This is compact-finite algebraic duality. It retains both the determinant on the full flag and the degree determined by the polarization. Identification with a prescribed real parabolic standard still requires a change of polarization.}
+\end{theorem}
+\begin{proofnote}{X-dualityBridge}{reference}
+Use the duality of complexes in HMSW I, sections 2--4. Affineness of the orbit inclusion gives the degeneration used in (2.6) to compute each cohomology module by the standard complex. At the common point and with the source's root choices, dualizing the left direct-image complex gives the contragredient fiber and canonical line in section 3. In complementary cochain degrees the index is $s-q$. Taking duals one compact type at a time and passing to cohomology gives the asserted identification by Theorem 4.3. This invocation uses the complex comparison of that paper, including its degree convention.
+\end{proofnote}
+
+\section{The geometric Zuckerman functor}\label{sec:Q-geometricZuckerman}
+
+In the geometric formulas only, abbreviate $K_{\mathbb C}$ to $K$ and let $H\subset K$ be a closed algebraic subgroup. Use the equivariant derived category of Miličić--Pandžić and the full flag variety $X$. The twist $\mathcal D_\xi$ has central parameter $W\xi$. The differential of a Levi character must first be converted to that convention. Write $\mathsf Z$ for the Zuckerman functor and $\Gamma$ for global sections.
+
+\begin{definition}[弱相容复形上的无穷小同伦]\label{Q-equivariantComplex}
+\uses{H-pair,X-adjunction}
+设 $(\mathcal A,K)$ 是代数 Harish--Chandra 对。写 $\psi:\mathfrak k\to\mathcal A$ 为给定的 Lie 代数映射，$\phi$ 为 $K$ 在 $\mathcal A$ 上的作用，微分为 $\mathrm{ad}\,\psi$。弱相容复形 $V^\bullet$ 有彼此共轭相容的代数作用 $\pi$ 和代数群作用 $\nu$，暂不要求 $d\nu=\pi\psi$。等变复形另给线性且 $K$ 等变的 $X\mapsto i_X$，其中 $i_X$ 是次数 $-1$ 的 $\mathcal A$ 线性算子，满足
+\[
+ i_Xi_Y+i_Yi_X=0,\qquad
+ d\,i_X+i_Xd=d\nu(X)-\pi(\psi(X)).
+\]
+态射同时保持这些算子。取同伦范畴并逆转拟同构得到相应的等变导出范畴。作用代数可取 $U(\mathfrak g)$ 或与群作用相容的精确中心商 $U_\chi$。
+\record{Q-equivariantComplex}{Pandzic, Trans. Amer. Math. Soc. 359 (2007), sections 1.1, 2.1, 2.3, in particular EC1--EC4 p.2198}{cohomology.equivariantComplex}
+\evidence{source}
+\audit{最后一个等式使两种微分作用在上同调上相等。零次相容模给 $i_X=0$ 的对象。一般对象不能只忘掉同伦再取普通导出函子。}
+\end{definition}
+
+\begin{definition}[等变右伴随的代数模型]\label{Q-pandzicModel}
+\uses{Q-equivariantComplex}
+令 $N(\mathfrak k)$ 为从 $\mathfrak k$ 的两份拷贝生成的微分分次包络代数。生成元 $X$、$\bar X$ 分别在次数 $0,-1$，有 $d\bar X=X$，$dX=0$，括号满足 $[X,\bar Y]=\overline{[X,Y]}$、$[\bar X,\bar Y]=0$，零次括号为原括号。记 $\iota_{\rm a}$ 为生成元取负的分次反自同构。对闭代数子群 $H$ 及等变 $(\mathcal A,H)$ 复形 $V$，置
+\[
+ R(K,V)=\mathcal O(K)\otimes V,\qquad
+ \mathcal Z(V)=
+ \operatorname{Hom}^{\bullet}_{(\mathfrak k,H,N(\mathfrak h))}
+     (N(\mathfrak k),R(K,V)).
+\]
+右端是带微分的分次 Hom。源上 $\mathfrak k$ 左乘，$H$ 共轭，$m\in N(\mathfrak h)$ 作用为 $n\mapsto(-1)^{|m||n|}n\iota_{\rm a}(m)$。靶上 $H$ 和 $\mathfrak k$ 作用由函数左平移分别与 $V$ 上的群作用及 $\pi\psi$ 对角组合，$N(\mathfrak h)$ 在值上按同伦及其微分作用。
+\record{Q-pandzicModel}{Pandzic (2007), sections 2.2, 3.1, pp.2198--2201, 2211--2212}{cohomology.pandzicModel}
+\evidence{source}
+\audit{在函数上取代数正则函数，左平移按 $F(k)\mapsto F(h^{-1}k)$。用于输出的右平移和此处的左作用分开。}
+\end{definition}
+
+\begin{theorem}[显式复形实现右伴随]\label{Q-pandzicAdjunction}
+\uses{Q-pandzicModel,Q-equivariantComplex}
+在 $\mathcal Z(V)$ 中，$\mathcal A$ 与 $K$ 后合成靶上的作用
+\[
+ (\pi_R(a)F)(k)=\pi_V(\phi(k)a)F(k),\qquad
+ (\nu_R(x)F)(k)=F(kx).
+\]
+对齐次 $n,m\in N(\mathfrak k)$ 和齐次映射 $f$，取
+\[
+ (\omega(n)f)(m)(k)=
+ (-1)^{|n||f|}f\bigl(\mathrm{Ad}(k)(\iota_{\rm a}n)m\bigr)(k).
+\]
+所得等变复形函子在复形层是限制的右伴随。若 $H$ 约化，它保拟同构，诱导到等变导出范畴的右伴随 $\mathsf Z^{\mathrm{eq}}_{K,H}$。
+\record{Q-pandzicAdjunction}{Pandzic (2007), Thms. 3.1.2, 3.1.3, 3.1.5, 3.2.6, pp.2212--2214,2217}{cohomology.pandzicAdjunction}
+\evidence{source}
+\audit{复形层公式不要求先选内射解。直接用同一公式计算导出右伴随的此项论证要求 $H$ 约化。一般稳定子参见 \ref{Q-geoToClassical} 的 Levi 比较。}
+\end{theorem}
+\begin{proofnote}{Q-pandzicAdjunction}{reference}
+函数左平移与值的对角作用使 $\pi_R$ 的扭转在换元时抵消。输出的同伦由次数负一的生成元按上式作用给出，满足 \ref{Q-equivariantComplex} 的关系。复形态射的伴随同构用原文 3.1.2--3.1.3。若 $V$ 无上同调，则 $R(K,V)$ 也无上同调。保拟同构的关键是 $N(\mathfrak k)$ 作为 $(\mathfrak k,H,N(\mathfrak h))$ 模的同伦投射性，采用 3.2.6，经 Hom 后仍无上同调。限制本身保拟同构，故单位与余单位同时下降，给导出伴随。
+\end{proofnote}
+
+\begin{proposition}[从等变复形回到经典导函子时的平坦性]\label{Q-pandzicClassical}
+\uses{Q-pandzicAdjunction,Q-equivariantComplex,J-cochains,Q-pandzicModel}
+取 $H$ 约化，$V$ 为普通 $(\mathcal A,H)$ 模，记 $\iota V$ 为零次等变复形。对所有 $j\ge0$ 有
+\[
+ H^j(\mathsf Z^{\mathrm{eq}}_{K,H}\iota V)
+  \simeq H^j(\mathfrak k,H;R(K,V)).
+\]
+若 $\mathcal A$ 在右乘之下是平坦 $U(\mathfrak k)$ 模，此式还等于普通相容模范畴中的 $R^j\Gamma_{K,H} V$。特别地 $\mathcal A=U(\mathfrak g)$ 时 PBW 给出所需平坦性。
+\record{Q-pandzicClassical}{Pandzic (2007), Prop. 3.2.7, Lemma 3.3.1 and Thm. 3.3.2, pp.2218--2219; Milicic--Pandzic 2.9--2.10}{cohomology.pandzicClassical}
+\evidence{source}
+\audit{不把 $U(\mathfrak g)$ 的右平坦性直接传给中心商。对 $U_\chi$ 模可沿等变函子忘到 $U(\mathfrak g)$ 计算，再作经典比较。}
+\end{proposition}
+\begin{proofnote}{Q-pandzicClassical}{reference}
+零次输入的负次同伦全为零，因此 Hom 的第一变量可先取 $N(\mathfrak h)$ 余不变量。由 3.2.7，$N(\mathfrak k)\otimes_{N(\mathfrak h)}\mathbb C$ 是平凡 $(\mathfrak k,H)$ 模的相对投射解，故余下 Hom 给相对上同调。与普通右导函子的比较采用 3.3.2。改变中心商时，\ref{Q-pandzicModel} 的底层 Hom 只用到 $\mathfrak k$ 与 $H$ 作用以及同伦，给出 Miličić--Pandžić 2.9 的交换性。
+\end{proofnote}
+
+\begin{corollary}[任意紧型的逐次重数复形]\label{Q-typeComplex}
+\uses{Q-pandzicClassical,Q-directions,J-cochains,H-exactTypes,J-ext}
+取 $\mathcal A=U(\mathfrak g)$，$K,H$ 约化，$V$ 为任意 $(\mathfrak g,H)$ 相容模，$B$ 为有限维代数 $K$ 模。则
+\[
+ \operatorname{Hom}_K(B,R^j\Gamma_{K,H}V)
+ \simeq H^j(\mathfrak k,H; B^\vee\otimes V).
+\]
+若 $H=J_{\mathbb C}$，取 $V$ 为 \ref{Q-directions} 中的余诱导输入，则左边给 $\mathcal R^j(Z)$ 的 $B$ 型重数空间。当 $j>\dim_{\mathbb C}(\mathfrak k/\mathfrak h)$ 时所有结果为零。对 $\theta$ 稳定抛物，这一普遍界为 $2S$。
+\record{Q-typeComplex}{Peter--Weyl evaluation in Pandzic 3.3.1--3.3.2, with relative cochain differential}{cohomology.typeComplex}
+\evidence{derived}
+\audit{复形的 $2S$ 上界与特殊余诱导的更强消失、好范围仅余 $S$ 次是三个不同结论。没有把逐次重数替换为 Euler 和。}
+\end{corollary}
+\begin{proofnote}{Q-typeComplex}{complete}
+$\operatorname{Hom}_K(B,-)$ 对有理 $K$ 模正合，故可移入计算上条右侧的相对上链。对右平移等变的映射 $B\to R(K,V)$ 在单位元取值，得到 $f:B\to V$，逆映射为 $b\mapsto(k\mapsto f(kb))$。此时 $h\in H$ 的左对角作用成为 $f\mapsto\nu_V(h)f h^{-1}$，$\mathfrak k$ 作用成为 $f\mapsto\pi_V(X)f-fX$，正是 $B^\vee\otimes V$ 的相对上链系数作用。因而包括微分在内整个复形相认。外幂上界给消失。最后 $\mathfrak k/\mathfrak j$ 分成两侧紧幂零方向，各维 $S$。
+
+若只要经典逐型公式，还有一条较短的证明。限制 $(\mathfrak g,H)$ 模到 $(\mathfrak k,H)$ 保内射，因为左伴随 $U(\mathfrak g)\otimes_{U(\mathfrak k)}-$ 由 PBW 正合。当 $K$ 不连通时，不能只按微分断言像上有唯一的 $K$ 作用。零次直接用自由相容模
+$P(B)=U(\mathfrak g)\otimes_{U(\mathfrak k)}B$
+得到
+\[
+ \operatorname{Hom}_K(B,\Gamma_{K,H}V)
+ \simeq\operatorname{Hom}_{(\mathfrak g,H)}(P(B)|_H,V)
+ \simeq\operatorname{Hom}_{(\mathfrak k,H)}(B,V).
+\]
+第一步先用 $P(B)$ 的诱导伴随，再用 $\Gamma$ 的右伴随。逐项应用于内射解，左侧的紧型函子正合，右侧给在 $(\mathfrak k,H)$ 中的 Ext，由 \ref{J-ext} 的相对解得所求。此法可避开等变微分分次模型，但它本身不提供取几何截面的交换定理。
+\end{proofnote}
+
+\begin{definition}[The geometric Zuckerman functor by its right adjunction]\label{Q-geoAdjoint}
+\uses{X-flag,Q-directions,Q-equivariantComplex}
+In the Miličić--Pandžić convention let $\mathfrak g$ be complex semisimple. Let $K$ be an algebraic group mapping to $\operatorname{Int}(\mathfrak g)$ with injective differential and $H\subset K$ a closed algebraic subgroup. In this section $K$ denotes the algebraic compact-group complexification when the data come from a real form. Write $\mathscr D_H(X,\xi)=D(\mathcal D_\xi,H)$ for the equivariant derived category in that convention. Restriction $\mathrm{For}_{K,H}$ keeps the complex and restricts both its equivariance and its infinitesimal homotopies. A geometric right Zuckerman functor is characterized by natural isomorphisms
+\[
+ \operatorname{Hom}_{\mathscr D_K}(A,\mathsf Z^{\rm geo}_{K,H}B)
+   \simeq\operatorname{Hom}_{\mathscr D_H}(\mathrm{For}_{K,H}A,B).
+\]
+Write $\iota V$ for an ordinary strongly equivariant object in degree zero, denoted by $D(V)$ in the source.
+\record{Q-geoAdjoint}{Milicic--Pandzic, Equivariant derived categories, Zuckerman functors and localization, sections 2 and 4, pp.224,236--237}{cohomology.geometricAdjoint}
+\evidence{source}
+\audit{The symbol $\iota$ here means placement in degree zero. An identification of this equivariant derived category with the ordinary derived category of its heart would need a separate proof.}
+\end{definition}
+
+\begin{theorem}[Existence, twists and derived sections of geometric averaging]\label{Q-geoSections}
+\uses{Q-geoAdjoint,X-adjunction}
+In the full flag setting of \ref{Q-geoAdjoint} the right adjoint exists, has finite cohomological amplitude and commutes with line twists by the root lattice. Write $\mathsf Z^{\rm eq}$ for the right adjoint on the equivariant derived category of modules over the exact central quotient. Then
+\[
+ R\Gamma_X\mathsf Z^{\rm geo}_{K,H}
+       \simeq\mathsf Z^{\rm eq}_{K,H}R\Gamma_X .
+\]
+For regular $W\xi$, derived sections are an equivalence with inverse $L\Delta_\xi$, and the right adjoint can be constructed as $L\Delta_\xi\mathsf Z^{\rm eq}_{K,H}R\Gamma_X$.
+\record{Q-geoSections}{Milicic--Pandzic, Thms. 4.5--4.7, pp.236--237; equivariant adjunction in sections 2--3}{cohomology.geometricSections}
+\evidence{source}
+\audit{Miličić--Pandžić, pp.209--210, work with a complex semisimple Lie algebra and an algebraic compact-group complexification mapping to the inner automorphism group with injective differential. Theorem 4.7 gives the right adjoint. Only Theorem 4.6 at a regular parameter gives the inverse localization used here. For the fixed central character model see \ref{Q-geometricCenter}.}
+\end{theorem}
+\begin{proofnote}{Q-geoSections}{reference}
+At a regular parameter apply the two derived equivalences to the Hom spaces of the adjunction. Restriction commutes with sections. On the module side apply the right adjoint, then return by inverse localization. Naturality in both variables gives the claimed functor by Yoneda. Similarly twist equivalences commute with restriction, so their inverses move the twist across the adjunction. Use Theorem 4.7 for the existence, amplitude and comparison of sections at arbitrary twists. These statements do not by themselves determine an unshifted formula using a smooth projection.
+\end{proofnote}
+
+\begin{lemma}[From a point to an orbit with the dimension shift]\label{Q-pointAveraging}
+\uses{Q-geoSections,X-affineOrbit}
+Let $O=Kx\subset X$, $d=\dim_{\mathbb C} O$, $S_x=K_x$, with affine orbit inclusion as in \ref{X-affineOrbit}. Let $\tau$ be an irreducible homogeneous connection compatible with $\xi+\rho$ and let $\omega$ be its geometric fiber at $x$. Denote the left differential-module direct images from the point and the orbit by $I_x(\omega)$ and $I(O,\tau)$ respectively. Then
+\[
+ \mathsf Z^{\rm geo}_{K,S_x}\iota I_x(\omega)
+       \simeq \iota I(O,\tau)[-d].
+\]
+\record{Q-pointAveraging}{Milicic--Pandzic, Lemma 5.1 and proof sketch, pp.238--240}{cohomology.pointAveraging}
+\evidence{source}
+\audit{The stabilizer may have a unipotent radical. The orbit direct image here is the upper extension, which can have additional boundary constituents.}
+\end{lemma}
+\begin{proofnote}{Q-pointAveraging}{reference}
+Use Lemma 5.1 for the equivariant descent and direct-image comparison. First commute averaging with direct image along $O\hookrightarrow X$. Tensor on $O$ by the homogeneous connection to reduce the orbit calculation to the trivial coefficient. Passing to the principal bundle $K\to O$ and applying inversion exchanges the two actions. The remaining direct image is the one from a point to $O$ and then back to a point. The composite is the identity, while smooth descent contributes the shift $[-\dim O]$. Undo the tensor and the direct image. The descent and smooth adjunction in this argument are the ones used in the proof sketch on pp.238--240.
+\end{proofnote}
+
+\begin{proposition}[沿齐性空间积分的几何模型]\label{Q-geometricAveraging}
+\uses{Q-geoAdjoint,Q-geoSections,Q-pointAveraging}
+在有界等变左微分模的模型中，取 $Y=K\times_H X$，$p([k,x])=kx$，$d=\dim_{\mathbb C} K/H$。在 $Y$ 上用沿 $p$ 拉回的扭曲，记由 $x\mapsto[1,x]$ 的限制为 $\operatorname{res}$。采用下列两项几何输入。
+
+一是等变下降给出等价 $\operatorname{res}:\mathscr D_K(Y)\to\mathscr D_H(X)$，准逆记 $\operatorname{assoc}$。二是对光滑的 $p$，在选定的等变范畴内有未移位逆像与直像的伴随 $p^*\dashv p_+[-d]$。则
+\[
+ \mathsf Z^{\mathrm{geo}}_{K,H}(B)\simeq
+ p_+\bigl(\operatorname{assoc}B\bigr)[-d].
+\]
+\record{Q-geometricAveraging}{Adjunction calculation using homogeneous descent; compare Milicic--Pandzic, proof of 5.1, pp.239--240 for the orbit-to-point calculation}{cohomology.geometricAveraging}
+\evidence{conditional}
+\audit{此式是所列六函子约定下的推论。原文 4.7 给右伴随，第 239 页在轨道到点的情形写出光滑移位。一般扭曲等变下降和光滑伴随在本书尚需独立建立。这里的 $d$ 是 $K/H$ 维数，未必等于中度数 $S$。 在全旗簇上另有不需这个推拉公式的构造，见 \ref{Q-regularTwistConstruction}。}
+\end{proposition}
+\begin{proofnote}{Q-geometricAveraging}{complete}
+$[k,x]\mapsto(kH,kx)$ 给 $Y\simeq K/H\times X$，逆为 $(kH,z)\mapsto[k,k^{-1}z]$。因此 $p$ 光滑且相对维数为 $d$。取任意 $K$ 等变对象 $A$。由于 $p([1,x])=x$，$\operatorname{res} p^*A$ 保持底层对象，却只保留稳定该纤维的 $H$ 作用。因此
+\[
+ \operatorname{Hom}_H(\mathrm{For}_{K,H}A,B)
+ \simeq \operatorname{Hom}_K(p^*A,\operatorname{assoc} B)
+ \simeq \operatorname{Hom}_K(A,p_+\operatorname{assoc}B[-d]).
+\]
+第一步用下降，第二步用光滑伴随。由右伴随唯一性得到所写公式。若 $H=K$，$p$ 为同构且 $d=0$。若 $H$ 是某点的稳定子，点上输入在 $Y$ 中诱导到该点轨道的图，图向 $X$ 的投影即轨道嵌入，这解释 \ref{Q-pointAveraging} 的移位。
+\end{proofnote}
+
+\begin{proposition}[When geometric averaging computes the classical derived functor]\label{Q-geoToClassical}
+\uses{Q-geoSections,Q-directions,Q-pandzicClassical}
+Let $B$ belong to $\mathscr D_H(X,\xi)$ and assume $R\Gamma_X B\simeq\iota M$, where $M$ is an ordinary module for the pair $(U_{W\xi},H)$. Then
+\[
+ H^j(R\Gamma_X\mathsf Z^{\rm geo}_{K,H}B)
+       \simeq R^j\Gamma_{K,H}(M).
+\]
+At regular $W\xi$ take $B=L\Delta_\xi\iota M$. If $H=J_{\mathbb C}$ and $M$ is the coinduced input with the top exterior power in \ref{Q-directions} satisfying the central quotient condition, the right hand side is $\mathcal R^j(Z)$.
+\record{Q-geoToClassical}{Milicic--Pandzic, Lemma 2.10 p.227, Thm. 2.12 and Remark 2.13 p.228, Thms. 4.6--4.7 pp.236--237}{cohomology.geometricComputation}
+\evidence{derived}
+\audit{This uses the full derived sections of $B$. Knowledge of $H^0(X,B)$ alone cannot remove possible higher cohomology contributions.}
+\end{proposition}
+\begin{proofnote}{Q-geoToClassical}{complete}
+Use \ref{Q-geoSections} to write the left hand side as $H^j(\mathsf Z^{\rm eq}_{K,H}\iota M)$. For reductive $H$ use Lemma 2.10, with the ordinary comparison explained in \ref{Q-pandzicClassical}. For general $H$, Theorem 2.12 reduces the equivariant functor to a Levi factor and Theorem 1.13 makes the same reduction for the classical derived functor. This is Remark 2.13. At regular character Theorem 4.6 supplies the required derived sections without a concentration hypothesis on the localized complex. In the last assertion substitute the normalized coinduced $(\mathfrak g,H)$-module before applying the compact right adjoint.
+\end{proofnote}
+
+\begin{proposition}[奇异扭曲参数下仍可从正则参数构造几何函子]\label{Q-regularTwistConstruction}
+\uses{Q-geoAdjoint,Q-geoSections,Q-pandzicAdjunction,H-hciso,Q-pandzicModel}
+沿用本节的全旗簇。对任意扭曲参数 $\xi$，可取根格元 $\eta$ 使 $\xi'=\xi+\eta$ 正则。令 $T_\eta^D$ 为 $D$ 等变层的线丛扭转，其中 $D=H,K$。有自然同构
+\[
+ \mathsf Z^{\mathrm{geo}}_{K,H,\xi}\simeq
+ T_{-\eta}^K\circ L\Delta_{\xi'}^K\circ
+ \mathsf Z^{\mathrm{eq}}_{K,H,W\xi'}\circ
+ R\Gamma_X^H\circ T_\eta^H .
+\]
+右端对不同允许的 $\eta$ 有唯一保持伴随结构的比较同构。$H$ 约化时，中间因子可用 \ref{Q-pandzicModel} 计算。
+\record{Q-regularTwistConstruction}{Milicic--Pandzic, proof preceding Thm. 4.7, pp.236--237; transport of a right adjoint by two twist equivalences}{cohomology.regularTwistConstruction}
+\evidence{derived}
+\audit{先扭转层再取截面。$R\Gamma_X T_\eta$ 不是对奇异中心商的普通模先张量一个一维群表示。全过程只在正则 $\xi'$ 处调用局部化等价。}
+\end{proposition}
+\begin{proofnote}{Q-regularTwistConstruction}{complete}
+取正根之和的充分大整数倍。与每个余根的配对随倍数变化且斜率非零，所以只有有限个坏值。无根时取零。扭转与遗忘交换，故
+\[
+ \operatorname{Hom}_H(\mathrm{For}\,A,B)
+ \simeq\operatorname{Hom}_H(\mathrm{For}\,T_\eta^K A,T_\eta^H B).
+\]
+在 $\xi'$ 处按 \ref{Q-geoSections} 通过导出截面等价送到精确中心商的等变范畴。对模侧的遗忘取右伴随，再经 $L\Delta_{\xi'}^K$ 送回，最后把源上的扭转移到靶上成为逆扭转。所得自然 Hom 同构正给公式。每个选择表示同一个函子，故 Yoneda 同构保持伴随且自动满足三重选择的相容关系。
+\end{proofnote}
+
+\begin{proposition}[分阶段取右伴随及截面为零的对象]\label{Q-geometricStages}
+\uses{Q-geoAdjoint,Q-geoSections}
+若 $D\subset H\subset K$ 为闭代数子群并在同一扭曲下使用上述等变范畴，则
+\[
+ \mathsf Z^{\mathrm{geo}}_{K,D}
+ \simeq\mathsf Z^{\mathrm{geo}}_{K,H}\mathsf Z^{\mathrm{geo}}_{H,D}.
+\]
+令 $\mathscr N_H$ 为所有满足 $R\Gamma_X^H B=0$ 的对象组成的厚子范畴。遗忘将 $\mathscr N_K$ 送入 $\mathscr N_H$，几何右伴随将 $\mathscr N_H$ 送入 $\mathscr N_K$。二者在相应 Verdier 商上仍互为伴随。
+\record{Q-geometricStages}{Adjunction and Verdier localization from Milicic--Pandzic Thm. 4.7; compare Prop. 2.8 for modules}{cohomology.geometricStages}
+\evidence{derived}
+\audit{这里的核由全部导出截面消失定义。此命题没有断言奇异扭曲下商范畴与所有中心商模的导出范畴等价，也没有用零次截面的核替代它。}
+\end{proposition}
+\begin{proofnote}{Q-geometricStages}{complete}
+在 Hom 两端连续施伴随两次，由遗忘的复合律及右伴随唯一性得到第一式。导出截面是三角函子且保持直和因子，故核为厚子范畴。遗忘与导出截面交换，右伴随的交换性由 \ref{Q-geoSections} 给出。因而二者都把锥在相应核内的态射送到同类态射，故都通过商。单位与余单位在商中仍自然，因为与正向态射交换即与其形式逆交换。三角恒等式随之下降。
+\end{proofnote}
+
+\begin{lemma}[余诱导在取导之前已经有精确中心特征]\label{Q-coinducedCenter}
+\uses{Q-directions,Q-shift,H-pbwCharacter,H-hciso}
+设 $Z$ 有精确 Levi 中心特征 $\chi_{\lambda_L}$。取
+\[
+ M=\operatorname{Hom}_{U(\mathfrak q)}
+       (U(\mathfrak g),Z^\#)_{J\text{-fin}},\qquad
+ (Xf)(v)=f(vX).
+\]
+其中 $Z^\#$ 仍用 $\det\mathfrak u$，$\mathfrak u$ 在其上平凡。则 $M$ 被
+$\ker\chi_{\lambda_L+\rho_{\mathfrak u}}$
+消去。对一维线，参数是 $\lambda+\rho$。本条不要求好范围、正则性或余诱导模有限长度。
+\record{Q-coinducedCenter}{Parabolic PBW projection before compact change of groups; KV V.2 and the shifted Harish-Chandra homomorphism}{cohomology.coinducedCenter}
+\evidence{derived}
+\audit{在中心商内作等变局部化用的是本条的精确消去。若只知道 $Z$ 的广义中心特征，不能消除中心所带的幂零作用。}
+\end{lemma}
+\begin{proofnote}{Q-coinducedCenter}{complete}
+以 $\mathfrak u,\mathfrak l,\overline{\mathfrak u}$ 为 PBW 次序，令 $z_0$ 为中心元 $z$ 的纯 Levi 项。投影关于 $\mathfrak l$ 的伴随作用等变，故 $z_0\in Z(U(\mathfrak l))$。用定义 $\mathfrak q$ 的分次元，$z$ 的总次数为零，单独含相反幂零因子且没有左侧 $\mathfrak u$ 因子的单项式不可能出现。因此 $z-z_0\in\mathfrak u U(\mathfrak g)$，对每个 $v$ 有
+\[
+ (zf)(v)=f(vz)=f(zv)=z_0 f(v).
+\]
+为计算 $z_0$ 的标量，固定 Levi 正系，在全群中暂取它与 $\overline{\mathfrak u}$ 的根之并为正系。此时负根方向先排 $\mathfrak u$，正根方向末排 $\overline{\mathfrak u}$，所以 $p_{\mathfrak l}(z_0)=p_{\mathfrak g}'(z)$，全群此正系半和是 $\rho_{\mathfrak l}-\rho_{\mathfrak u}$。由 \ref{H-hciso}，任意 Levi 参数 $\xi$ 给出
+\[
+ \gamma_{\mathfrak l}(z_0)(\xi)
+ =p'_{\mathfrak g}(z)(\xi-\rho_{\mathfrak l})
+ =\gamma_{\mathfrak g}(z)(\xi-\rho_{\mathfrak u}).
+\]
+移位后的中心同构不依赖所选正系。最后代入 $Z^\#$ 的参数 $\xi=\lambda_L+2\rho_{\mathfrak u}$，得到断言。此计算在所有余诱导函数上已成立，限制到 $J$ 有限部分仍成立。
+\end{proofnote}
+
+\begin{theorem}[余诱导输入的几何截面与相对上链直接比较]\label{Q-geometricTypeFormula}
+\uses{Q-typeComplex,Q-geoToClassical,Q-regularTwistConstruction,Q-shift,Q-directions,Q-coinducedCenter}
+令 $H=J_{\mathbb C}$ 约化，$M$ 为从 $Z^\#$ 作 $\mathfrak q$ 余诱导后取 $J$ 有限向量的模。若 $Z$ 有精确中心参数 $\lambda_L$，由 \ref{Q-coinducedCenter} 取 $\xi=\lambda_L+\rho_{\mathfrak u}$。一般只需 $M$ 通过精确中心商 $U_{W\xi}$ 作用。若给定 $\mathcal B\in\mathscr D_H(X,\xi)$ 和同构 $R\Gamma_X\mathcal B\simeq\iota M$。则对每个有限维紧型 $B$，自然地
+\[
+ \operatorname{Hom}_K\!\left(B,
+ H^j(R\Gamma_X\mathsf Z^{\mathrm{geo}}_{K,H,\xi}\mathcal B)\right)
+ \simeq H^j(\mathfrak k,H;B^\vee\otimes M).
+\]
+若 $Z=\mathbb C_\lambda$，$j=S$，两侧计算 $A_{\mathfrak q}(\lambda)$ 的 $B$ 型重数空间。$\xi$ 正则时可直接取 $\mathcal B=L\Delta_\xi\,\iota M$。
+\record{Q-geometricTypeFormula}{Milicic--Pandzic 2.9--2.10 and 4.6--4.7 with Pandzic 3.3.1--3.3.2 and compact type evaluation}{cohomology.geometricTypeFormula}
+\evidence{derived}
+\audit{奇异时 \ref{Q-regularTwistConstruction} 解决的是给定几何对象上的右伴随构造。寻找导出截面恰为 $\iota M$ 的几何输入仍是独立问题。本条不预设良好范围、简单性或非零性。}
+\end{theorem}
+\begin{proofnote}{Q-geometricTypeFormula}{complete}
+先用 \ref{Q-geoToClassical} 把括号中的总上同调识别为 $R^j\Gamma_{K,H} M$。忘至 $U(\mathfrak g)$ 后使用 \ref{Q-typeComplex}，不需要额外假设中心商平坦。对一维输入按定义在第 $S$ 次取值。正则时所述截面同构为导出等价的单位。
+\end{proofnote}
+
+\begin{theorem}[Orbit sections as derived Zuckerman modules]\label{Q-standardCohomology}
+\uses{Q-pointAveraging,Q-geoToClassical}
+Use the notation of \ref{Q-pointAveraging}. Let $\mathfrak b_x$ be the Borel at the point and $\Omega_X$ the canonical line. Put
+\[
+ M_x(\omega)=U(\mathfrak g)\otimes_{U(\mathfrak b_x)}
+                 (\omega\otimes(\Omega_X^{-1})_x).
+\]
+The point module uses the $\mathfrak b_x$-weight $\xi-\rho$ in the positive-Borel coordinates of the source. For every integer $p$,
+\[
+ H^p(X,I(O,\tau))\simeq R^{p+d}\Gamma_{K,S_x}(M_x(\omega)).
+\]
+For reductive $K$ with $S_x=T'_x\ltimes U_x$ a Levi decomposition, the right hand side can equally be calculated using $T'_x$ instead of $S_x$.
+\record{Q-standardCohomology}{Miličić--Pandžić, Lemmas 2.10 and 5.2, Theorems 1.13 and 5.3, pp.221, 240--241}{cohomology.standardCohomology}
+\evidence{source}
+\audit{Both the anticanonical character and the shift by orbit dimension are essential. No regularity of the central character is required. The reduction to a Levi factor concerns derived Zuckerman functors on modules.}
+\end{theorem}
+\begin{proofnote}{Q-standardCohomology}{complete}
+By Lemma 5.2 the sections of the point direct image form $M_x(\omega)$ and its higher cohomology vanishes. The determinant of the normal space of the point is $\det T_xX$. In the source convention its weight is $-2\rho$, changing $\xi+\rho$ to $\xi-\rho$. The nilradical acts trivially on the inducing fiber. Moving the shift in \ref{Q-pointAveraging} to the other side and applying derived sections gives
+\[
+ R\Gamma_X\iota I(O,\tau)\simeq
+       \mathsf Z^{\rm eq}_{K,S_x}(\iota M_x(\omega))[d].
+\]
+Now $H^p(C[d])=H^{p+d}(C)$. Apply \ref{Q-geoToClassical} to the point object and Theorem 1.13 to the resulting classical functor. This calculation only needs acyclicity at the point.
+\end{proofnote}
+
+\begin{theorem}[Changing compact adjoints with the orientation character]\label{Q-hardOrientation}
+\uses{Q-directions,H-pair}
+Let $J\subset K$ be compact Lie groups in a pair inclusion $(\mathfrak g,J)\to(\mathfrak g,K)$ with identity map on the Lie algebra. Equivalently use the complexified algebraic groups acting locally finitely. Put $\mathfrak c=\mathfrak k/\mathfrak j$, $m=\dim_{\mathbb C}\mathfrak c$, and $\epsilon_{K,J}=\det\mathfrak c$, with the adjoint action of $J$ and zero $\mathfrak g$-action. For any compatible $(\mathfrak g,J)$-module $M$ there are natural isomorphisms
+\[
+  R^a\Gamma_{K,J}(M)
+      \simeq L_{m-a}\Pi_{K,J}(M\otimes\epsilon_{K,J}^{-1}).
+\]
+Both sides vanish outside $0\leq a\leq m$, with negative indices interpreted as zero. The character $\epsilon_{K,J}$ is self-inverse and may be nontrivial on components.
+\record{Q-hardOrientation}{Knapp--Vogan, Cohomological Induction and Unitary Representations, (3.3), Theorem 3.5(a,b), pp.183--184 and the inclusion case in III.5--7}{cohomology.hardOrientation}
+\evidence{source}
+\audit{The compact groups are allowed to be disconnected. The representation on the determinant is determined by the actual pair inclusion. The map on Lie algebras in the hypothesis of hard duality is surjective here.}
+\end{theorem}
+\begin{proofnote}{Q-hardOrientation}{reference}
+For the identity map on $\mathfrak g$, the inverse image of $\mathfrak k$ is $\mathfrak k$ and the kernel is zero. Thus the complement in (3.3) represents $\mathfrak c$ and the trace on the kernel gives zero infinitesimal action on its determinant. By compactness a real $J$-invariant positive definite form exists on the real quotient, so the determinant has values in $\{1,-1\}$. The two functors for this pair inclusion are the compact left and right adjoints. Apply Theorem 3.5(b) with homological index $m-a$ and use part (a) for the bounds. The orientation enters through the pairing of complementary exterior degrees. Hard duality identifies the resulting maps also for the entire $\mathfrak g$-action.
+\end{proofnote}
+
+\begin{corollary}[Orbit cohomology in the Bernstein convention]\label{Q-orbitBernstein}
+\uses{Q-hardOrientation,Q-standardCohomology,X-affineOrbit}
+Under \ref{Q-standardCohomology} suppose $K$ is reductive and use a Levi factor $J$ of $S_x$ and a compact model as in \ref{Q-hardOrientation}. Put $s=\dim U_x$. Then
+\[
+ H^p(X,I(O,\tau))
+   \simeq L_{s-p}\Pi_{K,J}\bigl(M_x(\omega)\otimes\epsilon_{K,J}^{-1}\bigr).
+\]
+In particular cohomology vanishes outside $0\leq p\leq s$. The formula compares the modules themselves, without a contragredient.
+\record{Q-orbitBernstein}{Miličić--Pandžić, Theorem 5.3 and the dimension calculation on p.241, combined with Knapp--Vogan, Theorem 3.5(b)}{cohomology.orbitBernstein}
+\evidence{derived}
+\audit{The orientation factor belongs to the compact adjunction. It is distinct from the anticanonical character in the point direct image.}
+\end{corollary}
+\begin{proofnote}{Q-orbitBernstein}{complete}
+Apply \ref{Q-standardCohomology} with the Levi factor. The dimension identity is $m=\dim K-\dim J=d+\dim U_x$. Consequently the complementary degree to $p+d$ is $s-p$. Apply \ref{Q-hardOrientation}. Negative cohomology vanishes because the upper direct image along the affine orbit inclusion is a module in degree zero. For $p>s$ the left-derived index is negative.
+\end{proofnote}
+
+\begin{corollary}[Contragredient comparison and the orientation line]\label{Q-hmswDegrees}
+\uses{Q-orbitBernstein,X-dualityBridge,H-contragredient}
+With the hypotheses of \ref{Q-orbitBernstein}, use the compact-finite algebraic dual, with respect to $J$ on the input and $K$ on the output. Then
+\[
+ H^p(X,I(O,\tau))^\vee
+ \simeq R^{s-p}\Gamma_{K,J}
+    \bigl(M_x(\omega)^\vee\otimes\epsilon_{K,J}\bigr).
+\]
+In the connected semisimple real group setting of \ref{X-dualityBridge}, take $J$ to be the compact Cartan factor in the stabilizer. The orientation is trivial and $s=\dim(\mathfrak k\cap\mathfrak n_x)$.
+\record{Q-hmswDegrees}{Miličić--Pandžić, discussion after Theorem 5.3, p.241. Knapp--Vogan, Theorems 3.1 and 3.5. HMSW I, Theorem 4.3, p.320}{cohomology.hmswDegrees}
+\evidence{derived}
+\audit{The untwisted dual formula on p.241 is used when the determinant is trivial. The displayed version keeps the compact orientation for disconnected groups. On modules with infinite compact multiplicities the restricted dual need not be involutive.}
+\end{corollary}
+\begin{proofnote}{Q-hmswDegrees}{complete}
+Apply easy duality for the compact pair inclusion to the left-derived modules in \ref{Q-orbitBernstein}. On the relative resolution it dualizes the finite exterior factors and interchanges coinvariants and invariants. This gives the right derived functor on the restricted dual of the input. The argument uses exactness of the compact-finite dual and does not take a double dual. In the connected real group the compact subgroup is connected, so its adjoint determinant on $\mathfrak k$ is trivial. The Cartan factor acts trivially on its own Lie algebra. This proves the orientation assertion. The Lie algebra of the unipotent radical is the kernel of projection of the stabilizer to the Borel torus, giving $s$. Dualizing the point determinant changes $\Omega_X^{-1}$ into $\Omega_X$ as in \ref{X-dualityBridge}.
+\end{proofnote}

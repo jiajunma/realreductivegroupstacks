@@ -1,0 +1,221 @@
+\chapter{Exceptional theta correspondence over the reals}
+
+The ambient module now comes from a minimal representation of a real
+exceptional group. We first derive the quotient test that works for any
+commuting pair. The quaternionic real forms then supply an entire family
+where the compact joint spectrum and the central descent can be proved
+explicitly. The noncompact restriction problem requires additional
+branching theorems.
+
+\section{Ambient groups and the quotient convention}\label{sec:T-exceptional}
+
+\begin{definition}[Exceptional restriction data]\label{T-exceptionalDatum}
+\uses{H-pair,A-annihilator,T-sourceConvention}
+Let $E$ be a connected real simple group of exceptional complex type
+with finite center, allowing a specified finite cover. Fix a maximal
+compact $K_E$ and an irreducible Harish-Chandra module $\Pi$ whose
+annihilator variety is the closure of the minimal nonzero complex
+nilpotent orbit. When a particular annihilator or globalization is
+required, specify it as part of the data. A Lie algebra dual pair
+consists of reductive subalgebras $\mathfrak a_0,\mathfrak b_0$ in
+$\mathfrak e_0$ which are each other's centralizer. At group level
+specify actual commuting homomorphisms from $A,B$ to $E$, compact
+subgroups mapping into $K_E$, and the kernel $D$ of multiplication
+$A\times B\to E$. To assert a full group dual pair one also has to
+identify both full centralizers.
+
+Write $W$ for the restriction of $\Pi$ to the two compatible pairs.
+For simple admissible modules $X,Y$ of $A,B$ define algebraic
+occurrence by
+\[
+ m_W(X,Y)=\dim_{\mathbb C}
+ \operatorname{Hom}_{(\mathfrak a,K_A)\times(\mathfrak b,K_B)}
+             (W,X\boxtimes Y)>0.
+\]
+Use $X$ as the source label.
+\record{T-exceptionalDatum}{Restriction and quotient convention. Compare Howe, section 2 for classical pairs and Gross--Wallach (1996), section 12 for quaternionic minimal modules}{howe.exceptionalDatum}
+\evidence{derived}
+\audit{The ambient representation must be specified. A partner on a different real form or isogenous group does not follow from a complex inclusion. The restriction need not have finite length or finite multiplicities.}
+\end{definition}
+
+\begin{proposition}[The product kernel and the source contragredient]\label{T-exceptionalCoinvariants}
+\uses{T-exceptionalDatum,H-contragredient,H-exactTypes}
+Assume $D\subset Z(A)\times Z(B)$ lies in $K_A\times K_B$. If
+$m_W(X,Y)>0$, their central characters satisfy
+$\omega_X(a)\omega_Y(b)=1$ for $(a,b)\in D$.
+Define the algebraic big lift by
+\[
+ \Theta_W(X)=(W\otimes X^\vee)_{\mathfrak a,K_A},
+\]
+the quotient by the diagonal Lie algebra action and by all differences
+$kv-v$ for $k\in K_A$. For every compatible target $Y$ there is a
+natural isomorphism
+\[
+ \operatorname{Hom}_{\mathfrak b,K_B}(\Theta_W(X),Y)
+ \simeq
+ \operatorname{Hom}_{(\mathfrak a,K_A)\times(\mathfrak b,K_B)}
+           (W,X\boxtimes Y).
+\]
+\record{T-exceptionalCoinvariants}{Algebraic tensor-Hom adjunction and the restricted double dual of an admissible module}{howe.exceptionalCoinvariants}
+\evidence{derived}
+\audit{No admissibility of the whole restriction is used. Completed tensor products, closed coinvariants and smooth globalizations require separate continuity results.}
+\end{proposition}
+\begin{proofnote}{T-exceptionalCoinvariants}{complete}
+A kernel element acts identically on $W$ and by the indicated scalar
+on the image of any intertwiner. A nonzero image forces that scalar
+to equal one.
+
+Contract an intertwiner with $\ell\in X^\vee$ in the first factor.
+The negative sign in the dual Lie action makes the contraction kill
+the diagonal action. The compact-group identity makes it kill the
+differences as well. This defines the map to the left-hand Hom space.
+
+Conversely a map on coinvariants gives a balanced bilinear map $F$
+on $W\times X^\vee$. For fixed $w$, consider $\ell\mapsto F(w,\ell)$.
+The $K_A$-span of $w$ is finite dimensional. Compact invariance and
+orthogonality imply that this map vanishes on all types of $X^\vee$
+except the duals of those finitely many types. By admissibility their
+sum is finite dimensional. On that sum ordinary tensor duality
+identifies the map with a unique vector in $X\otimes Y$ by
+\ref{H-contragredient}. Uniqueness makes the assignment linear in $w$.
+Testing it against every $\ell$ translates the balancing identities
+back into equivariance for the first pair. Equivariance for the second
+pair follows from that of $F$. The constructions undo each other on
+all contractions.
+\end{proofnote}
+
+\begin{proposition}[What a head theorem would prove]\label{T-exceptionalHeads}
+\uses{T-exceptionalCoinvariants,H-length}
+Suppose each nonzero big lift on either side has finite length.
+Then the joint quotient relation is a bijection between the occurring
+simple classes on the two sides with multiplicity one if and only if
+every nonzero big lift on both sides has a simple maximal semisimple
+quotient.
+\record{T-exceptionalHeads}{Finite-length radical, Schur's lemma and the preceding adjunction}{howe.exceptionalHeads}
+\evidence{derived}
+\audit{Finite length is a hypothesis on each lift. A simple head does not imply that the lift itself is simple.}
+\end{proposition}
+\begin{proofnote}{T-exceptionalHeads}{complete}
+For a finite-length module the intersection of maximal submodules
+is already a finite intersection, by the descending chain condition.
+The quotient by this intersection embeds in a finite direct sum of
+simple quotients and is semisimple. Every map to a simple factors
+through it. Schur's lemma over $\mathbb C$ identifies the multiplicity
+of a simple in this quotient with the dimension of the corresponding
+Hom space. By \ref{T-exceptionalCoinvariants} these dimensions form one
+row of the joint multiplicity matrix. Applying the same argument with
+the sides exchanged gives the columns. A single entry equal to one in
+every nonzero row and column is exactly the asserted bijection with
+multiplicity one.
+\end{proofnote}
+
+\section{Quaternionic minimal modules and compact dual pairs}\label{sec:T-exceptionalCompact}
+
+\begin{theorem}[The compact factors of the quaternionic real forms]\label{T-quaternionicAmbient}
+\uses{T-exceptionalDatum,S-split,G-cover}
+Take the quaternionic real forms of types $F_4,E_6,E_7,E_8$ in
+Gross--Wallach. For their connected double cover of the adjoint
+identity component write $K_E=SU(2)\times M$. With $\epsilon$ the
+central involution of $M$ acting by $-1$ on $V$, the kernel of descent
+to the adjoint identity component is generated by $(-1,\epsilon)$.
+The complexified Lie algebra decomposes as
+\[
+ \mathfrak e=(\mathfrak{sl}_2\oplus\mathfrak m)
+                    \oplus (\mathbb C^2\boxtimes V).
+\]
+In the order of the four types, the complex Lie types of $M$ are
+$C_3,A_5,D_6,E_7$. The respective $V$ are the primitive third exterior
+power of the six-dimensional symplectic space, the third exterior
+power of the defining six-dimensional space, a half-spin module,
+and the $56$-dimensional minuscule module. The two compact Lie algebras
+are mutual centralizers in $\mathfrak e_0$.
+\record{T-quaternionicAmbient}{Gross--Wallach, On quaternionic discrete series representations, and their continuations, J. reine angew. Math. 481 (1996), Table 2.6, Proposition 3.5 p.80, Proposition 4.1 and Corollary 4.2 p.81, Table 6.7 p.92}{howe.quaternionicAmbient}
+\evidence{source}
+\audit{Use the actual compact group $M$ of Table 2.6 acting faithfully on $V$. The Lie type alone would allow other central quotients. This assertion of mutual centralizers is at Lie algebra level.}
+\end{theorem}
+\begin{proofnote}{T-quaternionicAmbient}{reference}
+The highest-root construction of Gross--Wallach supplies the displayed
+Cartan decomposition and the listed modules. On the tensor summand the
+two involutions act by $-1$ separately, hence their diagonal acts
+trivially. The faithful compact isotropy representation of the adjoint
+group and the double cover are identified in Proposition 4.1 and
+Corollary 4.2. To compute the centralizer of $\mathfrak{sl}_2$ take
+invariants in each summand. The adjoint summand of $\mathfrak{sl}_2$
+has no invariants and the standard two-dimensional representation has
+none. Precisely $\mathfrak m$ remains. Reversing the calculation uses
+simplicity of $\mathfrak m$ and the absence of invariants in the
+nontrivial irreducible $V$. Taking real forms proves the last claim.
+\end{proofnote}
+
+\begin{theorem}[The ladder spectrum on the compact product]\label{T-exceptionalLadder}
+\uses{T-quaternionicAmbient}
+For the four groups above put $r=1,2,4,8$ respectively, and let
+$\lambda$ be the highest weight of $V$. For the unitarizable
+irreducible ladder module $\Pi=\pi'_{r+2}$ of Gross--Wallach the
+compact-finite spectrum is
+\[
+ \Pi|_{K_E}=\bigoplus_{n\ge0}
+    \operatorname{Sym}^{r+n}(\mathbb C^2)\boxtimes V_{n\lambda},
+\]
+where $V_{n\lambda}$ is the irreducible $M$-module of that highest
+weight.
+\record{T-exceptionalLadder}{Gross--Wallach (1996), pp.97--99, (8.1)--(8.2), Proposition 8.6 and Note 8.7, proof pp.108--109 and section 12, (12.2), pp.109--110}{howe.exceptionalLadder}
+\evidence{source}
+\audit{This is a spectrum of the distinguished irreducible submodule. Replacing it by the whole cohomologically induced family would give symmetric powers of $V$ with additional constituents.}
+\end{theorem}
+\begin{proofnote}{T-exceptionalLadder}{reference}
+For parameter $k$, the compact decomposition in (8.1) has first
+degree $k-2+n$ in its $n$th term. For the irreducible submodule,
+(8.2) replaces $\operatorname{Sym}^n V$ by a subspace $A_n$.
+Proposition 8.6 and Note 8.7 identify $A_n$ for $k=r+2$ with degree
+$n$ of the homogeneous coordinate ring of the closed highest-weight
+orbit. The description just before section 8 gives this as the single
+highest-weight module of weight $n\lambda$. Equivalently the dual
+span of evaluations on the cone is generated by the $n$th power of
+a highest-weight vector, hence is the Cartan component. Here $V$ is
+self-dual. Substitution gives $k-2+n=r+n$. The existence,
+unitarizability and identification of the submodule are the substantive
+literature inputs.
+\end{proofnote}
+
+\begin{corollary}[Compact quotient correspondence and the descent sign]\label{T-exceptionalCompactGraph}
+\uses{T-exceptionalLadder,T-exceptionalCoinvariants,T-quaternionicAmbient}
+For the compact factors the source of highest weight $m\ge0$ has
+zero lift if $m<r$ and has simple lift $V_{(m-r)\lambda}$ otherwise.
+These pairs occur with multiplicity one in both directions. The
+diagonal kernel acts by $(-1)^r$. Thus the first ladder is genuine
+for the specified double cover and the other three descend.
+\record{T-exceptionalCompactGraph}{Compact isotypic projection and the central action on the Cartan powers in T-exceptionalLadder}{howe.exceptionalCompactGraph}
+\evidence{derived}
+\audit{The compact calculation makes no assertion about the spectrum of two noncompact members of an exceptional pair.}
+\end{corollary}
+\begin{proofnote}{T-exceptionalCompactGraph}{complete}
+On a locally finite compact representation, averaging identifies
+coinvariants with invariants on each finite-dimensional summand.
+Tensoring by the dual of the source and taking invariants selects
+the summand with $r+n=m$ by Schur's lemma. There is at most one
+such index. The remaining highest weights $n\lambda$ are distinct,
+so reversing the two factors gives the inverse rule.
+
+The first involution acts by $(-1)^{r+n}$. The second acts by
+$(-1)^n$ because $V_{n\lambda}$ lies in $\operatorname{Sym}^n V$.
+The product is independent of $n$. A representation descends
+exactly when this product is one.
+\end{proofnote}
+
+\section{Noncompact exceptional pairs}\label{sec:T-exceptionalNoncompact}
+
+\begin{problem}[Noncompact restriction and automatic continuity]\label{T-exceptionalNoncompact}
+\uses{T-exceptionalHeads,T-exceptionalCompactGraph,T-graph,T-sourceConvention}
+For a specified real embedding of a pair of types
+$(G_2,A_2)$ in $E_6$, $(G_2,C_3)$ in $E_7$ or $(G_2,F_4)$ in $E_8$,
+determine the real forms, commuting group lifts and kernel, and
+the minimal module on that real ambient group. Determine which
+algebraic quotients occur, whether the two head tests apply, and
+which algebraic intertwiners extend continuously to the chosen
+smooth globalizations. The compact spectrum above addresses a
+different pair inside the quaternionic real form.
+\record{T-exceptionalNoncompact}{Magaard--Savin, Exceptional Theta Correspondences I, introduction, for the list of types only. Real branching sources still required}{howe.exceptionalNoncompact}
+\evidence{gap}
+\audit{Magaard--Savin work over a nonarchimedean field of odd residual characteristic. Loke--Savin, Math. Ann. 340 (2008), p.195 also specify a nonarchimedean field. Neither supplies a real branching theorem. The joint harmonic calculation for the classical oscillator cannot be applied without a replacement for that model.}
+\end{problem}

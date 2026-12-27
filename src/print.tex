@@ -4,6 +4,10 @@
 \definecolor{ink}{HTML}{183749}
 \definecolor{teal}{HTML}{09655D}
 \input{common}
+% Part headings in the contents do not add separator pages to chapter downloads.
+\renewcommand{\part}[1]{\clearpage\addtocontents{toc}{\protect\par\protect\medskip\protect\noindent\protect\textbf{#1}\protect\par}}
+\renewcommand{\contentsname}{Contents}
+\ctexset{chapter={name={Chapter\space,},number=\arabic{chapter}}}
 \xeCJKsetup{AutoFallBack=true}
 \setCJKfallbackfamilyfont{\CJKrmdefault}{Droid Sans Fallback}
 \DeclareFontFamily{U}{rrgrsfs}{}
@@ -26,7 +30,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small\sffamily\color{teal}\href{\webroot}{Real Reductive Groups}}
-\fancyhead[R]{\small\color{ink}\nouppercase{\leftmark}}
+\fancyhead[R]{\footnotesize\color{ink}\nouppercase{\leftmark}}
 \fancyfoot[C]{\thepage}
 \renewcommand{\chaptermark}[1]{\markboth{\thechapter\quad #1}{}}
 \ctexset{chapter={format=\Large\bfseries\color{ink},beforeskip=0pt,afterskip=14pt},
@@ -43,7 +47,7 @@
 \bigskip\noindent{\Large 实约化群的结构、特征标与表示}\par
 \vfill
 \noindent\textbf{Research manuscript}\par
-\noindent Original Chinese text. Proof labels describe the written arguments.\\
+\noindent English text with Chinese material retained where needed. Proof labels describe the written arguments.\\
 Use the tags to open the corresponding entries online.\\[8pt]
 \href{\webroot}{\texttt{jiajunma.github.io/realreductivegroupstacks/}}
 \clearpage

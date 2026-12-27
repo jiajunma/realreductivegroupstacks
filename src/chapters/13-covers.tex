@@ -1,7 +1,289 @@
-\chapter{覆盖群的块、对偶和 lifting}
-本章 RT05 的页码指 AJM 127 (2005), 911--971；作者稿按命题号比对。结构章中的提升给出实际群。以下各定理还指定根长、正则性、中心或最低紧型。
+\chapter{Genuine parameters, duality and lifting}
 
-\section{根数据与覆盖Cartan}\label{sec:E-rank}
+Fix a finite covering homomorphism and a kernel type. The representations of a covered Cartan can have dimension greater than one. We therefore formulate regularity, cross actions and lifting using actual Cartan representations. Keep the simply laced duality results separate from the operator system required for nonintegral parameters.
+
+\section{Representations of a covered Cartan}\label{sec:R-pairing}
+
+\begin{definition}[The commutator pairing and the radical seen by a kernel character]\label{R-pairing}
+\uses{G-cover}
+Let $1\to D\to E\xrightarrow{p}H\to1$ be a finite central Lie cover of an abelian Lie group. For $a,b\in H$ and any lifts $x,y\in E$ put
+\[
+ b_E(a,b)=[x,y]=xyx^{-1}y^{-1}\in D.
+\]
+For a character $\eta:D\to\mathbb C^\times$ write
+\[
+ Z_\eta=\{x\in E:\eta([x,y])=1\text{ for every }y\in E\}.
+\]
+An $\eta$-representation satisfies $\pi(d)=\eta(d)\operatorname{id}$. In the double cover case use the word genuine for the nontrivial kernel character.
+\record{R-pairing}{ABPTV, Unitary Shimura correspondences for split real groups, section 2 for double covers. Definition with a specified kernel character}{rankone.pairing}
+\evidence{derived}
+\audit{The alternating pairing requires an abelian base. The notation $Z_\eta$ includes elements that can fail to commute in $E$ if $\eta$ has a kernel.}
+\end{definition}
+
+\begin{theorem}[The pairing descends to the component group]\label{R-components}
+\uses{R-pairing}
+The map $b_E$ of \ref{R-pairing} is well defined, continuous, alternating and multiplicative in each variable. The center is $p^{-1}(\operatorname{rad}b_E)$, and
+\[
+ Z_\eta=p^{-1}\operatorname{rad}(\eta b_E)
+       =\{x\in E:x\bmod\ker\eta\in Z(E/\ker\eta)\}.
+\]
+Both radicals contain $H^0$. Thus $Z_\eta$ is open, closed and normal, and has finite index if $\pi_0(H)$ is finite. With a nontrivial double cover character one has $Z_\eta=Z(E)$ and $E/Z(E)$ is an elementary abelian two-group. When finite its order is $2^{2d}$ for some $d$.
+\record{R-components}{Commutator identities for a central extension of an abelian group. Compare ABPTV, section 2 and Proposition 2.2}{rankone.componentPairing}
+\evidence{derived}
+\audit{The two-group assertion uses the exponent of the kernel. A connected abelian base forces commutativity of the extension even when the covering map does not split.}
+\end{theorem}
+\begin{proofnote}{R-components}{complete}
+Changing either lift by an element of $D$ leaves the commutator unchanged by centrality. Because every commutator belongs to $D$, commuting a third element past it has no effect. Expanding $[xx',y]$ and $[x,yy']$ therefore gives the two product identities. A self-commutator is one. Local sections of the covering map give continuity. For fixed second variable, the continuous homomorphism has discrete target and is trivial on $H^0$. The center and quotient-center descriptions follow by testing commutators against all lifts. This also proves the index assertion.
+
+For $|D|=2$ the square of every element pairs trivially with every partner. If $\eta$ is nontrivial it detects the whole kernel. On the quotient by the radical we therefore have a nondegenerate alternating form over $\mathbb F_2$. In finite dimension any nonzero vector has a partner with pairing one. These span a nonsingular plane, and splitting off its orthogonal complement reduces the dimension by two. Induction gives the claimed order.
+\end{proofnote}
+
+\begin{lemma}[A conjugation-invariant kernel character is sufficient]\label{R-invariantKernel}
+\uses{R-pairing,R-components}
+Let $p:E\to A$ be any group homomorphism with abelian target, $N=\ker p$, and let $\kappa:N\to k^\times$ be a character over a field $k$. The following conditions are equivalent.
+\begin{enumerate}
+\item $\kappa(gng^{-1})=\kappa(n)$ for $g\in E$ and $n\in N$.
+\item $\kappa([g,n])=1$ for all such pairs.
+\item $\ker\kappa$ is normal in $E$ and $N/\ker\kappa$ is central in $E/\ker\kappa$.
+\end{enumerate}
+They hold whenever a nonzero representation of $E$ restricts to the scalar action $\kappa$ on $N$. Under these conditions $(x,y)\mapsto\kappa([x,y])$ is alternating and bimultiplicative on $E/N$. Its radical has inverse image $Z_\kappa$ equal to the preimage of the center of $E/\ker\kappa$.
+\record{R-invariantKernel}{Scalar conjugation and the quotient by the kernel of the scalar action. Algebraic reduction to the commutator calculation}{cover.invariantKernel}
+\evidence{derived}
+\audit{Here $p$ need not be onto, $N$ need not be finite or central, and $\kappa$ need not be faithful. Only the order of $E/Z_\kappa$ enters the finite average later.}
+\end{lemma}
+\begin{proofnote}{R-invariantKernel}{complete}
+One has $\kappa([g,n])=\kappa(gng^{-1})\kappa(n)^{-1}$. This proves the first equivalence. Invariance makes $\ker\kappa$ normal in $E$, and the commutator equation gives the required centrality. Conversely centrality in the quotient forces each indicated commutator into $\ker\kappa$. For a scalar restriction conjugation by the operator at $g$ fixes the scalar, and equality of two scalars on a nonzero space implies their equality in the field.
+
+In the quotient by $\ker\kappa$ all commutators lie in the central subgroup $N/\ker\kappa$, which embeds into $k^\times$. The purely algebraic commutator calculation of \ref{R-components} now applies. In particular the pairing is constant on each pair of cosets modulo $N$, and pairing trivially with every element means centrality in the quotient.
+\end{proofnote}
+
+\begin{theorem}[Trace support of a representation with a fixed kernel character]\label{R-trace}
+\uses{R-pairing,R-components,R-invariantKernel}
+For every finite-dimensional complex $\eta$-representation $\pi$ of $E$ one has the following formula, also for an invariant scalar action as in \ref{R-invariantKernel} with $\eta=\kappa$.
+\[
+ \operatorname{tr}\pi(x)=0\quad(x\notin Z_\eta).
+\]
+If $Z_\eta$ acts by a character $\chi$, then $\operatorname{tr}\pi(x)=\dim(\pi)\chi(x)$ on $Z_\eta$. In particular, for a genuine representation of a double cover the support is contained in the ordinary center.
+\record{R-trace}{ABPTV, Proposition 2.2, proof on p.6 of the available preprint. Same argument after quotient by the kernel of the prescribed character}{rankone.traceOffCenter}
+\evidence{derived}
+\audit{This is a pointwise matrix trace. Applying it to a stabilizer fiber is valid also when the whole group representation has only a distribution character.}
+\end{theorem}
+\begin{proofnote}{R-trace}{complete}
+For $x\notin Z_\eta$ choose $y$ with $\eta([y,x])\ne1$, using $[y,x]=[x,y]^{-1}$. Since $yxy^{-1}=[y,x]x$, conjugation invariance of trace gives
+\[
+ \operatorname{tr}\pi(x)=\eta([y,x])\operatorname{tr}\pi(x).
+\]
+The scalar is different from one, so the trace vanishes. The formula on scalar elements follows by taking the trace of a scalar matrix. The double-cover assertion follows from \ref{R-components}.
+\end{proofnote}
+
+\begin{lemma}[The intertwining dimension from one quotient sum]\label{R-sectorHom}
+\uses{R-pairing,R-components,R-trace}
+Suppose $Z_\eta$ has finite index $q$ in $E$. Let $U,W$ be finite-dimensional complex representations on which $Z_\eta$ acts by the same character $\chi$ extending $\eta$. Then
+\[
+ q\dim\operatorname{Hom}_E(U,W)=\dim U\dim W .
+\]
+More generally, for any two representations with common scalar action on a finite-index normal subgroup $S$, the left side with $q=[E:S]$ equals the sum of $\operatorname{tr}\pi_W(g)\operatorname{tr}\pi_U(g^{-1})$ over representatives of $E/S$.
+\record{R-sectorHom}{Trace of a finite averaging projection on the space of linear maps. Compare the double-cover proof in ABPTV, Proposition 2.2}{cover.sectorHom}
+\evidence{derived}
+\audit{The general sum uses inverse elements even for nonunitary characters. Individual trace factors may depend on the chosen representatives but the product descends.}
+\end{lemma}
+\begin{proofnote}{R-sectorHom}{complete}
+Act on $\operatorname{Hom}_{\mathbb C}(U,W)$ by $T\mapsto\pi_W(g)T\pi_U(g)^{-1}$. The two scalars for $S$ cancel. The action factors through $E/S$ and its invariants are the intertwiners. The average of the quotient action has image in the invariants by permutation of the summands and acts there as the identity. The trace of this idempotent equals the dimension of its image. The action is the tensor product of the action on $W$ with the contragredient action on $U^*$. Taking traces gives the general sum after multiplying by the index. For $S=Z_\eta$, \ref{R-trace} leaves only the identity coset. Its contribution is the dimension product.
+\end{proofnote}
+
+\begin{proposition}[Evaluation recovers the whole scalar category]\label{R-sectorEvaluation}
+\uses{R-sectorHom,R-trace}
+Let $S$ be a finite-index normal subgroup of $E$ with a fixed character $\chi$. Suppose $U$ is a nonzero finite-dimensional complex representation with scalar action $\chi$ on $S$ and trace zero on $E\setminus S$. For any finite-dimensional $W$ with the same action on $S$, the evaluation
+\[
+       \operatorname{Hom}_E(U,W)\otimes U\longrightarrow W,\qquad
+       f\otimes u\longmapsto f(u)
+\]
+is surjective. If $U$ is simple it is an isomorphism, natural in $W$, with trivial action on the first tensor factor. In that case
+\[
+             \dim W=\dim\operatorname{Hom}_E(U,W)\dim U .
+\]
+\record{R-sectorEvaluation}{Evaluation and the finite quotient trace calculation. A direct reconstruction by comparing the image with the target}{cover.sectorEvaluation}
+\evidence{derived}
+\audit{The hypothesis is a support condition on the trace of $U$ alone. This proof does not assume semisimplicity of the ambient representation category.}
+\end{proposition}
+\begin{proofnote}{R-sectorEvaluation}{complete}
+The image $B$ is invariant and has the same scalar action. Every intertwiner from $U$ to $W$ lands in $B$ by definition. Thus the spaces of intertwiners into $B$ and into $W$ have equal dimension. In the sum in \ref{R-sectorHom} the factor $\operatorname{tr}\pi_U(g^{-1})$ kills every coset other than the identity. With $q=[E:S]$ this gives
+\[
+  \dim U\dim B=q\dim\operatorname{Hom}_E(U,B)
+              =q\dim\operatorname{Hom}_E(U,W)=\dim U\dim W.
+\]
+Cancel $\dim U>0$ to get $B=W$. When $U$ is simple, apply the same identity with target $U$ and use Schur's lemma to get $q=(\dim U)^2$. Substitution gives the dimension formula, hence bijectivity. For a morphism $a:W\to W'$ the equality $a(f(u))=(a\circ f)(u)$ proves naturality. The hypotheses apply to $S=Z_\eta$ by \ref{R-trace}.
+\end{proofnote}
+
+\begin{lemma}[Extending the two prescribed scalar actions to the radical]\label{R-extendSector}
+\uses{R-components,R-pairing}
+Suppose $E/E^0$ is finite. Fix a character $\tau$ of $E^0$ and a character $\eta$ of $D$. There exists a continuous character $\chi$ of $Z_\eta$ with restrictions $\tau,\eta$ if and only if these agree on $D\cap E^0$. The number of extensions in that case is
+\[
+                     [Z_\eta:D E^0].
+\]
+For a complex algebraic group with algebraic data, every extension constructed this way is algebraic.
+\record{R-extendSector}{Abelian character extension after passing to the quotient by the kernel of the chosen central action}{cover.extendSector}
+\evidence{derived}
+\audit{If $\eta$ fails to be faithful, $Z_\eta$ itself can be nonabelian. The extension takes place in an abelian quotient.}
+\end{lemma}
+\begin{proofnote}{R-extendSector}{complete}
+By \ref{R-components}, $E^0$ lies in the center. Agreement on the intersection is necessary and makes $dt\mapsto\eta(d)\tau(t)$ a character of $D E^0$ trivial on $\ker\eta$. Now $Z_\eta/\ker\eta$ is central in $E/\ker\eta$, hence abelian. In this quotient start with the prescribed character and adjoin one coset generator $a$ at a time. If $n$ is its order modulo the subgroup already treated, choose a value for $a$ whose $n$th power is the given value on $a^n$. Reduction of exponents modulo $n$ proves that every choice gives a well-defined extension and each extension arises this way. There are $n$ distinct complex roots since the prescribed value is nonzero. Multiplication of successive indices gives the displayed count. On each translate of the identity component an extension is the translate of $\tau$ times a constant. This proves continuity and also algebraicity in the stated case.
+\end{proofnote}
+
+\begin{lemma}[Finite induction and the two conventions for functions]\label{R-inducedLine}
+\uses{R-invariantKernel}
+Let $S$ be a finite-index normal subgroup of a group $E$, and $\chi:S\to k^\times$ a character with values in a field. Put
+\[
+ I=\{f:E\to k:f(sx)=\chi(s)f(x)\},\qquad (g f)(x)=f(xg).
+\]
+Then $\dim I=[E:S]$. Inversion $f(x)\mapsto f(x^{-1})$ identifies this model with functions $F$ satisfying $F(xs)=\chi(s)^{-1}F(x)$, with action by left translation. Restriction of $I$ to $S$ is scalar with character $\chi$ exactly when $\chi$ is invariant under $E$. This holds for every extension to $Z_\kappa$ of $\kappa$ in \ref{R-invariantKernel}.
+\record{R-inducedLine}{Coset decomposition and inversion of the finite-index induced model. Compare the convention of ABPTV, Proposition 2.2}{cover.inducedLine}
+\evidence{derived}
+\audit{For Lie groups take $S$ open and $\chi$ continuous. For complex algebraic groups take $S$ closed of finite index and $\chi$ algebraic. These conditions make the formulas on cosets continuous or algebraic.}
+\end{lemma}
+\begin{proofnote}{R-inducedLine}{complete}
+Choose representatives $r(q)$ of $q\in E/S$ and put $c(x)=x r(\bar x)^{-1}\in S$. Then $c(sx)=s c(x)$, $c(r(q))=1$ and $x=c(x)r(\bar x)$. Hence evaluation on representatives is an isomorphism onto functions on $E/S$, with inverse $v\mapsto(x\mapsto\chi(c(x))v(\bar x))$. A different section changes these coordinates by an invertible diagonal matrix. Inversion gives the second model since $(xs)^{-1}=s^{-1}x^{-1}$ and $(g^{-1}x)^{-1}=x^{-1}g$.
+
+For $s\in S$ one has $f(xs)=\chi(xsx^{-1})f(x)$. Functions with nonzero value at any prescribed $x$ exist by the coordinates just constructed. This proves the scalar criterion. For $s\in Z_\kappa$, conjugation changes $s$ by a commutator in $\ker\kappa$, which any extending character kills.
+\end{proofnote}
+
+\begin{lemma}[The intermediate character required before induction]\label{R-intermediateCharacter}
+\uses{R-invariantKernel,R-inducedLine}
+In the setting of \ref{R-invariantKernel}, let $N\subset S\subset E$ with $[E:S]$ finite. Fix a character $\chi$ of $S$ restricting to $\kappa$ on $N$. Then $S$ is normal. The following conditions are equivalent over any field.
+\begin{enumerate}
+\item $S\subset Z_\kappa$.
+\item $\chi$ is invariant under conjugation by $E$.
+\item Some nonzero finite-dimensional representation of $E$ restricts to the scalar action $\chi$ on $S$.
+\item Such an irreducible finite-dimensional representation exists.
+\end{enumerate}
+Over an algebraically closed field these conditions imply that $\chi$ extends to a character of $Z_\kappa$.
+\record{R-intermediateCharacter}{Finite induction and a minimal invariant subspace, followed by Schur's lemma. Alternative to adjoining roots for existence alone}{cover.intermediateCharacter}
+\evidence{derived}
+\audit{The proof of existence avoids division by the index. The rank formula uses an additional trace argument in characteristic zero. Here all data are algebraic in the sense of abstract groups.}
+\end{lemma}
+\begin{proofnote}{R-intermediateCharacter}{complete}
+The quotient by $N$ is abelian, hence $S$ is normal. For $s\in S$ and $x\in E$ the ratio $\chi(xsx^{-1})/\chi(s)$ is precisely $\kappa([x,s])$ because the commutator belongs to $N$. This proves the first equivalence. Invariance gives a nonzero finite-dimensional representation by \ref{R-inducedLine}. In it choose an invariant subspace of least positive dimension. It inherits the scalar condition and is irreducible by minimality. Conversely any nonzero representation with the given restriction forces invariance by scalar conjugation.
+
+On this simple representation each $z\in Z_\kappa$ acts by a matrix commuting with the entire action, since $\kappa([z,x])=1$. Over an algebraically closed field any such matrix has an eigenvalue. Its nonzero eigenspace is invariant, hence the whole space. These scalars multiply, are nonzero and restrict to $\chi$, giving the extension.
+\end{proofnote}
+
+\begin{theorem}[Irreducible representations from a character of the radical]\label{R-central}
+\uses{R-components,R-trace,R-sectorHom,R-sectorEvaluation,R-invariantKernel,R-inducedLine,R-intermediateCharacter}
+Put $q=[E:Z_\eta]<\infty$. Allow also \ref{R-invariantKernel} over $\mathbb C$ with continuous kernel character, $Z_\eta$ open and $D$ replaced by $N$. For each continuous character $\chi:Z_\eta\to\mathbb C^\times$ extending $\eta$ there is a unique isomorphism class of irreducible finite-dimensional continuous complex representations $\pi_\chi$ on which $Z_\eta$ acts by $\chi$. These are all the irreducible finite-dimensional $\eta$-representations, and
+\[
+ (\dim\pi_\chi)^2=q,\qquad
+ \operatorname{Ind}_{Z_\eta}^{E}\chi\simeq\pi_\chi^{\oplus\dim\pi_\chi}.
+\]
+For a genuine double cover representation $Z_\eta=Z(E)$. In the complex algebraic case with algebraic $\chi$ the same assertions hold for algebraic representations.
+\record{R-central}{ABPTV, Proposition 2.2, p.6 of the available preprint and Adams--Trapa, Lemma 5.1, p.937 for double covers. Quotient and averaging proof for a general finite kernel}{rankone.central}
+\evidence{derived}
+\audit{The finite-index argument permits a continuous nonunitary central character. For an arbitrary topological representation category one must still justify finite dimensionality or a reduction to the indicated category.}
+\end{theorem}
+\begin{proofnote}{R-central}{complete}
+Every $\eta$-representation factors through $E/\ker\eta$. There $Z_\eta/\ker\eta$ is central by \ref{R-components}. Hence it acts by scalars on each simple finite-dimensional representation by Schur's lemma. These scalars define a continuous character restricting to $\eta$.
+
+For existence take functions $f$ satisfying $f(gz)=\chi(z)^{-1}f(g)$ with action by left translation. By \ref{R-inducedLine} the dimension is $q$, since one value is free on each coset. Conjugating any $z\in Z_\eta$ changes it by an element of $\ker\eta$, so $\chi$ is invariant and $Z_\eta$ acts by $\chi$ on the whole induction. On the open cosets the matrix entries are translates of the given character or zero. This gives continuity and in the algebraic case regularity. As in \ref{R-intermediateCharacter}, choose a nonzero invariant subspace $U$ of least positive dimension in the induction. Minimality makes it simple.
+
+For any simple $W$ with this scalar action, \ref{R-sectorHom} gives a nonzero intertwiner, hence an isomorphism. Taking $W=U$ and using $\operatorname{End}_E(U)=\mathbb C$ gives $q=(\dim U)^2$. \ref{R-sectorEvaluation} realizes the induction canonically as the tensor product of its multiplicity space with $U$. Its dimension $q$ forces the multiplicity to be $\dim U$. The choice of a basis of the multiplicity space is only needed to write a sum of copies. The final double-cover specialization is precisely the genuine central-character classification.
+\end{proofnote}
+
+\begin{corollary}[Rank and multiplicity of enhanced coefficients on one orbit]\label{R-orbitRanks}
+\uses{R-components,R-extendSector,R-central,V-coverOrbitGroup,V-coverSector,V-coefficientImage}
+Use the algebraic compact lift of \ref{V-coverOrbitGroup} and fix a flag orbit $Q$, a twist $\lambda$ and a kernel character $\eta$. Set
+\[
+ E_Q=\widehat T_c,\quad T_0=E_Q^0,\quad
+ Z_{Q,\eta}=Z_\eta(E_Q),\quad q_{Q,\eta}=[E_Q:Z_{Q,\eta}].
+\]
+If the period and agreement conditions of \ref{V-coverSector} fail, put $n_{Q,\eta}(\lambda)=0$. Otherwise put
+\[
+              n_{Q,\eta}(\lambda)=[Z_{Q,\eta}:D T_0].
+\]
+There are exactly $n_{Q,\eta}(\lambda)$ irreducible equivariant coefficients in the specified sector, each of rank $\sqrt{q_{Q,\eta}}$. In a nonzero sector the sum of their squared ranks is $[E_Q:D T_0]$. All numbers are unchanged by integral translation from the linear group.
+\record{R-orbitRanks}{Kernel-character count on the actual stabilizer and the intertwining dimension formula}{cover.orbitRanks}
+\evidence{derived}
+\audit{A rank-one count follows when the commutator pairing is trivial after evaluation by $\eta$. The dimension of a stabilizer representation is the rank of its connection, distinct from the multiplicity of its intermediate extension in a standard object.}
+\end{corollary}
+\begin{proofnote}{R-orbitRanks}{complete}
+The connected lift of the unipotent radical acts trivially, leaving $E_Q$ with abelian quotient $T_c$. The scalar differential fixes a unique character of $T_0$ when integrable. By \ref{V-coverSector} it must agree with $\eta$ on the intersection. By \ref{R-extendSector} this gives exactly the stated number of extensions to the radical. Each gives one representation by \ref{R-central} and each such representation gives one coefficient without changing rank by \ref{V-coefficientImage}. Multiplying the two indices gives the sum of squared ranks. A translation multiplies every extension by the restriction of an actual character trivial on $D$, so acts bijectively. The radical only depends on the commutator and $\eta$.
+\end{proofnote}
+
+\begin{theorem}[Reading a coherent coefficient from the trace on one radical]\label{R-enhancedRadical}
+\uses{V-coverOrbitGroup,V-coefficientImage,V-seedRecognition,V-lineTransport,V-familyGeometry,R-invariantKernel,R-central,R-orbitRanks}
+Fix an orbit in \ref{V-coefficientImage}, a point $y$ above $x$ and a nonzero kernel sector of \ref{R-orbitRanks}. Put
+\[
+ E=\widehat S_x,\qquad p_x=\xi_xp:E\to T_{\rm a},\qquad
+ N=\ker p_x,\qquad \kappa(du)=\eta(d)\quad(d\in D,\ u\in\widehat U_x).
+\]
+Then $N=D\times\widehat U_x$ is exactly the stabilizer of $y$. The character $\kappa$ is invariant, and $Z_\kappa$ is the inverse image of $Z_{Q,\eta}$ under $E\to E_Q$. For a simple enhanced coefficient with return representation $R_\nu$, write $\chi_\nu$ for its scalar character on $Z_\kappa$. One has
+\[
+ (\dim R_\nu)^2=[E:Z_\kappa],\qquad
+ \chi_{\nu+\beta}(z)=\chi_\nu(z)\,\beta(p_x z)\quad (z\in Z_\kappa).
+\]
+Two irreducible coefficients in this sector at the same twist give the same geometric simple family if and only if the traces of their return representations agree on $Z_\kappa$ at that one twist. More generally, compare the first at $\nu$ and the second at $\mu$ in the same coset. The criterion is
+\[
+ \operatorname{tr}R^{(2)}_\mu(z)
+       =(\mu-\nu)(p_x z)\operatorname{tr}R^{(1)}_\nu(z)
+             \qquad(z\in Z_\kappa).
+\]
+Both points may be singular.
+\record{R-enhancedRadical}{Full stabilizer version of the trace calculation and one-point recognition on an enhanced orbit}{cover.enhancedRadical}
+\evidence{derived}
+\audit{The trace in this test is taken on the finite-dimensional return fiber. The character of the evaluated Harish-Chandra module at a singular point can vanish and cannot substitute for this fiber trace.}
+\end{theorem}
+\begin{proofnote}{R-enhancedRadical}{complete}
+By \ref{V-coverOrbitGroup} the quotient by $\widehat U_x$ is $E_Q$, and the map of $E_Q$ to $T_{\rm a}$ has kernel $D$. The lifted unipotent factor meets $D$ trivially. This gives the direct product for $N$, and the return equation identifies $N$ with the stabilizer upstairs. Conjugation preserves the unipotent part and fixes $D$, so $\kappa$ is invariant. Projecting a commutator to $E_Q$ preserves its evaluated scalar. Surjectivity of this projection identifies the radicals and their indices.
+
+Apply \ref{R-central} with \ref{R-invariantKernel}. The scalar character and the rank formula follow. By \ref{V-coefficientImage} translation twists the return action by the indicated line, proving the second formula on all components. Equality of the traces on the radical gives equality of the scalar characters after division by the common positive rank. Uniqueness in \ref{R-central} gives isomorphic return representations. By \ref{V-seedRecognition} and \ref{V-coefficientImage} this recovers the entire enhanced coefficient. Conversely the geometric family determines its simple label after transport to a regular dominant point by \ref{V-familyGeometry}. Transport back by the inverse line gives isomorphic return representations at the chosen twist, hence equal traces. The last formula compares both at $\mu$ by transporting the first from $\nu$. The line factor is nonzero at every element and trivial on $N$.
+\end{proofnote}
+
+\begin{theorem}[The dimension of a space of coherent families in one sector]\label{R-sectorCounting}
+\uses{R-orbitRanks,V-familyGeometry,V-familyWall,V-familyCoinvariants,V-twistedOrbits,V-familyDatum,X-fixedGraph}
+Fix the finite central compact lift and parameter coset of \ref{V-familyGeometry}. Put $\mathcal K_\eta$ equal to the complexified Harish-Chandra Grothendieck group in a fixed kernel character. At any $\nu_0\in\Lambda$,
+\[
+ \dim\operatorname{Coh}_\Lambda(\mathcal K_\eta)
+    =\sum_{Q\in K_c\backslash X} n_{Q,\eta}(\nu_0-\rho).
+\]
+For every $\nu\in\Lambda$, the dimension of the subspace of generalized infinitesimal character $[\nu]$ is
+\[
+ \dim(\mathcal K_\eta)_{[\nu]}
+  =\frac{1}{|W_\nu|}\sum_{w\in W_\nu}
+        \operatorname{tr}\bigl(w\mid\operatorname{Coh}_\Lambda(\mathcal K_\eta)\bigr).
+\]
+At dominant $\nu$ this is the number of surviving intermediate extensions in that sector. At regular $\nu$ it equals the first sum.
+\record{R-sectorCounting}{Orbit count of the geometric basis followed by the stabilizer projection on coherent families. Compare BMSZ, section 4 for regular evaluation and singular invariants}{cover.sectorCounting}
+\evidence{derived}
+\audit{Each simple coefficient contributes one family regardless of rank. The second trace is a finite Weyl group trace. The first sum alone cannot tell which individual labels have zero sections on a wall.}
+\end{theorem}
+\begin{proofnote}{R-sectorCounting}{complete}
+The orbit sum is finite by \ref{X-fixedGraph}. At a regular dominant base point the simple classes of \ref{V-twistedOrbits} give a basis of the family space by \ref{V-familyGeometry}. Counting these with \ref{R-orbitRanks} gives the first equality there. Every summand is constant on the entire coset, giving the formula at the chosen $\nu_0$.
+
+Evaluation is onto at every point. By \ref{V-familyCoinvariants} its restriction to the $W_\nu$-invariants is bijective. Over $\mathbb C$ the finite average of these operators is the projection onto the invariants, so its trace equals their dimension. This yields the second formula. At regular parameters the stabilizer is trivial. At dominant parameters \ref{V-familyWall} identifies the dimension with the number of surviving labels.
+\end{proofnote}
+
+\begin{theorem}[两条符号方向的非交换例]\label{R-quaternionCartan}
+\uses{S-global,R-components,R-central}
+取 $SL(3,\mathbb R)$ 的连通双覆盖与分裂对角 Cartan $H$。写 $H=A\times M$，其中 $A$ 为正对角行列式一群，$M$ 为对角符号矩阵组成的四元 Klein 群。由极分解，覆盖限制到 $SO(3)$ 给其连通双覆盖 $SU(2)$。在单位四元数模型中，$M$ 的三个非平凡元是绕三坐标轴的半周旋转，$M$ 的全逆像为 $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$。$A$ 单连通且其提升与 $Q_8$ 交换，故 $\tilde H=A\times Q_8$，$Z(\tilde H)=A\times\{\pm1\}$。特别地 $[i,j]=-1$，每个 genuine 中心特征给一个二维不可约表示。
+\record{R-quaternionCartan}{explicit Spin(3) computation; ABPTV Prop. 2.2 applied with q=4}{rankone.nonabelianCartanTest}
+\evidence{derived}
+\audit{该例实秩二；单个秩一子群的 Cartan 会漏掉不同符号方向之间的交换子。}
+\end{theorem}
+\begin{proofnote}{R-quaternionCartan}{complete}
+极分解将 $SL(3,\mathbb R)$ 形变收缩到 $SO(3)$，包含诱导基本群同构；故连通双覆盖在 $SO(3)$ 上的逆像仍连通，具体模型为单位四元数在纯虚四元数空间上以共轭旋转，核 $\{\pm1\}$。坐标轴半周旋转的提升分别为 $\pm i,\pm j,\pm k$，这八个元素给出完整符号群逆像。正对角群 $A$ 单连通，有规范提升。两因子投影交换；对固定符号提升，和 $A$ 中元素的交换子连续取离散值且起点为单位，故恒等。提升的 $A$ 与 $Q_8$ 交平凡，乘积覆盖整个 Cartan 原像。四元数关系给中心指数四，R-central 得 genuine 简单模维数二。
+\end{proofnote}
+
+\begin{example}[实特殊线性群双覆盖上的强制零点]\label{C-quaternionZeros}
+\uses{C-coverConjugation,R-quaternionCartan}
+取 $SL(3,\mathbb R)$ 的连通二重覆盖，$H$ 为分裂 Cartan，$\epsilon(-1)=-1$ 表示非平凡核型。若正则对角元 $x\in H$ 恰有两个负对角项，对每个共轭不变且在正则集有连续函数代表的核型 $\epsilon$ 分布，该代表在 $x$ 的两点逆像均为零。
+\record{C-quaternionZeros}{R-quaternionCartan applied to centralizer action on the character line}{characters.genuineZerosOnSplitCartan}
+\evidence{derived}
+\audit{此结论检验实际分裂 Cartan 的分支；微分方程在各片相同这一事实单独给不出这些零点。}
+\end{example}
+\begin{proofnote}{C-quaternionZeros}{complete}
+按 R-quaternionCartan，上层分裂 Cartan 为 $A\times Q_8$，$A$ 是正对角分支的单位提升。$x$ 的符号分量为非单位的对角符号矩阵，故其提升在 $Q_8$ 中属于三对非中心元素之一。另取一对不同的非中心四元数单位中的一个元，其像在基 Cartan 与 $x$ 交换，而两个提升的交换子为核元 $-1$。连通基群允许该共轭，不变性与非平凡核型在此纤维分别要求标量为自身和其相反数，故代表为零。换另一提升只乘 $-1$，结论一致。
+\end{proofnote}
+
+\section{Root data and representations of covered Cartans}\label{sec:E-rank}
+
 \begin{definition}[秩一根条件]\label{E-rank}
 \uses{S-cartan,G-cover}
 RT05 取 Vogan 类中 Cartan 交换的线性基群及二重覆盖。实根的秩一提升不经 $SL(2,\mathbb R)$ 分解时称 metaplectic；非紧虚根经 Cayley 定义。6.3 要求在这些根中 metaplectic 当且仅当为 long，按 Convention 5.2。
@@ -37,7 +319,6 @@ d\Gamma=\lambda+\rho_i(\lambda)-2\rho_{i,c}(\lambda)
 \audit{拼合步骤只用乘积中心与单位分支；将中心字符传回不可约 Cartan 表示须另用 R-central 的有限指数定理。}
 \evidence{derived}
 \end{lemma}
-
 \begin{proofnote}{E-centralGlue}{complete}
 连通群上的光滑字符由其微分决定：两个同微分字符之商在指数邻域恒为一，核开且闭，连通性迫使其恒为一。若存在拼合，它必须在 $z h$ 上取 $\chi_0(z)\chi_c(h)$，从而在交上给同一字符。反之，若 $zh=z^\prime h^\prime$，则 $(z^\prime)^{-1}z=h^\prime h^{-1}$ 属于交，两种分解给相同乘积。中心性使所得函数保持乘法。$H_c$ 在 Lie 群中开，每个陪集上它是平移后的 $\chi_c$ 乘常数，因而光滑。此办法也指出只有微分值时还需单独检验周期可积性。
 \end{proofnote}
@@ -49,7 +330,6 @@ d\Gamma=\lambda+\rho_i(\lambda)-2\rho_{i,c}(\lambda)
 \evidence{source}
 \audit{存在性还要检验连通部分的可积性与两字符在交上的相容性。有限性只需 R-central 的中心指数有限（例如 R-components 的基 Cartan 分支有限）；中心本身可无限、中心字符无需酉。中心乘积公式另用 admissible 和单根长。}
 \end{theorem}
-
 \begin{proofnote}{E-rigidity}{reference}
 AT12 命题 5.2 是结构输入：单根长与 admissibility 保证 $Z_H=Z(\widetilde G)\widetilde H^0$。微分修正 E-differential 固定连通部分的字符。应用 E-centralGlue，至多得到一个作用在 $Z_H$ 上的字符；genuine 中心字符分类 R-central 随即给出至多一个不可约表示。只要中心已经按字符作用且指数有限，任取非零向量，其全群轨道的张成落在有限个陪集代表作用于该向量的张成中；这本身就是非零不变有限维子空间。在 Hausdorff 局部凸表示中它还是闭子空间。因此代数不可约或拓扑不可约时即可进入 R-central 的有限维结论。短证的选择是先用有限商平均，省去对各向同性子群的字符延拓。若缺少命题 5.2，两个中心字符可以在所给两因子上一致而在剩余分支不同。
 \end{proofnote}
@@ -69,7 +349,6 @@ AT12 命题 5.2 是结构输入：单根长与 admissibility 保证 $Z_H=Z(\wide
 \evidence{source}
 \audit{短根的标量性须用 6.8 的短根论证；单有平方等于单位仅能限制谱。该引理不声称长根的两个符号一定都出现。}
 \end{theorem}
-
 \begin{proofnote}{E-realParity}{reference}
 正长实根的 $\widetilde m_\alpha$ 在秩一 metaplectic 群中平方为 $z$。于是 $A=\Gamma(\widetilde m_\alpha)$ 满足 $A^2=-1$；在复数上 $x^2+1$ 有两个不同的根，故 $A$ 可对角化且谱含于 $\{i,-i\}$。短根还须用 RT05 引理 6.8 的标量结论：仅凭 $A^2=1$ 无法排除正负特征空间同时非零。这一步依赖实际 Cartan 表示的秩一限制。
 \end{proofnote}
@@ -89,7 +368,6 @@ AT12 命题 5.2 是结构输入：单根长与 admissibility 保证 $Z_H=Z(\wide
 \evidence{source}
 \audit{已核原文。短整实根仍须读取实际 Cartan 表示；6.11 指出高次覆盖上上述判别失效。}
 \end{theorem}
-
 \begin{proofnote}{E-parityTest}{reference}
 RT05 把实根 parity 化为比较秩一元谱与由 $u_\alpha$ 决定的标量。由 6.8 的谱代入 6.9 的比较式，长实根恰在非整的半整数处通过，短实根若通过则须为整；短整时保留紧分支的实际字符。虚根先用 6.10 引用的紧秩一整性及非紧虚根半整性。长非紧虚根若为整，Cayley 变换将给满足 parity 的长整实根，与实根判据矛盾。由此长虚根的整性刻画紧型。总群高次覆盖时须重做第一步的谱计算。
 \end{proofnote}
@@ -101,7 +379,6 @@ RT05 把实根 parity 化为比较秩一元谱与由 $u_\alpha$ 决定的标量�
 \evidence{source}
 \audit{原文给出反例与重数。下文 \ref{E-gspMixedCover} 至 \ref{E-gspLowestTwo} 另选显式二余循环与正则诱导数据，独立重算一个最低型重数二；未将该选择归为 Adams 原例的唯一参数。两个因子在总群的逆像交换是另一种覆盖数据。}
 \end{theorem}
-
 \begin{proofnote}{E-lowestCounterexample}{reference}
 RT05 p. 933 记录 Adams 的例子，输入是两因子全逆像不交换的覆盖和一个 genuine 主系列的不可约子表示，其 fine 最低型的重数已经是二。因而不能把两个因子的最低型各取一次后直接作外张量积。对所述存在反例，只需这一原文例；原文此处没有给二余循环和该紧型的矩阵。一套可检查的重建见 \ref{E-gspLowestTwo}：限制到连通分支的主系列无重，最低型的重数二出现在延拓到反交换的两个分支时。
 \end{proofnote}
@@ -113,7 +390,6 @@ RT05 p. 933 记录 Adams 的例子，输入是两因子全逆像不交换的覆�
 \evidence{source}
 \audit{已核 VLKT 导言（定理 1.1、1.2，印刷 pp. 1--2）的连通半单有限中心设定：先得 cuspidal 诱导的最低型重数一，再以不可约子商取得全体不可约。一般中心的连通约化版本按 RT05 p. 933 引述，仍需比较中心因子。基群连通不足以判定总群连通。}
 \end{theorem}
-
 \begin{proofnote}{E-connectedLowest}{reference}
 对 VLKT 的连通半单有限中心群，定理 1.1 先在由 cuspidal Levi 离散系列及连续参数归一化诱导的表示中给出指定最低型的重数一。任一不可约模及其最低型由定理 1.2 在这样的诱导中找到包含该型的子商。紧型重数沿有限长度滤过可加，故该不可约子商上的非零重数只能为一。对 RT05 所引的一般连通群，超出 VLKT 原群类时尚须使用其中心因子归约。
 \end{proofnote}
@@ -125,7 +401,6 @@ RT05 p. 933 记录 Adams 的例子，输入是两因子全逆像不交换的覆�
 \evidence{conditional}
 \audit{原证先以真核作用排除秩一符号条件产生的长根，化简 fine 紧型的 R 群，再用最低紧型理论。连通情形另见 E-connectedLowest；多根长、非连通总群须独立验证，E-lowestCounterexample 给出失败例。}
 \end{theorem}
-
 \begin{proofnote}{E-lowestMultiplicity}{reference}
 RT05 命题 6.16 从拟分裂主系列的一种 genuine fine $M$ 型 $\delta$ 开始。VLKT §6 的辅助根集若含长根 $\alpha$，会同时要求 $\delta(\widetilde m_\alpha)=-1$ 及其平方为 $\delta(z)=-1$，矛盾。只有长根时该集为空，因此辅助 $R_\delta$ 平凡。另须消掉最高权侧的 $R_\mu$：对 genuine 紧型的最高权 $\mu$，长非紧虚根的 $m_\alpha^2=z$ 迫使 $\mu(H_\alpha)$ 为非整半整数，特别非零；没有短根时 $R_\mu$ 也平凡。由这两个输入回到最低型论证得重数一。证明使用 fine 型及其主系列归约，不能仅由秩一矛盾直接推出所有不可约模的重数。
 \end{proofnote}
@@ -137,7 +412,6 @@ RT05 命题 6.16 从拟分裂主系列的一种 genuine fine $M$ 型 $\delta$ �
 \evidence{source}
 \audit{已核必要条件。仅凭一个候选复根或实根不作可约性断言。}
 \end{theorem}
-
 \begin{proofnote}{E-simpleObstruction}{reference}
 RT05 7.1 的可约性判据先给 7.2 的正根候选。若有正复根被 $\theta$ 送到负侧，7.3 将条件下降到一条简单复根。否则 7.4 使实根由简单实根张成，7.5 才允许把某个实根满足 parity 的条件下降为某个简单实根满足。7.7 又指出复根条件只需要整根，所有通过 parity 的实根已在扩展整根系内，故同一推理适用于该根系。取逆否即得可用的不可约性检验。
 \end{proofnote}
@@ -153,7 +427,6 @@ RT05 7.1 的可约性判据先给 7.2 的正根候选。若有正复根被 $\the
 \evidence{derived}
 \audit{这是对 RT05 例子的具体模型选择。本页原文没有指定这个二余循环或主系列参数。根子群沿单位分支限制到通常的 metaplectic 覆盖。 底群每个因子的复化 $GSp_4(\mathbb C)$ 连通，复伴随作用为内；实 Cartan 子代数的中心化子落在其复 Cartan 环面中，因而交换。分支数有限，连通导群的中心有限。RT05 根型条件沿每个连通 $Mp(4)$ 因子检验；分支上的二余循环只改变跨因子的提升交换子。}
 \end{example}
-
 \begin{proofnote}{E-gspMixedCover}{complete}
 正的相似乘子有唯一正平方根，除去相应纯量矩阵即得辛矩阵。负分支由 $d$ 代表且 $d^2=1$。在 $Sp(4,\mathbb R)$ 的通用覆盖上提升 $d$ 的共轭；其基本群为 $\mathbb Z$，指数二子群 $2\mathbb Z$ 为特征子群，故提升下降到 $Mp(4,\mathbb R)$。取保持单位的提升，其平方仍保持单位且覆盖恒等，所以平方恒等。两个单因子的提升彼此交换并保留对角核。指数 $a_2b_1$ 在 $\mathbb F_2$ 上双线性，满足 $a_2b_1+(a_2+b_2)c_1=b_2c_1+a_2(b_1+c_1)$，而 $z$ 中心且被分支固定；乘法因此结合。四片分别是 $E_\circ$ 的平移，乘法与取逆光滑，投影为局部微分同胚，核恰为 $\{1,z\}$。两个生成元的平方和交换关系代入乘法即得。因子里的连通秩一群所见的覆盖只由 $E_\circ$ 决定。
 \end{proofnote}
@@ -169,7 +442,6 @@ RT05 7.1 的可约性判据先给 7.2 的正根候选。若有正复根被 $\the
 \evidence{derived}
 \audit{有限诱导在完整的 $M$ 中进行。$M_\circ$ 记与上层单位分支的交，通常是有限群；这里下标不表示 $M$ 的单位分支。}
 \end{proposition}
-
 \begin{proofnote}{E-gspCompactTwo}{complete}
 单因子上 $U(2)\hookrightarrow Sp(4,\mathbb R)$ 为同伦等价，行列式在基本群上为同构，故所列连通二重覆盖正是 $Mp(4,\mathbb R)$ 在紧端的限制。$d$ 在此模型上作用为复共轭 $(u,\zeta)\mapsto(\bar u,\bar\zeta)$，固定标准正裂对角群。一个辛酉矩阵若中心化全部独立的正裂伸缩，必在各辛坐标平面上为同时变号，故线性紧单位分支的中心化子恰为对角符号群。于是 $M/M_\circ=F$。因 $\zeta^2=\epsilon_1\epsilon_2$，$d$ 交换 $\chi_1$ 与 $\chi_2$；两者不同。故 $\delta$ 在 $M_\circ$ 上限制为四个互异字符 $\chi_j\boxtimes\chi_k$，每个一次。这些权空间被 $F$ 传递置换，任何不变子空间若非零便取遍四个权空间。对角核在两因子张量上平凡，而 $z$ 作用为 $-1$。
 
@@ -193,7 +465,6 @@ RT05 7.1 的可约性判据先给 7.2 的正根候选。若有正复根被 $\the
 \evidence{derived}
 \audit{选取无扩展整根的正规参数使整个主系列不可约。这给出假设 6.15 的独立反例；RT05 另称其例中的型为 fine，本条只断言并计算最低型。}
 \end{theorem}
-
 \begin{proofnote}{E-gspLowestTwo}{complete}
 选保持标准实各向同性完全旗的极小抛物，则两分支代表都保持此旗并逐点中心化 $A$。于是 $E=E_\circ P$。把诱导模型的函数限制到 $E_\circ$，由 $P$ 的协变性又可唯一延拓回 $E$；限制后的模字符相同。由于 $\delta$ 在 $M_\circ$ 上是四个不同字符之和，所得限制正是四个连通主系列的直和。每个直和项按两个 $Mp(4)$ 因子作外张量积，正实纯量方向只再乘指定的字符，两因子共同的对角核作用平凡。
 
@@ -214,12 +485,12 @@ RT05 7.1 的可约性判据先给 7.2 的正根候选。若有正复根被 $\the
 \evidence{source}
 \audit{已核。重新标型是必要的；不能从底群局部根图的形状直接决定覆盖 Cartan 表示的分支数。}
 \end{theorem}
-
 \begin{proofnote}{E-cayleyFibres}{reference}
 在 RT05 6.12--14 用共同的秩一紧子群限制 Cartan 表示，以指数二的分支对该限制的共轭作用区别两种情形。Mackey 判据判定诱导是否分裂；共轭限制的等价性用中心特征唯一性检查。秩一分支为单值时，其逆纤维由原参数和反射所得不共轭伴随参数组成；为双值时，反射置换两个像，而每个逆纤维回到原参数。这里保留了 6.14 对短根 I/II 的修订约定。
 \end{proofnote}
 
-\section{参数族的算子}\label{sec:E-family}
+\section{Operators on parameter families}\label{sec:E-family}
+
 \begin{theorem}[块关系与参数族]\label{E-family}
 \uses{E-extendedRoots,V-translate}
 在 RT05 群类、非奇异无穷小特征及 6.15 下，两个 genuine 不可约模在同块，当且仅当参数可由下列步骤及其逆连接：沿扩大的整根系中的非紧虚根取 Cayley 变换的任一允许值，或沿普通整的复根作反射的 cross action。非整穿墙须在整个无穷小特征族中进行。
@@ -227,7 +498,6 @@ RT05 7.1 的可约性判据先给 7.2 的正根候选。若有正复根被 $\the
 \evidence{source}
 \audit{6.15 要求 genuine 不可约模的最低紧型重数一；6.16 处理一种根长；总群连通时另有 VLKT 输入，任意非连通覆盖可失败。}
 \end{theorem}
-
 \begin{proofnote}{E-family}{reference}
 按 RT05 定理 7.8，目标等价关系先由实际简单模间的一阶扩张生成。沿允许 Cayley 和整复根 cross action 的同块性来自墙穿越的组成关系。反方向按扩展整长度归纳：非极小参数由 7.6 给出可下降的简单根；整根沿 Vogan 的下降论证，非整穿墙则把同块性运到相应另一纤维后再使用归纳。故仅保留一个固定中心特征的算子会删掉归纳步骤。
 \end{proofnote}
@@ -247,7 +517,6 @@ RT05 7.1 的可约性判据先给 7.2 的正根候选。若有正复根被 $\the
 \evidence{derived}
 \audit{已核正向蕴含。轨道闭包含无法单独判别带局部系统的合成因子；单凭序关系不能决定重数。}
 \end{theorem}
-
 \begin{proofnote}{E-triangular}{reference}
 RT05 定理 9.3 沿 RT00 定理 7.3 将墙变换在几何标准对象上的支撑变化与 9.1--2 的定向步和交换条件比较。严格生成关系使长度上升，轨道支撑包含落在闭包中；对标准模的简单因子，按参数下降和交换条件归纳即得 Bruhat 次序限制。在这一论证里闭包包含只给必要条件，系数局部系统的匹配仍须实算。
 \end{proofnote}
@@ -259,7 +528,6 @@ RT05 定理 9.3 沿 RT00 定理 7.3 将墙变换在几何标准对象上的支�
 \evidence{derived}
 \audit{已核。算子还依赖根型、parity 与 Cayley 分支；给定二次关系并不能重建实际作用。}
 \end{theorem}
-
 \begin{proofnote}{E-quadratic}{complete}
 以 RT05 9.4 的实际算子定义为输入，在每个简单根的稳定局部子模上计算，记 $T=T_s$。整情形须证 $(T-u)(T+1)=0$。紧虚根及不满足 parity 的实根上 $T$ 分别为标量 $u,-1$。对成对的复根参数，选基 $x,y$ 使 $Tx=y$、$Ty=ux+(u-1)y$，直接得 $T^2=(u-1)T+u$。剩下两种三元组由 6.14 的短整 Cayley 分支确定。
 对 I 型虚根参数 $x,x^\prime=s\times x$ 及共同实 Cayley 参数 $y$，置 $v=x+x^\prime+y$。9.4 给 $(T+1)x=(T+1)x^\prime=v$，$(T+1)y=(u-1)v$；由三式相加得 $Tv=uv$。对 II 型虚根参数 $x$ 及两个实参数 $y_1,y_2$，置 $w=(1-u)x+y_1+y_2$。同一分表给 $(T-u)x=w$、$(T-u)y_1=(T-u)y_2=-w$，线性组合得 $Tw=-w$。两种情况均得所需二次式。
@@ -273,7 +541,6 @@ RT05 定理 9.3 沿 RT00 定理 7.3 将墙变换在几何标准对象上的支�
 \audit{只用三角性、首项和半线性。半整数高度若仅相差共同常数，须同时调整本征因子或扩大系数环；唯一性实际用高度差。}
 \evidence{derived}
 \end{lemma}
-
 \begin{proofnote}{E-canonicalUniqueness}{complete}
 若 $C,C^\prime$ 不同，差的支撑中取极大指标 $i$。它严格小于 $\delta$，系数为非零多项式 $p$。三角性排除所有其他支撑指标对 $D(C-C^\prime)$ 的 $e_i$ 系数的贡献，于是 $u^{-h(i)}p(u^{-1})=u^{-h(\delta)}p(u)$。写 $d=h(\delta)-h(i)>0$，得 $p(u)=u^d p(u^{-1})$。若 $m=\deg p$，左端最高次为 $m$，右端最低次为 $d-m$；次数界给 $m<d-m$，故两边不可能相等。
 \end{proofnote}
@@ -285,7 +552,6 @@ RT05 定理 9.3 沿 RT00 定理 7.3 将墙变换在几何标准对象上的支�
 \audit{须固定整个无穷小特征，且只为每个陪集选一个代表。此上界不提供列举全部 Cartan 或分支字符的算法。}
 \evidence{derived}
 \end{lemma}
-
 \begin{proofnote}{E-finiteFamily}{complete}
 每个 Weyl 群元素贡献至多一个陪集，故 $F$ 有限。固定一个特征和一个 Cartan 后，抽象 Cartan 的标识在该特征上只留下有限 Weyl 轨道中的可能微分参数；由虚根修正每个参数确定表示的微分。连通中心上的光滑字符由微分决定。设 $Z=Z(\widetilde H)$，则 $Z/\widetilde H^0$ 是有限分支群的子群。一旦中心字符的一种延拓存在，其他延拓之比均为这个有限阿贝尔群的字符，因此仍只有有限多个；若不能积分或延拓则这一项为空。中心字符条件把每种可能还原为至多一个不可约表示。最后对有限 Cartan 类、特征与这些有限选择取并，再模共轭，有限性保持。
 \end{proofnote}
@@ -297,7 +563,6 @@ RT05 定理 9.3 沿 RT00 定理 7.3 将墙变换在几何标准对象上的支�
 \audit{条件中的有限集须含递归实际访问的各中心特征纤维。该结论只检验终止，不决定初值、递推公式或它们的正确性。}
 \evidence{derived}
 \end{lemma}
-
 \begin{proofnote}{E-pairTermination}{complete}
 把有限族中出现的不同长度从小到大排好，令 $r$ 为从零开始的秩，$N$ 为最大秩。对调用赋自然数 $(N+1)r(\delta)+N-r(\gamma)$。若上指标秩减少，第一项至少少 $N+1$，其余部分最多增 $N$；若上指标不变，第二项严格减少。每次调用严格减小同一个非负整数。从这个数为零起归纳，每个子调用终止；单步只触发有限个子调用和有限次余下运算，故本次计算终止。这里不需把半整数长度取整，也不需全局列出无穷多个无穷小特征。
 \end{proofnote}
@@ -309,7 +574,6 @@ RT05 定理 9.3 沿 RT00 定理 7.3 将墙变换在几何标准对象上的支�
 \evidence{derived}
 \audit{条件命题已核。以有限的相关参数集、可比较区间和规范元素存在为前提。具体执行的根型分表、参数列举与原递推相符仍须检验。}
 \end{theorem}
-
 \begin{proofnote}{E-descentKey}{reference}
 RT05 9.8 从 RT00 命题 7.10 与推论 7.11 取各根型递推，其调用满足上条的两个严格条件。给定该递推、初始数据与所访问的有限参数族，E-pairTermination 给出终止；有限枚举和每步取值仍是输入。RT00 命题 7.7 的对偶三角式首系数一，换基中的标量为 $u^{-\widetilde\ell^I}$。用 E-canonicalUniqueness 的极大指标比较，因只出现扩展长度之差，可直接得到规范系数唯一。两个下降根算出的候选若都已验证对偶方程、首项和次数界，必因唯一性相等。最后这条有实质前提：建模时还须核所用每张分表确实保持这些条件。
 \end{proofnote}
@@ -326,7 +590,6 @@ RT05 9.8 从 RT00 命题 7.10 与推论 7.11 取各根型递推，其调用满�
 \evidence{derived}
 \audit{该法以已经识别为真实几何对偶的矩阵为输入，用以校验不同的下降选择。只给各生成元的二次关系不能确定此矩阵。长度可整体平移到整数时，同时按同一平移重标对偶特征值。}
 \end{lemma}
-
 \begin{proofnote}{E-barResidual}{complete}
 三角性使行 $i$ 只用已知严格上方的 $P_j$。由 $a_{ii}=u^{-h(i)}$，对偶特征方程在此行恰为 $P_i-u^dP_i(u^{-1})=R_i$。次数界使 $P_i$ 的指数全在 $[0,d/2)$，其镜像项的指数全在 $(d/2,d]$，故低半截唯一给出 $P_i$。多项式恒等式回检同时排除负指数、高次余项和偶数 $d$ 时的中间系数。若某行不通过，任何规范列在更高的各行都已被唯一确定，因而无从改动来补救。所有行通过则各坐标方程均成立，不可比的行互不读取，由归纳或规范列唯一性即知结果一致。
 \end{proofnote}
@@ -338,7 +601,6 @@ RT05 9.8 从 RT00 命题 7.10 与推论 7.11 取各根型递推，其调用满�
 \evidence{derived}
 \audit{这是对不充分输入的代数反例。RT05 9.10 的实际参数另有几何存在定理。}
 \end{example}
-
 \begin{proofnote}{E-barObstruction}{complete}
 二次复合在 $e_1$ 的非对角系数为 $u(u^{-2}-u)+(u^2-u^{-1})=0$，且两个对角系数均为一。规范列若存在，唯一待填项 $P_0$ 由次数界必须是常数；然而 $P_0-uP_0$ 不能等于该行余项 $u^{-1}-u^2$。
 \end{proofnote}
@@ -350,7 +612,6 @@ RT05 9.8 从 RT00 命题 7.10 与推论 7.11 取各根型递推，其调用满�
 \evidence{derived}
 \audit{两个反射均为该扩展整子系统的简单反射。环境 Weyl 群能够交换两个坐标，只有同时运送参数，整性及算子分型才随之运送。本例不给高秩块的全部 KLV 矩阵。}
 \end{example}
-
 \begin{proofnote}{E-cTwoMixedOperators}{complete}
 分裂 Cartan 的正分支 $A$ 单连通，提升后与有限符号部分的全逆像交换，因为该交换子连续并落入离散核。符号部分提升的有限群正则表示中有负核型，取其任一简单成分，再张 $A$ 上微分为 $\lambda$ 的字符即给 genuine Cartan 数据。无虚根，参数的虚根修正为零。用标准内积，长根 $2e_i$ 的余根为 $e_i$，短根的余根等于自身。四个正根与 $\lambda$ 的余根配对依次为 $3/2,1,1/2,5/2$，均非零。对长根检验二倍配对，对短根检验原配对，得到所列两个整根集。由 6.9 长实根的 parity 等价于配对是非整数的半整数，故只有第一根通过。9.4 在通过的非整实根上用跨参数的算子，在未通过的整实根上作用为负恒等；前者的平方由 9.5 给出。
 \end{proofnote}
@@ -362,61 +623,9 @@ RT05 9.8 从 RT00 命题 7.10 与推论 7.11 取各根型递推，其调用满�
 \evidence{derived}
 \audit{此处在真实分裂 Cartan 计算。两个整数格陪集各固定一位坐标为半整数，两个非整长反射各自仍可保持其所在陪集。}
 \end{lemma}
-
 \begin{proofnote}{E-cTwoSplitLabels}{complete}
 裂 Cartan 的紧部分由两个符号反射生成。在上述紧覆盖内，它们的提点 $m_1,m_2$ 交换，平方都为核元 $z=(I,-1)$。有限逆像恰有八元，其四个 genuine 字符可独立给 $m_j$ 指定 $\pm i$；正分支由微分唯一确定。正则参数的 Weyl 稳定子平凡，已固定正室后这四个字符互异。在 $\lambda$ 处反射改变权 $s_{2e_1}\lambda-\lambda=-3e_1$，属于 $Sp(4,\mathbb C)$ 的整权格 $\mathbb Z^2$。RT05 3 节及 4.1 给 cross action 的字符改变量，此处没有虚根修正，张量的 $-3e_1$ 在第一符号元为 $-1$，第二为 $1$。将微分权归一回原正室的 Weyl 代表可取第一辛平面的四分之一周旋转；其提升与 $m_1,m_2$ 在同一提升紧环面内交换。故数字如题。交换两坐标后 $\lambda$ 等于 $\nu+e_2$，这给 RT05 第 3 节的另一格陪集；$\nu$ 严格占优。在 $\nu$ 处差权为 $-e_2$，同一计算只翻第二符号。
 \end{proofnote}
-
-\begin{proposition}[混合整性纤维的四个二元块及算子列]\label{E-cTwoCayleyTable}
-\uses{E-cTwoSplitLabels,E-differential,E-family,E-quadratic,E-parityTest,E-mpRankOneSeed,E-connectedLowest}
-在 $\nu=(1,1/2)$ 纤维记上述裂参数为 $p_{a,b}$，$a,b\in\{\pm1\}$。取 $\alpha=2e_2$、$r=2e_1$。将第二实辛平面的裂方向逆 Cayley 为正向角坐标的紧圈。$p_{a,b}$ 的唯一逆 Cayley 参数 $d_{a,b}$ 仍在 $m_1$ 上取 $ia$，在第一正实方向的微分为 $1$；在第二紧圈的实际字符为 $\theta\mapsto\exp(-3ib\theta/2)$，其无穷小参数第二坐标为 $-b/2$。每对 $\{p_{a,b},d_{a,b}\}$ 是一个完整的块。在这些参数向量上
-\[
- T_\alpha p_{a,b}=-p_{a,-b}+(u-1)d_{a,-b},\qquad
- T_\alpha d_{a,b}=p_{a,-b}+d_{a,-b},\qquad
- T_r p_{a,b}=-p_{a,b},\quad T_r d_{a,b}=-d_{a,b}.
-\]
-\record{E-cTwoCayleyTable}{RT05 sections 5--6, Lem. 6.14(g,h), Thm. 7.8, Def. 9.4; RT00 section 4 pp. 266--268 applied in the rank-one Levi}{covers.cTwoMixedCayleyTable}
-\evidence{derived}
-\audit{只列出与四个指定裂参数相连的块。这里非整根为绝对简单根，Cayley 可在标准 Levi 内作。原代表 $(3/2,1)$ 的 $2e_1$ 是扩大整系的简单根而非该正室的绝对简单根；搬运这张混合 Cartan 表到原代表，还须比较改变正室的匹配。}
-\end{proposition}
-
-\begin{proofnote}{E-cTwoCayleyTable}{complete}
-此处 $Mp(4,\mathbb R)$ 连通、半单且中心有限；由 \ref{E-connectedLowest} 在调用 RT05 7.8 判块以前满足 6.15。
-用保持第一条实各向同性直线的抛物，Levi 的实际因子是第一坐标的 $GL_1(\mathbb R)$ 和第二辛平面的 $Sp(2,\mathbb R)$。各因子的提群交换：第一正分支及其符号元在基群与第二个连通因子交换，交换子取离散值，对连通的第二提群恒为一。两端核相同，故 Levi 逆像是两提群的中心积。固定第一端的 genuine 角色 $m_1\mapsto ia$，正分支取一次幂。与第二端的 genuine 模张量时，对角核平凡。对绝对简单根 $2e_2$ 的 Hecht--Schmid 关系在第二端的 $Mp(2,\mathbb R)$ 取，张量第一端角色，再由该 Levi 归一化诱导到全群。归一化诱导的分步同构给全群相应标准模，第一端的离散字符在这一步保持；诱导取等式的每一项，故给 RT05 第 5 节定义逆 Cayley 的同一简单根恒等式。也可在此 Levi 按 RT00 第 4 节将同一中心作用的紧、裂参数匹配，再用 6.14(h) 的单值性。
-第二平面在紧模型中只有一对虚根 $\pm2e_2$，为非紧虚根。绝对值为 $1/2$ 的两种紧方向参数经微分修正分别给实际权 $+3/2,-3/2$。在正向 $\pi$ 旋转 $m_2$ 上的值分别为 $-i,+i$。由于这是第二 Levi 因子的中心元，该因子中恰有一个紧参数可与给定 $ib$ 配对，故实际权为 $-3b/2$。在全群混合 Cartan 上交叉短根为复型，不计入虚根微分修正，第一坐标仍为 $1$。四个混合参数互异：固定正的实坐标后，实 Weyl 共轭不能交换实与紧性质，在第二辛平面保持辛形式的实变换也不能反转紧圈的取向。
-在两种 Cartan 上，余根数值的短根部分均非整亦不在扩大整系，两条长根中只有第二条实根通过 parity 或为非紧虚根。第一条始终是未通过 parity 的整实根。因而按 7.8 的块生成关系，没有别的整复根跨越或允许的 Cayley 步进出此对；6.14(g,h) 保证正逆匹配都是单值。该引理还使跨第二壁的反射与这次 Cayley 匹配相容。对上一引理已求出的 $p_{a,b}\mapsto p_{a,-b}$ 用同一匹配，即得 $d_{a,b}\mapsto d_{a,-b}$。代入 9.4 的非整实根、非整非紧虚根和整实根未过 parity 三行，得到四式。
-\end{proofnote}
-
-\begin{example}[完整 $C_2$ 扩大根系的两条相邻墙]\label{E-cTwoAdjacentWalls}
-\uses{E-cTwoSplitLabels,E-cTwoCayleyTable,E-cayleyFibres,E-differential,E-quadratic,R-principalLadder}
-另取 $\Lambda=(3/2,1/2)$ 的分裂 $Mp(4,\mathbb R)$ 参数 $p_{a,b}$，仍按两提点上的值 $ia,ib$ 编号。现在扩大整根系为整个 $C_2$，其相邻简单根是短根 $\beta=e_1-e_2$ 与长根 $\alpha=2e_2$。记 $d_{a,b}$ 为第一裂方向权改取 $3/2$、其余如 \ref{E-cTwoCayleyTable} 的混合参数。记 $y$ 为 Siegel Levi 的复数乘法 Cartan 的参数：在提群 $(rR_\theta,\eta)$（$r>0,\ \eta=\pm1$）上字符为 $\eta\,r^2e^{2i\theta}$，其中 $R_\theta\in SO(2)$ 为旋转；取反方向的 $-2$ 紧权与之共轭。两算子在四个裂参数处的列为
-\[
- T_\alpha p_{a,b}=-p_{a,-b}+(u-1)d_{a,-b},\qquad
- T_\beta p_{a,b}=
- \begin{cases}
-  -p_{a,b},&a\ne b,\\
-  (u-1)p_{a,a}-p_{-a,-a}+(u-1)y,&a=b .
- \end{cases}
-\]
-此外 $T_\beta y=y+p_{+,+}+p_{-,-}$。两条墙来自不交换的根反射。此处只计算所列参数向量上的作用。
-\record{E-cTwoAdjacentWalls}{RT05 Defs. 4.1, 5.1 and 9.4, Lem. 6.14(e,h); RT00 rank-one calculation and direct Siegel Levi parity}{covers.cTwoAdjacentWallInputs}
-\evidence{derived}
-\audit{跨长墙保持覆盖核的负号，但翻转一个裂符号后，投影到 $-I$ 的中心元也变号；须区别同一纤维中的不同块。逐根二次关系不能单独推出两个非交换算子之间的关系。}
-\end{example}
-
-\begin{proofnote}{E-cTwoAdjacentWalls}{complete}
-两个长根的余根配对为 $3/2,1/2$，短根为 $1,2$，故 $\alpha$ 非整而 $\beta$ 整。$\alpha$ 在绝对正系中仍简单，\ref{E-cTwoCayleyTable} 中的第一裂因子微分虽由 $1$ 换为 $3/2$，该次简单根匹配完全在第二平面的 $Mp(2)$ 进行，所以长墙列如上。
-$\beta$ 的标准 Levi 是以 $g,(g^{-1})^{\mathsf t}$ 作用在两拉格朗日平面上的 $GL(2,\mathbb R)$。其派生 $SL(2,\mathbb R)$ 的紧圈在 $U(2)$ 内是实矩阵 $R_\theta$，行列式恒一，故连续单位提升为 $(R_\theta,1)$。整条圈在提群中闭合，派生群的连通提升为线性 $SL(2,\mathbb R)$。其中的秩一元为 $(-I,1)=zm_1m_2$，作用值为 $ab$。在此归一化的线性主系列中参数为 $1$，\ref{R-principalLadder} 的升降系数在权 $\pm2$ 与相邻权之间出现零当且仅当紧权为偶格；换言之，该实单根通过 parity 当且仅当 $ab=1$。相应紧方向的离散参数有实际权 $2$ 或 $-2$。在该 Levi 内的负行列式反射互换这两个权，归为同一共轭类。其正实中心微分为 $3/2+1/2=2$；椭圆 Cartan $rR_\theta$ 上的覆盖沿上述紧圈及正实分支均劈裂，另乘核的符号 $\eta$，便得 $y$ 的实际字符。此处改变 Cartan 后唯一的正虚根为非紧根，微分修正把秩一参数 $1$ 变为实际权 $2$。在标准 Levi 做这次简单 Cayley，再作归一化抛物诱导给出全群的同一简单根匹配。
-裂端的 $\beta$ 反射按 4.1 张量整权 $-e_1+e_2$，翻转两个符号，归一回正室时另交换两个坐标，故 $s_\beta\times p_{a,b}=p_{-b,-a}$。若 $a=b$，结果与原参数不等价，6.14(d,e) 给通过 parity 的短实根为 II 型，逆 Cayley 单值为 $y$，而 $y$ 的正 Cayley 正好给出上述两个裂参数。代入 9.4(a2)、(c2 integral)、(c1 integral) 即得所述各列。若令 $p=p_{+,+}$、$p'=p_{-,-}$，还可独立检验 $(T_\beta-u)y=(1-u)y+p+p'$，而 $(T_\beta-u)p=(T_\beta-u)p'$ 等于此向量的负数，故这三列满足整根的二次式。
-\end{proofnote}
-
-\begin{problem}[扩展算子与规范基]\label{E-recursion}
-\uses{E-descentKey,E-barResidual,E-cTwoCayleyTable,E-cTwoAdjacentWalls}
-在参数族的自由模上以扩大整根系与根类型给生成算子。所求元素有指定首项、上三角次数界、对偶不变。要从实际参数构造对偶和每个元素，并证每次下降严格、换下降根所得相同。
-\record{E-recursion}{RT05 Def. 9.4, Prop. 9.5, Cor. 9.6}{covers.recursion}
-\evidence{gap}
-\audit{特征 $\rho/2$ 的 $Mp(2,\mathbb R)$ 已在 \ref{E-mpRankOneOperator} 与 \ref{E-mpRankOneKlv} 逐列计算。项目比较。RT05 在 9.10 证明中已由几何取得 $D$ 与规范元素；9.6、9.8 给条件唯一性及长度归纳。本书还须把这一几何识别接到实际参数的枚举与全部根型公式。不同下降选择若均满足同一规范条件即由唯一性相合。}
-\end{problem}
 
 \begin{theorem}[相邻不可约模的扩张奇偶]\label{E-extParity}
 \uses{E-family,E-extendedLength}
@@ -425,7 +634,6 @@ $\beta$ 的标准 Levi 是以 $g,(g^{-1})^{\mathsf t}$ 作用在两拉格朗日�
 \evidence{conditional}
 \audit{条件命题；沿用 §6 的群类、假设 6.15 与正则参数族。差为奇数只是必要条件。}
 \end{theorem}
-
 \begin{proofnote}{E-extParity}{reference}
 RT05 定理 8.1 的奇偶性论证同时跟踪简单对象、幂零上同调及墙穿越的组成因子，外层归纳通过 $\theta$ 稳定抛物下降到较小的 Levi，内层归纳下降参数长度。8.2 将秩一初值分为短根的线性计算与长根的 metaplectic 计算；从 Levi 回到原群时用扩展整长度而非普通整长度。由 8.1(b) 对非零的一阶扩张取出奇差。文中 9.10 证明说明墙函子的半单性与 9.9 的系数比较须同步建立，不能把二者各用另一者单独推出。
 \end{proofnote}
@@ -445,7 +653,6 @@ RT05 定理 8.1 的奇偶性论证同时跟踪简单对象、幂零上同调及�
 \audit{文献结果附原文群类条件。RT05 已给几何存在性论证；本书仍需将各实际参数和组合实现与该模型一一对应。}
 \evidence{conditional}
 \end{theorem}
-
 \begin{proofnote}{E-geometricExistence}{reference}
 RT05 第 944--945 页先以保持整根的交织不变性作有理扰动，使 $n(\nu-\rho)$ 成为线丛 $L$ 的权。此处 $L^\times$ 表示删去零截面的总空间。取 $H=\mathbb C^\times\times\widetilde K_\mathbb C$，第一因子在纤维按 $z^n$ 作用。ABV 命题 17.5 的比较将扭曲微分算子模的问题转到 $L^\times$ 上的普通算子层，同时固定相应的单值化数据。用 Riemann--Hilbert 函子保留其反变约定，ABV 引理 17.9 将轨道系数与 genuine 参数对应。这里覆盖核可在纤维非平凡作用；忘记核作用会丢失所求参数。
 在此模型上，RT05 诉诸 BBD 第 6 节的有限域比较；混合结构的 Frobenius 分次记录形式变量，Verdier 对偶及中间延拓实际存在。IC 的支撑、开层正规化与次数界给 9.6 的三角候选，再以组合唯一性认出其系数。这比强行将非整简单算子纳入普通 Hecke 代数更适合该群类。上述论证依赖几何比较及权理论，本书未把这两项重证；有限域模型的选择也不是枚举输入的替代。
@@ -458,7 +665,6 @@ RT05 第 944--945 页先以保持整根的交织不变性作有理扰动，使 $
 \evidence{conditional}
 \audit{文献定理，原文 9.9 将比较归于 RT00 7.12；本书须补全部消失与归纳比较。(9.1) 的次数及余维已登记。}
 \end{theorem}
-
 \begin{proofnote}{E-cohomology}{reference}
 取 $\delta$ 所对应简单对象及其几何中间延拓。E-geometricExistence 的实现把 (9.1) 所指定的幂零上同调重数与轨道上分次限制相对照，Hodge 或 IC 的普通总维数不足以确定这些次数。RT05 9.9 依 RT00 7.12 认出该分次给出满足规范条件的系数；9.10 证明末说明参与此步的墙函子半单性与几何比较共同建立。故本书调用这个联合比较后可用 E-canonicalUniqueness 识别 $Q=P$。没有单独假设墙函子半单来反证自身。
 \end{proofnote}
@@ -470,65 +676,12 @@ RT05 第 944--945 页先以保持整根的交织不变性作有理扰动，使 $
 \evidence{conditional}
 \audit{保留 RT05 子模规范；须独立建立覆盖版的几何范畴。}
 \end{theorem}
-
 \begin{proofnote}{E-character}{reference}
 在 E-geometricExistence 的真正等变局部系统标签下，ABV 17.9 使标准/简单两端的轨道局部系统都可辨认。RT05 9.10 将 IC 的分次限制用 9.9 写成 $P_{\gamma,\delta}$。在 Grothendieck 群中取 Euler 特征时，分次变量特化为一，按 (1.2) 的标准子模规范，相对长度给因子 $(-1)^{\ell(\delta)-\ell(\gamma)}$。得到的是简单类的标准展开；要换为合成重数须在同一块作基变换求逆。此路同时使用几何范畴与真正中心字符；单凭改变分母的符号推不出公式。
 \end{proofnote}
 
-\section{真正秩一块的非整算例}\label{sec:cover-rank-one-kl}
+\section{Duality and lifting of characters}\label{sec:E-dualTest}
 
-\begin{example}[半整特征上的四个参数]\label{E-mpRankOneSeed}
-\uses{R-weights,E-extendedRoots,E-extendedLength,E-parityTest}
-令 $\widetilde G=Mp(2,\mathbb R)$ 为 $SL(2,\mathbb R)$ 的连通二重覆盖，取唯一正绝对根 $\alpha$，$\rho=\alpha/2$，$\lambda=\rho/2$。用 Cayley 变换识别紧、裂 Cartan 上的根。此时 $\langle\lambda,\alpha^\vee\rangle=1/2$，普通整根集为空，扩展整根集为 $\{\alpha,-\alpha\}$。用 $d_+,d_-$ 标记紧 Cartan 的两个离散系列参数，$p_+,p_-$ 标记裂 Cartan 的两个主系列参数，约定正向 Cayley 把 $d_\varepsilon$ 送至 $p_\varepsilon$，$\varepsilon\in\{+,-\}$。每个符号给一个块，两个块的 genuine 中心字符相反。两种长度在 $d_\varepsilon$ 上为零，在 $p_\varepsilon$ 上为一。同一块中 $d_\varepsilon<p_\varepsilon$。反射的 cross action 在紧、裂两端均交换符号。
-\record{E-mpRankOneSeed}{AT12 section 10.1, example at rho/2; RT00 section 4, Prop. 4.1 and Cayley relations, pp. 266--268; RT05 Def. 6.7}{covers.mpRankOneSeed}
-\evidence{source}
-\audit{正负指 RT00 两对互相关联的参数；若把投影到 $-I$ 的四阶元换为其逆，中心字符的 $i,-i$ 数字随之对调。这里在两块之和上计算非整算子。}
-\end{example}
-
-\begin{proofnote}{E-mpRankOneSeed}{reference}
-AT12 的 $SL(2,\mathbb R)$ 例把这个实际无穷小特征列为 $\rho/2$。RT00 命题 4.1 给出两个紧和两个裂参数；第 268 页的正、逆 Cayley 及 cross action 关系固定这里的配对。R-weights 的四阶元平方为覆盖核的生成元，其在 genuine 模上的两个中心字符值必为 $i,-i$。计算扩展整长度时，紧 Cartan 上 $\theta\alpha=\alpha$ 且裂秩为零；裂 Cartan 上 $\theta\alpha=-\alpha$ 且裂秩为一，E-extendedLength 给 $(1+1)/2=1$。通常长度也分别为零、一（命题 4.1）。由 E-order 的非紧虚根 Cayley 上升得到所列比较，根配对直接给普通及扩展整根集。
-\end{proofnote}
-
-\begin{proposition}[非整生成元的四阶矩阵]\label{E-mpRankOneOperator}
-\uses{E-mpRankOneSeed,E-quadratic}
-取基顺序 $(d_+,p_+,d_-,p_-)$，矩阵第 $j$ 列为第 $j$ 个基向量的像。在参数自由模 $\mathbb Z[u,u^{-1}]^4$ 上，唯一简单反射的算子为
-\[
- T=\begin{pmatrix}0&B\\ B&0\end{pmatrix},
- \qquad B=\begin{pmatrix}1&u-1\\1&-1\end{pmatrix},\qquad T^2=uI_4 .
-\]
-\record{E-mpRankOneOperator}{RT00 pp. 267--268, Def. 7.4(d1 long, d2 long); RT05 Def. 9.4, pp. 941--942}{covers.mpRankOneCrossMatrix}
-\evidence{derived}
-\audit{这是作用在两块的标准参数自由模上的算子，行列与不可约的合成重数无关。若只取同一中心字符的两个参数，$T$ 的像会落到另一块。}
-\end{proposition}
-
-\begin{proofnote}{E-mpRankOneOperator}{complete}
-令 $-\varepsilon$ 表示另一符号。长非整虚根一行给
-$T d_\varepsilon=p_{-\varepsilon}+d_{-\varepsilon}$；同一根经 Cayley 成为满足 parity 的长非整实根，后一行给 $T p_\varepsilon=-p_{-\varepsilon}+(u-1)d_{-\varepsilon}$。符号来自先作 cross action 再作相应的 Cayley 或逆 Cayley。把四个像按给定次序排成列，即得上述矩阵。在每一对二维坐标内 $B^2$ 的两个对角系数都是 $1+(u-1)=u$，两个非对角系数均相消，故 $T^2=uI_4$。
-\end{proofnote}
-
-\begin{proposition}[从非整算子算出规范列和两种重数矩阵]\label{E-mpRankOneKlv}
-\uses{E-mpRankOneOperator,E-canonicalUniqueness,E-character}
-在 E-mpRankOneOperator 的顺序下，规范列为 $C_{d_\varepsilon}=d_\varepsilon$、$C_{p_\varepsilon}=p_\varepsilon+d_\varepsilon$，两个非对角 KLV 多项式均为常数一。设 $X_j$ 为 RT05 规范的标准模，$J_j$ 为相应的不可约模。按 $[J_j]=\sum_i M_{ij}[X_i]$ 及 $[X_j]=\sum_i m_{ij}[J_i]$ 排矩阵，有
-\[
- P(u)=m=\operatorname{diag}(U,U),\qquad
- M=\operatorname{diag}(U^{-1},U^{-1}),\qquad
- U=\begin{pmatrix}1&1\\0&1\end{pmatrix},\quad
- U^{-1}=\begin{pmatrix}1&-1\\0&1\end{pmatrix}.
-\]
-\record{E-mpRankOneKlv}{RT00 Prop. 4.1, Prop. 7.7 and Cor. 7.8; RT05 Cor. 9.6 and Thm. 9.10}{covers.mpRankOneCanonicalMatrices}
-\evidence{derived}
-\audit{这里只对这两个二元块有 $P(u)=m$ 这个数值巧合。矩阵比较采用标准参数作行、不可约作列的 $M$，其逆才是标准模的合成矩阵。}
-\end{proposition}
-
-\begin{proofnote}{E-mpRankOneKlv}{complete}
-作半线性对偶时取 $\overline u=u^{-1}$。紧参数极小且长度为零，故 $D d_\varepsilon=d_\varepsilon$。按 RT00 7.7 的长根规则 $D T=u^{-1}T D$，而 $p_\varepsilon=T d_{-\varepsilon}-d_\varepsilon$，所以
-\[
- D p_\varepsilon=u^{-1}p_\varepsilon+(u^{-1}-1)d_\varepsilon .
-\]
-这些条件在秩一中也直接给存在性：取由 $d_+,d_-,Td_+,Td_-$ 组成的另一组基，将 $D$ 半线性延拓，分别固定前两个基向量、在后两个上乘 $u^{-1}$。因 $T^2=uI$，在 $Td_\varepsilon$ 上等式 $DT=u^{-1}TD$ 的两边都是 $u^{-1}d_\varepsilon$，故该等式在全模成立。两次施行也在全模给恒等。于是 $D(p_\varepsilon+d_\varepsilon)=u^{-1}(p_\varepsilon+d_\varepsilon)$。其首项为一，另一个系数次数为零，正合长度差一时的上界；E-canonicalUniqueness 确定这就是所求规范列。在 $u=1$ 处特化并给长度差一的项乘负号，得 $[J_{p_\varepsilon}]=[X_{p_\varepsilon}]-[X_{d_\varepsilon}]$，而 $[J_{d_\varepsilon}]=[X_{d_\varepsilon}]$。反解得 $m$。这两条展开也与 RT00 命题 4.1 从实际表示得到的特征标公式相符。
-\end{proofnote}
-
-\section{对偶与提升}\label{sec:E-dualTest}
 \begin{theorem}[从一个正则字符识别对偶块]\label{E-dualTest}
 \uses{E-rigidity,V-block}
 两侧均为 AT12 单根长线性实约化群的 admissible 二重覆盖。第一侧固定 genuine 正则块和其中一个 weakly minimal 正则字符 $\gamma$，即没有满足 parity 的实半整根。第二侧给 genuine 正则字符 $\gamma'$。记 $\Delta(\lambda)$ 为整根，$\Delta_{1/2}(\lambda)=\Delta(2\lambda)$，$\mathfrak h'_d$ 为第二侧 Cartan 在导代数内的部分。若有线性同构
@@ -541,7 +694,6 @@ $T d_\varepsilon=p_{-\varepsilon}+d_{-\varepsilon}$；同一根经 Cayley 成为
 \evidence{source}
 \audit{比较的是导 Cartan 与余根张成空间；反交换使虚根与实根互换。此判据输入第二侧的实际群和字符。}
 \end{theorem}
-
 \begin{proofnote}{E-dualTest}{reference}
 AT12 8.7 将 weakly minimal 字符的判据扩到该块的 Cayley 和 cross action 参数，8.8 再扩到半整根的整个参数族。由两个根系识别，两侧用同一个扩展算子代数。按 (8.16) 取第一侧标准参数基的对偶基，乘长度给出的符号后送到第二侧标准参数基。由 8.8(a--c) 验证此映射与每个生成算子相容，从自由模的双射提升为算子模同构，即得所需对偶。比较 Lie 代数的根数目只给出可能的线性对应，不能代替对 Cayley 分支的检查。
 \end{proofnote}
@@ -553,7 +705,6 @@ AT12 8.7 将 weakly minimal 字符的判据扩到该块的 Cayley 和 cross acti
 \evidence{conditional}
 \audit{存在性见 1.1，构造见 9.8。8.6 的判据只需 (8.8)；反向再作一次不保证返回原块，特别是非整参数。}
 \end{theorem}
-
 \begin{proofnote}{E-dual}{reference}
 8.6 是已给第二个 genuine 字符时的判别，存在性还须用 AT12 第 9 节的构造。先处理导群及其单连通覆盖，选与第一侧参数满足根系和对合条件的对偶实形式，匹配 weak bigrading；9.8 选择使提升非零的 lifting data，再取某个 genuine 成分进入第二块。此时用 E-dualTest，所得离散参数配对把第一侧合成系数变为第二侧带符号的特征标系数。反向是否恢复原块须重新验证全部输入。
 \end{proofnote}
@@ -578,7 +729,6 @@ c_G^{-1}\sum_{\mathcal O^{\mathrm{st}}}
 \audit{只对强正则集上有限轨道和断言。局部可积延拓、中心微分方程和虚特征标的整性另有文献定理。}
 \evidence{derived}
 \end{corollary}
-
 \begin{proofnote}{E-kernelSign}{complete}
 定义中的匹配稳定类仅由目标投影决定，而 $p(z\widetilde g)=p(\widetilde g)$，故两次计算使用同一个有限集合。转移因子在上述两片间相差 $-1$；每个源稳定类上的 $\Theta$ 值和归一化常数均相同。逐项提出符号即得首式。集合为空时两边都为空和。若两片在共轭下相遇，所得数既共轭不变又变号，故此处也只能为零。
 \end{proofnote}
@@ -590,7 +740,6 @@ c_G^{-1}\sum_{\mathcal O^{\mathrm{st}}}
 \evidence{source}
 \audit{环面实点允许不连通。目标的中心角色标记不可约表示，该表示的维数可能大于一。推广至有根群的虚特征标须另用 \ref{E-transfer}。}
 \end{proposition}
-
 \begin{proofnote}{E-torusLiftSpectrum}{complete}
 无根时没有 Weyl 分母，固定 $u\in S$ 后，求和指标为 $hN$，权乘以 $\psi$ 是 $\widetilde\chi(u)(\psi/\chi)(h)$ 再乘 $N$ 上的角色值。有限群正交性使和为零或 $|N|\eta(u)$，在 $S$ 之外是空和。在后种情形，$\eta$ 良定义且 genuine。$Z/S$ 有限交换，$\eta$ 可延拓到 $Z$：逐个加入循环商的生成元，给它指定其幂的角色值的相应次根。因 $S$ 开，延拓连续；所有选择相差 $Z/S$ 的角色。对每个延拓 $\zeta$，由 \ref{R-central} 在 AH 所用非退化交换子条件下得唯一简单表示，维数 $d=[\widetilde H:Z]^{1/2}$，其迹在 $Z$ 上为 $d\zeta$，中心外因交换子变号而消失。将这些迹相加，有限商角色的正交性使和在 $Z\setminus S$ 也为零，在 $S$ 上为 $d[Z:S]\eta$。由 (8.2)、(10.10) 的环面归一化，$|N|/c_H=d[Z:S]$，故此和就是提升。各中心延拓互异，重数均一。
 \end{proofnote}
@@ -602,7 +751,6 @@ c_G^{-1}\sum_{\mathcal O^{\mathrm{st}}}
 \evidence{derived}
 \audit{这里只取第 10 节的环面算子，根集为空，$\widetilde\chi$ 定义在覆盖中心。本例分别检验二挠消去、核的 genuine 性和非交换覆盖表示的维数。}
 \end{example}
-
 \begin{proofnote}{E-splitTorusLift}{complete}
 指数在两组符号位中双线性，故给出二余循环。两个坐标反射的提升平方为一，交换子为负核元，生成八阶二面体群。覆盖为此有限群与 $(\mathbb R_{>0})^2$ 的直积。平方映射像为正分支，核 $N=\{\pm1\}^2$；交替交换子在符号商上非退化，故 $S=Z=(\mathbb R_{>0})^2\times\{\pm1\}$。因此 $d=2$、$[Z:S]=1$、$c_H=4/2=2$。把两个坐标反射送到 $\left(\begin{smallmatrix}1&0\\0&-1\end{smallmatrix}\right)$ 和 $\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$，核元送到 $-I$，正分支平凡作用。两个矩阵满足上述关系，且第二个互换第一个的两条特征线，故表示不可约。其中心角色正是所需唯一延拓，矩阵迹给所列数值。若改取非平凡符号角色，则其限制到 $N$ 与 $\chi$ 不同，四个平方原像的贡献相消。
 \end{proofnote}
@@ -614,21 +762,8 @@ c_G^{-1}\sum_{\mathcal O^{\mathrm{st}}}
 \evidence{derived}
 \audit{同一非零提升有两个不同的 genuine 中心角色，重数各一。覆盖虽不劈裂，覆盖群仍为交换线性 Lie 群。}
 \end{example}
-
 \begin{proofnote}{E-fourthRootLift}{complete}
 $-1\in H$ 的两个提点 $(1,\pm i)$ 阶数均为四，故群截面不存在。这里 $Z=\widetilde H$，$S=\mathbb R_{>0}\times\mu_2$，平方核 $N=\{\pm1\}$。故 $[Z:S]=2$、$d=1$、$c_H=1$。取平凡源角色时，中心延拓必须在 $\mathbb R_{>0}$ 上平凡，在 $z=-1$ 上为负一，恰有 $z$、$z^3$ 两项。其迹和在 $z=\pm i$ 时为零，在 $z=\pm1$ 时为 $\pm2$，与平方纤维的基数相合。若源是符号角色，纤维两项相消。覆盖群有忠实表示 $(r,z)\mapsto rz$，因此本例的 genuine 指核上的非平凡作用。
-\end{proofnote}
-
-\begin{proposition}[固定转移因子时的中央权扭转]\label{E-transferTwist}
-\uses{E-transferSum,E-transferEigen,E-transfer}
-取上述 admissible triple 和复代数角色 $\xi:G_{\mathbb C}\to\mathbb C^\times$，记 $\bar\xi_2$ 为 $\xi^2$ 在 $G_{\mathbb C}/C$ 上的下降。对稳定容许虚特征标 $\Theta$，固定 lifting data，有 $L(\bar\xi_2\Theta)=(\xi\circ p)L(\Theta)$。
-\record{E-transferTwist}{Adams--Herb 0809.1075v1, Def. 3.5, (9.11), Thms. 14.1 and 19.1; direct twist calculation}{covers.liftingSquareTwist}
-\evidence{derived}
-\audit{角色取于复群，故在稳定类上恒定。若源有无穷小特征，参数的输入位移为 $2d\xi$，提升非零时输出位移为 $d\xi$。}
-\end{proposition}
-
-\begin{proofnote}{E-transferTwist}{complete}
-$C$ 的元素平方为一，故 $\xi^2$ 有所述下降。对强正则目标 $\widetilde g$ 与任一匹配源代表 $h$ 取复提点 $s$。$s^2$ 与 $p(\widetilde g)$ 复共轭，故 $\bar\xi_2(h)=\xi(s)^2=\xi(p(\widetilde g))$。这里允许 $h$ 没有实提点。在 (9.11) 有限和中提出这个公共因子即得正则值的等式，空和也成立。张量一维表示保留虚特征标，源端乘数稳定，目标端乘数在核上平凡。由 \ref{E-transfer} 及局部可积性，这给分布相等。输入张量角色将参数平移 $2d\xi$，同一 lifting data 的 $\mu$ 不变，代入 $(\nu-\mu)/2$ 即得输出位移。
 \end{proofnote}
 
 \begin{theorem}[本征参数随提升的变化]\label{E-transferEigen}
@@ -638,7 +773,6 @@ $C$ 的元素平方为一，故 $\xi^2$ 有所述下降。对强正则目标 $\w
 \evidence{source}
 \audit{平方微分给因子二；还须核实各 Cartan 的边界值。14.32 将稳定性的实际使用定位到 14.24。对 tempered 的保留，14.33 要求 $\mu$ 为纯虚中心泛函。}
 \end{theorem}
-
 \begin{proofnote}{E-transferEigen}{reference}
 AH 14.1 的困难在于沿半正则墙下降后仍能跨 Cartan 拼起不变本征分布。按 (9.11) 在固定 Cartan 的强正则室内先对有限和应用径向中心算子，平方映射在 Cartan 上的微分为二倍，lifting data 的微分贡献 $\mu$；中心参数因此为 $(\nu-\mu)/2$。这一步室内计算不能排除墙上支撑的项。须再调用 AH 14.24 的稳定性比较，如其注 14.32 所解释，才能取得全群延拓。E-kernelSign 检查正则部分的真正符号，无须另选平方根分支。
 \end{proofnote}
@@ -650,9 +784,19 @@ AH 14.1 的困难在于沿半正则墙下降后仍能跨 Cartan 拼起不变本�
 \evidence{source}
 \audit{源允许中心商的实点；导群 acceptable，根系 oddly laced，中心子群 $C$ 的元素平方为一，$C$ 包含于覆盖中心的像，且 3.13 定义的 $\zeta_2$ 在 $C\cap G_d$ 平凡（3.14(3a--c)）。}
 \end{theorem}
-
 \begin{proofnote}{E-transfer}{reference}
 AH 定理 19.1 先处理固定 lifting data 的稳定虚特征标，公式 (19.2) 在标准字符展开中辨认各 genuine 项；所得在强正则集的函数由特征标正则性唯一决定其分布。推论 19.11 对给定 genuine 标准模选择适合的源数据，使它以项出现。仅有正则集的变号性 E-kernelSign 与本征参数变化，并不蕴含整数系数或这一出现性。
+\end{proofnote}
+
+\begin{proposition}[固定转移因子时的中央权扭转]\label{E-transferTwist}
+\uses{E-transferSum,E-transferEigen,E-transfer}
+取上述 admissible triple 和复代数角色 $\xi:G_{\mathbb C}\to\mathbb C^\times$，记 $\bar\xi_2$ 为 $\xi^2$ 在 $G_{\mathbb C}/C$ 上的下降。对稳定容许虚特征标 $\Theta$，固定 lifting data，有 $L(\bar\xi_2\Theta)=(\xi\circ p)L(\Theta)$。
+\record{E-transferTwist}{Adams--Herb 0809.1075v1, Def. 3.5, (9.11), Thms. 14.1 and 19.1; direct twist calculation}{covers.liftingSquareTwist}
+\evidence{derived}
+\audit{角色取于复群，故在稳定类上恒定。若源有无穷小特征，参数的输入位移为 $2d\xi$，提升非零时输出位移为 $d\xi$。}
+\end{proposition}
+\begin{proofnote}{E-transferTwist}{complete}
+$C$ 的元素平方为一，故 $\xi^2$ 有所述下降。对强正则目标 $\widetilde g$ 与任一匹配源代表 $h$ 取复提点 $s$。$s^2$ 与 $p(\widetilde g)$ 复共轭，故 $\bar\xi_2(h)=\xi(s)^2=\xi(p(\widetilde g))$。这里允许 $h$ 没有实提点。在 (9.11) 有限和中提出这个公共因子即得正则值的等式，空和也成立。张量一维表示保留虚特征标，源端乘数稳定，目标端乘数在核上平凡。由 \ref{E-transfer} 及局部可积性，这给分布相等。输入张量角色将参数平移 $2d\xi$，同一 lifting data 的 $\mu$ 不变，代入 $(\nu-\mu)/2$ 即得输出位移。
 \end{proofnote}
 
 \begin{theorem}[半整 Cayley 序列仅依赖张成空间]\label{E-cayleySpan}
@@ -662,7 +806,6 @@ AH 定理 19.1 先处理固定 lifting data 的稳定虚特征标，公式 (19.2
 \evidence{source}
 \audit{已核。可施行性要求每一步在前一步的参数上成立；此命题保证的是特定 Cayley 标签与选择无关。}
 \end{theorem}
-
 \begin{proofnote}{E-cayleySpan}{reference}
 RT05 10.1 先用 Vogan IV 5.9 的秩一比较将目标归约为：存在整 Weyl 群元素，把两组根及其负根互相送到。可施行序列内的根正交；在相同跨度中用 $2\lambda$ 的整虚根系及紧/非紧分级，Vogan IV 5.8 的共轭性给这个 Weyl 元素。非整半整根的 Cayley 分支在此只有一个，故经共轭所得的迭代参数相同。若改用可双值的短根，仅有根空间的共轭不会决定局部系统的选择。
 \end{proofnote}
@@ -674,7 +817,6 @@ RT05 10.1 先用 Vogan IV 5.9 的秩一比较将目标归约为：存在整 Weyl
 \evidence{source}
 \audit{已核；11.2 的第二块多项式在原文也用 Q，须与 (9.1) 的同调定义分开。中心特征及对偶选择属于输入，这里与 AT12 的一般存在定理独立对接。}
 \end{theorem}
-
 \begin{proofnote}{E-glBlockInverse}{reference}
 RT05 10.4 以每个一般线性覆盖块的主系列为基点，10.8 在酉群覆盖块取离散系列基点；11.1 以相同半整非整根张成空间的 Cayley 标签匹配参数。选择无关性在 10.1 的可施行序列上验证。证明还须延长到整个参数族，在非整墙上核对交织算子。依 11.2，两边的规范基变换矩阵在反变配对下逆转置；在交换指标后须乘扩展整长度差给出的符号。此步骤必须用论文构造的两侧基及配对，普通同一块内的逆矩阵计算只能给出最后的坐标运算。
 \end{proofnote}
@@ -686,7 +828,6 @@ RT05 10.4 以每个一般线性覆盖块的主系列为基点，10.8 在酉群�
 \evidence{source}
 \audit{不能先用一个映射定义另一个映射。}
 \end{theorem}
-
 \begin{proofnote}{E-kp}{reference}
 RT05 12.2 首先把正则参数按整因子分解，归约到整情形。比较两个只差外自同构的主系列。按 (12.1--2)，两种对偶选择中，一条主系列提升为指定 genuine 主系列，另一条取零。由 (12.3--4) 的 Cayley 相容性及参数穷尽，这个首项选择控制其他可能非零的标准项。随后用 (12.5--7) 的归一化抛物诱导比较，把两种构造在标准项上的取值归约到各 Levi。按标准类的整基性，得到整个 Grothendieck 群上的等式。源端换外自同构会交换两种首项选择，故在没有固定选择时须保留两种答案。
 \end{proofnote}
@@ -698,7 +839,6 @@ RT05 12.2 首先把正则参数按整因子分解，归约到整情形。比较�
 \evidence{source}
 \audit{其余两根长型的格与映射用 1.7 另构；尤其 $Sp(2n)$ 例的通常坐标中参数映射是恒等。这些映射在 Cartan 上定义。}
 \end{theorem}
-
 \begin{proofnote}{E-shimuraLattice}{complete}
 对条目指定的单根长或 $G_2$ 格模型，$R^\vee\subset L\subset \tfrac12 R^\vee$，三者有相同实张成空间。两个参与相交的格都 $W$ 稳定，故 $L$ 稳定；$x\mapsto2x$ 单射且像包含 $2R^\vee$，所以余核有限。以余特征格描述分裂环面时，该整数线性映射正对应到 $\Psi$。在实点单位分支，取正实坐标的逐坐标对数，得到 $L\otimes\mathbb R\to R^\vee\otimes\mathbb R$ 的线性同构。在共同实空间的标识下它是二倍，故微分的转置同样是二倍。这给出实际参数变换，并保留实点分支上的有限指标问题。
 \end{proofnote}
@@ -710,7 +850,6 @@ RT05 12.2 首先把正则参数按整因子分解，归约到整情形。比较�
 \evidence{source}
 \audit{中间模型在正交侧用 1 节的覆盖；$SO(p,q)$ 指行列式一的全实点。换 $\psi$、判别式或正交侧分支需要重新标定。双射本身仅分类容许表示。}
 \end{theorem}
-
 \begin{proofnote}{E-oddTheta}{reference}
 Adams--Barbasch 先在 3.3 确定残余辛因子的判别式与较小签名，再以第 4 节的实际诱导数据分离一维、二维一般线性因子及残余因子。5.1 在另一侧加入对应的一维与二维诱导因子，保留正交覆盖上的指定扭转，从而构造使提升非零的签名与伙伴参数。5.2(6) 将此签名与最低紧型的调和性对接；6.2 给出集合上的双射。一般 Howe 图性质在一个固定对偶对上只给伙伴唯一，不能独自确定不同签名塔间的出现位置。
 \end{proofnote}
@@ -722,7 +861,105 @@ Adams--Barbasch 先在 3.3 确定残余辛因子的判别式与较小签名，�
 \evidence{source}
 \audit{Adams--Barbasch 固定 $\psi$ 和奇正交塔；双向酉性限指定紧型。}
 \end{theorem}
-
 \begin{proofnote}{E-shimura}{reference}
 ABPTV 的输入是带指定 pseudospherical 紧型的主系列成分和其正规化交织所得 Hermitian 型。其办法在选定 petite 紧型上计算型的限制：这些限制由 Weyl 群的低维算子给出，相关两群在 $d\Psi^t$ 传参后可作比较。ABPTV 1.4 在经典型据此得到所列包含。对辛群的指定 $\det^{1/2}$ 型，1.5 加入分裂奇正交侧的酉性检验及该伙伴与 Shimura 参数的一致性，才得到双向判据。仅从 E-oddTheta 的容许双射或前一个单向包含，无法推出逆向酉性。
 \end{proofnote}
+
+\section{A nonintegral genuine block in rank one}\label{sec:cover-rank-one-kl}
+
+\begin{example}[半整特征上的四个参数]\label{E-mpRankOneSeed}
+\uses{R-weights,E-extendedRoots,E-extendedLength,E-parityTest}
+令 $\widetilde G=Mp(2,\mathbb R)$ 为 $SL(2,\mathbb R)$ 的连通二重覆盖，取唯一正绝对根 $\alpha$，$\rho=\alpha/2$，$\lambda=\rho/2$。用 Cayley 变换识别紧、裂 Cartan 上的根。此时 $\langle\lambda,\alpha^\vee\rangle=1/2$，普通整根集为空，扩展整根集为 $\{\alpha,-\alpha\}$。用 $d_+,d_-$ 标记紧 Cartan 的两个离散系列参数，$p_+,p_-$ 标记裂 Cartan 的两个主系列参数，约定正向 Cayley 把 $d_\varepsilon$ 送至 $p_\varepsilon$，$\varepsilon\in\{+,-\}$。每个符号给一个块，两个块的 genuine 中心字符相反。两种长度在 $d_\varepsilon$ 上为零，在 $p_\varepsilon$ 上为一。同一块中 $d_\varepsilon<p_\varepsilon$。反射的 cross action 在紧、裂两端均交换符号。
+\record{E-mpRankOneSeed}{AT12 section 10.1, example at rho/2; RT00 section 4, Prop. 4.1 and Cayley relations, pp. 266--268; RT05 Def. 6.7}{covers.mpRankOneSeed}
+\evidence{source}
+\audit{正负指 RT00 两对互相关联的参数；若把投影到 $-I$ 的四阶元换为其逆，中心字符的 $i,-i$ 数字随之对调。这里在两块之和上计算非整算子。}
+\end{example}
+\begin{proofnote}{E-mpRankOneSeed}{reference}
+AT12 的 $SL(2,\mathbb R)$ 例把这个实际无穷小特征列为 $\rho/2$。RT00 命题 4.1 给出两个紧和两个裂参数；第 268 页的正、逆 Cayley 及 cross action 关系固定这里的配对。R-weights 的四阶元平方为覆盖核的生成元，其在 genuine 模上的两个中心字符值必为 $i,-i$。计算扩展整长度时，紧 Cartan 上 $\theta\alpha=\alpha$ 且裂秩为零；裂 Cartan 上 $\theta\alpha=-\alpha$ 且裂秩为一，E-extendedLength 给 $(1+1)/2=1$。通常长度也分别为零、一（命题 4.1）。由 E-order 的非紧虚根 Cayley 上升得到所列比较，根配对直接给普通及扩展整根集。
+\end{proofnote}
+
+\begin{proposition}[非整生成元的四阶矩阵]\label{E-mpRankOneOperator}
+\uses{E-mpRankOneSeed,E-quadratic}
+取基顺序 $(d_+,p_+,d_-,p_-)$，矩阵第 $j$ 列为第 $j$ 个基向量的像。在参数自由模 $\mathbb Z[u,u^{-1}]^4$ 上，唯一简单反射的算子为
+\[
+ T=\begin{pmatrix}0&B\\ B&0\end{pmatrix},
+ \qquad B=\begin{pmatrix}1&u-1\\1&-1\end{pmatrix},\qquad T^2=uI_4 .
+\]
+\record{E-mpRankOneOperator}{RT00 pp. 267--268, Def. 7.4(d1 long, d2 long); RT05 Def. 9.4, pp. 941--942}{covers.mpRankOneCrossMatrix}
+\evidence{derived}
+\audit{这是作用在两块的标准参数自由模上的算子，行列与不可约的合成重数无关。若只取同一中心字符的两个参数，$T$ 的像会落到另一块。}
+\end{proposition}
+\begin{proofnote}{E-mpRankOneOperator}{complete}
+令 $-\varepsilon$ 表示另一符号。长非整虚根一行给
+$T d_\varepsilon=p_{-\varepsilon}+d_{-\varepsilon}$；同一根经 Cayley 成为满足 parity 的长非整实根，后一行给 $T p_\varepsilon=-p_{-\varepsilon}+(u-1)d_{-\varepsilon}$。符号来自先作 cross action 再作相应的 Cayley 或逆 Cayley。把四个像按给定次序排成列，即得上述矩阵。在每一对二维坐标内 $B^2$ 的两个对角系数都是 $1+(u-1)=u$，两个非对角系数均相消，故 $T^2=uI_4$。
+\end{proofnote}
+
+\begin{proposition}[从非整算子算出规范列和两种重数矩阵]\label{E-mpRankOneKlv}
+\uses{E-mpRankOneOperator,E-canonicalUniqueness,E-character}
+在 E-mpRankOneOperator 的顺序下，规范列为 $C_{d_\varepsilon}=d_\varepsilon$、$C_{p_\varepsilon}=p_\varepsilon+d_\varepsilon$，两个非对角 KLV 多项式均为常数一。设 $X_j$ 为 RT05 规范的标准模，$J_j$ 为相应的不可约模。按 $[J_j]=\sum_i M_{ij}[X_i]$ 及 $[X_j]=\sum_i m_{ij}[J_i]$ 排矩阵，有
+\[
+ P(u)=m=\operatorname{diag}(U,U),\qquad
+ M=\operatorname{diag}(U^{-1},U^{-1}),\qquad
+ U=\begin{pmatrix}1&1\\0&1\end{pmatrix},\quad
+ U^{-1}=\begin{pmatrix}1&-1\\0&1\end{pmatrix}.
+\]
+\record{E-mpRankOneKlv}{RT00 Prop. 4.1, Prop. 7.7 and Cor. 7.8; RT05 Cor. 9.6 and Thm. 9.10}{covers.mpRankOneCanonicalMatrices}
+\evidence{derived}
+\audit{这里只对这两个二元块有 $P(u)=m$ 这个数值巧合。矩阵比较采用标准参数作行、不可约作列的 $M$，其逆才是标准模的合成矩阵。}
+\end{proposition}
+\begin{proofnote}{E-mpRankOneKlv}{complete}
+作半线性对偶时取 $\overline u=u^{-1}$。紧参数极小且长度为零，故 $D d_\varepsilon=d_\varepsilon$。按 RT00 7.7 的长根规则 $D T=u^{-1}T D$，而 $p_\varepsilon=T d_{-\varepsilon}-d_\varepsilon$，所以
+\[
+ D p_\varepsilon=u^{-1}p_\varepsilon+(u^{-1}-1)d_\varepsilon .
+\]
+这些条件在秩一中也直接给存在性：取由 $d_+,d_-,Td_+,Td_-$ 组成的另一组基，将 $D$ 半线性延拓，分别固定前两个基向量、在后两个上乘 $u^{-1}$。因 $T^2=uI$，在 $Td_\varepsilon$ 上等式 $DT=u^{-1}TD$ 的两边都是 $u^{-1}d_\varepsilon$，故该等式在全模成立。两次施行也在全模给恒等。于是 $D(p_\varepsilon+d_\varepsilon)=u^{-1}(p_\varepsilon+d_\varepsilon)$。其首项为一，另一个系数次数为零，正合长度差一时的上界；E-canonicalUniqueness 确定这就是所求规范列。在 $u=1$ 处特化并给长度差一的项乘负号，得 $[J_{p_\varepsilon}]=[X_{p_\varepsilon}]-[X_{d_\varepsilon}]$，而 $[J_{d_\varepsilon}]=[X_{d_\varepsilon}]$。反解得 $m$。这两条展开也与 RT00 命题 4.1 从实际表示得到的特征标公式相符。
+\end{proofnote}
+
+\begin{proposition}[混合整性纤维的四个二元块及算子列]\label{E-cTwoCayleyTable}
+\uses{E-cTwoSplitLabels,E-differential,E-family,E-quadratic,E-parityTest,E-mpRankOneSeed,E-connectedLowest}
+在 $\nu=(1,1/2)$ 纤维记上述裂参数为 $p_{a,b}$，$a,b\in\{\pm1\}$。取 $\alpha=2e_2$、$r=2e_1$。将第二实辛平面的裂方向逆 Cayley 为正向角坐标的紧圈。$p_{a,b}$ 的唯一逆 Cayley 参数 $d_{a,b}$ 仍在 $m_1$ 上取 $ia$，在第一正实方向的微分为 $1$；在第二紧圈的实际字符为 $\theta\mapsto\exp(-3ib\theta/2)$，其无穷小参数第二坐标为 $-b/2$。每对 $\{p_{a,b},d_{a,b}\}$ 是一个完整的块。在这些参数向量上
+\[
+ T_\alpha p_{a,b}=-p_{a,-b}+(u-1)d_{a,-b},\qquad
+ T_\alpha d_{a,b}=p_{a,-b}+d_{a,-b},\qquad
+ T_r p_{a,b}=-p_{a,b},\quad T_r d_{a,b}=-d_{a,b}.
+\]
+\record{E-cTwoCayleyTable}{RT05 sections 5--6, Lem. 6.14(g,h), Thm. 7.8, Def. 9.4; RT00 section 4 pp. 266--268 applied in the rank-one Levi}{covers.cTwoMixedCayleyTable}
+\evidence{derived}
+\audit{只列出与四个指定裂参数相连的块。这里非整根为绝对简单根，Cayley 可在标准 Levi 内作。原代表 $(3/2,1)$ 的 $2e_1$ 是扩大整系的简单根而非该正室的绝对简单根；搬运这张混合 Cartan 表到原代表，还须比较改变正室的匹配。}
+\end{proposition}
+\begin{proofnote}{E-cTwoCayleyTable}{complete}
+此处 $Mp(4,\mathbb R)$ 连通、半单且中心有限；由 \ref{E-connectedLowest} 在调用 RT05 7.8 判块以前满足 6.15。
+用保持第一条实各向同性直线的抛物，Levi 的实际因子是第一坐标的 $GL_1(\mathbb R)$ 和第二辛平面的 $Sp(2,\mathbb R)$。各因子的提群交换：第一正分支及其符号元在基群与第二个连通因子交换，交换子取离散值，对连通的第二提群恒为一。两端核相同，故 Levi 逆像是两提群的中心积。固定第一端的 genuine 角色 $m_1\mapsto ia$，正分支取一次幂。与第二端的 genuine 模张量时，对角核平凡。对绝对简单根 $2e_2$ 的 Hecht--Schmid 关系在第二端的 $Mp(2,\mathbb R)$ 取，张量第一端角色，再由该 Levi 归一化诱导到全群。归一化诱导的分步同构给全群相应标准模，第一端的离散字符在这一步保持；诱导取等式的每一项，故给 RT05 第 5 节定义逆 Cayley 的同一简单根恒等式。也可在此 Levi 按 RT00 第 4 节将同一中心作用的紧、裂参数匹配，再用 6.14(h) 的单值性。
+第二平面在紧模型中只有一对虚根 $\pm2e_2$，为非紧虚根。绝对值为 $1/2$ 的两种紧方向参数经微分修正分别给实际权 $+3/2,-3/2$。在正向 $\pi$ 旋转 $m_2$ 上的值分别为 $-i,+i$。由于这是第二 Levi 因子的中心元，该因子中恰有一个紧参数可与给定 $ib$ 配对，故实际权为 $-3b/2$。在全群混合 Cartan 上交叉短根为复型，不计入虚根微分修正，第一坐标仍为 $1$。四个混合参数互异：固定正的实坐标后，实 Weyl 共轭不能交换实与紧性质，在第二辛平面保持辛形式的实变换也不能反转紧圈的取向。
+在两种 Cartan 上，余根数值的短根部分均非整亦不在扩大整系，两条长根中只有第二条实根通过 parity 或为非紧虚根。第一条始终是未通过 parity 的整实根。因而按 7.8 的块生成关系，没有别的整复根跨越或允许的 Cayley 步进出此对；6.14(g,h) 保证正逆匹配都是单值。该引理还使跨第二壁的反射与这次 Cayley 匹配相容。对上一引理已求出的 $p_{a,b}\mapsto p_{a,-b}$ 用同一匹配，即得 $d_{a,b}\mapsto d_{a,-b}$。代入 9.4 的非整实根、非整非紧虚根和整实根未过 parity 三行，得到四式。
+\end{proofnote}
+
+\begin{example}[完整 $C_2$ 扩大根系的两条相邻墙]\label{E-cTwoAdjacentWalls}
+\uses{E-cTwoSplitLabels,E-cTwoCayleyTable,E-cayleyFibres,E-differential,E-quadratic,R-principalLadder}
+另取 $\Lambda=(3/2,1/2)$ 的分裂 $Mp(4,\mathbb R)$ 参数 $p_{a,b}$，仍按两提点上的值 $ia,ib$ 编号。现在扩大整根系为整个 $C_2$，其相邻简单根是短根 $\beta=e_1-e_2$ 与长根 $\alpha=2e_2$。记 $d_{a,b}$ 为第一裂方向权改取 $3/2$、其余如 \ref{E-cTwoCayleyTable} 的混合参数。记 $y$ 为 Siegel Levi 的复数乘法 Cartan 的参数：在提群 $(rR_\theta,\eta)$（$r>0,\ \eta=\pm1$）上字符为 $\eta\,r^2e^{2i\theta}$，其中 $R_\theta\in SO(2)$ 为旋转；取反方向的 $-2$ 紧权与之共轭。两算子在四个裂参数处的列为
+\[
+ T_\alpha p_{a,b}=-p_{a,-b}+(u-1)d_{a,-b},\qquad
+ T_\beta p_{a,b}=
+ \begin{cases}
+  -p_{a,b},&a\ne b,\\
+  (u-1)p_{a,a}-p_{-a,-a}+(u-1)y,&a=b .
+ \end{cases}
+\]
+此外 $T_\beta y=y+p_{+,+}+p_{-,-}$。两条墙来自不交换的根反射。此处只计算所列参数向量上的作用。
+\record{E-cTwoAdjacentWalls}{RT05 Defs. 4.1, 5.1 and 9.4, Lem. 6.14(e,h); RT00 rank-one calculation and direct Siegel Levi parity}{covers.cTwoAdjacentWallInputs}
+\evidence{derived}
+\audit{跨长墙保持覆盖核的负号，但翻转一个裂符号后，投影到 $-I$ 的中心元也变号；须区别同一纤维中的不同块。逐根二次关系不能单独推出两个非交换算子之间的关系。}
+\end{example}
+\begin{proofnote}{E-cTwoAdjacentWalls}{complete}
+两个长根的余根配对为 $3/2,1/2$，短根为 $1,2$，故 $\alpha$ 非整而 $\beta$ 整。$\alpha$ 在绝对正系中仍简单，\ref{E-cTwoCayleyTable} 中的第一裂因子微分虽由 $1$ 换为 $3/2$，该次简单根匹配完全在第二平面的 $Mp(2)$ 进行，所以长墙列如上。
+$\beta$ 的标准 Levi 是以 $g,(g^{-1})^{\mathsf t}$ 作用在两拉格朗日平面上的 $GL(2,\mathbb R)$。其派生 $SL(2,\mathbb R)$ 的紧圈在 $U(2)$ 内是实矩阵 $R_\theta$，行列式恒一，故连续单位提升为 $(R_\theta,1)$。整条圈在提群中闭合，派生群的连通提升为线性 $SL(2,\mathbb R)$。其中的秩一元为 $(-I,1)=zm_1m_2$，作用值为 $ab$。在此归一化的线性主系列中参数为 $1$，\ref{R-principalLadder} 的升降系数在权 $\pm2$ 与相邻权之间出现零当且仅当紧权为偶格；换言之，该实单根通过 parity 当且仅当 $ab=1$。相应紧方向的离散参数有实际权 $2$ 或 $-2$。在该 Levi 内的负行列式反射互换这两个权，归为同一共轭类。其正实中心微分为 $3/2+1/2=2$；椭圆 Cartan $rR_\theta$ 上的覆盖沿上述紧圈及正实分支均劈裂，另乘核的符号 $\eta$，便得 $y$ 的实际字符。此处改变 Cartan 后唯一的正虚根为非紧根，微分修正把秩一参数 $1$ 变为实际权 $2$。在标准 Levi 做这次简单 Cayley，再作归一化抛物诱导给出全群的同一简单根匹配。
+裂端的 $\beta$ 反射按 4.1 张量整权 $-e_1+e_2$，翻转两个符号，归一回正室时另交换两个坐标，故 $s_\beta\times p_{a,b}=p_{-b,-a}$。若 $a=b$，结果与原参数不等价，6.14(d,e) 给通过 parity 的短实根为 II 型，逆 Cayley 单值为 $y$，而 $y$ 的正 Cayley 正好给出上述两个裂参数。代入 9.4(a2)、(c2 integral)、(c1 integral) 即得所述各列。若令 $p=p_{+,+}$、$p'=p_{-,-}$，还可独立检验 $(T_\beta-u)y=(1-u)y+p+p'$，而 $(T_\beta-u)p=(T_\beta-u)p'$ 等于此向量的负数，故这三列满足整根的二次式。
+\end{proofnote}
+
+\begin{problem}[Constructing the canonical basis for the enlarged operator system]\label{E-recursion}
+\uses{E-descentKey,E-barResidual,E-cTwoCayleyTable,E-cTwoAdjacentWalls,E-mpRankOneOperator,E-mpRankOneKlv}
+On the free module of a genuine parameter family, construct the operators associated to the enlarged integral root system with its root types. Starting with actual parameters, construct the duality and the elements with specified leading term, triangular degree bound and duality invariance. Show strict decrease at each descent and independence of the choice of descent root.
+\record{E-recursion}{RT05 Def. 9.4, Prop. 9.5, Cor. 9.6}{covers.recursion}
+\evidence{gap}
+\audit{For $Mp(2,\mathbb R)$ at $\rho/2$ see \ref{E-mpRankOneOperator} and \ref{E-mpRankOneKlv}. RT05 constructs $D$ and canonical elements geometrically in the proof of 9.10 under its hypotheses. Results 9.6 and 9.8 give conditional uniqueness and length induction. The remaining comparison must connect that construction with enumeration and the operator formulas for every root type. Uniqueness compares two choices only after each is shown to meet the same conditions.}
+\end{problem}

@@ -1,0 +1,163 @@
+\chapter{Unitarity, invariant forms and the Dirac inequality}
+
+A simple admissible module need not be unitary. In a globalization one can test positivity on the convolution algebra. On the module one can test the signatures of invariant forms on individual compact types. The Dirac inequality is a necessary restriction, useful before running a full signature calculation.
+
+\section{Positivity of traces and unitarity}\label{sec:C-positiveCharacters}
+
+Use the group of \ref{C-linearProduct} or a finite-component linear group satisfying \ref{H-componentGlobal} and \ref{C-crossedIndependence}. Assume the characters are additive and can be computed in compatible Hilbert globalizations. The test algebra $\mathcal D(G)$ consists of compactly supported smooth complex densities with convolution.
+
+\begin{definition}[Hermitian and positive-type distributions]\label{C-distributionStar}
+\uses{C-traceConventions,U-groupAlgebra}
+For complex test densities set $\phi^*=\mathrm{inv}_*\overline\phi$ and $\Theta^*(\phi)=\overline{\Theta(\phi^*)}$, where $\mathrm{inv}(g)=g^{-1}$. Call $\Theta$ Hermitian if $\Theta^*=\Theta$ and of positive type if $\Theta(\phi^*\ast\phi)$ is a nonnegative real number for every test density $\phi$.
+\record{C-distributionStar}{Convolution involution on test densities and positive functionals on a star algebra}{characters.distributionStar}
+\evidence{derived}
+\audit{Inversion acts on densities. In a function trivialization one must account for its Jacobian.}
+\end{definition}
+
+\begin{proposition}[Detecting an invariant Hermitian form by the character]\label{C-hermitianDual}
+\uses{C-distributionStar,H-contragredient,H-continuousDual,H-compactDetect,C-linearDictionary,C-crossedIndependence,H-matrixAnalytic,H-unitaryCompletion}
+Write $V^h=\overline{V^\vee}$. Then $\Theta_{V^h}=\Theta_V^*$ and on the connected regular set $\theta_{V^h}(g)=\overline{\theta_V(g^{-1})}$. For a simple module the distribution is Hermitian exactly when there is a nondegenerate invariant Hermitian form. At finite length the condition says that each simple and its Hermitian dual have equal multiplicities.
+\record{C-hermitianDual}{Conjugate contragredient on the Hilbert realization and compact-type duality; compare ALTV section 8}{characters.hermitianDual}
+\evidence{derived}
+\audit{The finite-length condition concerns semisimplification. It need not provide a self-duality on the extension itself.}
+\end{proposition}
+\begin{proofnote}{C-hermitianDual}{complete}
+Take the conjugate dual of a Hilbert globalization. Reflexivity and the density of smoothed functionals give strong continuity as in \ref{H-continuousDual}. Compact finiteness identifies the compact-finite part with $V^h$. Under the Riesz identification the action is $\pi(g^{-1})^*$, so integration gives $\pi(\phi^*)^*$. Take traces and use uniqueness on the regular set. Additivity, exactness of the contragredient and independence from \ref{C-linearDictionary} and \ref{C-crossedIndependence} give the multiplicity criterion. For a simple it implies $V\simeq V^h$. A nonzero invariant sesquilinear form has a nonzero Hermitian real or imaginary part. Its radical is a proper submodule, hence zero. Conversely a nondegenerate invariant Hermitian form induces the required isomorphism.
+\end{proofnote}
+
+\begin{lemma}[Simultaneously prescribing finite compact-type matrices]\label{C-finiteMatrixImage}
+\uses{C-crossedIndependence,C-linearDictionary,C-distributionStar,H-isotype,H-compactDetect}
+Let $V_i$ be a finite list of pairwise inequivalent simples in the trace realization range and $e$ a sum of isotypic projections for finitely many compact types, viewed as a measure on $K$. With $E_i=eV_i$ the compression map
+\[
+ e*\mathcal D(G)*e\longrightarrow\bigoplus_i\operatorname{End}(E_i)
+\]
+is onto, allowing zero summands. The union $\mathcal D_{\rm fin}$ of these corners is closed under convolution and involution, and its image consists of all matrix families with finite compact-type support.
+\record{C-finiteMatrixImage}{Simultaneous algebraic interpolation in the proof of character independence, followed by finite-dimensional closedness}{characters.finiteMatrixImage}
+\evidence{derived}
+\audit{A single corner only tests its chosen types. The assertion about all finite matrices uses the directed union.}
+\end{lemma}
+\begin{proofnote}{C-finiteMatrixImage}{complete}
+Use the interpolation of prescribed matrices by the enveloping algebra and compact translations in \ref{C-crossedIndependence}. Smoothing the interpolating distributions and compressing at both ends gives a dense image in the finite direct sum. A vector subspace of a finite-dimensional space is closed, so the image is all of it. Each projection is self-adjoint under the test involution and two finite sets of types are contained in their union. Enlarge to that corner to take products and adjoints. The last assertion follows by enclosing the finite row and column supports of a family in one corner.
+\end{proofnote}
+
+\begin{lemma}[How positivity forces the adjoint to descend]\label{C-positiveMatrixTrace}
+\uses{C-finiteMatrixImage,C-distributionStar}
+Set $A=\mathcal D_{\rm fin}$ and $B=\pi(A)$ for the joint map of \ref{C-finiteMatrixImage}. Suppose $a_i\ne0$ and $\ell(f)=\sum_i a_i\operatorname{Tr}\pi_i(f)$ is nonnegative on $f^*\ast f$ for every $f\in A$. Then $\ker\pi$ is stable under involution. On $B$ the form $(x,y)_\ell=\ell(y^*x)$ is positive definite. The involution preserves each matrix block and every $a_i$ is positive real.
+\record{C-positiveMatrixTrace}{Polarization, trace-pairing radical and minimal ideals of finite matrix corners}{characters.positiveMatrixTrace}
+\evidence{derived}
+\audit{There is initially no assumption that this involution is the adjoint in the chosen Hilbert globalization.}
+\end{lemma}
+\begin{proofnote}{C-positiveMatrixTrace}{complete}
+Matrix trace pairing is nondegenerate on each corner. Since all $a_i$ are nonzero, the kernel consists precisely of $f$ with $\ell(g\ast f)=0$ for all $g$. Polarization of positivity gives $\ell(g\ast f)=\overline{\ell(f^*\ast g^*)}$. Cyclicity now proves stability of the kernel. The resulting semidefinite form is definite, because a null vector is perpendicular to all vectors and the matrix trace pairing has zero radical.
+
+In each finite corner the involution permutes the simple two-sided ideals. If it moved one to a different ideal then $x^*x=0$ for every element of the first ideal, contradicting definiteness. Each block identity $p_i$ is therefore fixed. Enlarge the corner until every block is nonzero. Then $a_i\dim E_i=\ell(p_i^*p_i)>0$.
+\end{proofnote}
+
+\begin{theorem}[The positive cone in a finite span of simple characters]\label{C-positiveCone}
+\uses{C-positiveMatrixTrace,C-finiteMatrixImage,H-unitaryCompletion,H-componentUnitary,C-finiteCoverTrace,U-integrated}
+For pairwise inequivalent simples $V_i$ and $\Theta=\sum_i a_i\Theta_{V_i}$ the following are equivalent. The distribution is of positive type on all test densities. It is of positive type on $\mathcal D_{\rm fin}$. Every nonzero coefficient is positive real and its simple module is unitarizable.
+\record{C-positiveCone}{Direct proof by finite compact-type interpolation, left multiplication and integration of invariant positive forms}{characters.positiveCone}
+\evidence{derived}
+\audit{The span here is finite. The test permits arbitrary finite sets of compact types.}
+\end{theorem}
+\begin{proofnote}{C-positiveCone}{complete}
+Restriction gives the second condition. Discard zero terms and apply \ref{C-positiveMatrixTrace}. For each $i$ choose a nonzero compact-finite functional $\lambda_i$ on $V_i$. By \ref{C-finiteMatrixImage} the matrix $x_v:w\mapsto\lambda_i(w)v$ in block $i$, zero elsewhere, belongs to $B$. This injects $V_i$ into $B$. Pull the positive definite form back along this map.
+
+Left translation by $k\in K$ sends $x_v$ to $x_{kv}$ and preserves the form since $(\delta_k*g)^*\ast(\delta_k*f)=g^*\ast f$. Let $D_X$ be the derivative of $\delta_{\exp(tX)}$ at zero for $X\in\mathfrak g_0$. Convolution by $D_X$ preserves finite compact-type support because its compact translates under conjugation span a finite-dimensional space. It acts by $x_v\mapsto x_{Xv}$ and $D_X^*=-D_X$. Thus the pulled back form is infinitesimally invariant. Use \ref{H-unitaryCompletion} and the component compatibility of \ref{H-componentUnitary} to integrate. For the converse a unitary realization gives $\pi(f^*\ast f)=\pi(f)^*\pi(f)$, whose trace is nonnegative. Positive real combinations preserve this property.
+\end{proofnote}
+
+\begin{corollary}[Exactly which unitarity property survives passage to the trace]\label{C-positiveSemisimple}
+\uses{C-positiveCone,C-linearTrace,C-crossedIndependence,H-invariantClosure,H-compactDetect}
+A finite-length character is of positive type exactly when its semisimplification admits a unitary globalization. The original module admits such a globalization exactly when it is also semisimple.
+\record{C-positiveSemisimple}{Trace additivity and invariant orthogonal complements in an admissible unitary completion}{characters.positiveSemisimple}
+\evidence{derived}
+\audit{An extension and its split associated sum have the same distribution character.}
+\end{corollary}
+\begin{proofnote}{C-positiveSemisimple}{complete}
+Apply \ref{C-positiveCone} to the simple decomposition of the trace. Finite orthogonal sums realize all semisimple modules whose factors are unitarizable. Conversely in a unitary globalization, take the closure of a simple submodule. By \ref{H-invariantClosure} it is invariant with the prescribed compact-finite vectors. Its orthogonal complement is invariant and orthogonal projection commutes with $K$, so passing to compact-finite vectors splits the submodule. Induct on length.
+\end{proofnote}
+
+\begin{theorem}[Recovering all relative compact signatures from one trace]\label{C-signatureRecovery}
+\uses{C-hermitianDual,C-finiteMatrixImage,H-matrixAnalytic,H-contragredient,H-isotype}
+Let $V$ be simple with $\Theta_V=\Theta_V^*$. Fix a nondegenerate invariant Hermitian form. For a compact type $\tau$ write $d_\tau=\dim\tau$ and $(p_\tau,q_\tau)$ for its inertia on $\operatorname{Hom}_K(\tau,V)$. On $e_\tau*\mathcal D(G)*e_\sigma$ set $B(f,g)=\Theta_V(g^*\ast f)$. After quotient by its radical the inertia is
+\[
+ d_\tau d_\sigma
+ (p_\tau p_\sigma+q_\tau q_\sigma,\ p_\tau q_\sigma+q_\tau p_\sigma).
+\]
+These quotient forms determine all multiplicity signatures up to one simultaneous reversal.
+\record{C-signatureRecovery}{Rectangular compact-type matrix coefficients, invariant pairing and inertia of the trace form}{characters.signatureRecovery}
+\evidence{derived}
+\audit{This determines relative signs without specifying a lowest-type normalization. Balanced multiplicity spaces require no choice of sign.}
+\end{theorem}
+\begin{proofnote}{C-signatureRecovery}{complete}
+By \ref{C-hermitianDual} the fixed form exists. Its distinct compact isotypes are orthogonal and nondegenerate. Differentiated invariance on compact-finite vectors extends to matrix coefficients by \ref{H-matrixAnalytic} and compact translations to every component. Hence the test involution acts as the adjoint between finite corners. By \ref{C-finiteMatrixImage} the corner maps onto all linear maps from the $\sigma$ isotype to the $\tau$ isotype. Our pairing is the pullback of $\operatorname{Tr}(A_g^\dagger A_f)$. In orthogonal bases of signs $+1,-1$ each matrix unit has the product of its row and column signs and the units are orthogonal. Counting gives the formula and identifies its radical with the kernel of compression.
+
+The diagonal quotient dimension has square root $d_\tau(p_\tau+q_\tau)$. The difference of the two inertias divided by $d_\tau d_\sigma$ gives $(p_\tau-q_\tau)(p_\sigma-q_\sigma)$. If all differences vanish, the sums suffice. Otherwise one nonzero difference is determined up to sign by its square and its products determine every other difference. This is exactly one common reversal.
+\end{proofnote}
+
+\begin{corollary}[Testing positivity on the identity component]\label{C-connectedPositiveTest}
+\uses{C-positiveSemisimple,C-cliffordTrace,H-componentUnitary,H-componentClifford,C-positiveCone}
+For an actual finite-length module of a linear group with finitely many components in \ref{H-componentClifford}, its distribution character is of positive type if and only if its restriction to $G^0$ is of positive type.
+\record{C-connectedPositiveTest}{Restriction to the open identity component and positivity of actual composition multiplicities}{characters.connectedPositiveTest}
+\evidence{derived}
+\audit{The assumption of an actual module prevents cancellation on restriction. This is not a separation assertion for virtual characters.}
+\end{corollary}
+\begin{proofnote}{C-connectedPositiveTest}{complete}
+Extend connected tests by zero for the forward direction. For the reverse implication, the component formula \ref{C-cliffordTrace} at the identity gives restriction with nonnegative integral multiplicities. By \ref{C-positiveCone} every occurring connected simple is unitarizable. Average the positive form over the finite component quotient as in \ref{H-componentUnitary} for each full simple constituent. Apply \ref{C-positiveSemisimple} to their sum.
+\end{proofnote}
+
+\begin{proposition}[From a patched solution to an actual or positive character]\label{C-eigenCharacterImage}
+\uses{C-eigenAssembly,C-eigenJetModel,C-singularModes,C-spectrumFiniteness,C-linearDictionary,C-positiveCone}
+At fixed exact character $\chi$ in the common range of \ref{C-eigenAssembly} and \ref{C-singularModes}, let $\mathcal P_\chi\subseteq\ker L_\chi$ consist of solutions whose local functionals vanish on the nilradical of each Artin algebra $B_H$. Let $d_i$ be the solution vectors for all simple classes at $\chi$. They are finite in number, independent and lie in $\mathcal P_\chi$. A solution $v$ is virtual precisely when $v=\sum_i n_i d_i$ with integers $n_i$. It is realized by an actual module precisely when the integers are nonnegative. In the latter case it is of positive type precisely when every simple with positive multiplicity is unitarizable.
+\record{C-eigenCharacterImage}{Artin radical test, Hecht--Schmid (3.41) and the actual character lattice at a single infinitesimal character}{characters.eigenCharacterImage}
+\evidence{derived}
+\audit{The nilradical test only removes the polynomial parts of the local expansions. No spanning of $\mathcal P_\chi$ by simple characters is assumed.}
+\end{proposition}
+\begin{proofnote}{C-eigenCharacterImage}{complete}
+In a logarithmic chart multiply the oriented numerator by $e^{-\rho_P(X)}$ and the constant branch factor to pass to the shifted convention of \ref{C-eigenJetModel}. The constant-coefficient theorem removes every nilpotent derivative. Thus each $d_i$ passes the radical test. Finiteness and independence follow from \ref{C-spectrumFiniteness} and \ref{C-linearDictionary}. Additivity on a composition series gives necessity of nonnegative integers. Direct sums and formal differences prove the two converse statements. The positive criterion follows from \ref{C-positiveCone}.
+\end{proofnote}
+
+\section{Clifford action and the Dirac bound}\label{sec:U-diracPair}
+
+\begin{definition}[对称对的代数 Dirac 算子]\label{U-diracPair}
+\uses{S-theta,H-pair}
+取 $\mathfrak g_0=\mathfrak k_0\oplus\mathfrak p_0$ 及相容的紧群 $K$，取不变对称型 $B$，使两空间正交，$B$ 分别在 $\mathfrak k_0,\mathfrak p_0$ 上负定和正定。取 $K$ 连通。若这个 $K$ 的 spin 拉回不连通，则其单位分支满射到 $K$（有限覆盖的像开且闭），其余分支由中心核生成。中心核在不可约紧型上以标量作用，故限制到单位分支仍不可约，下面使用的微分最高权唯一。在 $\mathfrak p=\mathfrak p_0\otimes\mathbb C$ 的 Clifford 代数中约定 $c(v)c(w)+c(w)c(v)=-2B(v,w)$。令 $S$ 为复 spin 模，取正定内积使实 $c(v)$ 斜 Hermitian。对 $(\mathfrak g,K)$ 模 $X$，在 $X\otimes S$ 上定义
+\[
+ D=\sum_i Z_i\otimes c(Z_i),\qquad
+ K^{\mathrm{spin}}=K\times_{SO(\mathfrak p_0)}\operatorname{Spin}(\mathfrak p_0),
+\]
+其中 $Z_i$ 是 $\mathfrak p_0$ 的正交单位基。$K^{\mathrm{spin}}$ 逐因子作用于张量积，$D$ 是此群的不变量，因为其定义收缩了 $B$ 所给的恒等张量。
+\record{U-diracPair}{Barbasch--Dong--Wong, Adv. Math. 403 (2022), 108370, sect. 1, pp. 2--3}{unitary.symmetricPairDirac}
+\evidence{source}
+\audit{这里取有限维正交空间的 spin 覆盖。若原紧群已来自另一中央覆盖，仍沿实际正交作用取纤维积。非连通且反转取向的分支不在上述 $SO$ 构造中。}
+\end{definition}
+
+\begin{proposition}[对称对的 Dirac 平方恒等式]\label{U-diracSquare}
+\uses{U-diracPair}
+复线性延拓 $B$。取基本 Cartan $\mathfrak h=\mathfrak t\oplus\mathfrak a$，其中 $\mathfrak t$ 为 $\mathfrak k$ 的 Cartan。分别在 $(\mathfrak g,\mathfrak h)$ 和 $(\mathfrak k,\mathfrak t)$ 选正根，半和记为 $\rho_g,\rho_c$。记 $Q(\lambda)=B^*(\lambda,\lambda)$，在 $\mathfrak t^*$ 上使用限制的对偶型。令 $\Omega_g,\Omega_k$ 为按 $B$ 的对偶基定义的 Casimir，$\Omega_{k,\Delta}$ 是 $\Omega_k$ 在对角微分作用下的像。则
+\[
+ D^2=-\Omega_g\otimes1+\Omega_{k,\Delta}
+       +\bigl(Q(\rho_c)-Q(\rho_g)\bigr)1 .
+\]
+\record{U-diracSquare}{Parthasarathy formula in Barbasch--Dong--Wong, sect. 1, p. 2, (1)}{unitary.diracSquare}
+\evidence{source}
+\audit{常数和 Casimir 必须用同一个 $B$ 计算。$Q$ 是复双线性型所给的二次式，不对参数取复共轭。}
+\end{proposition}
+\begin{proofnote}{U-diracSquare}{reference}
+以 $Y_r$ 为 $-B$ 在 $\mathfrak k_0$ 上的正交单位基，记 $\alpha(Y)=\tfrac14\sum_i c(Z_i)c([Y,Z_i])$，它与 $c(v)$ 的交换子为 $c([Y,v])$。展开 $D^2$ 得 $-\sum_i Z_i^2\otimes1+\sum_{i<j}[Z_i,Z_j]\otimes c(Z_i)c(Z_j)$。由 $[\mathfrak p,\mathfrak p]\subset\mathfrak k$ 和 $B$ 不变，后一项为 $-2\sum_rY_r\otimes\alpha(Y_r)$。展开对角 Casimir 后，余下的正是 spin 因子上的 $\sum_r\alpha(Y_r)^2$；所引原文 (1) 的标量计算给 $Q(\rho_c)-Q(\rho_g)$。该恒等式在代数层成立，与参数是否酉无关。
+\end{proofnote}
+
+\begin{theorem}[Parthasarathy 不等式]\label{U-diracBound}
+\uses{U-diracSquare,H-hciso}
+令非零 $X$ 有正定不变 Hermitian 型和精确无穷小特征 $\Lambda/W(\mathfrak g,\mathfrak h)$。对于 $X\otimes S$ 的对角紧群型，以其单位分支的最高权记作 $\tau\in\mathfrak t^*$。则 $Q(\Lambda)$ 为实数，并有
+\[
+ Q(\Lambda)\le Q(\tau+\rho_c).
+\]
+在该紧型上等号成立恰当且仅当 $D$ 消灭整个等型分量。
+\record{U-diracBound}{Barbasch--Dong--Wong, sect. 1.1, p. 3, (3)--(4); algebraic positivity argument}{unitary.diracNecessaryBound}
+\evidence{derived}
+\audit{检验对象是 $X\otimes S$ 的实际紧型。非平凡核型留在 $X$ 的作用中。这个必要条件本身不构造正定不变型。}
+\end{theorem}
+\begin{proofnote}{U-diracBound}{complete}
+对 $Z_i\in\mathfrak g_0$，不变性给出其在 $X$ 上斜对称；$c(Z_i)$ 在 $S$ 上也斜对称。两斜对称算子的张量积在代数张量积上对称，故 $\langle D^2v,v\rangle=\|Dv\|^2\ge0$。Harish--Chandra 参数规范给出 $\Omega_g$ 的标量 $Q(\Lambda)-Q(\rho_g)$；紧型最高权给出 $\Omega_{k,\Delta}$ 的标量 $Q(\tau+\rho_c)-Q(\rho_c)$。代回平方公式即得 $Q(\tau+\rho_c)-Q(\Lambda)$ 是非负实数。紧权在 $i\mathfrak t_0$ 上取实值，故 $Q(\tau+\rho_c)$ 实，从而 $Q(\Lambda)$ 实。对此等型分量中的任意非零 $v$，等号等价于 $\|Dv\|^2=0$。这一步只涉及代数向量的范数。
+\end{proofnote}

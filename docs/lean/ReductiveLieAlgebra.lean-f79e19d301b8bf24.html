@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReductiveLieAlgebra.lean · Lean source snapshot</title><link rel="stylesheet" href="../style.css">
+<style>pre span:target {background:#ffebad} pre span {scroll-margin-top:5rem}</style></head>
+<body><a href="../index.html">Real Reductive Groups</a><h1>ReductiveLieAlgebra.lean</h1>
+<p>Lean source snapshot from the upstream working tree. This listing does not certify a proof of the linked entry.</p>
+<p>SHA-256 <code>f79e19d301b8bf247def85656b001ea1fd9ba5b699e86af7eeeba6268ae3cbbb</code></p><pre><span id="L1"><a href="#L1">   1</a> module</span>
+<span id="L2"><a href="#L2">   2</a> </span>
+<span id="L3"><a href="#L3">   3</a> public import Mathlib.Algebra.Lie.Semisimple.Basic</span>
+<span id="L4"><a href="#L4">   4</a> public import Mathlib.Algebra.Lie.Solvable</span>
+<span id="L5"><a href="#L5">   5</a> public import Mathlib.Algebra.Lie.BaseChange</span>
+<span id="L6"><a href="#L6">   6</a> public import Mathlib.Analysis.Complex.Basic</span>
+<span id="L7"><a href="#L7">   7</a> </span>
+<span id="L8"><a href="#L8">   8</a> /-!</span>
+<span id="L9"><a href="#L9">   9</a> # The Lie algebra used in real character theory</span>
+<span id="L10"><a href="#L10">  10</a> </span>
+<span id="L11"><a href="#L11">  11</a> G-characterTangent, G-characterScope and G-derivedSplit. Finite dimension</span>
+<span id="L12"><a href="#L12">  12</a> is supplied by the real Lie group. The decomposition lemmas work over a field.</span>
+<span id="L13"><a href="#L13">  13</a> -/</span>
+<span id="L14"><a href="#L14">  14</a> </span>
+<span id="L15"><a href="#L15">  15</a> @[expose] public section</span>
+<span id="L16"><a href="#L16">  16</a> </span>
+<span id="L17"><a href="#L17">  17</a> noncomputable section</span>
+<span id="L18"><a href="#L18">  18</a> </span>
+<span id="L19"><a href="#L19">  19</a> namespace RealCoveringGroup.Groups</span>
+<span id="L20"><a href="#L20">  20</a> </span>
+<span id="L21"><a href="#L21">  21</a> open scoped TensorProduct ComplexConjugate</span>
+<span id="L22"><a href="#L22">  22</a> </span>
+<span id="L23"><a href="#L23">  23</a> section Algebra</span>
+<span id="L24"><a href="#L24">  24</a> variable (k L : Type*) [Field k] [LieRing L] [LieAlgebra k L]</span>
+<span id="L25"><a href="#L25">  25</a> </span>
+<span id="L26"><a href="#L26">  26</a> abbrev derived : LieIdeal k L := LieAlgebra.derivedSeries k L 1</span>
+<span id="L27"><a href="#L27">  27</a> </span>
+<span id="L28"><a href="#L28">  28</a> /-- The two intrinsic ideals split and the derived algebra is semisimple. -/</span>
+<span id="L29"><a href="#L29">  29</a> def IsReductiveLieAlgebra : Prop :=</span>
+<span id="L30"><a href="#L30">  30</a>   IsCompl (LieAlgebra.center k L) (derived k L) ∧</span>
+<span id="L31"><a href="#L31">  31</a>     LieAlgebra.IsSemisimple k (derived k L)</span>
+<span id="L32"><a href="#L32">  32</a> </span>
+<span id="L33"><a href="#L33">  33</a> variable {k L}</span>
+<span id="L34"><a href="#L34">  34</a> </span>
+<span id="L35"><a href="#L35">  35</a> theorem derived_decomposition (h : IsReductiveLieAlgebra k L) (x : L) :</span>
+<span id="L36"><a href="#L36">  36</a>     ∃ z ∈ LieAlgebra.center k L, ∃ y ∈ derived k L, z + y = x := by</span>
+<span id="L37"><a href="#L37">  37</a>   rw [← LieSubmodule.mem_sup, h.1.sup_eq_top]</span>
+<span id="L38"><a href="#L38">  38</a>   exact LieSubmodule.mem_top _</span>
+<span id="L39"><a href="#L39">  39</a> </span>
+<span id="L40"><a href="#L40">  40</a> theorem central_derived_eq_zero (h : IsReductiveLieAlgebra k L) {x : L}</span>
+<span id="L41"><a href="#L41">  41</a>     (hz : x ∈ LieAlgebra.center k L) (hy : x ∈ derived k L) : x = 0 := by</span>
+<span id="L42"><a href="#L42">  42</a>   have hxy : x ∈ LieAlgebra.center k L ⊓ derived k L := ⟨hz, hy⟩</span>
+<span id="L43"><a href="#L43">  43</a>   rw [h.1.inf_eq_bot] at hxy</span>
+<span id="L44"><a href="#L44">  44</a>   exact (LieSubmodule.mem_bot _).mp hxy</span>
+<span id="L45"><a href="#L45">  45</a> </span>
+<span id="L46"><a href="#L46">  46</a> theorem derived_unique (h : IsReductiveLieAlgebra k L) {z z&#x27; y y&#x27; : L}</span>
+<span id="L47"><a href="#L47">  47</a>     (hz : z ∈ LieAlgebra.center k L) (hz&#x27; : z&#x27; ∈ LieAlgebra.center k L)</span>
+<span id="L48"><a href="#L48">  48</a>     (hy : y ∈ derived k L) (hy&#x27; : y&#x27; ∈ derived k L)</span>
+<span id="L49"><a href="#L49">  49</a>     (he : z + y = z&#x27; + y&#x27;) : z = z&#x27; ∧ y = y&#x27; := by</span>
+<span id="L50"><a href="#L50">  50</a>   have he&#x27; : z - z&#x27; = y&#x27; - y := by</span>
+<span id="L51"><a href="#L51">  51</a>     rw [sub_eq_sub_iff_add_eq_add, he, add_comm z&#x27;]</span>
+<span id="L52"><a href="#L52">  52</a>   have hz0 := (LieAlgebra.center k L).sub_mem hz hz&#x27;</span>
+<span id="L53"><a href="#L53">  53</a>   have hd : z - z&#x27; ∈ derived k L := he&#x27;.symm ▸ (derived k L).sub_mem hy&#x27; hy</span>
+<span id="L54"><a href="#L54">  54</a>   have hez := sub_eq_zero.mp (central_derived_eq_zero h hz0 hd)</span>
+<span id="L55"><a href="#L55">  55</a>   exact ⟨hez, add_left_cancel (hez ▸ he)⟩</span>
+<span id="L56"><a href="#L56">  56</a> </span>
+<span id="L57"><a href="#L57">  57</a> end Algebra</span>
+<span id="L58"><a href="#L58">  58</a> </span>
+<span id="L59"><a href="#L59">  59</a> variable (L : Type*) [LieRing L] [LieAlgebra ℝ L]</span>
+<span id="L60"><a href="#L60">  60</a> </span>
+<span id="L61"><a href="#L61">  61</a> abbrev Complexified := ℂ ⊗[ℝ] L</span>
+<span id="L62"><a href="#L62">  62</a> </span>
+<span id="L63"><a href="#L63">  63</a> /-- Conjugation on the scalar factor, as a real Lie homomorphism. -/</span>
+<span id="L64"><a href="#L64">  64</a> def conjugation : Complexified L →ₗ⁅ℝ⁆ Complexified L :=</span>
+<span id="L65"><a href="#L65">  65</a>   LieAlgebra.ExtendScalars.map Complex.conjCAE.toAlgHom LieHom.id</span>
+<span id="L66"><a href="#L66">  66</a> </span>
+<span id="L67"><a href="#L67">  67</a> @[simp] theorem conjugation_tmul (z : ℂ) (x : L) :</span>
+<span id="L68"><a href="#L68">  68</a>     conjugation L (z ⊗ₜ[ℝ] x) = conj z ⊗ₜ[ℝ] x := rfl</span>
+<span id="L69"><a href="#L69">  69</a> </span>
+<span id="L70"><a href="#L70">  70</a> theorem conjugation_involutive : Function.Involutive (conjugation L) := by</span>
+<span id="L71"><a href="#L71">  71</a>   intro x</span>
+<span id="L72"><a href="#L72">  72</a>   induction x using TensorProduct.inductionOn with</span>
+<span id="L73"><a href="#L73">  73</a>   | tmul z v =&gt; simp</span>
+<span id="L74"><a href="#L74">  74</a>   | add a b ha hb =&gt; simp [ha, hb]</span>
+<span id="L75"><a href="#L75">  75</a> </span>
+<span id="L76"><a href="#L76">  76</a> theorem conjugation_smul (z : ℂ) (x : Complexified L) :</span>
+<span id="L77"><a href="#L77">  77</a>     conjugation L (z • x) = conj z • conjugation L x := by</span>
+<span id="L78"><a href="#L78">  78</a>   induction x using TensorProduct.inductionOn with</span>
+<span id="L79"><a href="#L79">  79</a>   | tmul w v =&gt;</span>
+<span id="L80"><a href="#L80">  80</a>     rw [TensorProduct.smul_tmul&#x27;, conjugation_tmul, conjugation_tmul,</span>
+<span id="L81"><a href="#L81">  81</a>       TensorProduct.smul_tmul&#x27;, smul_eq_mul, smul_eq_mul, map_mul]</span>
+<span id="L82"><a href="#L82">  82</a>   | add a b ha hb =&gt; simp [smul_add, ha, hb]</span>
+<span id="L83"><a href="#L83">  83</a> </span>
+<span id="L84"><a href="#L84">  84</a> end RealCoveringGroup.Groups</span>
+<span id="L85"><a href="#L85">  85</a> end</span>
+</pre></body></html>

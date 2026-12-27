@@ -219,8 +219,11 @@ def render(pandoc, output):
         citations.append('<dt id="' + citation_id(source) + '">' + escape(source) + "</dt><dd>" + links + "</dd>")
     tex.append(fragments.add('<section id="reader-sources"><h2>来源定位</h2><dl>' + "".join(citations) + "</dl></section>"))
     tex.append(r"\end{document}")
+    # Expand legacy TeX only for Pandoc. Preserve original TeX in source views.
+    document = re.sub(r"\{\\rm\s+([^{}]+)\}", r"{\\mathrm{\1}}", "\n".join(tex))
+    document = document.replace(r"\varprojlim", r"\mathop{\underset{\leftarrow}{\mathrm{lim}}}")
     result = subprocess.run([pandoc, "-f", "latex", "-t", "html5", "--standalone", "--mathml", "--wrap=none",
-                             "-V", "lang=zh-CN"], input="\n".join(tex), stdout=subprocess.PIPE,
+                             "-V", "lang=zh-CN"], input=document, stdout=subprocess.PIPE,
                             stderr=subprocess.PIPE, text=True, check=True, env={**os.environ, "GHCRTS": "-N1"})
     if result.stderr.strip():
         raise ValueError("Pandoc diagnostics: " + result.stderr.strip())

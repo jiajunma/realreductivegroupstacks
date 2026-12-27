@@ -3,7 +3,7 @@ import os
 from preview import render, source_digest
 from tex_source import snippets
 from check import read_book, SRC
-from site_ui import CONTROL, NOTICE, LEAN_MAP, REPO, TOPICS, LEAN, pair, tools
+from site_ui import CONTROL, NOTICE, LEAN_MAP, REPO, pair, tools, source_url
 import hashlib
 import json
 import re
@@ -88,23 +88,52 @@ def route(match):
 
 
 files = {}
+(out/'lean').mkdir(exist_ok=True)
+for path in sorted((root/'source-snapshots').glob('*.lean')):
+    raw = path.read_bytes()
+    lines = raw.decode('utf8').splitlines()
+    for refs in LEAN_MAP.values():
+        for file, number, name in refs:
+            if path.name == file and name not in lines[number-1]:
+                raise ValueError(f'Stale source link: {file}:{number} {name}')
+    rows = ''.join(f'<span id="L{i}"><a href="#L{i}">{i:4}</a> {escape(line)}</span>\n'
+                   for i,line in enumerate(lines,1))
+    listing_digest = hashlib.sha256(raw).hexdigest()
+    filename = source_url(path.name,1).split('#')[0]
+    files[filename] = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{path.name} · Lean source snapshot</title><link rel="stylesheet" href="../style.css">
+<style>pre span:target {{background:#ffebad}} pre span {{scroll-margin-top:5rem}}</style></head>
+<body><a href="../index.html">Real Reductive Groups</a><h1>{path.name}</h1>
+<p>Lean source snapshot from the upstream working tree. This listing does not certify a proof of the linked entry.</p>
+<p>SHA-256 <code>{listing_digest}</code></p><pre>{rows}</pre></body></html>"""
 catalog = []
 search = []
 graph = {}
 chapters = []
+# The previous Chinese text is a dated edition, never a replacement proof.
+archived = set(re.findall(r'<article class="entry" id="([^"]+)"',
+                         (out/'archive/book.html').read_text()))
+parts = dict((slug, title) for title, slug in re.findall(
+    r'\\part\{([^}]+)\}\s*\\input\{chapters/([^}]+)\}', (SRC/'content.tex').read_text()))
+chapter_no = 0
 sections = 0
 for node in doc.xpath('//span[@class="reader-scope"] | //article'):
     if node.tag == 'span':
         label = node.get('data-title')
         anchor = node.get('id')
         if node.get('data-kind') == '章':
-            chapter = f'{len(chapters)+1:02}　{label}'
+            chapter_no += 1
+            chapter = f'{chapter_no:02}　{label}'
             chapter_id = anchor
-            topic = TOPICS.get(anchor.removeprefix('reader-chapter-'), label)
-            chapter_ui = pair(f'{len(chapters)+1:02}　{escape(topic)}', escape(chapter))
+            chapter_ui = escape(chapter)
             slug = anchor.removeprefix('reader-chapter-')
+            if slug in parts:
+                part = escape(parts[slug])
+                chapters.append(f'<h2>{part}</h2>')
+                catalog.append(f'<p class="part">{part}</p>')
             first,last = pdf['chapters'][slug]
-            download = f'<a class="pdf" href="pdf/{slug}.pdf" aria-label="Chapter {len(chapters)+1} PDF">PDF</a>'
+            download = f'<a class="pdf" href="pdf/{slug}.pdf" aria-label="Chapter {chapter_no} PDF">PDF</a>'
             chapters.append(f'<div><a href="#{anchor}">{chapter_ui}</a>{download}</div>')
             catalog.append(f'<h2 id="{anchor}"><a href="book.html#{anchor}">{chapter_ui}</a> {download}</h2>')
             local_section = 0
@@ -113,7 +142,7 @@ for node in doc.xpath('//span[@class="reader-scope"] | //article'):
             sections += 1
             local_section += 1
             section = label
-            number = f'{len(chapters)}.{local_section}'
+            number = f'{chapter_no}.{local_section}'
             catalog.append(f'<h3 id="{anchor}">{number}　{link("book.html#"+anchor, section)}</h3>')
         continue
     tag = node.get('id')
@@ -146,15 +175,18 @@ for node in doc.xpath('//span[@class="reader-scope"] | //article'):
     assert name == slug and 1 <= local_page <= last-first+1
     pdf_link = f'pdf/{name}.pdf#page={local_page}'
     jump = f'<a class="pdf" href="../{pdf_link}">PDF · {pair("p. ", "第 ")}{first+local_page-1}</a>'
+    if tag in archived:
+        jump += f'<a href="../archive/book.html#{tag}">'+pair('Earlier Chinese text','旧版中文原文')+'</a>'
     actions = actions[:-6] + jump + ''.join(neighbors) + '</div>'
     block = statement + proofs.get(tag, '') + '<footer id="references">' + footer
+    block = block.replace('href="lean/', 'href="../lean/')
     block = block.replace('<div class="lean">','<div class="lean" id="lean">')
     block = re.sub(r'href="#([^"]+)"', route, block)
     block += citation + '<details><summary>查看 TeX 源码</summary><pre><code>'+escape(tex[tag])+'</code></pre></details>'
     files['tag/'+tag+'.html'] = page('tag/'+tag+'.html', tag+' '+title, '<nav class="trail">'+trail+'</nav>'+actions+(NOTICE if fallback else '')+block)
     search.append([tag, title, caption, ' '.join([node.get('data-name'),node.get('data-source'),
                     chapter,section,plain(node.find('div')),plain(html.fromstring(proofs[tag])) if tag in proofs else ''])])
-    graph[tag] = dict(pdf=pdf_link, lean=[{'name':name, 'url':f'{LEAN}{file}#L{line}'}
+    graph[tag] = dict(pdf=pdf_link, lean=[{'name':name, 'url':source_url(file,line)}
                             for file,line,name in LEAN_MAP.get(tag,[])], title=title, chapter=chapter, section=section, source=node.get('data-source'),
                       status=caption, proof=tag in proofs)
     for field in ['prerequisites','dependents','mentions']:
@@ -163,10 +195,10 @@ for node in doc.xpath('//span[@class="reader-scope"] | //article'):
 edges = {(d,t) for t,g in graph.items() for d in g['prerequisites']}
 if edges != {(t,d) for t,g in graph.items() for d in g['dependents']}:
     raise ValueError('inconsistent dependency links')
-stats = f'{len(chapters)} 章　{sections} 节　{len(graph)} 条目　{len(proofs)} 份论证　{len(edges)} 条直接依赖'
+stats = f'{chapter_no} 章　{sections} 节　{len(graph)} 条目　{len(proofs)} 份论证　{len(edges)} 条直接依赖'
 lean_index = ' · '.join(link('tag/'+tag+'.html#lean', tag) for tag in LEAN_MAP)
 intro = f'''<h1>实约化群的结构、特征标与表示</h1><p>{stats}</p>{NOTICE}
-<div class="editions"><a href="book.html">{pair('Read online','在线阅读')}</a>
+<div class="editions"><a href="book.html">{pair('Read online','在线阅读')}</a><a href="archive/book.html">旧版中文书稿</a>
 <a href="pdf/book.pdf">{pair("Download the book","下载全书")} · PDF · {pdf['pages']} {pair('pages','页')}</a></div>
 <div id="search"><label for="query">按永久编号、题名、作者或证明文字检索</label>
 <input type="search" id="query" placeholder="G-lie　或　Cartan" autocomplete="off">

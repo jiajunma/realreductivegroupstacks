@@ -1,119 +1,157 @@
-\chapter{从抛物诱导到容许对偶}
-固定标准抛物、正室与标准商。分类与闭室估计先取连通线性半单有限中心群。推广至有裂中心的连通线性约化群时，须分出中心向量群并保留其准特征。
+\chapter{Parabolic induction and coinvariants}
 
-\section{归一化诱导}\label{sec:L-induce}
-\begin{definition}[归一化诱导]\label{L-induce}
+Choose a real parabolic $P=MAN$. We fix the square root of its modulus by the compact pairing and compute how it changes in stages. The algebraic operation in the opposite direction is the quotient by the radical action. Its split weights retain the normalization shift. This chapter constructs the functors before imposing any chamber inequality on a parameter.
+
+\section{Normalized induction and its compact realization}\label{sec:L-induce}
+
+\begin{definition}[Normalized parabolic induction with right translations]\label{L-induce}
 \uses{S-man,H-pair}
-对 $P=MAN$ 和 $M$ 的光滑表示 $\sigma$，在光滑 $V_\sigma$ 值函数上取 $f(mang)=\delta_P(ma)^{1/2}e^{\nu(\log a)}\sigma(m)f(g)$，其中 $\delta_P(p)=\lvert\det(\mathrm{Ad}(p)\vert_{\mathfrak n})\rvert$。以右平移为群作用，取 $K$ 有限向量得到诱导 HC 模。
+Fix $P=MAN$. Write
+$\delta_P(p)=|\det(\operatorname{Ad}(p)|_{\mathfrak n_{\mathbb R}})|$
+for the absolute determinant on the real nilradical. Given a smooth representation $\sigma$ of $M$ and a complex linear parameter $\nu$ on the complexified split algebra, take smooth functions on $G$ with values in its space satisfying
+\[
+ f(mang)=\delta_P(ma)^{1/2} e^{\nu(\log a)}\sigma(m)f(g).
+\]
+Let $G$ act by right translations. Write $I_P(\sigma,\nu)$ for the $K$-finite module of this induction. For an algebraic inducing module use a specified smooth realization.
 \record{L-induce}{Knapp, parabolic induction}{induction.induce}
 \evidence{source}
-\audit{平方根取正实值，有限覆盖的 $A,N$ 取保持单位的提升。}
+\audit{Use the positive square root. For finite covers use the identity lifts of $A,N$ and the full inverse image of $M$. Admissibility and finite generation of the output require hypotheses on the input.}
 \end{definition}
 
-\begin{theorem}[紧图像的重数与容许性]\label{L-compactTypes}
+\begin{theorem}[The compact picture and its multiplicities]\label{L-compactTypes}
 \uses{L-induce,S-kan}
-记 $K_M=K\cap M$。将标准诱导限制至 $K$，其紧有限部分为满足 $f(uk)=\sigma(u)f(k)$（$u\in K_M$）的右 $K$ 有限光滑函数。不可约紧型 $\tau$ 的重数是 $\dim\operatorname{Hom}_{K_M}(\tau|_{K_M},\sigma)$，与 $\nu$ 无关；$\sigma$ 容许即蕴涵该重数有限。
+Suppose $G=PK$ with $K$ compact and $P\cap K=K_M=K\cap M$. Restriction identifies $I_P(\sigma,\nu)$ with the right $K$-finite smooth functions on $K$ satisfying $f(uk)=\sigma(u)f(k)$ for $u\in K_M$. For every irreducible $K$-type $\tau$,
+\[
+ \operatorname{Hom}_K(\tau,I_P(\sigma,\nu))
+ \simeq\operatorname{Hom}_{K_M}(\tau|_{K_M},\sigma).
+\]
+The dimension is independent of $\nu$ and is finite for admissible $\sigma$.
 \record{L-compactTypes}{Wallach I, 1.5.5, 5.2.2}{induction.compactTypes}
 \evidence{derived}
-\audit{以 $PK=G$ 作延拓、在单位点取值作 Frobenius 映射。有限覆盖须对整群 $\widetilde K_M$ 取 Hom，核字符不合的紧型重数为零。}
+\audit{For a finite cover take intertwiners for the entire compact Levi subgroup upstairs. A mismatch on the central kernel forces zero multiplicity.}
 \end{theorem}
-
 \begin{proofnote}{L-compactTypes}{complete}
-\uses{L-induce,S-kan}
-由 $PK=G$，限制到 $K$ 是单射，且满足题中协变条件。反之令 $f(pk)=\delta_P(p)^{1/2}\tau_P(p)f(k)$，其中 $\tau_P=\sigma\otimes e^\nu$ 向 $P$ 平凡延拓于 $N$；两种分解的差在 $P\cap K=K_M$，故定义一致。乘法 $P\times K\to G$ 为满浸没，借局部光滑截面得到光滑延拓。给定紧型 $V_\tau$ 到此函数空间的 $K$ 映射，在单位点取值给 $K_M$ 映射 $b$；其逆为 $v\mapsto(k\mapsto b(kv))$。任意 $V_\tau$ 在紧群 $K_M$ 上仅分成有限个紧型，若 $\sigma$ 容许，则这有限个重数空间皆有限维。$A$ 上的参数在 $K_M$ 不出现。
+The covariance in \ref{L-induce} determines the extension from $K$ since $G=PK$. If $pk=p'k'$, then $p'^{-1}p=k'k^{-1}\in K_M$. The modulus and split character are trivial on this intersection, so the two formulas agree. Multiplication $P\times K\to G$ is a surjective submersion by the Iwasawa decomposition. Local smooth sections prove smoothness of the extension.
+
+Evaluation at $1$ takes an intertwiner on the left to a $K_M$-map $b$ on the right. The inverse sends $v$ to the function $k\mapsto b(kv)$. Evaluation and right translation show that the composites are identities. The restriction of $\tau$ contains finitely many $K_M$-types, proving the multiplicity assertion.
 \end{proofnote}
 
-\begin{theorem}[嵌套抛物的模字符因子]\label{L-stageModulus}
+\begin{theorem}[Modular characters for nested parabolics]\label{L-stageModulus}
 \uses{S-man,L-induce}
-对同一正室的标准实抛物 $P\subset Q$ 选相容 Levi，令 $Q=L_QN_Q$、$R=P\cap L_Q$。则 $P=RN_Q$，其幂零根基有 $R$ 等变正合列 $0\to\mathfrak n_Q\to\mathfrak n_P\to\mathfrak n_R\to0$。在 $R$ 的每个分支上均有 $\delta_P|_R=\delta_Q|_R\,\delta_R$。在共同裂环面上，微分得到 $2\rho_P=2\rho_Q+2\rho_R$，其中每个半和按实根空间维数加权。
+Let $P\subseteq Q$ be standard real parabolics for the same chamber and choose compatible Levi factors. Put $Q=L_QN_Q$ and $R=P\cap L_Q$. Then $P=RN_Q$ and the nilradicals fit into an $R$-equivariant exact sequence
+\[
+ 0\to\mathfrak n_Q\to\mathfrak n_P\to\mathfrak n_R\to0.
+\]
+On all components of $R$ one has $\delta_P|_R=\delta_Q|_R\delta_R$. On a common split torus $2\rho_P=2\rho_Q+2\rho_R$, with multiplicities given by real root space dimensions.
 \record{L-stageModulus}{Standard root decomposition of nested parabolics; determinant of an invariant subspace, S-man}{induction.stageModulus}
 \evidence{derived}
-\audit{使用绝对行列式保留全部 Levi 分支。等式针对幂零根基的模字符；上同调诱导中的复根半和另取规范。}
+\audit{These half traces belong to real parabolic induction. Cohomological induction uses a separate complex root convention.}
 \end{theorem}
-
 \begin{proofnote}{L-stageModulus}{complete}
-\uses{S-man}
-按固定的简单限制根集写出根分解。$Q$ 的 Levi 含有来自其简单根子集张成空间的全部根空间；$\mathfrak n_Q$ 恰由其余正根空间组成。用 $P\subset Q$，$\mathfrak n_P$ 中未归入 $\mathfrak n_Q$ 的根空间在 $\mathfrak l_Q$ 内恰构成 $\mathfrak n_R$，因此投影给所述商。群层面，$N_Q\subset P$；对 $p=ln\in P$ 有 $l=pn^{-1}\in P\cap L_Q$，反向包含由两因子均在 $P$ 得到。$R$ 保持 $\mathfrak n_Q$ 并在商上按其对 $\mathfrak n_R$ 的伴随作用；在适配基中矩阵分块三角。取对角块行列式绝对值的积，对每个群元素均得模字符等式。限制到正裂方向后取对数微分即得半和公式。用行列式可一并处理不连通的 Levi。
+The simple roots of $L_Q$ span exactly its restricted root subsystem. The positive root spaces of $\mathfrak n_P$ outside that subsystem constitute $\mathfrak n_Q$. Those remaining constitute $\mathfrak n_R$. Thus projection onto $\mathfrak l_Q$ gives the claimed exact sequence. Since $N_Q\subseteq P$, writing $p=ln\in P$ gives $l=pn^{-1}\in R$, and the reverse inclusion follows from the definitions.
+
+The group $R$ preserves $\mathfrak n_Q$ and acts on the quotient by the adjoint action on $\mathfrak n_R$. Block triangularity gives the product of absolute determinants on every element. Logarithmic differentiation on the split torus gives the half-trace identity.
 \end{proofnote}
 
-\begin{theorem}[归一化抛物诱导分步]\label{L-stageInduction}
+\begin{theorem}[Normalized induction in stages]\label{L-stageInduction}
 \uses{L-stageModulus}
-取 $P$ 的 Levi 上的光滑 Fréchet 表示 $\tau$，连同其连续参数，平凡延拓至 $P$。采用 L-induce 的右平移、左协变规范，$I_P^G(\tau)\simeq I_Q^G(I_R^{L_Q}(\tau))$。对函数 $f$ 的像在 $g\in G$ 处是 $l\in L_Q\mapsto\delta_Q(l)^{-1/2} f(lg)$，逆映射为 $F\mapsto(g\mapsto F(g)(1))$。取两侧 $K$ 有限部分仍有同构。
+Use the nested parabolics of \ref{L-stageModulus}. Let $\tau$ be a smooth Fréchet representation of the Levi of $P$, including its split character, inflated to $P$. For smooth induction with right translations there is a natural topological isomorphism
+\[
+ \operatorname{Ind}_P^G(\tau)\simeq
+ \operatorname{Ind}_Q^G(\operatorname{Ind}_R^{L_Q}(\tau)).
+\]
+It sends $f$ to $F(g)(l)=\delta_Q(l)^{-1/2}f(lg)$. The inverse is $f(g)=F(g)(1)$. The isomorphism restricts to the outer compact finite modules.
 \record{L-stageInduction}{Induction in stages in the smooth induced model; L-induce and L-stageModulus}{induction.smoothStages}
 \evidence{derived}
-\audit{先在内层保留完整光滑表示，再取外层的紧有限向量。比较拓扑取通常紧开光滑拓扑，使用光滑函数的指数律。此式本身没有断言任何标准模不可约。}
+\audit{Keep the full smooth representation at the intermediate step. Use the topology of uniform convergence of all derivatives on compact sets. Irreducibility is a separate question.}
 \end{theorem}
-
 \begin{proofnote}{L-stageInduction}{complete}
-\uses{L-stageModulus}
-将 $\tau$ 提升至 $P$，写成 $f(pg)=\delta_P(p)^{1/2}\tau(p) f(g)$。定义 $F(g)(l)=\delta_Q(l)^{-1/2}f(lg)$。若 $r\in R$，代入 $rl$ 得 $F(g)(rl)=\delta_R(r)^{1/2}\tau(r)F(g)(l)$。若 $l_0\in L_Q$，则 $F(l_0g)(l)=\delta_Q(l_0)^{1/2}F(g)(ll_0)$；若 $n\in N_Q$，因 $lnl^{-1}\in N_Q$ 且 $\delta_P$ 和 $\tau$ 在其上平凡，故 $F(ng)=F(g)$。这正是两层诱导的协变条件。反过来令 $f(g)=F(g)(1)$，取 $p=rn$ 即得 $f(pg)=\delta_Q(r)^{1/2}\delta_R(r)^{1/2}\tau(r)f(g)$。在 $l=1$ 取值显然还原 $f$；由 $F(lg)(1)=\delta_Q(l)^{1/2}F(g)(l)$ 得另一复合也为恒等。右平移只动 $g$ 故等变。有限维流形上的光滑函数指数律识别 $C^\infty(G,C^\infty(L_Q,V_\tau))$ 与 $C^\infty(G\times L_Q,V_\tau)$，拉回与乘光滑标量在紧开光滑拓扑下连续，两方向均保持光滑性与拓扑。最后取 $K$ 有限向量。此构造直接可微，而且无需交换子模的完备化。
+For $r\in R$, the product of moduli in \ref{L-stageModulus} gives
+$F(g)(rl)=\delta_R(r)^{1/2}\tau(r)F(g)(l)$.
+For $l_0\in L_Q$ the formula gives $F(l_0g)(l)=\delta_Q(l_0)^{1/2}F(g)(ll_0)$. For $n\in N_Q$ one has $lnl^{-1}\in N_Q$ and both inducing factors on this element are trivial. Thus $F(ng)=F(g)$, which completes the two covariance checks.
+
+Conversely if $p=rn$, evaluation gives $f(pg)=\delta_Q(r)^{1/2}\delta_R(r)^{1/2}\tau(r)f(g)$. Evaluation at $l=1$ clearly recovers the original $f$, and $F(lg)(1)=\delta_Q(l)^{1/2}F(g)(l)$ gives the other inverse identity. Right translations affect only $g$, so the maps intertwine. The smooth exponential law on finite-dimensional manifolds identifies the iterated function space with smooth functions on $G\times L_Q$. Pullback, evaluation and multiplication by the indicated smooth scalars are continuous in the specified topology. Equivariance then permits restriction to the compact finite vectors.
 \end{proofnote}
 
-\begin{theorem}[在紧有限模上抛物诱导的正合性]\label{L-exact}
+\begin{theorem}[Exactness of the induced compact finite modules]\label{L-exact}
 \uses{L-compactTypes}
-固定 $P$ 及裂中心参数，并设紧图像成立，$K$ 与 $K_M$ 紧。若 Levi 容许模的短正合列有相容光滑整体化，则诱导后取 $K$ 有限向量仍为短正合列。对每个 $\tau\in\widehat K$，其重数空间函子是 $\operatorname{Hom}_{K_M}(\tau|_{K_M},-)$，在紧有限模上正合。按全部 $\tau$ 的代数直和检测正合性。
+Fix a parabolic, a split parameter and the compact picture of \ref{L-compactTypes}. A short exact sequence of admissible Levi modules with compatible maps of smooth realizations gives an exact sequence after normalized induction and passage to $K$-finite vectors.
 \record{L-exact}{Wallach I, 1.5.5; compact Frobenius reciprocity, L-compactTypes}{induction.exactCompactPicture}
 \evidence{derived}
-\audit{每个紧有限向量只含有限个紧型，满射可在相应有限维型上平均取得提升。Fréchet 范畴中的严格正合性须另作拓扑论证。}
+\audit{Exactness here is algebraic. Strictness of a sequence of Fréchet spaces needs additional topological arguments.}
 \end{theorem}
-
 \begin{proofnote}{L-exact}{complete}
-\uses{L-compactTypes}
-对每个 $\tau$ 限制至 $K_M$ 后只需处理有限维 $K_M$ 模 $V_\tau$。若 $W_2\to W_3$ 是紧有限模的满射，将 $\tau$ 的一组基的像逐个提升至 $W_2$，其紧轨道张成有限维 $K_M$ 子模。将该有限维空间内的提升按 Haar 概率平均，得到等变提升。左正合性由 Hom 的定义；故三项在每个重数空间上正合。由 L-compactTypes，诱导短列的每个 $\tau$ 等型部分均正合，按 $\tau$ 取代数直和即得断言。
+For each irreducible $K$-type $\tau$ the multiplicity functor is $\operatorname{Hom}_{K_M}(\tau|_{K_M},-)$. It is left exact. Given a map to the quotient, lift the images of a basis. Their $K_M$-spans generate a finite-dimensional space because the lifts belong to the compact finite module. Average the resulting linear lift over $K_M$ to make it equivariant. Projection to the quotient still gives the original map, since that map was already equivariant. This proves surjectivity on each multiplicity space. Tensoring by each $\tau$ and taking the algebraic direct sum proves exactness for the compact finite modules. The proof uses no uniform bound on multiplicities.
 \end{proofnote}
 
-\begin{lemma}[商切空间与归一化半密度]\label{L-quotientHalfDensity}
+\begin{lemma}[The half density on a left quotient]\label{L-quotientHalfDensity}
 \uses{L-induce}
-设 $G$ 为第二可数实 Lie 群，$H$ 为闭子群，$\tau$ 为 $H$ 的强连续酉表示。令 $J(h)=|\det(\operatorname{Ad}(h)|_{\mathfrak g/\mathfrak h})|$。在系数函数取 $v(hg)=\tau(h)v(g)$ 的规范下，系数丛张量 $H\backslash G$ 的正半密度线的截面满足 $f(hg)=J(h)^{-1/2}\tau(h)f(g)$。积分点态平方范数所得密度，取紧支撑连续截面的完备化，右平移给强连续酉表示。
+Let $G$ be a second countable real Lie group, $H$ a closed subgroup and $\tau$ a strongly continuous unitary representation of $H$. Set $J(h)=|\det(\operatorname{Ad}(h)|_{\mathfrak g_{\mathbb R}/\mathfrak h_{\mathbb R}})|$. When coefficient sections obey $v(hg)=\tau(h)v(g)$, tensoring with the positive half density line on $H\backslash G$ gives the law
+\[
+ f(hg)=J(h)^{-1/2}\tau(h)f(g).
+\]
+The square of the pointwise norm is a density. Integrating it and completing the continuous sections of compact support on the quotient gives a strongly continuous unitary action by right translation.
 \record{L-quotientHalfDensity}{Quotient determinant and change of variables; Wallach I, 1.5.1--3 for the compact realization}{induction.quotientHalfDensity}
 \evidence{derived}
-\audit{不要求商空间有不变正密度。}
+\audit{An invariant positive density on the quotient need not exist.}
 \end{lemma}
-
 \begin{proofnote}{L-quotientHalfDensity}{complete}
-在 $o=H$ 选正密度。由曲线 $H\exp(tY)h$ 可知右乘 $h$ 在 $o$ 的切映射为 $\operatorname{Ad}(h^{-1})$ 的商映射。因此推前原点密度得到 $J(h)$ 倍。以 $hg$ 代替 $g$ 将密度框架右移至 $Hg$，框架变为原来的 $J(h)$ 倍；半密度坐标恰乘以倒数平方根。系数内积酉不变，点态平方范数遂为全球密度。右移截面将此密度拉回，变量替换给等距，逆右移给满射。在紧支撑连续截面上，当群元留在紧单位邻域时各右移支撑都在共同紧集，局部平凡化给逐点连续及一致界。支配收敛给平方均值连续，再由稠密性延至完备化。
+Choose a positive density at $o=H$. From $H\exp(tY)h=H\exp(t\operatorname{Ad}(h^{-1})Y)$ the tangent map of right multiplication by $h$ at $o$ is induced by $\operatorname{Ad}(h^{-1})$. Pushing forward the chosen density therefore multiplies it by $J(h)$. The density frame at $Hg$ obtained using $hg$ differs by this factor from the frame obtained using $g$. Its half density coordinate changes by $J(h)^{-1/2}$, as asserted.
+
+Unitarity of $\tau$ makes the squared norm independent of the local coefficient frame. Right translation pulls back the resulting density. Change of variables gives an isometry with inverse the opposite translation. Translates of a compactly supported continuous section by elements near $1$ have common compact support and locally uniformly bounded norms in finitely many trivializations. Dominated convergence gives norm continuity there. Density and isometry extend continuity to the completion.
 \end{proofnote}
 
-\begin{theorem}[紧图像与酉诱导]\label{L-unitary}
-\uses{L-induce,S-kan,L-quotientHalfDensity}
-在 $\sigma$ 酉且 $\nu$ 纯虚时，限制到 $K$ 后以内积在 $K$ 上积分并完备化，右平移保内积。这来自商积分的 Jacobian 与平方根因子相消。
+\begin{theorem}[Unitarity of normalized induction on the imaginary axis]\label{L-unitary}
+\uses{L-induce,S-kan,L-quotientHalfDensity,L-compactTypes}
+For a real reductive group with $G=PK$ and $K$ compact, suppose $\sigma$ is unitary and $\nu$ purely imaginary. In the compact picture the norm squared $\int_K\|f(k)\|^2\,dk$ gives a strongly continuous unitary representation of $G$ on completion.
 \record{L-unitary}{Knapp, induced picture}{induction.unitary}
 \evidence{source}
-\audit{有限覆盖用紧逆像，非紧逆像不能积分为概率。}
+\audit{For a finite cover use the full compact inverse image. Probability normalization requires compactness.}
 \end{theorem}
-
 \begin{proofnote}{L-unitary}{complete}
-\uses{L-quotientHalfDensity,L-compactTypes}
-$G$ 及 Levi 幺模，$P$ 对 $\mathfrak p/\mathfrak n$ 的绝对行列式为一，在 $\mathfrak n$ 上为 $\delta_P$，故对 $\mathfrak g/\mathfrak p$ 为 $J=\delta_P^{-1}$。前引理的左协变规范于是给正半次幂，系数作用 $e^\nu\sigma$ 为酉。在 $P\backslash G=(K\cap P)\backslash K$ 上取由概率 Haar 推下的 $K$ 不变密度。若 $kg=p\kappa$，右乘 $g$ 在 $Pk$ 处的绝对 Jacobian 为 $J(p)^{-1}=\delta_P(p)$，因为前后右乘 $k$ 与 $\kappa$ 保密度框架，余下的是在原点处右乘 $p$。右平移后 $\|f(kg)\|^2=\delta_P(p)\|f(\kappa)\|^2$，积分恰是上述换元。逆右移与强连续性给所述酉延拓。
+The group and its Levi are unimodular. On $\mathfrak p/\mathfrak n$ the absolute adjoint determinant is one, and on the radical it is $\delta_P$. Thus on the tangent quotient $\mathfrak g/\mathfrak p$ it is $J=\delta_P^{-1}$. The covariance in \ref{L-quotientHalfDensity} now agrees with \ref{L-induce} since $e^\nu\sigma$ is unitary.
+
+Use the density on $P\backslash G=K_M\backslash K$ pushed down from probability Haar measure. If $kg=p\kappa$, right translation by $g$ has absolute Jacobian $\delta_P(p)$ at $Pk$. Indeed right translation by $k$ from the origin and by $\kappa$ at the end preserve the compact density, leaving the derivative of right translation by $p$ at the origin. The factor in $\|f(kg)\|^2=\delta_P(p)\|f(\kappa)\|^2$ is precisely this Jacobian. This identifies the compact norm with the half density norm. Compact finite sections are dense by compact averaging and Peter--Weyl, so the same completion applies.
 \end{proofnote}
 
-\begin{corollary}[酉诱导的分步范数]\label{L-stageUnitary}
+\begin{corollary}[Induction in stages preserves the Hilbert norm]\label{L-stageUnitary}
 \uses{L-stageInduction,L-unitary}
-取分步定理的酉数据、纯虚参数及各紧群的概率 Haar。光滑分步映射延拓为两种 Hilbert 完备化的酉同构。
+Take the unitary data and imaginary split parameters of \ref{L-unitary} in \ref{L-stageInduction}. Normalize all compact Haar measures to mass one. The smooth isomorphism extends to a unitary isomorphism of the completed induced spaces.
 \record{L-stageUnitary}{Fubini and L-stageInduction}{induction.unitaryStages}
 \evidence{derived}
-\audit{点值的逆映射只在光滑模型使用。}
+\audit{Point evaluation in the inverse formula is used only on smooth sections.}
 \end{corollary}
 \begin{proofnote}{L-stageUnitary}{complete}
-置 $K_Q=K\cap L_Q$。光滑截面分步映射的范数平方为 $\int_K\int_{K_Q}\|f(uk)\|^2\,du\,dk$，因 $\delta_Q(u)=1$。由 Fubini、$dk$ 左不变及 $du$ 总质量一得到原范数。两侧光滑截面稠密：在局部框架以光滑标量函数乘稠密光滑系数向量作逼近，再用单位分解拼合，分步时可先在内层这么做。因此光滑模型上的满等距延拓后仍是满等距。
+Put $K_Q=K\cap L_Q$. Since $\delta_Q(u)=1$ on $K_Q$, the square of the iterated norm is
+\[
+ \int_K\int_{K_Q}\|f(uk)\|^2\,du\,dk .
+\]
+Fubini, left invariance of $dk$ and the normalization of $du$ give the original norm. Smooth sections are dense on both sides by local approximation with smooth scalar functions times smooth coefficient vectors and a partition of unity. For the iterated space first apply this argument to the inner coefficient space. The smooth map is onto on this dense model, and the extended isometry has closed range. Hence it is onto.
 \end{proofnote}
 
-\begin{proposition}[无限覆盖上的紧商内积]\label{L-coverCompactNorm}
+\begin{proposition}[The compact quotient in the induced norm of a cover]\label{L-coverCompactNorm}
 \uses{G-cover,L-unitary,L-quotientHalfDensity}
-在离散中心 Lie 覆盖中取 $K,P$ 的全逆像，归一化酉诱导的紧图像范数在 $(\widetilde K\cap\widetilde P)\backslash\widetilde K\simeq(K\cap P)\backslash K$ 上积分，允许无限核。
+For a discrete central Lie cover take full inverse images of $P$ and $K$. The norm of normalized unitary induction is computed on the compact quotient
+\[
+ (\widetilde K\cap\widetilde P)\backslash\widetilde K
+ \simeq (K\cap P)\backslash K .
+\]
+The same quotient identity holds without a bound on the size of the kernel.
 \record{L-coverCompactNorm}{Full inverse images of homogeneous spaces; quotient half-density}{induction.coverQuotientNorm}
 \evidence{derived}
-\audit{非紧提升群的紧型分解尚需其他输入。}
+\audit{Integrating over a compact quotient does not imply compactness of the acting group upstairs.}
 \end{proposition}
 \begin{proofnote}{L-coverCompactNorm}{complete}
-核在两个逆像的交中，故商映射双射；由覆盖小片和商的局部截面可知逆光滑。模字符沿局部 Lie 同构拉回，在交上为一，酉系数使截面范数沿该交的左陪集恒定。取底商概率密度拉回，半密度换元给酉性。以 $SL_2(\mathbb R)$ 通用覆盖为例，旋转群提升为 $\mathbb R$，覆盖核为 $2\pi\mathbb Z$，与提升极小抛物的交为 $\pi\mathbb Z$。酉字符型截面的范数平方有周期 $\pi$；商范数平方取一周期均值，在全实线上积分非零商截面的范数平方会发散。
+The kernel lies in the intersection, so the quotient map is bijective. Local covering charts and local sections of the homogeneous projections give a smooth inverse. The modulus pulls back under the local Lie isomorphism and is trivial on the intersection. The coefficient action there is unitary. Thus the squared norm is a function on the quotient, and the pulled-back probability density gives the half density norm of \ref{L-quotientHalfDensity}.
+
+For the universal covering of $SL_2(\mathbb R)$ the rotation group lifts to $\mathbb R$ and the kernel is $2\pi\mathbb Z$. The intersection with the lifted minimal parabolic is $\pi\mathbb Z$. A unitary coefficient makes the norm squared periodic of period $\pi$. Its quotient integral is its mean over one period. Integration on the whole line diverges for any nonzero continuous section.
 \end{proofnote}
 
-\section{三角坐标的密度与开胞腔}\label{sec:L-iwasawaHaar}
+\section{Invariant densities and the open cell}\label{sec:L-iwasawaHaar}
 
-\begin{proposition}[两种 Iwasawa 次序的 Haar 密度]\label{L-iwasawaHaar}
+\begin{proposition}[Haar measure in the two Iwasawa orders]\label{L-iwasawaHaar}
 \uses{S-fullIwasawa,S-lift}
-设实约化群 $G$ 有所列全局 $KAN$ 坐标且幺模，$K$ 紧，$A$ 为正裂向量群，$\mathfrak n$ 取正限制根空间。置 $D(a)=|\det(\operatorname{Ad}(a)|_{\mathfrak n})|=e^{2\rho(\log a)}$，此处 $2\rho=\sum_{\alpha>0}(\dim_{\mathbb R}\mathfrak g_\alpha)\alpha$。取 $dg$ 为 $G$ 的 Haar 密度，$dk$ 为概率 Haar，另固定 $da,dn$。对 $F\in C_c(G)$ 有
+Suppose $G$ unimodular with global $KAN$ coordinates, $K$ compact, $A$ a positive split vector group and $N$ the positive nilpotent group. Put $D(a)=|\det(\operatorname{Ad}(a)|_{\mathfrak n_{\mathbb R}})|=e^{2\rho(\log a)}$, with $2\rho$ the sum of positive restricted roots counted with real multiplicities. Fix Haar densities, with $dk$ of mass one. For $F\in C_c(G)$,
 \[
 \begin{aligned}
 \int_G F\,dg
@@ -121,451 +159,245 @@ $G$ 及 Levi 幺模，$P$ 对 $\mathfrak p/\mathfrak n$ 的绝对行列式为一
  &= c\int_{N\times A\times K} F(nak)D(a)^{-1}\,dn\,da\,dk .
 \end{aligned}
 \]
-$c$ 是单位处 $dg$ 沿线性同构 $(X,H,Y)\mapsto X+H+Y$ 拉回所得密度与 $dk_e\,da_e\,dn_e$ 之比。依此规范 $dg$ 可使 $c=1$。
+Here $c$ is the ratio of the pullback of $dg_1$ by $(X,H,Y)\mapsto X+H+Y$ to $dk_1\,da_1\,dn_1$. One can normalize $dg$ to make $c=1$.
 \record{L-iwasawaHaar}{Wallach I, 2.4.1, pp. 60--61; inversion for KAN}{measure.iwasawaOrders}
 \evidence{derived}
-\audit{提升至离散中心覆盖时取全 $\widetilde K$ 的 Haar 密度、单位提升的 $A,N$ 及覆盖群 Haar 密度。非紧 $\widetilde K$ 不作概率正规化；积分对象为覆盖群上紧支撑函数。}
+\audit{In the lifted coordinates of \ref{S-lift} take Haar measure on the full inverse image of $K$. Only a compact inverse image has a probability Haar measure.}
 \end{proposition}
 \begin{proofnote}{L-iwasawaHaar}{complete}
-在 $KAN$ 中拉回 $dg$，相对 $dk\,da\,dn$ 写正光滑密度比。左 $K$、右 $N$ 不变性使它只依赖于 $a$，记作 $h(a)$；$N$ 幂零从而幺模。右乘 $a_0$ 在坐标中为 $(k,a,n)\mapsto(k,aa_0,a_0^{-1}na_0)$，对 $dn$ 的绝对 Jacobian 是 $D(a_0)^{-1}$，故右不变性给 $h(aa_0)=D(a_0)h(a)$。取 $a=1$ 得公式及常数。$G,K,A,N$ 均幺模，反演分别保持各 Haar 密度：反演把左 Haar 送为右 Haar，其单位处绝对 Jacobian 为一。故 $(kan)^{-1}=n^{-1}a^{-1}k^{-1}$ 给同一常数及相反指数。覆盖的乘法坐标由 \ref{S-lift} 给出，其模由局部伴随作用决定，故沿用同一证明，在单位处按各自密度取比；若全取底群密度的局部拉回，则 $c$ 也相同。
+The pullback of $dg$ divided by $dk\,da\,dn$ is left $K$-invariant and right $N$-invariant, hence is a function $h(a)$. Here $N$ is unimodular by nilpotence. Right multiplication by $a_0$ changes the coordinates to $(k,aa_0,a_0^{-1}na_0)$. Its Jacobian in the last coordinate is $D(a_0)^{-1}$. Right invariance therefore gives $h(aa_0)=D(a_0)h(a)$. Evaluation at $a=1$ proves the first formula with the stated constant.
+
+Inversion preserves each of the four Haar densities by unimodularity and its absolute Jacobian at $1$. Inverting $kan$ reverses the order and replaces $D(a)$ by its reciprocal. The same proof works in lifted coordinates because the local adjoint action is unchanged. With every density locally pulled back, the ratio at $1$ is unchanged as well.
 \end{proofnote}
 
-\begin{proposition}[一般抛物的左 Haar 与紧商]\label{L-parabolicHaar}
+\begin{proposition}[Integration using the product of a parabolic and a compact subgroup]\label{L-parabolicHaar}
 \uses{S-man,L-iwasawaHaar,L-quotientHalfDensity}
-设 $P=MAN$ 为标准抛物，$K$ 紧，$G=PK$，$M$ 幺模且 $\delta_P|_M=1$。固定 $dn,da,dm$，在 $p=nam$ 坐标中取 $dp=\delta_P(a)^{-1}dn\,da\,dm$。这是 $P$ 的左 Haar，并有 $c_P>0$ 使
+Let $G=PK$ be real reductive with $K$ compact, $P=MAN$ standard, $M$ unimodular and $\delta_P|_M=1$. Fix $dn,da,dm$. In $p=nam$ coordinates a left Haar density of $P$ is $dp=\delta_P(a)^{-1}dn\,da\,dm$. There is a constant $c_P>0$ with
 \[
-\int_G F(g)\,dg=c_P\int_{P\times K} F(pk)\,dp\,dk
-\qquad(F\in C_c(G)).
+ \int_G F(g)\,dg=c_P\int_{P\times K}F(pk)\,dp\,dk
+ \qquad(F\in C_c(G)).
 \]
-固定 $dp,dk,dg$ 后，任选一个积分非零的非负紧支撑 $F$，以左边与右侧无常数的积分之比确定 $c_P$。
+One nonnegative test function with positive integral determines $c_P$ as the ratio of the integrals.
 \record{L-parabolicHaar}{Wallach I, Lem. 2.4.1, pp. 60--61}{measure.parabolicCompact}
 \evidence{derived}
-\audit{$M$ 可非紧，此式对全 $M$ 取 Haar。积分同时含 $M,K$ 时二者有紧交 $K_M$，并非无重的四因子坐标；对 $\widetilde M\cap\widetilde K$ 非紧的提升，需先除交，参见 \ref{L-coverCompactNorm}。}
+\audit{The integration uses the full $M$, which may be noncompact. The product has a compact redundancy $P\cap K$. If a lift has noncompact intersection one must first divide out the intersection.}
 \end{proposition}
 \begin{proofnote}{L-parabolicHaar}{complete}
-在 $nam$ 坐标检验左乘。$N$ 仅作左平移。$A$ 对 $N$ 共轭的 Jacobian 为 $\delta_P(a_0)$，恰由权函数从 $a$ 到 $a_0a$ 的比抵消。$M$ 自身左移并对 $N$ 作保 Haar 的共轭。故 $dp$ 左不变。将 $dp\,dk$ 依乘法推前，得到非零 Radon 测度：支撑为紧集 $C$ 时只需 $p\in CK^{-1}\cap P$。推前在 $(p_0,k_0):g\mapsto p_0gk_0^{-1}$ 下不变，且作用传递，稳定子同构于紧群 $K_M=P\cap K$。由浸没坐标和沿紧纤维积分，这测度是正光滑密度，与同样不变的 $dg$ 之比在整个轨道上恒定。得到公式与常数的检验法。
+Left translation by $N$ preserves $dn$. Conjugation by $a_0$ on $N$ has Jacobian $\delta_P(a_0)$, canceled by the change of $\delta_P(a)^{-1}$ at $a_0a$. Conjugation by $M$ preserves $dn$ and translation preserves $dm$. This proves left invariance.
+
+Push $dp\,dk$ forward under multiplication. Over a compact set $C$ only $p\in CK^{-1}\cap P$ occurs, a compact set. The map is a submersion with compact fibers isomorphic to $P\cap K$, so the pushforward is a positive smooth density. The action $(p_0,k_0)g=p_0gk_0^{-1}$ is transitive and preserves both this density and $dg$. Their ratio is constant. This gives the formula and the normalization test.
 \end{proofnote}
 
-\begin{lemma}[从开胞腔读取紧商概率密度]\label{L-openCellDensity}
+\begin{lemma}[The exact density on the opposite open cell]\label{L-openCellDensity}
 \uses{S-bruhat,L-parabolicHaar,L-quotientHalfDensity}
-在本章连通半单有限中心群取 $X=P\backslash G$，令 $\mu$ 为 $K$ 的概率 Haar 在 $X$ 上的像，$i(\bar n)=P\bar n$，$\bar N=\theta N$。选定 $d\bar n$，以 $c_0>0$ 使 $(i^*\mu)_1=c_0\,d\bar n_1$。当 $\bar n=p(\bar n)k(\bar n)$ 时，
+Let $G$ be connected semisimple with finite center, $X=P\backslash G$, and $\mu$ the image of probability Haar measure on $K$. Put $\bar N=\theta N$ and $i(\bar n)=P\bar n$. Fix $d\bar n$ and define $c_0>0$ by $(i^*\mu)_1=c_0\,d\bar n_1$. For $\bar n=p(\bar n)k(\bar n)$ one has
 \[
- \int_X u\,d\mu
-   =c_0\int_{\bar N}u(P\bar n)\,\delta_P(p(\bar n))\,d\bar n .
+ \int_Xu\,d\mu=c_0\int_{\bar N}u(P\bar n)\delta_P(p(\bar n))\,d\bar n
 \]
-对紧图像函数，右边只在 $K_M$ 商上取值。任意两种 $PK$ 分解相差 $K_M$，其 $\delta_P$ 值为一。
+for nonnegative measurable or absolutely integrable $u$. The weight is independent of the decomposition because $\delta_P|_{K_M}=1$.
 \record{L-openCellDensity}{Wallach I, 2.4.5, pp. 64--65; right-action density on the open orbit}{measure.oppositeCellDensity}
 \evidence{derived}
-\audit{等式适用于非负可测函数以及绝对可积函数。$u=1$ 说明带此权的总量有限；它不说明去掉权的幺幂交织积分仍收敛。}
+\audit{Taking $u=1$ proves integrability with this weight. Omitting it in an intertwining integral requires a new estimate.}
 \end{lemma}
 \begin{proofnote}{L-openCellDensity}{complete}
-与 $i$ 复合的 $\bar N$ 右移就是 $X$ 的右移。右乘 $\bar n=pk$ 在 $o=P$ 的绝对 Jacobian 是 $\delta_P(p)$：右 $k$ 保 $\mu$，右 $p$ 在切商上诱导 $\operatorname{Ad}(p^{-1})$。在 $o$ 比较两密度，再利用 $d\bar n$ 的右不变性，得到开胞腔上的公式。对极小抛物，Bruhat 分解给出开胞腔外的有限个低维胞腔，它们的光滑测度为零。对标准 $P$，将极小旗商映至 $X$。由根空间分解，极小相反幺幂群是其在 Levi 内部分与 $\bar N$ 的乘积，前一因子在 $P$ 内；极小旗的相反开胞腔遂映入 $i(\bar N)$。由于两层紧商概率均由同一 $dk$ 推下，目标中此像的补集也为零测。由此得全局积分式。
+The open cell map intertwines right translations by $\bar N$. At $o=P$ the absolute Jacobian of right translation by $\bar n=pk$ is $\delta_P(p)$ since $k$ preserves the density and $p$ acts on the tangent quotient by $\operatorname{Ad}(p^{-1})$. Comparison at $1$ followed by right invariance of $d\bar n$ gives the density on the open cell.
+
+For a minimal parabolic the complement is a finite union of lower-dimensional Bruhat cells by \ref{S-bruhat}, hence has zero smooth measure. For a standard parabolic project the minimal flag quotient onto $X$. The opposite minimal unipotent group is the product of its Levi part with $\bar N$ by the root decomposition. The first factor lies in $P$, so the minimal open cell maps into $i(\bar N)$. Since both compact probabilities are images of the same $dk$, the target complement also has measure zero.
 \end{proofnote}
 
-\begin{example}[秩一中密度可积与交织积分临界点]\label{L-rankOneCellDensity}
-\uses{L-openCellDensity,L-induce,L-strictIntegral}
-在 $SL_2(\mathbb R)$ 取上三角 $P$，$a_t=\operatorname{diag}(e^t,e^{-t})$，下三角幺幂坐标为 $x$。紧商的概率密度是 $dx/(\pi(1+x^2))$。令球面截面在 $K$ 上为一，参数以 $\nu(\log a_t)=zt$ 计，则其标准交织积分在 $x$ 上绝对收敛恰当且仅当 $\operatorname{Re}z>0$。
-\record{L-rankOneCellDensity}{Direct normalized calculation with the bottom row of a real unimodular matrix}{measure.rankOneCellDensity}
-\evidence{derived}
-\audit{边界上即使存在标量正规化或亚纯延拓，此处的原积分仍不绝对收敛。}
-\end{example}
-\begin{proofnote}{L-rankOneCellDensity}{complete}
-下幺幂的底行为 $(x,1)$，在 $n a_t k$ 中底行长度为 $e^{-t}$，故 $e^t=(1+x^2)^{-1/2}$。$\delta_P(a_t)=e^{2t}$，积分 $\int_{\mathbb R}(1+x^2)^{-1}dx=\pi$ 确定概率常数。左协变球面截面在此处取值 $(1+x^2)^{-(z+1)/2}$。无穷远的绝对值与 $|x|^{-\operatorname{Re}z-1}$ 同阶，零点附近有界；这个判据与 Haar 密度可积性的结论相异。
-\end{proofnote}
+\section{Normalized weights and induction in stages}\label{sec:L-jacquet}
 
-\section{指数与缓增性}\label{sec:L-tempered}
-\begin{definition}[缓增与离散模中心]\label{L-tempered}
-\uses{U-fell}
-酉不可约表示弱包含于左正则表示称 tempered。固定酉中心特征时，非零系数在 $G/Z(G)$ 平方可积给离散模中心的判据；真正的离散系列用 $G$ 的 Haar 测度。
-\record{L-tempered}{Knapp, discrete series; Wallach I}{induction.tempered}
-\evidence{source}
-\audit{非紧裂中心须先模掉；缓增酉表示与光滑 moderate growth 的概念分开。}
-\end{definition}
-
-\begin{definition}[抛物余不变量与指数]\label{L-coinvariants}
-\uses{S-man,H-pair}
-置 $Q_P(V)=V/\mathfrak n V$，其中 $\mathfrak n$ 取复化。$E(P,V)$ 为 $\mathfrak a$ 在此商上的广义权。归一化余不变量将此商张量 $e^{-\rho_P}$。对极小 $P$，各 $V/\mathfrak n^jV$ 的逆极限为完备 Jacquet 模，取连续对偶给代数对偶中被某次 $\mathfrak n^j$ 杀掉的泛函。
+\begin{definition}[Zero homology and normalized split weights]\label{L-coinvariants}
+\uses{S-man,H-pair,H-finiteness}
+For the complexified nilradical put $Q_P(V)=H_0(\mathfrak n,V)=V/\mathfrak nV$. Write $E(P,V)$ for its unshifted generalized $\mathfrak a$-weights. Normalized coinvariants are $Q_P(V)\otimes\mathbb C_{-\rho_P}$, so their weights are $\mu-\rho_P$. For a minimal parabolic one can also form the completion $\varprojlim_j V/\mathfrak n^jV$ in the linear topology with discrete quotients. Its continuous linear dual is the union in $V^*$ of the annihilators of $\mathfrak n^jV$. Indeed the kernel of a continuous functional contains a basic open subspace, so it factors through a finite stage, and the reverse implication follows by continuity of the projections.
 \record{L-coinvariants}{Wallach I, 4.1 and 4.3.4; Casselman, Jacquet modules and asymptotic behaviour, real sections 10--11}{induction.coinvariants}
 \evidence{source}
-\audit{零次同调是第一个商，完整的渐近信息还用高阶商。有限生成容许模在极小抛物的各阶商有限维。}
+\audit{The first quotient retains less than the full system of jets. For finitely generated admissible modules finite dimensionality of the minimal quotients uses finite generation over $U(\mathfrak n)$ and the finite dimension of words of bounded length.}
 \end{definition}
 
-\begin{theorem}[余不变量的有限指数谱]\label{L-exponentSpectrum}
-\uses{L-coinvariants}
-若 $V$ 有限生成且容许，则对任一标准 $P$，$Q_P(V)$ 为有限生成容许的 Levi 模，分解成有限个 $\mathfrak a$ 广义权空间。存在统一的 $d$ 使 $(H-\mu(H))^d$ 杀掉每个 $\mu$ 空间，对所有 $H\in\mathfrak a$ 成立。
+\begin{theorem}[Finiteness and primary decomposition for Levi coinvariants]\label{L-exponentSpectrum}
+\uses{L-coinvariants,H-length}
+In the linear real reductive setting of Wallach I, 4.3.4, let $V$ be finitely generated and admissible. For each standard $P$, $Q_P(V)$ is a finitely generated admissible module for the full Levi. It is a finite direct sum of generalized $\mathfrak a$-weight spaces. There is one integer $d$ such that $(H-\mu(H))^d$ vanishes on the $\mu$-space for every weight $\mu$ and every $H\in\mathfrak a$.
 \record{L-exponentSpectrum}{Wallach I, 4.3.4}{induction.exponentSpectrum}
 \evidence{source}
-\audit{使用裂中心在 Levi 代数中心内的作用。真 Levi 的一个广义权空间即可为无限维。}
+\audit{The finiteness theorem concerns the whole Levi module. Finite-dimensionality on a single compact type would not suffice.}
 \end{theorem}
-
 \begin{proofnote}{L-exponentSpectrum}{reference}
-\uses{H-length}
-Wallach I 4.3.4 对极小幂零代数及包含它的标准抛物给出 Levi 余不变量的有限生成与容许性。使用 Levi 的有限长度定理。裂代数在 Levi 代数中心中，其作用在每个简单因子上为一个标量权 $\mu$。取有限组成列，对应极大理想的积杀掉整个模；按同一权合并因子，对不同极大理想的幂用中国剩余定理得到有限直和。每个 $\mu$ 部分都被该权极大理想的某次幂杀掉，从而任意 $H-\mu(H)$ 的同次幂均为零；取这些幂的最大值即有统一界。前两条有限性是对整个 Levi 余不变量模的断言；在单个紧型上有限维不足以替代。
+Wallach I, 4.3.4 gives finite generation and admissibility for the indicated Levi quotients. Apply \ref{H-length} to the Levi. Its split algebra is central and fixed by the compact Levi, so acts by one weight on each simple factor. The product of the corresponding maximal ideals of $S(\mathfrak a)$ annihilates the module by induction along a composition series. Group equal factors. Powers of distinct maximal ideals are comaximal, so the Chinese remainder idempotents yield the stated direct sum. On each summand a fixed power of its maximal ideal vanishes, hence so does that power of $H-\mu(H)$ simultaneously for every $H$. Take the maximum of the finitely many powers.
 \end{proofnote}
 
-\begin{theorem}[分步取余不变量]\label{L-stageCoinvariants}
-\uses{L-coinvariants}
-若 $P_0\subset P$ 是含同一极小裂环面的标准抛物，置 $\mathfrak u=\mathfrak n_0\cap\mathfrak m$。自然映射给 $Q_{P_0}(V)\simeq Q_P(V)/\mathfrak u Q_P(V)$，与公共裂环面作用相容。因 $\mathfrak n$ 是 $\mathfrak n_0$ 的理想，且两端均除去 $\mathfrak nV+\mathfrak uV$。
+\begin{theorem}[Taking coinvariants in stages]\label{L-stageCoinvariants}
+\uses{L-coinvariants,L-stageModulus}
+For standard parabolics $P_0\subseteq P$ with a common minimal split torus put $\mathfrak u=\mathfrak n_0\cap\mathfrak m$. For any module the identity induces a natural split-equivariant isomorphism
+\[
+ Q_{P_0}(V)\simeq Q_P(V)/\mathfrak u Q_P(V).
+\]
+The isomorphism remains valid for normalized coinvariants with the respective shifts at each stage.
 \record{L-stageCoinvariants}{Wallach I, 4.3.4; Langlands-lib, parabolicCoinvariantsInStages}{induction.coinvariantsInStages}
 \evidence{derived}
-\audit{此商公式对任意模成立；归一化取商须在公共裂环面上将两级的半根和相加。}
+\audit{No exactness of the functor beyond its quotient description is required.}
 \end{theorem}
-
 \begin{proofnote}{L-stageCoinvariants}{complete}
-\uses{L-coinvariants,L-stageModulus}
-令 $A=\mathfrak nV$、$B=\mathfrak uV$。由于 $[\mathfrak u,\mathfrak n]\subset\mathfrak n$，$\mathfrak u$ 作用于 $V/A$，其像所张空间是 $(A+B)/A$。两级商故为 $V/(A+B)$，而 $\mathfrak n_0=\mathfrak n+\mathfrak u$，所以这正是 $Q_{P_0}(V)$。所有箭头由恒等映射诱导，共同裂环面保持两子空间，故相容。若按模字符负半次正规化，L-stageModulus 给出两级扭转之积等于一次扭转。
+Put $A=\mathfrak nV$ and $B=\mathfrak uV$. The bracket inclusion $[\mathfrak u,\mathfrak n]\subseteq\mathfrak n$ gives an action on $V/A$. The image of $\mathfrak u$ there spans $(A+B)/A$. The second quotient is therefore $V/(A+B)$, which is $Q_{P_0}(V)$ since $\mathfrak n_0=\mathfrak n+\mathfrak u$. The common split algebra preserves both subspaces. By \ref{L-stageModulus} the two negative half traces add to the single negative half trace.
 \end{proofnote}
 
-\begin{theorem}[由抛物有限阶商计算诱导 Hom]\label{L-evaluateJet}
-\uses{L-induce,L-coinvariants}
-设 $P$ 为极小实抛物，$W$ 为有限维 $P$ 模，在 $K\cap P$ 上酉化，且 $\mathfrak n^r W=0$。对 $(\mathfrak g,K)$ 模 $V$，在单位取值给出同构 $\operatorname{Hom}_{(\mathfrak g,K)}(V,I_P^G(W)_K)\simeq\operatorname{Hom}_{(\mathfrak p,K\cap P)}(V/\mathfrak n^rV,\,\delta_P^{1/2}\otimes W)$。这里将诱导的左协变公式扩及非平凡幂零作用的 $W$，$\mathfrak n^r$ 表示其包络代数中增广理想的 $r$ 次方。
+\begin{proposition}[Evaluation reciprocity with a smooth parabolic coefficient]\label{L-evaluation}
+\uses{L-induce,L-compactTypes,H-pair}
+Let $P=MAN$ be a real parabolic with $G=PK$ and $J=P\cap K$ compact. Let $W$ be a smooth Fréchet representation of $P$, with possibly nontrivial action of $N$. Write $W_J$ for its $J$-finite vectors. Use smooth induction with covariance $f(pg)=\delta_P(p)^{1/2}\pi_W(p)f(g)$. For every compatible module $V$ evaluation at $1$ is a natural isomorphism
+\[
+ \operatorname{Hom}_{(\mathfrak g,K)}(V,\operatorname{Ind}_P^G(W)_{K\text{-finite}})
+ \ \simeq\
+ \operatorname{Hom}_{(\mathfrak p,J)}(V,\delta_P^{1/2}\otimes W_J).
+\]
+Here $\mathfrak p$ denotes the complexified parabolic algebra. Neither side requires a globalization of $V$.
+\record{L-evaluation}{Compact-picture proof with the covariance of L-induce. Compare Wallach I, Lemmas 4.2.2 and 5.2.3 for the two applications}{induction.parabolicEvaluation}
+\evidence{derived}
+\audit{The maps on the right are algebraic morphisms of pairs. The smooth action on the target justifies differentiating a section. The compact intersection may be disconnected.}
+\end{proposition}
+\begin{proofnote}{L-evaluation}{complete}
+Write $\chi=\delta_P^{1/2}$. For an intertwiner $T$, put $a(v)=T(v)(1)$. Right translation by $j\in J$ and covariance give $a(jv)=\pi_W(j)a(v)$. The image is $J$-finite because $v$ has finite compact span. For $Y$ in the real parabolic algebra differentiate $T(v)(\exp tY)$ at $0$. The result is both $a(Yv)$ and $d(\chi\pi_W)(Y)a(v)$.
+
+Conversely start with $a$ on the right. For $v\in V$ set
+\[
+ T_a(v)(pk)=\chi(p)\pi_W(p)a(kv).
+\]
+The $J$-law gives independence of the choice of $p,k$. The map $k\mapsto a(kv)$ is smooth because it factors through a finite-dimensional compact span. The action on $W$ is smooth and multiplication $P\times K\to G$ admits local smooth sections. Thus the extension is smooth. Right translation by $k_0$ replaces $v$ by $k_0v$, giving compact finiteness and equivariance.
+
+For $X$ in the real Lie algebra of $G$ write $\operatorname{Ad}(k)X=Y+Z$ with $Y$ parabolic and $Z$ compact. The paths $k\exp(tX)$ and $\exp(tY)\exp(tZ)k$ have the same tangent at $0$. Differentiating along the second gives
+\[
+ d(\chi\pi_W)(Y)a(kv)+a(Zkv)
+ =a((Y+Z)kv)=a(kXv).
+\]
+A change in the decomposition by an element of $\operatorname{Lie}(J)$ cancels between the two terms. Complex linearity proves Lie equivariance everywhere. Evaluation recovers $a$ and right translation recovers the restriction of $T$ to $K$, which determines the whole section. These formulas commute with morphisms in both variables.
+\end{proofnote}
+
+\begin{theorem}[Finite nilpotent jets and evaluation]\label{L-evaluateJet}
+\uses{L-evaluation,L-coinvariants,L-compactTypes,L-induce}
+Take a minimal real parabolic $P$, put $J=P\cap K$, and let $W$ be a finite-dimensional representation of $P$ with $\mathfrak n^rW=0$. Here $\mathfrak n^r$ denotes the $r$-th power of the augmentation ideal in $U(\mathfrak n)$. Evaluation gives
+\[
+ \operatorname{Hom}_{(\mathfrak g,K)}
+ (V,\operatorname{Ind}_P^G(W)_{K\text{-finite}})
+ \simeq
+ \operatorname{Hom}_{(\mathfrak p,J)}
+ (V/\mathfrak n^rV,\delta_P^{1/2}\otimes W).
+\]
 \record{L-evaluateJet}{Wallach I, 1.5.2, Lem. 4.2.2, pp.112--113; evaluation with normalized covariance}{induction.evaluateJet}
 \evidence{source}
-\audit{归一化的半模字符在靶端。若把整个左协变因子记作输入，则无需再张量半模字符。此处 Hom 同时保持微分作用与全部紧分支。}
+\audit{The finite-dimensional action can be made unitary on $J$ by averaging. The half character is present on the right because the induction on the left is normalized. The unipotent group can act nontrivially on $W$.}
 \end{theorem}
-
 \begin{proofnote}{L-evaluateJet}{complete}
-\uses{L-compactTypes}
-记 $\chi=\delta_P^{1/2}$。若 $T$ 为所述交织，取 $t(v)=T(v)(1)$；$K\cap P$ 协变和 $\mathfrak p$ 的微分协变说明 $t:V\to\chi W$ 等变。$\chi$ 在 $N$ 上平凡，故 $t$ 杀掉 $\mathfrak n^rV$。反过来，将给定商上的映射复合到 $V$，仍记为 $t$。定义 $T_t(v)(k)=t(kv)$，按 $f(pk)=\chi(p)W(p)f(k)$ 延拓，这因 $K\cap P$ 协变而与分解选择无关。$v$ 的 $K$ 轨道张成有限维，故 $T_t(v)$ 紧有限。对 $X\in\mathfrak g_0$，把 $\mathrm{Ad}(k)X=U+Y$ 分成 $\mathfrak p_0$ 与 $\mathfrak k_0$ 部分。在 $k$ 点作右平移微分，与取路径 $\exp(tU)\exp(tY)k$ 的一阶导数相同，故所得为 $d(\chi W)(U)t(kv)+t(Ykv)=t(kXv)$。因此 $T_t$ 同时交织 $\mathfrak g$ 和 $K$。两个构造在 $1$ 或任意 $k$ 上复合均给原映射。用这条评价路线只需要原模的紧群作用，省去了先选 $V$ 的整体化。
+Apply \ref{L-evaluation}. The subspace $\mathfrak n^rV$ is stable under $\mathfrak p$ by the ideal property of $\mathfrak n$, and under $J$ by normalization. The differential of the half character vanishes on $\mathfrak n$. Hence every parabolic map to the twisted target kills $\mathfrak n^rV$. It factors uniquely through the displayed quotient. Conversely every map out of that quotient gives such a map by composition with the projection. These operations are inverse and respect the whole compact intersection.
 \end{proofnote}
 
-\begin{theorem}[有限阶余不变量分离向量]\label{L-separatedJets}
+\begin{theorem}[A finite jet suffices for a simultaneous embedding]\label{L-separatedJets}
 \uses{L-evaluateJet,H-length}
-在 Wallach I 第 4 章的极小抛物和有限生成容许模 $V$ 范围，各 $J_r=V/\mathfrak n^rV$ 有限维，可积为 $P$ 模，且 $\bigcap_r\mathfrak n^r V=0$。把 $J_r$ 按 $\delta_P^{-1/2}$ 扭转作归一化诱导的输入，由商映射得到 $T_r:V\to I_P^G(\delta_P^{-1/2}\otimes J_r)_K$。这些 $T_r$ 的核构成递降链且交为零，故有单个 $r$ 使 $T_r$ 单射。
+Under the assumptions of Wallach I, chapter 4, let $P$ be minimal and $V$ finitely generated and admissible. Each $J_r=V/\mathfrak n^rV$ is finite dimensional and integrates to a $P$-module. One has $\bigcap_r\mathfrak n^rV=0$. The maps
+\[
+ T_r:V\longrightarrow\operatorname{Ind}_P^G(\delta_P^{-1/2}\otimes J_r)_{K\text{-finite}}
+\]
+obtained from the quotient projections by evaluation reciprocity have decreasing kernels with zero intersection. In particular some $T_r$ is injective.
 \record{L-separatedJets}{Wallach I, 3.7.2, 4.1.5, proof of Prop. 4.2.3, p.113}{induction.finiteJetsSeparate}
 \evidence{source}
-\audit{核为子模，用有限长度使之稳定；原来的幂零代数滤过项通常不是整个群的子模，不能直接对那些项使用有限长度。交为零是 Jacquet 模定理的实质输入。}
+\audit{Finite length applies to the kernels of the intertwiners. The terms $\mathfrak n^rV$ themselves generally fail to be full submodules.}
 \end{theorem}
-
 \begin{proofnote}{L-separatedJets}{reference}
-\uses{L-evaluateJet,H-length}
-Wallach I 3.7.2、4.1 与 4.2.3 的证明提供有限生成、商的可积性以及 $\bigcap_r\mathfrak n^rV=0$；尤其最后的等式需要对极小抛物的 Jacquet 理论，不能仅由有限长度获得。将每个自然商映射用 L-evaluateJet 转成交织 $T_r$，商间的投影给 $\ker T_{r+1}\subset\ker T_r$。若 $v$ 在所有核中，在单位取值知其在每个 $J_r$ 的类为零，故 $v=0$。$\ker T_r$ 是子模，有限长度使递降链稳定，稳定值等于交，故某个 $T_r$ 单射。
+Use Wallach I, 3.7.2, 4.1.5 and the proof of Proposition 4.2.3 for the finiteness, integration of the quotients and the Jacquet separation theorem. In particular the zero intersection for the powers is an external input. In \ref{L-evaluateJet} the two half characters cancel. Naturality for $J_{r+1}\to J_r$ shows $\ker T_{r+1}\subseteq\ker T_r$. A vector in all kernels has zero image in every $J_r$ by evaluation at $1$. Separation forces that vector to vanish. The kernels are compatible submodules, so their descending chain stabilizes by \ref{H-length}. The stable value is its intersection, namely zero.
 \end{proofnote}
 
-\begin{theorem}[主系列嵌入]\label{L-subrepresentation}
-\uses{L-separatedJets,L-exponentSpectrum}
-每个不可约容许模嵌入某个从极小 $P$ 诱导的主系列。有限生成容许模也嵌入极小诱导，输入可取有限维 $P$ 表示。用幂次商分离向量，再由单位点取值的 Frobenius 对应构造嵌入；简单源沿诱导数据的组成列取非零分层，便可令输入不可约且 $N$ 作用平凡。
+\begin{theorem}[Embedding in a principal series]\label{L-subrepresentation}
+\uses{L-separatedJets,L-exponentSpectrum,L-compactTypes}
+In the setting of \ref{L-separatedJets} every finitely generated admissible module embeds in a minimal parabolic induction from a finite-dimensional $P$-module. For a simple source one can take an irreducible coefficient on which $N$ acts trivially.
 \record{L-subrepresentation}{Wallach I, 4.2.2--3}{induction.subrepresentation}
 \evidence{source}
-\audit{改用归一化诱导时吸收半模字符；所得指数未必在标准正室。}
+\audit{The exponent obtained in this way has no prescribed chamber. General finite-length sources may require a nonsimple coefficient.}
 \end{theorem}
-
 \begin{proofnote}{L-subrepresentation}{complete}
-\uses{L-separatedJets,L-compactTypes}
-由 L-separatedJets，取足够大的 $r$ 得 $V\hookrightarrow I_P^G(W)_K$，其中 $W=\delta_P^{-1/2}\otimes J_r$ 有限维。若 $V$ 简单，给 $W$ 取有限组成列。因 $\mathfrak n$ 的某次增广理想在 $W$ 上为零，每个简单层都有非零 $\mathfrak n$ 不变向量；$\mathfrak n$ 为归一于 $P$ 的理想，这一不变子空间为 $P$ 子模，故等于全层。$N$ 连通，从而在每个简单层上平凡。在紧图像中，对整个有限维 $P$ 模的过滤逐级限制到 $K\cap P$，各项短列可因紧性等变分裂，故分层正是从简单层诱导的主系列。取包含 $V$ 的像的最小过滤项，把像投到该分层，此映射非零；简单性使之单射。这样一般有限生成情形止于有限维 $P$ 输入，不错误地主张每个这样的模都嵌入单个简单参数的主系列。
+Use the injective $T_r$ with $W=\delta_P^{-1/2}\otimes J_r$. For a simple source filter $W$ by a composition series of $P$-modules. The augmentation ideal acts nilpotently on each simple layer, so the last nonzero power applied to the layer gives nonzero $\mathfrak n$-invariants. This invariant space is stable under $P$ since $P$ normalizes $\mathfrak n$. Simplicity makes the whole layer invariant, and connectedness of $N$ gives trivial group action.
+
+On restriction to $K\cap P$ the finite-dimensional filtration splits at each step by averaging. The compact picture of \ref{L-compactTypes} therefore identifies the successive quotients of the induced filtration with the inductions of the simple layers. Choose the first filtration term containing the image of the source. Projection to its quotient is nonzero by minimality, and is injective by simplicity.
 \end{proofnote}
 
-\begin{theorem}[闭正室的增长估计]\label{L-growth}
-\uses{L-exponentSpectrum}
-在连通线性半单有限中心群取极小 $P$ 的简单限制根 $\alpha_i$，以 $H_i$ 为对偶基。对有限生成容许 Hilbert 实现的紧有限模 $V$，置 $\Lambda_V(H_i)=\max_{\mu\in E(P,V^\vee)}(-\operatorname{Re}\mu(H_i))$，其中 $V^\vee$ 是紧有限逆否模。存在 $d$，使对每个紧有限对偶向量 $\ell$ 都有连续半范数 $q_\ell$，对光滑 $v$ 和闭正室中的 $H$ 有
-\[
- |\ell(\pi(\exp H)v)|\le q_\ell(v)(1+\|H\|)^d e^{\Lambda_V(H)}.
-\]
-\record{L-growth}{Wallach I, 4.3.4--5, 5.1.1--2}{induction.closedChamberGrowth}
-\evidence{source}
-\audit{在正室用未移位的逆否指数及负号。Wallach 的代数 tempered 条件为 $\Lambda_V(H_i)\le-\rho_P(H_i)$。有裂中心时须另计其准特征在双向的增长。}
-\end{theorem}
+\section{Changing the compact subgroup}\label{sec:L-derivedInduction}
 
-\begin{proofnote}{L-growth}{reference}
-Wallach I 4.3.5 先用 Hilbert 实现及群范数取得粗指数上界，再依次沿简单根的对偶方向改进上界。固定其中一方向 $H_j$，在相应抛物的逆否余不变量中，将给定泛函按 $H_j$ 的广义特征值分解并提升。提升后的向量满足有限维常系数方程，模掉幂零根项时其矩阵为 Jordan 矩阵；因分布逆否，齐次解的指数为特征值的负值，幂零部分的矩阵指数只给多项式因子。余项含正根向量，把它交换过 $\exp H$ 时在该方向多得一个衰减因子。4.3.5 的非齐次方程积分及半范数估计逐方向给闭室的统一上界，再用 4.3.4 将面上的指数与极小抛物指数的限制比较。这是全部闭室的估计，不能只从一条正则射线的展开读出它；统一的余项控制留给该原文论证。
-\end{proofnote}
-
-\begin{theorem}[代数 tempered 模的酉实现]\label{L-temperedRealize}
-\uses{L-growth,L-unitary}
-在 Wallach 5.1.1 的群类中，满足该节指数判据的不可约模是某个 $I_P(\delta,i\xi)$ 的直和因子，其中 $\delta$ 为 $M$ 上不可约平方可积酉表示，$\xi$ 为实线性泛函。因而该模有不可约酉实现。
-\record{L-temperedRealize}{Wallach I, 5.1.3 and 5.2.5--6}{induction.temperedRealize}
-\evidence{source}
-\audit{选使剩余 Levi 指数快速衰减的面，再用平方可积实现。分解纯虚诱导还须自交织代数。}
-\end{theorem}
-
-\begin{proofnote}{L-temperedRealize}{reference}
-\uses{L-stageCoinvariants}
-依 Wallach I 5.2.5，在极小抛物的逆否指数中挑选使严格负的简单方向数目最少的一项。tempered 不等式使其余方向的移位实部为零，确定的标准 Levi 因而有纯虚的外部参数。取对应广义权空间的不可约商，再用 5.2.3 的评价互反得到到诱导模的嵌入（按逆否翻译方向）。若 Levi 内的某个剩余方向再出现零边界，分步取余不变量会给原群一个严格负方向更少的指数，与极小选择冲突。因此剩余 Levi 数据满足严格衰减条件。5.1.3 把这条件转成平方可积酉实现，5.2.4 的对偶与 5.2.5 将所给模识别为纯虚酉诱导的直和因子，5.2.6 得酉实现。此处用于面选择的是线性指数判据；无需预设 Langlands 分类的唯一商。
-\end{proofnote}
-
-\begin{theorem}[标准交织族]\label{L-intertwine}
-\uses{L-induce,S-bruhat}
-在 Wallach II 10.1.1--6 的内型实约化群上，取不可约酉的 Levi 输入 $\sigma$ 及其无穷小特征，把裂中心字符吸收到 $\nu$。对同裂分量的抛物 $P_1,P_2$，标准交织积分从 $I_{P_1}(\sigma,\nu)$ 到 $I_{P_2}(\sigma,\nu)$；在由根的实部大于相应收敛界给出的开域上全纯。在紧有限向量上向全部复参数空间亚纯延拓。以 Weyl 元统一裂分量时同时共轭 Levi 数据。极点处不能直接代值。
-\record{L-intertwine}{Wallach II, 10.1.1--6, 10.1.9--14, section 10.2; Knapp--Stein}{induction.intertwine}
-\evidence{source}
-\audit{秩一正规化因子依群和核特征；函数方程另证。}
-\end{theorem}
-
-\begin{proofnote}{L-intertwine}{reference}
-\uses{L-stageInduction}
-对相反抛物，Wallach II 10.1.2--3 的紧图像积分估计在足够深的正室及其内的紧参数集上一致可积，给全纯性，群协变由换元得到。10.1.4--5 在内型和指定无穷小特征下构造非零标量多项式 $b(\nu)$、包络代数值多项式 $D(\nu)$，使 $b(\nu)J(\nu)$ 等于在 $\nu+4\rho_P$ 处的交织作用于经代表微分算子变换的输入。沿正方向平移有限步可将任意紧参数邻域送入全纯域，因为对每条正简单根 $\alpha$ 均有 $(\rho_P,\alpha)>0$。迭代后以有限积 $\prod_{j=0}^{r-1}b(\nu+4j\rho_P)$ 清掉分母；不同步数给出的表达在重叠域由原等式相合，得到 10.1.6 的亚纯族。对一般同裂分量抛物，10.1.9--13 取最短相邻链，每一步在相应秩一 Levi 中为相反抛物，因子在公共收敛域用积分分解比较，再用亚纯延拓唯一性，即 10.1.14。深正室估计和差分方程的构造为文献输入；在本书不从纯李代数形式推出任意非线性覆盖的同一归一化。
-\end{proofnote}
-
-\begin{lemma}[严格正室中的弱交织积分]\label{L-strictIntegral}
-\uses{L-induce,L-growth}
-在本章连通线性半单有限中心群的标准抛物上，置 $\bar N=\theta N$，$K_M=M\cap K$。设 $\sigma$ 为容许酉 Levi 表示且满足 Wallach 的弱估计：存在 $d\ge0$，每个 $K_M$ 有限向量 $w$ 有光滑向量空间上的连续半范数 $s_w$，使 $|\langle\sigma(m)v,w\rangle|\le s_w(v)(1+\log\|m\|)^d\Xi_M(m)$。若对 $\mathfrak n$ 上每个限制根 $\alpha$ 均有 $(\operatorname{Re}\nu,\alpha)>0$，则 $\ell_w(f)=\int_{\bar N}\langle f(\bar n),w\rangle\,d\bar n$ 在光滑诱导空间绝对收敛且连续。
-\record{L-strictIntegral}{Wallach I, 5.1.1--2, 5.3.1(1), pp. 138--139, 144--145; 4.5.6 and 4.A.2.3}{induction.strictWeakIntegral}
-\evidence{source}
-\audit{只断言逐个 $w$ 的标量积分。对 tempered 数据由 5.1.2 得弱估计；此处不要求参数避开严格室内的可约点。}
-\end{lemma}
-\begin{proofnote}{L-strictIntegral}{reference}
-在 $P K$ 分解中对 $f(\bar n)$ 使用归一化协变公式，紧变量上的 $s_w(f(k))$ 取上确界。Levi 的矩阵系数由弱估计控制，严格正实部所给的裂方向因子按 4.A.2.3 可吸收任意所需的对数幂。5.3.1(1) 用 4.5.6 对剩余正函数积分，得到只乘上述连续半范数的有限上界。这里采用标量积分估计，壁上不由亚纯延拓推出同一绝对收敛性。
-\end{proofnote}
-
-\begin{proposition}[开胞腔检出非零交织值]\label{L-openCellDetector}
-\uses{L-strictIntegral,L-compactTypes}
-在前引理条件下，每个非零 $K_M$ 有限 $w$ 都有 $K$ 有限 $f$ 使 $\ell_w(f)\ne0$。对每个固定 $K$ 有限 $f$，存在唯一 $K_M$ 有限向量 $\beta(f)$，满足对全部 $K_M$ 有限 $w$ 有 $\ell_w(f)=\langle\beta(f),w\rangle$。
-\record{L-openCellDetector}{Wallach I, 5.3.1(2), 5.3.2--3, pp. 144--146}{induction.openCellDetector}
-\evidence{derived}
-\audit{采用第一变量线性的内积。$K_M$ 容许性保证输出落在有限维子空间，不需宣称原被积函数按 Hilbert 范数可积。}
-\end{proposition}
-\begin{proofnote}{L-openCellDetector}{complete}
-在 $P\backslash G$ 的开胞腔 $\bar N$ 上取紧支撑光滑标量函数 $h$，积分为一。在该片规定 $f(\bar n)=h(\bar n)w$，用协变公式延拓到 $P\bar N$，在余处延零。紧支撑在开片内，$w$ 属于容许表示的光滑紧有限部分，故所得为光滑截面，且 $\ell_w(f)=\|w\|^2$。右紧群作用的有限型卷积近似在光滑拓扑中稠密，连续泛函便在某个紧有限近似上非零。现在固定紧有限 $f$。$\bar N$ 上的 Haar 密度受 $K_M$ 共轭保持，故积分配对对右 $K_M$ 平移 $f$ 和 $\sigma|_{K_M}$ 同时作用保持。$f$ 的有限个 $K$ 型限制到 $K_M$ 只有有限多个型，由紧群等型投影的正交性，$\ell_w(f)$ 在其余型上为零。$\sigma$ 容许使所选等型空间之和有限维，故此共轭线性泛函由唯一的该和中向量代表。紧有限向量稠密给唯一性。
-\end{proofnote}
-
-\begin{lemma}[取值积分的相反抛物特征]\label{L-oppositeJacquetValue}
-\uses{L-openCellDetector,L-strictIntegral}
-保持上述条件。$\beta$ 消去 $\bar{\mathfrak n}I_P(\sigma,\nu)_K$，它对 $(\mathfrak m,K_M)$ 等变，$\mathfrak a$ 在其目标上的特征为 $\nu-\rho_P$。故有非零 $(\mathfrak g,K)$ 交织 $j:I_P(\sigma,\nu)_K\to I_{\bar P}(\sigma,\nu)_K$，在单位处取值为 $\beta$。
-\record{L-oppositeJacquetValue}{Wallach I, 5.2.3 and 5.3.3--4, pp. 141--142, 145--146}{induction.oppositeJacquetValue}
-\evidence{derived}
-\audit{只在此开室构造实际算子；未要求非球 Levi 有某个指定球向量，也未以墙上的亚纯代值定义交织。}
-\end{lemma}
-\begin{proofnote}{L-oppositeJacquetValue}{complete}
-对 $X\in\bar{\mathfrak n}$，先对右移 $\exp(tX)$ 的输入作标量积分，由 $\bar N$ 的右不变密度得与 $t$ 无关；连续性允许在光滑输入拓扑中微分。对 $a\in A$ 改变量 $\bar n=a\bar u a^{-1}$，密度产生 $\delta_P(a)^{-1}$，而 $f(a\bar u)$ 的左协变因子为 $\delta_P(a)^{1/2}e^{\nu(\log a)}$，相乘给特征 $\nu-\rho_P$。同一换元对 $M$ 的共轭保持 $\bar N$ 密度；对紧有限光滑测试向量作微分，Levi 的导出系数作用与 $\beta$ 相容。$K_M$ 等变性已在前项证明。Wallach 5.2.3 的取值互反于是将该商上的相反抛物型映射恢复为交织，其紧图像为 $k\mapsto\beta(\pi(k)f)$。前项的开胞腔检验使此交织非零。
-\end{proofnote}
-
-\begin{theorem}[严格内射线上的矩阵系数首项]\label{L-rayDetection}
-\uses{L-oppositeJacquetValue,L-strictIntegral,L-openCellDensity}
-沿上述同一群类，取 $H\in\mathfrak a$ 使所有 $P$ 正根在其上为正，令 $a_t=\exp(tH)$。$f,g$ 均为 $K$ 有限诱导截面，配对用紧图像 Hilbert 内积，设第一变量线性。按 Wallach 的商积分选择 $d\bar n$，则
-\[
- \lim_{t\to+\infty} e^{-t(\nu-\rho_P)(H)}
-       \langle\pi(a_t) f,g\rangle
-     =\langle\beta(f),g(1)\rangle .
-\]
-\record{L-rayDetection}{Wallach I, 2.4.5 and Thm. 5.3.4, pp. 146--148}{induction.rayDetection}
-\evidence{source}
-\audit{用紧图像内积作为配对；实部严格正时不假设整个诱导模酉。在闭室边界，此式不能直接除以同一指数取极限。}
-\end{theorem}
-\begin{proofnote}{L-rayDetection}{reference}
-由 2.4.5 将紧图像配对写在开胞腔上，规范密度使原点处的光滑坐标密度与 $d\bar n$ 相同。右平移输入在 $\bar n a_t$ 的取值改写为在 $a_t^{-1}\bar n a_t$ 的取值，留下 $a_t^{\nu+\rho_P}$；换元 $\bar n=a_t\bar u a_t^{-1}$ 再乘 $a_t^{-2\rho_P}$，故总指数为 $\nu-\rho_P$。对每个固定 $\bar u$，其共轭趋于单位。余下配对趋于 $\langle f(\bar u),g(1)\rangle$。5.3.4 证明的核心是给出对 $t$ 一致的可积控制，利用弱估计及 $g$ 的有限紧型；本条采用原文该解析估计，随后积分极限由前项识别。
-\end{proofnote}
-
-\begin{theorem}[反向交织的循环生成元]\label{L-cyclicImage}
-\uses{L-oppositeJacquetValue,L-rayDetection,H-invariantClosure,L-tempered}
-在本章连通线性半单有限中心范围，若 $\sigma$ 不可约酉且其 $K_M$ 有限模满足 Wallach I 5.1.1 的 tempered 指数判据，$\operatorname{Re}\nu$ 严格 $P$ 正，则同一 Levi 坐标下的反向交织积分 $j:I_P(\sigma,\nu)\to I_{\bar P}(\sigma,\nu)$ 非零。每个像非零的紧有限向量都生成整个标准模，故所有真子模都包含在 $\ker j$ 中。
-\record{L-cyclicImage}{Wallach I, 5.3.1, 5.3.4 and 5.4.1--2}{induction.cyclicImage}
-\evidence{source}
-\audit{以内室射线的系数极限检测像，与真子模闭包的正交补比较。若缓增输入以弱包含定义，用 \ref{P-temperedSupport} 辨认解析缓增类；指数判据版本直接用 5.1.2 得弱估计。用 Weyl 元将相反抛物重新标准化时须同时作用于两项诱导数据。}
-\end{theorem}
-
-\begin{proofnote}{L-cyclicImage}{complete}
-\uses{L-rayDetection,L-oppositeJacquetValue,L-compactTypes,H-invariantClosure}
-取紧有限 $f$ 使 $jf\ne0$，令 $Z=U(\mathfrak g)\operatorname{span}(Kf)$。若 $Z$ 是真子模，其在诱导 Hilbert 图像中的闭包是真闭子空间，由 \ref{H-invariantClosure} 得 $G$ 不变。其正交补在紧群作用下稳定，含有紧有限的非零 $g$。对 $f$ 和 $g$ 分别作适当的右紧平移，可令 $\beta(f)=jf(1)$ 和 $g(1)$ 均非零。取 $D\in U(\mathfrak m)$、$u\in K_M$。向量 $f'=d\pi(D)\pi(u)f$ 仍为 $Z$ 内的紧有限向量。因此沿每条严格内射线有 $\langle\pi(a_t)f',g\rangle=0$。由 \ref{L-rayDetection} 得 $\langle d\sigma(D)\sigma(u)\beta(f),g(1)\rangle=0$。这些第一变量张成整个不可约 Levi 紧有限模：否则其代数生成子模的闭包为真闭子表示，与 Levi 输入不可约矛盾（同样用 \ref{H-invariantClosure}，$K_M$ 遇到 Levi 的每个分支）。这与 $g(1)\ne0$ 矛盾。取微分和紧平移保留第一变量的紧有限性，故只需前项的紧有限射线公式。最后，一个真子模若含有核外向量，便含其生成的全模，故必含于核。
-\end{proofnote}
-
-\section{标准商与穷尽}\label{sec:L-quotient}
-\begin{theorem}[唯一不可约商]\label{L-quotient}
-\uses{L-cyclicImage}
-对标准 $P$、不可约 tempered $\sigma$（$M$ 上）及复参数 $\nu$ 的实部在 $A_P$ 的开正室，标准模有唯一最大真子模，商 $J(P,\sigma,\nu)$ 不可约。反向交织的核包含每一真子模，故等于唯一最大真子模；其像给出该商。
-\record{L-quotient}{Langlands; Wallach I, 5.4.1(1)--(2)}{induction.quotient}
-\evidence{source}
-\audit{墙上先扩大 Levi；不可用整体化等价来循环证明。}
-\end{theorem}
-
-\begin{proofnote}{L-quotient}{complete}
-\uses{L-cyclicImage}
-记标准模为 $I$。$j\ne0$ 保证 $D=\ker j$ 为真子模。若 $U\subset I$ 为真子模且存在 $v\in U$ 满足 $jv\ne0$，L-cyclicImage 给 $U\supset U(\mathfrak g)K v=I$，矛盾。因此所有真子模都在 $D$ 中。若 $I/D$ 有非零真子模，其逆像是真子模但不包含于 $D$，矛盾。得到唯一最大真子模、不可约商及 $I/D\simeq\operatorname{im}j$；此步是核像论证，积分收敛及非零性已在被引前项中使用。
-\end{proofnote}
-
-\begin{theorem}[相反标准模的唯一简单子模]\label{L-oppositeSocle}
-\uses{L-quotient,L-cyclicImage,L-compactTypes}
-在上述严格正实部与 tempered 数据的范围，从 $P$ 到 $\bar P$ 的反向交织像是 $I_{\bar P}(\sigma,\nu)$ 的唯一不可约子模。对容许模取逐紧型对偶，可将相反诱导的不可约子模化为其逆否模的不可约商；紧图像上的积分配对将逆否识别为从 $\bar P$ 诱导的对偶数据，参数变为 $-\nu$，其实部严格 $\bar P$ 正。对该标准模用唯一最大子模，再对偶回来。
-\record{L-oppositeSocle}{Wallach I, 5.2.4 and 5.4.1(2)}{induction.oppositeSocle}
-\evidence{source}
-\audit{使用双线性配对与紧有限逆否；Hermitian 对偶还需复共轭。此项把极端指数给出的相反嵌入转成正向标准商，毋须预设参数穷尽。}
-\end{theorem}
-
-\begin{proofnote}{L-oppositeSocle}{complete}
-\uses{H-contragredient,L-quotient,L-unitary}
-记 $Y=I_{\bar P}(\sigma,\nu)_K$。在紧图像中，对 $Y$ 与 $I_{\bar P}(\sigma^\vee,-\nu)_K$ 的函数逐点用 Levi 逆否的双线性评价，再在 $K$ 积分。两边的参数指数互抵，而两个半模字符的积恰为商积分换元的 Jacobian，故配对不变。逐紧型看，紧群的矩阵系数正交性与 Levi 容许模各等型分量上的非退化评价使每个对偶型之间的配对完备，因而后一模是 $Y^\vee$。$-\operatorname{Re}\nu$ 严格 $\bar P$ 正，$\sigma^\vee$ 仍不可约 tempered（酉逆否的矩阵系数与原系数取共轭）。由 L-quotient，$Y^\vee$ 有唯一最大真子模 $D$。任一不可约子模 $U\subset Y$ 对偶为不可约商，故其正交零化子恰为 $D$。有限维紧型分量上取双零化子还原原子空间，因此 $U=D^\perp$，证明唯一性。反向交织已有非零不可约像，故它即是此子模。这里参数不取复共轭。
-\end{proofnote}
-
-\begin{proposition}[反向交织转置的核与正规参数]\label{L-dualStandardArrow}
-\uses{H-contragredient,L-oppositeSocle,L-quotient,L-parabolicHaar}
-沿用有限长度、紧型容许、不可约 tempered Levi 数据及 $\operatorname{Re}\nu$ 严格 $P$ 正的分类范围。令 $j_P:I_P(\sigma,\nu)\to I_{\bar P}(\sigma,\nu)$ 为紧有限模间的标准交织。记线性紧有限逆否为 $D$，实群的 Hermitian 紧有限对偶为 $D_h=\overline D$；后者的函数元共轭线性。则
-\[
- D J(P,\sigma,\nu)\simeq J(\bar P,D\sigma,-\nu),\qquad
- D_hJ(P,\sigma,\nu)\simeq J(\bar P,D_h\sigma,-\bar\nu).
-\]
-右边以相反室为标准。要换回预先选定的正系，必须将抛物、Levi 模和参数一起共轭。特别地，在紧图像积分配对给出的辨认下，$Dj_P$ 与由 $(\bar P,D\sigma,-\nu)$ 出发的实际标准交织只差非零标量；其核精确为 $\operatorname{im}j_P$ 的零化子。
-\record{L-dualStandardArrow}{Wallach I, 5.2.4, pp.141--142, and 5.4.1(1)--(2), p.149; transpose comparison and Hermitian version derived here}{induction.dualStandardArrow}
-\evidence{derived}
-\audit{标量取决于交织积分与配对的正规化。离散中心核施行 $\eta$ 时，其线性逆否施行 $\eta^{-1}$，Hermitian 对偶施行 $\bar\eta^{-1}$，故酉核型在后一种对偶中保持。无限核上这两个标量公式仍成立；若无相应的紧型逐次有限性、正合对偶及唯一商定理，不能据此识别核与 Langlands 参数。}
-\end{proposition}
-\begin{proofnote}{L-dualStandardArrow}{complete}
-同一抛物的两组截面分别取 $(\sigma,\nu)$ 与 $(D\sigma,-\nu)$；对 Levi 做双线性评价后在 $K$ 上积分。左协变因子的指数抵消，留下 $\delta_P$，恰是紧商的右移 Jacobian。逐型积分给出同一抛物的线性逆否同构，如 \ref{L-oppositeSocle} 的证明。复共轭此配对时，来自实 Lie 群的作用仍按同一群元素，纯指数的复共轭使参数变为 $-\bar\nu$。因原交织像简单且逐型对偶正合，其转置的核为像的零化子，像为该简单模的逆否。转置的源 $I_{\bar P}(D\sigma,-\nu)$ 在严格正室有唯一最大子模；故转置与由此源发出的标准交织具有同一核。二者均在 $I_P(D\sigma,-\nu)$ 中取简单像，该模的简单子模亦唯一，故像相同。从同一个简单商到这一简单子模的两同构由 Schur 引理相差标量，得到结论。再取复共轭给出第二式。壁上可能出现数个不可约投影，以上唯一性论证即失去前提。
-\end{proofnote}
-
-\begin{theorem}[极端指数与相反抛物嵌入]\label{L-extremal}
-\uses{L-stageCoinvariants,L-exponentSpectrum,L-temperedRealize,L-subrepresentation}
-对连通线性半单有限中心群的不可约容许 $V$，可选标准 $P$、不可约 tempered $\sigma$ 及实部严格 $P$ 正的复参数 $\nu$，使 $V$ 嵌入 $I_{\bar P}(\sigma,\nu)$。在单位元取值得从 $Q_{\bar P}(V)$ 到 $\sigma\otimes e^{\nu-\rho_P}$ 的非零 Levi 映射。按极端指数的标准面分步取余不变量，再检验剩余指数在 Levi 的 tempered 锥内。
-\record{L-extremal}{Wallach I, 5.4.4; Langlands-lib, ExtremalParabolicCoinvariantStatement and langlandsExhaustionFromCoinvariants}{induction.extremal}
-\evidence{source}
-\audit{源码要求 inner type，映射取 opposite 的余不变量；FromCoinvariants 输入基本诱导、反向算子、系数极限及极端余不变量。}
-\end{theorem}
-
-\begin{proofnote}{L-extremal}{reference}
-\uses{L-stageCoinvariants,L-subrepresentation}
-Wallach I 5.4.4 先在极小相反抛物的余不变量中选极端实指数，再取使它处在相应正室面内部的标准 Levi。分步取商保证在该 Levi 上继续取极小余不变量所得的指数正是先前候选，因而其余实指数可按 tempered 判据控制。存在目标模并构造相反嵌入的全部估计引用该节；仅知有限指数集及有限主系列嵌入，尚不能推出所选 Levi 因子 tempered。对已经给出的非零嵌入取单位评价不会恒零，否则 $K$ 平移使像在所有 $k\in K$ 上消失，紧图像中像必零。相反诱导协变的系数为 $\delta_{\bar P}^{1/2}=\delta_P^{-1/2}$，故评价经过所列未归一化的余不变量商。
-\end{proofnote}
-
-\begin{theorem}[由首项分离标准数据]\label{L-disjoint}
-\uses{L-cyclicImage,L-growth}
-固定同一正室与标准裂环面。若两组标准数据的反向交织像同构，则两抛物相同，复指数相等，且 $M$ 表示等价。沿闭室比较增长上界与非零首项以恢复实指数及其所在面，再比较该面上的系数以识别 Levi 表示与虚部。
-\record{L-disjoint}{Wallach I, 5.4.1(3) and proof 5.4.3; Langlands-lib, langlandsDisjointnessFromInputs}{induction.disjoint}
-\evidence{source}
-\audit{改用未标准化抛物时取紧共轭。仅比较实部无法分辨不同的酉字符。}
-\end{theorem}
-
-\begin{proofnote}{L-disjoint}{reference}
-\uses{L-growth,L-cyclicImage}
-采用 Wallach I 5.4.3 的系数比较。在两个同构的不可约商中识别同一向量，分别取到两标准模的提升。利用 5.3.4 对严格室方向的非零首项以及闭室增长界，先恢复指数实部和使其严格为正的标准裂分量。对射线参数变化比较复指数；即使实部已相同，非平凡的虚频率在连续射线上也不会给同一非零常数极限。最后对变化的 Levi 微分算子和紧变量比较首项矩阵系数，恢复 $\sigma$ 的同构类。选择这种系数法可将参数分离用于分类的最后一步，而无需假定分类双射。提取非消失首项、选择能同时比较的提升均使用原文 5.4.3，故仅列作该证明的文献路线。
-\end{proofnote}
-
-\begin{example}[非紧 Levi 的标准商为何换到另一标准抛物]\label{L-planeLineDual}
-\uses{L-dualStandardArrow,L-disjoint,A-rankOnePBW}
-令 $G=SL(3,\mathbb R)$，$P$ 为上三角分块 $(2,1)$ 的平面稳定子。取 $a_t=\operatorname{diag}(e^t,e^t,e^{-2t})$，$M=\{\operatorname{diag}(B,\det B^{-1}):|\det B|=1\}$。在 $M^\circ=SL(2,\mathbb R)$ 上取最低权 $m\ge2$ 的离散系列 $D_m^+$，置 $\sigma=\operatorname{Ind}_{M^\circ}^{M}D_m^+$。这是非紧 Levi 的不可约平方可积酉表示。给 $a_t$ 配参数 $e^{zt}$，$\operatorname{Re}z>0$。令 $P'$ 为上三角分块 $(1,2)$ 的直线稳定子，$a'_{u}=\operatorname{diag}(e^{2u},e^{-u},e^{-u})$，$\sigma'$ 是把同一 $B$ 块移至右下所得的 Levi 模。则
-\[
- D J(P,\sigma,z)=J(P',\sigma',z),\qquad
- D_h J(P,\sigma,z)=J(P',\sigma',\bar z)
-\]
-均按同构理解。即使 $z$ 为严格正实数，原标准商也没有非零的不变 Hermitian 型。
-\record{L-planeLineDual}{SL(3,R) block matrix calculation; Wallach I, Thm. 5.4.1; discrete-series compact weights as in A-rankOnePBW}{induction.planeLineDual}
-\evidence{derived}
-\audit{两个抛物可以有共轭的 Levi，却因稳定子空间维数不同而是不同的标准抛物。在 \ref{X-compare} 中若要把几何标准子模改写成解析标准商，这给出必须比较的实际抛物、Levi 与指数；尚须独立构造两端模的同构。此计算不处理 $\operatorname{Re}z=0$ 的缓增分解。}
-\end{example}
-
-\begin{proofnote}{L-planeLineDual}{complete}
-$M/M^\circ$ 的非平凡分支在二阶块中取 $B=\operatorname{diag}(-1,1)$，共轭将旋转角反向，从而将最低权离散系列换为最高权的 $D_m^-$。诱导的限制因此为两支离散系列直和，它们紧权符号相反而不等价。与 $M^\circ$ 交换的有界算子在两不可约和项上各为标量，与另一分支交换迫使二标量相同，故 $\sigma$ 不可约。矩阵系数在每个陪集上是两支平方可积系数的有限和，故在 $M$ 上平方可积。线性逆否互换两支，且有限指数酉诱导与逆否通过逐陪集的有限和配对相容；从共轭的 $D_m^-$ 诱导等价于从 $D_m^+$ 诱导，故 $D\sigma\simeq\sigma$。原酉内积给 $D_h\sigma\simeq\sigma$。
-
-上块到末列有两个权 $3t$，故 $\delta_P^{1/2}(a_t)=e^{3t}$，其相反抛物取 $e^{-3t}$。三循环 $w:e_1\mapsto e_2,\ e_2\mapsto e_3,\ e_3\mapsto e_1$ 在 $SO(3)$ 内，将 $\bar P$ 送到 $P'$，并将 $a_t$ 送到 $a'_{-t}$。于是相反室上的线性对偶指数 $-zt$ 换成 $zu$，Hermitian 对偶指数 $-\bar zt$ 换成 $\bar zu$，两者的标准半模均为 $e^{3u}$。共轭也把整个 Levi 作用搬至 $\sigma'$。由 \ref{L-dualStandardArrow} 得到所述标准商。最后，$P$ 与 $P'$ 已在同一上三角正系中标准化，仍分别对应平面与直线；由 \ref{L-disjoint}，它们的严格正室标准商不能同构。原不可约模遂不同构于其 Hermitian 对偶，而任一非零不变 Hermitian 型会给这两个简单模间的同构。
-\end{proofnote}
-
-\begin{theorem}[穷尽与参数唯一]\label{L-classify}
-\uses{L-oppositeSocle,L-extremal,L-disjoint}
-每个不可约容许 HC 模恰为一个标准商。固定正室与标准抛物代表后，两个商同构当且仅当标准抛物和复指数相同且 Levi 的 tempered 数据同构。
-\record{L-classify}{Wallach I, 5.4.1(3), 5.4.4}{induction.classify}
-\evidence{source}
-\audit{需独立的渐近指数/子表示定理证明穷尽；非连通的 Weyl 稳定子与分支表示另计。}
-\end{theorem}
-
-\begin{proofnote}{L-classify}{complete}
-\uses{L-extremal,L-oppositeSocle,L-disjoint}
-对给定不可约容许模 $V$，L-extremal 在固定正室中选出一标准抛物、tempered 数据与严格正实部的指数，并给出 $V$ 到相反诱导的非零映射。因 $V$ 简单，此映射单射。L-oppositeSocle 把其中的唯一简单子模识别为标准交织的像，L-quotient 又把该像识别为所求正向标准商。任取两个给出同一 $V$ 的标准商，其交织像同构；L-disjoint 在标准代表内恢复同一抛物、完整复指数与等价 Levi 数据。反向由诱导函子性和唯一最大子模直接得到。选择相反嵌入后再用唯一子模，可使穷尽与参数分离各自沿独立的前项检查。
-\end{proofnote}
-
-\begin{theorem}[标准模其他组成因子的参数下降]\label{L-parameterOrder}
-\uses{L-classify,L-growth}
-按正交补将各 Levi 裂中心的实指数延拓至极小裂代数。若不可约 $W$ 为 $I_P(\sigma,\nu)$ 的组成因子，则 $\operatorname{Re}\nu-\lambda(W)$ 为简单限制根的非负实组合，$\lambda(W)$ 为其 Langlands 实指数。等号成立当且仅当 $W$ 与标准商同构。
-\record{L-parameterOrder}{Wallach I, Cor. 5.5.3}{induction.parameterOrder}
-\evidence{source}
-\audit{此断言比较同构类型；标准基的单位三角性还需标准商的组成重数一。}
-\end{theorem}
-
-\begin{proofnote}{L-parameterOrder}{reference}
-\uses{L-classify,L-growth}
-按 Wallach I 5.5.2--3，对标准模的紧有限系数先由 5.2.8 得到以 $\operatorname{Re}\nu$ 为边界的闭室估计。将估计传到简单子商，再用其自身的极端首指数检测真实增长，得到按标准根锥比较的弱不等式。处在等号边界时，还需从原文 5.5.3 的非零映射比较识别该子商为同一标准商；仅有实指数相等无法辨别虚部或 Levi 表示。这里所得是同构类的等号条件，组成重数是否等于一还须单独的重数论证。
-\end{proofnote}
-
-\begin{proposition}[奇主系列零参数上的两个缓增直和因子]\label{L-oddWallSplit}
-\uses{L-compactTypes,L-unitary,X-weightModel,P-temperedSupport}
-在 $SL(2,\mathbb R)$ 取上三角 $P$，$K=SO(2)$，$M=\{\pm I\}$，正裂方向 $a_t=\operatorname{diag}(e^t,e^{-t})$。令 $I_\nu=I_P(\mathrm{sgn},\nu)$ 使用 $\delta_P^{1/2}(a_t)=e^t$ 和 $e^{\nu t}$。在 $\nu=0$ 时归一化酉诱导正交分解为 $D^+_1\oplus D^-_1$，两项分别有全部正、负奇数紧权，每权一次。它们是不可约、互不同构的离散系列极限。若 $0<|\nu|<2$，奇主系列的紧有限模不可约；特别地，$\nu\in i\mathbb R\setminus\{0\}$ 时无论其大小都不可约。
-\record{L-oddWallSplit}{Wallach I, section 5.6, 5.6.1--4, pp.156--159; rank-one raising and lowering operators}{induction.oddWallSummands}
-\evidence{derived}
-\audit{此处在奇权格上取零参数，首个非零实可约点的绝对值为二。偶主系列及正整数处的有限维商须分别检查。}
-\end{proposition}
-
-\begin{proofnote}{L-oddWallSplit}{complete}
-取紧有限权基 $e_j$（$j$ 为奇整数），连续权空间从左协变函数沿 $K$ 限制得到。在 X-weightModel 的齐次函数规范中令 $t=-\nu$、$j=-m$，再把两根向量同时乘负一，得到（亦参照 Wallach I 5.6.1）
-\[
- E e_j=\tfrac12(\nu+1+j)e_{j+2},\qquad F e_j=\tfrac12(\nu+1-j)e_{j-2}.
-\]
-$\nu=0$ 时从 $1$ 向 $-1$ 和从 $-1$ 向 $1$ 的系数同时为零，其余均非零。正、负半串各自稳定，并直接拼成原模。任一非零紧有限子模都包含一个权向量：单个向量只有有限多个权分量，可用紧环面投影取出其中之一。半串内部可反复施升降生成元到达每个权，故两半串都简单，且因紧型集不交而不等价。在归一化酉诱导的 Hilbert 图像中各紧型正交；这两简单模的闭包为不变子空间（容许 Hilbert 实现的子模闭包，Wallach I 3.4、4.2.4），其正交直和为全空间，且每个闭包的紧有限向量正是原半串。两者在 Wallach I 5.6.4 的记号中是两个极限离散系列。在紧模型中，两紧有限函数有界，且酉诱导的相位模为一，故矩阵系数的绝对值至多为两上确界之积乘上球函数 $\Xi(g)=\int_K\delta_P(p(kg))^{1/2}\,dk$（写 $kg=p(kg)\kappa(kg)$）。这给出 Harish--Chandra 的缓增系数界，由 P-temperedSupport 也得弱包含。对 $\nu$ 在所述穿孔圆盘中，两系数不可能为零，因为零点只能是偶整数；对非零纯虚参数亦然。整条权串连通，由同一投影论证得不可约。
-\end{proofnote}
-
-\begin{lemma}[以最低正奇权归一化的 Weyl 交织]\label{L-wallInvolution}
-\uses{L-oddWallSplit,L-intertwine}
-在同一紧图像中把 Weyl 交织 $A_\nu:I_\nu\to I_{-\nu}$ 在权一归一为恒等。对 $|\nu|<2$ 的紧有限向量，该族在零点可去。对 $n\ge0$ 有
-\[
- A_\nu e_{\pm(2n+1)}
- =\pm\prod_{k=1}^n\frac{2k-\nu}{2k+\nu}\,e_{\pm(2n+1)} .
-\]
-故 $A_0$ 在两极限离散系列上分别为 $+1$、$-1$。在零点沿非零参数的延拓选择了这个自交织；仅在 $\nu=0$ 要求交织并固定权一上的标量不能确定负半串上的标量。
-\record{L-wallInvolution}{Wallach I, 5.6.1; standard intertwiner and direct normalized compact-type recurrence}{induction.oddWallInvolution}
-\evidence{derived}
-\audit{标量由权一规范固定，改变 Weyl 代表或整体标量会改变本征值标签。本文结论针对紧有限模块，在纯虚轴上各乘子的模为一。}
-\end{lemma}
-
-\begin{proofnote}{L-wallInvolution}{complete}
-$K$ 等变迫使算子逐权为标量 $a_j$。取不为零的 $\nu$ 在穿孔圆盘中，升算子的交织条件为 $(1+j+\nu)a_{j+2}=(1+j-\nu)a_j$。下降条件由同一递推得到。在 $j=-1$ 处消去非零 $\nu$，得 $a_{-1}=-a_1$。在两条半串上分别从 $a_1=1,a_{-1}=-1$ 递推，得到所列有限积；这些标量也直接给出交织同构。非零参数上源和靶简单，给定权一规范后交织唯一，因此它与按同一规范取值的标准交织亚纯族相同。每个权上的乘积在所列圆盘分母非零，有限权和可逐项取极限；特别是 $A_0^2=1$ 且不为标量。纯虚轴上的模一性使其延拓到整个酉空间；在零点两符号乘子亦与前条的正交分解一致。
-\end{proofnote}
-
-\begin{corollary}[墙上 R 群的字符与严格正室的标准商]\label{L-wallRGroup}
-\uses{L-wallInvolution,P-intertwiners,L-quotient,L-classify}
-在 $I_0$ 上 Knapp--Zuckerman 的 $R$ 群有两个元素。按 $A_0$ 的规范，两字符对应的幂等元 $(1\pm A_0)/2$ 恰投影到 $D^\pm_1$。各出现一次。$\nu$ 为非零纯虚数时 Weyl 稳定子平凡。若 $0<|\nu|<2$ 且 $\operatorname{Re}\nu>0$，标准商 $J(P,\mathrm{sgn},\nu)$ 就是 $I_\nu$ 本身。到了零点，两个 tempered 因子的严格 Langlands 数据分别取 $P'=G,\ \sigma'=D^\pm_1$ 及零连续参数。
-\record{L-wallRGroup}{Knapp--Zuckerman II, Thm. 11.1; Wallach I, 5.4.1 and 5.6.4; direct rank-one decomposition}{induction.wallRGroup}
-\evidence{derived}
-\audit{第一断言是零点的自交织交换代数。相邻纯虚参数处分解已经消失，$A_
-u$ 的靶是反射后的参数。零点全部标准商的唯一性假设要求另选 Levi。}
-\end{corollary}
-
-\begin{proofnote}{L-wallRGroup}{complete}
-$M$ 有限而 $\mathrm{sgn}$ 是其离散系列，且 $SL(2,\mathbb R)$ 连通线性、中心有限，故满足 P-intertwiners 的群类和 cuspidal 输入假设。$W(A)$ 的两元素均保持零参数及 $\mathrm{sgn}$。由半串分解与 Schur 引理，零点的交换代数为 $\mathbb C\oplus\mathbb C$；于是第十六章的张成界给 $2\le |R|\le |W(A)|=2$，故 $R$ 是完整的二元 Weyl 群。在非平凡反射的交织算子按本章规范取 $A_0$ 后，群代数的幂等元即题中投影。非零纯虚参数在反射下变号，因此稳定子已平凡；对右半圆盘用前条的不可约性和严格正实部的定义即得标准商。最后，零点的两个投影各有非零核并分别给出简单商，两个核不同，故原来的真抛物数据不可能在此给唯一最大真子模。按既有 Langlands 分类，tempered 不可约的正实指数为零，在有限中心群上标准代表取 $G$ 自身；此时两个不同的 tempered 输入各自得到自己的简单标准模。
-\end{proofnote}
-
-\begin{corollary}[同一 Weyl 稳定子下的偶权对照]\label{L-evenWallScalar}
-\uses{L-wallRGroup,P-multiplicity,X-weightModel}
-保持 $SL(2,\mathbb R)$ 与零参数不变，将 $M$ 输入改为平凡字符。此时 $W$ 仍有二阶，但 $R$ 平凡，偶权主系列 $I_P(1,0)$ 为不可约 tempered 模。在权零上固定 Weyl 交织为一，其零参数值为恒等。
-\record{L-evenWallScalar}{Wallach I, 5.6.1--4; Knapp--Zuckerman II, Prop. 12.4 and Thm. 12.6}{induction.evenWallScalar}
-\evidence{derived}
-\audit{零连续参数固定整个 Weyl 群。两种中心奇偶的零点有不同的自交织代数；这里只用有限 Levi 的平方可积字符。}
-\end{corollary}
-
-\begin{proofnote}{L-evenWallScalar}{complete}
-取偶数 $j$，上一计算的两个微分系数在零参数为 $(1+j)/2$、$(1-j)/2$，均非零。权串连通，于是紧有限模简单；酉性、缓增性沿奇权情形的紧模型范数和球函数估计成立。规范化交织在邻近参数满足相同的标量递推，从 $a_0=1$ 出发沿偶数向两边迭代；在 $\nu=0$ 时每一步的比值都是一，因此只得到恒等算子。不可约性的 Schur 引理给交换代数维数一。此处 $\mathfrak m=0$，P-multiplicity 所需检验的 Levi 根集为空，数据满足非退化条件，故 $|R|$ 等于交换代数维数，确为一。仅凭张成界 $1\le |R|$ 推不出这一步。
-\end{proofnote}
-
-\begin{definition}[上同调诱导的函子]\label{L-cohomological}
+\begin{definition}[Changing the compact action after coinduction]\label{L-cohomological}
 \uses{H-pair,S-man}
-对 $\theta$ 稳定抛物 $\mathfrak q=\mathfrak l+\mathfrak u$ 与 Levi 模 $Z$，按选定正向张量顶外幂 $\bigwedge^{\mathrm{top}}\mathfrak u$，取从 $\mathfrak q$ 余诱导到 $\mathfrak g$ 的 $K\cap L$ 有限部分，再取从 $K\cap L$ 到 $K$ 的 Zuckerman 函子的右导函子。
+Let $\mathfrak q=\mathfrak l\oplus\mathfrak u$ be a $\theta$-stable parabolic subalgebra with a compatible Levi group $L$ and $J=K\cap L$. For a compatible $(\mathfrak l,J)$-module $Z$ tensor with the top exterior power of $\mathfrak u$. Extend trivially across $\mathfrak u$, coinduce to $\mathfrak g$ and retain the $J$-finite vectors. The right derived Zuckerman functors from $J$ to $K$ applied to this module define the right cohomological induction functors.
 \record{L-cohomological}{KV, cohomological induction, coinduced convention}{induction.cohomological}
 \evidence{source}
-\audit{另有左导版本；必须比较对偶、次数以及无穷小特征的 $\rho(\mathfrak u)$ 平移。}
+\audit{This construction changes compact subgroup after the enveloping algebra operation. Its comparison with left induction requires a duality, a degree convention and the central shift.}
 \end{definition}
 
-\begin{theorem}[好范围集中与酉性]\label{L-goodrange}
-\uses{L-cohomological,H-hciso}
-在 KV 0.50--51 的连通半单有限中心设置，取 $\theta$ 稳定复抛物及相应实际 Levi 对。对不可约酉 Levi 输入，若其中心参数加 $\rho(\mathfrak u)$ 与所有 $\mathfrak u$ 根的余根之实配对为正，标准归一化的导函子集中在 $\dim(\mathfrak u\cap\mathfrak k)$，输出不可约且酉。在弱好范围以非负取代正，须允许输出零。
-\record{L-goodrange}{Knapp--Vogan, Thms. 0.50--51, pp.33--34; V.7, VIII.2, IX.1}{induction.goodrange}
+\begin{definition}[The two derived functors and their common determinant line]\label{Q-directions}
+\uses{L-cohomological,H-pair}
+Put $Z^\#=Z\otimes\bigwedge^{\mathrm{top}}\mathfrak u$. Let $\Gamma$ and $\Pi$ be the right and left adjoints of restriction from $K$ to $J$ on compatible modules. With $J$-finite parts denoted by a subscript $J$, set
+\[
+ \mathcal R^j(Z)=R^j\Gamma\left(
+   \operatorname{Hom}_{U(\mathfrak q)}(U(\mathfrak g),Z^\#)_J\right),
+ \qquad
+ \mathcal L_j(Z)=L_j\Pi\left(
+    U(\mathfrak g)\otimes_{U(\overline{\mathfrak q})} Z^\#\right).
+\]
+In the first expression $\mathfrak u$ acts trivially on the input and the Lie action on Hom is by right multiplication on the argument. In the second expression the opposite radical acts trivially on the same twisted input.
+\record{Q-directions}{Knapp--Vogan (1995), V.1, pp.327--329, (5.2)--(5.5)}{cohomology.pairedFunctors}
 \evidence{source}
-\audit{不可在 FPP 中从存在某个弱好诱导表达推断任意输入皆非零。}
-\end{theorem}
+\audit{Keep the actual component action of $J$ on the determinant line. For a finite cover use the actual compact groups upstairs and the full Levi inverse image.}
+\end{definition}
 
-\begin{proofnote}{L-goodrange}{complete}
-\uses{Q-weakGood}
-在 Q-weakGood 的 KV 群类与实际 Levi 对中，酉输入给非退化正定不变型，不可约性给该条所需的有限长度。将本章的正根方向换成 Q-shift 的规范，则题中检验值恰为输出中心参数 $\lambda_L+\rho_{\mathfrak u}$ 与诸幂零根的配对。严格正时 Q-weakGood 的好范围部分给中度数集中、非零和不可约，型传递部分给正定；弱不等式只得到不可约或零。此推论直接调用 KV 的集中、不可约性和正性三个结果，不需要先由 FPP 在分类端寻找诱导数据。
+\begin{theorem}[The infinitesimal character after cohomological induction]\label{Q-shift}
+\uses{Q-directions,H-hciso}
+Suppose $Z$ has exact Levi infinitesimal character represented by $\lambda$. Write $\rho_{\mathfrak u}$ for half the sum of the roots in $\mathfrak u$. The Levi parameter of $Z^\#$ is $\lambda+2\rho_{\mathfrak u}$. Every nonzero $\mathcal L_j(Z)$ or $\mathcal R^j(Z)$ has $\mathfrak g$-parameter $\lambda+\rho_{\mathfrak u}$, taken modulo the appropriate Weyl group.
+\record{Q-shift}{Knapp--Vogan (1995), Prop. 0.48, p.33 and V.2}{cohomology.infinitesimalShift}
+\evidence{source}
+\audit{For a one-dimensional input its differential must first be shifted by $\rho_{\mathfrak l}$ to obtain the input infinitesimal character.}
+\end{theorem}
+\begin{proofnote}{Q-shift}{reference}
+Choose positives compatible with $\mathfrak u$. The differential of the determinant line is the trace on $\mathfrak u$, namely $2\rho_{\mathfrak u}$. This gives the first shift. To compute the ambient character use the parabolic central projections and their compatibility with the derived functors in Knapp--Vogan, Proposition 0.48 and section V.2. In the conventions of \ref{Q-directions}, both projections subtract $\rho_{\mathfrak g}-\rho_{\mathfrak l}=\rho_{\mathfrak u}$ from the parameter of the twisted input. The result is $\lambda+\rho_{\mathfrak u}$. The compatibility with passage to derived functors is essential because the determinant computation by itself only describes the Levi action.
 \end{proofnote}
 
-S-lift 使有限中心覆盖的诱导仍可写成全逆像 Levi 与规范提升的冪零群。核字符属于 Levi 数据。分类、交织的亚纯延拓及离散系列均须逐一转移；无限中心还影响平方可积的测度。
+\section{Adjoint actions and central parameters}\label{sec:C-realGroup}
 
-\section{解析分类在有限个分支间的传递}\label{sec:L-componentClassification}
-
-\begin{theorem}[由连通 Langlands 参数到全群简单对象]\label{L-componentClassification}
-\uses{L-classify,H-componentClifford,H-componentGlobal,H-strictExact}
-设 $G$ 在 \ref{H-componentGlobal} 的范围内，单位分支 $N$ 满足 \ref{L-classify} 的假设。记 $\mathscr P_N$ 为已取标准代表的连通 Langlands 参数，$J_N(\gamma)$ 为相应简单商。对 $f\in F=G/N$，共轭抛物、Levi 输入和指数，再取回标准代表，得 $f\gamma$。取每个轨道的一名代表 $\gamma$。令 $F_\gamma$ 为参数的稳定子，$\alpha_\gamma$ 为 $J_N(\gamma)$ 上 \ref{H-componentClifford} 的乘子。则全群简单 Harish--Chandra 模及其不可约 Casselman--Wallach 整体化由下列集合分别无重复地参数化
+\begin{proposition}[Inner adjoint action and full Cartans for real points]\label{C-realPointsA}
+\uses{G-class,C-linearProduct,S-cartan,S-cartanFinite,H-hciso}
+Let $\mathbf G$ be a geometrically connected reductive algebraic group over $\mathbb R$ and let $\mathbf G(\mathbb R)^0\subseteq G\subseteq\mathbf G(\mathbb R)$, $N=G^0$. The adjoint action on $\mathfrak g$ factors through the connected adjoint group of the complex derived algebra and fixes $Z(U(\mathfrak g))$ pointwise. For each $\theta$-stable real Cartan algebra $\mathfrak h_0$,
 \[
- \coprod_{\gamma\in F\backslash\mathscr P_N}
-     \operatorname{Irr}_{\alpha_\gamma^{-1}}(F_\gamma).
+ H=Z_G(\mathfrak h_0)=G\cap\mathbf H(\mathbb R),\qquad
+ \mathbf H_{\mathbb C}=Z_{\mathbf G_{\mathbb C}}(\mathfrak h).
 \]
-\record{L-componentClassification}{Transport of normalized parabolic induction, connected Langlands uniqueness and component descent}{induction.componentClassification}
+This full Cartan is abelian with finitely many components. There are finitely many such Cartans up to $N$-conjugacy and the Weyl group realized by $N$ is $N_N(H)/(N\cap H)$.
+\record{C-realPointsA}{Adams--Herb 0809.1075v1, Def. 20.1 p.98; ALTV (3.1), Def. 4.1 and Def. 5.7; complex torus centralizers}{characters.realPointsA}
 \evidence{derived}
-\audit{这给出全群简单类的轨道及射影表示参数。把它们换算为一套给定的非连通标准诱导数据，还须比较正规化交织算子及其乘子。}
-\end{theorem}
-\begin{proofnote}{L-componentClassification}{complete}
-代换变量 $n\mapsto k_f^{-1}nk_f$ 将归一化诱导输到共轭抛物的归一化诱导，因为幺幂根基上的绝对行列式在此同构下不变。严格正室和缓增性同步搬运。共轭是正合等价，故将唯一简单商送至新标准对象的唯一简单商。更换代表只带来内共轭。由连通分类的唯一性，$F_\gamma$ 恰是这个简单模同构类的稳定子。现在对每一轨道应用有限分支的不可约参数定理。整体化用 \ref{H-componentGlobal}，闭子对象由限制到 $N$ 后的严格正合性及分支稳定性检测。
+\audit{Being inner after complexification need not mean conjugation by an element of $N$. Added outer automorphisms and nonlinear covers require a separate check.}
+\end{proposition}
+\begin{proofnote}{C-realPointsA}{complete}
+The connected complex center acts trivially. Central multiplication thus identifies the adjoint image with that of the connected complex derived group. Its action on the enveloping center has zero differential and hence is trivial. Restriction gives the claim for all real components.
+
+The centralizer of a complex Cartan algebra is a maximal torus. It is preserved by real structure since the Cartan algebra is. Taking real points and intersecting with $G$ gives the displayed equality. This is a subgroup of an abelian torus of real points and is semialgebraic, as $G$ is a union of real algebraic group components. It consequently has finitely many components. Finiteness of real Cartan algebra classes under $N$ gives finiteness for their full centralizers. The kernel of the normalizer action on $\mathfrak h$ is $N\cap H$, and the quotient embeds in the absolute Weyl group.
+\end{proofnote}
+
+\section{The center in normalized induction}\label{sec:L-normalizedCenter}
+
+\begin{proposition}[The relative Harish--Chandra map in the right translation model]\label{L-normalizedCenter}
+\uses{L-induce,H-pbwCharacter,H-hciso,H-center,C-realPointsA}
+Let $G$ be an open subgroup of the real points of a geometrically connected reductive group. Let $P=LN$ be a real parabolic with opposite radical $\bar N$. For $z\in Z(U(\mathfrak g))$ let $z_0$ be its pure Levi term in PBW order
+$\mathfrak n,\mathfrak l,\bar{\mathfrak n}$.
+Put $\rho_N(Y)=\tfrac12\operatorname{tr}(\mathrm{ad}(Y)|_{\mathfrak n})$ on $\mathfrak l$, and let $\tau_{\rho_N}$ be the enveloping algebra automorphism $Y\mapsto Y+\rho_N(Y)1$. Then
+\[
+ r_P(z)=\tau_{\rho_N}(z_0)\in Z(U(\mathfrak l)),\qquad
+ \gamma_{\mathfrak l}(r_P(z))(\xi)=\gamma_{\mathfrak g}(z)(\xi).
+\]
+The two parameters use the same Cartan algebra. On normalized smooth induction from a smooth $L$-module $W$ the action of $z$ at every argument of a section is the action of $r_P(z)$ on its value. In particular if $\mathfrak m_{\chi_\xi^L}^d W=0$, then
+$\mathfrak m_{\chi_\xi^G}^d\operatorname{Ind}_P^G(W)=0$.
+This includes exact central action for $d=1$.
+\record{L-normalizedCenter}{PBW projection and the Harish--Chandra isomorphism applied to the normalized covariance equation of L-induce}{induction.normalizedCenter}
+\evidence{derived}
+\audit{The inducing action includes all split characters. The conclusion is about annihilation by an ideal power, not just the list of possible central characters of simple factors. If the hypothesis is initially known on compact finite vectors, use a smooth globalization with those vectors dense and continuous differentiated action.}
+\end{proposition}
+\begin{proofnote}{L-normalizedCenter}{complete}
+The PBW projection is Levi equivariant. Each monomial of a central element has degree zero for the parabolic grading when a homogeneous basis is used. A term containing an opposite radical factor must also contain a radical factor at the left. Thus $z-z_0\in\mathfrak n U(\mathfrak g)$ and $z_0$ is central in $U(\mathfrak l)$. Fix a positive Levi system and adjoin the roots of $\bar{\mathfrak n}$ as positive. Its full half-sum is $\rho_L-\rho_N$. Applying the Levi Cartan projection after the pure Levi projection gives exactly the full Cartan projection in this order. It follows from \ref{H-hciso} that
+$\gamma_{\mathfrak l}(z_0)(\xi)=\gamma_{\mathfrak g}(z)(\xi-\rho_N)$.
+The trace functional vanishes on commutators, so the translation is an automorphism and shifts the argument by $+\rho_N$. This proves the asserted equality and, by injectivity of the Levi isomorphism, multiplicativity of $r_P$ on the center.
+
+Let $\varepsilon$ be evaluation at $1$. For $X\in\mathfrak n$, $\varepsilon\,d\pi(X)=0$. For $Y\in\mathfrak l$ the left covariance in \ref{L-induce} gives
+$\varepsilon\,d\pi(Y)=(dW(Y)+\rho_N(Y))\varepsilon$.
+Apply these equations to the ordered expansion. The equality at every point follows by right translation, since $\mathrm{Ad}(G)$ fixes $z$ by \ref{C-realPointsA}. Finally $r_P$ maps the indicated maximal ideal into the Levi maximal ideal, hence does the same for their powers. The identity restricts to compact finite vectors.
 \end{proofnote}

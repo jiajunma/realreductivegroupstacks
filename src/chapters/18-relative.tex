@@ -1,6 +1,8 @@
-\chapter{相对 Lie 代数上同调与中心特征障碍}
-这里先固定相容模，再研究其上同调。第十七章从 Levi 构造新模的函子在另一范畴中取导。
-\section{相对上链与紧型}\label{sec:J-cochains}
+\chapter{Relative Lie algebra cohomology}
+
+The relative cochain complex computes invariants and extensions for a fixed pair. Its central action gives an obstruction to nonvanishing. Duality also involves an orientation character, which matters when the compact group is disconnected. Later, induction changes the pair and uses these calculations to identify its derived functors.
+
+\section{Relative cochains and compact types}\label{sec:J-cochains}
 
 \begin{definition}[相对上链复形]\label{J-cochains}
 \uses{H-pair}
@@ -17,6 +19,9 @@
 \evidence{derived}
 \audit{紧群用于等变 Hom 正合；系数属于局部 K 有限的代数范畴。}
 \end{lemma}
+\begin{proofnote}{J-basic}{complete}
+把上链提升为 $\mathfrak g$ 上的水平交替映射。微分的每一项由群的伴随作用、系数作用与括号组成，所以与 $K$ 作用交换。对 $Y\in\mathfrak k$，将 $Y$ 插入微分并按出现 $Y$ 的位置合并，得到 $\iota_Yd+d\iota_Y=\mathcal L_Y$；右侧是 $Y$ 在值上的作用减去每个输入上的伴随作用。等变性及微分相容使此差为零，水平性又给 $\iota_Y=0$，故 $d$ 保持水平。展开 $d^2$：两个系数作用的反对称和由表示恒等式化为括号作用，恰与一次括号一次作用的项抵消；双括号项按三元组由 Jacobi 恒等式抵消。最后，由有限维外幂到短正合列商项的 $K$ 映射先在线性空间中提起，利用 $K$ 局部有限性将提升像包含在有限维子表示内，再用归一化 Haar 平均得 $K$ 等变提升。于是有上链复形的短正合列，取上同调得长正合列。此论证直接处理全紧群及其分支。
+\end{proofnote}
 
 \begin{proposition}[Euler 数只需有限个紧型]\label{J-euler}
 \uses{J-basic}
@@ -25,6 +30,9 @@
 \evidence{derived}
 \audit{Q-euler 计算上同调诱导的逐紧型交错和。}
 \end{proposition}
+\begin{proofnote}{J-euler}{complete}
+紧群的有限维外幂是有限个简单类型之和。Schur 引理给出每个 $\operatorname{Hom}_K$ 空间的维数为两侧重数乘积之和，容许性使它有限。复形的长度至多为切商维数。若 $B^j$ 是上边缘空间，取核及像的两个短正合列给 $\dim C^j=\dim B^j+\dim H^j+\dim B^{j+1}$。逐次乘以 $(-1)^j$ 求和，边缘项两两抵消，即得公式。这只用紧型数据，避开了先求不可约模分类再计算上同调。
+\end{proofnote}
 
 \begin{proposition}[分支群取不变量与核字符]\label{J-componentInvariants}
 \uses{J-cochains,J-basic}
@@ -37,7 +45,6 @@
 \evidence{derived}
 \audit{有限平均只需分支群的阶可逆。适用于有限 Lie 覆盖的紧逆像和其离散中心核；无限核的全逆像未必紧。计算 $F^*\otimes V$ 时核字符为两边字符之商。}
 \end{proposition}
-
 \begin{proofnote}{J-componentInvariants}{complete}
 对 $c\in C^j(\mathfrak g,K^0;V)$，置 $(k c)(\xi)=k\cdot c(\mathrm{Ad}(k^{-1})\xi)$，其中伴随作用已延至切商外幂。$K^0$ 正规保证右边仍为 $K^0$ 等变上链，且 $K^0$ 的每个元素按该公式固定每个上链。于是作用下降至 $\Gamma$，并与微分交换。其不变子复形逐项就是全 $K$ 等变复形。
 取投影 $A(c)=|\Gamma|^{-1}\sum_{\gamma\in\Gamma}\gamma c$。若全群不变闭链 $c$ 在较大复形中为 $db$，则 $c=dA(b)$，给出单射；若较大复形中的类由 $\Gamma$ 固定，任取闭代表 $c$，则 $A(c)$ 不变且其类仍是原类，给出满射。最后，$D$ 在输入外幂上平凡，故每个 $d\in D$ 在上述上链作用中恰乘以 $\eta(d)$。若它还在 $K^0$ 中且标量不为一，所有 $K^0$ 等变上链必消失；若 $\eta$ 在 $D\cap K^0$ 上平凡，该标量作用经 $D/(D\cap K^0)$ 计算，全群不变量只有 $\eta$ 平凡时才可能非零。
@@ -50,8 +57,11 @@
 \evidence{derived}
 \audit{同理，若覆盖核在切商上平凡而在系数上按非平凡标量字符作用，所有相对上链为零。}
 \end{example}
+\begin{proofnote}{J-components}{complete}
+用 $\bigwedge^0 0=\mathbb C$ 及所有正次外幂为零。零次空间是行列式表示的不动子空间；反射的行列式为负一，故它在全群下没有不动向量。限制到旋转群后每个元素的行列式为一，所有向量固定。对于核字符的附带结论，取字符值不为一的核元素，等变映射在其作用前后的值既相等又差这个标量，故恒为零。
+\end{proofnote}
 
-\section{相对 Ext 与中心作用}\label{sec:J-ext}
+\section{Relative extensions and the center}\label{sec:J-ext}
 
 \begin{theorem}[相对标准解]\label{J-ext}
 \uses{J-basic}
@@ -60,41 +70,6 @@
 \evidence{derived}
 \audit{Ext 在所有局部 $K$ 有限的相容模中计算。相对诱导项可能不容许；PBW 证明用到有限维补空间及有下界的穷尽过滤。}
 \end{theorem}
-
-\begin{corollary}[Wigner 中心特征障碍]\label{J-wigner}
-\uses{J-ext,H-center}
-若 $z\in Z(U\mathfrak g)^K$ 在 $F,V$ 上分别按标量 $a,b$ 作用且 $a\ne b$，则 $H^j(\mathfrak g,K;F^*\otimes V)=0$。对 Wallach I 9.4.1 所取的连通半单实群及其有限维不可约 $F$，故非零上同调要求两模的无穷小特征相同。
-\record{J-wigner}{Wallach I, 9.4.1, pp.368--369; central actions on Ext}{relative.wigner}
-\evidence{derived}
-\audit{取 K 固定中心元以保证自然变换为相容模态射。相同中心特征仅清除此障碍。}
-\end{corollary}
-
-\begin{lemma}[广义中心特征的消失障碍]\label{J-generalizedWigner}
-\uses{J-ext,J-wigner,H-center}
-设 $F$ 为有限维相容模，$V$ 为局部 $K$ 有限的相容模。取 $z\in Z(U(\mathfrak g))^K$，$a,b\in\mathbb C$ 互异。若 $(z-a)^r F=0$ 对某 $r\ge1$ 成立，且 $z-b$ 在 $V$ 上逐向量局部幂零，则每个 $j$ 都有 $H^j(\mathfrak g,K;F^*\otimes V)=0$。特别地，若 $F$ 与 $V$ 分别有有限相容滤过，且 $z$ 在 $F$ 的每个子商上以 $a$ 作用、在 $V$ 的每个子商上以 $b$ 作用，则各自的滤过长度可作相应幂零界。
-\record{J-generalizedWigner}{Derived from the relative resolution and coprime polynomials; compare Wallach I, 9.4.1, pp. 368--369}{relative.generalizedWigner}
-\evidence{derived}
-\audit{Wallach 9.4.1 用精确特征及有限维不可约输入；此处的广义版本由链作用推出。非连通 $K$ 时须在 $K$ 固定的包络中心上找到分离两个标量的元，两个未经分支作用比较的中心参数不足以直接应用 本条。}
-\end{lemma}
-
-\begin{proofnote}{J-generalizedWigner}{complete}
-在相对解 $P_\bullet\to F$ 上，以 $z$ 左乘得到相容链映射 $Z$。这里必须有 $kzk^{-1}=z$（即 $K$ 的包络代数作用固定 $z$），否则左乘不必与 $K$ 对易。$(Z-a)^r$ 在增广处为零，按投射解的同伦比较逐次提起，得它链同伦于零。取 $\operatorname{Hom}_{(\mathfrak g,K)}(P_\bullet,V)$ 后，预合成 $Z$ 等于在值上作用 $z$。记诱导的上同调算子为 $T$，于是 $(T-a)^r=0$。
-给定上同调类 $h$，取闭代表 $c$。通过诱导的伴随性，$c$ 由从有限维空间 $\bigwedge^j(\mathfrak g/\mathfrak k)\otimes F$ 到 $V$ 的映射决定。其像的一组有限基向量分别被 $z-b$ 的某次幂杀掉，取这些次数的最大值 $s\ge1$ 即得 $(T-b)^sh=0$，零像时取 $s=1$。因 $a\ne b$，多项式 $(t-a)^r$ 和 $(t-b)^s$ 互素；把它们的 Bézout 恒等式作用在 $h$ 上得 $h=0$。这里 $s$ 可随代表而变。若有长度 $m$ 的滤过且每个子商上 $z=c_0$，则 $z-c_0$ 将每一层降入前一层，连用 $m$ 次为零，这给所述统一界。
-\end{proofnote}
-
-
-\begin{proofnote}{J-basic}{complete}
-把上链提升为 $\mathfrak g$ 上的水平交替映射。微分的每一项由群的伴随作用、系数作用与括号组成，所以与 $K$ 作用交换。对 $Y\in\mathfrak k$，将 $Y$ 插入微分并按出现 $Y$ 的位置合并，得到 $\iota_Yd+d\iota_Y=\mathcal L_Y$；右侧是 $Y$ 在值上的作用减去每个输入上的伴随作用。等变性及微分相容使此差为零，水平性又给 $\iota_Y=0$，故 $d$ 保持水平。展开 $d^2$：两个系数作用的反对称和由表示恒等式化为括号作用，恰与一次括号一次作用的项抵消；双括号项按三元组由 Jacobi 恒等式抵消。最后，由有限维外幂到短正合列商项的 $K$ 映射先在线性空间中提起，利用 $K$ 局部有限性将提升像包含在有限维子表示内，再用归一化 Haar 平均得 $K$ 等变提升。于是有上链复形的短正合列，取上同调得长正合列。此论证直接处理全紧群及其分支。
-\end{proofnote}
-
-\begin{proofnote}{J-euler}{complete}
-紧群的有限维外幂是有限个简单类型之和。Schur 引理给出每个 $\operatorname{Hom}_K$ 空间的维数为两侧重数乘积之和，容许性使它有限。复形的长度至多为切商维数。若 $B^j$ 是上边缘空间，取核及像的两个短正合列给 $\dim C^j=\dim B^j+\dim H^j+\dim B^{j+1}$。逐次乘以 $(-1)^j$ 求和，边缘项两两抵消，即得公式。这只用紧型数据，避开了先求不可约模分类再计算上同调。
-\end{proofnote}
-
-\begin{proofnote}{J-components}{complete}
-用 $\bigwedge^0 0=\mathbb C$ 及所有正次外幂为零。零次空间是行列式表示的不动子空间；反射的行列式为负一，故它在全群下没有不动向量。限制到旋转群后每个元素的行列式为一，所有向量固定。对于核字符的附带结论，取字符值不为一的核元素，等变映射在其作用前后的值既相等又差这个标量，故恒为零。
-\end{proofnote}
-
 \begin{proofnote}{J-ext}{complete}
 记 $W_j=\bigwedge^j(\mathfrak g/\mathfrak k)\otimes F$，令 $P_j=U(\mathfrak g)\otimes_{U(\mathfrak k)} W_j$。$K$ 对两因子取对角作用，第一因子上用伴随作用；包络代数的 PBW 各有界次数部分有限维且 $K$ 稳定，故 $P_j$ 局部 $K$ 有限。对 $Y\in\mathfrak k$，微分给 $[Y,u]\otimes w+u\otimes Yw=Yu\otimes w$，与左乘的 Lie 代数作用相容。
 相容映射 $P_j\to V$ 限制在 $1\otimes W_j$ 上得 $K$ 等变映射；反过来按 $u\otimes w\mapsto u\varphi(w)$ 延拓，因等变映射的微分与 $\mathfrak k$ 作用相容而在平衡张量积上良定。由此前项的有限维提起再平均法说明每个 $\operatorname{Hom}_{(\mathfrak g,K)}(P_j,-)$ 正合，即 $P_j$ 在此完整范畴投射。在仅取容许模的子范畴中不能径用这一结论。
@@ -103,11 +78,31 @@
 原复形的每个循环在某个有限过滤层中，取最低这样的层。其分次像为循环，由分次正合性在同层减去一个实际边界；余下循环位于严格较低层。过滤有下界，有限下降得到原解正合。用这个投射解取 Hom 的上同调，就得到所称的 Ext 同构。
 \end{proofnote}
 
+\begin{corollary}[Wigner 中心特征障碍]\label{J-wigner}
+\uses{J-ext,H-center}
+若 $z\in Z(U\mathfrak g)^K$ 在 $F,V$ 上分别按标量 $a,b$ 作用且 $a\ne b$，则 $H^j(\mathfrak g,K;F^*\otimes V)=0$。对 Wallach I 9.4.1 所取的连通半单实群及其有限维不可约 $F$，故非零上同调要求两模的无穷小特征相同。
+\record{J-wigner}{Wallach I, 9.4.1, pp.368--369; central actions on Ext}{relative.wigner}
+\evidence{derived}
+\audit{取 K 固定中心元以保证自然变换为相容模态射。相同中心特征仅清除此障碍。}
+\end{corollary}
 \begin{proofnote}{J-wigner}{complete}
 在相对投射解上各项乘以 $z$，由于中心性和 $K$ 不变性，此为相容的链自映射，增广后为 $a$ 倍恒等。因此该映射与 $a$ 倍恒等链映射同伦：先在零次用投射性把二者之差提入第一次，再逐次用解的正合性与投射性延拓同伦。在取值于 $V$ 的 Hom 复形中，预合成该映射等于后合成 $z$ 的作用，因为相容映射与包络代数作用交换。后者为 $b$ 倍恒等。所以在上同调上 $(a-b)$ 倍恒等为零，$a\ne b$ 即推出消失。对连通群，复包络中心在群的伴随作用下固定；两个不同的中心特征必在某个元素上不同。选此 Ext 论证可同时解释为何非连通群要检查分支作用。
 \end{proofnote}
 
-\section{相对对偶与取向}\label{sec:J-orientation}
+\begin{lemma}[广义中心特征的消失障碍]\label{J-generalizedWigner}
+\uses{J-ext,J-wigner,H-center}
+设 $F$ 为有限维相容模，$V$ 为局部 $K$ 有限的相容模。取 $z\in Z(U(\mathfrak g))^K$，$a,b\in\mathbb C$ 互异。若 $(z-a)^r F=0$ 对某 $r\ge1$ 成立，且 $z-b$ 在 $V$ 上逐向量局部幂零，则每个 $j$ 都有 $H^j(\mathfrak g,K;F^*\otimes V)=0$。特别地，若 $F$ 与 $V$ 分别有有限相容滤过，且 $z$ 在 $F$ 的每个子商上以 $a$ 作用、在 $V$ 的每个子商上以 $b$ 作用，则各自的滤过长度可作相应幂零界。
+\record{J-generalizedWigner}{Derived from the relative resolution and coprime polynomials; compare Wallach I, 9.4.1, pp. 368--369}{relative.generalizedWigner}
+\evidence{derived}
+\audit{Wallach 9.4.1 用精确特征及有限维不可约输入；此处的广义版本由链作用推出。非连通 $K$ 时须在 $K$ 固定的包络中心上找到分离两个标量的元，两个未经分支作用比较的中心参数不足以直接应用 本条。}
+\end{lemma}
+\begin{proofnote}{J-generalizedWigner}{complete}
+在相对解 $P_\bullet\to F$ 上，以 $z$ 左乘得到相容链映射 $Z$。这里必须有 $kzk^{-1}=z$（即 $K$ 的包络代数作用固定 $z$），否则左乘不必与 $K$ 对易。$(Z-a)^r$ 在增广处为零，按投射解的同伦比较逐次提起，得它链同伦于零。取 $\operatorname{Hom}_{(\mathfrak g,K)}(P_\bullet,V)$ 后，预合成 $Z$ 等于在值上作用 $z$。记诱导的上同调算子为 $T$，于是 $(T-a)^r=0$。
+给定上同调类 $h$，取闭代表 $c$。通过诱导的伴随性，$c$ 由从有限维空间 $\bigwedge^j(\mathfrak g/\mathfrak k)\otimes F$ 到 $V$ 的映射决定。其像的一组有限基向量分别被 $z-b$ 的某次幂杀掉，取这些次数的最大值 $s\ge1$ 即得 $(T-b)^sh=0$，零像时取 $s=1$。因 $a\ne b$，多项式 $(t-a)^r$ 和 $(t-b)^s$ 互素；把它们的 Bézout 恒等式作用在 $h$ 上得 $h=0$。这里 $s$ 可随代表而变。若有长度 $m$ 的滤过且每个子商上 $z=c_0$，则 $z-c_0$ 将每一层降入前一层，连用 $m$ 次为零，这给所述统一界。
+\end{proofnote}
+
+\section{Duality and the orientation character}\label{sec:J-orientation}
+
 \begin{definition}[取向系数与紧有限对偶]\label{J-orientation}
 \uses{J-cochains,H-pair}
 设 $\mathfrak g_0$ 幺模，$K$ 紧。取实切商的复化 $\mathfrak p$、$d=\dim_{\mathbb C}\mathfrak p$、$O=\bigwedge^d\mathfrak p$。令 $K$ 以行列式作用于 $O$，$\mathfrak g$ 零作用。平均实内积知该行列式为 $\pm1$，故微分相容。令 $V^\vee=(V^*)_{K\text{-fin}}$ 取逆群作用和负转置代数作用。
@@ -115,6 +110,7 @@
 \evidence{derived}
 \audit{因伴随表示有限维，代数作用保持紧有限泛函。}
 \end{definition}
+
 \begin{lemma}[顶次迹消去边界]\label{J-topTrace}
 \uses{J-orientation,J-basic}
 $C^d(\mathfrak g,K;O)=\operatorname{End}_K(O)=\mathbb C$，且来自前一次的边界为零。
@@ -122,11 +118,9 @@ $C^d(\mathfrak g,K;O)=\operatorname{End}_K(O)=\mathbb C$，且来自前一次的
 \evidence{derived}
 \audit{使用幺模性。}
 \end{lemma}
-
 \begin{proofnote}{J-topTrace}{complete}
 取 $K$ 不变补空间 $\mathfrak p$。每个 $(d-1)$ 次上链为 $\iota_X\omega$，其中 $\omega$ 是顶次恒等上链，$X\in\mathfrak p^K$。展开括号微分得 $-\operatorname{tr}(\operatorname{pr}_{\mathfrak p}\operatorname{ad}X|_{\mathfrak p})\omega$。因 $[X,\mathfrak k]=0$，该迹等于全代数上的伴随迹，故消失。$d=0$ 时没有前次边界。
 \end{proofnote}
-
 
 \begin{theorem}[容许模的相对 Poincaré 对偶]\label{J-poincare}
 \uses{J-topTrace,J-euler}
@@ -135,10 +129,10 @@ $C^d(\mathfrak g,K;O)=\operatorname{End}_K(O)=\mathbb C$，且来自前一次的
 \evidence{derived}
 \audit{不连通分支的行列式作用须保留。}
 \end{theorem}
-
 \begin{proofnote}{J-poincare}{complete}
 令 $A=\bigwedge^j\mathfrak p$。由 $\bigwedge^{d-j}\mathfrak p\simeq A^*\otimes O$，对侧上链等于 $\operatorname{Hom}_K(V,A)$：映往有限维 $A$ 的等变映射的坐标泛函均紧有限。与 $\operatorname{Hom}_K(A,V)$ 以复合的迹配对。只需 $A$ 中的有限多个紧型，各自在 $V$ 中重数有限，重数空间上矩阵迹配对非退化。由外积微分的 Leibniz 律和顶次迹消去边界，两侧微分互为带号转置。边界的正交补恰为对侧的循环，取商即得。
 \end{proofnote}
+
 \begin{example}[分支反转取向的正交群]\label{J-orientationExample}
 \uses{J-poincare}
 取 $G=O(1,1)$、$K=O(1)^2$，则 $H^0(\mathbb C)=\mathbb C$、$H^1(\mathbb C)=0$、$H^1(O)=\mathbb C$。
@@ -146,8 +140,49 @@ $C^d(\mathfrak g,K;O)=\operatorname{End}_K(O)=\mathbb C$，且来自前一次的
 \evidence{derived}
 \audit{去掉取向扭曲会改变顶次维数。}
 \end{example}
-
 \begin{proofnote}{J-orientationExample}{complete}
 切商由非对角元为一、对角元为零的对称矩阵生成。用 $\operatorname{diag}(\epsilon,\delta)$ 共轭给字符 $\epsilon\delta$。零次取不变量，一次取自该字符的等变 Hom。两系数的代数作用均为零，微分为零。
 \end{proofnote}
 
+\section{Extensions and inertia groups}\label{sec:J-componentExt}
+
+\begin{theorem}[任意两个相容模的扩张群比较]\label{J-componentExt}
+\uses{J-ext,H-componentData,J-componentInvariants,H-exactTypes,H-componentCategory}
+取紧群 $K$、$K_1=K^0$、$F=K/K_1$。对任意两个局部 $K$ 有限的相容模 $V,W$，在全相容模范畴中有
+\[
+ \operatorname{Ext}^j_{(\mathfrak g,K)}(V,W)
+ \simeq
+ \operatorname{Ext}^j_{(\mathfrak g,K_1)}
+       (\mathrm{Res}\,V,\mathrm{Res}\,W)^F.
+\]
+$F$ 的作用由同时共轭两个变量并用二者的原有分支算子识别给出，第一变量反变。若 $V,W$ 为 Harish--Chandra 模，$j=1$ 时该等式也计算有限长度范畴的 Yoneda 扩张。
+\record{J-componentExt}{Exact finite-group averaging on a restricted injective resolution; comparison with relative cochains}{relative.componentExt}
+\evidence{derived}
+\audit{高次断言所用范畴允许无限生成对象。不能仅从一次扩张同构推出两个有限生成子范畴的所有高阶扩张比较。}
+\end{theorem}
+\begin{proofnote}{J-componentExt}{complete}
+取 $W$ 的全相容模内射解消 $I^\bullet$。限制仍为内射解消，因为沿 $K_1\subset K$ 的左伴随为有限个共轭拷贝的直和，正合。在
+$\operatorname{Hom}_{(\mathfrak g,K_1)}(V,I^\bullet)$
+上让 $k$ 作用为 $T\mapsto \pi_I(k)T\pi_V(k)^{-1}$。$K_1$ 作用平凡，取 $F$ 不变量正是全群 Hom 复形。有限群平均使取不变量正合，故可与上同调交换。
+
+对一次扩张，若两端有限生成，把商模生成元提升后加入子模生成元即生成中项。紧型正合性保证中项容许，限制到单位分支给有限长度。因而所有短正合列已在指定子范畴中，等价关系也未改变。
+\end{proofnote}
+
+\begin{corollary}[按惯性群计算简单对象的扩张]\label{J-inertiaExt}
+\uses{J-componentExt,H-componentClifford}
+取全群简单模 $V,W$，单位分支轨道分别为 $\mathscr O_V,\mathscr O_W$。用 $M_U,N_T$ 记相应重数空间。令 $F_{U,T}=F_U\cap F_T$。则
+\[
+ \operatorname{Ext}^j_{(\mathfrak g,K)}(V,W)
+ \simeq
+ \bigoplus_{[(U,T)]\in F\backslash(\mathscr O_V\times\mathscr O_W)}
+ \left(\operatorname{Ext}^j_{(\mathfrak g,K_1)}(U,T)
+ \otimes\operatorname{Hom}(M_U,N_T)\right)^{F_{U,T}}.
+\]
+括号内取的是整个张量积的不变量。若取 $j=1$，此式判定全群两简单对象之间有无扩张边。
+\record{J-inertiaExt}{Clifford decomposition and invariants of a finite sum permuted by a group}{relative.inertiaExt}
+\evidence{derived}
+\audit{单位分支上存在非零扩张只是必要条件。惯性群可在张量积上无不变量。}
+\end{corollary}
+\begin{proofnote}{J-inertiaExt}{complete}
+对两个限制的有限同型分解分别施加 Ext 的双可加性，得到以有序对为标号的直和。对每个固定对，交织算子在两个简单因子上产生的标量与相应重数空间上的标量互逆，故张量积上是真实的稳定子作用。每一轨道上的不变向量由一处取值决定，取值恰受稳定子不变性约束。反向，将任一此类向量搬运到整条轨道，稳定性保证搬运与代表选择无关。逐轨道求和即得。
+\end{proofnote}

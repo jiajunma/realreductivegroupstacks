@@ -1,154 +1,140 @@
-\chapter{实局部 Howe 对偶的证明链}
-基域固定为实数。所谓复或四元数情形是指构造实辛空间时的除代数。振子表示的中心特征和源端是否取逆否表示贯穿所有函子。
+\chapter{Classical theta correspondence over the reals}
 
-\section{振子模型与同时相容的极大紧群}\label{sec:T-heisenberg}
+Start with the central character of the Heisenberg representation. The group of symplectic implementers gives a metaplectic cover. Pull it back to the two members of the pair and prove commutation there. The Fock model supplies the joint harmonics used to isolate the simple quotient. Passing to smooth quotients requires a separate continuity theorem. Keep the real, complex and quaternionic ranges distinct.
 
-\begin{definition}[Heisenberg 群]\label{T-heisenberg}
+\section{Heisenberg representations and commuting lifts}\label{sec:T-heisenberg}
+
+\begin{definition}[Heisenberg group and polarization]\label{T-heisenberg}
 \uses{G-lie}
-对有限维实辛空间 $(W,B)$ 取 $W\times\mathbb R$，乘法的中心项为 $t+t'+B(w,w')/2$。选定非平凡连续酉字符 $\psi$ 与 Lagrange 极化。
+Let $(W,B)$ be finite dimensional real symplectic. On $\mathcal H(W)=W\times\mathbb R$ use
+\[
+ (w,t)(w',t')=(w+w',t+t'+\tfrac12B(w,w')) .
+\]
+Bilinearity gives associativity, and nondegeneracy makes the center exactly the last factor. Fix $\psi(t)=e^{iht}$ with $0\ne h\in\mathbb R$. A Lagrangian polarization identifies $W=X\oplus X^*$ with $B((q,p),(q',p'))=p'(q)-p(q')$.
 \record{T-heisenberg}{Howe, Transcending, section 1; Weil representation}{howe.heisenberg}
 \evidence{derived}
-\audit{加性字符换为共轭会改变模型。}
+\audit{Replacing $\psi$ by its conjugate changes the symplectic phase and the compatible holomorphic convention.}
 \end{definition}
 
-\begin{theorem}[Stone--von Neumann 唯一性]\label{T-stone}
+\begin{theorem}[Stone--von Neumann uniqueness and projective implementation]\label{T-stone}
 \uses{T-heisenberg,U-action,U-integrated}
-中心以 $\psi$ 作用的不可约强连续酉表示唯一至酉等价；在极化的一半的 $L^2$ 上由平移、调制和中心标量实现。辛变换拉回保持中心特征，故辛群按交织算子射影作用。
+There is a unique irreducible strongly continuous unitary representation of $\mathcal H(W)$ with central character $\psi$, up to unitary equivalence. On $L^2(X)$ its value at $((q,p),t)$ is $\psi(t)W(q,p)$ where
+\[
+ (W(q,p)f)(x)=e^{ih(p(x)+p(q)/2)}f(x+q).
+\]
+Symplectic transformations act on this representation by a strongly continuous projective unitary action.
 \record{T-stone}{Stone--von Neumann; Howe section 1; proof via Weyl kernels and Hermite matrix units}{howe.stone}
 \evidence{source}
-\audit{从射影圆扩张约化到二重扩张须确定相位。}
+\audit{The projective action leaves a scalar phase undetermined. Choosing the metaplectic double cover is a further step.}
 \end{theorem}
-
 \begin{proofnote}{T-stone}{complete}
-选极化坐标使 $B((q,p),(q',p'))=q\cdot p'-p\cdot q'$，并写 $\psi(t)=e^{iht}$，$h\in\mathbb R\setminus\{0\}$。在 $L^2(\mathbb R^n)$ 上取
+Multiplying two displayed operators produces the extra factor $\psi(B(w,w')/2)$. Translations and modulations are continuous on Schwartz vectors, hence strongly continuous on their Hilbert completion by unitarity.
+
+For $a$ Schwartz on $W$, integrate $a(w)W(w)$ in Lebesgue coordinates. Its kernel is
 \[
- (W(q,p)f)(x)=e^{ih(p\cdot x+p\cdot q/2)}f(x+q).
+ K_a(x,y)=\int_{X^*}a(y-x,p)\exp(ihp((x+y)/2))\,dp .
 \]
-复合两次的多余相位恰为 $\psi(B/2)$，所以 $\psi(t)W(q,p)$ 满足本章乘法。平移和调制在 Schwartz 向量上强连续，酉性与稠密性使该结论延伸至整个 Hilbert 空间。
+A partial Fourier transform and an invertible linear substitution identify these symbols bijectively with Schwartz kernels. Fubini gives the twisted convolution product and adjoint determined by the group law, in every unitary representation with this central character. For a Hermite basis $(u_j)$ let $e_{ij}$ be the inverse symbols of $u_i(x)\overline{u_j(y)}$. The kernel identity proves the matrix unit laws, including $e_{ij}^*=e_{ji}$. Finite sums of such kernels are dense in the Schwartz topology by the Hermite expansion. The model is irreducible because an invariant closed subspace is preserved by all these rank-one operators.
 
-对 $a\in\mathcal S(\mathbb R^{2n})$ 积分 $a(q,p)W(q,p)$，其积分核为
-\[
- K_a(x,y)=\int a(y-x,p)e^{ihp\cdot(x+y)/2}\,dp.
-\]
-部分 Fourier 变换和可逆线性坐标代换表明 $a\mapsto K_a$ 是 Schwartz 空间之间的连续双射且逆连续。算子复合和伴随在符号端由 Weyl 乘法给出的扭卷积和对合实现；这由绝对可积的二重积分换序得到。取标准 Hermite 正交基 $u_j$，令 $e_{ij}$ 为核 $u_i(x)\overline{u_j(y)}$ 的逆像，则其乘法为矩阵单位乘法，且 $e_{ij}^*=e_{ji}$。这些单位的有限线性组合在 Schwartz 拓扑稠密：核的 Hermite 系数对两个指标均速降，可对谐振子反复分部积分得到；每个 $L^2$ 归一化基函数在固定 Schwartz 半范数下按 Hermite 指标只有多项式增长，由坐标乘法和导数的升降算子公式及 Sobolev 估计得到。因此核的矩形截断在各半范数下收敛。
+For any other realization write $E_{ij}$ for its integrated operators. Their ranges span densely. Indeed integrated symbols depend continuously on the $L^1$ norm and a smooth approximate identity at $0$ acts strongly as the identity. Thus $E_{00}$ is nonzero and the map $u_j\otimes v\mapsto E_{j0}v$, for $v$ in the range of $E_{00}$, extends to a unitary from $L^2(X)\widehat\otimes\operatorname{im}E_{00}$ by the matrix unit laws. It intertwines all integrated symbols by density, and hence the original actions by approximate identities centered at arbitrary points. Irreducibility forces the multiplicity space to have dimension one.
 
-任取中心按 $\psi$ 作用的强连续酉表示，将 $(q,p,0)$ 对应的算子记为 $W_\pi(q,p)$。用 $W_\pi$ 作相同积分得算子 $A_\pi(a)$，其范数至多为 $\|a\|_1$。乘子相同使它保持上述乘法、对合。原点附近的光滑概率逼近单位在 $A_\pi$ 下强趋于恒等，这直接来自轨道映射的连续性。于是 $\sum_j A_\pi(e_{jj})\mathcal H$ 的线性张成稠密：若向量垂直于所有这些投影的像，则全部 $A_\pi(e_{ij})$ 杀掉它，从而由稠密性一切 $A_\pi(a)$ 杀掉它，再取逼近单位即得向量为零。
-    
-记 $M=A_\pi(e_{00})\mathcal H$。在有限和上送 $u_i\otimes m\mapsto A_\pi(e_{i0})m$，矩阵单位关系给等距性；其像包含每个 $A_\pi(e_{ii})\mathcal H$，遂延拓为从 $L^2\widehat\otimes_2 M$ 到 $\mathcal H$ 的酉同构。它交织两边全部矩阵单位，进而交织全部 Schwartz 积分；在每个 $(q,p)$ 取以该点为中心的光滑概率逼近便交织 $W_\pi(q,p)$。故任意这样的表示均为 Schrödinger 模型带重数空间 $M$。模型本身含全部秩一矩阵单位而不可约；不可约性迫使 $\dim M=1$。零维辛空间时群就是中心，结论由标量作用直接得到。
-
-辛变换保持中心字符，拉回的不可约模型因而由酉算子交织回原模型。两个选择相差标量，复合交织子实现复合辛变换，故在射影酉群中给群作用。连续性也可从同一构造读取：记 $a^g(v)=a(g^{-1}v)$。对每个矩阵单位，$g\mapsto A(e_{ij}^g)$ 在算子范数下连续，因符号在 Schwartz 空间中连续。单位元附近可把 $A(e_{00}^g)u_0$ 归一化为连续单位向量 $v_g$；取 $u_j\mapsto A(e_{j0}^g)v_g$ 得局部强连续酉实现：各基向量像依赖 $g$ 连续，且所有实现均有算子范数一，故由稠密的有限和得到强连续性。矩阵单位关系给基向量像正交；完备性来自变换后的 Schwartz 符号仍张成稠密子空间及逼近单位，故此局部选择确实现相应共轭。这里采用 Schwartz 核的矩阵单位法，所用分析输入是 Euclidean Fourier 变换和 Hermite 展开，尚无需建造 metaplectic 覆盖。
+Pullback by a symplectic transformation preserves $\psi$. Uniqueness and Schur's lemma give implementers unique up to phase. For local continuity let $E_{ij}(g)$ be the integrated transformed symbols in the model. They depend continuously in operator norm since the symbols vary continuously in Schwartz space. Near the identity normalize $E_{00}(g)u_0$ to a unit vector $v_g$. Then $u_j\mapsto E_{j0}(g)v_g$ is a unitary implementer by the same matrix unit argument. It is strongly continuous on the basis and hence on all vectors. Translation gives local choices everywhere and thus the asserted projective action.
 \end{proofnote}
 
-\begin{theorem}[振子表示及 Fock 模型]\label{T-oscillator}
+\begin{theorem}[The metaplectic phase and the polynomial Fock space]\label{T-oscillator}
 \uses{T-stone,G-cover}
-选标准 metaplectic 二重扩张，交织算子给真正酉表示 $\omega_\psi$。Bargmann 变换将 Schrödinger 模型送入全纯 Fock 空间；极大紧群有限向量是多项式乘真空线，微分由二次乘法、保次算子及二次微分给出。
+For the standard metaplectic cover $Mp(W)\to Sp(W)$ the implementing operators can be chosen to give a genuine unitary oscillator representation $\omega_\psi$. In the holomorphic Fock model the ambient maximal-compact-finite vectors are polynomials tensored with the vacuum line. The complexified infinitesimal action is spanned by quadratic creation operators, degree-preserving symmetrized operators and quadratic annihilation operators.
 \record{T-oscillator}{Howe sections 1--2}{howe.oscillator}
 \evidence{source}
-\audit{保留真空半行列式；Fourier 生成元的相位待模型核算。}
+\audit{The vacuum carries a half-determinant character. The spans stated here do not specify the phase of an individual Fourier generator.}
 \end{theorem}
-
 \begin{proofnote}{T-oscillator}{reference}
-采用 Segal--Shale--Weil 表示的实 Jacobi 群版本，见 Bao--Sun pp.458--459。它给带固定中心 $\psi$ 的 Schrödinger 作用在标准 metaplectic 扩张上的实现，并指定覆盖核作用为负恒等。单凭 Stone--von Neumann 的射影作用只确定圆标量的自由度；选定这个二重提升是本论证的外部输入。
+Use the real Jacobi-group realization of the Segal--Shale--Weil representation as in Bao--Sun, pp.458--459. This is the input that selects the double cover and makes its nontrivial kernel act by $-1$. Projective uniqueness alone does not make this choice.
 
-取与 $\psi$ 的符号相容的正复结构并缩放实坐标，在 Fock 空间中使用高斯权 $e^{-|z|^2}$ 及使真空范数为一的测度。Bargmann 变换可用一组实 Hermite 正交基到 $z^\beta/\sqrt{\beta!}$ 的对应描述：升算子与降算子的基向量系数分别给 $z_j$ 和 $\partial_{z_j}$，两边基均完备，故该对应延拓为酉同构。辛 Lie 代数经 Weyl 对称化的二次式作用，得到 $z_i z_j$、$\partial_{z_i}\partial_{z_j}$ 及 $z_i\partial_{z_j}+\delta_{ij}/2$ 三类算子，分别改变量次数 $2,-2,0$。这里写算子的线性张成空间，辛生成元的具体常数随基与 $h$ 改变。环境极大紧群中标量旋转在第 $d$ 个齐次分量上按次数 $d$ 乘同一真空字符作用，各 $d$ 不同。一个紧有限向量只能含有限个这样的权；反过来每个齐次分量有限维且受紧群保持。因此紧有限部分恰为所有多项式及其共同的真空线。此处的有限性针对环境极大紧群。
+Choose a positive complex structure compatible with the sign of $h$ and normalize Gaussian measure so that the vacuum has norm one. Send the normalized real Hermite basis to $z^\beta/\sqrt{\beta!}$. Completeness on both sides gives the unitary Bargmann transform. The raising and lowering coefficients on those bases identify the operators with $z_j$ and $\partial_{z_j}$. Symmetrizing degree-two expressions gives the spans of $z_i z_j$, $z_i\partial_{z_j}+\delta_{ij}/2$ and $\partial_{z_i}\partial_{z_j}$. Their degree changes are $2,0,-2$. Scalar rotations distinguish all polynomial degrees up to the common vacuum character, so a compact-finite vector involves only finitely many degrees. Each homogeneous degree is itself a finite-dimensional compact subrepresentation, proving the converse.
 \end{proofnote}
 
-\begin{definition}[对偶对及拉回]\label{T-pair}
+\begin{definition}[Real classical dual pairs and the two pullback groups]\label{T-pair}
 \uses{T-oscillator}
-在 $Sp(W)$ 内取互为全中心化子的 reductive 双方。沿两边包含拉回 $Mp(W)$，以同一 $\omega$ 限制。I 型来自互配的 Hermitian 与 skew-Hermitian 空间，II 型来自一对一般线性群；除代数取实、复或四元数。
+A reductive dual pair in $Sp(W)$ consists of reductive subgroups $G,G'$ which are mutual full centralizers. Form $\widetilde G=G\times_{Sp(W)}Mp(W)$ and likewise $\widetilde G'$. Both act by restriction of the same $\omega_\psi$. In type I the defining Hermitian and skew-Hermitian spaces give orthogonal--symplectic, unitary--unitary or quaternionic symplectic--orthogonal-star pairs. In type II use left and right general linear groups on a space of linear maps over $\mathbb R,\mathbb C$ or $\mathbb H$ and its real dual.
 \record{T-pair}{Howe sections 1,5}{howe.pair}
 \evidence{source}
-\audit{I 型含正交--辛、酉--酉、四元数辛--正交星；II 型保留三种除代数。不可忽略提群的共同核。}
+\audit{The homomorphism from the product of the lifted groups requires commutation of their images. The diagonal central involution will act trivially.}
 \end{definition}
 
-\begin{lemma}[两交换子群的提升障碍]\label{T-crossCommutator}
+\begin{lemma}[The obstruction to commuting lifts]\label{T-crossCommutator}
 \uses{G-cover}
-设 $p:E\to G$ 是 Lie 群的离散中心覆盖，核为 $D$。设 $H,L$ 是 $G$ 的两个拓扑子群，满足每个 $h\in H$ 都与每个 $l\in L$ 交换；各子群自身可以非交换。任取提升，置 $b(h,l)=[\tilde h,\tilde l]\in D$。则 $b$ 与选择无关、连续，在每一变量上为群同态，并且经 $\pi_0(H)_{\mathrm{ab}}\times\pi_0(L)_{\mathrm{ab}}$ 分解，$\pi_0(H)=H/H^0$。两个全逆像逐元交换当且仅当此分支配对恒为单位。特别地，一端连通即足够；若一端分支群的阿贝尔化为挠群且 $D$ 无挠，也足够。
+Let $E\to G$ be a Lie covering with discrete central kernel $D$, and let $H,L$ be elementwise commuting subgroups of $G$. For any lifts put $b(h,l)=[\tilde h,\tilde l]$. This is a well-defined continuous pairing with values in $D$, multiplicative in both variables. It factors through $\pi_0(H)_{\rm ab}\times\pi_0(L)_{\rm ab}$. The full inverse images commute precisely when this pairing is trivial.
 \record{T-crossCommutator}{Central commutator identities and local sections; compare R-pairing and R-components}{howe.crossCommutator}
 \evidence{derived}
-\audit{离散核使单位分支消失。有限分支群对有限核仍可有非平凡配对；这里检验的是两个全逆像之间的交换，单端逆像自身的乘法可以非交换。}
+\audit{It suffices that one member be connected. It also suffices that one component abelianization be torsion and the target torsion free.}
 \end{lemma}
-
 \begin{proofnote}{T-crossCommutator}{complete}
-基群中 $[h,l]=1$，故 $[\tilde h,\tilde l]$ 落在中心核。替换任一提升只会乘入一个中心元，交换子值不变。两边同时选择局部连续截面，得到局部连续性；与选择无关使这些局部函数拼为一个函数。取 $\tilde h_1\tilde h_2$ 提升 $h_1h_2$，将 $\tilde l$ 先后移过两个因子，相差的两个中心元相乘，于是 $b(h_1h_2,l)=b(h_1,l)b(h_2,l)$。第二变量同理。固定一边，另一边的单位分支连续映入离散 $D$ 且单位点取单位，故整个单位分支取单位。因 $D$ 交换，各分支群的导子群也在核中。所有提升的交换子都由所得配对给出，得充要条件；挠群到无挠阿贝尔群的同态恒平凡，得最后一句。
+Commutation downstairs puts every commutator in the kernel. Replacing either lift by a central multiple has no effect. Local sections give continuity. The commutator of a product with a third element is a product of conjugates of the two commutators. Centrality removes these conjugations, proving both homomorphism identities. Each homomorphism to the discrete abelian group is trivial on the identity component and on commutators. The factorization and the criterion follow.
 \end{proofnote}
 
-\begin{lemma}[实辛群的通用覆盖核无挠]\label{T-symplecticPiOne}
+\begin{lemma}[The fundamental group of a real symplectic group]\label{T-symplecticPiOne}
 \uses{G-monodromy}
-若 $\dim_{\mathbb R}W=2n>0$，则 $Sp(W)$ 连通，且其通用覆盖的核同构于 $\mathbb Z$。取相容的 Euclidean 结构后，辛正交子群 $U(n)$ 给此同构的计算，绕一个复坐标轴旋转一周可作生成环路。
+If $\dim_{\mathbb R}W=2n>0$, then $Sp(W)$ is connected with fundamental group $\mathbb Z$. A full rotation in one complex coordinate of a compatible unitary subgroup is a generator.
 \record{T-symplecticPiOne}{Matrix polar decomposition; determinant fibration of U(n); G-monodromy}{howe.symplecticPiOne}
 \evidence{derived}
-\audit{此处的基本群属于环境实辛群。用另一种有挠基本群的环境群时，无挠结论须重新检验。}
+\audit{The circle in a single coordinate has determinant winding one. Rotating all coordinates simultaneously would give winding $n$.}
 \end{lemma}
-
 \begin{proofnote}{T-symplecticPiOne}{complete}
-在标准辛基中令 $J$ 为辛型矩阵。若 $g$ 辛，则 $g^t$ 也辛，故正定对称矩阵 $P=g^tg$ 满足 $J^{-1}PJ=P^{-1}$。由正定对称矩阵的谱函数演算，$J^{-1}P^sJ=P^{-s}$，所以所有实次幂 $P^s$ 也辛。$g\mapsto gP^{-t/2}$（$0\le t\le1$）留在辛群，终点为正交矩阵，并逐点固定正交辛子群。后者正是保持相容复结构的 $U(n)$，故为形变收缩像。$U(n)$ 连通，可在酉对角化后逐个转动特征值至 $1$。为计算其基本群，$SU(j)$ 对单位球面的传递作用给局部平凡丛 $SU(j-1)\to SU(j)\to S^{2j-1}$，局部截面由补正交标架取得。$SU(1)=1$，$j\ge2$ 时球面单连通，丛的长正合列归纳给 $SU(j)$ 连通且单连通。行列式丛 $SU(n)\to U(n)\to S^1$ 遂在基本群上诱导同构；$\mathrm{diag}(e^{it},1,\ldots,1)$ 的行列式绕圆一周。最后用 G-monodromy 识别单位纤维。
+In a standard symplectic basis let $J$ be the matrix of the form. For symplectic $g$ the symmetric positive matrix $P=g^tg$ satisfies $J^{-1}PJ=P^{-1}$. Functional calculus gives the same identity for any real power of $P$. Hence $gP^{-t/2}$, $0\le t\le1$, retracts the group onto its orthogonal symplectic subgroup $U(n)$. This group is connected by diagonalization. The determinant fibration has fiber $SU(n)$, simply connected by induction from $SU(2)=S^3$ using $SU(j-1)\to SU(j)\to S^{2j-1}$, with trivial fiber group for $n=1$. Thus determinant induces an isomorphism on fundamental groups. The indicated circle maps once around $U(1)$.
 \end{proofnote}
 
-\begin{theorem}[实辛群中交换元在任一连通覆盖内的提升]\label{T-commutingSymplecticLifts}
+\begin{theorem}[Commuting real symplectic transformations lift to commuting operators]\label{T-commutingSymplecticLifts}
 \uses{T-crossCommutator,T-symplecticPiOne}
-设 $x,y\in Sp(W)$，$xy=yx$，$W$ 为有限维实辛空间。在 $Sp(W)$ 的每个连通覆盖群内，$x,y$ 的任意两个提升都交换。相同结论适用于任意 Lie 群离散中心覆盖，即使其总群不连通。
+If $x,y\in Sp(W)$ commute, then arbitrary lifts commute in every connected Lie covering group. The conclusion also holds in a possibly disconnected covering with central kernel.
 \record{T-commutingSymplecticLifts}{Aizenbud--Gourevitch, Schwartz functions on Nash manifolds, Thm. 2.3.3, p.10; universal covering argument}{howe.commutingSymplecticLifts}
 \evidence{derived}
-\audit{该结论对同时满足交换关系的元素逐对成立；没有要求它们生成闭群。该方法也适用于基本群无挠且元素中心化子分支群有限的连通 Lie 群。}
+\audit{The argument uses the real matrix group and the torsion-free kernel of its universal cover. The target of the metaplectic covering itself has a two-element kernel.}
 \end{theorem}
-
 \begin{proofnote}{T-commutingSymplecticLifts}{complete}
-先取通用覆盖。固定 $x$ 与其提升 $\hat x$，对 $l\in Z_{Sp(W)}(x)$ 取提升 $\hat l$；由 T-crossCommutator（取 $H$ 为 $x$ 生成的子群），$l\mapsto[\hat x,\hat l]$ 是连续同态，因目标离散而经分支群因子化。在实矩阵坐标内，中心化子由 $l^tJl=J$、$lx=xl$ 的多项式方程定义。它是半代数集，有有限个连通分支，见 Aizenbud--Gourevitch 定理 2.3.3。其分支群到通用覆盖核 $\mathbb Z$ 的同态平凡。因此 $\hat x,\hat y$ 交换。对任何连通覆盖，通用覆盖满射到该覆盖；交换关系下推即得。对总群可能不连通的中心覆盖，单位分支映到整个底群（像为开子群，底群连通）。先在该单位分支中作提升，任意其他选择只差中心核的元。$W=0$ 的底群为平凡群，结论也成立。
+Assume first $W\ne0$. Work in the universal cover. Fix a lift of $x$. By \ref{T-crossCommutator}, taking the commutator with this lift produces a homomorphism from the component group of $Z_{Sp(W)}(x)$ to $\mathbb Z$, using \ref{T-symplecticPiOne}. The centralizer is cut out by the polynomial equations $g^tJg=J$ and $gx=xg$. It has finitely many connected components by the semialgebraic finiteness theorem. The homomorphism therefore vanishes. Every connected cover is a quotient of the universal cover, so commutation descends.
+
+For a disconnected central cover the identity component maps onto the connected base since its image is open. Take both lifts there. All other choices differ by central elements and preserve commutation. If $W=0$ the base is trivial and the assertion reduces to centrality.
 \end{proofnote}
 
-\begin{lemma}[两个拉回覆盖在振子模型上的作用]\label{T-coverCommute}
-\uses{T-pair,T-commutingSymplecticLifts}
-对实约化对偶对，令 $\widetilde G,\widetilde G^\prime$ 为两端在 $Mp(W)$ 中的全逆像。两者在 $Mp(W)$ 中逐元交换。因此 $(a,b)\mapsto ab$ 是从两提群的直积到 $Mp(W)$ 的同态；$\omega_\psi$ 的拉回在 $(\epsilon,1)$、$(1,\epsilon)$ 上均取 $-1$，在 $(\epsilon,\epsilon)$ 上取 $+1$。
+\begin{lemma}[The two actions on the oscillator representation]\label{T-coverCommute}
+\uses{T-pair,T-commutingSymplecticLifts,T-crossCommutator}
+The two full inverse images of a real classical dual pair commute in $Mp(W)$. Their multiplication defines a homomorphism from $\widetilde G\times\widetilde G'$ to the ambient cover. On its pulled-back oscillator representation $(\epsilon,1)$ and $(1,\epsilon)$ act by $-1$, while $(\epsilon,\epsilon)$ acts by $+1$.
 \record{T-coverCommute}{Bao--Sun, p.459, after (1.2), citing Moeglin--Vigneras--Waldspurger II.5; real proof by universal covering}{howe.commutingPullbacks}
 \evidence{source}
-\audit{非连通两端的交换性用对偶对提升引理。在任意中心扩张中，两个交换子群的逆像可有非平凡中心交换子。}
+\audit{The kernel calculation is for the indicated involutions. Commutation does not furnish splittings of the two covers.}
 \end{lemma}
-
 \begin{proofnote}{T-coverCommute}{complete}
-给定两端元素 $g,h$，其在 $Sp(W)$ 中的像交换。在实辛群的标准二重覆盖内对这两个像用 T-commutingSymplecticLifts，立即得到任意 $\tilde g$ 与 $\tilde h$ 交换。于是
-\[
- (\tilde g_1\tilde h_1)(\tilde g_2\tilde h_2)
-   =(\tilde g_1\tilde g_2)(\tilde h_1\tilde h_2);
-\]
-乘法连续，故两端的直积连续地作用在振子空间上。两端单独的核生成元都映到环境的 $\epsilon$，其振子作用是负恒等；同时取两者的乘积则映到 $1$。
+Mutual centralization on $W$ allows \ref{T-commutingSymplecticLifts} to be applied to every pair of elements. Commutation permits the middle two factors in a product to be interchanged, proving multiplicativity. Each separate central involution maps to the unique nonidentity kernel element of the ambient cover, which acts by $-1$. Their product maps to $1$.
 
-对单一对偶对还可降低证明代价。实正交--辛对的一端为连通的 $Sp(2j,\mathbb R)$。对四元数 I 型，$Sp(p,q)$ 连通：以 $I=\mathrm{diag}(1_p,-1_q)$ 写群方程 $g^*Ig=I$，正定四元数矩阵 $P=g^*g$ 满足 $IPI=P^{-1}$，故 $gP^{-t/2}$ 给到 $Sp(p)\times Sp(q)$ 的收缩；紧 $Sp(j)$ 由其在 $S^{4j-1}$ 上传递、稳定子为 $Sp(j-1)$ 而归纳连通。两种情形均可直接在二重覆盖内用 T-crossCommutator，省去通用覆盖与半代数分支定理。四元数情形对所有 $p,q,n$ 有效，得到的是两端作用相容，尚未比较连续与代数交织。对两端都可能不连通的实一般线性对，共同极化还有下述单独的算子证明。
-
-原文以 MVW II.5 作统一输入；本章的实域证明只需实辛群的通用覆盖核及实矩阵中心化子分支有限性，不依赖 Howe 对偶或首现结论。直接把“有限分支”施加于目标二阶核并不能完成证明：在 R-quaternionCartan 的两个半周旋转上，交换子正是非平凡的二阶元。
+For a real orthogonal--symplectic pair one may instead use connectedness of the symplectic member directly in \ref{T-crossCommutator}. In quaternionic type I the group $Sp(p,q)$ retracts by polar decomposition to $Sp(p)\times Sp(q)$. Each compact $Sp(j)$ is connected by induction on its transitive action on the unit sphere with stabilizer $Sp(j-1)$. This gives the same shorter argument. Neither shortcut needs the graph theorem.
 \end{proofnote}
 
-\begin{example}[II 型对的共同极化及不劈裂的秩一例]\label{T-polarizedGLCommute}
-\uses{T-pair,T-stone,R-cover}
-令 $D=\mathbb R,\mathbb C$ 或 $\mathbb H$，$r,s\ge1$，取 $X=\operatorname{Hom}_D(D^s,D^r)$ 作为实向量空间，在 $W=X\oplus X^*$ 上给标准实辛型。$GL_r(D)$ 与 $GL_s(D)$ 分别对 $X$ 左乘和右乘逆，在对偶空间取逆转置。这两个群在 $Mp(W)$ 中的全逆像相互交换，即使取 $D=\mathbb R$ 而两端均不连通。$r=s=1,D=\mathbb R$ 时，沿任一端的二重覆盖仍不劈裂。
-\record{T-polarizedGLCommute}{Real Schrodinger model and the split polarization of type II; rank-one angle convention R-cover}{howe.polarizedGLCommute}
+\begin{example}[Type II commutation from a common polarization]\label{T-polarizedGLCommute}
+\uses{T-pair,T-stone,T-symplecticPiOne}
+Let $D=\mathbb R,\mathbb C$ or $\mathbb H$ and $X=\operatorname{Hom}_D(D^s,D^r)$ with $r,s\ge1$. Use $W=X\oplus X^*$ as a real symplectic space. The groups acting on $X$ by left multiplication and inverse right multiplication, and on the dual by the contragredient actions, have commuting full inverse images in $Mp(W)$. In real dimension one for $X$ the pulled-back double cover of each factor is nevertheless nonsplit.
+\record{T-polarizedGLCommute}{Real Schrodinger model of type II and the determinant winding of the symplectic plane}{howe.polarizedGLCommute}
 \evidence{derived}
-\audit{共同极化只给真实的酉算子实现；这些算子未必作为一个群整体取值于指定的二重覆盖。}
+\audit{An ordinary operator representation of a polarized linear group may require phases outside the chosen metaplectic double cover.}
 \end{example}
-
 \begin{proofnote}{T-polarizedGLCommute}{complete}
-固定 $X$ 上 Lebesgue 测度。对 $a\in GL_{\mathbb R}(X)$ 定义酉算子
-\[
- (U_af)(x)=|\det_{\mathbb R} a|^{-1/2}f(a^{-1}x).
-\]
-换元给酉性，绝对行列式的乘法性给 $U_aU_b=U_{ab}$。按 T-stone 的 Schrödinger 公式直接共轭平移和调制，得到 $(q,p)\mapsto(aq,a^{-t}p)$。因此实现同一辛变换的任一 metaplectic 提升在振子空间上等于 $U_a$ 乘标量，差算子由 Heisenberg 作用的不可约性必为标量。左乘 $g$ 与右乘 $h^{-1}$ 交换，所以相应两算子连同任意标量倍都交换。两提升的交换子已落在二阶核，genuine 振子作用在该核上忠实，故交换子为单位。
+For a real linear automorphism $a$ of $X$, use $U_a f(x)=|\det_{\mathbb R}a|^{-1/2} f(a^{-1}x)$. Change of variables gives unitarity and the determinant law gives $U_aU_b=U_{ab}$. Conjugating the formula of \ref{T-stone} implements $(q,p)\mapsto(aq,a^{-t}p)$. By irreducibility each metaplectic lift acts as a scalar multiple of $U_a$. The left and right transformations commute even for the quaternionic space. Their operators and hence their scalar multiples commute. Since the oscillator detects the two-element kernel, the commutator of the lifts is trivial.
 
-在实秩一例，标量 $-1$ 在基群是 $Sp(2,\mathbb R)$ 中的半周旋转 $-I$。沿紧圆的连通二重提升以角度模 $4\pi$ 计，$\pi$ 与 $3\pi$ 这两个提升都具有阶四；阶二基群元因而不能有保持乘法的截面。故所有左右提升可交换与按端劈裂确为不同命题。
+When $X$ is a real line, $-1$ on that line induces the rotation by $\pi$ on the symplectic plane. By \ref{T-symplecticPiOne} a full rotation is a generator of the fundamental group, so its lift to the connected double cover ends at the nontrivial kernel element. Either lift of the half rotation therefore has square equal to that kernel element. An order-two element cannot map to either lift under a homomorphic section.
 \end{proofnote}
 
-\begin{theorem}[相容 Cartan 对合与多项式模型的选择]\label{T-compatibleCartan}
+\begin{theorem}[Simultaneous choice of maximal compact subgroups]\label{T-compatibleCartan}
 \uses{T-coverCommute}
-实约化对偶对 $(G,G^\prime)\subset Sp(W)$ 容许同时保持两成员的 $Sp(W)$ 的 Cartan 对合。这样的对合在 $G\times G^\prime$ 的共轭下只有一类。对合的固定群与每个成员的交分别是该成员的极大紧群；相应环境极大紧群有限的振子向量给相互共轭的代数模型。
+Every real reductive classical dual pair admits a Cartan involution of $Sp(W)$ preserving both members. It is unique up to conjugacy by the image of $G\times G'$. The intersections of its fixed group with the members are maximal compact subgroups there. The resulting spaces of ambient compact-finite oscillator vectors are conjugate.
 \record{T-compatibleCartan}{Bao--Sun, Props. 1.1, 2.1, pp.459--461}{howe.compatibleCartan}
 \evidence{source}
-\audit{环境紧群有限性是比较的输入，不能仅以两端较小紧群的等型分量定义同一多项式空间。}
+\audit{The existence of a compatible positive complex structure is a geometric input to joint harmonics.}
 \end{theorem}
-
-\begin{proofnote}{T-compatibleCartan}{complete}
-用 Bao--Sun 命题 2.1 作输入。先在两个端点各取一个 Cartan 对合 $\sigma,\sigma'$；2.1 给 $Sp(W)$ 上同时延拓二者的 Cartan 对合。若有两种保持两端的环境对合，其限制分别共轭于 $\sigma,\sigma'$。由于两端在辛群内交换，可用两端共轭元的乘积同时调整这两个限制。调整后的两个延拓据 2.1 相差一个 $\Lambda$ 中元素的共轭，$\Lambda$ 是共同中心中的最大双曲 Nash 子群，已在 $G\times G'$ 的像内。这给命题 1.1 的唯一性。对合的固定子群与两端的交就是各自限制的固定子群，故是极大紧群。环境共轭元的任一 metaplectic 提升在振子空间上把原紧型有限向量送到共轭紧群的有限向量；另一提升只差标量。以上从共同延拓定理推出模型选择独立。2.1 所用的存在性要在各不可约对偶对上构造相容的正复结构，不从紧有限向量或图定理倒推。
+\begin{proofnote}{T-compatibleCartan}{reference}
+Bao--Sun, Proposition 2.1 extends chosen Cartan involutions of the two members simultaneously. Given two ambient choices, first conjugate their respective restrictions into agreement. The two conjugators commute, so they may be applied together. The remaining ambiguity in the extension is conjugation by an element of the maximal hyperbolic Nash subgroup of the common center specified in that proposition. This lies in the image of the product, giving Proposition 1.1. The fixed group intersects each member in the fixed group of its restricted Cartan involution. Finally a metaplectic lift of a conjugating element carries each compact-finite vector to a vector finite for the conjugate compact subgroup. The other lift differs by a scalar, so it carries the same space to the same space.
 \end{proofnote}
 
-\section{代数商与光滑商}\label{sec:T-diamond}
+\section{Algebraic and smooth quotients}\label{sec:T-diamond}
 
 \begin{theorem}[紧成员的较大对偶对]\label{T-diamond}
 \uses{T-pair,T-compatibleCartan}
@@ -157,7 +143,6 @@
 \evidence{source}
 \audit{离散紧分支要取全群中心化子；逐族矩阵计算待录。}
 \end{theorem}
-
 \begin{proofnote}{T-diamond}{reference}
 取 T-compatibleCartan 的相容正复结构。紧成员 $K'$ 的辛中心化子含 $G$，因 $G$ 已中心化 $G'$。将两端交换得到另一条包含链。这里由紧子群互中心化得到较大对偶对，以及保次数紧实部分仍成对，是 Howe 的 Fact 1（p.539）与 Fact 2（p.540）。这两个事实通过第五节按实、复、四元数模型核算全辛中心化子而来。由 $G$ 与 $G'$ 的 Lie 括号为零只能得到包含，不能推出全中心化子或不连通分支的结论。将每一族矩阵核算展开仍属文献输入。
 \end{proofnote}
@@ -169,7 +154,6 @@
 \evidence{source}
 \audit{正交--辛的对角嵌入是检验；其余族的投影核须查表。}
 \end{theorem}
-
 \begin{proofnote}{T-graded}{reference}
 采用复化 Fock 三分次 $\mathfrak m^{(2,0)},\mathfrak m^{(1,1)},\mathfrak m^{(0,2)}$，指数差是算子改变多项式次数的量。Howe Fact 3（p.540，式 (3.4--5)）对 $\mathfrak g_{\mathbb C}$ 的 Cartan 非紧部分给出向两个纯次数方向的投影满性。取含 $\mathfrak g_{\mathbb C}$ 的最小分次 Lie 子代数 $\mathfrak b$；分次性迫使它同时含这些纯次数投影的像。因此两个纯次数方向均在 $\mathfrak b$ 中。保次数部分还须区分 $\mathfrak g$ 中已有的紧方向与较大中心化子的方向；原文 p.548 在表 (5.3) 对应的模型中识别此最小闭包就是较大的代数。这个识别是逐族的中心化子计算，非单凭两个纯次数投影满所得。对以 $E,F$ 为升降次算子的秩一对角嵌入，取升降投影有助于看清满性，仅有升降算子的次数标签并不能推出该满性。
 \end{proofnote}
@@ -181,7 +165,6 @@
 \evidence{source}
 \audit{利用紧对偶对的无重分解；紧型对应只说明可能的配对。}
 \end{theorem}
-
 \begin{proofnote}{T-harmonics}{complete}
 在每一次数 $d$ 取 Fock 内积。乘以 $z_i$ 与 $\partial_{z_i}$ 互为伴随，所以两族升次算子从 $\mathcal P_{d-2}$ 所得像之和的正交补，恰为两族伴随降次算子的公共核。齐次空间有限维，按升次像取商即由调和投影识别为相同次数的联合调和空间。紧型配对还用紧对偶对定理：按 Howe 引理 3.2、3.3（pp.543--544，式 (3.14--15)），在单边等型空间中取双方调和，得到不可约 $\widetilde K\times\widetilde K'$ 联合块。交换两方时同一个块仍处在该方最低次数；由紧对偶分解的唯一搭档，两紧型互相确定，且在这个块内的重数为一。最低次数相等来自同一齐次空间。最后按命题 3.4，对次数归纳，从联合块经两侧的算子得到多项式模型。正交补计算只解释调和空间的形成，确定伙伴须保留上述紧对偶分解。
 \end{proofnote}
@@ -193,7 +176,6 @@
 \evidence{source}
 \audit{生成性与唯一不可约商分开。}
 \end{theorem}
-
 \begin{proofnote}{T-degree}{complete}
 令 $L=\operatorname{Hom}_{\mathfrak g,\widetilde K}(\mathcal P,\rho)$。对每个 $v\in\mathcal P$，评价 $A\mapsto A(v)$ 的值落在有限维空间：$v$ 的紧群轨道只含有限多个紧型，每个型在容许的 $\rho$ 中有有限重数。因此评价属于代数张量 $\rho\otimes L^*$，其公共核恰是所有 $A$ 的核之交。商 $\mathcal P_\rho$ 由此嵌入 $\rho$ 的若干副本的直和。简单模的直和是半单模，子模亦然，所以取 $M'=\operatorname{Hom}_{\mathfrak g,\widetilde K}(\rho,\mathcal P_\rho)$，由 Schur 引理得评价同构 $\rho\otimes M'\simeq\mathcal P_\rho$。第二端的微分与紧群作用因与第一端交换而作用在 $M'$ 上。
 
@@ -207,7 +189,6 @@
 \evidence{derived}
 \audit{应用此简证到伙伴重数模须证明整个模上的重数和生成性，联合调和中的无重性仅给出其中一层的信息。}
 \end{theorem}
-
 \begin{proofnote}{T-cyclicType}{complete}
 记 $M[\tau]$ 为 $\tau$ 的等型分量，$p_\tau$ 为紧群的中心等型投影。任一 $(\mathfrak g',K')$ 子模 $N$ 对此投影封闭：每个向量位于有限维紧群子表示，其所属的有限维交空间在投影下不变。若 $N$ 真而 $p_\tau N\ne0$，因 $M[\tau]$ 本身不可约，有 $M[\tau]\subset N$；生成性即推出 $N=M$，矛盾。取所有真子模之和 $S$。和中每个元素都是有限和，故 $p_\tau S=0$。因此 $S$ 仍为真子模，包含所有真子模，且 $M/S$ 简单。由紧群完全可约性，$M[\tau]\to(M/S)[\tau]$ 为同构。任何 $M\to M/S$ 的交织算子限制在 $M[\tau]$ 上都是商映射的标量倍；二者在生成子空间相等即在全模相等。这给 Hom 维数一。此引理的应用条件是整个伙伴模的一重性，检查一个联合调和分量尚不足。
 \end{proofnote}
@@ -219,7 +200,6 @@
 \evidence{source}
 \audit{在原文 p.536 的 quasi-simple 范围内；唯一极大子模允许大提升可约。}
 \end{theorem}
-
 \begin{proofnote}{T-graph}{complete}
 由 T-degree，选最低幸存型 $\sigma$ 及伙伴型 $\sigma'$，不可约联合块 $H$ 的像生成 $\rho\otimes M'$。有限维 $H$ 的一组基在此张量积里只用到有限多个 $M'$ 向量；第二端由这些向量生成的子模与 $\rho$ 张量，已含 $H$ 且对两端稳定，故 $M'$ 有限生成。非零有限生成模有极大真子模。
 
@@ -230,12 +210,17 @@
 quasi-simple 使用 Howe 第四节末调用的中心作用比较 [H1, §5a]；结合有限生成、紧局部有限及该节所引容许性判据得容许性。非连通端保留定理 1A 前对全群不变中心的限定。
 \end{proofnote}
 
-\begin{definition}[源端的逆否与余不变量]\label{T-sourceConvention}
+\begin{definition}[The source label in a smooth quotient]\label{T-sourceConvention}
 \uses{T-pair,H-pair}
-设 $\pi,\pi'$ 是两个提群的不可约 Casselman--Wallach 表示。在商约定下，以 $\pi$ 命名源端；取余不变量时以光滑逆否 $\pi^\vee$ 张量，令 $Q_\pi$ 为 $\omega^\infty\widehat\otimes\pi^\vee$ 对 $gv-v$ 的闭线性张成取商。到 $\pi\widehat\otimes\pi'$ 的连续交织子与 $\pi^\vee$ 的评价复合，给出从 $Q_\pi$ 到 $\pi'$ 的连续交织子。评价的非退化性保证非零算子保持非零。
+Let $\pi,\pi'$ be irreducible Casselman--Wallach representations of the lifted groups. In the quotient convention the source is $\pi$. To form the source coinvariants, tensor with its smooth contragredient $\pi^\vee$. Define
+\[
+ Q_\pi=(\omega^\infty\widehat\otimes\pi^\vee)/
+       \overline{\operatorname{span}}\{gv-v:g\in\widetilde G\}
+\]
+using the completed projective tensor product and diagonal source action. Contracting a continuous intertwiner $\omega^\infty\to\pi\widehat\otimes\pi'$ with $\pi^\vee$ kills the displayed relations and gives a map $Q_\pi\to\pi'$. The pairing separates the first factor, so a nonzero intertwiner stays nonzero.
 \record{T-sourceConvention}{Bao--Sun, (1.2)--(1.5); CombUnipotent Theory/Howe and Construction/Howe}{howe.sourceConvention}
 \evidence{derived}
-\audit{张量取完成射影张量；源码 Tower.tensor 张量传入的源，故此处要传 $\pi^\vee$。反向从余不变量算子恢复向量值算子需核对拓扑张量和整体化。}
+\audit{In the referenced implementation the tensor operation uses its supplied source. This convention requires passing $\pi^\vee$. Recovering a vector-valued continuous map from a map on the quotient requires a topological comparison.}
 \end{definition}
 
 \begin{theorem}[从连续 Hom 到代数 Hom 的单射]\label{T-restrict}
@@ -245,7 +230,6 @@ quasi-simple 使用 Howe 第四节末调用的中心作用比较 [H1, §5a]；�
 \evidence{derived}
 \audit{取环境辛群极大紧群的有限向量；取较小的 $K\times K'$ 的全部有限向量可能扩大模型。值在代数张量中用目标的容许性，逆向延拓需额外输入。}
 \end{theorem}
-
 \begin{proofnote}{T-restrict}{complete}
 记 $C$ 为环境辛群极大紧群的全逆像。紧群 Peter--Weyl 逼近在光滑振子 Fréchet 空间的每个连续半范数下给出 $\omega[C\text{-finite}]$ 的稠密性。设 $A:\omega^\infty\to\pi\widehat\otimes\pi'$ 为连续群交织算子。对 $v\in\mathcal P$，较小的 $\widetilde K\times\widetilde K^\prime$ 在 $v$ 上仅张成有限维空间，故 $Av$ 在目标中也只含有限多个型对。对单个型对 $(\tau,\tau')$，在完成张量积上取两个紧群的等型投影。它们在稠密的代数张量积上的像位于 $\pi[\tau]\otimes\pi'[\tau']$；由于容许性，两因子均有限维，这个像已经闭。因此 $Av$ 落入两端 HC 模的代数张量积。两边光滑作用的轨道曲线可以经过连续线性算子取导数；故限制映射还交织微分作用。若限制为零，稠密性与连续性推出 $A=0$。同一论证去掉一个目标因子给单端版本。此处对光滑算子取限制，无须构造代数映射的连续延拓。
 \end{proofnote}
@@ -257,7 +241,6 @@ quasi-simple 使用 Howe 第四节末调用的中心作用比较 [H1, §5a]；�
 \evidence{source}
 \audit{重数用 Hom 维数；双射只说明同构类，不能代替维数论证。}
 \end{theorem}
-
 \begin{proofnote}{T-smooth}{complete}
 用 Howe 引理 2.2 的闭核比较。令 $S=\omega^\infty$，$\mathcal P$ 为环境极大紧群的有限向量。设 $\pi$ 在第一端光滑发生，记 $\rho=\pi_{\widetilde K}$，令 $Y_\pi$ 为所有到该不可约整体化的连续交织算子的核之交。在 Howe 的原规范中取闭商，单端按无穷小等价识别；在这里可用非零连续 Hom 描述。确实，对一个非零映射除去闭核后得到嵌入 $\pi$ 的稠密像。在每个紧型上投影，此像稠密于有限维等型分量，因而已满。商光滑且缓增，紧有限模同构于 $\rho$，故由该群类的 Casselman--Wallach 整体化等价即得同一拓扑表示；此处使用 Bao--Sun p.459 采用的整体化范畴。
 
@@ -270,19 +253,9 @@ quasi-simple 使用 Howe 第四节末调用的中心作用比较 [H1, §5a]；�
 交换两端得发生集合间的双射。固定已出现的一对，T-restrict 的单射及 T-graph 的简单头给连续 Hom 维数至多一，存在性给维数至少一。这里比较的是实际出现的光滑源；对某个只知代数发生的源能否选到该连续映射，仍需独立的自动连续性结果。
 \end{proofnote}
 
-\begin{theorem}[自动连续的适用边界]\label{T-auto}
-\uses{T-orthogonalComparison,T-unitaryTowers,T-typeII}
-若实约化对偶对无四元数 I 型不可约因子，代数与光滑 theta 对应的发生集合相同。结合图性质即可从紧有限商判定光滑伙伴。
-\record{T-auto}{Bao--Sun, Coincidence of algebraic and smooth theta correspondences}{howe.auto}
-\evidence{source}
-\audit{四元数 I 型的部分范围由该文 Prop. 3.2 另给；剩余范围需要独立来源。}
-\end{theorem}
+\section{Witt towers and first occurrence}\label{sec:T-enhancedTower}
 
-\begin{proofnote}{T-auto}{reference}
-Bao--Sun 将实约化对偶对分解为不可约因子；无四元数 I 型因子时，所需的不可约类型为实或复正交--辛、酉--酉及 II 型。在正交端，定理 7.1 的守恒和与代数下界相夹给首现相等；在酉端使用 7.6 与代数间距下界；II 型则直接使用小端全发生性。这三个输入各自给出发生图的等号（Bao--Sun 命题 4.1、5.1、3.1）。一般积的断言调用该文定理 1.3，须使用相容的振子张量分解及共用覆盖核的字符。这个论证绕过逐个代数算子的连续性估计，依赖各型的非消失或首现定理；其结论是发生集合相等。
-\end{proofnote}
-
-\section{增强塔与阿基米德首现}\label{sec:T-enhancedTower}
+Use the metaplectic cover and its actual pullbacks. Commutation is established in \ref{T-coverCommute}. A determinant twist can change the first occurrence for a disconnected orthogonal group, even with the same restriction to the identity component.
 
 \begin{definition}[带振子数据的 Witt 塔]\label{T-enhancedTower}
 \uses{T-pair,T-stone}
@@ -299,7 +272,6 @@ Bao--Sun 将实约化对偶对分解为不可约因子；无四元数 I 型因�
 \evidence{source}
 \audit{要求使用增强塔的规范双曲因子；更换源端分裂时须同步扭转字符。}
 \end{lemma}
-
 \begin{proofnote}{T-persistence}{complete}
 取非零连续交织算子 $A:\omega_\sigma\to\pi$。选双曲平面的各向同性基 $e_1,e_2$。按 Sun--Zhu 式 (5) 后对 $H_U$ 的规范，附加因子在 $\mathcal S(U\otimes e_1)$ 中实现，$\bar g$ 的作用为以 $g^{-1}$ 拉回。取 $\ell(f)=f(0)$；这是连续的，因为 Schwartz 零阶上确界半范数控制它。各 $g$ 固定原点，所以 $\ell$ 不变；取 $f(0)=1$ 可见其非零。增强振子模型之和在源群上的作用是对角张量作用，连续双线性映射 $(v,f)\mapsto A(v)\ell(f)$ 因而给出完成射影张量积上的源群交织算子。令 $A(v)\ne0$ 且 $f(0)=1$，其值非零。于是每个在本层发生的 $\pi$ 均在加一个双曲平面后发生。迭代给更高各层。
 \end{proofnote}
@@ -311,7 +283,6 @@ Bao--Sun 将实约化对偶对分解为不可约因子；无四元数 I 型因�
 \evidence{source}
 \audit{Witt 指数数双曲平面，绝非整个目标维数。该上界是全塔的统一估计，具体表示可早得多。}
 \end{proposition}
-
 \begin{proofnote}{T-stableBound}{complete}
 稳定范围的非零映射使用 Sun--Zhu 式 (7) 及其第 7.2 节指明的阿基米德非消失输入。为从它得出整塔结论，令 $m=\dim_D U$，从维数 $b_t$ 的各向异性代表开始加 $j$ 个双曲平面。Witt 分解给目标维数 $b_t+2j$、Witt 指数 $j$。在 $j=m$ 的层，稳定范围定理给非零连续 Hom，所以所有发生层的下标集合非空，有最小元 $j_0\le m$。保持性给每个 $j\ge j_0$ 的发生；按最小性的定义，$j<j_0$ 的层不发生。于是 $n_t=b_t+2j_0\le b_t+2m$。这一数值推断只在与 $\pi$ 的核作用相容的塔内进行。
 \end{proofnote}
@@ -323,7 +294,6 @@ Bao--Sun 将实约化对偶对分解为不可约因子；无四元数 I 型因�
 \evidence{source}
 \audit{这是目标维数界，比统一稳定范围用到的 Witt 指数条件弱；不能从此界读出两个首现的固定和。}
 \end{theorem}
-
 \begin{proofnote}{T-parityBound}{reference}
 对复辛、四元数 Hermitian 源端，Sun--Zhu 定理 7.3 直接给出与 $\sigma$ 相容的 $\pi$ 在 $\dim_D V\ge\dim_D U$ 时发生。其证明使用命题 7.2 关于分裂空间上退化主系列的识别；对一般 $U$，比较是在加倍得到的分裂空间中进行，不能把 7.2 的分裂假设安在原源端。两座塔分别只含偶维或奇维的目标，本情形其底层代表维数为零或一（复二次空间、实四元数斜 Hermitian 空间的 Witt 分解）。选与该塔同奇偶且不小于 $\dim_D U$ 的最小整数，得到 $\dim_D U$ 或 $\dim_D U+1$。该维数的目标存在，故给首现上界。这里使用 7.3 的发生结论，未展开其加倍论证。
 \end{proofnote}
@@ -335,10 +305,9 @@ Bao--Sun 将实约化对偶对分解为不可约因子；无四元数 I 型因�
 \evidence{source}
 \audit{常数按目标空间的型选，见式 (4) 的表。等号只断言存在一对；在实域该常数不等于所有实各向异性空间维数的最大值。}
 \end{theorem}
-
 \begin{proofnote}{T-cosetConservation}{reference}
 Sun--Zhu 在式 (86) 先排除平凡表示在各非分裂差塔中过早发生，再以张量、逆否表示及 MVW 对合把该障碍转成式 (85) 的两塔下界。反向估计必须产生特定的塔。实辛与酉端用命题 7.4 对加倍空间退化主系列的描述，四元数斜 Hermitian 端改用 7.5 并分别取奇偶塔的最小指标。式 (84) 的存在性依赖这部分文献结果；保持性本身仅在一个塔内向上移动。
-    
+
 从这两个有序量词可再推出一个可检查的结论。设 $t_1,t_2$ 是等号的一对。由于 $d>0$，两塔下界迫使 $|t_1-t_2|=1$，二者分属 $T/2K_U$ 的两个类。两类上的最小首现之和至多为等号右端。反之，取分别实现两类最小值的塔（非负整数的非空集合有最小元），它们不同，式 (85) 给同一个下界。故这两个最小值之和正是 $2\dim_D U+d$，并未确定任意指定塔的单个首现指标。
 \end{proofnote}
 
@@ -352,7 +321,6 @@ Sun--Zhu 在式 (86) 先排除平凡表示在各非分裂差塔中过早发生�
 \evidence{source}
 \audit{在与 $\dim V$ 同奇偶的辛群扩张上取 genuine 振子表示；限制到源端使用全 $O(V)$。原文 Heisenberg 乘法中心项为辛配对，本章取半配对，须同时换中心坐标与加性特征。该等式按目标辛空间的半维数计。}
 \end{theorem}
-
 \begin{proofnote}{T-orthogonalOccurrence}{complete}
 采用 Sun--Zhu v1 第五节的实域加倍论证。写 $m=\dim_{\mathbb R}V$，$a=n(\pi)$、$b=n(\pi\otimes\det)$。稳定范围给 $0\le a,b\le m$。下界可直接用该节引用的行列式非发生障碍，或用 Bao--Sun 引理 4.3 对两个代数首现的下界，再以限制单射比较各自的光滑首现。两种办法均给 $a+b\ge m$；后者只用 4.3，毋须引用已经使用本定理的 T-orthogonalComparison。
 
@@ -368,7 +336,6 @@ Sun--Zhu 在式 (86) 先排除平凡表示在各非分裂差塔中过早发生�
 \evidence{derived}
 \audit{在特殊正交群上限制行列式则成为平凡，不能把此首现值保留。}
 \end{example}
-
 \begin{proofnote}{T-detExtreme}{complete}
 目标零辛空间给出零个 Schrödinger 变量，Schwartz 空间为 $\mathbb C$；标准的源群分裂作用为恒等。因此 $n(\mathbf1)=0$。将平凡表示代入实全正交的首现守恒式，得到 $0+n(\det)=\dim_{\mathbb R}V$。按首现定义，此维数以下各半维数的 Hom 均为零；从首现层开始，每加一个辛平面可用保持性，得到其余各层的非零映射。
 \end{proofnote}
@@ -380,10 +347,9 @@ Sun--Zhu 在式 (86) 先排除平凡表示在各非分裂差塔中过早发生�
 \evidence{source}
 \audit{全发生性针对小端；比较相容极大紧群给出的模型。}
 \end{theorem}
-
 \begin{proofnote}{T-typeII}{complete}
 固定 $r\le s$，以 $G=GL_r(D)$ 为源端。解析输入取 Bao--Sun 命题 3.1 证明中引用的 Godement--Jacquet §I.8 及 II 型塔保持性：它们给出对当前振子覆盖、每个 genuine $\pi$ 都有非零的单端连续交织。反过来，在任何代数发生上，源端核的元素在振子空间中按负恒等作用，所以源表示也 genuine。结合连续限制，便有光滑与代数的源端发生集完全相等。
-    
+
 任取代数配对 $(\pi,\pi')$。因源端光滑发生，由光滑图的投影性质存在 $\pi''$ 使 $(\pi,\pi'')$ 光滑出现。限制后它是代数配对，代数图在 $\pi$ 上唯一，故 $\pi''\simeq\pi'$。这给图的反向包含；正向包含由限制给出。再投影到第二端，得到第二端的发生集相等。此法不要求先验证任一给定代数算子的连续范数估计；代价是必须有全体小端 genuine 表示的光滑非消失。
 \end{proofnote}
 
@@ -394,7 +360,6 @@ Sun--Zhu 在式 (86) 先排除平凡表示在各非分裂差塔中过早发生�
 \evidence{source}
 \audit{$p+q>n$ 超出此命题；其自动连续性需独立比较。}
 \end{theorem}
-
 \begin{proofnote}{T-quaternionicRange}{complete}
 取 $U$ 为四元数 Hermitian 源空间，$\dim_{\mathbb H}U=p+q$，目标斜 Hermitian 空间的四元数维数为 $n$。在 $p+q\le n$ 时，T-parityBound 所用的 Sun--Zhu 定理 7.3 给出每个核作用相容的源表示的光滑发生。按 Bao--Sun 命题 3.2 对其单端规范和振子拉回覆盖的换算，这一集合在拉回覆盖上正是所有 genuine 不可约 Casselman--Wallach 类。代数出现必有相同的 genuine 核作用，于是由连续限制得到小端两种发生集相等。给定一个代数对，从同一源取一个光滑伙伴，限制后两者均在同一代数图上，故伙伴一致。图相等再给大端发生集相等。当 $p+q>n$ 时，第一步的全发生输入失去维数前提，后面的集合论推理无法代替它。
 \end{proofnote}
@@ -406,7 +371,6 @@ Sun--Zhu 在式 (86) 先排除平凡表示在各非分裂差塔中过早发生�
 \evidence{source}
 \audit{指标按辛空间半维计。在复正交群作为实群的情形，下界为 $\dim_{\mathbb C}V$，须用相应的复正交光滑守恒定理。}
 \end{theorem}
-
 \begin{proofnote}{T-orthogonalComparison}{complete}
 采用 Bao--Sun 引理 4.2 的显式联合调和输入与引理 4.3 的张量下界，记 $m=\dim_F V$。它们给 $n_{\mathrm{alg}}(\pi)+n_{\mathrm{alg}}(\pi\otimes\det)\ge m$。这里 $F=\mathbb R$，实全正交群的光滑守恒式给 $n(\pi)+n(\pi\otimes\det)=m$。在每个具体层限制交织算子即得 $n_{\mathrm{alg}}(\rho)\le n(\rho)$；对 $\rho=\pi,\pi\otimes\det$ 两次使用。两差均非负且和至多零，只能各自为零。对给定层若存在代数交织，则代数首现不大于该层下标；用相等的光滑首现及光滑保持性得到该层的光滑发生。反向仍由连续限制给出。复正交群须调用 Sun--Zhu 定理 7.1 的复域版本，并将目标辛维数减半后再用同一计算。直接延拓每个代数映射会要求控制其拓扑；此证明用上下界判定发生集，再以图的唯一性认定伙伴。
 \end{proofnote}
@@ -418,7 +382,6 @@ Sun--Zhu 在式 (86) 先排除平凡表示在各非分裂差塔中过早发生�
 \evidence{source}
 \audit{两塔等号为存在断言。下界使用非零偶数签差的平凡源表示的代数首现；覆盖上的平凡源须对分裂核取指定符号。}
 \end{theorem}
-
 \begin{proofnote}{T-unitaryTowers}{complete}
 取 Sun--Zhu 定理 7.6 给出的两个签差 $t_1,t_2$，使两光滑指标之和为 $2m+2$；代数下界来自 Bao--Sun 引理 5.3--5.4，其中平凡源表示在非零偶签差塔的首现是额外输入。记代数指标为 $a_t$，光滑指标为 $b_t$。由限制单射，$a_t\le b_t$。两签差同奇偶且不同，所以 $|t_1-t_2|\ge2$。于是
 \[
@@ -434,24 +397,24 @@ Sun--Zhu 在式 (86) 先排除平凡表示在各非分裂差塔中过早发生�
 \evidence{derived}
 \audit{范围限原文主系列与实际的 Fock 商。首层 $p+q=d+2>2$，已在 Bao--Sun 命题 3.2 的范围之外。}
 \end{example}
-
 \begin{proofnote}{T-quaternionicPrincipalFirst}{complete}
 按塔次序目标先为 $(p,q)=(d,0)$，再为 $(d+1,1)$。Bao 定理 6.14(1) 给第一层代数提升为零；(2) 给第二层的 Langlands 数据
 $\pi(1,(p-1,p-2,\ldots,1),\Psi_1,\lambda_1-\lambda_2,\lambda_1+\lambda_2)$，
 其中 $\Psi_1$ 取该文选择，故确有不可约代数商。两层之间没有其他同塔目标，从而得到代数首现。T-restrict 把存在的连续交织子送到非零代数交织，所以第一层也不可能有光滑发生。签差 $d=1$ 时，第二层的连续交织已由 \ref{T-baoNeighborSmooth} 另证；对所有签差的独立证明见 \ref{T-baoNullRayFirst}。
 \end{proofnote}
 
-\begin{problem}[首现与非零范围]\label{T-range}
-\uses{T-orthogonalComparison,T-unitaryTowers,T-quaternionicRange,T-typeII,T-cosetConservation,T-parityBound,T-quaternionicPrincipalFirst,T-compactGraph,T-baoNeighborSmooth,T-quaternionicTwoLevels,T-baoNullRayFirst,T-baoFiniteFirst,T-oStarFourGraph,T-quaternionicSmallTower,T-oStarSixSelfDual,T-oStarSixStandard,T-balancedPartition,T-oStarSixWindows,T-compactVacuumNeighbor}
-对指定的四元数 I 型源参数，如何在固定增强塔内由参数求得最小目标维数，并在 $p+q>n$ 时判定相应代数伙伴必有连续整体化？同塔非零区间与三类首现估计见前项。守恒式给多个塔之间的约束，一般不单独给某一塔的精确首现。
-\record{T-range}{Sun--Zhu, Conservation relations; Li, stable range}{howe.range}
-\evidence{gap}
-\audit{阶段一已统一增强塔的维数记法、稳定范围、奇偶界及 7.6 的陪集常数。尚待给一般输入实际计算首现层，并将四元数 I 型在 $p+q>n$ 的光滑首现与多项式首现比较。在 $pq=0$ 或 $n=1$ 时，两图的比较见 \ref{T-compactGraph}。对整个 $n=2$ 的图，正反包含见 \ref{T-oStarFourGraph}。高维小塔唯一性见 \ref{T-quaternionicSmallTower}。维数三非平凡自对偶源的远塔只余 $j=2$ 候选层，见 \ref{T-oStarSixSelfDual}。定义表示在全塔已核，见 \ref{T-oStarSixStandard}。一般输入按 \ref{T-oStarSixWindows} 分开签差方向，紧端平凡型的非自对偶伙伴见 \ref{T-compactVacuumNeighbor}。未取等签差仍须补充非零或消失检验。}
-\end{problem}
+\begin{theorem}[自动连续的适用边界]\label{T-auto}
+\uses{T-orthogonalComparison,T-unitaryTowers,T-typeII}
+若实约化对偶对无四元数 I 型不可约因子，代数与光滑 theta 对应的发生集合相同。结合图性质即可从紧有限商判定光滑伙伴。
+\record{T-auto}{Bao--Sun, Coincidence of algebraic and smooth theta correspondences}{howe.auto}
+\evidence{source}
+\audit{四元数 I 型的部分范围由该文 Prop. 3.2 另给；剩余范围需要独立来源。}
+\end{theorem}
+\begin{proofnote}{T-auto}{reference}
+Bao--Sun 将实约化对偶对分解为不可约因子；无四元数 I 型因子时，所需的不可约类型为实或复正交--辛、酉--酉及 II 型。在正交端，定理 7.1 的守恒和与代数下界相夹给首现相等；在酉端使用 7.6 与代数间距下界；II 型则直接使用小端全发生性。这三个输入各自给出发生图的等号（Bao--Sun 命题 4.1、5.1、3.1）。一般积的断言调用该文定理 1.3，须使用相容的振子张量分解及共用覆盖核的字符。这个论证绕过逐个代数算子的连续性估计，依赖各型的非消失或首现定理；其结论是发生集合相等。
+\end{proofnote}
 
-两拉回群在环境覆盖内的交换性已由 T-coverCommute 登记。在同一辛塔内，非连通正交群的行列式扭转可改变首现指标，不能只使用单位分支。这里的覆盖固定为辛群上的 metaplectic 覆盖及其拉回。
-
-\section{紧端的发生与延拓}\label{sec:T-compactOccurrence}
+\section{Occurrence on the compact side}\label{sec:T-compactOccurrence}
 
 \begin{lemma}[紧端的连续发生判据]\label{T-compactOccurrence}
 \uses{T-oscillator,T-restrict}
@@ -460,7 +423,6 @@ $\pi(1,(p-1,p-2,\ldots,1),\Psi_1,\lambda_1-\lambda_2,\lambda_1+\lambda_2)$，
 \evidence{derived}
 \audit{有限覆盖保持紧性。判据允许选另一张映射实现同一紧型。}
 \end{lemma}
-
 \begin{proofnote}{T-compactOccurrence}{complete}
 取两端极大紧群保持的正复结构，$C$ 保持各有界次数空间。给定非零代数映射，在某个有界次数空间上的像已是不可约的 $\tau$。由有限维完全可约性可在该空间取 $E\simeq\tau$。在 Fock Hilbert 空间向 $E$ 正交投影，有界且与 $C$ 交换。光滑拓扑强于 Hilbert 拓扑，故将投影限制于 $S$ 并复合 $E\simeq\tau$ 得连续映射，在 $E\subset S$ 上满射。反向由 $\mathcal P$ 在 $S$ 中稠密。
 \end{proofnote}
@@ -472,7 +434,6 @@ $\pi(1,(p-1,p-2,\ldots,1),\Psi_1,\lambda_1-\lambda_2,\lambda_1+\lambda_2)$，
 \evidence{derived}
 \audit{给定参数在特定塔的首次代数发生层仍要计算。}
 \end{proposition}
-
 \begin{proofnote}{T-compactGraph}{complete}
 光滑图限制入代数图。对任意代数配对 $(\tau,\rho')$，把紧端写在前面。紧端判据表明 $\tau$ 光滑发生。光滑图向单端发生集满射，所以 $\tau$ 有光滑伙伴；其紧有限模必是 $\rho'$，因为代数图在 $\tau$ 上只有一个伙伴。Casselman--Wallach 等价确定该整体化。再取两个投影即得两端的等号。四元数 Hermitian 型定号时等距群紧，而 $O^*(2)$ 是斜 Hermitian 线上保型的单位复数圆，亦紧。
 \end{proofnote}
@@ -484,488 +445,6 @@ $\pi(1,(p-1,p-2,\ldots,1),\Psi_1,\lambda_1-\lambda_2,\lambda_1+\lambda_2)$，
 \evidence{derived}
 \audit{此映射只对紧端等变。配对图研究两个端点同时等变的简单商。}
 \end{example}
-
 \begin{proofnote}{T-oneSidedFunctional}{complete}
 写实辛空间为 $\mathbb H^2$，辛型取 $\overline{x}_1y_1-\overline{x}_2y_2$ 的 $i$ 分量。圆群对两坐标同时右乘 $e^{i\theta}$，正复结构在两坐标上分别右乘 $i$ 和 $-i$。因此多项式坐标中有权互为相反数的线性坐标 $z,w$，真空贡献整体字符 $\tau$。单项式 $(zw)^r$ 乘真空给出线性无关的 $\tau$ 型向量 $m_r$，$r\ge1$。为 $S$ 取定义拓扑的可数半范数 $p_j$，令 $v_r=m_r/[r(1+\max_{j\le r}p_j(m_r))]$。每个固定半范数上 $v_r\to0$。把它们延为 $\mathcal P$ 的 $\tau$ 等型空间的代数基，令每个 $v_r$ 送到同一非零真空向量，其他基向量及其他 $C$ 型全送零。所得等变映射若有连续延拓，这些相等的非零像应趋零，矛盾。向真空线正交投影则给出连续商。
-\end{proofnote}
-
-\section{四元数自对偶源的相邻两塔}\label{sec:T-quaternionicSelfDualTowers}
-
-\begin{proposition}[自对偶源指定了实现守恒等号的塔]\label{T-quaternionicSelfDualTowers}
-\uses{T-cosetConservation}
-令 $U$ 为实四元数斜 Hermitian 空间，$n=\dim_{\mathbb H}U\ge2$。采用固定加性字符及标准分裂，取 $O^*(2n)$ 上满足 $\pi\simeq\pi^\vee$ 的不可约 Casselman--Wallach 表示。在含零塔的陪集中，记 $N_t$ 为固定 $p-q=t$ 的 $Sp(p,q)$ 塔中光滑首次发生的最小 $p+q$。则
-\[
- N_{-t}=N_t,\qquad N_t\ge n+|t|\quad(t\ne0),
- \qquad N_0+N_1=2n+1,\qquad N_0\le n .
-\]
-\record{T-quaternionicSelfDualTowers}{Sun--Zhu, Conservation relations, section 7.2, (82), Thm. 7.6 (84)--(85), and (88); Bao, JFA 271, p.2423 for the splitting}{howe.selfDualQuaternionicTowers}
-\evidence{derived}
-\audit{这里的自对偶是光滑逆否同构。未假设每个源均自对偶，亦未假设任意两座相邻塔都取等。}
-\end{proposition}
-
-\begin{proofnote}{T-quaternionicSelfDualTowers}{complete}
-固定 $\psi$。同一 Heisenberg 表示的两个酉延拓在源群上的比由 Schur 引理给一个连续标量字符，规定 genuine 核作用后其比降至普通 $O^*(2n)$。当 $n\ge2$，该群连通且 Lie 代数半单，字符微分为零，故字符平凡。于是取反的振子塔确由换号空间表示，固定分裂不会另扭源字符。$O^*(2)$ 有额外字符，紧端论证见 \ref{T-compactGraph}。
-四元数 Hermitian 目标在式 (4) 中的常数为一。式 (82) 的双曲平面为一正一负线之和，故在固定加性字符的零陪集中，以正线为生成元时塔标是整数 $t=p-q$；Witt 逆元将签差换号。Bao 所用两端的 metaplectic 拉回有唯一的群分裂；取普通表示或其按分裂附上 genuine 核作用给同一发生问题。Sun--Zhu 的阿基米德式 (88) 比较 $N_t(\pi)$ 与 $N_{-t}(\pi^\vee)$，由自对偶得到所述对称性。对 $t\ne0$，$t,-t$ 是不同两塔；两塔下界给 $2N_t\ge2n+2|t|$。另一方面式 (84) 给两座不同的塔，其首现和为 $2n+1$；若二者签差均非零，刚证下界使其和至少为 $2n+2$。因此其中必有零塔。以另一塔的签差为 $s$，再按 (85) 得 $2n+1\ge 2n+|s|$，故 $|s|=1$。对称性给等式，$N_1\ge n+1$ 给最后的上界。
-\end{proofnote}
-
-\begin{corollary}[秩二源的零塔与签差一塔首现]\label{T-quaternionicNeighborFirst}
-\uses{T-quaternionicSelfDualTowers}
-对 $O^*(4)$ 的任一非平凡自对偶不可约 Casselman--Wallach 表示，$N_0=2$ 且 $N_1=N_{-1}=3$。在选定分裂下对普通平凡表示有 $N_0=0$ 且 $N_1=N_{-1}=5$。
-\record{T-quaternionicNeighborFirst}{Specialization of Sun--Zhu (84),(85),(88) to dimension two; zero-dimensional oscillator}{howe.quaternionicNeighborFirst}
-\evidence{derived}
-\audit{首现指标按四元数总维数计。$N_1=3$ 的实际目标是 $Sp(2,1)$，$N_{-1}=3$ 的是 $Sp(1,2)$，两端均非紧。}
-\end{corollary}
-
-\begin{proofnote}{T-quaternionicNeighborFirst}{complete}
-零塔中 $p=q$，故 $N_0$ 为偶数；前条给 $N_0\le 2$。在 $p=q=0$ 时辛空间为零，唯一分裂下振子限制是普通平凡表示。因此非平凡源只能有 $N_0=2$，而平凡源确有 $N_0=0$。分别代入 $N_0+N_1=5$。
-\end{proofnote}
-
-\begin{example}[秩二主系列在签差一外区的连续伙伴]\label{T-baoNeighborSmooth}
-\uses{T-quaternionicPrincipalFirst,T-quaternionicNeighborFirst,T-graph,T-smooth,T-restrict}
-对 \ref{T-quaternionicPrincipalFirst} 中全部不可约 $P_{\lambda_1,\lambda_2}$，在 $d=p-q=1$ 的固定塔上，首次代数发生和首次光滑发生均在 $q=1$。第二端为 $Sp(2,1)$；其光滑伙伴取紧有限向量，正是 Bao 定理 6.14(2) 中 $p=2$ 的模。按签差 $-1$ 同样有光滑首现 $p+q=3$。
-\record{T-baoNeighborSmooth}{Bao, JFA 271 (2016), pp.2433--2435, Thms. 2.5(1), 2.7(1), p.2452, Thm. 6.14(1)--(2); Sun--Zhu, Thm. 7.6 and (88)}{howe.baoNeighborSmooth}
-\evidence{derived}
-\audit{此例将特定代数伙伴落实为实际连续商。对一般 $d\ge2$ 的精确结论另见 \ref{T-baoNullRayFirst}。}
-\end{example}
-
-\begin{proofnote}{T-baoNeighborSmooth}{complete}
-置 $k=\lambda_1-\lambda_2-1$、$\nu=\lambda_1+\lambda_2$。Bao 的 $O^*(4)$ 模型是 $(SU(2)\times SL(2,\mathbb R))/\{\pm(I,I)\}$；上述主系列来自 $\tau_k\boxtimes I^k(\nu)$，其中 $\tau_k$ 是最高权 $k$ 的紧群表示，第二因子是由符号奇偶 $k$ 和参数 $\nu$ 归一化诱导的不可约主系列。第一因子自对偶。对第二因子，参数 $\nu$ 与 $-\nu$ 的紧图像在 $SO(2)$ 上积分逐点乘积给出不变双线性配对：两个指数相消，归一化半模相乘正好补偿换元的 Jacobian。各紧权与其反权非退化配对，故紧有限逆否是 $I^k(-\nu)$。Bao 2.5(1) 在此不可约参数范围内给 $I^k(-\nu)\simeq I^k(\nu)$，Casselman--Wallach 等价使之成为光滑逆否同构。张量的对角中心作用平凡，故自对偶下降至 $O^*(4)$。主系列有无限多个紧权，所以非平凡。前条给 $N_{\pm1}=3$。在 $(p,q)=(2,1)$ 由光滑图性质确有一个连续伙伴，限制入代数图后由唯一性等于 Bao 6.14(2) 的模；$(1,0)$ 的早层按 6.14(1) 已无代数商。
-\end{proofnote}
-
-\begin{corollary}[秩二固定塔只余一个边界层]\label{T-quaternionicTwoLevels}
-\uses{T-quaternionicSelfDualTowers,T-quaternionicNeighborFirst,T-stableBound,T-persistence,T-quaternionicPrincipalFirst,T-smooth,T-graph}
-在上述 $O^*(4)$ 的标准分裂中，对每个自对偶不可约源和每个非零签差 $t$，有
-\[
- N_t\in\{|t|+2,|t|+4\}.
-\]
-在 $p\ge q$ 且 $d=p-q\ge2$ 时，Bao 不可约主系列的 $q=0$ 层光滑为零，$q\ge2$ 全部光滑非零；$q=2$ 的光滑伙伴就是 Bao 定理 6.14(3) 给出的代数伙伴的整体化。按这一二值界，只需判定 $q=1$；其非零性随后由 \ref{T-baoNullRayFirst} 的直接积分给出。
-\record{T-quaternionicTwoLevels}{Sun--Zhu, sect. 7.2, p.37 and (85),(88); Protsak--Przebinda (2008), Thm. 1; Bao 6.14(1)--(3)}{howe.quaternionicTwoLevels}
-\evidence{derived}
-\audit{对于一般自对偶源，此二值界给光滑首现，未指定其代数首现。Bao 主系列另有逐层代数公式。}
-\end{corollary}
-
-\begin{proofnote}{T-quaternionicTwoLevels}{complete}
-下界为 $2+|t|$。塔的第 $j$ 层具有 Witt 指数 $j$ 和四元数维数 $|t|+2j$。$j=2$ 时 Witt 指数达到源维数二，Sun--Zhu §7.2 p.37 引用的实域稳定范围非消失 [PP] 给连续非零，故 $N_t\le |t|+4$。按奇偶仅余所列两值。对 Bao 主系列，6.14(1)、(2) 分别排除 $q=0$ 并给出 $q=1$ 的代数商。$q=2$ 时所知光滑非零及光滑图性质给一个连续伙伴，它在代数图中由 6.14(3) 唯一确定。加双曲平面给后继各层的持续性。因此整个正签差塔的比较在这个家族上归结到 $q=1$。
-\end{proofnote}
-
-\section{不定四元数空间的零向量与主系列}\label{sec:T-nullRayMellin}
-
-\begin{lemma}[四元数斜双曲平面的抛物作用]\label{T-skewPlaneModel}
-\uses{T-stone,T-oscillator}
-在 $O^*(4)$ 的实模型 $(Sp(1)\times SL(2,\mathbb R))/\{\pm(I,I)\}$ 中取第二因子的上三角抛物。令 $V=\mathbb H^{p,q}$，$m=4(p+q)$，取 $B$ 为 Hermitian 型的实部（按辛张量所用实迹作相同的实倍数调整），$Q(x)=B(x,x)$。在 $\mathcal S(V)$ 的 Schrödinger 极化下，正对角元 $a=\operatorname{diag}(a,a^{-1})$ 的作用为 $a^{m/2}f(ax)$，$u\in Sp(1)$ 的作用为 $f(xu)$。上幺幂群按 $Q$ 的相位乘，在 $Q(x)=0$ 上恒为一。
-\record{T-skewPlaneModel}{Bao, JFA 271 (2016), p.2423, section 2.3; direct Heisenberg covariance calculation}{howe.skewPlaneParabolic}
-\evidence{derived}
-\audit{用 Bao 的唯一群分裂。$SL_2$ 的 $-I$ 等于 $Sp(1)$ 的 $-1$ 在商群中的像。}
-\end{lemma}
-
-\begin{proofnote}{T-skewPlaneModel}{complete}
-在 Bao §3 的左右模约定中，向量作右四元数列，另一因子作左四元数行；行上右乘 $g^{-1}$ 给左作用。在函数上取逆，单位四元数因而作用为 $f(xu)$。实 $SL_2$ 的对偶列作用 $g^{-t}$ 由实辛矩阵与 $g$ 共轭，取相应的频率、平移次序就对应 Bao 的上三角。给四元数斜平面取实反对称 Gram 矩阵，其两条坐标线均全迷向；实矩阵 $SL_2$ 作用在双曲坐标上，单位四元数作共同标量作用，二者交换，核为对角的二元群。这给 Bao §2.3 的两因子。张量后的两个拉格朗日空间均为 $V$ 的实底空间，以 $B$ 配对，按频率 $\xi$、平移 $y$ 排序。取 Weyl 算子
-\[
- W(\xi,y)f(x)=e^{2\pi i(B(\xi,x)+B(\xi,y)/2)} f(x+y).
-\]
-算子 $D_af(x)=a^{m/2}f(ax)$ 酉，且共轭 $W(\xi,y)$ 成 $W(a\xi,a^{-1}y)$。算子 $f(x)\mapsto f(xu)$ 同时将 $\xi,y$ 右乘 $u^{-1}$。乘 $e^{-\pi i b Q(x)}$ 共轭 $W(\xi,y)$ 成 $W(\xi+by,y)$，由展开 $Q(x+y)$ 即得。按相反辛号时相位共轭，零锥上的作用不变。
- 
-这些算子与真实振子作用按不可约 Heisenberg 交织只差标量。$Sp(1)$ 连通半单，两个群作用的标量比是平凡字符。对幺幂群，正对角元把 $b$ 换成 $a^2b$，故该群上的标量字符不变于所有正缩放，只能为一。正对角群的标量字符记为 $c(a)$。Weyl 元由 $B$ 的傅里叶变换实现至标量，该变换将 $D_a$ 共轭为 $D_{a^{-1}}$。比较群关系得 $c(a)=c(a^{-1})$，故正连通对角群上的该字符也平凡。
-\end{proofnote}
-
-\begin{lemma}[沿四元数零线实现归一化诱导的边值]\label{T-nullRayMellin}
-\uses{T-skewPlaneModel,L-induce}
-设 $p,q\ge1$，取 $0\ne x_0\in V$ 且 $Q(x_0)=0$。给 $Sp(1)$ 型 $\tau_k$（最高权 $k\ge0$）和参数 $\operatorname{Re}\nu\ge0$，置 $s=m/2-1+\nu$。从光滑振子表示到 $O^*(4)$ 的光滑归一化主系列 $\tau_k\boxtimes I^k(-\nu)$ 有非零连续等变映射。
-\record{T-nullRayMellin}{Direct Mellin integral; Bao section 2.3 for inducing data; Bao--Sun p.459, following (1.2), for the Schwartz model}{howe.nullRayMellin}
-\evidence{derived}
-\audit{先得到单端连续 Hom。参数取 $-\nu$ 使积分在零端绝对收敛，未用分布的亚纯延拓。}
-\end{lemma}
-
-\begin{proofnote}{T-nullRayMellin}{complete}
-固定 $0\ne v\in\tau_k$，以概率 Haar 测度 $du$ 置
-\[
- \ell(f)=\int_0^\infty\!\int_{Sp(1)}
-    f(x_0ru)\,\tau_k(u)^{-1}v\,du\,r^s\,\frac{dr}{r}.
-\]
-因 $\operatorname{Re}s>0$，零端由上确界半范数控制。取正定欧氏范数使 $Sp(1)$ 右作用等距，则 $\|x_0ru\|=r\|x_0\|$，无穷端以任何次数大于 $\operatorname{Re}s$ 的 Schwartz 衰减半范数控制。轨道是去掉原点的四元数直线，$(r,u)$ 为其光滑坐标。可在 $r=1,u=1$ 附近取非负紧支撑函数，使积分在某个取 $v$ 为正值的实线性泛函下非零，再沿法方向乘紧支撑截断延为 $V$ 上的光滑测试函数。因此 $\ell\ne0$。
- 
-右平移 $u$ 换元给 $\ell(\omega(u)f)=\tau_k(u)\ell(f)$。$r$ 换元给 $\ell(\omega(a)f)=a^{m/2-s}\ell(f)=a^{1-\nu}\ell(f)$，其中 $a$ 为归一化诱导的 $\delta_P^{1/2}$。幺幂因子在积分轨道上按一作用。$SL_2$ 的中心符号随 $u=-1$ 给 $(-1)^k$。故 $f\mapsto [g\mapsto\ell(\omega(g^{-1})f)]$ 满足右乘抛物的逆系数变换律，左移则与振子作用交织。在恒等点的值为 $\ell(f)$，故非零。其值光滑，因为振子轨道映射光滑且 $\ell$ 连续。限制到紧图像上，每个有限阶导数的上确界由一组 Schwartz 半范数控制：对紧群参数求导得到有限阶微分表示算子，再取连续紧群作用的紧参数族。因而到光滑归一化诱导空间的映射连续。
-\end{proofnote}
-
-\begin{corollary}[Bao 秩二主系列在每座固定塔的光滑首现]\label{T-baoNullRayFirst}
-\uses{T-nullRayMellin,T-baoNeighborSmooth,T-quaternionicPrincipalFirst,T-graph,T-smooth,T-restrict}
-对 Bao 定理 2.7(1) 的全部不可约 $O^*(4)$ 主系列和任意整数签差 $d=p-q$，代数首现与光滑首现均为 $|d|+2$。换言之，恰在 $\min(p,q)\ge1$ 时发生。对 $d\ge0$，最早光滑伙伴的紧有限模是其定理 6.14(2) 中 $p=d+1$ 的显式表示。
-\record{T-baoNullRayFirst}{Project deduction using the null-line integral; Bao, Thms. 2.5, 2.7, 6.14 and Lem. 3.4; Bao--Sun, definition of smooth occurrence before Prop. 1.1}{howe.baoNullRayFirst}
-\evidence{derived}
-\audit{此法使用源端确是诱导主系列。可约参数的指定子商需要检验复合映射。有限维源的检验与结论见 \ref{T-baoFiniteFirst}，最高与最低权两商的分别检验见 \ref{T-indefiniteWingTest}。一般 $O^*(2n)$ 的稳定子也不再由这一条四元数线描述。}
-\end{corollary}
-
-\begin{proofnote}{T-baoNullRayFirst}{complete}
-在不定 $V$ 上选一正一负单位向量之和为零向量 $x_0\ne0$。沿其四元数线的积分得到到 $\tau_k\boxtimes I^k(-\nu)$ 的连续非零 Hom；在所述不可约范围内，Bao 2.5(1) 与光滑整体化的唯一性将目标识别为指定主系列。Bao--Sun 对光滑单端发生的定义正是这种 Hom 非零。用 \ref{T-smooth} 将该点提升到光滑配对图，再限制入代数图；由 \ref{T-graph} 同源只有一个代数伙伴。因此此处无需声称任意多项式交织子都连续，且对 $p=d+1,q=1$ 可用 Bao 6.14(2) 识别伙伴。定号 $Sp(p,0)$ 的代数零性由 6.14(1) 给出，包括 $p=0$；相反定号由 Bao 引理 3.4 换号取逆否及本族的自对偶得出。光滑限制排除这些早层。固定签差的第一种不定签名在 $\min(p,q)=1$，其四元数维数为 $|d|+2$，结论随之成立。
-\end{proofnote}
-
-\section{可约主系列的有限维商}\label{sec:T-nullRayRegularized}
-
-\begin{lemma}[按角型消去零线 Mellin 泛函的极点]\label{T-nullRayRegularized}
-\uses{T-nullRayMellin,T-skewPlaneModel}
-仍取 $p,q\ge1$，用 $\ell_s$ 记 \ref{T-nullRayMellin} 的积分，其中 Mellin 指数 $s$ 现为独立变量。对任意 $s\in\mathbb C$，归一化
-\[
-       \mathcal L_s=\Gamma((s+k)/2)^{-1}\ell_s
-\]
-延拓为 $\mathcal S(V)$ 上的连续 $\tau_k$ 值泛函。在归一化诱导中它给出到 $\tau_k\boxtimes I^k(m/2-1-s)$ 的连续交织映射 $\Phi_s$，容许此标准模可约。
-\record{T-nullRayRegularized}{Taylor continuation on a real half-line and weights of tensor powers of the defining SU(2) module}{howe.angularMellinNormalization}
-\evidence{derived}
-\audit{对每个固定 $s$ 先证明泛函连续，再用光滑紧图像得到诱导映射。是否命中所需不可约子商须另检。}
-\end{lemma}
-
-\begin{proofnote}{T-nullRayRegularized}{complete}
-置 $h_f(r)=\int_{Sp(1)} f(x_0ru)\tau_k(u)^{-1}v\,du$。在 $r=0$ 作 Taylor 展开，$j$ 次系数在角变量上来自四元数坐标的 $j$ 次齐次多项式。四个实坐标的复线性张成在右 $Sp(1)$ 下是两份定义模 $\tau_1$，故 $j$ 次项只含最高权不大于 $j$、与 $j$ 同奇偶的类型。由紧群正交性，$h_f$ 的系数除 $j=k,k+2,\ldots$ 外均为零。把积分在 $1$ 处分开，在 $(0,1)$ 减去至 $J$ 次的多项式，再加回各项的积分 $h_f^{(j)}(0)/(j!(s+j))$。余项在 $\operatorname{Re}s>-(J+1)$ 绝对收敛，由有限个 Schwartz 导数半范数控制；无穷端在每个竖直有界实部区间均由快速衰减控制。令 $J$ 任意增大，至多在 $s=-k-2a$（$a$ 非负整数）有一阶极点。逆 Gamma 因子在这些点有简单零点，消去极点后的值也是连续泛函。对每个测试函数及固定抛物元，上条的变换等式在收敛域成立，乘相同的归一化因子后按解析延拓处处成立。特别地 $a>0$ 的变换因子为 $a^{m/2-s}$。沿 $g^{-1}$ 取轨道映射并限制到紧图像，按前条的导数估计即得所述连续交织。
-\end{proofnote}
-
-\begin{lemma}[用谐多项式检测有限维商]\label{T-finiteCompactTest}
-\uses{T-nullRayRegularized,T-skewPlaneModel}
-取 $p\ge q\ge1$，记 $d=p-q$，$\nu$ 正整数且 $\nu\equiv k+1\bmod2$。归一化主系列 $I^k(\nu)$ 有有限维简单商 $F_{\nu-1}$。若 $2d-k\le\nu-1$，则可选择上述零向量及角向量，使 $s=m/2-1-\nu$ 处 $\Phi_s$ 到 $\tau_k\boxtimes F_{\nu-1}$ 的复合非零。
-\record{T-finiteCompactTest}{Bao section 2.3, Thm. 2.5(2); direct Gaussian and angular coefficient calculation}{howe.finiteCompactQuotientTest}
-\evidence{derived}
-\audit{当标准模可约，单知某个 $\Phi_s$ 非零不足以保证它命中有限维商。这里显式检验核以外的一个圆权。}
-\end{lemma}
-
-\begin{proofnote}{T-finiteCompactTest}{complete}
-把 $B$ 写成标准正负平方和。选 $x_0$ 在正、负两部各有一个四元数坐标等于 $1$，其余为零。写 $z(h)$ 为 $h$ 的第一个复坐标，使在单位四元数的定义矩阵上 $z(u)=u_{11}$。对 $0\le j\le k$ 选测试向量
-\[
- f_j(x)=z(x_+)^jz(x_-)^{k-j}e^{-\pi\|x\|^2},
-\]
-其中 $x_+,x_-$ 为所选两个坐标。沿 $x_0ru$ 其值为 $r^ku_{11}^k e^{-2\pi r^2}$。$u_{11}^k$ 是 $\tau_k=\operatorname{Sym}^k(\mathbb C^2)$ 的非零矩阵系数。由矩阵系数正交性，选最高权向量作 $v$，角积分为非零常向量 $c$。径向积分在收敛域为 $\tfrac12(2\pi)^{-(s+k)/2}\Gamma((s+k)/2)$，归一化后处处有 $\mathcal L_s(f_j)=\tfrac12(2\pi)^{-(s+k)/2}c\ne0$。所以 $\Phi_s(f_j)$ 在恒等点非零。
-
-在 $SL_2$ 的极大紧圆下，$f_j$ 的权至圆的取向为 $2d+2j-k$。确实，由二次乘子及其 Fourier 共轭，紧圆的无穷小作用至总符号为 $i$ 乘正、负两部谐振子之差。每一部的谐振子是 $\pi\|x\|^2-\Delta/(4\pi)$，作用于 $l$ 次齐次谐多项式乘 Gaussian，特征值为 $l$ 加该部实维数的一半，这从乘积微分及 Euler 恒等式直接得出。两部的幂多项式分别谐，实维数为 $4p,4q$，得到所列权。取向反转不影响其绝对值。
-
-这些整数覆盖从 $2d-k$ 到 $2d+k$ 的同奇偶权。在假设下该区间与 $[-(\nu-1),\nu-1]$ 有同奇偶整数交点。取对应 $j$。由 Bao 2.5(2)，$I^k(\nu)\to F_{\nu-1}$ 的核为最低权 $\nu+1$ 与最高权 $-(\nu+1)$ 的两支之和，在所取权上为零。因此非零的 $\Phi_s(f_j)$ 在商中仍非零。
-\end{proofnote}
-
-\begin{theorem}[秩二有限维源的光滑与代数首现]\label{T-baoFiniteFirst}
-\uses{T-finiteCompactTest,T-quaternionicSelfDualTowers,T-stableBound,T-restrict,T-smooth,T-graph}
-取 Bao 定理 2.7(4) 的 $O^*(4)$ 有限维不可约 $F_{\lambda_1,\lambda_2}$。这里 $\lambda_i\in\mathbb Z$、$\nu=\lambda_1+\lambda_2\ge1$、$k=\lambda_1-\lambda_2-1\ge0$。固定签差 $t=p-q$ 和标准分裂，令 $b=|t|$。代数与光滑首现均为 $b+2j$，其中：
-\[
- j=\begin{cases}
- 0 & b=0,\ (\lambda_1,\lambda_2)=(1,0),\\
- 1 & \lambda_1\ge b+1\text{ 且上项不适用},\\
- 2 & \lambda_1<b+1 .
- \end{cases}
-\]
-\record{T-baoFiniteFirst}{Project deduction from the normalized null-ray integral; Bao Thms. 2.5, 2.7 and 6.15, Lem. 3.4; Sun--Zhu (88) and real stable range}{howe.baoFiniteFirst}
-\evidence{derived}
-\audit{普通表示按唯一分裂与 genuine 拉回模型换算。结论涉及整个有限维源家族，参数可约处保留被选的有限维商。}
-\end{theorem}
-
-\begin{proofnote}{T-baoFiniteFirst}{complete}
-先取 $t=b\ge0$。源是 $\tau_k\boxtimes F_{\nu-1}$ 的下降。Bao 6.15(1) 排除 $q=0$ 的全部源，唯有 $p=0$ 的平凡源例外，此时光滑振子空间本身是一维平凡模。$q=1$ 时 $p=b+1$，Bao 6.15(2) 判定代数非零当且仅当 $\lambda_1\ge p$。由 $2\lambda_1=k+1+\nu$，这正等于 $2b-k\le\nu-1$。有限维商的紧型检验给出这层的非零连续 Hom。若该不等式失败，光滑限制排除了 $q=1$ 的非零；$q=2$ 的目标 Witt 指数为二，阿基米德稳定范围给出光滑非零。每个光滑非零的层由光滑图产生伙伴，代数图唯一性将其识别为 Bao 的相应伙伴。对负签差，两个有限维因子均自对偶，故源自对偶。光滑首现由 Sun--Zhu (88) 交换签差，代数零性与非零性由 Bao 引理 3.4 同样交换。所有情形均得到所列 $j$。
-\end{proofnote}
-
-\begin{lemma}[在可约诱导的两个无穷维商中检测圆权]\label{T-indefiniteWingTest}
-\uses{T-nullRayMellin,T-finiteCompactTest}
-设 $p\ge q=1$，$d=p-1$，$\nu\in\mathbb Z_{\ge0}$、$k\ge0$ 且 $k\equiv\nu+1\bmod2$。由 $I^k(-\nu)$ 取最低、最高权两商 $D_{\nu+1}$ 与 $D_{-(\nu+1)}$，并各张 $\tau_k$。在 $p\ge2$ 时，至少一个商有非零连续发生；若 $k\ge2d+\nu+1$，两个商都有连续发生。在 $p=1$ 时，$k\ge\nu+1$ 亦保证两个商均连续发生。
-\record{T-indefiniteWingTest}{Bao Thm. 2.5(3),(4); explicit Sp(1)-invariant determinant in two positive quaternionic coordinates}{howe.indefiniteWingTest}
-\evidence{derived}
-\audit{未指定方向的紧圆权只用来检测相反两翼；仅检出一翼时，由已定位的代数零性确定其名称。}
-\end{lemma}
-
-\begin{proofnote}{T-indefiniteWingTest}{complete}
-当前目标为参数 $-\nu$ 的标准模，故积分用 $s=m/2-1+\nu>0$，绝对收敛。$\nu>0$ 时 Bao 2.5(3) 给出到两个无穷维商直和的满射，核为有限维 $F_{\nu-1}$；$\nu=0$ 时 $k$ 奇，2.5(4) 已是两个极限的直和。圆权在 $\nu+1$ 及以上的向量只可能投至正权商，在 $-(\nu+1)$ 及以下的只可能投至负权商，两翼均不在核内。
-
-若 $p\ge2$，把每个正部四元数坐标写成复行向量，两行在右单位四元数下同乘一个 $SU(2)$ 矩阵。取头两行的行列式 $D$。它是右 $Sp(1)$ 不变量，也是正部上的二次全纯多项式。选 $x_0$ 的头两个正坐标是 $1,\mathbf j$、负坐标是 $\sqrt2$，其余为零；于是 $Q(x_0)=0$ 且 $D(x_0)\ne0$。以前条的 $f_j$ 为基础，只用第一个正坐标和唯一负坐标构造它；再乘 $D^h$，$h\ge0$。沿零线 $D^h$ 等于非零常数乘 $r^{2h}$，原角系数仍为 $u_{11}^k$ 的非零倍数。$s$ 现为正实数，径向积分严格正，故所得像在恒等点非零。这些多项式在正、负两部各自全纯，因而各自谐；紧圆权在同一取向下为 $2d-k+2j+2h$，$0\le j\le k$。取 $h$ 大可越过一端阈值；若 $2d-k\le-(\nu+1)$，取 $j=h=0$ 又能达到另一翼。因此按两个自然投影确有上述连续交织。当 $p=q=1$ 时只用 $h=0$ 的原测试向量，区间 $[-k,k]$ 即在所述条件下越过两个阈值。
-\end{proofnote}
-
-\begin{theorem}[四元数斜端维数二时的两张完整发生图]\label{T-oStarFourGraph}
-\uses{T-indefiniteWingTest,T-baoFiniteFirst,T-baoNullRayFirst,T-compactGraph,T-stableBound,T-smooth,T-graph,T-restrict}
-取 Bao 的标准分裂与固定加性特征。对每个签名 $(p,q)$，$Sp(p,q)\times O^*(4)$ 的光滑与代数发生集在两端及配对图上均相等。
-\record{T-oStarFourGraph}{Project derivation; Bao 2.5--2.7, 3.4, 6.14--6.17; Sun--Zhu section 7.2, (88); both real Howe graph theorems}{howe.oStarFourGraph}
-\evidence{derived}
-\audit{对群参数 $n=2$ 而言，结论包括全部 $p+q>2$。证明使用低秩分解为 $SU(2)$ 与实 $SL_2$ 的中心商，以及可约处仅有的两个无穷维端商。一般更高秩四元数斜端须另证。}
-\end{theorem}
-
-\begin{proofnote}{T-oStarFourGraph}{complete}
-对 $(p,q)=(0,0)$ 单独按零辛空间约定：Schrödinger 空间为一维，标准分裂下两端作用平凡，两种范畴只给平凡配对。下文的非零对偶对均有 $p+q>0$。
-先取 $p\ge q$。$q=0$ 时用紧端图，$q\ge2$ 时目标 Witt 指数至少为源维数二，光滑稳定范围给每一个相容 $O^*(4)$ 源发生。余下 $q=1$。Bao 2.7 列四类源，主系列与有限维类的实际发生已分别计算。另两类为 $\tau_k$ 与 $D_{\nu+1}$ 或 $D_{-(\nu+1)}$ 的张量，含 $\nu=0$ 的极限。最高权支的 Bao 参数为 $\lambda_1=(k+1-\nu)/2$、$\lambda_2=(-k-1-\nu)/2$。由 6.16(2),(3)，其在 $q=1$ 代数发生当且仅当 $\lambda_1\ge p$，即 $k\ge 2(p-1)+\nu+1$。
-
-当 $p\ge2$ 且此不等式成立，两翼都被前引理的连续映射检出。当不等式失败，代数图已排除最高权支，而前引理仍至少检出一个连续发生的商。连续发生必代数发生，这个商遂唯一可能为最低权支。对 $p=1$，若 $k\ge\nu+1$，也由引理同时检出两翼；否则由奇偶性 $k\le\nu-1$。最高权支已被 6.16(3) 排除。最低权支的参数为 $\lambda_1=(\nu+k+1)/2$、$\lambda_2=(\nu-k-1)/2\ge0$，故 6.17(10) 在 $(1,1)$ 同样给零。
-
-对 $p<q$，Bao 引理 3.4 通过换号取逆否交换代数非零性。光滑侧 Sun--Zhu (88) 交换签差与源的逆否、保持首次维数，再由阿基米德保持性可逐层交换非零性。故两种单端发生集合在 $O^*(4)$ 侧一致。任给代数配对，已光滑发生的源有一个连续伙伴，其紧有限模由代数图的唯一性确定；这给联合图的反向包含。最后投影到 $Sp(p,q)$ 端即得另一端等号。
-\end{proofnote}
-
-\section{四元数斜端的一般代数下界与取等的塔}\label{sec:T-quaternionicBounds}
-
-\begin{definition}[同一签差的两种首现]\label{T-fixedSignature}
-\uses{T-enhancedTower,T-stableBound,T-restrict,T-compatibleCartan}
-固定 $n\ge2$、实四元数斜 Hermitian 空间 $U$、$\dim_{\mathbb H}U=n$、$G=O^*(2n)$ 和 $K=U(n)$。用 Bao 的加性特征 $\psi(x)=\exp(2\pi i x)$、标准分裂和 $Sp(p,q)$ 的正负次序。给不可约 Casselman--Wallach 表示 $\pi$，固定 $t=p-q\in\mathbb Z$。用 $A_t(\pi)$ 和 $N_t(\pi)$ 分别记多项式振子模到 $\pi_K$ 有非零 $(\mathfrak g,K)$ 映射、光滑振子表示到 $\pi$ 有非零连续 $G$ 映射的最小 $p+q$。目标维数按四元数计，层号 $j=\min(p,q)$，故 $p+q=|t|+2j$。零目标只取平凡源。稳定范围与限制单射给
-\[
- |t|\le A_t(\pi)\le N_t(\pi)\le |t|+2n.
-\]
-\record{T-fixedSignature}{Bao (2016), pp.2423,2435--2437; Sun--Zhu, sect. 7.2; joint normalization of the two models}{howe.fixedSignature}
-\evidence{derived}
-\audit{取标准分裂是为了写普通 $G$ 模。若用 metaplectic 拉回，两边都须张回指定的核符号。逆否表示只在换号或收缩源的两个因子时引入。}
-\end{definition}
-
-\begin{proposition}[真空移位及两个长度检验]\label{T-quaternionicLengths}
-\uses{T-fixedSignature,T-harmonics,T-degree,T-graph}
-对 $\pi_K$ 中一个 $U(n)$ 最高权 $\kappa=(\kappa_1\ge\cdots\ge\kappa_n)$，令
-\[
- r_t(\kappa)=\#\{i:\kappa_i>t\},\quad
- s_t(\kappa)=\#\{i:\kappa_i<t\},\quad
- h_t(\kappa)=\sum_i|\kappa_i-t|.
-\]
-若 $\pi$ 在 $(p,q)$ 代数发生，则每个 $\kappa$ 都有 $r_t(\kappa)\le 2p,\ s_t(\kappa)\le2q$。对使 $h_t$ 最小的每个 $\kappa$，还有 $r_t(\kappa)\le p,\ s_t(\kappa)\le q$，并在伙伴中得到最低次数紧型
-\[
- (\kappa_1-t,\ldots,\kappa_{r_t}-t,0,\ldots,0\,;\,
-   t-\kappa_n,\ldots,t-\kappa_{n-s_t+1},0,\ldots,0).
-\]
-左右分别补到 $p,q$ 项，空段视为无正部。
-\record{T-quaternionicLengths}{Bao, JFA 271 (2016), pp.2435--2436, Thm. 3.1, (23)--(25), Lem. 3.2(1),(2)}{howe.quaternionicTypeLengths}
-\evidence{source}
-\audit{引理 3.2(1) 检验在整个 Fock 模中出现的紧型，(2) 检验联合调和。把第二个界用到任意非最低次数紧型会误排真实的商。}
-\end{proposition}
-\begin{proofnote}{T-quaternionicLengths}{complete}
-非零代数映射满到简单模，紧投影把每个目标型的一个非零向量提升到源中的同型向量。按 Bao (23)，剥去真空权 $(t,\ldots,t)$ 后，正、负两段分别是分拆与逆序负分拆。引理 3.2(1) 给长度上界，(25) 给其在多项式中的最低次数 $h_t$。这些次数是非负整数，故最小值可取到。用代数图取实际伙伴。由定理 3.1 的反向断言，各最低次数型均出现于联合调和中，且对应到伙伴的最低次数型。引理 3.2(2) 将长度界各缩小一半并按所写顺序恢复两段分拆。
-\end{proofnote}
-
-\begin{corollary}[稳定范围的首层何时恰好必要]\label{T-distantSignature}
-\uses{T-quaternionicLengths,T-stableBound,T-restrict}
-若 $t>0$ 且 $\pi_K$ 所有最高权均满足 $\kappa_1<t$，或 $t<0$ 且均满足 $\kappa_n>t$，则
-\[
- A_t(\pi)=N_t(\pi)=|t|+2n.
-\]
-特别对平凡源及每个非零签差均成立。
-\record{T-distantSignature}{Deduction from Bao 3.1--3.2 and Archimedean stable occurrence; compare Sun--Zhu (86) for the trivial source}{howe.distantSignature}
-\evidence{derived}
-\audit{严格不等式保证移位后没有零坐标。正签差时只须所有最低次数型中有一个满足 $\kappa_1<t$，负签差同理。}
-\end{corollary}
-\begin{proofnote}{T-distantSignature}{complete}
-假定代数发生。正签差时取一个最低次数型，减去 $t$ 之后有 $n$ 个严格负坐标，故 $q\ge n$。负签差时有 $n$ 个严格正坐标，故 $p\ge n$。这正是 $j\ge n$。当 $j=n$，光滑稳定范围定理给实际非零映射，限制到多项式即给代数非零。平凡源只有零权。
-\end{proofnote}
-
-\begin{lemma}[两个代数商收缩到签差之差]\label{T-quaternionicContraction}
-\uses{T-distantSignature,T-compatibleCartan,T-oscillator,T-sourceConvention,H-contragredient}
-在上面的分裂规范下，任意不可约 $\pi$ 及 $t\ne s$ 满足
-\[
- A_t(\pi)+A_s(\pi)\ \ge\ 2n+|t-s|.
-\]
-\record{T-quaternionicContraction}{Algebraic tensor contraction; Bao (2016), Lem. 3.4, p.2436; compare Sun--Zhu (87)--(88) for the smooth argument}{howe.quaternionicContraction}
-\evidence{derived}
-\audit{这是多项式商的下界。来自不同签差的两个配对只在共同源群上作收缩，保留同一加性特征。}
-\end{lemma}
-\begin{proofnote}{T-quaternionicContraction}{complete}
-选实现左边两项的目标 $(p,q),(p',q')$。Bao 引理 3.4 将第二个代数发生换到 $(q',p')$ 上的 $\pi_K^\vee$。若目标为零，所作换号仍给平凡表示。取两满射的代数张量积再接 $\pi_K\otimes\pi_K^\vee\to\mathbb C$ 的评价，得到非零的对角源不变泛函。非零性可在任一非零紧型内选取互配向量后分别取原像验证。
-
-为识别这个泛函的定义域，在目标 Hermitian 空间的正交和上采用分块正复结构。可在两块上用同一 $U(n)$，将正坐标与负坐标分别合并后，复结构正是新签名的标准选择。对应复拉格朗日空间为直和，多项式代数为两者的代数张量积。真空线的紧角色相乘，二次微分作用在正交和的对角源上逐块相加。两种实现若相差源的标量字符，它在连通半单群 $O^*(2n)$ 上必平凡。因此该泛函给 $(p+q',q+p')$ 上平凡源的代数发生。这里签差是 $t-s\ne0$，总维数是左边，前条给出下界。
-\end{proofnote}
-
-\begin{theorem}[取等的两塔逐层比较]\label{T-quaternionicEqualityPair}
-\uses{T-quaternionicContraction,T-cosetConservation,T-persistence,T-graph,T-smooth,T-restrict}
-对固定 $\pi$，若 $t\ne s$ 且 $N_t+N_s=2n+|t-s|$，则 $A_t=N_t$、$A_s=N_s$，且这两座塔中每层的代数与光滑发生性相同，发生时伙伴相互对应。总能找到一对满足此式的相邻塔。若某座塔满足 $A_t\le n$，它一定属于每一对满足 $N_a+N_b=2n+1$ 的不同塔。
-\record{T-quaternionicEqualityPair}{Algebraic contraction combined with Sun--Zhu 7.6; comparison argument as in Bao--Sun 5.4--5.5 for the unitary case}{howe.quaternionicEqualityPair}
-\evidence{derived}
-\audit{这里允许取等的两个层中有一个的总维数大于 $n$。对其他更远塔还需要额外的非零或消失判据。}
-\end{theorem}
-\begin{proofnote}{T-quaternionicEqualityPair}{complete}
-两塔的和被夹在同一个下界与光滑和之间，两个非负差 $N_t-A_t$ 与 $N_s-A_s$ 之和为零。首现以前两种映射均不存在，自首现起光滑保持性与限制给每层的两种发生。光滑图中的伙伴在代数图也出现，唯一性识别其紧有限模。Sun--Zhu 定理 7.6 给不同 $a,b$ 使 $N_a+N_b=2n+1$，下界迫使 $|a-b|=1$。若另有 $t$ 异于两者且 $A_t\le n$，分别配 $a,b$ 得 $A_a,A_b\ge n+1$，与它们的和为 $2n+1$ 矛盾。
-\end{proofnote}
-
-\begin{proposition}[一般源的唯一小维数塔和相邻检验]\label{T-quaternionicSmallTower}
-\uses{T-quaternionicEqualityPair,T-quaternionicContraction,T-quaternionicRange,T-fixedSignature}
-不要求 $\pi$ 自对偶。恰有一个签差 $a$ 满足 $A_a\le n$。该处 $A_a=N_a=:u$。令 $v=2n+1-u$。在 $a-1,a+1$ 之中至少有一个 $s$ 满足
-\[
- A_s=N_s=v.
-\]
-对任何 $t\ne a$ 有 $A_t\ge 2n-u+|t-a|$。因此在已给小维数发生表时，只需在 $p+q\le n$ 内找出 $(a,u)$。若由长度检验排除一个相邻塔总维数 $v$ 的代数发生，另一个塔的两种首现都确定。
-\record{T-quaternionicSmallTower}{Deduction from the algebraic lower bound and Sun--Zhu 7.6 with the quaternionic dimension convention}{howe.quaternionicSmallTower}
-\evidence{derived}
-\audit{有限搜索需要给定小维数代数发生表或判定法。此处没有假设两座邻塔必同时取等。}
-\end{proposition}
-\begin{proofnote}{T-quaternionicSmallTower}{complete}
-守恒保证存在一对相邻光滑首现之和为 $2n+1$。其中恰有一项至多 $n$，且取等比较使两项都等于各自的代数首现。若第二个不同签差也有代数首现至多 $n$，收缩下界给两者之和至少 $2n+1$，矛盾。故小塔不依赖守恒对的选择，和任一其他塔作收缩即得所写不等式。小维数三角形内只有有限个 $(p,q)$，且两图相等。读出唯一出现的签差后，在同一签差上取最小总维数即得 $u$。两相邻塔至少一座须在 $v$ 光滑出现，由限制可在代数上排除不合者。
-\end{proofnote}
-
-\begin{corollary}[自对偶源的待比较层数]\label{T-selfDualWindow}
-\uses{T-quaternionicEqualityPair,T-quaternionicSelfDualTowers,T-fixedSignature}
-令 $\pi\simeq\pi^\vee$，写 $N_0=2c$。则 $0\le c\le\lfloor n/2\rfloor$，
-\[
- A_0=N_0,\quad A_{\pm1}=N_{\pm1}=2n+1-2c,\qquad
- |t|+2(n-c)\le A_t\le N_t\le |t|+2n\quad(t\ne0).
-\]
-故每座 $|t|\ge2$ 的塔只须比较 $n-c\le j<n$ 的 $c$ 层。
-\record{T-selfDualWindow}{Algebraic contraction with the balanced tower and the two self-dual conservation equalities}{howe.selfDualWindow}
-\evidence{derived}
-\audit{这里比较的是两种发生集以及不可约伙伴。若要给出伙伴的完整参数，仍须进一步计算。}
-\end{corollary}
-\begin{proofnote}{T-selfDualWindow}{complete}
-零塔层的维数为偶数。自对偶守恒给 $N_0\le n$，且 $N_0+N_{\pm1}=2n+1$。在这两对上分别应用取等定理，再把签差 $t\ne0$ 与零塔作代数收缩，得到 $A_t\ge 2n+|t|-2c$。稳定范围从 $j=n$ 起，故只有所列层既未排除代数发生、又未保证光滑发生。
-\end{proofnote}
-
-\begin{corollary}[斜维数三的非平凡自对偶源]\label{T-oStarSixSelfDual}
-\uses{T-selfDualWindow,T-distantSignature}
-对于 $O^*(6)$ 的每个非平凡自对偶不可约 Casselman--Wallach 表示，
-\[
- A_0=N_0=2,\qquad A_1=N_1=A_{-1}=N_{-1}=5 .
-\]
-当 $|t|\ge2$，若代数图与光滑图在此源上不同，唯一可能的层是 $j=2$。在 $t>0$ 一侧该层为 $(p,q)=(t+2,2)$，且每个使 $h_t$ 最小的紧型都必须有 $\kappa_1\ge t$。在 $t<0$ 一侧交换两端签名并要求 $\kappa_3\le t$。
-\record{T-oStarSixSelfDual}{Self-dual tower bound specialized to quaternionic dimension three; lowest-degree length obstruction}{howe.oStarSixSelfDual}
-\evidence{derived}
-\audit{这里没有对任意 $O^*(6)$ 源假设自对偶。平凡源在零塔第零层发生，各非零塔由稳定首层判据确定。}
-\end{corollary}
-\begin{proofnote}{T-oStarSixSelfDual}{complete}
-$n=3$ 时 $c\le1$，而零维振子只给平凡源，故 $c=1$。代入上一条。在正签差的候选层，若一个最低次数型有 $\kappa_1<t$，其三个坐标均在真空权之下，联合调和要求 $q\ge3$，矛盾。负签差的证明用正坐标个数与 $p$ 比较。
-\end{proofnote}
-
-\section{平衡塔的有限维商与逐签差计算}\label{sec:T-quaternionicJets}
-
-\begin{lemma}[双曲模型的原点 Taylor 商]\label{T-quaternionicJets}
-\uses{T-fixedSignature,T-oscillator,T-persistence}
-记 $V$ 为 $O^*(2n)$ 的 $2n$ 维复定义表示，$n\ge2$。在目标签名 $(j,j)$ 的标准分裂下，对任意整数 $j,d\ge0$ 都有连续的源群等变满射
-\[
- \omega^\infty_{j,j}\ \longrightarrow\ \operatorname{Sym}^d(V^{\oplus 2j}) .
-\]
-\record{T-quaternionicJets}{Sun--Zhu, normalization of the hyperbolic plane after (5); origin Taylor coefficients in the real Schwartz model}{howe.quaternionicJets}
-\evidence{derived}
-\audit{只要求源群等变。目标紧群不必保持所选实极化，勿把这个对称幂认作完整 theta 伙伴。}
-\end{lemma}
-\begin{proofnote}{T-quaternionicJets}{complete}
-以 $U_{\mathbb R}$ 表示斜 Hermitian 空间的底层实空间。逐个双曲平面选实极化，即得 $\mathcal S(U_{\mathbb R}^j)$，源作用为经 $g^{-1}$ 拉回。映射
-\[
- f\longmapsto\left[x\longmapsto
- \left.\frac{1}{d!}\frac{d^d}{du^d}f(ux)\right|_{u=0}\right]
-\]
-与线性换元交换，系数由有限个 Schwartz 半范数控制。任取齐次多项式，乘一个原点附近等于一的光滑紧支截断即为原像。选四元数中的复数域，$U_{\mathbb R}\otimes_{\mathbb R}\mathbb C=V\oplus\overline V$。另一虚单位的乘法给与群交换的反线性同构 $V\to V$，从而 $\overline V\simeq V$。定义表示保持的复对称非退化型给 $V^\vee\simeq V$。齐次多项式空间因而是所写对称幂。$j=0$ 时只在 $d=0$ 给非零商。
-\end{proofnote}
-
-\begin{proposition}[有限维张量最高权的平衡首现]\label{T-balancedPartition}
-\uses{T-quaternionicJets,T-quaternionicLengths,T-selfDualWindow,T-distantSignature}
-在复化 $\mathfrak{so}(2n,\mathbb C)$ 取正根 $e_i-e_k,e_i+e_k$，$i<k$，并使紧正根为 $e_i-e_k$。给整数分拆
-$\lambda=(\lambda_1,\ldots,\lambda_r,0,\ldots,0)$，$\lambda_1\ge\cdots\ge\lambda_r>0$，$1\le r<n$。记 $\pi_\lambda$ 为相应有限维不可约 $SO(2n,\mathbb C)$ 模限制到 $O^*(2n)$。则
-\[
- A_0=N_0=2\lceil r/2\rceil,\qquad
- A_{\pm1}=N_{\pm1}=2n+1-2\lceil r/2\rceil,\qquad
- A_t=N_t=|t|+2n\quad (|t|>\lambda_1).
-\]
-\record{T-balancedPartition}{Project deduction by highest-weight minors in the Taylor quotient, Weyl complete reducibility and the self-dual window}{howe.balancedPartition}
-\evidence{derived}
-\audit{这里只对末坐标为零的整张量权作断言。所用有限维最高权理论与完全可约性为外部基础输入。没有把半旋量表示降到普通群。}
-\end{proposition}
-\begin{proofnote}{T-balancedPartition}{complete}
-实群的 Lie 代数复化为整个复正交代数，故限制仍不可约。最高权向量也是 $U(n)$ 的最高权向量。若在 $(j,j)$ 代数发生，整个 Fock 模的长度检验给 $r\le2j$。这里未假设该向量的次数最小。
-
-反过来设 $2j\ge r$。在 $V$ 中取权为 $e_1,\ldots,e_n$ 的各向同性基向量 $v_1,\ldots,v_n$，记 $v_a^{(b)}$ 为第 $b$ 份中的向量。在对称代数中作
-\[
- D_i=\det(v_a^{(b)})_{1\le a,b\le i},\qquad
- v=\prod_{i=1}^{r}D_i^{\lambda_i-\lambda_{i+1}}.
-\]
-每个行列式的对角项由独立变量组成，不能抵消，故整环中 $v\ne0$。它的次数为 $\sum_i\lambda_i$，权为 $\lambda$。根 $e_a-e_b$（$a<b$）的升算子替换出现的第 $b$ 行时得到重复行，根 $e_a+e_b$ 的升算子杀掉所有 $v_i$。所以完全可约性给相应简单直和项及到它的投影。由 Taylor 商复合此投影得光滑发生。
-
-$D_n$ 的偶数变号可以把 $\lambda$ 变为 $-\lambda$，因为有一个零坐标可调节变号奇偶，故 $\pi_\lambda$ 自对偶。自对偶界确定相邻塔。最后在
-$\bigotimes_i(\bigwedge^i V)^{\otimes(\lambda_i-\lambda_{i+1})}$
-中张量各列最高向量也给出 $\lambda$。每列的权在单个坐标上只能取 $0,\pm1$，列数为 $\lambda_1$。因此每个紧型的每个坐标绝对值至多 $\lambda_1$，远端判据适用。
-\end{proofnote}
-
-\begin{corollary}[单列权在全部签差的两种首现]\label{T-columnFirst}
-\uses{T-balancedPartition,T-persistence,T-restrict,T-smooth,T-graph}
-令 $\lambda=(1^r,0^{n-r})$，$1\le r<n$。按 $t=0$、$|t|=1$、$|t|\ge2$ 的次序，首现层号 $j$ 分别为
-\[
- \lceil r/2\rceil,\qquad n-\lceil r/2\rceil,\qquad n.
-\]
-在每层两张图对该源给出同一发生判定，发生时伙伴相同。
-\record{T-columnFirst}{Single-column specialization of the balanced and distant tower calculations}{howe.columnFirst}
-\evidence{derived}
-\audit{把总维数换为层号要先减去 $|t|$ 再除以二。最高权 $(1^n)$ 的情形未包括在内。}
-\end{corollary}
-\begin{proofnote}{T-columnFirst}{complete}
-此时 $\lambda_1=1$，上条三个区域覆盖全部整数。两种首现之前都无商。自首现起由光滑保持性及限制得到两种商，图的唯一性识别伙伴。
-\end{proofnote}
-
-\begin{theorem}[已发生的伙伴的无穷小特征]\label{T-quaternionicInfinitesimal}
-\uses{T-fixedSignature,T-graph,H-hciso}
-取 $m=p+q\ge n$。若 $\pi$ 在 $(p,q)$ 代数发生，且其 $D_n$ 无穷小特征由 $\xi=(\xi_1,\ldots,\xi_n)$ 表示，则 $Sp(p,q)$ 伙伴的 $C_m$ 无穷小特征由下列向量表示
-\[
- (\xi_1,\ldots,\xi_n,m-n,m-n-1,\ldots,1).
-\]
-$m=n$ 时尾段为空。允许奇异特征。
-\record{T-quaternionicInfinitesimal}{Bao, JFA 271 (2016), p.2437, Thm. 3.5, referring to Thm. 1.19 of its reference [20]}{howe.quaternionicInfinitesimal}
-\evidence{source}
-\audit{必须先核非零性。中心特征单独不能确定 Langlands 参数。源的偶变号和置换都属于目标的有符号置换，故不依赖所选源代表。}
-\end{theorem}
-\begin{proofnote}{T-quaternionicInfinitesimal}{reference}
-取代数图给出的实际配对，按 Bao 第三节以斜端为带撇的表示，直接用定理 3.5 的 $p+q\ge n$ 方向。中心特征沿 Harish--Chandra 同构用已平移的坐标，故尾段加在 $\xi$ 上，无需再次加 $\rho$。这里以原定理为输入，尚未展开振子代数内两中心像的比较。
-\end{proofnote}
-
-\begin{example}[六维定义表示的首现、伙伴紧型与中心]\label{T-oStarSixStandard}
-\uses{T-columnFirst,T-quaternionicLengths,T-quaternionicInfinitesimal,H-hciso}
-以 $V$ 为 $O^*(6)$ 的六维复定义表示，$t=p-q\ge0$。记 $0^a$ 为 $a$ 个零。表中列出首现处由最低次数型给出的 $Sp(p)\times Sp(q)$ 紧型，最后一栏为最低次数。
-\[
-\begin{array}{c|c|c|c}
- t & (p,q)& \text{伙伴紧型}& \text{次数}\\ \hline
- 0 &(1,1)&(1;0),\ (0;1)&1\\
- 1 &(3,2)&(0^3;1,1)&2\\
- t\ge2 &(t+3,3)&(0^{t+3};t,t,t-1)&3t-1
-\end{array}
-\]
-负签差取 $|t|$ 行并交换正负两块。首现总维数依次为 $2,5,|t|+6$，代数与光滑判定相同。当 $m=p+q\ge3$ 且发生时，伙伴无穷小特征为 $(3,1,0,m-3,\ldots,1)$，末段在 $m=3$ 时为空。
-\record{T-oStarSixStandard}{Single-column first occurrence, specialization of Bao (23)--(25), Thms. 3.1 and 3.5, and the D3 half-sum}{howe.oStarSixStandard}
-\evidence{derived}
-\audit{平衡塔首现处 $m=2$，不能代入上述中心公式。紧型的次数指多项式最低次数，与最低紧型范数的排序须作区分。}
-\end{example}
-\begin{proofnote}{T-oStarSixStandard}{complete}
-取 $n=3,r=1$，由单列权公式得到三种层号 $1,2,3$。在 $U(3)$ 上，$V=E\oplus E^\vee$，其中 $E$ 为三维定义表示。两最高权为 $(1,0,0)$、$(0,0,-1)$。在 $t=0$ 两者同为一次，分别给正块、负块的定义型。在 $t\ge1$ 次数分别为 $3t-1,3t+1$。仅第一型最低，减去真空权后为 $(1-t,-t,-t)$，反读其负部得到 $(t,t,t-1)$ 并去掉末零。负签差用互为逆否的两型作同一计算。最后 $D_3$ 的正根半和为 $(2,1,0)$，加上 $V$ 的最高权 $(1,0,0)$，再按已发生的总维数添加尾段。
-\end{proofnote}
-
-\section{不预设自对偶时的逐层检查}\label{sec:T-skewSmallSignatures}
-
-\begin{corollary}[用小维数签名分别控制正负方向]\label{T-quaternionicAsymmetric}
-\uses{T-quaternionicSmallTower,T-fixedSignature,T-persistence,T-restrict,T-smooth,T-graph}
-写唯一小塔的首次签名为 $(P,Q)$，即 $a=P-Q$ 且 $u=P+Q\le n$。若 $(p,q)$ 上有代数商，则
-\[
- \begin{array}{ll}
- q\ge n-P & (p-q>a),\\
- p\ge n-Q & (p-q<a).
- \end{array}
-\]
-特别地，若 $Q=0$，每个 $t\le0$ 且 $t<a$ 的塔首现恰为 $|t|+2n$，两图在该源的这些塔逐层一致。$P=0$ 时对称。
-\record{T-quaternionicAsymmetric}{Signed form of the contraction bound with the unique small occurrence and stable nonvanishing}{howe.quaternionicAsymmetric}
-\evidence{derived}
-\audit{未对小塔以外的源端作自对偶假设。两个半空间的界不同，不能只记 $|a|$ 而丢掉正负方向。}
-\end{corollary}
-\begin{proofnote}{T-quaternionicAsymmetric}{complete}
-若 $t=p-q>a$，则 $p+q\ge 2n-u+t-a=2n-2P+p-q$。消去 $p$ 即得第一个界。若 $t<a$，改用 $2n-u+a-t=2n-2Q-p+q$，消去 $q$。当 $Q=0$ 且 $t\le0$、$t<a$，第二个界正是 $\min(p,q)\ge n$。光滑稳定发生和限制在此处取等，再由图唯一性识别伙伴。交换两块得到最后的结论。
-\end{proofnote}
-
-\begin{example}[斜维数三的小签名与两侧候选层]\label{T-oStarSixWindows}
-\uses{T-quaternionicAsymmetric,T-quaternionicSmallTower,T-compactGraph,T-fixedSignature,T-cosetConservation,T-persistence}
-取 $n=3$。若 $a<0$，先用逆否及交换签名化到 $a>0$。表中列出 $a\ge0$ 时小签名的所有整数候选及代数发生所必需的 $j=\min(p,q)$ 下界。中栏按 $t=0,1,\ldots,a-1$ 顺列，空区间以横线标记。
-\[
- \begin{array}{c|c|c|c|c}
- (P,Q)&a&t<0&0\le t<a&t>a\\\hline
- (0,0)&0&3&-&3\\
- (1,1)&0&2&-&2\\
- (1,0)&1&3&3&2\\
- (2,1)&1&2&2&1\\
- (2,0)&2&3&3,2&1\\
- (3,0)&3&3&3,2,1&0
- \end{array}
-\]
-在 $t=a$ 已知首现为 $j=Q$。其余各列中，比较两张图只须看不小于表值的 $j=1,2$，且至少有一座邻塔首现已由守恒取等。
-\record{T-oStarSixWindows}{All nonnegative pairs with P at least Q and sum at most three; Bao Lem. 3.4 and Sun--Zhu (88) for swapping signatures}{howe.oStarSixWindows}
-\evidence{derived}
-\audit{表列必要条件，不断言每行均由某个给定参数实现。表值零时紧端图比较仍有效，却未判定某个具体源在紧端是否出现。}
-\end{example}
-\begin{proofnote}{T-oStarSixWindows}{complete}
-代数发生的换号用 Bao 引理 3.4，光滑换号用 Sun--Zhu (88) 和保持性。$P\ge Q\ge0$ 且 $P+Q\le3$ 只给表列六种。负签差用 $j=p\ge3-Q$，中间用 $j=p-t\ge3-Q-t$，右侧用 $j=q\ge3-P$。$j=0$ 用紧端，$j\ge3$ 用稳定范围。小塔在首现前两图都空，自首现起两图都有同一伙伴。相邻塔的陈述用小塔定理。
-\end{proofnote}
-
-\begin{example}[紧端平凡型产生的非自对偶源]\label{T-compactVacuumNeighbor}
-\uses{T-compactGraph,T-quaternionicLengths,T-quaternionicSmallTower,T-quaternionicAsymmetric,T-quaternionicEqualityPair,H-contragredient}
-在 $n\ge2$、目标签名 $(n,0)$ 处，令 $\pi$ 为紧端 $Sp(n)$ 的平凡表示在 $O^*(2n)$ 的伙伴，取标准分裂。则 $\pi\not\simeq\pi^\vee$，且
-\[
- A_n=N_n=n,\qquad A_{n-1}=N_{n-1}=n+1,\qquad
- A_t=N_t=|t|+2n\quad(t\le0).
-\]
-在 $O^*(6)$ 上这给出一例小签名 $(3,0)$、左邻签名 $(3,1)$、平衡塔首现签名 $(3,3)$ 的实际源。
-\record{T-compactVacuumNeighbor}{Compact occurrence, Bao Thm. 3.1 and Lem. 3.2, and the two possible neighbours of the small tower}{howe.compactVacuumNeighbor}
-\evidence{derived}
-\audit{平凡的是紧端表示。斜端伙伴含行列式的 $n$ 次幂，故并非普通平凡源。}
-\end{example}
-\begin{proofnote}{T-compactVacuumNeighbor}{complete}
-常数多项式乘真空在紧端按平凡字符作用，因为连通半单群 $Sp(n)$ 没有非平凡连续字符。故该紧型在次数零发生，紧投影与图定理给伙伴。按最低次数型对应，伙伴含 $U(n)$ 型 $(n,\ldots,n)$。整个 Fock 模的长度界又给每个紧型的末坐标都不小于 $n$，故逆否的紧型与它不相交。此处 $p+q=n$，同一签差无更小目标，因而 $(P,Q)=(n,0)$。
-
-两个邻塔中至少一座须在总维数 $n+1$ 发生。若签差是 $n+1$，唯一可能的目标为 $(n+1,0)$，全部紧型末坐标必须至少是 $n+1$，与已知的真空型矛盾。故在签差 $n-1$ 取等，解得 $(p,q)=(n,1)$。其余 $t\le0$ 的公式由有向界得到。
 \end{proofnote}

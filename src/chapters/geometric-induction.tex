@@ -1,0 +1,581 @@
+\chapter{Comparing geometric and algebraic induction}
+
+The full-flag calculation starts with an orbit coefficient. The partial-flag calculation starts with a Levi module. To compare them, record the change of equivariance, twisting parameter, relative canonical line and cohomological degree. For an inducing character these choices determine the geometric realization of $A_{\mathfrak q}(\lambda)$. The inverse problem of reading the input from the output has additional hypotheses.
+
+\section{Partial flags and one-dimensional inducing data}\label{sec:Q-partialGeometry}
+
+\begin{theorem}[FPP 左导函子的相反抛物换算]\label{Q-oppositeDictionary}
+\uses{Q-shift,HD-leviSupport}
+在 DM 的有限覆盖对中，固定 $\theta$ 稳定抛物 $P$ 及相容 Levi $L$。在本书 KV 记号中取 $\overline{\mathfrak q}=\mathfrak p$（此处 $\mathfrak p=\operatorname{Lie}P$），$\mathfrak u$ 为其相反幂零根。取同一复化紧群及 $J=K_L$。投影 $\mathfrak u\to\mathfrak g/\mathfrak p$ 是 $J$ 及 $\mathfrak l$ 等变同构，故 $\det(\mathfrak g/\mathfrak p)=\bigwedge^{\mathrm{top}}\mathfrak u$ 且 $\rho_P=\rho_{\mathfrak u}$。此外 $\mathfrak k/(\mathfrak k\cap\mathfrak p)\simeq\mathfrak k\cap\mathfrak u$，故 $\dim(K/K_P)=S$。在这些共同选择下，DM 的左导 $L_j$ 即 Q-directions 中的 $\mathcal L_j$。有限中心覆盖的核在行列式线上作用平凡；固定核字符的输入仍落在同一核字符分量。
+\record{Q-oppositeDictionary}{Davis--Mason-Brown 2411.01372v1, pp.3--4; Knapp--Vogan V.1; Levi-equivariant projection}{cohomology.oppositeDictionary}
+\evidence{derived}
+\audit{幂零根在行列式线上作用平凡，由其作用的迹为零。比较还需同一实际紧群和有限核的作用；只给 Lie 代数同构时不能认同两个函子。}
+\end{theorem}
+\begin{proofnote}{Q-oppositeDictionary}{complete}
+\uses{Q-directions,Q-shift}
+取 $J$ 稳定的 Levi 及相反分解 $\mathfrak g=\mathfrak u\oplus\mathfrak p$。对 $\mathfrak l$ 与 $J$ 该分解等变，故投影把 $\mathfrak u$ 的权（连同重数）与 $\mathfrak g/\mathfrak p$ 的权一一对应，得到半和与行列式线的识别。$\mathfrak p$ 的幂零根基在商上按幂零算子作用，在其行列式上微分为迹零，与两书使用的平凡幂零作用一致。$\theta$ 保持两直和项，取 $+1$ 特征空间得 $\mathfrak k=(\mathfrak k\cap\mathfrak u)\oplus(\mathfrak k\cap\mathfrak p)$，给出相同的中度数。在此识别下，两左导构造先对同一 Levi 输入张量同一行列式线，再沿 $U(\mathfrak p)\to U(\mathfrak g)$ 诱导，最后施同一限制函子的左伴随的左导函子。逐步自然同构给出函子同构。对于在 $J$ 内的有限中心核 $D$，它在 $\mathfrak g$ 和行列式上的伴随作用为恒等；中心元素在 Bernstein 函子前后的作用相容（由限制与左伴随的自然性）。在 $D$ 的字符 $\chi$ 对应的中心投影像中取分解后的分辨率，取导后仍在同一分量。这样仅用两种构造的定义，免去借分类间接比较的步骤。
+\end{proofnote}
+
+\begin{theorem}[从 Levi 旗簇直像计算各次左导模]\label{Q-partialFlagComparison}
+\uses{Q-geoSections,Q-oppositeDictionary,HD-coverpair}
+先取连通线性群，使用 Davis--Vilonen 的复群与左模记号。取 $P$ 满足 $\mathfrak p_P=\operatorname{Lie}P=\overline{\mathfrak q}$，在 $Y=G_{\mathbb C}/P$ 上取对应的 $\theta$ 不动点 $y$。令 $\pi:X\to Y$ 为全旗到部分旗的投影，$K_P=K\cap P$，$K_L=K\cap L_{\mathbb C}$。则 $O=Ky$ 闭，
+\[
+ X_L=\pi^{-1}(y),\qquad
+ i:K\times_{K_P}X_L=\pi^{-1}(O)\hookrightarrow X,\qquad
+ \dim O=S.
+\]
+给定 $X_L$ 上 Levi 参数 $\xi_L$ 的 $K_L$ 等变 Harish--Chandra 层 $\mathcal M$，设 $\xi_L$ 对 Levi 整占优（在整根系上占优）。记 $\mathcal M_K$ 为在上述关联丛上由 $\mathcal M$ 诱导的等变层。令 $Z=\Gamma(X_L,\mathcal M)$。则 $i_*\mathcal M_K$ 的参数为 $\xi_L+\rho_{\mathfrak u}$，且
+\[
+ \mathcal L_j(Z)\simeq H^{S-j}(X,i_*\mathcal M_K).
+\]
+\record{Q-partialFlagComparison}{Davis--Vilonen, arXiv:2309.13215, section 8.2, pp.58--59, Prop. 8.4; compare Milicic--Pandzic 5.3 and HMSW I 4.3}{cohomology.partialFlagComparison}
+\evidence{source}
+\audit{几何直像为左微分模的闭嵌入直像。此处取的是相反抛物。一般 Levi 纤维未由全旗簇上的点直像引理直接处理。若 Levi 高次截面不消失，必须保留导出对象。}
+\end{theorem}
+\begin{proofnote}{Q-partialFlagComparison}{reference}
+$K_P$ 是 $K$ 的抛物，故轨道完备且闭。沿 $K\to K/K_P$ 的下降给关联丛，其中 $K_P$ 的幺幂根基在 Levi 旗上通过平凡商作用。$T_yO=\mathfrak k/(\mathfrak k\cap\overline{\mathfrak q})$ 具有维数 $S$。$\mathfrak g/\mathfrak p_P$ 与 $\mathfrak u$ 作 Levi 模同构，故 DV 的行列式线与 KV 左导定义一致。几何截面同左导函子的交换及 $S-j$ 的次数是 DV 8.4 的文献输入。DV 指向 HMSW I 4.3 等来源，书中尚未从等变伴随逐步推出整个部分旗簇公式。
+\end{proofnote}
+
+\begin{corollary}[几何上何时得到实际的诱导模]\label{Q-AqLocalization}
+\uses{Q-AqDefinition,Q-partialFlagComparison,Q-weakGood,Q-fair,Q-AqGood}
+在前条几何范围内，若 $\xi_L+\rho_{\mathfrak u}$ 对全群亦整占优，则 $\mathcal L_j(Z)=0$ 对 $j\ne S$，且 $\mathcal L_S(Z)=\Gamma(X,i_*\mathcal M_K)$。若 $Z=\mathbb C_\lambda$，并另有 KV 弱好或一维弱公平定理的假设，则
+\[
+ A_{\mathfrak q}(\lambda)\simeq\Gamma(X,i_*\mathcal M_K),\qquad
+ \xi_L=\lambda+\rho_{\mathfrak l}.
+\]
+尤其对可代数化的 Levi 线，在 DV 左模的占优约定中，可用该字符线张量 Levi 旗簇的平凡联络，扭曲参数同时平移 $\lambda$。
+\record{Q-AqLocalization}{Davis--Vilonen 8.4 and following paragraph; KV 0.50, 0.53; character twist on the Levi flag variety}{cohomology.AqLocalization}
+\evidence{derived}
+\audit{一维线输入先在 Levi 旗上实现。若仅给李代数微分，应先核对积分性与等变结构。奇异占优参数下截面仍可能为零。不可把全旗点的纤维字符直接代入一般 Levi 公式。}
+\end{corollary}
+\begin{proofnote}{Q-AqLocalization}{complete}
+全群整占优给高次截面消失，负次因直像是放在零次的层而消失，因此只留 $S-j=0$。可代数化时，来自整个 Levi 的字符给底层平凡而等变结构扭转的线丛，平凡联络的常数截面变为该一维模，微分作用增加 $\lambda$。由左、右导中度数比较，取回定义中的右导模。严格好时非零性另见 \ref{Q-AqGood}。
+\end{proofnote}
+
+\begin{proposition}[A fixed central character model for the geometric comparison]\label{Q-geometricCenter}
+\uses{Q-centerReduction,Q-geoAdjoint,Q-geoSections,C-linearProduct,H-exactTypes}
+For a connected linear group $G$, use $Z\times G_s\to G$ as in \ref{C-linearProduct}. Fix an actual character $\zeta$ of $Z$ and put $D_0=Z\cap G_s$. Work on the semisimple flag variety, using the Miličić--Pandžić categories for the semisimple pair and the complexifications of $K_s$ and $J_s=K_s\cap L_s$. Take the summands where each $d\in D_0$ acts by $\zeta(d)$. Restriction, its geometric right adjoint, derived sections and regular localization preserve these summands. With $Z$ acting externally by $\zeta$, the resulting ordinary cohomology modules descend to $G$ or to the corresponding compatible pair. In particular this construction computes the right derived modules of \ref{Q-centerReduction} from the semisimple calculation.
+\record{Q-geometricCenter}{Milicic--Pandzic, p.210 and Theorems 4.6--4.7, pp.236--237, applied to the semisimple factor. Finite central character summand by exact projectors}{cohomology.geometricCenter}
+\evidence{derived}
+\audit{Throughout the connected reductive applications the geometric comparison with fixed character means this semisimple model with the external center restored. No assertion about deleting a positive dimensional stabilizer from an entire equivariant derived category is required.}
+\end{proposition}
+\begin{proofnote}{Q-geometricCenter}{complete}
+The central vector directions lie in every Levi and do not change the flag variety. The finite group $D_0$ lies in both compact groups. Its elements act trivially by conjugation on all Lie algebras and on the flag variety and the twisted operators. Thus the averaging idempotent
+\[
+ |D_0|^{-1}\sum_{d\in D_0}\zeta(d)^{-1}d
+\]
+commutes with differentials, infinitesimal homotopies and restriction. This gives a direct sum decomposition before passage to the derived category and preserves quasi-isomorphisms. For the right adjoint, maps from any other summand vanish by the adjunction, hence the other summand of the output is zero. Sections and localization commute with the finite central action on their coefficient objects. Tensoring their module outputs with $\zeta$ kills the action of each kernel element $(d,d^{-1})$, which is exactly the descent condition. For the one-dimensional Levi input the comparison of the resulting cohomology groups is then \ref{Q-centerReduction} degree by degree.
+\end{proofnote}
+
+\begin{theorem}[Geometric induction of an admissible line and concentration of sections]\label{Q-AqGeometricObject}
+\uses{Q-coinducedCenter,Q-geoToClassical,Q-geoSections,Q-AqGood,Q-reductiveCharacter,Q-centerReduction,Q-geometricTypeFormula,Q-geometricCenter}
+Take the connected linear semisimple setting of \ref{Q-AqGood}, or the connected reductive setting of \ref{Q-reductiveCharacter} using exactly the fixed-character model of \ref{Q-geometricCenter}. Let $\mathbb C_\lambda$ be an actual admissible unitary line and $M$ its determinant-normalized coinduced module. Put $\xi=\lambda+\rho$ and $H=J_{\mathbb C}$, writing $K$ for the complexified compact group. The parameter is regular. The objects
+\[
+ \mathcal B_\lambda=L\Delta_\xi^H\,\iota M,\qquad
+ \mathcal G_\lambda=\mathsf Z^{\mathrm{geo}}_{K,H,\xi}\mathcal B_\lambda
+\]
+satisfy
+\[
+ R\Gamma_X\mathcal G_\lambda\simeq\iota A_{\mathfrak q}(\lambda)[-S],
+ \qquad
+ \mathcal G_\lambda[S]\simeq
+ L\Delta_\xi^K\,\iota A_{\mathfrak q}(\lambda).
+\]
+We use $C[n]^j=C^{j+n}$. In the reductive case the geometric identities take place in the stated semisimple summand, with the character $\zeta$ restored on the module side.
+\record{Q-AqGeometricObject}{Milicic--Pandzic Theorems 4.6--4.7; KV 0.50--0.51 with the Vogan--Zuckerman (5.1) line condition and parabolic center calculation}{cohomology.AqGeometricObject}
+\evidence{derived}
+\audit{The comparison is made in the exact central quotient. The regularity argument uses the admissibility of the actual Levi line. Weakly fair parameters alone need not give the required regularity or nonvanishing.}
+\end{theorem}
+\begin{proofnote}{Q-AqGeometricObject}{complete}
+For a radical root $\alpha$ the inequalities in \ref{Q-AqGood} imply $\operatorname{Re}\langle\xi,\alpha^\vee\rangle>0$. For a positive Levi root the line is trivial on the derived Lie algebra of the Levi, so the pairing equals the strictly positive pairing with $\rho$. Thus $\xi$ is regular. The center acts on $M$ through the exact quotient by \ref{Q-coinducedCenter}. Regular localization gives $R\Gamma_X\mathcal B_\lambda\simeq\iota M$.
+
+By \ref{Q-geoToClassical}, the degree $j$ cohomology of $R\Gamma_X\mathcal G_\lambda$ is $\mathcal R^j(\mathbb C_\lambda)$. Good range vanishing leaves only degree $S$, with value $A_{\mathfrak q}(\lambda)$. Truncate to cycles in degree $S$ and then project to the cohomology object. The first subcomplex is stable under the degree $-1$ homotopies and the projection sends them to zero. Both maps are equivariant quasi-isomorphisms. This gives the first isomorphism. Applying inverse regular localization gives the second. In the reductive case apply these steps in the finite central summand of \ref{Q-geometricCenter} and use \ref{Q-centerReduction} to recover the original module.
+\end{proofnote}
+
+\begin{corollary}[与部分旗闭支撑模型的比较]\label{Q-AqCompareFlags}
+\uses{Q-AqGeometricObject,Q-AqLocalization,Q-partialFlagComparison,Q-oppositeDictionary,Q-geoSections,Q-geometricCenter}
+在上条情形再满足 \ref{Q-AqLocalization} 的 Davis--Vilonen 假设，给定 Levi 层 $\mathcal M$ 实现同一实际字符，使用同一精确中心商与 $K$ 作用。令 $\mathcal F=i_*\mathcal M_K$ 为部分旗闭轨道逆像上的直像。则
+\[
+ R\Gamma_X^{\rm DV}\mathcal F
+ \simeq \iota A_{\mathfrak q}(\lambda)
+ \simeq R\Gamma_X^{\rm MP}\bigl(\mathcal G_\lambda[S]\bigr).
+\]
+经 $L\Delta_{\xi}^{\rm MP}R\Gamma_X^{\rm DV}$ 输送后，$\mathcal F$ 与 $\mathcal G_\lambda[S]$ 同构。若已经把两侧扭曲算子层、旗簇和等变作用识别为同一模型，此式直接给出
+$\mathcal F\simeq\mathcal G_\lambda[S]$。
+\record{Q-AqCompareFlags}{Comparison through common derived global sections; Davis--Vilonen 2309.13215 Prop. 8.4 and Milicic--Pandzic 4.6--4.7}{cohomology.AqCompareFlags}
+\evidence{derived}
+\audit{唯一需要的群侧输入是同一实际模的比较及相应消失。此法没有把点稳定子、部分旗抛物与紧 Levi 三个子群相等化，也没有从伴随单独重证 DV 8.4。奇异时不能从截面同构反推层同构。 For a connected reductive group the geometric comparison is taken on the semisimple factor in \ref{Q-geometricCenter}. To compare the two objects directly, the central character and the twist conventions must both agree.}
+\end{corollary}
+\begin{proofnote}{Q-AqCompareFlags}{complete}
+取 $\mathrm{Lie}(P)=\overline{\mathfrak q}$。DV 左导公式给 $H^{S-j}(X,\mathcal F)=\mathcal L_j(\mathbb C_\lambda)$，全群整占优给全部正次截面消失。中度数由 KV 左右比较等于定义所用的 $\mathcal R^S$。因而第一个复形只在零次有此模。几何右伴随对象由 \ref{Q-AqGeometricObject} 向左移 $S$ 次后有同一导出截面。现在在共同模范畴上用 MP 正则定位。若两侧已经是同一模型，其单位与余单位给出最后的对象同构。
+\end{proofnote}
+
+\begin{corollary}[几何输入给出的特征标及正型]\label{Q-AqGeometricTrace}
+\uses{Q-AqGeometricObject,Q-reductiveCharacter,Q-AqFundamental,C-linearTrace,C-linearDictionary,C-positiveCone,H-unitaryCompletion}
+在 \ref{Q-AqGeometricObject} 的假设下，把等变复形的导出截面按上同调取实际分布迹，记
+\[
+ \Theta_X(\mathcal G_\lambda)=
+    \sum_j(-1)^j\Theta_{H^j(R\Gamma_X\mathcal G_\lambda)} .
+\]
+则 $(-1)^S\Theta_X(\mathcal G_\lambda)=\Theta_{A_{\mathfrak q}(\lambda)}$ 是非零正型分布。对半单因子的基本 Cartan，按 \ref{Q-AqFundamental} 的交错和分母写未校正的 $\Theta_X$ 时，总符号为 $(-1)^{S+R}$。连通约化群还须乘中心字符 $\zeta$。
+\record{Q-AqGeometricTrace}{Cohomological shift, the Vogan--Zuckerman fundamental Cartan formula (6.4) and trace positivity}{cohomology.AqGeometricTrace}
+\evidence{derived}
+\audit{这是导出截面的分布迹。它不把旗簇上局部系统的纤维迹当作群特征标，也未由基本 Cartan 单独断言全群唯一性。 全部 Cartan 与标准基的比较见 \ref{AT-geometricAqComparison}。 To identify the label without a standard character matrix, use \ref{Q-geometricAqLabel}.}
+\end{corollary}
+\begin{proofnote}{Q-AqGeometricTrace}{complete}
+截面集中于第 $S$ 次，故交错迹只差 $(-1)^S$。由非零不可约性和正定型的整体化得正型，由简单特征标的线性无关性得非零。基本 Cartan 的交错和已有 $(-1)^R$，二者相乘给总符号。中心因子按 \ref{Q-reductiveCharacter} 搬运。
+\end{proofnote}
+
+\section{Opposite parabolics and the two duals}\label{sec:Q-normalizedDuals}
+
+\begin{theorem}[归一化左导模的两种对偶]\label{Q-normalizedDuals}
+\uses{Q-directions,Q-oppositeDictionary}
+取 KV 的相容约化对、抛物 $\mathfrak q=\mathfrak l+\mathfrak u$、共用 Levi 的相反抛物 $\mathfrak q^-=\mathfrak l+\mathfrak u^-$ 与实际紧组对 $J\subset K$。假定存在 $\mathfrak l$ 及全 $J$ 不变的非退化配对 $\mathfrak u\times\mathfrak u^-\to\mathbb C$。写 $\vee$ 为在相应紧群上取有限向量的复线性逆否。对每个 $j$ 和 Levi 模 $Z$ 有自然同构
+\[
+ (\mathcal L_{\mathfrak q,j}Z)^\vee \simeq \mathcal R_{\mathfrak q^-}^{\,j}(Z^\vee).
+\]
+若给定的实结构使实共轭交换 $\mathfrak q$、$\mathfrak q^-$，保持 Levi 并与紧群作用相容，则对同一度数的紧有限 Hermitian 对偶 $h$ 有
+\[
+ (\mathcal L_{\mathfrak q,j}Z)^h \simeq \mathcal R_{\mathfrak q}^{\,j}(Z^h).
+\]
+\record{Q-normalizedDuals}{KV, Thm. 3.1, pp.181--182; V.1 (5.2)--(5.5); VI.3 (6.18)--(6.28), pp.409--412}{cohomology.normalizedDualParabolics}
+\evidence{derived}
+\audit{这里的 Levi 与分支作用均须实际辨认。两式比较相同度数，不涉及互补度数的定向线。在既有范畴另证同输入左右中度数相等时才可直接换用该比较。}
+\end{theorem}
+\begin{proofnote}{Q-normalizedDuals}{complete}
+第一步写 $D_{\mathfrak u}=\bigwedge^{\mathrm{top}}\mathfrak u$。受全 $J$ 保持的配对给 $D_{\mathfrak u}^\vee=D_{\mathfrak u}^{*}\simeq D_{\mathfrak u^-}$。标准诱导沿 $\mathfrak q^-$，其输入是将 $Z\otimes D_{\mathfrak u}$ 以平凡幂零作用延拓到 $\mathfrak q^-$ 所得的模。按 KV 3.1 的零次式，此代数诱导的 $J$ 有限逆否是沿同一 $\mathfrak q^-$ 余诱导上述输入的逆否。后者就是从 $Z^\vee\otimes D_{\mathfrak u^-}$ 平凡延拓的模，已具有相反抛物右导函子所需的顶外幂。对改变紧群的第二步再用 3.1，$(\Pi_j W)^\vee=\Gamma^j(W^\vee)$。零次证明是张量与 Hom 伴随并用转置变换作用，取导利用紧有限逆否正合且送投射到内射。两次同构合成即得第一式。在第一式中再取复共轭，根空间、余诱导及其微分按实结构搬运；共轭是正合等价，保内射，故也与各次导函子相容。它将 $\mathfrak q^-$ 送到 $\mathfrak q$，将有限线性逆否送到有限 Hermitian 对偶，得到第二式。
+\end{proofnote}
+
+\begin{corollary}[给定覆盖核字符的对偶检验]\label{Q-sectorDualTest}
+\uses{Q-normalizedDuals,Q-oppositeDictionary,Q-weakGood}
+设 $D\subset J$ 是有限中心覆盖核，对 Lie 代数作用平凡。若 $Z$ 有指定核字符 $\eta$，则归一化诱导保持 $\eta$。其线性逆否位于 $\eta^{-1}$ 扇区，Hermitian 对偶位于 $\eta$ 扇区。若 $\eta^2\ne1$ 且输出非零，用线性逆否并保持原输入及核字符的识别不可能存在。若有 $Z\simeq Z^h$ 的实际不变非退化 Hermitian 配对诱导的相容同构，则上条第二式的右侧可换作 $\mathcal R_{\mathfrak q}^{\,j}(Z)$。
+\record{Q-sectorDualTest}{KV, VI.2--3; scalar calculation on finite central kernels}{cohomology.coverKernelUnderDuals}
+\evidence{derived}
+\audit{保留核字符是比较输入的必要检验。对阶二核，逆字符相同并不自动给出逆否同构；对一般有限覆盖也不预设弱好范围定理已移植。}
+\end{corollary}
+\begin{proofnote}{Q-sectorDualTest}{complete}
+两边行列式线均由伴随表示取得，$D$ 的作用平凡。归一化和换紧群保持输入标量，见 \ref{Q-oppositeDictionary}。在线性泛函的逆群作用中核元素给 $\eta(d)^{-1}$，共轭泛函则给 $\overline{\eta(d)^{-1}}=\eta(d)$，因 $D$ 有限而字符值为单位数。不同标量之间的相容线性映射只可能为零。最后沿 \ref{Q-normalizedDuals} 施函子于所给的输入同构即可；在弱好比较定理另行适用时，中度数同输入左右比较本身也可由 \ref{Q-weakGood} 获得。
+\end{proofnote}
+
+\begin{example}[四重覆盖上两种对偶的紧权检验]\label{Q-fourfoldDualWeights}
+\uses{Q-sectorDualTest,Q-directions}
+在 $SL(2,\mathbb R)$ 的连通四重覆盖上，用 $s\mapsto s^4$ 描述提升旋转群到原紧环面的映射。取紧 Cartan Borel 使 $\mathfrak u$ 的权为 $8$，以实际字符 $s\mapsto s$ 输入。在归一化左导模中紧权为 $9+8n$（$n\ge0$），线性逆否的权为 $-9-8n$，Hermitian 对偶为 $9+8n$。中心核生成元 $i$ 在两种对偶中分别作用为 $-i$ 与 $i$。
+\record{Q-fourfoldDualWeights}{Direct PBW calculation on the fourth rotation cover}{cohomology.fourfoldDualWeightTest}
+\evidence{derived}
+\audit{该计算直接在实际紧群与复 Lie 代数构成的 HC 对中进行，不假定任意覆盖有旗簇上的解析局部化。}
+\end{example}
+\begin{proofnote}{Q-fourfoldDualWeights}{complete}
+紧群在两侧相同，$S=0$。底群的正根权为 $2$，提升到四重覆盖后变成 $8$。顶外幂把生成向量的输入权 $1$ 移到 $9$。沿相反 Borel 诱导，由 PBW，正根生成元的各个幂作用于该向量给一组基，每次增加 $8$。取旋转圈的有限线性逆否逐个使权变号，再取共轭又使这些权变号；同一基底上不同核标量因而不能由等变同构识别。
+\end{proofnote}
+
+\section{Recognizing parabolic data by Borel homology}\label{sec:Q-borelRecognition}
+
+\begin{definition}[The Borel and its coefficient for the submodule convention]\label{Q-detectingLine}
+\uses{AT-openParameters,AT-vzShift,AT-twoInductions,AT-openClassification,L-induce,Q-directions}
+Fix an actual Langlands parameter $\Gamma=(H,\gamma,R^+_{i\mathbb R})$ of \ref{AT-openParameters}. Write $H=TA$, $L=Z_G(T^0)$, $J=K\cap L$. Choose $\mathfrak q=\mathfrak l+\mathfrak u$ of type VZ and $B_L$ of type L as in \ref{AT-twoInductions}. Take $\mathfrak b_L^-$ to be the complexified Lie algebra of the opposite real minimal parabolic $B_L^{\rm op}$ of $L$, with radical $\mathfrak v^-$. Set
+\[
+ \mathfrak b=\mathfrak b_L^-+\mathfrak u,\qquad
+ \mathfrak n=\mathfrak v^-\ltimes\mathfrak u,\qquad
+ s=\dim_{\mathbb C}(\mathfrak u\cap\mathfrak k).
+\]
+Let $\ell_\Gamma$ be the $(\mathfrak b,T)$ line trivial on $\mathfrak n$ and given on $H$ by
+\[
+ \chi_\Gamma=\gamma_{\mathfrak q}\,
+      \delta_{B_L^{\rm op}}^{1/2}|_H\,\det(\mathrm{Ad}|_{\mathfrak u})|_H .
+\]
+Regard $\mathfrak n$ as the positive radical of $\mathfrak b$ and write $\rho_{\mathfrak b}$ for that half-sum. Then $d\chi_\Gamma=d\gamma+\rho_{\mathfrak b}$, since the three summands are $d\gamma-\rho(\mathfrak u)$, $\rho(\mathfrak v^-)$ and $2\rho(\mathfrak u)$.
+\record{Q-detectingLine}{ALTV 1212.2192v5, (9.3d--i) and Theorem 9.4, pp.50--52, with the normalization of Q-directions}{cohomology.detectingLine}
+\evidence{derived}
+\audit{The determinant retains its actual sign on components. The square root of the real modulus is positive. A weight of $\mathfrak h$ alone does not define this line. The opposite choice concerns the real parabolic inside $L$, while $\mathfrak q$ is kept fixed.}
+\end{definition}
+
+\begin{lemma}[Exact coinduction for a fixed compact group]\label{Q-exactCoinduction}
+\uses{Q-directions,H-pair,H-exactTypes,J-componentExt}
+In the full categories of compatible modules for $(\mathfrak q,J)$ and $(\mathfrak g,J)$, the right adjoint of restriction is the exact functor
+\[
+ C_J(Y)=\operatorname{Hom}_{U(\mathfrak q)}(U(\mathfrak g),Y)_{J\text{-finite}},
+ \qquad (Xf)(u)=f(uX).
+\]
+Here $J$ acts on values and inversely on arguments. In particular
+$\operatorname{Ext}^a_{(\mathfrak g,J)}(V,C_J(Y))
+\simeq\operatorname{Ext}^a_{(\mathfrak q,J)}(V,Y)$.
+\record{Q-exactCoinduction}{Evaluation adjunction and PBW with a compact invariant complement}{cohomology.exactCoinduction}
+\evidence{derived}
+\audit{The locally finite part of a product cannot be replaced by a direct sum of its finite-degree pieces. Exactness here follows from an equivariant section on the coefficient space.}
+\end{lemma}
+\begin{proofnote}{Q-exactCoinduction}{complete}
+Evaluation at $1$ has inverse on morphisms $a\mapsto(v\mapsto[u\mapsto a(uv)])$. The resulting Hom vectors are $J$-finite because $v$ is. The derivative of the compact action on a map $f$ at $Y_0\in\mathfrak j$ equals
+$Y_0 f(u)-f([Y_0,u])=f(uY_0)$, as required. Choose a $J$-invariant complement $E$ of $\mathfrak q$ in $\mathfrak g$. PBW symmetrization identifies $U(\mathfrak g)$ with $U(\mathfrak q)\otimes S(E)$ as a left module with $J$ action. Thus the underlying Hom space before taking finite vectors is $\operatorname{Hom}_{\mathbb C}(S(E),Y)$. Every epimorphism on inputs has a $J$-linear section by compact semisimplicity. Postcomposition with the section preserves finite vectors and proves surjectivity. Left exactness follows from adjunction. As a right adjoint to exact restriction, $C_J$ preserves injectives. Apply it to an injective resolution to get the Ext formula.
+\end{proofnote}
+
+\begin{lemma}[The compact picture as an exact right adjoint for a Borel pair]\label{Q-borelAdjunction}
+\uses{Q-detectingLine,S-man,L-compactTypes,L-evaluateJet,H-exactTypes,H-pair}
+Restriction from $(\mathfrak q,J)$ to $(\mathfrak b,T)$ has an exact right adjoint $F$. Its underlying $J$-module consists of the right $J$-finite functions $f:J\to W$ with $f(tj)=t f(j)$ for $W$ a compatible $(\mathfrak b,T)$ module. Functions are finite sums of representative functions with vector coefficients. For $Z_-=\operatorname{Ind}_{B_L^{\rm op}}^L\gamma_{\mathfrak q}$ taken on compact finite vectors,
+\[
+ F(\ell_\Gamma)\simeq Z_-\otimes\det\mathfrak u
+\]
+as $(\mathfrak q,J)$ modules with $\mathfrak u$ acting trivially.
+\record{Q-borelAdjunction}{Iwasawa decomposition and evaluation adjunction in the compact picture, extended here to all compatible Borel coefficients}{cohomology.borelAdjunction}
+\evidence{derived}
+\audit{The compact group is the full $J$, and $T=J\cap B_L^{\rm op}$ may be disconnected. The proof uses only the infinitesimal Borel action and the actual compact action on general coefficients.}
+\end{lemma}
+\begin{proofnote}{Q-borelAdjunction}{complete}
+Iwasawa decomposition in $L$ gives $\mathfrak q=\mathfrak b+\mathfrak j$ and $\mathfrak b\cap\mathfrak j=\mathfrak t$. Choose a $T$-stable linear splitting of addition from $\mathfrak b\oplus\mathfrak j$. Write $\mathrm{Ad}(j)X=B_X(j)+Y_X(j)$ in that splitting. For $Y\in\mathfrak j$ let $\partial_Y$ differentiate along $\exp(tY)j$, extended complex linearly. Define
+\[
+ (D_X f)(j)=B_X(j)f(j)+\partial_{Y_X(j)} f(j).
+\]
+An overlap in $\mathfrak t$ cancels by the covariance equation. The formula preserves covariance by the $T$-stable splitting, and it preserves representative functions because all coefficient functions of the adjoint action are representative functions. Right translation by $a$ conjugates $D_X$ to $D_{\mathrm{Ad}(a)X}$, and for $X\in\mathfrak j$ it gives the differential of the right action.
+
+For clarity, put $B=B_X$, $Y=Y_X$, $C=B_{X'}$, $Z=Y_{X'}$. The multiplication and vector field parts of $[D_X,D_{X'}]$ are
+\[
+ [B,C]+\partial_Y C-\partial_Z B,\qquad
+ -[Y,Z]+\partial_Y Z-\partial_Z Y,
+\]
+where derivatives of coefficients are pointwise directional derivatives. The minus sign is the bracket sign of right invariant vector fields. Their sum is $[B,C]-[Y,Z]+[Y,C+Z]-[Z,B+Y]=[B+Y,C+Z]$. Independence of splitting proves the representation identity.
+
+Evaluation at $1$ intertwines $\mathfrak b$ and $T$. For a $(\mathfrak b,T)$ map $a:V\to W$, the inverse adjunct sends $v$ to $j\mapsto a(jv)$. The displayed differential gives $a(jXv)$, proving compatibility. Surjections split $T$-linearly and the section applied to values lifts every finite function, proving exactness. For $\ell_\Gamma$, the radical $\mathfrak u$ acts by zero even after conjugating by $J$. On $\mathfrak l$ the formula is the differentiated normalized compact picture of \ref{L-evaluateJet} with the extra line $\det\mathfrak u$. Indeed multiplying a section in the compact picture by the determinant character at $j$ transfers the exterior tensor twist into the inducing character. This proves the last identification.
+\end{proofnote}
+
+\begin{theorem}[Derived reciprocity for a submodule standard]\label{Q-borelExt}
+\uses{Q-detectingLine,Q-exactCoinduction,Q-borelAdjunction,Q-directions,AT-openClassification,AT-twoInductions,J-componentExt}
+For any compatible $(\mathfrak g,K)$ module $V$ and any $a\ge0$, with data as in \ref{Q-detectingLine},
+\[
+ \operatorname{Ext}^{a}_{(\mathfrak b,T)}(V,\ell_\Gamma)
+ \simeq \operatorname{Ext}^{a-s}_{(\mathfrak g,K)}(V,I_{\rm sub}(\Gamma)).
+\]
+Negative Ext is zero. In particular all degrees below $s$ vanish and degree $s$ computes maps into the submodule standard. The Ext groups use the full compatible categories on both sides.
+\record{Q-borelExt}{Derived adjunction from Q-exactCoinduction and Q-borelAdjunction using the concentration in ALTV 9.4}{cohomology.borelExt}
+\evidence{derived}
+\audit{The concentration input is the standard-module theorem. No vanishing theorem for arbitrary cohomological induction is assumed. There is no identification of the higher groups with Ext in a fixed exact central quotient.}
+\end{theorem}
+\begin{proofnote}{Q-borelExt}{complete}
+Write $M=C_JF(\ell_\Gamma)$. Both right adjoints used here are exact and preserve injectives, since their left adjoints are restrictions. Applying them to an injective resolution identifies the left side with $\operatorname{Ext}^a_{(\mathfrak g,J)}(V,M)$. Use the right adjoint $\Gamma_{K,J}$ to the remaining exact restriction. It sends that injective resolution to a bounded below complex of injectives representing $R\Gamma_{K,J}M$. The adjunction on each term computes the desired groups by applying $\operatorname{Hom}_{(\mathfrak g,K)}(V,-)$ to this complex. By \ref{Q-borelAdjunction} the input includes precisely the determinant twist of \ref{Q-directions}. Hence \ref{AT-openClassification} and \ref{AT-twoInductions} identify the only cohomology of the complex with $I_{\rm sub}(\Gamma)$ in degree $s$. Canonical truncation gives $I_{\rm sub}(\Gamma)[-s]$. This accounts for the shift and proves the formula.
+\end{proofnote}
+
+\begin{lemma}[The spectral sequence for an actual Cartan character]\label{Q-borelEdge}
+\uses{Q-detectingLine,J-ext,H-pair,H-exactTypes,J-centralKoszul}
+Let $\mathfrak b=\mathfrak h+\mathfrak n$ and $T$ be as in \ref{Q-detectingLine}. For an actual $H=TA$ character $\chi$, inflate its $(\mathfrak h,T)$ line to $\mathfrak b$ by zero radical action. For any compatible $(\mathfrak b,T)$ module $V$ one has a first quadrant spectral sequence
+\[
+ E_2^{a,b}=\operatorname{Ext}^a_{(\mathfrak h,T)}
+      (H_b(\mathfrak n,V),\mathbb C_\chi)
+ \ \Longrightarrow\
+ \operatorname{Ext}^{a+b}_{(\mathfrak b,T)}(V,\mathbb C_\chi),
+ \qquad d_r:(a,b)\longmapsto(a+r,b-r+1).
+\]
+If $W=H_b(\mathfrak n,V)$ is finite dimensional then its row vanishes unless the simultaneous $\chi|_T$ type and generalized $d\chi|_{\mathfrak a}$ weight space $W_{(\chi)}$ is nonzero. In the latter case its column zero is nonzero and is the dual, with values in the character line, of
+\[
+ W_{(\chi)}/\mathfrak m_{\chi,A}W_{(\chi)},\qquad
+ \mathfrak m_{\chi,A}=(Y-d\chi(Y):Y\in\mathfrak a)\subset S(\mathfrak a).
+\]
+\record{Q-borelEdge}{Relative projectives, derived nilradical coinvariants, and the Cartan Koszul complex}{cohomology.borelEdge}
+\evidence{derived}
+\audit{Finite dimensionality is needed for the last nonvanishing implication. The entire compact group $T$ is retained before the split operators are examined.}
+\end{lemma}
+\begin{proofnote}{Q-borelEdge}{complete}
+Take a projective resolution by modules induced from $T$-modules $E$, namely $U(\mathfrak b)\otimes_{U(\mathfrak t)}E$. These are projective since maps out of them are $T$-maps out of $E$ and locally finite compact modules are semisimple. There are enough such modules by using the underlying $T$-module of each successive kernel. Each term is free over $U(\mathfrak n)$ by PBW in the order $\mathfrak n,\mathfrak a,\mathfrak t$. Its $\mathfrak n$-coinvariants are projective over $(\mathfrak h,T)$ by adjunction to exact inflation. The homology of the coinvariant complex is $H_b(\mathfrak n,V)$, since this resolution is free for the radical and the usual Lie homology resolution computes the same derived coinvariants. The actions agree by taking the double complex of Lie chains of the resolution, whose augmentations are equivariant.
+
+Apply Hom from the coinvariant complex into an injective resolution of $\mathbb C_\chi$. Taking target cohomology first and using coinvariant adjunction gives the abutment. Taking source homology first gives the displayed second page. All total degrees have finitely many terms. For the row assertion, projection to the compact type is exact and reduces the calculation to modules over $S(\mathfrak a)$. The Koszul complex for the commuting operators $d\chi(Y)-Y$ on the dual Hom space computes Ext, by resolving $W$ with the relative free Lie algebra resolution. On a different generalized weight choose $Y$ for which this operator is invertible. Contraction with $Y$ followed by the inverse is a homotopy to zero. On the prescribed weight, Hom in degree zero factors through exactly the indicated quotient. If a nonzero finite generalized weight space equalled its maximal-ideal multiple, iteration would give equality with zero since some power kills it. This proves nonvanishing.
+\end{proofnote}
+
+\begin{lemma}[Finiteness in the detecting Borel]\label{Q-borelFinite}
+\uses{Q-detectingLine,H-componentCategory,C-borelSplit,C-reductiveBorel,V-parabolicDualDegree}
+For finite length Harish--Chandra $V$ and $\mathfrak n$ as in \ref{Q-detectingLine}, all $H_b(\mathfrak n,V)$ are finite dimensional and carry the action of $\mathfrak h$ and the full $T$. If $d=\dim_{\mathbb C}\mathfrak n$, then
+\[
+ H_b(\mathfrak n,V)\simeq H^{d-b}(\mathfrak n,V)\otimes\det\mathfrak n
+\]
+with those actions.
+\record{Q-borelFinite}{Reduction to the identity component for finiteness and equivariant top-wedge duality}{cohomology.borelFinite}
+\evidence{derived}
+\audit{Restriction is used only to prove finite dimension. It does not replace the $T$ action by its identity component in the parameter test.}
+\end{lemma}
+\begin{proofnote}{Q-borelFinite}{complete}
+By \ref{H-componentCategory}, restriction to the identity component has finite length. Choose the full positive system $P$ opposite to the roots of $\mathfrak n$. Its real positive roots come from $B_L$, and the other signs are the negatives of those of $\mathfrak u$. Indeed a grading of the parabolic may be chosen in $i\mathfrak t_0$ since its Levi contains the Cartan and is precisely the centralizer of that compact torus. To see this, take a grading element in the real span dual to the roots, zero on Levi roots and positive on radical roots, and average it with its Cartan involute. The positivity is preserved by stability, and the fixed part belongs to $i\mathfrak t_0$ in the derived algebra. Its negative gives the first ordering vector of \ref{C-borelSplit}. Thus $\mathfrak n=\mathfrak n^-_P$ and \ref{C-reductiveBorel} gives finite cohomology. Every element of $T$ normalizes the complex. The contraction with the top wedge in \ref{V-parabolicDualDegree} commutes with those actions, proving the assertion for homology.
+\end{proofnote}
+
+\begin{theorem}[The first possible Borel degree recovers the Langlands label]\label{Q-borelRecognition}
+\uses{Q-detectingLine,Q-borelExt,Q-borelEdge,Q-borelFinite,AT-openClassification,H-length}
+For a Langlands parameter $\Gamma$ use $\chi_\Gamma,\mathfrak n,s$ from \ref{Q-detectingLine}. For every finite length Harish--Chandra module $V$,
+\[
+ H_b(\mathfrak n,V)_{(\chi_\Gamma)}=0\quad(b<s),\qquad
+ \operatorname{Hom}_{(\mathfrak g,K)}(V,I_{\rm sub}(\Gamma))
+ \simeq
+ \operatorname{Hom}_{(\mathfrak h,T)}(H_s(\mathfrak n,V),\ell_\Gamma).
+\]
+In particular for simple $V$ the following are equivalent.
+\begin{enumerate}
+\item $V\simeq J(\Gamma)$.
+\item $H_s(\mathfrak n,V)_{(\chi_\Gamma)}\ne0$.
+\item Its quotient by $\mathfrak m_{\chi_\Gamma,A}$ has dimension one.
+\end{enumerate}
+There is no regularity assumption on the infinitesimal character.
+\record{Q-borelRecognition}{Consequence of derived reciprocity and the lowest surviving row of the Cartan Ext spectral sequence. Compare ALTV 9.5, pp.52--53, for the distinct Levi cohomology formulation}{cohomology.borelRecognition}
+\evidence{derived}
+\audit{This uses the submodule standard and homology for a full Borel. It is not an identification of the generalized weight dimension with a composition multiplicity. The argument uses ALTV 9.4 through Q-borelExt and the classified simple socle.}
+\end{theorem}
+\begin{proofnote}{Q-borelRecognition}{complete}
+Use the spectral sequence of \ref{Q-borelEdge}. If a matching generalized weight occurs below $s$, let $b$ be the least such degree. Finiteness in \ref{Q-borelFinite} implies $E_2^{0,b}\ne0$ and every row below it is zero. No differential can enter column zero, and all outgoing targets lie in lower rows. This produces a nonzero class in total degree $b$, contrary to \ref{Q-borelExt}. Thus all rows below $s$ are zero. In total degree $s$ only column zero can contribute. It survives by the same argument, so the edge is an isomorphism. Combine it with the degree $s$ adjunction.
+
+A nonzero map from a simple module into $I_{\rm sub}(\Gamma)$ lands in its simple socle $J(\Gamma)$ by \ref{AT-openClassification}. The Hom dimension is one for that simple class and zero otherwise, since the endomorphisms of a simple admissible module are scalars by restriction to a nonzero finite compact type. The row criterion in \ref{Q-borelEdge} identifies nonvanishing with the stated weight test and the Hom dimension with the dimension of the scalar quotient.
+\end{proofnote}
+
+\begin{corollary}[The distinguished degree inside the character numerator]\label{Q-borelNumerator}
+\uses{Q-borelRecognition,Q-borelFinite,Q-detectingLine,C-chamberChange,C-borelDictionary,C-reductiveBorel,C-orientedColumn}
+Let $P$ be opposite to the roots of $\mathfrak n$, $d=\dim\mathfrak n$, and $\eta_\Gamma=\chi_\Gamma/\det(\mathrm{Ad}|_{\mathfrak n})$. Then $d\eta_\Gamma=d\gamma+\rho_P$. For a simple $V$ in the range of \ref{Q-borelRecognition} the $\eta_\Gamma$ generalized weight vanishes in $H^j(\mathfrak n,V)$ for $j>d-s$. Its occurrence in degree $d-s$ is equivalent to $V\simeq J(\Gamma)$. On a connected $G$, its coefficient in $\mathcal N_{H,P}(V)$ is
+\[
+ \sum_{j=0}^{d-s}(-1)^j
+           \dim H^j(\mathfrak n,V)_{(\eta_\Gamma)} .
+\]
+\record{Q-borelNumerator}{Top-wedge conversion of the first Borel homology degree and the connected character formula}{cohomology.borelNumerator}
+\evidence{derived}
+\audit{An alternating sum may cancel. The label test must retain the distinguished degree or equivalent information. No individual cohomology computation is inferred from the coefficient alone.}
+\end{corollary}
+\begin{proofnote}{Q-borelNumerator}{complete}
+The determinant differential is $2\rho_{\mathfrak b}=-2\rho_P$. Divide the character in \ref{Q-detectingLine} by this determinant, including its values on all components. The equivariant isomorphism in \ref{Q-borelFinite} reverses the degree and carries the matching generalized weight to the claimed one. Apply \ref{Q-borelRecognition}. In the connected case \ref{C-chamberChange} identifies the oriented numerator with the Euler class in \ref{C-borelDictionary}. The composition multiplicity of an actual character of an abelian Cartan in a finite-dimensional module is the dimension of the corresponding generalized weight space, giving the sum.
+\end{proofnote}
+
+\section{Recovering a simple sheaf via the actual module}\label{sec:X-identification}
+
+\begin{theorem}[A geometric test for a Langlands parameter, including singular characters]\label{X-parameterFiber}
+\uses{X-fiberEdge,X-derivedFiber,Q-borelRecognition,Q-detectingLine,Q-borelEdge,AT-openClassification,AT-openParameters,H-coinvariantFiber}
+Use the real groups and the Langlands parameters of \ref{AT-openClassification}. For a candidate $\Gamma$ take $x_\Gamma$ with Borel $\mathfrak b$ as in \ref{Q-detectingLine}, specialize $\xi=d\gamma$ in this Cartan, and set $\tau_\Gamma=\chi_\Gamma|_T$. For any finite length $V$ of exact infinitesimal character $\chi_\xi$ there is a natural identification
+\[
+ \operatorname{Hom}_{(\mathfrak g,K)}(V,I_{\rm sub}(\Gamma))
+ \simeq
+ \operatorname{Hom}_{T}\left(
+ H^{-s}(LT_{x_\Gamma} L\Delta^{\rm Mi}_{d\gamma} V),
+ \mathbb C_{\tau_\Gamma}\right).
+\]
+For simple $V$ the right hand side has dimension one precisely for its Langlands parameter and zero for every other parameter at this infinitesimal character.
+\record{X-parameterFiber}{Combination of the derived fiber theorem of Milicic, Ch.3, Theorem 2.5 with Q-borelRecognition and the concentration in ALTV 9.4}{geometry.parameterFiber}
+\evidence{derived}
+\audit{The localization parameter and the evaluation point both depend on the candidate. At a singular character the input is an actual module over the exact central quotient. No inverse singular localization equivalence or enumeration of simple objects by all singular flag sheaves is asserted.}
+\end{theorem}
+\begin{proofnote}{X-parameterFiber}{complete}
+By \ref{Q-detectingLine}, $d\chi_\Gamma=\xi+\rho_{\mathfrak b}$. The pair consisting of the local Cartan summand at this weight and the full compact type $\tau_\Gamma$ is precisely the simultaneous generalized space of \ref{Q-borelEdge}. Rows below $s$ vanish by \ref{Q-borelRecognition}. The compact Lie algebra is already scalar on the chosen type, so quotienting by the maximal ideal of the Cartan fiber is the same as quotienting by the split ideal $\mathfrak m_{\chi_\Gamma,A}$. Apply \ref{X-fiberEdge}. Mapping that quotient to the character line is equivalent to a compatible map from the degree $s$ homology to $\ell_\Gamma$. Now apply the edge isomorphism and simple socle test in \ref{Q-borelRecognition}.
+\end{proofnote}
+
+\begin{corollary}[Recovery from a simple equivariant sheaf at a regular parameter]\label{X-sheafRecognition}
+\uses{X-parameterFiber,X-componentLocalization,X-localize,X-simple,AT-openClassification,AT-standardBasis}
+Suppose a chosen twist satisfies the exact equivariant localization equivalence of \ref{X-componentLocalization} at a regular infinitesimal character. Given a simple sheaf $\mathcal F$ represented by its orbit and irreducible coefficient system as in \ref{X-simple}, take $V=\Gamma(X,\mathcal F)$. For every candidate Langlands parameter at that character apply \ref{X-parameterFiber} to
+\[
+ L\Delta^{\rm Mi}_{d\gamma}\,\Gamma(X,\mathcal F).
+\]
+Exactly one parameter passes the test. Sending $\mathcal F$ to this parameter is a bijection, and the sections are isomorphic to the simple quotient of its quotient standard. Conversely, localizing that simple quotient in the original exact equivalence recovers $\mathcal F$.
+\record{X-sheafRecognition}{Exact Beilinson--Bernstein equivalence followed by the candidate-dependent derived fiber criterion}{geometry.sheafRecognition}
+\evidence{derived}
+\audit{This comparison uses the analytic classification. It does not prove that classification independently. Computing the new localized fiber may require changing the twist. Evaluating the original sheaf at all candidate flags without transport is not justified.}
+\end{corollary}
+\begin{proofnote}{X-sheafRecognition}{complete}
+The given exact equivalence sends the input to a nonzero simple module and is bijective on simple classes. The parameter list is finite at fixed character by \ref{AT-standardBasis} and \ref{AT-openClassification}. By \ref{X-parameterFiber} the test detects exactly the unique simple socle label of this module. The head of the quotient standard has the same label by \ref{AT-openClassification}. Thus the resulting map is the composite of two bijections, with the asserted inverse. Only the original equivalence is required to be exact.
+\end{proofnote}
+
+\section{Levi inputs and the limits of recovery}\label{sec:Q-reverse}
+
+\begin{theorem}[从支撑纤维恢复弱好范围的左标准模]\label{Q-fibreStandard}
+\uses{Q-oppositeDictionary,HD-leviSupport,Q-partialFlagComparison}
+在 DM 命题 2.2 的实占优 $\lambda$ 设置，设简单 $K$ 等变扭曲层 $\mathcal M$ 的整体截面 $M\ne0$，其支撑轨道向所选部分旗簇的投影含对应于 $P$ 的 $\theta$ 不动点 $x$。写 $\mathcal M=i_*\mathcal M_1$，其中 $i$ 为闭轨道 $Kx$ 的逆像的嵌入，取 $\mathcal M_L$ 为 $\mathcal M_1$ 到纤维 $B_L$ 的限制，$Z=\Gamma(B_L,\mathcal M_L)$。其 Levi 参数为 $\lambda-\rho_{\mathfrak u}$，归一化后逐根的弱好不等式是 $\langle\lambda,\alpha^\vee\rangle\ge0$（$\alpha\in\Delta(\mathfrak u)$）。按匹配的左导规范有 $\mathcal L_S(Z)\simeq M$，从而此输出非零。
+\record{Q-fibreStandard}{Davis--Mason-Brown 2411.01372v1, Prop. 2.2, p.6, using Davis--Vilonen Prop. 8.4}{cohomology.fibreStandard}
+\evidence{source}
+\audit{几何归纳与截面交换正是 DM 证明引用 DV 8.4 的输入；非零性来自已指定的非零截面。单凭弱好根不等式不能排除一般输入的输出为零。}
+\end{theorem}
+\begin{proofnote}{Q-fibreStandard}{reference}
+\uses{HD-leviSupport,Q-oppositeDictionary}
+投影是 $K$ 等变；轨道的像含 $x$ 即等于 $Kx$，在 DM 的不动点条件下它为闭轨道。支撑包含在其逆像上，沿相应闭嵌入可写为 $i_*\mathcal M_1$。转到 $x$ 上的旗纤维时，两种扭曲微分算子参数的半和标签相差 $\rho_P$，故纤维层标为 $\lambda-\rho_P$。将几何直像的截面识别为左导 Bernstein 诱导，是 DM 2.2 在 p.6 使用的 Davis--Vilonen 8.4，不能从轨道闭性推出。使用这一步及 Q-oppositeDictionary 得 $M=\mathcal L_S(Z)$。对每一 $\mathfrak u$ 根，移位后检验的是实占优参数 $\lambda$ 本身，故为弱好；并且已给 $M\ne0$。这个论证需要实际纤维局部系统，知道中心特征不足以重建 $Z$。
+\end{proofnote}
+
+\begin{proposition}[由一个实际支撑旗点枚举全部候选抛物]\label{Q-fixedParabolics}
+\uses{HD-coverpair,HD-leviSupport,X-flag}
+在 DM 命题 2.2 的群类及实占优参数范围，给定简单等变扭曲层 $\mathcal M$，$M=\Gamma(\mathcal M)\ne0$。设其支撑轨道为 $O=Kx$，给定具体旗点 $x$ 所代表的 Borel $B_x$。取 $T\subset B_x$ 极大环面及相应绝对简单根集 $\Delta_x$。对每个 $I\subsetneq\Delta_x$，构造包含 $B_x$ 的标准抛物 $P_I(x)$，只保留 $\theta(P_I(x))=P_I(x)$ 的项。每个保留项给出 $M$ 的一个弱好范围几何诱导表示；反过来，命题 2.2 中所有呈现此 $M$ 的真抛物均与一个保留项 $K$ 共轭。对于一个固定的部分旗种类至多保留一个代表。若 $M$ 酉且在 FPP 外，保留表非空。
+\record{Q-fixedParabolics}{Davis--Mason-Brown 2411.01372v1, Prop. 2.2 and Thm. 1.1; classification of parabolics above a Borel}{cohomology.enumerateFixedParabolics}
+\evidence{derived}
+\audit{这是一项有限判定：需有具体旗点、可构造的根空间和可检验的子空间等式。仅给不含旗点的抽象 Langlands 标号时，这些输入仍须构造。枚举对象是共轭下的抛物选择，不宣称不同选择的 Levi 输入两两不同。}
+\end{proposition}
+\begin{proofnote}{Q-fixedParabolics}{complete}
+全部含 $B_x$ 的抛物由 $I\subseteq\Delta_x$ 唯一给出。在根分解中，其李代数为 $\mathfrak b_x$ 加上由 $I$ 张成的根系的负根空间。删去 $I=\Delta_x$ 即得真抛物；共检验至多 $2^{|\Delta_x|}-1$ 个李代数。因复抛物连通，$\theta(P_I)=P_I$ 等价于 $d\theta(\operatorname{Lie}P_I)=\operatorname{Lie}P_I$。后一测试无需 $T$ 对 $\theta$ 稳定；若稳定，也可直接比较两个根集。
+
+对任一类型的投影 $\pi$，点 $\pi(x)$ 是该类型下唯一含 $B_x$ 的抛物。等变性给 $\pi(O)=K\cdot\pi(x)$。$K$ 在旗簇上的作用经 $G^\theta$，故 $\theta(k\cdot y)=k\cdot\theta(y)$。若此像有任一固定点，则 $\pi(x)$ 自己就是固定点；若固定，则它代表的抛物类自动 $\theta$ 稳定，$\pi(O)$ 是 DM 2.2 所述闭轨道。于是该命题的充要条件正是保留测试。在同一轨道中换旗点只将所有结果同时 $K$ 共轭。DM 1.1 的 FPP 外存在性与 2.2 的必要方向合用给非空。此论证以 2.2 为输入；单凭 $\pi(O)$ 是闭轨道而未验 $\theta$ 不动，不作为判据。
+\end{proofnote}
+
+\begin{corollary}[从保留抛物取回轨道与系数]\label{Q-fibreCoefficient}
+\uses{Q-fixedParabolics,Q-fibreStandard,Q-oppositeDictionary}
+给定上条保留的 $y=P$，并取与 DM 实群和 Cartan 对合相容的 Levi $L$，记 $K_P,K_L$ 为 $P,L$ 在 $K$ 的全逆像，$B_L=\pi^{-1}(y)$。Levi 旗簇中的支撑轨道为 $O_y=O\cap B_L=K_L x$。将 $\mathcal M=i_*\mathcal M_1$ 按闭嵌入 $i:\pi^{-1}(K y)\hookrightarrow X$ 的支撑等价还原。从 $\mathcal M_1$ 在 $O$ 的系数取其在 $O_y$ 的纤维限制及 $K_L$ 等变结构，按 $B_L$ 的扭曲标签 $\lambda-\rho_P$ 取简单延拓即得 $\mathcal M_L$。由此 $Z=\Gamma(B_L,\mathcal M_L)$ 给出 $\mathcal L_S(Z)\simeq M$，$S=\dim(K/K_P)$。
+\record{Q-fibreCoefficient}{Davis--Mason-Brown 2411.01372v1, Prop. 2.2 proof, p.6, with Davis--Vilonen Prop. 8.4; orbit stabilizers}{cohomology.restrictFibreCoefficient}
+\evidence{derived}
+\audit{输入可以是可实施中间延拓、闭支撑等价及纤维限制的具体等变几何参数。本条给几何参数与模的构造；对任意编码的局部系统求整体截面或列全部紧型的统一复杂度界仍缺。}
+\end{corollary}
+\begin{proofnote}{Q-fibreCoefficient}{complete}
+若还给定相容的紧实形共轭 $\kappa$，可明确取 $L=P\cap\kappa(P)$。为验证它是 Levi，先对紧实形的极大环面复化取正根并取标准 Borel。紧实群在旗簇上传递：在此基点正、负根被 $\kappa$ 互换，故紧实 Lie 代数与 Borel Lie 代数作为实空间之和为全代数；其轨道开，由紧性又闭，旗簇连通即得传递性。这样可将给定 $B_x\subset P$ 同时紧共轭到标准位置。$\kappa$ 对换正负根，$P$ 与 $\kappa(P)$ 是相反抛物，交的根正好是 Levi 子系统。因 $\kappa$ 与 $\theta$ 交换，$\theta$ 保持 $P$，所得 Levi 同时受两者保持，亦受定义实形式的共轭 $\kappa\theta$ 保持。
+
+对 $kx\in O$，有 $\pi(kx)=y$ 当且仅当 $k\in K_P$，故 $O_y=K_Px$。在基群的 $\theta$ 稳定分解 $P=L N_P$ 中，任何 $\theta$ 不动元素的两个因子也不动。$(N_P)^\theta$ 由其不动幂零代数经指数参数化，连通且单连通，因而落在 $K$ 的基群像内并有单位提升。它在 $P$ 的全部 Borel 上作用平凡：每个这样的 Borel 都包含 $N_P$。于是 $K_P$ 在 $B_L$ 上的轨道等于 $K_L$ 的轨道；覆盖核本身属于 $K_L$。在 $x$ 处应把系数的等变作用限制给 $(K_L)_x$，保留分支和核的表示，不能只取系数的维数。
+
+DM 2.2 在闭支撑等价后，将 $\mathcal M_1$ 限到 $B_L$ 得简单层，比较两旗簇的扭曲标签得到 $\lambda-\rho_P$。它在稠密轨道的局部系统恰由同一限制给出，故由中间延拓唯一性恢复整个 $\mathcal M_L$。用闭支撑等价先取回内在系数，避免把左微分模直像的法向行列式再计入 Levi 输入；半和写在扭曲标签上，不假定存在可积的半行列式字符。套用 Q-fibreStandard 与 Q-oppositeDictionary 得最后的诱导等式及非零性。
+\end{proofnote}
+
+\begin{corollary}[几何上同调诱导与 Langlands 标号的判等]\label{AT-geometricAqComparison}
+\uses{AT-characterCoordinates,Q-AqGeometricTrace,Q-AqCompareFlags,C-allCartanRecovery,AT-standardBasis,C-realPointsJets}
+取上条中实点群连通的情形，设 $\lambda$ 满足 \ref{Q-AqGeometricTrace}，取 $\chi=\chi_{\lambda+\rho}$。对候选 $\Psi\in\mathcal B(\chi)$，记 $d_{\rm geo}$ 为 $\Theta_X(\mathcal G_\lambda)$ 的导数坐标，则
+\[
+ A_{\mathfrak q}(\lambda)\simeq J(\Psi)
+ \quad\Longleftrightarrow\quad
+ (-1)^S d_{\rm geo}=D_I M_{-,\Psi}.
+\]
+若改用 \ref{Q-AqCompareFlags} 的闭支撑模型并满足其全部前提，取其导出截面的交错迹坐标时无须前面的 $(-1)^S$。两种判据也可逐个 Cartan 用对应的全部椭圆同调限制来检验。
+\record{AT-geometricAqComparison}{Comparison via the common simple module, cohomological shifts and standard character coordinates}{atlas.geometricAqComparison}
+\evidence{derived}
+\audit{这是给定两侧数据后的充要条件。它依赖已有分类及标准展开，不作为 \ref{X-geometricClassification} 所求的独立几何分类证明。}
+\end{corollary}
+\begin{proofnote}{AT-geometricAqComparison}{complete}
+几何右伴随给第 $S$ 次的非零简单模，乘符号后的列是该简单模的列。另一边是 $J(\Psi)$ 的标准展开所给的列。由上条，二者相等当且仅当简单类相等，此时即为模同构。闭支撑模型使用移位后的对象，截面只在零次非零，故省去符号。
+\end{proofnote}
+
+\section{Recovering parameters at a wall}\label{sec:X-singularHead}
+
+\begin{theorem}[The unique simple quotient of ordinary localization]\label{X-singularHead}
+\uses{HD-coverpair,X-adjunction,X-simple,H-pair}
+Use the pair and twisted operator convention of Davis--Mason-Brown. Let $\lambda$ be integrally dominant, so no positive coroot has strictly negative integral pairing with $\lambda$. For a simple Harish--Chandra module $V$ with exact infinitesimal character $\chi_\lambda$, put
+\[
+ \Delta^{\rm DM}_\lambda V=\mathcal D_\lambda\otimes_{U_{\chi_\lambda}}V
+\]
+with its actual equivariant structure. This object has a unique maximal proper equivariant submodule. Its simple quotient $\mathcal F_\lambda(V)$ has sections $V$ and is the unique simple equivariant sheaf with those sections. The statement includes singular $\lambda$.
+\record{X-singularHead}{Davis--Mason-Brown, arXiv:2411.01372v1, Theorem 2.1, p.5 and the orbit description on p.6, combined with localization adjunction}{geometry.singularLocalizationHead}
+\evidence{derived}
+\audit{The cited theorem supplies the bijection on simple objects with nonzero sections. The argument identifies its inverse as a head. It does not require that every simple sheaf survive or that ordinary localization be exact.}
+\end{theorem}
+\begin{proofnote}{X-singularHead}{complete}
+For any simple target $\mathcal E$, adjunction identifies maps from $\Delta^{\rm DM}_\lambda V$ to $\mathcal E$ with compatible maps $V\to\Gamma(X,\mathcal E)$. By Theorem 2.1 the latter section space is zero or simple, and exactly one isomorphism class of simple targets gives $V$. For that class the Hom space is one-dimensional by Schur's lemma and finite compact multiplicities. A nonzero map to a simple object is onto. Thus a maximal submodule exists, and any two such kernels agree after identifying their simple targets.
+
+For completeness $\Delta^{\rm DM}_\lambda V$ is coherent since finitely many module generators give a finite free sheaf surjection locally and the twisted operator sheaf is locally Noetherian by the order filtration. On the quasi-compact flag variety ascending chains of coherent submodules stabilize by using finitely many affine charts. In the equivariant category the same holds on forgetting equivariance. Hence every proper subobject is contained in the unique maximal one. The resulting simple head has exactly the claimed sections.
+\end{proofnote}
+
+\begin{theorem}[Two inverse comparisons between surviving orbit data and Langlands labels]\label{X-singularComparison}
+\uses{X-singularHead,X-simple,X-parameterFiber,AT-openClassification,AT-standardBasis,AT-strictDatum,HD-coverpair}
+Assume the linear open real subgroup setting of \ref{AT-openClassification} with the localization data of \ref{X-singularHead}. Fix the integrally dominant twist $\lambda$. For a geometric simple $\mathcal F=j_{!*}\tau$ with nonzero sections $V$ at $\chi_\lambda$, apply the test of \ref{X-parameterFiber} to every actual Langlands parameter at that character. The unique successful label gives the strictly positive datum of \ref{AT-strictDatum}, and $V$ is the irreducible quotient of its normalized induced module. Conversely take the simple head of that standard module and then the simple head of its ordinary localization at $\lambda$. The result is $\mathcal F$, with its original orbit and twisted equivariant coefficient system.
+\record{X-singularComparison}{Davis--Mason-Brown Theorem 2.1 and ALTV 6.1, 6.6, 9.2, 9.4, connected by X-parameterFiber and AT-strictDatum}{geometry.singularComparison}
+\evidence{derived}
+\audit{The Atlas comparison uses analytic classification through \ref{AT-openClassification}. It cannot prove geometric exhaustion. The finite list of tests gives no complexity bound for computing derived fibers.}
+\end{theorem}
+\begin{proofnote}{X-singularComparison}{complete}
+By the simple-object correspondence in \ref{X-singularHead}, $V$ is simple with the prescribed exact central character. The test of \ref{X-parameterFiber} is applied to $V$, with the point and the twist determined separately by each label. Thus no assumption that one singular flag localization can be inverted is necessary. The candidate list is finite by \ref{AT-standardBasis} and descent, and the test selects exactly one label. Apply \ref{AT-strictDatum} to produce the real parabolic, the tempered module and the split exponent. By \ref{AT-openClassification} the head of the induced module is $V$. Now \ref{X-singularHead} recovers $\mathcal F$ uniquely. Its dense support orbit and the twisted connection there determine its simple extension by \ref{X-simple}. In the other direction start with a Langlands label. The two heads produce a surviving simple sheaf with sections $J(\Gamma)$, so the test returns that same label.
+\end{proofnote}
+
+\begin{corollary}[Recovering the inducing Levi label from a specified supporting flag]\label{X-leviLabel}
+\uses{X-singularComparison,X-singularHead,Q-fixedParabolics,Q-fibreCoefficient,Q-oppositeDictionary,HD-leviSupport,HD-fpp,AT-openClassification,X-parameterFiber}
+In the linear setting of \ref{X-singularComparison} take real dominant $\lambda$ and a Langlands label $\Gamma$ at $\chi_\lambda$. Let $\mathcal F=\mathcal F_\lambda(J(\Gamma))$ and take a point on its supporting orbit. For each proper $\theta$-stable parabolic selected by \ref{Q-fixedParabolics}, obtain $\mathcal F_L$ by the support equivalence and fiber restriction of \ref{Q-fibreCoefficient}. Then $V_L=\Gamma(X_L,\mathcal F_L)$ is simple and nonzero. The test of \ref{X-parameterFiber} for the real Levi determines its unique label $\Psi_L$ at $\lambda-\rho_P$, and
+\[
+ J^G(\Gamma)\simeq\mathcal L_S\bigl(J^L(\Psi_L)\bigr).
+\]
+For unitary $J^G(\Gamma)$ outside the fundamental parallelepiped, at least one such proper parabolic exists in the range of \ref{HD-fpp}.
+\record{X-leviLabel}{Davis--Mason-Brown 2411.01372v1, Theorem 1.1 p.4, Theorem 2.1 p.5 and Proposition 2.2 p.6, with the actual Levi parameter determined by X-parameterFiber}{geometry.leviLabel}
+\evidence{derived}
+\audit{The parabolic is part of the choice. The conclusion need not give a unique inducing parabolic. The label comparison uses the linear group hypothesis for both groups. This does not give a parameter-only implementation of the Hodge-theoretic reduction.}
+\end{corollary}
+\begin{proofnote}{X-leviLabel}{complete}
+The supporting orbit and its coefficient are fixed by the unique head of \ref{X-singularHead}. The real Levi is the centralizer of the compact grading element. Its complex algebraic centralizer is a connected Levi, obtained as the centralizer of the torus generated by the semisimple grading direction. Intersecting the real points with $G$ gives an open subgroup containing the identity component. The same linear comparison thus applies there.
+
+By the support and fiber statement of Davis--Mason-Brown, Proposition 2.2, $\mathcal F_L$ is simple. Its twist is dominant on the Levi because $\rho_P$ vanishes on Levi coroots. The comparison of \ref{Q-fibreCoefficient} gives the asserted induced module from its sections, with the direction and shift of \ref{Q-oppositeDictionary}. Those sections cannot vanish since induction of zero is zero. Theorem 2.1 for the Levi makes them simple. Applying \ref{X-singularComparison} there now gives the unique label for that choice of parabolic. Finally \ref{HD-fpp} and \ref{HD-leviSupport} force the supporting orbit to yield a proper parabolic under the stated unitary hypothesis.
+\end{proofnote}
+
+\section{Geometric induction of standard modules}\label{sec:Q-geometricStandard}
+
+\begin{proposition}[Exact central character before applying the geometric right adjoint]\label{Q-standardExactInput}
+\uses{Q-detectingLine,Q-borelAdjunction,Q-exactCoinduction,L-normalizedCenter,Q-coinducedCenter,AT-vzShift,AT-twoInductions}
+For the data of \ref{Q-detectingLine}, put
+\[
+ M_\Gamma=C_J F(\ell_\Gamma)=
+ \operatorname{Hom}_{U(\mathfrak q)}
+ (U(\mathfrak g),Z_-\otimes\det\mathfrak u)_{J\text{-finite}}.
+\]
+Then $M_\Gamma$ is killed by $\ker\chi_{d\gamma}^G$. No regularity is necessary for this exact annihilation.
+\record{Q-standardExactInput}{Normalized induction from ALTV (9.3i), followed by the central action on determinant-normalized coinduction}{cohomology.standardExactInput}
+\evidence{derived}
+\audit{This assertion concerns the pre-adjoint module. Neither finite length in the smaller compact group nor a generic principal series hypothesis is needed.}
+\end{proposition}
+\begin{proofnote}{Q-standardExactInput}{complete}
+The input to the real principal series is the actual character $\gamma_{\mathfrak q}$ of differential $d\gamma-\rho(\mathfrak u)$ by \ref{AT-vzShift}. Apply \ref{L-normalizedCenter} in $L$ with the opposite real parabolic. Its modulus contributes no residual shift. Thus $Z_-$ has exact Levi character at $d\gamma-\rho(\mathfrak u)$. The line entering the coinduction includes the top wedge by \ref{Q-borelAdjunction}. The shift in \ref{Q-coinducedCenter} adds precisely $\rho(\mathfrak u)$ to the Levi parameter. This gives the claim.
+\end{proofnote}
+
+\begin{theorem}[The geometric right adjoint realizes the regular submodule standard]\label{Q-geometricStandard}
+\uses{Q-standardExactInput,Q-geoAdjoint,Q-geoSections,Q-geoToClassical,AT-openClassification,AT-twoInductions,Q-AqGeometricObject,Q-detectingLine}
+Assume the semisimple equivariant setup of \ref{Q-geoSections}, and let $\Gamma$ be a Langlands parameter of regular infinitesimal character $\xi=d\gamma$. Write $K_c,J_c$ for the complexifications of the compact groups in \ref{Q-detectingLine}. Choose the flag twist in the Miličić--Pandžić convention with this central parameter. Then the geometric object
+\[
+ \mathcal S_\Gamma=
+ \mathsf Z^{\rm geo}_{K_c,J_c,\xi}
+     (L\Delta^{J_c}_\xi\iota M_\Gamma)[s]
+\]
+satisfies
+\[
+ R\Gamma_X\mathcal S_\Gamma\simeq\iota I_{\rm sub}(\Gamma),
+ \qquad
+ \mathcal S_\Gamma\simeq L\Delta^{K_c}_\xi\iota I_{\rm sub}(\Gamma).
+\]
+If this twist also gives an exact equivalence on the relevant coherent equivariant categories, the ordinary localization of the simple socle is the unique simple subobject of the localized standard.
+\record{Q-geometricStandard}{Milicic--Pandzic Theorems 4.6--4.7 and Lemma 2.10 combined with ALTV Theorem 9.4}{cohomology.geometricStandard}
+\evidence{derived}
+\audit{The input is the normalized opposite principal series on the real-root Levi, generally of dimension greater than one. The result identifies an object by its localization and sections. It does not identify it with the direct image of a specified orbit connection.}
+\end{theorem}
+\begin{proofnote}{Q-geometricStandard}{complete}
+By \ref{Q-standardExactInput}, the ordinary coinduced module is defined over the required central quotient. Regularity gives
+$R\Gamma_X L\Delta^{J_c}_\xi\iota M_\Gamma\simeq\iota M_\Gamma$.
+By \ref{Q-geoToClassical} the unshifted output has derived sections in degree $j$ equal to $\mathcal R^j_{\mathfrak q}(Z_-)$. The comparison of \ref{AT-twoInductions}, or its descent in \ref{AT-openClassification}, concentrates these groups in degree $s$ with value $I_{\rm sub}(\Gamma)$. The shift places this module in degree zero. Use the equivariant truncation from \ref{Q-AqGeometricObject}, then the regular equivalence in \ref{Q-geoSections}. In an exact abelian equivalence, subobjects and simple objects correspond, so the asserted socle follows.
+\end{proofnote}
+
+\begin{theorem}[Recovering the Langlands label of geometrically induced admissible lines]\label{Q-geometricAqLabel}
+\uses{Q-AqGeometricObject,Q-AqCompareFlags,Q-geometricCenter,Q-reductiveCharacter,Q-AqGood,X-parameterFiber,Q-detectingLine,AT-openClassification,AT-standardBasis}
+For the connected linear groups and admissible lines of \ref{Q-AqGeometricObject}, set
+\[
+ V_{\rm geo}=H^S(R\Gamma_X\mathcal G_\lambda)
+\]
+with the prescribed center restored as in \ref{Q-geometricCenter}. Equivalently, under the hypotheses of \ref{Q-AqCompareFlags} use $H^0(R\Gamma_X^{\rm DV}\mathcal F)$. For each Langlands parameter $\Gamma$ at $W(\lambda+\rho)$ choose its own $x_\Gamma,s_\Gamma,\tau_\Gamma$ as in \ref{X-parameterFiber}. Define
+\[
+ b_\Gamma=\dim\operatorname{Hom}_T\left(
+ H^{-s_\Gamma}(LT_{x_\Gamma}L\Delta^{\rm Mi}_{d\gamma}V_{\rm geo}),
+ \mathbb C_{\tau_\Gamma}\right).
+\]
+Exactly one $b_\Gamma$ is one, all the others vanish, and the unique label with value one satisfies
+$A_{\mathfrak q}(\lambda)\simeq J(\Gamma)$.
+\record{Q-geometricAqLabel}{Geometric section comparison for admissible lines and the derived Borel fiber test of X-parameterFiber}{cohomology.geometricAqLabel}
+\evidence{derived}
+\audit{The inducing degree $S$ belongs to the original parabolic. The testing degree $s_\Gamma$ belongs to a candidate standard. They need not agree. This test requires no inverse composition matrix. The independent character coordinate check is \ref{AT-geometricAqComparison}. Both use analytic standard-module results.}
+\end{theorem}
+\begin{proofnote}{Q-geometricAqLabel}{complete}
+The two allowed section constructions give the same actual module by \ref{Q-AqGeometricObject} and \ref{Q-AqCompareFlags}. The use of degree $S$ in the first construction removes the shift before passing to homology. By \ref{Q-AqGood} and \ref{Q-reductiveCharacter}, this is a nonzero simple module with the indicated exact infinitesimal character. The list of possible labels is finite by \ref{AT-standardBasis} and \ref{AT-openClassification}. Apply \ref{X-parameterFiber} to this one module at each of the candidate twists. The resulting dimensions detect the unique simple socle class, proving the assertion. In particular the proof requires neither a direct identification of the two sheaf conventions nor the evaluation of a distribution at a singular group element.
+\end{proofnote}
+
+\section{Remaining comparisons of standard objects}\label{sec:X-standards}
+
+\begin{theorem}[Vogan's integral comparison in the submodule convention]\label{X-voganSubstandard}
+\uses{X-simple,X-localize,L-independentData,V-familyMatch,H-contragredient}
+Work with the groups and parameters of Vogan III, sections 1--3. Let $G$ have finite index in the real points of a reductive algebraic group defined over $\mathbb R$. Fix the infinitesimal character of an irreducible finite-dimensional $F$. To a parameter $\gamma$ the paper attaches a $K_{\mathbb C}$-orbit $Q$ and a compatible flat homogeneous line $\mathcal L$. The Beilinson--Bernstein standard of section 3 and its simple submodule identify respectively with the Langlands standard containing the simple and the simple itself in (1.3). Where the comparison functor and the lattice agree with \ref{V-familyMatch}, these two identifications at the regular integral parameter give equal coherent families of classes.
+\record{X-voganSubstandard}{Vogan III, Invent. Math. 71 (1983), (1.1)--(1.3), Theorem 1.13 p.384 and Corollary 4.8. Group hypotheses p.385}{geometry.integralSubstandard}
+\evidence{source}
+\audit{Use the specific integral block, group and homogeneous coefficient of the paper. Its Proposition 1.2 already uses the analytic parametrization. The present comparison must remain outside an independent proof of exhaustion by geometry.}
+\end{theorem}
+\begin{proofnote}{X-voganSubstandard}{reference}
+Put $R=U(\mathfrak g)/U(\mathfrak g)\ker\chi_F$ and let $\mathcal O_F$ be the sheaf of germs of sections of the Borel--Weil line with global sections $F$. In Vogan III (1.7) and (1.9a) one forms the sheaf Hom complex into $\mathcal O_F$ from a resolution by finitely generated projectives. For the standard object the calculation in Corollary 4.8 puts the possible sheaf Ext in orbit codimension, with zero stalks off the orbit and the prescribed flat coefficient on it. Comparing with the geometric standard of (3.7) gives the module identification in Theorem 1.13. The simple subobject is then identified by that theorem. The vanishing off the orbit used here concerns this standard calculation. It would be false as a general claim about intermediate extensions. Apply \ref{V-familyMatch} to the two identified pairs where its hypotheses hold.
+
+Taking the contragredient compact type by compact type is an exact antiequivalence on admissible finite-length modules. It turns a simple subobject into a simple quotient of the dual standard, also dualizing the intended simple. To keep the original simple one must first take the dual parameter and match the opposite parabolic, Levi representation, exponent and normalization with \ref{L-independentData}. The submodule identification alone does not perform this change of convention.
+\end{proofnote}
+
+\section{Noncompact Levi modules from discrete series}\label{sec:HD-discreteClosedOrbit}
+
+\begin{proposition}[紧 Cartan 离散参数确定闭旗轨道和扭曲系数]\label{HD-discreteClosedOrbit}
+\uses{Q-borelDiscreteSeries,Q-oppositeDictionary,HD-localizedHead}
+限于连通线性半单有限中心实群，其复化和 $K$ 在 DM、DV-L 的等变局部化范围，$K$ 连通。取紧 Cartan $T_0$，复化为 $T$。给定的是实际离散系列的 Langlands 数据 $P_{\mathbb R}=G_{\mathbb R}$、$\nu=0$、$\sigma=D_\lambda$，其中紧 Cartan 参数 $\lambda$ 给至 $W_K$ 共轭。选一代表，取使其严格占优的正系，假设 $\xi=\lambda-\rho$ 是可积的整权并取其实际代数字符。在 DV-L 的负 Borel 规范，令 $x$ 对应含 $T$、根基权为该系负根的 Borel $B^-$。则对应的简单扭曲层支撑在闭轨道 $Kx$。其内在轨道系数由环面点模 $\mathbb C_\xi$ 经 $K\times_{K\cap B^-}\{x\}$ 的等变搬运得到；这里取 DV-L 命题 8.4 的扭曲标号。
+\record{HD-discreteClosedOrbit}{KV XI.8, Thm. 11.178; Davis--Vilonen 2309.13215v3, Prop. 8.4, pp. 58--59; Davis--Mason-Brown 2411.01372v1, Thm. 2.1, p. 5}{hodge.discreteClosedOrbit}
+\evidence{derived}
+\audit{实际离散参数同时指定紧 Weyl 轨道与室。计算的是闭嵌入之前的内在系数，左微分模直像所得最低层另有法向行列式。此处不涉及一般非线性覆盖。}
+\end{proposition}
+\begin{proofnote}{HD-discreteClosedOrbit}{complete}
+紧 Cartan 的对合固定其 Lie 代数，故保持相对于它的每一复根空间，因而 $B^-$ 对合稳定。取 $P=B^-$，Levi 旗纤维只是 $x$，$K\cap B^-$ 为 $K$ 的 Borel，$Kx$ 射影故闭。该稳定子的幺根不变部分在点系数上作用平凡，环面作用为所给的 $\xi$。由 DV-L 命题 8.4，把此系数等变搬运到 $Kx$ 再作闭直像，其整体截面是 $\mathcal L_S(\mathbb C_\xi)$，其中 $S=\dim(K/(K\cap B^-))$。扭曲标号由 $\xi$ 加上 $\mathfrak g/\mathfrak b^-$ 的半和 $\rho$ 得 $\lambda$。闭直像保持简单性；按 \ref{Q-borelDiscreteSeries} 及相反抛物换算，这些截面就是标签指定的非零 $D_\lambda$。DM 2.1 的唯一性辨认了几何层。改用紧 Weyl 共轭的参数，只是由紧正规化子的代表同时搬运 $x$ 与 $\xi$。此步使用离散系列的解析参数化，不把它反用于从几何重证分类。
+\end{proofnote}
+
+\begin{proposition}[所有越界根给出同一好范围归约]\label{HD-prescribedLevi}
+\uses{HD-fixedOutside,HD-leviSupport,Q-fibreStandard,Q-fibreCoefficient}
+在前引理的范围，设 $J=\{\alpha\in\Delta:\langle\lambda,\alpha^\vee\rangle>1\}$ 非空，取 $I=\Delta\setminus J$。则对给定 $x\in O$，$P_I(x)$ 为 $\theta$ 稳定的真抛物。在此抛物上按 DM 2.2 从纤维取回 $Z$，有 $\mathcal L_S(Z)\simeq V$，且处于严格好范围。$Z$ 的 Levi 参数 $\lambda_L=\lambda-\rho_P$ 在 Levi 的每个绝对简单余根上的配对都属于 $[0,1]$。若 $V$ 可酉化，按 DM §1.1 所用的非零好范围酉性定理，$Z$ 也可酉化。
+\record{HD-prescribedLevi}{Deduction from Davis--Mason-Brown 2411.01372v1, pp. 3--4, Prop. 2.2 p. 6, rootwise proof pp. 8--9}{hodge.prescribedGoodLevi}
+\evidence{derived}
+\audit{此类型由 $\lambda$ 唯一指定。取得实际几何旗点后，抛物表示元与纤维一起随 $K$ 共轭。可能还有其他类型的诱导呈现。从抽象 Langlands 标签计算支撑旗点与纤维系数仍需参数比较。}
+\end{proposition}
+\begin{proofnote}{HD-prescribedLevi}{complete}
+$J$ 是若干 $\delta$ 轨道 $D$ 的不交并。对每个 $D$，前引理给出 $\theta$ 稳定的 $P_{\Delta\setminus D}(x)$。这些抛物包含同一 Borel，按标准抛物的根群描述，其交正好是 $P_I(x)$：相反方向中只有支撑包含于每个 $\Delta\setminus D$ 的根仍保留。交仍 $\theta$ 稳定。于是相应投影点不动，DM 2.2 给出纤维构造、半和移位及取截面后的诱导等式；等式右端非零，故 $Z$ 也非零。这里固定 DM 的负 Borel 规范，$\rho_P$ 是 $\mathfrak g/\mathfrak p$ 中正根的半和。对其中每个根，正余根在简单余根基底中系数非负，它的支撑与该根相同，至少含一项属于 $J$。以 $\lambda_L+\rho_P=\lambda$ 配对时，此项严格正，其余项非负，故每项好范围检验均严格。Levi 的简单反射置换 $\mathfrak g/\mathfrak p$ 中的根，因而固定 $\rho_P$。它在 $I$ 中每个简单余根上的配对为零，$\lambda_L$ 在这些余根上的值即 $\lambda$ 的原值。由 $I$ 的定义和原参数占优性得到两端界。纤维给出简单 Levi 几何层，$\lambda_L$ 在 Levi 根上占优。其截面非零，由 Levi 的截面定理（DM 2.1）不可约。此时从非零输出的酉性向 Levi 反推使用 DM 第 4 页所引 Vogan 定理 1.3，单由根不等式不能推出任意给定 $Z$ 可酉化。
+\end{proofnote}

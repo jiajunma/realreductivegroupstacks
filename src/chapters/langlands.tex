@@ -1,0 +1,347 @@
+\chapter{Langlands classification from localization}
+
+The target is a bijection between simple admissible modules and strict quotient data. First separate the possible heads using the compact pairing and coefficient estimates valid before classification. Next extract a face of the restricted chamber from the support of a surviving simple sheaf. Nilpotent coinvariants produce a tempered Levi quotient on that face. Reciprocity gives an embedding with a negative exponent, so recovering a positive quotient label requires dualizing the input. The analytic classification theorem occurs only in the following chapter.
+
+\section{Leading terms before the classification theorem}\label{sec:L-leadingEstimates}
+
+\begin{lemma}[Absolute convergence in the strict chamber]\label{L-strictIntegral}
+\uses{L-induce,L-growth}
+Let $P=MAN$ be standard in a connected linear real semisimple group with finite center. Put $\bar N=\Theta N$ and $K_M=K\cap M$. Let $\sigma$ be an admissible unitary representation of $M$ satisfying the following weak bound. For some $d\ge0$ and every $K_M$-finite $w$ there is a continuous seminorm $s_w$ on the smooth vectors such that
+\[
+ |\langle\sigma(m)v,w\rangle|\le
+ s_w(v)(1+\log\|m\|)^d\Xi_M(m).
+\]
+Assume $(\operatorname{Re}\nu,\alpha)>0$ for every root of $\mathfrak n$. For each such $w$ the integral
+$\ell_w(f)=\int_{\bar N}\langle f(\bar n),w\rangle\,d\bar n$
+converges absolutely and continuously on the smooth normalized induction.
+\record{L-strictIntegral}{Wallach I, 5.1.1--2, 5.3.1(1), pp. 138--139, 144--145; 4.5.6 and 4.A.2.3}{induction.strictWeakIntegral}
+\evidence{source}
+\audit{This is a scalar estimate. Wallach 5.1.2 supplies the bound for tempered input. Strict positivity permits reducibility of the induction.}
+\end{lemma}
+\begin{proofnote}{L-strictIntegral}{reference}
+Write $\bar n=m(\bar n)a(\bar n)n(\bar n)k(\bar n)$ in $PK$ coordinates. Normalized covariance and the assumed inequality bound the integrand by the continuous seminorm $\sup_{k\in K}s_w(f(k))$ times
+\[
+ a(\bar n)^{\operatorname{Re}\nu+\rho_P}
+ (1+\log\|m(\bar n)\|)^d\Xi_M(m(\bar n)).
+\]
+The analytic input is Wallach 5.3.1(1). Its use of 4.A.2.3 absorbs the logarithmic growth by spending a small part of the strictly positive real exponent. The remaining majorant is integrable by 4.5.6. Its integral depends only on the inducing data and the exponent in the bound. This proves both assertions. On a wall that expenditure of real exponent is unavailable.
+\end{proofnote}
+
+\begin{proposition}[The open cell detects every compact-finite Levi vector]\label{L-openCellDetector}
+\uses{L-strictIntegral,L-compactTypes}
+Under \ref{L-strictIntegral}, for every nonzero $K_M$-finite $w$ there is a $K$-finite $f$ with $\ell_w(f)\ne0$. Conversely each $K$-finite $f$ determines a unique $K_M$-finite vector $\beta(f)$ such that
+$\ell_w(f)=\langle\beta(f),w\rangle$
+for all $K_M$-finite $w$. Use the inner product linear in its first variable.
+\record{L-openCellDetector}{Wallach I, 5.3.1(2), 5.3.2--3, pp. 144--146}{induction.openCellDetector}
+\evidence{derived}
+\audit{Admissibility reduces the representation of the functional to finite-dimensional spaces. No Hilbert-norm convergence of the vector integral is claimed.}
+\end{proposition}
+\begin{proofnote}{L-openCellDetector}{complete}
+Identify the open cell of $P\backslash G$ with $\bar N$. Choose a compactly supported smooth $h$ there of integral one. Prescribe $f(\bar n)=h(\bar n)w$ and extend by covariance and by zero off the cell. The support stays inside the cell and $w$ is smooth in the admissible realization, so this is a smooth section. Its pairing is $\|w\|^2$. Convolution with compact finite-type approximate identities gives $K$-finite sections converging in the smooth topology. By \ref{L-strictIntegral} at least one has nonzero pairing.
+
+Now fix a $K$-finite section. Conjugation by $K_M$ preserves the Haar density of $\bar N$. Changing variables shows that simultaneous translation of $f$ and $w$ by $K_M$ preserves the pairing. The $K$-span of $f$ restricts to finitely many $K_M$-types. Orthogonality implies that the pairing vanishes on all other types of $w$. Admissibility makes the sum of the relevant isotypic spaces finite dimensional. Represent the conjugate-linear functional there by a vector. Orthogonality and density of the finite vectors give uniqueness on the whole space.
+\end{proofnote}
+
+\begin{lemma}[Covariance of the leading functional]\label{L-oppositeJacquetValue}
+\uses{L-openCellDetector,L-strictIntegral}
+Under \ref{L-strictIntegral} with nonzero inducing space, $\beta$ kills $\bar{\mathfrak n}I_P(\sigma,\nu)_K$, intertwines $(\mathfrak m,K_M)$ and has split weight $\nu-\rho_P$ on the target. It is evaluation at the identity of a nonzero intertwiner
+$j:I_P(\sigma,\nu)_K\to I_{\bar P}(\sigma,\nu)_K$.
+\record{L-oppositeJacquetValue}{Wallach I, 5.2.3 and 5.3.3--4, pp. 141--142, 145--146}{induction.oppositeJacquetValue}
+\evidence{derived}
+\audit{The construction uses the convergent integral in the open chamber. It does not require a spherical vector in $\sigma$.}
+\end{lemma}
+\begin{proofnote}{L-oppositeJacquetValue}{complete}
+First translate $f$ on the right by an element of $\bar N$. Right invariance of Haar measure leaves $\ell_w$ unchanged. Continuity on smooth sections permits differentiation, so the derived action of $\bar{\mathfrak n}$ is killed. For right translation by $a\in A$ put $\bar n=a\bar u a^{-1}$. The density contributes $a^{-2\rho_P}$ and left covariance contributes $a^{\nu+\rho_P}$. This gives exactly the claimed weight. Conjugation by $M$ preserves the density. Differentiating the resulting identity against a compact finite vector transfers the Levi derivative to its dual on that test vector. The differentiated vector is still compact finite. This proves the Lie algebra covariance, and compact covariance was proved in \ref{L-openCellDetector}.
+
+These are the defining relations of evaluation for the opposite parabolic. More explicitly, set $(jf)(k)=\beta(\pi(k)f)$ on $K$. The relations extend this function by normalized $\bar P$-covariance. They also identify its derivatives with $(j\,d\pi(X)f)(k)$ by decomposing $\operatorname{Ad}(k)X$ into a compact and an opposite-parabolic part. Their intersection gives identical actions by $K_M$-covariance. The map is nonzero because some $\ell_w(f)$ is nonzero.
+\end{proofnote}
+
+\begin{theorem}[The leading coefficient on every strict parabolic ray]\label{L-rayDetection}
+\uses{L-oppositeJacquetValue,L-strictIntegral,L-openCellDensity}
+Assume \ref{L-strictIntegral}. Let $H\in\mathfrak a_{P,0}$ be strictly positive on the radical roots and set $a_t=\exp(tH)$. With the quotient measure of Wallach 2.4.5 and the compact-picture Hilbert pairing linear in the first variable, for $K$-finite compact-picture vectors $f,g$ one has
+\[
+ \lim_{t\to+\infty} e^{-t(\nu-\rho_P)(H)}
+       \langle\pi(a_t) f,g\rangle_K
+     =\langle\beta(f),g(1)\rangle .
+\]
+\record{L-rayDetection}{Wallach I, 2.4.5 and Thm. 5.3.4, pp. 146--148}{induction.rayDetection}
+\evidence{source}
+\audit{The pairing is the compact-picture pairing. For a positive real exponent it is not assumed invariant under $G$. The same normalized limit need not hold on the boundary.}
+\end{theorem}
+\begin{proofnote}{L-rayDetection}{reference}
+Extend $g$ from $K$ using the complementary parameter $-\overline\nu$. The product of the two sections transforms by the modulus, so the compact pairing equals its open-cell integral with Wallach's density. In that integral write $\bar n a_t=a_t(a_t^{-1}\bar n a_t)$ and substitute $\bar n=a_t\bar u a_t^{-1}$. The covariance factor $a_t^{\nu+\rho_P}$ and the Jacobian $a_t^{-2\rho_P}$ cancel the normalization in the limit. What remains is
+\[
+ \int_{\bar N}\langle f(\bar u),g(a_t\bar u a_t^{-1})\rangle\,d\bar u .
+\]
+The second vector tends to $g(1)$ because every negative root contracts. The essential analytic input is the uniform integrable estimate in Wallach 5.3.4, using the weak bound and finitely many compact types of $g$. Pointwise contraction alone would not allow passage under the integral. Dominated convergence and \ref{L-oppositeJacquetValue} now give the formula.
+\end{proofnote}
+
+\section{Separation of quotient standards before classification}\label{sec:L-independentStandards}
+
+\begin{definition}[Dual conventions for strict data]\label{L-independentData}
+\uses{L-coinvariants,L-induce,S-man,H-contragredient}
+Fix a connected linear semisimple group with finite center and a minimal real parabolic. For each standard $P=MAN$ use the minimal parabolic induced in $M$. Write $C_M$ for its positive simple-root cone and $E_M(W)$ for the split weights of minimal coinvariants after subtracting the Levi minimal half trace. A quotient datum is $(P,\sigma,\zeta)$ with $\sigma$ a simple Harish--Chandra module for the full $M$,
+$\operatorname{Re} E_M(\sigma^\vee)\subseteq C_M$,
+and $\operatorname{Re}\zeta$ strictly positive on the radical in the root-pairing convention. Its module is $I_P(\sigma,\zeta)$. The dual submodule datum is $(P,\sigma^\vee,-\zeta)$. We allow $P=G$. Extend split functionals by zero on the orthogonal complement of $\mathfrak a_P$ inside the minimal split algebra.
+\record{L-independentData}{Wallach, Real Reductive Groups I, sections 4.3.5 and 5.1.1, with the algebraic dual and the minimal coinvariant shift specified}{induction.independentData}
+\evidence{derived}
+\audit{The criterion on the dual is Wallach's tempered exponent condition. The submodule convention uses exponents of the input itself, as in HMSW II, p.801. No classification of the tempered dual is required.}
+\end{definition}
+
+\begin{lemma}[The compact pairing before taking any quotient]\label{L-independentPairing}
+\uses{L-independentData,L-compactTypes,L-normalizedCenter,L-quotientHalfDensity,H-contragredient,H-finiteness,H-length,H-embedding}
+Put $I=I_P(\sigma,\zeta)$ for a quotient datum. It is an admissible finite length module and its compact finite linear dual is $I_P(\sigma^\vee,-\zeta)$ via
+\[
+ (f,g)_K=\int_K g(k)(f(k))\,dk .
+\]
+This does not involve an opposite parabolic or complex conjugation.
+\record{L-independentPairing}{Compact pairing of normalized inductions, compare Wallach I, section 5.2.4. Finiteness via the center before invoking any classification}{induction.independentPairing}
+\evidence{derived}
+\audit{In this section every use of a Hilbert realization is of a module available from an embedding theorem or a compact induction model. Uniqueness of a smooth globalization is unnecessary.}
+\end{lemma}
+\begin{proofnote}{L-independentPairing}{complete}
+The compact picture in \ref{L-compactTypes} gives finite multiplicities. The Levi is the centralizer of a split torus in the connected complexification, intersected with the real group. Its adjoint action fixes the Levi enveloping center. The simple admissible Levi input therefore has scalar center by Schur's lemma on any nonzero compact type. The PBW computation of \ref{L-normalizedCenter} gives scalar center for the induction. In the connected semisimple setting this computation also follows directly from connectedness of $G$ for the last translation step. Now \ref{H-finiteness} and \ref{H-length} give the asserted finiteness. The same reasoning applies to the paired module.
+
+The two split characters cancel, the Levi actions pair, and the two half-density factors give a density on $P\backslash G$. Right translation preserves its integral. Equivalently one may use the compact model of a Hilbert realization and its continuous linear dual. The compact finite dual vectors are precisely the finite sums of dual isotypes. The perfect duality on each finite isotype follows by compact averaging, or by the pairing of the two compact multiplicity spaces $\operatorname{Hom}_{K_M}(\tau,\sigma)$ and $\operatorname{Hom}_{K_M}(\tau^*,\sigma^\vee)$. Hence the integral realizes the asserted algebraic dual.
+\end{proofnote}
+
+\begin{proposition}[Two independent coefficient estimates]\label{L-independentEstimates}
+\uses{L-independentData,L-independentPairing,L-temperedRealize,L-growth,L-strictIntegral,L-openCellDetector,L-oppositeJacquetValue,L-rayDetection}
+Let $I=I_P(\sigma,\zeta)$, $r=\operatorname{Re}\zeta$ as in \ref{L-independentData}, and let $\rho_0$ be the minimal half trace. For $f\in I$, $g\in I^\vee$ denote the compact coefficient by $c_{f,g}(x)=(\pi(x)f,g)_K$. On the closed positive minimal chamber,
+\[
+ |c_{f,g}(\exp H)|\le C_{f,g}(1+\|H\|)^d
+                         \exp((r-\rho_0)(H)).
+\]
+There is a nonzero $(\mathfrak m,K_M)$-map $\beta:I\to\sigma$ such that for every $H\in\mathfrak a_P$ strictly positive on the radical,
+\[
+ \lim_{t\to\infty}e^{-t(\zeta-\rho_P)(H)}c_{f,g}(\exp tH)
+     =g(1)(\beta(f)).
+\]
+Here $\beta(f)=(jf)(1)$ for an intertwiner $j:I\to I_{\bar P}(\sigma,\zeta)$. For $P=G$ use the identity and evaluation at the identity.
+\record{L-independentEstimates}{Wallach I, sections 5.1.1--2, 5.2.5--8, 5.3.1--4, pp.138--148. The input stops before section 5.4}{induction.independentEstimates}
+\evidence{source}
+\audit{The analytic inputs are a weak bound for a tempered Levi module, the compact-picture estimate, convergence of an integral, and its radial limit. No conclusion on unique quotients, disjoint parameters or exhaustion is used here.}
+\end{proposition}
+\begin{proofnote}{L-independentEstimates}{reference}
+The sign in the exponent criterion of \ref{L-independentData} is chosen so that Wallach 5.1.2 gives the weak estimate in \ref{L-strictIntegral}. An irreducible unitary realization is available by \ref{L-temperedRealize}, using Wallach 5.2.5--6. The latter reduces the tempered case to square-integrable representations and imaginary induction, before proving any non-tempered classification.
+
+For the upper bound, the compact-picture calculation in Wallach 5.2.8 estimates the Levi coefficient at $m_P(kx)$ by a polynomial in $1+\log\|x\|$ times $\Xi_M(m_P(kx))$. The values of each fixed compact finite section lie in a finite-dimensional span, so one bound works under the compact integral. Averaging also over $K_M$ converts the remaining integral, with factor $a_P(kx)^{r+\rho_P}$, to the minimal elementary spherical integral with real parameter $r$. The real exponent is dominant after extension by zero. The spherical bound used there gives $e^{r(H)}\Xi_G(\exp H)$, with $\Xi_G(\exp H)$ bounded by a polynomial times $e^{-\rho_0(H)}$. This proves the first estimate with a possibly larger polynomial.
+
+For the limit use \ref{L-oppositeJacquetValue} and \ref{L-rayDetection}. The pairing is linear against the continuous dual, represented by compact finite Hilbert vectors in the integral formula. The open-cell change of variables contributes $e^{-2t\rho_P(H)}$ and the covariance factor contributes $e^{t(\zeta+\rho_P)(H)}$. Wallach 5.3.4 supplies an integrable majorant. The limit evaluates the second vector at $1$ and the first by the opposite integral. Nonvanishing is \ref{L-openCellDetector}. On $\mathfrak a_P$ the restrictions of $\rho_0$ and $\rho_P$ agree.
+\end{proofnote}
+
+\begin{theorem}[The leading coefficient forces a unique simple head]\label{L-independentHead}
+\uses{L-independentEstimates,L-independentPairing,H-contragredient,H-matrixAnalytic,L-compactTypes}
+For a quotient datum let $j$ be the nonzero map of \ref{L-independentEstimates}. Then $\ker j$ contains every proper submodule of $I$. In particular $J=I/\ker j$ is simple and $I^\vee$ has the unique simple submodule $J^\vee$.
+\record{L-independentHead}{Annihilator argument with compact finite dual vectors and the leading coefficient of the integral}{induction.independentHead}
+\evidence{derived}
+\audit{The argument constructs the head. The proof needs neither a classification of irreducibles nor exactness of a smooth globalization functor.}
+\end{theorem}
+\begin{proofnote}{L-independentHead}{complete}
+Let $U\subsetneq I$ be a submodule. By duality on finite compact types its annihilator in $I^\vee$ is nonzero. For $f\in U$ and $g$ in that annihilator, every derivative at $1$ of $c_{f,g}$ is zero because $U$ is stable under $U(\mathfrak g)$. Analyticity of compact finite coefficients and connectedness give $c_{f,g}=0$ on $G$.
+
+Suppose $jU\ne0$. A right compact translate of a nonzero section in $jU$ has nonzero value at $1$. Therefore $\beta(U)$ is a nonzero $(\mathfrak m,K_M)$-submodule of the simple $\sigma$, hence all of it. The annihilator is also stable under $K$, so it contains $g$ with $g(1)\ne0$. Choose $f\in U$ for which $g(1)(\beta(f))\ne0$. This contradicts the limit of the vanishing coefficient. Thus $U\subseteq\ker j$. Since $j$ is nonzero its kernel is proper and is the unique maximal submodule. Exactness and involutivity of the compact finite dual give the assertion on the socle.
+\end{proofnote}
+
+\begin{theorem}[Recovering the entire strict datum from a common simple quotient]\label{L-independentSeparation}
+\uses{L-independentHead,L-independentEstimates,L-independentPairing,L-independentData,H-matrixAnalytic,S-faceGrading,S-man}
+If two quotient data with standard parabolics give isomorphic simple heads, the parabolics agree, their complex exponents agree and the two full Levi inputs are isomorphic.
+\record{L-independentSeparation}{Proof by the norm-maximizing ray and the Levi action on its coefficient pairing}{induction.independentSeparation}
+\evidence{derived}
+\audit{The argument uses the whole coefficient pairing, not only its exponential rate. Equality of the rates determines neither the imaginary exponent nor the compact component action.}
+\end{theorem}
+\begin{proofnote}{L-independentSeparation}{complete}
+Identify the two heads with $J$. For $x\in J$ and $\ell\in J^\vee$ compute a coefficient by lifting $x$ to $I$ and pulling $\ell$ back to $I^\vee$. Every derivative at the identity is $\ell(Dx)$ for the corresponding $D\in U(\mathfrak g)$, independently of both the lift and the datum. Thus the analytic functions on connected $G$ coincide. Denote them by $c_{x,\ell}$.
+
+For either datum the map $\beta$ factors through $J$ and is onto $\sigma$ by compact translation and irreducibility. Evaluation at $1$ on the embedded $J^\vee$ is onto $\sigma^\vee$ by the same reasoning and Levi covariance. Hence there are $x,\ell$ with nonzero leading coefficient on every strict ray for that datum. Write $r_i=\operatorname{Re}\zeta_i$ in the common minimal space. If $r_1\ne0$, its metric dual $H_1$ is strict for $P_1$ and in the closed minimal chamber. Apply the limit for the first datum and the upper bound for the second to the same coefficient. A strictly smaller exponent cannot dominate a nonzero limit after polynomial multiplication. Therefore
+\[
+ \|r_1\|^2\le (r_1,r_2).
+\]
+The inequality is automatic for $r_1=0$. Reversing the roles gives $\|r_2\|^2\le(r_1,r_2)$, so $\|r_1-r_2\|^2=0$. The simple roots orthogonal to this common real part are exactly those of the standard Levi. Thus $P_1=P_2=P$. When $P=G$ the two inputs already equal $J$.
+
+Now on any strict ray of $\mathfrak a_P$ take a coefficient with nonzero first limit. The second normalization differs by a complex exponential of modulus one. Its limit exists, which forces $(\zeta_1-\zeta_2)(H)=0$. The strict rays contain a nonempty open set, hence the exponents agree. The common limit defines a bilinear form $B$ on $J\times J^\vee$. For either datum the left radical is the kernel of the descended $\beta$, since evaluation on $J^\vee$ surjects onto $\sigma_i^\vee$. Thus $J/\operatorname{rad}_{\rm left}B$ with its $(\mathfrak m,K_M)$ action identifies with each $\sigma_i$. This recovers the Levi input including its component action.
+\end{proofnote}
+
+\section{Transverse Borels and the open-orbit Cartan}\label{sec:X-generic}
+
+\begin{theorem}[Generic Borel exponents and maximal transverse positions]\label{X-transverseExponents}
+\uses{X-orbitInvariant,X-adjunction}
+In the full flag variety of HMSW II fix a strongly antidominant $\lambda$, a coherent twisted module $\mathcal V$ of irreducible support $S$, and $V=\Gamma(X,\mathcal V)$. Let $E_w(S)$ be the closure of the set of $x$ in position $w$ relative to some $y\in S$. A position is transverse if $\dim E_w(S)=\dim S+\ell(w)$ and maximal transverse if also $\ell(w)=\operatorname{codim}_X S$. Call $\omega\in W\lambda$ a generic exponent if $H_0(\mathfrak n_x,V)$ has weight $\omega+\rho$ for $x$ in a dense Zariski open subset.
+
+Each generic exponent $\omega$ admits a maximal transverse $w$ for which $\operatorname{Re}(\omega-w\lambda)$ is a nonnegative combination of simple roots. If $\mathcal V$ is simple and $V\ne0$, then $w\lambda$ occurs for every maximal transverse $w$.
+\record{X-transverseExponents}{HMSW II (2025), 3.1(iii), definition preceding 3.9 and Theorem 3.10, pp. 717--724}{geometry.transverseExponents}
+\evidence{source}
+\audit{This statement concerns the abstract Cartan at a generic Borel. Passage to the real split exponent set needs the restriction theorem. Bruhat position by itself does not determine a Levi representation.}
+\end{theorem}
+\begin{proofnote}{X-transverseExponents}{reference}
+The two implications are separate inputs from HMSW II, Theorem 3.10. For the bound, translation by a regular finite-dimensional highest weight reduces the analysis to a regular twist. In the flag intertwining correspondence a position can reach the generic point only if the support gains the necessary dimension. The Bruhat comparison in 3.9 converts this into the simple-root inequality of 3.10(i). For attainment one needs the nonvanishing assertion of 3.10(ii), which uses both simplicity and survival of sections. A dimension bound alone could leave every candidate contribution zero. This is why the second assertion cannot be deduced by reversing the first inequality.
+\end{proofnote}
+
+\begin{definition}[Normalized exponents and a transverse Weyl element]\label{X-faceNotation}
+\uses{X-orbitInvariant,X-singularQuotient,S-man,L-coinvariants,S-faceGrading}
+In this section $G$ is a connected linear real semisimple group with finite center. Write $K$ for its maximal compact and $K_c$ for its complexification. Fix $P_0=M_0A_0N_0$, a positive restricted system with simple roots $\Delta$, and $\rho_0$ the half trace on $\mathfrak n_0$ (complexified radical). Define
+\[
+ E_0(V)=\{\mu:H_0(\mathfrak n_0,V)_{(\mu+\rho_0)}\ne0\},\qquad
+ C=\sum_{\alpha\in\Delta}\mathbb R_{\ge0}\alpha .
+\]
+Parentheses denote generalized split weights. On exponents write $\mu\preceq\nu$ if $\operatorname{Re}(\nu-\mu)\in C$. This order on real parts uses the positive root cone, not the dominant chamber.
+
+Use the abstract Cartan convention of HMSW II. For a simple $V$ choose a strongly antidominant representative $\lambda$ and the surviving simple sheaf $\mathcal F$ with sections $V$. Write $Q$ for the dense $K_c$ orbit of its support, $\theta_Q$ for the transported Cartan involution, $\mathfrak a_Q$ for its negative space, and $\lambda_Q=(\lambda-\theta_Q\lambda)/2$. The open orbit is denoted by $Q_o$, with $\mathfrak a_{Q_o}$ identified with the complexification of the minimal split algebra. Put
+\[
+ \nu=\text{the antidominant representative of }W\operatorname{Re}\lambda_Q .
+\]
+Use the invariant inner product to identify real forms of the root spaces with their duals. For a simple absolute reflection $s$, $E_s(S)$ is saturation of $S$ in the fibers of the corresponding minimal partial flag projection. For a reduced word $w=s_k\cdots s_1$ use successive saturations starting with $s_1$. A maximal transverse element for $Q$ satisfies
+$\dim E_w(Q)=\dim Q+\ell(w)=\dim X$.
+\record{X-faceNotation}{HMSW II, Pure Appl. Math. Q. 21 (2025), sections 3, 9--11, especially pp.718, 721, 795, 800--803}{geometry.faceNotation}
+\evidence{derived}
+\audit{Every infinitesimal character has such a representative by moving its real part into the closed negative chamber. The choice of a surviving sheaf uses the singular quotient theorem, with no regularity assumption.}
+\end{definition}
+
+\begin{lemma}[Bounds and attainment from transverse flag projections]\label{X-restrictedTransversals}
+\uses{X-faceNotation,X-singularQuotient,X-simple,X-transverseExponents}
+For the surviving simple sheaf of \ref{X-faceNotation}, every $\mu\in E_0(V)$ dominates $(w\lambda)|_{\mathfrak a_{Q_o}}$ for some maximal transverse $w$. Conversely, for every maximal transverse $w$ that restriction actually occurs in $E_0(V)$.
+\record{X-restrictedTransversals}{HMSW II (2025), Theorem 3.10(i)--(ii), pp.723--726, and Lemma 11.1, p.801}{geometry.transverseRestrictedExponents}
+\evidence{source}
+\audit{The attainment assertion needs the sheaf simple and its sections nonzero. The lower bound for all exponents alone would not produce the required inducing module.}
+\end{lemma}
+\begin{proofnote}{X-restrictedTransversals}{reference}
+The support is irreducible since $K_c$ is connected and it is an orbit closure. By \ref{X-transverseExponents}, Theorem 3.10 compares the full Cartan exponents on the generic Borel with maximal transverse elements. Its proof uses flag intertwining functors and translation to a regular twist. The hypothesis on nonzero sections is what permits its reverse occurrence statement. Equivariance transports a generic calculation to the open orbit. At a Borel in that orbit the extra positive imaginary root spaces belong to the compact Levi of the minimal parabolic. Taking their coinvariants after those of $\mathfrak n_0$ preserves the set of split weights, since every nonzero finite-dimensional compact Levi summand has nonzero maximal nilpotent coinvariants. The absolute half-sum restricts to $\rho_0$ and every positive root restricts to zero or a positive restricted root. This is the restriction in Lemma 11.1 and proves both assertions with the indicated normalization.
+\end{proofnote}
+
+\begin{lemma}[A transverse element attaining the negative face]\label{X-faceAttainment}
+\uses{X-faceNotation,X-restrictedTransversals}
+The functional $\nu$ vanishes on the compact part of the open-orbit Cartan. Regard it as a real restricted functional and put
+$F=\{\alpha\in\Delta:(\nu,\alpha)=0\}$ and $C_F=\sum_{\alpha\in F}\mathbb R_{\ge0}\alpha$.
+Then
+\[
+ \operatorname{Re} E_0(V)\subset \nu+C,\qquad
+ \operatorname{Re} E_0(V)\cap(\nu+C_F)\ne\varnothing .
+\]
+\record{X-faceAttainment}{HMSW II (2025), Lemmas 11.3--11.4, pp.801--804, and the argument for Proposition 11.6(i), p.805}{geometry.faceAttainment}
+\evidence{derived}
+\audit{Only the geometry of the support enters the real face. The remaining complex exponent and the actual Levi action will come from a Jacquet quotient.}
+\end{lemma}
+\begin{proofnote}{X-faceAttainment}{complete}
+For a maximal transverse $w$, Lemma 11.3 of HMSW II supplies orthogonal positive real roots $\Phi_w$ spanning the extra split directions beyond $w\mathfrak a_Q$. Their coroot pairings with $w\lambda$ are real and nonnegative. On the open split algebra the real part of $w\lambda$ is therefore the restriction of
+\[
+ w\operatorname{Re}\lambda_Q+
+ \tfrac12\sum_{\alpha\in\Phi_w}\langle w\lambda,\alpha^\vee\rangle\alpha .
+\]
+By Lemma 11.4, $\nu$ vanishes on the open compact part and some maximal transverse $w_*$ has $w_*\operatorname{Re}\lambda_Q=\nu$. Every Weyl translate of an antidominant vector exceeds it by a nonnegative sum of positive roots, as is seen by a reduced word and its inversion roots. Restricting to the open split algebra and applying \ref{X-restrictedTransversals} gives the first inclusion. For $w_*$ the extra roots vanish on $w_*\mathfrak a_Q$, hence are orthogonal to $\nu$. Their restrictions belong to the subsystem generated by $F$, since all simple pairings with $\nu$ are nonpositive. The occurrence half of \ref{X-restrictedTransversals} gives the second assertion.
+\end{proofnote}
+
+\section{From an attained face to an embedding}\label{sec:X-independentFace}
+
+The next passage has three operations. Project the attainable real exponent to the split center of the selected Levi, use evaluation to turn a Levi map into a group map, then choose a simple quotient of the relevant generalized weight space. A real part alone never specifies the complex inducing character.
+
+\begin{proposition}[The face is intrinsic and the remaining exponents are tempered]\label{X-faceProjection}
+\uses{X-faceAttainment,X-faceNotation,S-faceGrading}
+Let $D_-=\{y:(y,\alpha)\le0\text{ for all }\alpha\in\Delta\}$. For each $\mu\in E_0(V)$ project $\operatorname{Re}\mu$ orthogonally onto the closed convex cone $D_-$. The largest norm of such a projection is $\|\nu\|$, and every maximizing projection equals $\nu$. Let $\mathfrak a_F$ be the common kernel of $F$. A weight attaining $\nu+C_F$ restricts to $\nu|_{\mathfrak a_F}$ in real part. Conversely every exponent with this real restriction has real part in $\nu+C_F$.
+\record{X-faceProjection}{Polar-cone projection and the supporting face furnished by X-faceAttainment}{geometry.intrinsicFace}
+\evidence{derived}
+\audit{This also treats $\nu=0$, where $F=\Delta$. Projection retains no component characters and no imaginary part.}
+\end{proposition}
+\begin{proofnote}{X-faceProjection}{complete}
+Write $x=\operatorname{Re}\mu=\nu+c$ with $c\in C$. If $y$ is its nearest point in $D_-$, the first variation along the rays through $y$ gives $(x-y,y)=0$. Thus
+$\|y\|^2=(\nu,y)+(c,y)\le\|\nu\|\|y\|$.
+For $c\in C_F$ one has $(c,\nu)=0$ and $(c,z)\le0$ for all $z\in D_-$. Expanding $\|x-z\|^2$ shows that $\nu$ is the nearest point. Such $c$ occurs by \ref{X-faceAttainment}. Equality of norms in the first bound forces $y=\nu$, including at zero. Finally the annihilator of $\mathfrak a_F$ is the span of $F$. The simple restricted roots are a basis, so a nonnegative combination lying in that span uses only $F$. This proves the restriction statements.
+\end{proofnote}
+
+\begin{lemma}[Evaluation reciprocity for arbitrary parabolic Levi input]\label{X-faceReciprocity}
+\uses{L-compactTypes,L-induce,L-coinvariants,S-man,H-pair,L-evaluation}
+Let $P=MAN$ be a real standard parabolic, $K_M=K\cap M$, and $\sigma$ a Levi Harish--Chandra module with a smooth realization. Use right translation and left normalized covariance. With $\eta\in\mathfrak a^*$ one has
+\[
+ \operatorname{Hom}_{(\mathfrak g,K)}
+     (V,I_P(\sigma,\eta))\simeq
+ \operatorname{Hom}_{(\mathfrak m+\mathfrak a,K_M)}
+     (H_0(\mathfrak n,V),\sigma\otimes\mathbb C_{\eta+\rho_P}).
+\]
+The inducing module may be infinite dimensional.
+\record{X-faceReciprocity}{Evaluation argument for normalized induction, compare Wallach I, section 5.2.3, and the finite jet version L-evaluateJet}{geometry.faceReciprocity}
+\evidence{derived}
+\audit{The $K_M$ action is retained. Evaluation for a map out of $V$ gives a quotient of coinvariants, not a choice of a submodule of a generalized weight space.}
+\end{lemma}
+\begin{proofnote}{X-faceReciprocity}{complete}
+Let $W$ be the smooth inducing space, with $N$ acting trivially and $A$ by $e^\eta$. In \ref{L-evaluation} its $K_M$-finite vectors have underlying Levi module $\sigma$. The differential of the half character is $\rho_P$ on $\mathfrak a$ and zero on $\mathfrak m+\mathfrak n$. Thus a map on the right of that proposition kills $\mathfrak nV$ and satisfies precisely the indicated shifted covariance for the remaining Lie algebra. Conversely a map on $H_0$ composed with the quotient is parabolic equivariant because $N$ acts trivially in the target. Both operations preserve $K_M$ equivariance. The inverse intertwiner is the section whose value at $k$ is the image of $[kv]$. In particular a simple Levi quotient of a generalized weight space yields a map by first projecting onto that whole space.
+\end{proofnote}
+
+\begin{theorem}[Geometric exhaustion by strictly negative induced modules]\label{X-independentExhaustion}
+\uses{X-faceProjection,X-faceAttainment,X-faceNotation,X-faceReciprocity,L-exponentSpectrum,L-stageCoinvariants,L-stageModulus,H-length,H-embedding,H-contragredient,S-man,S-leviProjection}
+For any simple $V$ of \ref{X-faceNotation}, let $P_F=M_FA_FN_F$ be determined by $\nu$. Choose $\mu\in E_0(V)$ with $\operatorname{Re}\mu\in\nu+C_F$ and put $\eta=\mu|_{\mathfrak a_F}$. The nonzero generalized $\eta$-space in
+\[
+ B=H_0(\mathfrak n_F,V)\otimes\mathbb C_{-\rho_F}
+\]
+admits a simple quotient $\sigma\boxtimes\mathbb C_\eta$. Every such quotient gives an embedding
+\[
+ V\hookrightarrow I_{P_F}(\sigma,\eta).
+\]
+The real part of $\eta$ is strictly negative on the radical in the root-pairing convention. All normalized minimal exponents of $\sigma$ have real parts in the positive root cone of $M_F$. This last condition is the tempered exponent criterion for the submodule convention.
+\record{X-independentExhaustion}{Deduction from HMSW II, Theorem 3.10 and Lemmas 11.1--11.4, using Jacquet quotients in stages and evaluation. No standard-module classification input}{geometry.independentExhaustion}
+\evidence{derived}
+\audit{A strict parameter for the whole group as parabolic has an empty list of inequalities. The exponent statement uses the full real Levi, even when $M_F$ is disconnected. Uniqueness of the inducing class is a subsequent assertion.}
+\end{theorem}
+\begin{proofnote}{X-independentExhaustion}{complete}
+Write $\mathfrak a_0^{\rm min}=\mathfrak a_F\oplus\mathfrak a^F$ orthogonally, with $\mathfrak a^F$ the minimal split algebra of $M_F$. Here the notation denotes real split Lie algebras with complexification for the weights. Let $\mathfrak u=\mathfrak n_0\cap\mathfrak m_F$. By \ref{L-stageCoinvariants}, the $\mathfrak u$-coinvariants of $B$, normalized for $M_F$, are exactly the normalized minimal coinvariants of $V$. Indeed the half traces add by \ref{L-stageModulus} and the outer half trace vanishes on $\mathfrak a^F$. Projection to a generalized $\mathfrak a_F$ weight commutes with this quotient because $\mathfrak a_F$ centralizes $\mathfrak u$. Thus the chosen $\mu$ certifies $B_{(\eta)}\ne0$.
+
+The Levi finiteness assertion of \ref{L-exponentSpectrum} gives finite length. Take a simple quotient of this summand and extend the quotient map by zero on the others. Commuting nilpotents from the split maximal ideal act trivially on a simple quotient, so its split character is exactly $\eta$. The remaining actions yield a simple $(\mathfrak m_F,K_{M_F})$ module $\sigma$. By \ref{X-faceProjection} the restriction of $\operatorname{Re}\eta$ is $\nu$ on $\mathfrak a_F$. Simple roots outside $F$ have strictly negative pairing with $\nu$, and every radical root has a positive coefficient on at least one of them. This proves strict negativity.
+
+Taking $\mathfrak u$-coinvariants is right exact. Every normalized exponent of $\sigma$ therefore comes from some $\mu'$ of $V$ with $\mu'|_{\mathfrak a_F}=\eta$. By \ref{X-faceProjection} its real part differs from $\nu$ by a nonnegative combination of $F$. Restriction to $\mathfrak a^F$ removes $\nu$ and gives the positive root cone of the Levi. Finally use a smooth realization of the Levi module and \ref{X-faceReciprocity}. The map is nonzero and its source is simple. The argument selects the face from the sheaf before any standard quotient is known to be unique.
+\end{proofnote}
+
+\section{Quotients and the inverse geometric map}\label{sec:X-classification}
+
+\begin{theorem}[Langlands classification by localization and separation of strict data]\label{X-independentClassification}
+\uses{X-independentExhaustion,X-faceNotation,X-singularQuotient,X-simple,L-independentData,L-independentHead,L-independentPairing,L-independentSeparation,H-contragredient}
+For connected linear real semisimple $G$ with finite center, the simple heads of the quotient standards of \ref{L-independentData} parametrize the simple Harish--Chandra modules bijectively. Equivalence of standard data means equality of the standard parabolic and complex exponent and isomorphism of the actual Levi modules. This holds at every infinitesimal character.
+
+More explicitly, start from a surviving simple equivariant sheaf at a strongly antidominant twist, take its module of sections $V$, and apply \ref{X-independentExhaustion} to obtain $(P,\sigma,\eta)$. Then $V$ is the unique simple submodule of $I_P(\sigma,\eta)$. Its dual is the unique simple quotient of $I_P(\sigma^\vee,-\eta)$. To obtain the quotient label of $V$ itself, perform the face construction on the surviving sheaf of $V^\vee$.
+\record{X-independentClassification}{Geometric exhaustion from HMSW II sections 3, 9, 11 combined with the compact pairing and the coefficient estimates of Wallach I through section 5.3}{geometry.independentClassification}
+\evidence{derived}
+\audit{This is a proof using localization for exhaustion and pre-classification analysis for separation. It does not invoke the analytic Langlands classification, its uniqueness theorem, ALTV parameter enumeration or a geometric comparison already using those results. It does not claim to identify every geometric standard direct image with a parabolically induced module.}
+\end{theorem}
+\begin{proofnote}{X-independentClassification}{complete}
+Let $W$ be any simple Harish--Chandra module. Its compact finite contragredient $V=W^\vee$ is simple and has an exact central character. By \ref{X-singularQuotient}, choose a surviving simple sheaf for it after moving the central character to a strongly antidominant representative. By \ref{X-independentExhaustion}, $V$ embeds into a negative standard $I_P(\sigma,\eta)$ with $\operatorname{Re}E_M(\sigma)\subset C_M$. Since $\sigma^{\vee\vee}=\sigma$, the dual triple $(P,\sigma^\vee,-\eta)$ satisfies exactly \ref{L-independentData}. The pairing of \ref{L-independentPairing} and exactness of compact finite duality give a surjection from that positive standard onto $W$. By \ref{L-independentHead} the head must equal $W$. This proves exhaustion and also proves the explicit submodule assertion on starting with $V$ itself. Conversely every strict datum has a simple head by the same leading coefficient argument. The two-datum estimate in \ref{L-independentSeparation} proves injectivity. In particular the different choices of a generalized weight and of a simple Levi quotient in the face construction give isomorphic strict data after the prescribed dualization.
+\end{proofnote}
+
+\begin{corollary}[The connected reductive classification with its central compatibility condition]\label{X-independentReductive}
+\uses{X-independentClassification,C-linearProduct,H-productDescent,H-pair,H-contragredient,L-compactTypes,L-independentHead,L-independentData}
+Take $G=\mathbf G(\mathbb R)^0$ for a geometrically connected reductive group. Let $Z=Z(G)^0$, $G_s=\mathbf G_{\rm der}(\mathbb R)^0$ and $D=Z\cap G_s$. A simple class is specified uniquely by an actual continuous character $\omega$ of $Z$ and a strict quotient datum $(P_s,\sigma_s,\zeta_s)$ of $G_s$, subject to
+\[
+ \sigma_s(d)=\omega(d)\operatorname{Id}\qquad(d\in D).
+\]
+Its standard module is the descent of $\omega\boxtimes I_{P_s}(\sigma_s,\zeta_s)$, and its simple head is the descent of the corresponding tensor product with the simple head. There is no positivity condition in a split central direction.
+\record{X-independentReductive}{Central multiplication and descent of induced sections, combined with X-independentClassification}{geometry.independentReductive}
+\evidence{derived}
+\audit{This formulation allows nonunitary characters of the connected center. The compact periods and the finite intersection with the derived group must both be checked.}
+\end{corollary}
+\begin{proofnote}{X-independentReductive}{complete}
+The multiplication map of \ref{C-linearProduct} is onto with kernel $(d,d^{-1})$. A simple compatible module pulls back simply. The central Lie algebra acts by scalars and the compact central torus acts by a single actual character, by compact isotypic decomposition and simplicity. Exponentiating the scalar on the split vector factor gives the unique $\omega$. Removing the central action leaves a simple derived-group module, since any submodule for the derived pair would be stable under the scalar central actions as well.
+
+Apply \ref{X-independentClassification} on $G_s$. The group $D$ is compact and central and lies in the compact part of every standard Levi. On the entire induced module it acts through $\sigma_s$ by covariance and centrality. Hence the kernel condition on the simple head is also sufficient on the entire standard. On the product group, normalized induction from $Z\times P_s$ is the tensor product stated above by separating the central variable of a section. The radical and modular character are unchanged. Sections descend to the parabolic image in $G$ exactly under the kernel condition, since values are then constant on fibers of the finite quotient. All submodules and quotients descend with them. The uniqueness of $\omega$ and the semisimple injectivity statement prove uniqueness downstairs.
+\end{proofnote}
+
+\begin{theorem}[The bijection between surviving orbit data and strict quotients]\label{X-geometricClassification}
+\uses{X-independentClassification,X-independentReductive,X-independentExhaustion,X-singularQuotient,X-simple,X-survival,H-contragredient,L-independentData}
+For connected linear real semisimple $G$ with finite center, fix an infinitesimal character $\chi$ and a strongly antidominant representative $\lambda$. Use the actual complexified compact group and the twist of \ref{X-singularQuotient}. The orbit data $(Q,\tau)$ passing \ref{X-survival} correspond bijectively to the strict quotient data $(P,\sigma,\zeta)$ of \ref{L-independentData} whose heads have character $\chi$. The map assigns to the simple extension the quotient label of its sections. For a connected reductive identity component as in \ref{X-independentReductive}, apply this to the derived group with the prescribed central character and finite intersection condition.
+\record{X-geometricClassification}{HMSW II (2025), sections 3, 9 and 11, together with independent separation of quotient data. Compare ABV chapter 17}{geometry.geometricClassification}
+\evidence{derived}
+\audit{Computing the entire datum directly from a stabilizer, or identifying the full right direct image with a prescribed parabolic standard, remains a separate comparison in \ref{X-compare}. HMSW II, p.700 does not claim such a general identification. Rank-specific checks such as \ref{X-singularRotationFibre} are independent of this argument.}
+\end{theorem}
+\begin{proofnote}{X-geometricClassification}{complete}
+First pass from an orbit and its coefficient to its simple extension. The dense orbit and restriction of that extension recover both inputs by \ref{X-simple}. The survival test and the Serre quotient identify these surviving extensions bijectively with simple modules of character $\chi$.
+
+Let $V$ be one such module. Form the restricted contragredient $V^\vee$ and choose its surviving sheaf at a strongly antidominant representative of its own character. The construction of \ref{X-independentExhaustion} embeds $V^\vee$ in a negative standard. Dualizing gives a surjection onto $V$. By \ref{X-independentClassification} its positive datum is independent of both the attaining exponent and the choice of a simple Levi quotient.
+
+Conversely take the unique head of a strict standard and the unique surviving sheaf whose sections are this head. Reading the dense orbit and the coefficient gives back the original pair in the first construction. Starting with a standard gives back its datum by separation of heads. This proves both inverse identities. For the reductive extension the derived-group identification preserves the action of every element in the finite intersection with the connected center, so it restricts to the required descent condition.
+\end{proofnote}
+
+\begin{theorem}[Temperedness and the upper standard sheaf]\label{X-temperedStandard}
+\uses{X-survival}
+Under \ref{X-survival} suppose $V=\Gamma\mathcal L(Q,\tau)\ne0$. Then $V$ is tempered precisely when $\kappa(Q,\lambda)=0$. In this case the upper standard $I(Q,\tau)=j_+\tau$ itself equals $\mathcal L(Q,\tau)$. For arbitrary compatible data with $\kappa=0$, the sections of the upper standard form a finite direct sum of irreducible tempered modules, possibly zero.
+\record{X-temperedStandard}{HMSW II (2025), Cor. 11.7, Thm. 12.2, Cor. 12.3}{geometry.temperedStandard}
+\evidence{source}
+\audit{Simplicity of the upper standard here uses survival of the minimal extension. Tempered parabolic induction in general can have several summands.}
+\end{theorem}
+\begin{proofnote}{X-temperedStandard}{reference}
+HMSW II, Corollary 11.7 translates the exponent criterion into vanishing of $\kappa$ for the surviving simple. To strengthen this to a statement about the upper standard, first use Theorem 9.1 to exclude the singular real-root parity obstruction. When $\kappa=0$, Lemma 12.1 places the other possible obstructing roots in $\Sigma_1$. The root criterion of 8.7 then applies as in Theorem 12.2 and gives equality with the minimal extension. If survival is dropped, use the separate direct-sum result of Corollary 12.3. No irreducibility of arbitrary parabolic inductions enters these implications.
+\end{proofnote}

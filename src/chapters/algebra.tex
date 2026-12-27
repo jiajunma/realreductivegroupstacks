@@ -1,0 +1,265 @@
+\chapter{Lie algebra representations and infinitesimal characters}
+
+Begin with a complex Lie algebra and its enveloping algebra. The compact action supplies a class of modules on which finite-dimensional types can be selected exactly. The triangular projection on the center then identifies a central character with a Weyl orbit. We keep the annihilator of the entire module distinct from the central character of a simple constituent. This distinction controls both translation and localization.
+
+\section{Representations of Lie algebras and integration}\label{sec:H-lieRepresentations}
+
+\begin{definition}[Modules and the universal enveloping algebra]\label{H-lieRepresentation}
+\uses{G-lie}
+A complex representation of $\mathfrak g$ on a vector space $V$ is
+a linear map $d:\mathfrak g\to\operatorname{End}_{\mathbb C}(V)$
+with $d([X,Y])=d(X)d(Y)-d(Y)d(X)$. Let
+\[
+ U(\mathfrak g)=T(\mathfrak g)/
+ \langle X\otimes Y-Y\otimes X-[X,Y]\rangle
+\]
+with the filtration $U_i$ induced by tensor length. Multiplication of
+the operators extends $d$ uniquely to the tensor algebra. It kills the
+displayed relations precisely for Lie representations. Thus the same
+data define a unital left module over $U(\mathfrak g)$.
+\record{H-lieRepresentation}{Universal property of the tensor algebra and the enveloping algebra}{modules.lieRepresentation}
+\evidence{derived}
+\audit{At this stage there is no topology on $V$ and no action of a disconnected component.}
+\end{definition}
+
+\begin{theorem}[Ordered monomials and principal symbols]\label{H-pbwBasis}
+\uses{H-lieRepresentation}
+For a finite-dimensional complex Lie algebra with ordered basis
+$x_1,\dots,x_n$, the monomials $x_1^{a_1}\cdots x_n^{a_n}$ of
+degree at most $d$ form a basis of $U_d$. The principal symbol map
+identifies $S(\mathfrak g)$ with $\operatorname{gr}U(\mathfrak g)$,
+and $U(\mathfrak g)$ is left and right noetherian.
+\record{H-pbwBasis}{Poincare--Birkhoff--Witt theorem by ordered reduction and the filtered ideal argument}{modules.pbwBasis}
+\evidence{derived}
+\audit{The reductions are linear in the words. Bracket terms lower the length by one.}
+\end{theorem}
+\begin{proofnote}{H-pbwBasis}{complete}
+In a word replace a decreasing adjacent pair $yx$ by $xy+[y,x]$,
+expanding the bracket in the basis. Each term decreases the ordered
+pair consisting of word length and inversion count, in lexicographic
+order. Thus successive reductions terminate in a linear combination
+of ordered words.
+
+We show uniqueness by induction on this ordered pair. Two choices
+at disjoint pairs commute upon expanding both. For an overlap
+$zyx$ with $z>y>x$, moving the larger letters right in the two
+orders gives the same ordered term $xyz$. The difference of the
+other terms is
+\[
+ [y,x]z+y[z,x]+[z,y]x-x[z,y]-[z,x]y-z[y,x].
+\]
+In these shorter words the induction hypothesis permits replacing
+each commutator by its bracket, even inside a fixed prefix and suffix.
+The result $[[y,x],z]+[y,[z,x]]+[[z,y],x]$ is zero by Jacobi.
+These are all possible pairs of first choices, proving uniqueness.
+The resulting linear normal-form map kills each defining relation
+with arbitrary words on its two sides. It factors through the quotient
+and is the identity on ordered words. They are therefore independent
+as well as spanning.
+
+In the associated graded the bracket terms disappear, giving the
+polynomial basis. For a left ideal choose homogeneous generators of
+its graded ideal in this noetherian polynomial ring and lift them to
+the ideal. Subtract left multiples matching the leading symbol of
+an arbitrary element. The order strictly decreases, proving finite
+generation by induction. Right multiples give the right ideal version.
+\end{proofnote}
+
+\begin{proposition}[Integrating a finite-dimensional Lie algebra representation]\label{H-integrateFinite}
+\uses{H-lieRepresentation,G-diff,G-componentAction,G-monodromy,G-periodDescent}
+For connected $G$ a representation of $\mathfrak g_0$ on a finite-dimensional real or complex space $V$ integrates uniquely on $\widehat G$. It integrates on $G$ if and only if every period acts as the identity. For two complex actions $V,W$ with scalar period characters $\eta_V,\eta_W$, the induced action on a nonzero $\operatorname{Hom}_{\mathbb C}(V,W)$ integrates on $G$ precisely when $\eta_V=\eta_W$.
+\record{H-integrateFinite}{Lie's integration theorem for homomorphisms from a simply connected Lie group and covering descent}{modules.integrateFinite}
+\evidence{derived}
+\audit{The last assertion includes cancellation of identical nontrivial periods. The scalar condition is imposed only for this character formulation.}
+\end{proposition}
+\begin{proofnote}{H-integrateFinite}{complete}
+Lie's integration theorem applies to $\widehat G$ and the finite-dimensional target $GL(V)$. For a complex-linear action of the complexified algebra first restrict to the real form. Any two group integrations agree on exponentials because the corresponding one-parameter subgroups have the same derivative. Exponentials generate the connected group, proving uniqueness. Apply \ref{G-periodDescent} to obtain the criterion on the base.
+
+On the covering group the induced operator on a linear map $T$ is $T\mapsto\pi_W(g)T\pi_V(g)^{-1}$. Differentiating gives the prescribed Lie action $X_WT-TX_V$. Each period acts by $\eta_W\eta_V^{-1}$, so it acts trivially on the nonzero Hom space exactly under the stated equality.
+\end{proofnote}
+
+\section{Compatible Lie algebra and compact group actions}\label{sec:H-algebra}
+
+\begin{definition}[Compatible actions and Harish-Chandra modules]\label{H-pair}
+\uses{G-lie,S-theta,H-lieRepresentation}
+Let $K$ be a compact Lie group acting on $\mathfrak g$ by automorphisms. Require an inclusion $\mathfrak k=\operatorname{Lie}(K)_{\mathbb C}\subseteq\mathfrak g$ compatible with the adjoint action and with differential given by brackets. A compatible module has a $\mathfrak g$-action and a locally finite $K$-action continuous on each finite-dimensional subrepresentation. Require
+\[
+ k(Xv)=(\operatorname{Ad}(k)X)(kv),\qquad
+ d\pi_K(Y)v=Yv\quad(Y\in\mathfrak k).
+\]
+Admissibility means $\dim\operatorname{Hom}_K(\tau,V)<\infty$ for every irreducible compact type $\tau$. A Harish-Chandra module is admissible and finitely generated over $U(\mathfrak g)$.
+\record{H-pair}{KV ch. I; Vogan section 0.3}{modules.pair}
+\evidence{derived}
+\audit{The differential equality can be tested inside finite-dimensional $K$-spans. The group action still has to account for the periods and the components.}
+\end{definition}
+
+\section{From highest weights to the Harish-Chandra isomorphism}\label{sec:H-center}
+
+\begin{definition}[Exact and generalized infinitesimal characters]\label{H-center}
+\uses{H-pair}
+Write $Z=Z(U(\mathfrak g))$ and $\mathfrak m_\chi=\ker\chi$ for a character of $Z$. Exact character $\chi$ means $\mathfrak m_\chi V=0$. The generalized space consists of the $v$ killed by some $\mathfrak m_\chi^n$. If a finite-codimensional ideal kills $V$, the resulting finite-dimensional commutative algebra is a product of local Artin algebras. Its orthogonal idempotents split $V$ into generalized spaces. Applying an idempotent is exact since a lift of a vector can be projected to a lift in the correct summand. A compact element sends the $\chi$-space to the $\chi\circ\operatorname{Ad}(k^{-1})$-space.
+\record{H-center}{Vogan section 0.3; Wallach I}{modules.center}
+\evidence{derived}
+\audit{For an exact sequence one can use the product of the annihilating ideals of the two endpoints. A sum over an entire compact orbit is stable. A projection to one point need not be a map of compatible modules.}
+\end{definition}
+
+\begin{theorem}[A component may exchange two central characters]\label{H-centerOrbit}
+\uses{H-pair,H-center}
+For $G=\mathbb R\rtimes\{1,w\}$ with $wtw^{-1}=-t$, take $K=\{1,w\}$ and $a\in\mathbb R\setminus\{0\}$. Let $t$ act by $\operatorname{diag}(e^{iat},e^{-iat})$ on $\mathbb C^2$ and let $w$ exchange the basis vectors. This gives a simple compatible module with two central weights $ia,-ia$ interchanged by the component.
+\record{H-centerOrbit}{Explicit semidirect-product example; H-center and G-componentAction}{modules.componentCentralOrbit}
+\evidence{derived}
+\audit{This is the obstruction to applying scalar central action to an arbitrary disconnected pair.}
+\end{theorem}
+\begin{proofnote}{H-centerOrbit}{complete}
+Conjugation by the exchange matrix changes $t$ to $-t$, verifying the group law. The derived generator has distinct eigenvalues. A polynomial in it projects onto either coordinate line. Thus a nonzero invariant subspace contains a coordinate vector and, by $w$, both. The enveloping algebra is the polynomial algebra on that generator, and conjugation exchanges its two eigenprojections.
+\end{proofnote}
+
+\begin{lemma}[The triangular projection on zero-weight operators]\label{H-pbwCharacter}
+\uses{H-center,H-pbwBasis}
+Fix a triangular decomposition $\mathfrak g=\mathfrak n^-\oplus\mathfrak h\oplus\mathfrak n^+$ of a complex reductive Lie algebra. In ordered PBW monomials retain only those without either outer factor. This projection $p:U(\mathfrak g)\to S(\mathfrak h)$ is multiplicative on the adjoint zero-weight subalgebra. A central element $z$ acts on a cyclic highest-weight module of highest weight $\mu$ by $p(z)(\mu)$.
+\record{H-pbwCharacter}{Humphreys, BGG Category O, sections 1.3 and 1.9; Introduction, section 23.2}{modules.pbwHighestLine}
+\evidence{source}
+\audit{The projection is linear on the whole algebra. Its multiplicativity is asserted on the zero-weight subalgebra.}
+\end{lemma}
+\begin{proofnote}{H-pbwCharacter}{complete}
+In the Verma module $M(\mu)=U(\mathfrak g)\otimes_{U(\mathfrak h+\mathfrak n^+)}\mathbb C_\mu$, the highest vector $v_\mu$ is nonzero by \ref{H-pbwBasis}. A zero-weight monomial with a negative root factor must also have a positive one, since a sum of negative roots cannot be zero. Its rightmost positive factor kills $v_\mu$. Thus $a v_\mu=p(a)(\mu)v_\mu$ for every zero-weight $a$. Applying two such operators in succession gives $p(ab)(\mu)=p(a)(\mu)p(b)(\mu)$ for every $\mu$. This is a polynomial identity. A central element commutes with every operator generating the module from its highest vector, so its scalar on that vector is its scalar on the entire module and on each quotient.
+\end{proofnote}
+
+\begin{lemma}[Why the Harish-Chandra projection is shifted by the half sum]\label{H-reflectionShift}
+\uses{H-pbwCharacter}
+Let $\rho$ be half the sum of the absolute positive roots. For each simple reflection $s_i$ and $z\in Z$ one has
+\[
+ p(z)(\mu)=p(z)(s_i(\mu+\rho)-\rho).
+\]
+Hence $\gamma(z)(\lambda)=p(z)(\lambda-\rho)$ is Weyl invariant.
+\record{H-reflectionShift}{Humphreys, BGG Category O, sections 1.4, 1.9, twisted Harish-Chandra map}{modules.centralRankOneShift}
+\evidence{source}
+\audit{The parameter $\lambda$ is the shifted highest weight. The half sum here belongs to the absolute system.}
+\end{lemma}
+\begin{proofnote}{H-reflectionShift}{complete}
+Take a simple root triple $e_i,f_i,h_i$ and first assume $m=\mu(h_i)$ is a nonnegative integer. The vector $f_i^{m+1}v_\mu$ is nonzero in the Verma module by PBW. The bracket identity
+$e_if_i^rv_\mu=r(m-r+1)f_i^{r-1}v_\mu$
+shows that $e_i$ kills it. The other simple positive generators commute with $f_i$ and kill $v_\mu$. We have therefore found a highest vector of weight $\mu-(m+1)\alpha_i=s_i(\mu+\rho)-\rho$. Comparing the scalar on this vector in the whole module and in its generated submodule gives the equality by \ref{H-pbwCharacter}. Fix all complementary coordinates and regard the difference as a polynomial in $m$. It vanishes at every nonnegative integer, hence identically. The simple reflections generate the Weyl group.
+\end{proofnote}
+
+\begin{lemma}[Finite-dimensional highest weights for the trace argument]\label{H-weightTraceInput}
+\uses{H-pbwBasis}
+For a complex semisimple Lie algebra every dominant integral weight $\eta$ occurs as the highest weight of a finite-dimensional simple $L(\eta)$. Its top weight has multiplicity one. All other weights differ from $\eta$ by subtracting nonzero nonnegative integral sums of simple roots. Weight multiplicities are Weyl invariant.
+\record{H-weightTraceInput}{Humphreys, Introduction to Lie Algebras and Representation Theory, sections 20--21, Thm. 21.2, Prop. 21.3}{modules.finiteWeightTraceInput}
+\evidence{source}
+\audit{These are Lie algebra modules. Integrating a weight to a chosen real group would require an additional period test.}
+\end{lemma}
+\begin{proofnote}{H-weightTraceInput}{reference}
+Use Humphreys, Theorem 21.2 for finite-dimensional existence. Ordered negative-root monomials span from the generating highest vector, giving the stated order and the one-dimensional top. For a simple root, restrict to its rank-one algebra on each weight string parallel to that root. The finite-dimensional $\mathfrak{sl}_2$ strings are symmetric under its reflection, including multiplicities. Apply the simple reflections successively. This argument needs no character formula or infinitesimal-character classification.
+\end{proofnote}
+
+\begin{lemma}[Restriction of invariant polynomials]\label{H-chevalleyRestriction}
+\uses{H-weightTraceInput}
+For a complex reductive Lie algebra with Cartan $\mathfrak h$, restriction induces an isomorphism
+$\mathbb C[\mathfrak g]^{\mathfrak g}\simeq\mathbb C[\mathfrak h]^W$.
+A nondegenerate invariant form, chosen separately on the center, identifies this with $S(\mathfrak g)^{\mathfrak g}\simeq S(\mathfrak h)^W$.
+\record{H-chevalleyRestriction}{Humphreys, Introduction, section 23.1; BGG Category O, section 1.10, restriction theorem}{modules.chevalleyTraceRestriction}
+\evidence{source}
+\audit{The use of traces below requires only highest-weight existence and symmetry of weight multiplicities.}
+\end{lemma}
+\begin{proofnote}{H-chevalleyRestriction}{complete}
+First take the semisimple case. An infinitesimally invariant polynomial is constant along the connected adjoint orbits, hence its restriction is Weyl invariant. For a regular $H$ the differential of $(g,T)\mapsto\operatorname{Ad}(g)T$ at $(1,H)$ has image $[\mathfrak g,H]+\mathfrak h=\mathfrak g$. Thus conjugates of the Cartan contain an open set. An invariant vanishing on the Cartan vanishes there and hence everywhere.
+
+For degree $d>0$ the powers $\eta^d$ of integral weights span all homogeneous polynomials of that degree on $\mathfrak h$. Indeed a functional annihilating them gives a polynomial in the lattice coordinates vanishing on the integer grid. Successive one-variable interpolation makes all its coefficients zero. Averaging over $W$ now shows that orbit sums of these powers span the invariants.
+
+Choose the dominant representative $\eta$ of an orbit. The invariant polynomial $X\mapsto\operatorname{tr}_{L(\eta)}(X^d)$ restricts to the sum of the $d$th powers of the weights counted with multiplicity. By \ref{H-weightTraceInput} the orbit of $\eta$ occurs once, and the remaining terms are orbit sums with strictly smaller dominant representatives. Induct in dominance order. This terminates since pairing with the sum of positive coroots gives a nonnegative integer on dominant weights and strictly decreases on every strict step. Subtract the lower orbit sums to lift the specified one. Constants lift directly. Finally the central polynomial factor is fixed by both actions, so tensoring with it proves the reductive case.
+\end{proofnote}
+
+\begin{lemma}[The principal symbol of a central operator]\label{H-centralSymbol}
+\uses{H-pbwCharacter}
+For the PBW filtration one has $\operatorname{gr}Z=S(\mathfrak g)^{\mathfrak g}$ as graded algebras. The associated graded of the shifted projection is restriction of invariant symbols to the Cartan.
+\record{H-centralSymbol}{Humphreys, BGG Category O, section 1.10; PBW symmetrization}{modules.centralAssociatedGraded}
+\evidence{derived}
+\audit{Symmetrization is used as a linear lift of symbols. Its multiplicativity is unnecessary.}
+\end{lemma}
+\begin{proofnote}{H-centralSymbol}{complete}
+For $z$ of degree $d$, the degree $d$ symbol of $[X,z]$ is the derivation by $X$ of its principal symbol. Thus central symbols are invariant. Conversely symmetrize an invariant homogeneous tensor by averaging the ordered products over all permutations. The commutator with $X$ acts by the sum of derivations on the factors and commutes with the average. The lift is central, and its symbol is the given tensor. In the ordered PBW basis the projection $p$ sets the root variables to zero. Shifting by $-\rho$ leaves the leading homogeneous term unchanged, proving the assertion about restriction.
+\end{proofnote}
+
+\begin{theorem}[The Harish-Chandra isomorphism]\label{H-hciso}
+\uses{H-center,H-pbwCharacter,H-reflectionShift,H-centralSymbol,H-chevalleyRestriction}
+For a complex reductive Lie algebra with a choice of positive roots,
+\[
+ \gamma:Z(U(\mathfrak g))\xrightarrow{\ \sim\ }S(\mathfrak h)^W,\qquad
+ \gamma(z)(\lambda)=p(z)(\lambda-\rho)
+\]
+is a filtered algebra isomorphism. Two parameters give the same infinitesimal character precisely when they are Weyl conjugate.
+\record{H-hciso}{Humphreys, BGG Category O, Thm. 1.10 and section 1.9; Introduction, section 23.3; ABV Lem. 15.4 for parameter conventions}{modules.hciso}
+\evidence{source}
+\audit{The full absolute Weyl group acts here. The normalizer of an individual real Cartan can induce a smaller group.}
+\end{theorem}
+\begin{proofnote}{H-hciso}{complete}
+Multiplicativity and invariance are \ref{H-pbwCharacter} and \ref{H-reflectionShift}. If a nonzero central element mapped to zero then its highest symbol would restrict to zero by \ref{H-centralSymbol}, contradicting injectivity in \ref{H-chevalleyRestriction}. Conversely take the highest homogeneous part of an invariant polynomial $q$. Lift it to an invariant symbol of the same degree and symmetrize to a central element $z$. The invariant $q-\gamma(z)$ now has smaller degree. Finite induction gives surjectivity with a filtered inverse.
+
+For two disjoint finite orbits choose a polynomial zero on the first and one on the second, using the Chinese remainder theorem for the distinct point ideals. Its Weyl average still has these values. Thus the invariant ring separates the orbits. Every character of this invariant ring arises from evaluation since the polynomial ring is integral over its finite-group invariants and maximal ideals lift.
+\end{proofnote}
+
+\begin{theorem}[Admissibility and finiteness at fixed infinitesimal character]\label{H-centralFiber}
+\uses{H-pair,H-pbwBasis,H-center}
+In the linear real reductive group setting of Bernstein--Krötz, section 4, suppose the compact group fixes the enveloping center pointwise. Every simple compatible module is admissible, and its center acts by a character. Only finitely many isomorphism classes of simple modules have any prescribed character.
+\record{H-centralFiber}{Bernstein--Krotz 0812.1684v3, Thm. 4.2; Wallach I, ch. 3}{modules.finiteCentralFiber}
+\evidence{source}
+\audit{The scalar assertion below uses the full compact action. The two finiteness assertions require the Harish-Chandra theorem.}
+\end{theorem}
+\begin{proofnote}{H-centralFiber}{reference}
+A nonzero vector has finite-dimensional compact span. The enveloping module generated by that span is compatible, hence is the whole simple module. PBW makes it at most countable dimensional. Each central operator is a compatible endomorphism. By simplicity a nonscalar such operator $T$ would make every $T-a$ invertible for $a\in\mathbb C$. For fixed $v\ne0$ the vectors $(T-a)^{-1}v$ would be linearly independent. Indeed clearing finitely many distinct denominators in a nontrivial relation gives a nonzero polynomial annihilating $v$, impossible since it factors into invertible linear factors. This contradicts countable dimension. The resulting scalar action is multiplicative. For finite compact multiplicities and finiteness of the simple fiber use Bernstein--Krötz, Theorem 4.2(i),(ii). Neither conclusion is a consequence of scalar action alone.
+\end{proofnote}
+
+\section{Freeness over a Borel radical}\label{sec:H-radicalFree}
+
+\begin{lemma}[Homogeneous lifts of a coinvariant basis]\label{H-invariantFree}
+\uses{H-hciso}
+Let $W$ be the Weyl group on a complex reductive Cartan algebra, $A=S(\mathfrak h)$ and $B=A^W$. Write $B_+$ for the ideal of elements of positive degree in $B$. Any homogeneous lifts $b_i$ of a homogeneous vector space basis of $A/B_+A$ form a free $B$-basis of $A$. There are $|W|$ of them.
+\record{H-invariantFree}{Divided-difference proof of the reflection group freeness used in Milicic, Localization and Representation Theory of Reductive Lie Groups, Ch.3, Lemmas 2.1--2.2}{modules.weylInvariantFree}
+\evidence{derived}
+\audit{The center is allowed to be fixed pointwise. Polynomiality of the invariant algebra is not needed in the proof.}
+\end{lemma}
+\begin{proofnote}{H-invariantFree}{complete}
+Each linear generator satisfies its monic orbit polynomial with invariant coefficients, so $A$ is finite over $B$. In particular the quotient is finite dimensional. Homogeneous induction on degree, subtracting a lift modulo $B_+A$ and expanding the remaining terms with a positive-degree invariant factor, proves generation.
+
+Suppose a nonzero homogeneous relation $\sum_i f_i b_i=0$ with $f_i\in B$ has least total degree. For each simple reflection $s$ choose a linear equation $l_s$ of its fixed hyperplane in $\mathfrak h^*$ and put $\partial_s u=(u-su)/l_s$. This is a $B$-linear operator of degree $-1$ preserving $B_+A$. Expand each $\partial_s b_i$ homogeneously in the generators. In the resulting relation every coefficient must vanish by minimality. Let $m$ be the highest degree of a $b_i$ with $f_i\ne0$. If $m>0$, the coefficients on generators of degree $m-1$ in the differentiated relation can come only from those $b_i$ of degree $m$, with scalar expansion coefficients. Hence in the coinvariant space extended to $\operatorname{Frac}(B)$ the nonzero vector
+$\sum_{\deg b_i=m} f_i\,[b_i]$
+is killed by every $\partial_s$. It is therefore fixed by all simple reflections. But an invariant class lifts to an invariant polynomial by averaging, so the only invariant classes have degree zero. This remains true after extending the scalar field, a contradiction. If $m=0$, there is only one scalar basis vector and no relation.
+
+Finally, specialization at a point with trivial stabilizer has exactly $|W|$ distinct points by separation of finite orbits. At each point the differentials of invariant polynomials span the cotangent space. Prescribe an arbitrary first jet there and zero first jets at the other points by the Chinese remainder theorem for the squared maximal ideals, then sum the translates. The local fiber algebra has maximal ideal equal to its square and is Artinian, so that ideal vanishes. This fiber has dimension $|W|$, which is the rank of the free module just constructed.
+\end{proofnote}
+
+\begin{theorem}[Simultaneous PBW bases over the radical and the center]\label{H-radicalFree}
+\uses{H-invariantFree,H-hciso,H-pbwCharacter,H-centralSymbol}
+Fix a complex reductive algebra with triangular decomposition
+$\mathfrak g=\mathfrak n+\mathfrak h+\bar{\mathfrak n}$ and take the roots of $\mathfrak n$ positive. Let $b_i$ be as in \ref{H-invariantFree}, $Z=Z(U(\mathfrak g))$, and $u_j$ a PBW basis of $U(\bar{\mathfrak n})$. The products $b_i u_j$ form a free basis of $U(\mathfrak g)$ over $U(\mathfrak n)\otimes Z$, where the radical acts on the left and the center by multiplication. In particular every exact central reduction $U_\chi=U(\mathfrak g)/U(\mathfrak g)\ker\chi$ is free over $U(\mathfrak n)$.
+\record{H-radicalFree}{Refinement of the PBW filtration argument in Milicic, Localization and Representation Theory of Reductive Lie Groups, Ch.3, Lemma 2.1, p.43}{modules.centralReductionRadicalFree}
+\evidence{derived}
+\audit{The basis is simultaneous before taking the central quotient. No assertion of flatness over the enveloping algebra of a maximal compact subalgebra is made.}
+\end{theorem}
+\begin{proofnote}{H-radicalFree}{complete}
+Give radical generators degree zero, Cartan and opposite radical generators degree one. Brackets do not increase the sum of these degrees, so the spans of ordered PBW monomials of bounded weighted degree form an algebra filtration. For a homogeneous invariant $f$ of degree $a$ let $z_f$ be its inverse image under the Harish--Chandra isomorphism. It has ordinary PBW degree $a$. In the chosen order its pure Cartan term has highest homogeneous part $f$, since a shift by a half-sum does not change that part. Every other ordered term has a left radical factor by weight zero, hence weighted degree at most $a-1$.
+
+Choose a homogeneous vector space basis $f$ of $S(\mathfrak h)^W$ and an ordered PBW basis $v$ of $U(\mathfrak n)$. Insert the central element between $v$ and $b_i$. Then
+\[
+ v z_f b_i u_j\equiv v f b_i u_j
+ \pmod{\text{weighted degree below }\deg f+\deg b_i+\deg u_j}.
+\]
+The leading expressions in each degree form a basis by PBW and \ref{H-invariantFree}. Taking the highest degree of a finite relation proves independence. Subtracting the leading terms of any element and descending in the nonnegative degree proves spanning, even though individual filtration spaces can be infinite dimensional. Specialize the central factor to $\chi$ to prove the last assertion.
+\end{proofnote}
+
+\begin{proposition}[The Cartan algebra of radical coinvariants]\label{H-coinvariantFiber}
+\uses{H-radicalFree,H-hciso,H-invariantFree,H-pbwCharacter}
+Use the positive radical of \ref{H-radicalFree}, half-sum $\rho$, and an exact central character $\chi_\xi$. Let
+\[
+ R_\xi=S(\mathfrak h)/
+   \bigl(f(\,\cdot-\rho)-f(\xi): f\in S(\mathfrak h)^W\bigr).
+\]
+Then $H_0(\mathfrak n,U_{\chi_\xi})$ is the free $R_\xi$-module $R_\xi\otimes U(\bar{\mathfrak n})$ with Cartan action on the first factor. For any $U_{\chi_\xi}$-module $V$, every $H_j(\mathfrak n,V)$ is canonically an $R_\xi$-module. Its possible weights are $w\xi+\rho$. The algebra $R_\xi$ has dimension $|W|$ and is reduced exactly when $\xi$ is regular.
+\record{H-coinvariantFiber}{Milicic, Localization and Representation Theory of Reductive Lie Groups, Ch.3, Lemma 2.2 and Corollaries 2.3--2.4, pp.44--45, with explicit shift}{modules.coinvariantFiber}
+\evidence{derived}
+\audit{The sign is for coinvariants of the positive radical. On a singular fiber, passage to a residue field is not generally exact.}
+\end{proposition}
+\begin{proofnote}{H-coinvariantFiber}{complete}
+In the quotient by $\mathfrak n U(\mathfrak g)$, left multiplication by $z$ acts by the pure Cartan term of its expansion in the order $\mathfrak n,\mathfrak h,\bar{\mathfrak n}$. This term is $\gamma(z)(\,\cdot-\rho)$ because the highest-weight PBW projection in that order takes the roots of $\bar{\mathfrak n}$ as positive, with half-sum $-\rho$. PBW therefore identifies the central quotient of the coinvariants with the displayed free module. A free $U_{\chi_\xi}$ resolution of $V$ is also free over $U(\mathfrak n)$ by \ref{H-radicalFree}. Taking coinvariants termwise gives a complex of free $R_\xi$ modules computing Lie homology, with the usual Cartan action by naturality. Its homology inherits the asserted action. By \ref{H-invariantFree} the shifted algebra has constant dimension $|W|$. The distinct points are exactly the shifted orbit. There are $|W|$ such points precisely in the regular case, which is equivalent to reducedness for this finite complex algebra.
+\end{proofnote}

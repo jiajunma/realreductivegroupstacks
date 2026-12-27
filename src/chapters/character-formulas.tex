@@ -1,0 +1,455 @@
+\chapter{Character formulas and recovery of parameters}
+
+The problem here is to compute the coordinates of an actual character. Normalize the Cartan numerator, compare coherent continuation across chambers, and relate its integral coefficients to Borel cohomology. Derived fibers give another way to read the coefficients. The resulting tests are downstream of classification.
+
+\section{Schmid identities and changes of chamber}\label{sec:C-schmidTwoIdentities}
+
+\begin{definition}[The coherent family and its Cayley-induced neighbor]\label{C-schmidCayleyInput}
+\uses{C-compactFormula,L-quotientHalfDensity,V-family}
+Take a connected acceptable semisimple group with finite center, compact Cartan $T$, positive roots $P$ and a character-lattice parameter $\lambda$. Let $\Theta(P,\lambda)$ be Schmid's coherent continuation from the regular $P$-dominant discrete series. For a noncompact simple root $\beta$, Cayley transform to $T_\beta A_\beta$ with split rank one. Put $M_\beta A_\beta=Z_G(A_\beta)$ and orient the parabolic by Schmid (11). On $M_\beta^0$ take the coherent distribution for the restricted parameter and Levi positive system. Extend it to the subgroup acting by inner automorphisms on $M_\beta^0$ using the centralizer character $e^{\lambda-\rho_0}$ of (17)--(18), with $\rho_0$ the compatible Levi half sum. Sum the conjugates prescribed by (19) and extend by zero on the remaining components. Use the split character obtained from the Cayley transform of $\lambda$. Denote the normalized induction by $I(P,\beta,\lambda)$.
+\record{C-schmidCayleyInput}{Schmid, Two character identities, pp. 197--203, (2)--(21)}{character.schmidCayleyInput}
+\evidence{source}
+\audit{Use \ref{V-family} with the tensor operations admitted by the given group. The component sum enters the inducing distribution. Restriction to $M_\beta^0$ alone does not specify it.}
+\end{definition}
+
+\begin{theorem}[Changing the positive system at one simple root]\label{C-schmidTwoIdentities}
+\uses{C-schmidCayleyInput}
+For the data in \ref{C-schmidCayleyInput}, keep $\lambda$ fixed, including singular lattice points. For a simple root $\alpha$ in $P$,
+\[
+ \Theta(P,\lambda)+\Theta(s_\alpha P,\lambda)=
+ \begin{cases}
+ 0 & \alpha\text{ compact},\\
+ I(P,\alpha,\lambda)&\alpha\text{ noncompact}.
+ \end{cases}
+\]
+The equalities are identities of invariant eigendistributions on the group.
+\record{C-schmidTwoIdentities}{Schmid, Two character identities for semisimple Lie groups, p. 198, Theorem (a),(b); pp. 199--203}{character.schmidTwoIdentities}
+\evidence{source}
+\audit{Here the positive system varies. Away from the defining chamber the continued family need not be tempered.}
+\end{theorem}
+\begin{proofnote}{C-schmidTwoIdentities}{reference}
+Use Schmid's two character identities. In the appropriate parameter region the proof controls growth and compares the terms on Cartans of small split rank. The uniqueness theorem used there passes from these comparisons to the whole group. Coherence of the induced side, including the input of (40), permits continuation across the lattice. A denominator sign on the compact Cartan alone would miss the induced term. Discrete series existence is an input to this argument.
+\end{proofnote}
+
+\section{Cartan lattices and parameter levels}\label{sec:AT-parametersCartan}
+
+\begin{definition}[Character lattices and the auxiliary square-root cover]\label{AT-torus}
+\uses{S-cartan}
+For a complex torus recover its complex points as $\operatorname{Hom}(X^*,\mathbb C^\times)$ from its character lattice. Real structure induces the Galois involution on the lattice. For a stable real Cartan write $H=T A$ with $T$ compact, possibly disconnected, and $A$ the connected real split vector factor. The square-root cover of a character $\eta$ is $\{(h,z):z^2=\eta(h)\}$ with componentwise multiplication. The usual $\rho$-cover uses $\eta=e^{2\rho}$.
+\record{AT-torus}{ALTV sections 3--5, Props. 4.2--3}{atlas.torus}
+\evidence{source}
+\audit{The auxiliary square-root construction on an abelian Cartan must be compared separately with the inverse image of that Cartan in a covering group.}
+\end{definition}
+
+\begin{definition}[Absolute half sums and the levels of a Cartan parameter]\label{AT-parameterLevels}
+\uses{AT-torus,S-cartan}
+For a stable Cartan $H=TA$ call a root real if $\theta\alpha=-\alpha$, imaginary if $\theta\alpha=\alpha$, and complex otherwise. For a compatible positive system $P$ with real positive subsystem $P_r$, put
+\[
+ (2\rho_{\rm abs})(h)=
+ \prod_{\alpha\in P_r}|e^\alpha(h)|
+ \prod_{\beta\in P\setminus P_r}e^\beta(h).
+\]
+On its square-root cover take a level-one character $\gamma$, meaning that the element $-1$ in the kernel acts by $-1$. Use ALTV 5.9 to identify this cover with the one for the positive imaginary roots. Write $\Gamma=(H,\gamma,R^+_{i\mathbb R})$, $\Lambda=(T,\gamma|_T,R^+_{i\mathbb R})$ and $\nu=\gamma|_A$ using the connected splitting on $A$. The triple is a continued parameter. It is weak if $d\gamma$ is weakly dominant on the positive imaginary roots. The final Langlands test additionally imposes the real parity and singular imaginary restrictions of ALTV 6.1.
+\record{AT-parameterLevels}{ALTV 1212.2192v5, (3.1), Def. 5.7, Lemma 5.9 pp.23--26, Theorem 6.1 and Definitions 6.2--6.3 pp.29--30}{atlas.parameterLevels}
+\evidence{source}
+\audit{A continued parameter may give a signed virtual standard. A weak parameter can reduce to zero or to several standards. Differentials cannot detect every sign on a disconnected Cartan.}
+\end{definition}
+
+\section{Integral numerators from Borel cohomology}\label{sec:C-borelNumerator}
+
+Begin in the connected linear semisimple case with finite center. For the $\theta$-stable and real parabolics use respectively \ref{V-eulerLevi} and \ref{C-homology}. On a $\theta$-stable Cartan $H=TA$ put $T=H\cap K$ and denote root characters by $e^\alpha$. Negative root spaces enter cohomology, fixing the signs and real absolute values below.
+
+\begin{lemma}[The cohomological Osborne denominator]\label{C-osborneCohomology}
+\uses{C-homology,C-osborne,V-parabolicDualDegree}
+In the range of \ref{C-osborne} and on its negative regular domain,
+\[
+ \sum_j(-1)^j\theta_{H^j(\mathfrak n,V)}^{MA}(y)
+ =\det(1-\operatorname{Ad}(y)|_{\mathfrak n^*})\,\theta_V(y).
+\]
+The action on the dual is inverse transpose and the Levi modules carry their natural action.
+\record{C-osborneCohomology}{Hecht--Schmid (1983), (2.18) and Thm. 3.6, with the determinant twist in nilpotent Poincare duality}{characters.osborneCohomology}
+\evidence{derived}
+\audit{Both the top exterior twist and the reversal of degrees are needed.}
+\end{lemma}
+\begin{proofnote}{C-osborneCohomology}{complete}
+Write $d=\dim\mathfrak n$, $B=\operatorname{Ad}(y)|_{\mathfrak n}$. Exterior duality in \ref{V-parabolicDualDegree} identifies degree $j$ cohomology with degree $d-j$ homology tensored with $\bigwedge^d\mathfrak n^*$. The alternating character acquires the factor $(-1)^d\det(B)^{-1}$. Multiply the homological formula by this factor and use $\det(1-B^{-1})=(-1)^d\det(B)^{-1}\det(1-B)$.
+\end{proofnote}
+
+\begin{lemma}[Separating real roots from a stable nilradical]\label{C-borelSplit}
+\uses{S-cartan,S-man,C-cartanLevi,S-root}
+For a stable Cartan $H=TA$ fix positive real roots $P_r$. Take $X\in i\mathfrak t_0$ avoiding the kernels of all nonreal roots and put $P=P_r\cup\{\alpha:\alpha(X)>0\}$. Let $L=Z_G(T^0)$ and set
+\[
+ \mathfrak u^-=\bigoplus_{\alpha(X)>0}\mathfrak g_{-\alpha},
+ \qquad\mathfrak v^-=\bigoplus_{\alpha\in P_r}\mathfrak g_{-\alpha}.
+\]
+Then $P$ is positive, the negative Borel radical is $\mathfrak v^-\ltimes\mathfrak u^-$, the parabolic $\mathfrak l+\mathfrak u^-$ is $\theta$-stable, and $\mathfrak v^-$ is the complexified radical of a real minimal parabolic in $L$ with Levi $H$.
+\record{C-borelSplit}{Centralizer of the compact torus and the real roots as in ALTV (9.3a--i); ordering by two successive linear forms}{characters.borelSplit}
+\evidence{derived}
+\audit{The choice of $P_r$ leaves the nonreal roots undetermined. Use the compatible completion just specified.}
+\end{lemma}
+\begin{proofnote}{C-borelSplit}{complete}
+The roots zero on $X$ are precisely the real roots by choice. Hence they are the roots centralizing $\mathfrak t$, the roots of $L$. Perturb $X$ slightly by a split direction positive on $P_r$. This leaves every nonzero sign unchanged and selects $P$. Addition of roots respects the resulting grading. Negative $X$-weights give an ideal in the nonpositive subalgebra and are preserved by $\theta$ because $X$ is fixed. In $L$ every root is real, so the negative real root spaces are the radical of the minimal parabolic for the opposite chamber. Its Levi centralizes the split factor in $L$ and is $H$.
+\end{proofnote}
+
+\begin{theorem}[Recovering an oriented numerator by Borel cohomology]\label{C-borelEuler}
+\uses{C-borelSplit,C-osborneCohomology,V-eulerLevi,V-nestedHomology,C-homology,C-linearRegularity,S-torusConnected,S-global}
+Let $G$ be connected linear semisimple with finite center and $V$ a finite-length Harish--Chandra module for the actual compact group. Use \ref{C-borelSplit}. Each $H^j(\mathfrak n^-,V)$ is a finite-dimensional $(\mathfrak h,T)$-module integrating to $H=TA$. Set $E^-_P(V)=\sum_j(-1)^j[H^j(\mathfrak n^-,V)]$. For $h\in H^+_{\rm reg}$, meaning regular with $|e^\alpha(h)|\ge1$ for all $\alpha\in P_r$,
+\[
+ \operatorname{tr}_{E^-_P(V)}(h)=
+ \prod_{\alpha\in P}(1-e^\alpha(h))\,\theta_V(h)
+ =\Delta^0_{-P}(h)\theta_V(h).
+\]
+\record{C-borelEuler}{Vogan, Irreducible Characters II (1979), Cor. 4.3 p.820 and Thm. 8.1 p.855; Hecht--Schmid (1983), Prop. 2.24 and Thm. 3.6; ALTV 5.12 pp.28--29}{characters.borelEuler}
+\evidence{derived}
+\audit{The negative Borel determines the sign of the denominator. The real parabolic formula is used only on its prescribed domain.}
+\end{theorem}
+\begin{proofnote}{C-borelEuler}{complete}
+Filter cochains by the ideal $\mathfrak u^-$ as in \ref{V-nestedHomology}. This gives the equivariant bounded spectral sequence
+\[
+ H^a(\mathfrak v^-,H^b(\mathfrak u^-,V))
+ \Longrightarrow H^{a+b}(\mathfrak n^-,V).
+\]
+By \ref{V-eulerLevi} the inner modules have finite length. The centralizer $L$ is connected, since polar coordinates from \ref{S-global} restrict to $Z_K(T^0)\exp(\mathfrak p_0^{T^0})$, with connected compact factor by \ref{S-torusConnected}. Apply \ref{C-homology} to the outer cohomology. A finitely generated admissible $(\mathfrak h,T)$-module is finite dimensional because its generators involve finitely many compact types and $\mathfrak h$ commutes with $T$. Thus the second page and abutment are finite dimensional. Exponentiate the commuting split operators on the vector group $A$. Boundaries cancel in successive total degrees on each page, so the Euler class is read on page two.
+
+For strict real inequalities $h$ contracts $\mathfrak v^-$. Sum first over $a$ by \ref{C-osborneCohomology}, yielding the real-root factors. Summing over $b$ by \ref{V-eulerLevi} gives the other factors and $\theta_V(h)$. At equality perturb into the strict chamber while staying regular. Continuity gives the claimed weak inequalities.
+\end{proofnote}
+
+\begin{proposition}[The real sign in the absolute denominator]\label{C-absoluteNumerator}
+\uses{C-borelEuler,C-hiraiData,AT-parameterLevels}
+Use the auxiliary cover of \ref{AT-parameterLevels}, identifying the square-root characters for $P$ and $-P$ by ALTV 5.9. Put
+\[
+ D^{\rm abs}_P(\tilde h)=\rho_{{\rm abs},P}(\tilde h)
+ \prod_{\alpha\in P_r}|1-e^{-\alpha}(h)|
+ \prod_{\beta\in P\setminus P_r}(1-e^{-\beta}(h)),
+ \qquad \epsilon_T(h)=\prod_{\alpha\in P_r}\operatorname{sgn}(e^\alpha(h)).
+\]
+On $H^+_{\rm reg}$ the Euler class of \ref{C-borelEuler} satisfies
+\[
+ \begin{aligned}
+ D^{\rm abs}_{-P}\theta_V&=(-1)^{|P_r|}\epsilon_T
+       \rho_{{\rm abs},-P}\operatorname{tr}_{E^-_P(V)},\\
+ D^{\rm abs}_{P}\theta_V&=(-1)^{|P|}\epsilon_T
+       \rho_{{\rm abs},-P}\operatorname{tr}_{E^-_P(V)}.
+ \end{aligned}
+\]
+Both are characters of virtual finite-dimensional modules on the auxiliary cover of level one.
+\record{C-absoluteNumerator}{Direct sign comparison with ALTV 1212.2192v5, Lemma 5.9, Def. 5.10 and Thm. 5.12(3), pp.25--29; Adams--Herb (13.3)}{characters.absoluteNumerator}
+\evidence{derived}
+\audit{These signs are computed from the displayed denominators. The final shorthand in the source still needs a branch-by-branch check before identifying it with this convention.}
+\end{proposition}
+\begin{proofnote}{C-absoluteNumerator}{complete}
+For a real root put $x=e^\alpha(h)$. Here $|x|\ge1$, $x\ne1$, so $|1-x|/(1-x)=-\operatorname{sgn}(x)$. Apply this to the real factors of \ref{C-borelEuler} to get the first identity. Under the canonical change of cover coordinates the ratio of the negative to positive square roots is the inverse of $\prod_{\alpha\in P_r}|e^\alpha|\prod_{\beta\in P\setminus P_r}e^\beta$. In the denominator ratio the real factors cancel and each nonreal factor contributes a minus sign. Thus $D^{\rm abs}_{-P}=(-1)^{|P|-|P_r|}D^{\rm abs}_P$. The Euler class has integral coefficients on the abelian Cartan. Compact characters and generalized split weights give its trace, since the nilpotent part contributes no trace. Tensoring with the sign and half-sum characters shifts the labels without changing integrality.
+\end{proofnote}
+
+\begin{proposition}[The opposite Harish--Chandra projection on cohomology]\label{C-borelCenter}
+\uses{H-pbwCharacter,H-hciso,C-eigenFiber}
+For a triangular decomposition of a complex reductive Lie algebra with positive system $P$, let $\mathfrak n^-$ be its negative radical. For any enveloping-algebra module $V$, the coefficient action of a central element $z$ on $H^j(\mathfrak n^-,V)$ is the Cartan operator $p_{-P}(z)$ with
+\[
+ p_{-P}(z)(\eta)=\gamma(z)(\eta-\rho_P).
+\]
+If $(\ker\chi_\lambda)^d$ kills $V$, the corresponding shifted ideal power kills cohomology and its generalized weights belong to $\rho_P+W\lambda$. For exact regular character the Cartan action is semisimple.
+\record{C-borelCenter}{PBW projection for the opposite Borel on the derived invariants functor, with Harish-Chandra's shifted center}{characters.borelCenter}
+\evidence{derived}
+\audit{A multiple point of a singular invariant-theory fiber can retain nilpotents. This formula concerns cohomology for the negative radical.}
+\end{proposition}
+\begin{proofnote}{C-borelCenter}{complete}
+Order the PBW factors positive, Cartan, negative. Every weight-zero central monomial outside the pure Cartan part has a negative factor on its right and kills negative-radical invariants. This proves the claim on invariants by \ref{H-pbwCharacter}. Take an injective resolution among all enveloping-algebra modules. Restriction to the negative radical preserves injectives because its left adjoint is exact by PBW freeness. Termwise invariants compute cohomology. Comparison with Chevalley--Eilenberg cochains via the double complex of this resolution respects the Cartan action. Multiplication by $z$ lifts the coefficient action, proving the same projection identity in every degree.
+
+The opposite positive system has half sum $-\rho_P$, giving the indicated shift. The action on cohomology is functorial, hence passes the annihilating ideal power to the Cartan quotient. By \ref{H-hciso} and the finite fiber calculation in \ref{C-eigenFiber} its support consists of the stated points. At a regular orbit the fiber is reduced. Indeed prescribe any first jet at one point and zero jets at all others by the Chinese remainder theorem, then sum its Weyl translates. Trivial stabilizer gives all cotangent directions from invariants. Nakayama's lemma kills each local maximal ideal in the fiber. For $d=1$ the quotient is therefore a product of fields, giving semisimplicity.
+\end{proofnote}
+
+\begin{theorem}[Integral level-one expansions for a connected reductive group]\label{C-reductiveBorel}
+\uses{C-linearProduct,C-borelEuler,C-borelCenter,C-absoluteNumerator,C-linearDictionary,C-singularModes,C-borelSplit}
+In \ref{C-linearProduct} take $H=TA$, $P$ as in \ref{C-borelSplit}, and $V$ of finite length in a generalized $\chi_\lambda$ category. Then $E^-_P(V)$ is a finite-dimensional virtual Cartan module and \ref{C-borelEuler} and \ref{C-absoluteNumerator} hold. Only level-one characters with differential in $W\lambda$ occur in the positive-chamber expansion of $D^{\rm abs}_P\theta_V$. There are only finitely many such characters for fixed $H,P,\lambda$.
+\record{C-reductiveBorel}{Central product reduction, opposite Borel center calculation and ALTV (5.12)(3) in the connected setting}{characters.reductiveBorel}
+\evidence{derived}
+\audit{The cohomological weights are shifted by $+\rho_P$. Multiplying by the opposite square root removes this shift. Distinct component characters can have equal differential.}
+\end{theorem}
+\begin{proofnote}{C-reductiveBorel}{complete}
+On the finite central product of \ref{C-linearProduct} a simple pulls back to $\zeta\boxtimes V_s$. Roots and the nilradical come entirely from the semisimple factor, so the cohomology is $\zeta$ tensored with that of $V_s$. The multiplication kernel acts trivially on both the coefficient module as a whole and the nilradical. Each cohomology group therefore descends. Cartans are images of the corresponding product Cartans. The long exact sequence gives finite dimension and Euler additivity along a composition series. By \ref{C-borelCenter} the possible weights are $\rho_P+W\lambda$. The sign character is locally constant and the opposite half sum has differential $-\rho_P$. For each differential all extensions differ by characters of the finite component group, proving finiteness.
+\end{proofnote}
+
+\begin{corollary}[The full collection of Borel Euler classes determines the character]\label{C-borelDictionary}
+\uses{C-reductiveBorel,C-linearDictionary,C-borelSplit,C-absoluteNumerator,C-frequencySeparation}
+In \ref{C-reductiveBorel} choose one representative of each real Cartan conjugacy class and one compatible completion as in \ref{C-borelSplit} for each real positive system. The assignment $[V]\mapsto(E^-_P(V))_{H,P_r}$ embeds the finite-length Grothendieck group in the product of the finite-dimensional Cartan module Grothendieck groups. The distribution character uniquely recovers those virtual classes.
+\record{C-borelDictionary}{Finite-dimensional character independence on all components of the Cartan and the two-stage Euler formula}{characters.borelDictionary}
+\evidence{derived}
+\audit{An Euler class retains alternating multiplicities of actual Cartan characters. It does not recover individual cohomological degrees.}
+\end{corollary}
+\begin{proofnote}{C-borelDictionary}{complete}
+On each component the indicated chamber contains a relatively open regular set. A finite sum of Cartan characters there separates by distinct differential using \ref{C-frequencySeparation}. For a fixed differential the remaining coefficients are characters of the component group, separated by finite Fourier inversion across components. Hence chamber values recover each Euler class. Conversely every regular element on a Cartan lies in a weak chamber for some choice of real positives. The denominator in \ref{C-reductiveBorel} is nonzero there. Division recovers the regular value and \ref{C-linearDictionary} recovers the class.
+\end{proofnote}
+
+\begin{theorem}[Integrality for the full group of real points]\label{C-realPointsIntegral}
+\uses{C-realPointsA,C-realPointsRegularity,C-realPointsJets,C-absoluteNumerator,AT-parameterLevels}
+For the full group $\mathbf G(\mathbb R)$ of ALTV (3.1), take a finite-length quasi-simple Hilbert representation, so $U(\mathfrak g)^{\operatorname{Ad}(G)}$ acts by scalars on smooth vectors. For every actual Cartan and compatible denominator,
+\[
+ D^{\rm abs}_P(\tilde h)\theta_V(h)
+ =\sum_{\gamma\ {\rm level\ one}} a(\gamma)\gamma(\tilde h)
+ \qquad (h\in H^+_{\rm reg}).
+\]
+The sum has finite support, its coefficients on distinct characters are unique integers, and $a(\gamma)\ne0$ implies $d\gamma\in W\lambda$ at infinitesimal character $\chi_\lambda$.
+\record{C-realPointsIntegral}{ALTV 1212.2192v5, Definition 2.2 p.9, (3.1d) p.14, Definition 5.10 and Theorem 5.12(3) pp.26--29}{characters.realPointsIntegral}
+\evidence{source}
+\audit{The full real-points result uses ALTV directly. The connected calculation of \ref{C-absoluteNumerator} alone would not cover all disconnected Levi subgroups.}
+\end{theorem}
+\begin{proofnote}{C-realPointsIntegral}{reference}
+Apply ALTV 5.12(3) for the existence and weight restriction. For uniqueness take the difference of two expansions and divide by one fixed level-one character on the cover. The ratios descend to ordinary Cartan characters. Continue from a regular chamber patch in each component and use linear independence of distinct characters. Alternatively separate distinct differentials as in \ref{C-realPointsJets} and then use Fourier inversion on the components.
+\end{proofnote}
+
+\begin{corollary}[Integral numerator coordinates and the positive cone]\label{C-integralCoordinates}
+\uses{C-realPointsIntegral,C-reductiveBorel,C-borelDictionary,C-realPointsRegularity,C-crossedIndependence,C-spectrumFiniteness}
+In \ref{C-reductiveBorel} or \ref{C-realPointsIntegral}, fix a finite infinitesimal spectrum. Collect the integral level-one coefficients for every Cartan representative and one compatible positive system above each real positive system. These give an injection of the finite-length Grothendieck group in that spectrum into a finite-rank free abelian group. If $B$ lists all simple columns, an integral column $v$ is realized by an actual module exactly when $Bx=v$ has a nonnegative integral solution. That solution is unique.
+\record{C-integralCoordinates}{Assembly of the chamber numerator lattice from ALTV 5.12 and finite character separation}{characters.integralCoordinates}
+\evidence{derived}
+\audit{An integral column in the ambient lattice need not lie in the image. The exhaustion assumption on $B$ is essential for necessity.}
+\end{corollary}
+\begin{proofnote}{C-integralCoordinates}{complete}
+The allowed differential set is finite. With a differential fixed, extensions differ by a character of a finite component group. There are only finitely many real Cartan classes and real positive systems. Add the columns of the simple factors, applying the quasi-simple theorem on each factor in the full real-points case. Injectivity follows from \ref{C-borelDictionary} in the connected case and \ref{C-realPointsRegularity} and \ref{C-crossedIndependence} in the other case. Thus the simple columns are independent. Composition multiplicities give a nonnegative solution for any actual module. Conversely the direct sum with those multiplicities gives the required column.
+\end{proofnote}
+
+\section{Integral coordinates on open real subgroups}\label{sec:C-openIntegral}
+
+\begin{lemma}[Cartans, auxiliary covers and traces under compact inflation]\label{C-compactInflation}
+\uses{S-componentRealization,H-compactDescent,C-realPointsA,C-realPointsRegularity,C-crossedIndependence,AT-parameterLevels}
+Use $p:G'\to G$ and $D$ from \ref{S-componentRealization}. For a real Cartan $H$ of $G$, $H'=p^{-1}H$ is a full real Cartan of $G'$. This correspondence identifies conjugacy classes, real Weyl groups, and root systems with their real structures. The absolute-value square-root cover of $H'$ is the pullback of that of $H$, with $D$ embedded by $d\mapsto(d,1)$. For every finite length Harish--Chandra module $V$ in \ref{C-realPointsRegularity},
+\[
+ \theta_{p^*V}(g')=\theta_V(p(g'))\quad (g'\text{ regular semisimple}).
+\]
+\record{C-compactInflation}{Central descent of Cartans and pushforward of test densities, using the cover of ALTV 5.9}{characters.compactInflation}
+\evidence{derived}
+\audit{The extra torus maps to the identity of the auxiliary cover downstairs. The order-two deck transformation is a different element.}
+\end{lemma}
+\begin{proofnote}{C-compactInflation}{complete}
+On the derived algebras $dp$ is an isomorphism. A Cartan algebra upstairs is the inverse image of a Cartan algebra downstairs, with the full Lie center added. A real point centralizes this inverse image exactly when its image centralizes the given Cartan algebra, since the adjoint action is trivial on the center and faithful on the derived algebra modulo the group center. The same argument works for normalizers. Surjectivity on the real groups gives the claims about classes and Weyl groups. Each root is pulled back as an actual character by comparing the actions on its root line. The square-root equation therefore pulls back, including its absolute values on real roots.
+
+For a test density $\omega'$ upstairs, the integrated action on the inflated representation is the integrated action of $p_*\omega'$ downstairs. Integrate in a local section chart along the compact fiber and use a partition of unity. Taking traces gives the pullback of the locally integrable representative with no scalar factor. The regular sets correspond by the root description, so their analytic representatives agree everywhere there. One may work on simple globalizations and add by a composition series, using \ref{C-crossedIndependence}.
+\end{proofnote}
+
+\begin{theorem}[Integral chamber expansion on every intermediate real subgroup]\label{C-openIntegral}
+\uses{C-compactInflation,S-componentRealization,H-compactDescent,C-realPointsIntegral,C-realPointsJets,C-integralCoordinates,C-absoluteNumerator}
+Suppose $\mathbf G$ is geometrically connected reductive and
+$\mathbf G(\mathbb R)^0\subseteq G\subseteq\mathbf G(\mathbb R)$.
+For every finite length $V$ with generalized infinitesimal character $\chi_\lambda$ the expansion
+\[
+ D^{\rm abs}_P(\tilde h)\theta_V(h)=
+ \sum_{\substack{\gamma\ {\rm level\ one}\\d\gamma\in W\lambda}}
+ a_{H,P}(V,\gamma)\gamma(\tilde h),\qquad h\in H^+_{\rm reg},
+\]
+has unique integral coefficients. Here $H$ is the full Cartan in $G$, the positive system is chosen as in \ref{C-absoluteNumerator}, and only distinct characters are counted. The integral coordinates and multiplicity criterion of \ref{C-integralCoordinates} extend to this $G$.
+\record{C-openIntegral}{Descent of ALTV 1212.2192v5, Theorem 5.12(3), along S-componentRealization}{characters.openIntegral}
+\evidence{derived}
+\audit{ALTV (3.1d) concerns all real points. The reduction to that hypothesis is part of this proof. It makes no assertion about the action of a general outer automorphism on the root datum.}
+\end{theorem}
+\begin{proofnote}{C-openIntegral}{complete}
+First take $V$ simple. Its inflation is simple with infinitesimal parameter $(dp)^*\lambda$ by \ref{H-compactDescent}, so apply \ref{C-realPointsIntegral} to an inflated Hilbert globalization for $G'$. By \ref{C-compactInflation} its numerator is the pullback of the required numerator. Every character occurring upstairs has differential zero on $\mathfrak d$, since roots vanish there and the entire Weyl orbit of the inflated parameter does too. The lifted torus $D$ is connected, hence these characters are trivial on it. The map of covers is surjective with exactly that kernel, so descent gives genuine characters downstairs, preserving distinctness and integer coefficients. Any relation downstairs pulls back to a relation upstairs, where uniqueness holds. Sum over the simple factors for generalized character.
+
+There are finitely many rows at fixed finite spectrum, since the remaining ambiguity for a fixed differential is a character of $H/H^0$. The denominator is nonzero on the indicated regular set, and all real chambers together cover the regular points. Thus a complex linear relation between columns gives a relation of characters on every Cartan, and equivalently upstairs between the inflated simple characters. Apply the independence and integral lattice argument of \ref{C-integralCoordinates}.
+\end{proofnote}
+
+\begin{definition}[The oriented numerator in the ordinary Cartan character group]\label{C-orientedColumn}
+\uses{C-openIntegral,C-borelSplit,C-absoluteNumerator,C-reductiveBorel,C-hiraiData}
+Write $\mathcal X(H)$ for the group of continuous complex characters of $H$. For $P$ as in \ref{C-borelSplit} and $G$ as in \ref{C-openIntegral}, define $\mathcal N_{H,P}(V)\in\mathbb Z[\mathcal X(H)]$ by
+\[
+ \mathcal N_{H,P}(V)=
+ (-1)^{|P|}\sum_\gamma a_{H,P}(V,\gamma)
+     [\,\epsilon_T\gamma/\rho_{{\rm abs},-P}\,],
+ \qquad
+ \epsilon_T=\prod_{\alpha\in P_r}\operatorname{sgn}(e^\alpha).
+\]
+Use the same cover for both level one characters, and add over central summands. Their quotient is an ordinary character. Denote evaluation of a group ring element at $h$ by parentheses.
+\record{C-orientedColumn}{Change of denominator from ALTV 5.9--5.12 to the negative Borel convention}{characters.orientedColumn}
+\evidence{derived}
+\audit{This definition uses ordinary characters of the entire Cartan, including every finite component. The sign is a character, not a scalar chosen separately for each infinitesimal parameter.}
+\end{definition}
+
+\begin{proposition}[Recovering the oriented numerator and changing the positive system]\label{C-chamberChange}
+\uses{C-orientedColumn,C-borelSplit,C-openIntegral,C-absoluteNumerator,C-borelDictionary,C-reductiveBorel,C-frequencySeparation}
+For finite length $V$ one has
+\[
+ \mathcal N_{H,P}(V)(h)=\Delta^0_{-P}(h)\theta_V(h)
+ \qquad (h\in H^+_{\rm reg}).
+\]
+These values determine the entire group ring element. On a connected $G$ it equals the character of $E^-_P(V)$ in \ref{C-borelDictionary}. For any other compatible $P'$ with the same positive real roots, let $F=P\cap(-P')$. Then
+\[
+ \mathcal N_{H,P'}(V)=
+ (-1)^{|F|}[e^{\rho_{P'}-\rho_P}]\,\mathcal N_{H,P}(V).
+\]
+At generalized character $\chi_\lambda$ every occurring $\eta$ satisfies $d\eta-\rho_P\in W\lambda$.
+\record{C-chamberChange}{Ratio of the two explicit denominators and separation of actual Cartan characters}{characters.chamberChange}
+\evidence{derived}
+\audit{A change of real chamber is excluded. The finite-dimensional cohomology description is used only in the connected case. The formula in the group ring holds on all components.}
+\end{proposition}
+\begin{proofnote}{C-chamberChange}{complete}
+The quotient $\Delta^0_{-P}/D^{\rm abs}_P$ on the chamber is
+$(-1)^{|P|}\epsilon_T/\rho_{{\rm abs},-P}$ by the factor-by-factor calculation in \ref{C-absoluteNumerator}, which depends only on the root characters. This gives the evaluation formula. Each component of $H$ contains an open subset of the strict chamber with no vanishing denominator. Indeed, the strict real inequalities hold in an open cone of the split factor and all other roots are nonconstant on the compact identity torus. Analytic continuation on each component, followed by character separation on the compact part and exponential separation on the split part, proves uniqueness. Now use \ref{C-reductiveBorel} for the connected identification. Each flipped root changes the oriented product by
+$(1-e^{-\alpha})/(1-e^\alpha)=-e^{-\alpha}$.
+Their sum with negative sign is $\rho_{P'}-\rho_P$. This difference is an integral sum of roots even if neither half-sum separately exponentiates. Finally the two level one differentials in the defining quotient are $w\lambda$ and $-\rho_P$, and $\epsilon_T$ has zero differential.
+\end{proofnote}
+
+\begin{theorem}[Contragredients and the integral Hermitian test]\label{C-columnDuality}
+\uses{C-chamberChange,C-orientedColumn,C-openIntegral,C-hermitianDual,C-crossedIndependence,C-realPointsRegularity,H-contragredient,H-continuousDual}
+Let $\bar\alpha$ denote conjugation of the root character on real points. On $\mathbb Z[\mathcal X(H)]$ put
+$\iota[\eta]=[\eta^{-1}]$ and $\iota_h[\eta]=[\bar\eta^{-1}]$.
+For the groups of \ref{C-openIntegral},
+\[
+ \mathcal N_{H,P}(V^\vee)=\iota\,\mathcal N_{H,-P}(V),
+ \qquad
+ \mathcal N_{H,P}(V^h)=\iota_h\,\mathcal N_{H,-\bar P}(V).
+\]
+A simple module admits a nondegenerate invariant Hermitian form exactly when the second right hand side equals $\mathcal N_{H,P}(V)$ for every Cartan class and every real chamber. One compatible choice of nonreal signs per chamber suffices, using \ref{C-chamberChange} on the other side if needed.
+\record{C-columnDuality}{Trace transposition on inverse test densities and conjugation of the full oriented denominator}{characters.integralHermitianTest}
+\evidence{derived}
+\audit{Equality tests Hermitian self-duality. Neither positivity nor the signature follows solely from self-duality. For finite length modules the test concerns the semisimplification.}
+\end{theorem}
+\begin{proofnote}{C-columnDuality}{complete}
+In a Hilbert globalization the continuous linear dual action is the transpose of the inverse action. The compact finite part is the algebraic contragredient by finite compact multiplicities. Pairing with the dual shows that its integrated action is the transpose of convolution with the inverted density. Transposition preserves the trace of a trace class operator, as follows by transposing finite rank approximations in trace norm. Conjugating the dual gives the Hermitian formula of \ref{C-hermitianDual}. This proof uses no connectedness. By \ref{C-realPointsRegularity} the functions on every regular component are therefore $\theta_V(h^{-1})$ and $\overline{\theta_V(h^{-1})}$ respectively.
+
+Both $-P$ and $-\bar P$ are compatible. The first reverses both ordering vectors, the second reverses just the split one because root values on $\mathfrak t_0$ are purely imaginary. Inversion takes the indicated real chamber into the opposite one. At $h^{-1}$ the product for $-P$ is $\prod_{\alpha\in P}(1-e^\alpha(h))$. The complex conjugate of the product for $-\bar P$ at $h^{-1}$ is that same product. Apply uniqueness in \ref{C-chamberChange} to obtain both group ring identities. Joint injectivity and \ref{C-crossedIndependence} identify a simple module with its Hermitian dual precisely in the stated case. The Hermitian and skew-Hermitian parts of a nonzero invariant sesquilinear pairing cannot both vanish. After multiplying the latter by $i$ one obtains a nonzero Hermitian form, whose radical vanishes by simplicity.
+\end{proofnote}
+
+\section{Translation on actual Cartan lattices}\label{sec:V-integralTranslation}
+
+\begin{proposition}[Tensoring the virtual Cartan numerator]\label{V-borelTensor}
+\uses{C-borelEuler,C-reductiveBorel,H-noetherianTensor}
+For a finite-length $V$ in \ref{C-reductiveBorel} and an actual finite-dimensional group representation $E$, in the finite-dimensional Cartan Grothendieck group
+\[
+ E^-_P(V\otimes E)=E^-_P(V)[E|_H].
+\]
+The split center on $E$ can have nonsemisimple action.
+\record{V-borelTensor}{Filtration by actual generalized Cartan weights on a negative Borel; compare Hecht--Schmid (3.37)--(3.38)}{vogan.borelTensor}
+\evidence{derived}
+\audit{The equality concerns the Euler class. Individual cohomology groups generally do not commute with tensoring.}
+\end{proposition}
+\begin{proofnote}{V-borelTensor}{complete}
+Decompose $E$ into generalized Cartan characters. A negative root operator lowers the differential by $\alpha$ and multiplies the full character by $e^{-\alpha}$. Filter in order of increasing real height strictly positive on the positive roots. The finite filtration is stable under $H$ and $\mathfrak n^-$, with trivial nilradical action on each quotient. The cochain complex of $V$ tensored with such a quotient is the tensor product of the original complex and that quotient. Multiply Euler classes there, then sum by the long exact sequences. Finite length after tensoring follows in the range of \ref{H-noetherianTensor}.
+\end{proofnote}
+
+\begin{theorem}[Translation in actual Cartan characters]\label{V-integralProjection}
+\uses{V-borelTensor,V-translate,C-borelCenter,C-borelDictionary,H-center}
+Let $m_{V,P}(\eta)$ be the coefficient of the ordinary Cartan character $\eta$ in $E^-_P(V)$, and $n_E(\beta)$ the multiplicity of $\beta$ in $E|_H$. For $V'=p_{[\mu]}(E\otimes V)$ one has
+\[
+ m_{V',P}(\eta)=
+ \mathbf 1_{\{d\eta-\rho_P\in W\mu\}}
+   \sum_\beta n_E(\beta)m_{V,P}(\eta\beta^{-1}).
+\]
+The calculation on all Cartan data of \ref{C-borelDictionary} determines $[V']$.
+\record{V-integralProjection}{Opposite Borel Harish-Chandra projection and finite-dimensional tensor filtration; comparison with the Vogan I translation functor}{vogan.integralProjection}
+\evidence{derived}
+\audit{Projection is to a generalized character. The indicator uses the differential while the convolution uses the entire Cartan character.}
+\end{theorem}
+\begin{proofnote}{V-integralProjection}{complete}
+The tensor formula \ref{V-borelTensor} gives the convolution. Decompose the result into finitely many generalized central summands using \ref{H-center}. By \ref{C-borelCenter}, the differential of each Cartan term, shifted by $-\rho_P$, lies in the orbit of its own summand. Distinct orbits are disjoint. Keeping precisely the indicated orbit therefore gives the projection of \ref{V-translate}. Apply injectivity of the full Cartan dictionary.
+\end{proofnote}
+
+\begin{corollary}[The two projections in wall crossing]\label{V-integralWall}
+\uses{V-integralProjection,V-translate,V-wallInput,V-wallComplex}
+Let $T,T'$ translate from regular $\lambda$ to the single wall $\mu$ and back using $E,F$ respectively. In the range of \ref{V-integralProjection},
+\[
+ m_{T'TV,P}(\eta)=
+ \mathbf 1_{\{d\eta-\rho_P\in W\lambda\}}
+ \sum_{\beta,\delta} n_E(\beta)n_F(\delta)
+ \mathbf 1_{\{d(\eta\delta^{-1})-\rho_P\in W\mu\}}
+ m_{V,P}(\eta\delta^{-1}\beta^{-1}).
+\]
+If the simple-module hypotheses in \ref{V-wallInput} hold and $TV\ne0$, the middle cohomology $U$ of the wall complex satisfies $m_{U,P}=m_{T'TV,P}-2m_{V,P}$.
+\record{V-integralWall}{Two successive projections with the actual wall complex of Vogan I, Thm. 3.7}{vogan.integralWall}
+\evidence{derived}
+\audit{The intermediate projection is indispensable. The Euler identity does not give the splitting of the middle cohomology.}
+\end{corollary}
+\begin{proofnote}{V-integralWall}{complete}
+Apply \ref{V-integralProjection} first to the return functor. In every summand insert the formula for the outward functor at $\eta\delta^{-1}$, which gives both indicators in the displayed order. In \ref{V-wallComplex} the first arrow is injective, the last surjective and their composite zero. Subtract the two end classes from the middle class by the two short exact sequences for its kernel and image. Apply Euler additivity.
+\end{proofnote}
+
+\section{Borel homology and projection to a generalized character}\label{sec:V-characterProjections}
+
+\begin{theorem}[Translation of the numerator on all real components]\label{V-openProjection}
+\uses{C-chamberChange,C-orientedColumn,C-openIntegral,C-orbitTensor,C-realPointsA,H-noetherianTensor,H-center,V-integralProjection,V-orbitTranslation}
+For $G$ in \ref{C-openIntegral}, let $E$ be an actual finite-dimensional smooth representation of $G$. Let $R_{H,P,\mu}$ retain the basis elements $[\eta]$ with $d\eta-\rho_P\in W\mu$ and kill the others. Then
+\[
+ \mathcal N_{H,P}\bigl(p_{[\mu]}(E\otimes V)\bigr)
+ =R_{H,P,\mu}\bigl([E|_H]\mathcal N_{H,P}(V)\bigr).
+\]
+Here $[E|_H]$ is the sum of its composition characters with multiplicities. The formula determines the translated Grothendieck class, including at singular parameters.
+\record{V-openProjection}{Character proof using multiplication of distributions and the disjoint differential supports of C-chamberChange}{vogan.openSubgroupProjection}
+\evidence{derived}
+\audit{The inner action on the complex Lie algebra fixes the center pointwise. If a component moves the center, the projection must instead respect the full orbit as in \ref{V-orbitTranslation}.}
+\end{theorem}
+\begin{proofnote}{V-openProjection}{complete}
+The matrix trace argument of \ref{C-orbitTensor} applies on each open component, so multiplication by the trace of $E$ computes the tensor product character. Multiplying through by the oriented denominator and using uniqueness in \ref{C-chamberChange} gives multiplication in the ordinary character group ring. By \ref{C-realPointsA} the generalized central decomposition is $G$-compatible. The support condition in \ref{C-chamberChange} assigns each basis element to a single central orbit. Retaining that orbit after multiplication proves the formula. Joint injectivity follows from \ref{C-openIntegral}. In the connected case this recovers \ref{V-integralProjection} without choosing a filtration of the individual cohomology groups.
+\end{proofnote}
+
+\section{Character coefficients from derived fibers}\label{sec:C-fiberCharacter}
+
+\begin{theorem}[A regular numerator coefficient as an Euler characteristic of a fiber]\label{C-fiberCharacter}
+\uses{C-chamberChange,C-borelDictionary,C-borelSplit,C-orientedColumn,C-reductiveBorel,X-fiberEdge,X-derivedFiber,V-parabolicDualDegree,H-coinvariantFiber}
+Let $G$ be connected as in \ref{C-reductiveBorel}, and let $V$ have finite length and exact regular infinitesimal character $\chi_\lambda$. Fix $H=TA$ and a compatible positive system $P$. Put $\mathfrak n=\mathfrak n^-_P$, $d=\dim_{\mathbb C}\mathfrak n$, and take the flag $x$ of $\mathfrak h+\mathfrak n$. For an actual character $\eta$ put
+\[
+ \xi=d\eta-\rho_P,\qquad
+ \tau=(\eta\det(\mathrm{Ad}|_{\mathfrak n}))|_T .
+\]
+The coefficient of $[\eta]$ in $\mathcal N_{H,P}(V)$ is zero unless $\xi\in W\lambda$. If $\xi\in W\lambda$ it is
+\[
+ (-1)^d\sum_{b=0}^{d}(-1)^b
+ \dim\operatorname{Hom}_{T}\!\left(
+   \mathbb C_\tau,\ H^{-b}(LT_x L\Delta^{\rm Mi}_\xi V)\right).
+\]
+\record{C-fiberCharacter}{Combination of Vogan II 8.1 and Hecht--Schmid 3.6 via C-borelDictionary with Milicic, Localization and Representation Theory of Reductive Lie Groups, Ch.3, Corollary 2.6}{characters.fiberCharacter}
+\evidence{derived}
+\audit{The Borel of the flag has roots $-P$. Both the factor $(-1)^d$ and the determinant character come from switching cohomology to homology. This uses a geometric fiber of the transported localization, not the value of the distribution at the identity.}
+\end{theorem}
+\begin{proofnote}{C-fiberCharacter}{complete}
+The support assertion is \ref{C-chamberChange}. Its connected formula and \ref{C-borelDictionary} express the sought coefficient as the alternating multiplicity of $\eta$ in $H^j(\mathfrak n,V)$. The duality in \ref{V-parabolicDualDegree} changes degree to $b=d-j$ and character to $\eta\det(\mathrm{Ad}|_{\mathfrak n})$ in homology. Its differential is
+$d\eta-2\rho_P=\xi+\rho_x$ since $\rho_x=-\rho_P$. In the regular exact quotient the Cartan action on homology is semisimple by \ref{H-coinvariantFiber}. The corresponding eigenspace is the degree $-b$ geometric fiber by \ref{X-fiberEdge}. Taking its actual compact type distinguishes characters with identical differential. The sign is $(-1)^{d-b}=(-1)^d(-1)^b$, giving the formula.
+\end{proofnote}
+
+\begin{lemma}[Exact layers of a generalized regular summand]\label{C-fiberLayers}
+\uses{H-center,H-length,C-chamberChange,C-fiberCharacter}
+Let $Y$ have finite length with generalized regular character $\chi_\xi$. Write $\mathfrak m=\ker\chi_\xi$ and $Y_j=\mathfrak m^jY/\mathfrak m^{j+1}Y$. Each oriented coefficient of $Y$ is the sum of the coefficients of $Y_j$ from \ref{C-fiberCharacter}, with $0\le j<\operatorname{length}(Y)$. No splitting is required.
+\record{C-fiberLayers}{Central ideal filtration and additivity of distribution characters}{characters.fiberLayers}
+\evidence{derived}
+\audit{Taking just the maximal exact quotient may discard nonzero layers. Localization in the preceding theorem is applied to each exact layer separately.}
+\end{lemma}
+\begin{proofnote}{C-fiberLayers}{complete}
+On every simple quotient of a composition series the ideal $\mathfrak m$ acts by zero. Multiplication by that ideal lowers the series by at least one step, so the indicated power annihilates $Y$. Each displayed layer is annihilated by $\mathfrak m$. Additivity of the distribution character and uniqueness of the oriented coefficients in \ref{C-chamberChange} prove the assertion.
+\end{proofnote}
+
+\begin{theorem}[Reduction of singular character coefficients to regular geometric fibers]\label{C-singularFiberCharacter}
+\uses{C-fiberCharacter,C-fiberLayers,C-orbitTensor,C-singularModes,C-chamberChange,V-openProjection,H-noetherianTensor}
+In the connected group of \ref{C-fiberCharacter}, take finite length $V$ with arbitrary finite spectrum, and let $\Lambda\subset\mathfrak h^*$ be the union of its infinitesimal Weyl orbits. Fix a row $(H,P,\eta)$ with $\xi=d\eta-\rho_P\in\Lambda$. Choose a regular root-lattice element $\delta$ and a positive integer $n$ such that
+\[
+ (\mu,\beta)\longmapsto\mu+n\beta,\qquad
+ (\mu,\beta)\in\Lambda\times W\delta,
+\]
+is injective with regular image. Let $E_{n\delta}=\sum_i c_i[E_i]$ be the finite-dimensional virtual representation of \ref{C-orbitTensor} with distinct orbit weights, each once. Put
+\[
+ Y_i=p_{[\xi+n\delta]}(E_i\otimes V).
+\]
+Denoting an oriented coefficient by $a^{\rm or}_{H,P}(V,\eta)$, one has
+\[
+ a^{\rm or}_{H,P}(V,\eta)
+    =\sum_i c_i\,a^{\rm or}_{H,P}(Y_i,\eta e^{n\delta}).
+\]
+Thus regular exact geometric fibers suffice to recover the entire distribution character, without taking an alternating sum over an unbounded singular localization.
+\record{C-singularFiberCharacter}{Orbit translation as in the argument following Hecht--Schmid (3.41), combined with exact central layers and the regular derived fiber formula}{characters.singularFiberCharacter}
+\evidence{derived}
+\audit{The finite-dimensional multiplier is virtual. Individual tensor products can have other parameters, which are removed by projection. The conclusion concerns character coefficients, not a reconstruction of extensions or of all singular derived fibers.}
+\end{theorem}
+\begin{proofnote}{C-singularFiberCharacter}{complete}
+If the root system is empty use $\delta=0$ and the trivial multiplier. Otherwise take $\delta$ equal to the sum of positive roots. Each coroot pairing with any Weyl translate of $\delta$ is nonzero, so singularity excludes only finitely many $n$. Equality of two sums with different slopes excludes at most one $n$ for each pair, while equal slopes already distinguish different intercepts. Hence a choice exists as in \ref{C-singularModes}.
+
+Multiply the oriented list by $\sum_{\beta\in W\delta}[e^{n\beta}]$ using \ref{V-openProjection} and linearity. A contribution at the row $\eta e^{n\delta}$ must have started at a row $\eta'$ with
+$d\eta'-\rho_P+n\beta=\xi+n\delta$.
+Injectivity gives $\beta=\delta$ and $d\eta'=d\eta$. Equality of the actual product characters then forces $\eta'=\eta$, even when the compact Cartan is disconnected. The coefficient of this multiplier weight is one. The chosen row survives the target projection, which proves the identity. Each $Y_i$ has regular generalized character. Use \ref{C-fiberLayers} and \ref{C-fiberCharacter}, then vary the rows and use the regular Cartan reconstruction in \ref{C-chamberChange}.
+\end{proofnote}
+
+\begin{corollary}[Uniform bounds on the finite jet tests]\label{C-fiberJetBounds}
+\uses{C-eigenFiber,C-eigenAssembly,C-cayleyJetRows,C-cartDataGlue,C-realPointsAssembly,H-invariantFree}
+In the exact eigendistribution systems of \ref{C-eigenAssembly} and \ref{C-realPointsAssembly}, let $w$ be the order of the absolute Weyl group. Each local coefficient space $B_H^*$ has dimension $w$, also at singular parameters. Total derivative orders through $2w-1$ suffice for the two-chart tests of \ref{C-cartDataGlue}, and orders through $3w-1$ in tangential directions suffice for \ref{C-cayleyJetRows} after the prescribed normal derivative.
+\record{C-fiberJetBounds}{Specialization of the invariant free basis to the exact central fiber in the Cartan matching systems}{characters.fiberJetBounds}
+\evidence{derived}
+\audit{These bounds precede period, conjugacy and wall constraints. They are not dimensions of the spaces of global solutions and are not claimed to be sharp.}
+\end{corollary}
+\begin{proofnote}{C-fiberJetBounds}{complete}
+The algebra in \ref{C-eigenFiber} is obtained by specializing $S(\mathfrak h)$ over $S(\mathfrak h)^W$. Its dimension is the free rank $w$ by \ref{H-invariantFree}. All real Cartans have the same absolute root datum up to complex conjugacy. Substituting this dimension for both Cartans in the two finite derivative tests proves the bounds.
+\end{proofnote}

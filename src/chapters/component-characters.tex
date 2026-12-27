@@ -1,0 +1,299 @@
+\chapter{Characters on disconnected groups and finite covers}
+
+Restriction to the identity component loses the action of the component stabilizer. We recover this action in twisted traces, treat open subgroups of real points with their actual Cartans, and isolate the remaining outer-action problem. For a central cover the local differential equations transport along the covering map. The global periods and the action of the kernel still have to be supplied.
+
+\section{Traces on components}\label{sec:C-components}
+
+\begin{proposition}[Restriction to a component as a twisted trace]\label{C-twistedComponent}
+\uses{C-finiteCoverTrace,C-traceConventions,H-center}
+Let $G$ be a linear real reductive group with finitely many components and put $N=G^0$. Suppose $\pi$ satisfies the trace-class criterion. Use test densities. For $x\in G$ put $\alpha_x(h)=xhx^{-1}$ and identify $N$ with $Nx$ by $h\mapsto hx$. Then the pullback of the character is
+\[
+ T_x(f)=\operatorname{Tr}((\pi|_N)(f)\pi(x)).
+\]
+It is invariant under $h\mapsto yh\alpha_x(y)^{-1}$ for $y\in N$. Replacing $x$ by $ux$, $u\in N$, pulls $T_x$ back by $h\mapsto hu$. Conjugation by $g\in G$ transports $x$ and $h$ simultaneously.
+\record{C-twistedComponent}{Direct pushforward of test densities and the trace of a product on each component}{characters.twistedComponent}
+\evidence{derived}
+\audit{Each chart identity uses pushforward of test densities. On another component, ordinary conjugacy on $N$ need not give the correct action.}
+\end{proposition}
+\begin{proofnote}{C-twistedComponent}{complete}
+Push the test density forward by $h\mapsto hx$. The integrated operator is the product displayed above. The first factor is trace class since tests on the open component extend by zero. The formula $y(hx)y^{-1}=yh\alpha_x(y)^{-1}x$ and conjugation invariance of the trace give twisted invariance. The identity $hux=(hu)x$ proves the change of representative. Restricting a test density to the finitely many open and closed components and summing recovers its global value. Simultaneous conjugation expresses the last compatibility.
+\end{proofnote}
+
+\begin{corollary}[Only stabilized summands contribute to a component trace]\label{C-fixedSummandTrace}
+\uses{C-twistedComponent,U-finiteOrbitCommutant,U-schur}
+In \ref{C-twistedComponent} suppose $\pi$ is irreducible unitary. Write its restriction as the finite orthogonal sum $\bigoplus_\sigma \sigma\otimes M_\sigma$ with distinct irreducible types and finite-dimensional multiplicity spaces. For $\sigma\circ\alpha_x^{-1}\simeq\sigma$ choose a unitary $A_{\sigma,x}$ implementing $\alpha_x$. The block action of $x$ then factors as $A_{\sigma,x}\otimes B_{\sigma,x}$ and
+\[
+ T_x(f)=\sum_{\sigma\circ\alpha_x^{-1}\simeq\sigma}
+ \operatorname{Tr}(\sigma(f)A_{\sigma,x})\operatorname{tr}(B_{\sigma,x}).
+\]
+\record{C-fixedSummandTrace}{Finite-index restriction, Schur commutant and the diagonal blocks of a trace-class operator}{characters.fixedSummandTrace}
+\evidence{derived}
+\audit{Changing the phase of an intertwiner changes the two factors inversely. If no type is fixed, the restriction vanishes.}
+\end{corollary}
+\begin{proofnote}{C-fixedSummandTrace}{complete}
+The orbit decomposition in \ref{U-finiteOrbitCommutant} gives the finite isotypic sum. The operator of $x$ permutes its summands. On a fixed summand compose with $A_{\sigma,x}^{-1}\otimes1$. This commutes with the $N$ action, hence is the identity tensored with a multiplicity operator by \ref{U-schur}. Convolution on $N$ is block diagonal. Permuted blocks have zero diagonal trace, and tracing a fixed block in a basis of the finite multiplicity space gives the formula.
+\end{proofnote}
+
+\begin{proposition}[Interpolation in a finite convolution corner]\label{C-componentSeparation}
+\uses{C-finiteCoverTrace,U-integrated,H-isotype,H-density}
+Take finitely many topologically irreducible admissible trace-class Hilbert representations $\pi_i$ of the same group. Let $e$ project onto a finite set of compact types and suppose all $E_i=\pi_i(e)\mathcal H_i$ are nonzero and pairwise inequivalent as modules for $A=e*C_c^\infty(G)*e$. One smooth compactly supported function can prescribe the traces of all $\pi_i$ independently. For inequivalent irreducible unitary representations the corner inequivalence follows from nonvanishing.
+\record{C-componentSeparation}{Finite-dimensional convolution corners, compact projections and unitary cyclic reconstruction}{characters.componentSeparation}
+\evidence{derived}
+\audit{Admissibility makes the corners finite dimensional. In a general Hilbert realization the argument for automatic corner inequivalence needs a replacement for unitarity.}
+\end{proposition}
+\begin{proofnote}{C-componentSeparation}{complete}
+For $0\ne v\in E_i$ the closed span of $\pi_i(C_c^\infty(G))v$ is invariant by translations and contains $v$ by approximate identities. Project back to obtain $Av=E_i$ by finite dimensionality. Put bases of all $E_i$ into a single tuple in $\bigoplus_i E_i^{\dim E_i}$. If its $A$-orbit spans a proper submodule, a nonzero map to one simple summand kills the orbit. By Schur's lemma this makes a nonzero linear combination of that basis annihilated by $A$, which contradicts cyclicity. Thus arbitrary matrices can be prescribed simultaneously. The operators vanish off the corners, giving the trace claim.
+
+In the unitary case a corner isomorphism has a unitary polar part $J$ intertwining the corner algebra, which is closed under adjoint. Inserting $e$ on both sides of matrix coefficients shows that corresponding vectors in the corners have the same full convolution coefficients. Apply this to products $f^*\ast h$. The map taking $\pi_i(f)v$ to $\pi_j(f)Jv$ preserves all Gram matrices, so extends by density to a unitary intertwiner of the full representations. This contradicts inequivalence.
+\end{proofnote}
+
+\begin{theorem}[Independence of characters on the full group]\label{C-crossedIndependence}
+\uses{C-linearDictionary,C-finiteCoverTrace,H-matrixAnalytic,H-invariantClosure,H-isotype}
+Let $G$ be linear real reductive with finitely many components and $K$ meet every component. In the globalization range of \ref{H-matrixAnalytic} and \ref{H-invariantClosure}, distribution characters of pairwise nonisomorphic simple $(\mathfrak g,K)$-modules are linearly independent. The full distribution character determines finite-length semisimplification.
+\record{C-crossedIndependence}{Finite-corner interpolation using both compact translations and the enveloping algebra}{characters.crossedIndependence}
+\evidence{derived}
+\audit{No regular function formula on a nonidentity component is used. Inserting the representatives in $K$ is essential.}
+\end{theorem}
+\begin{proofnote}{C-crossedIndependence}{complete}
+For compact-finite vectors and dual vectors, the derivatives at one determine their matrix coefficients on $G^0$ by analyticity. On $G^0k$ replace the input vector by its translate by $k$. This gives independence of realization on every finite compact corner. The invariant closure result gives additivity as in the connected case.
+
+On a finite list of simples consider the algebra generated by $K$ and $U(\mathfrak g)$. The modules are simple and pairwise inequivalent, with scalar endomorphisms by compact finiteness. The simultaneous interpolation argument of \ref{C-linearDictionary} applies to any chosen bases of finite compact corners. The relation $kX=\operatorname{Ad}(k)X\,k$ writes each interpolating operator as a finite sum $\sum_j u_j k_j$. Sandwich the corresponding distribution $\sum_j u_j*\delta_{k_j}$ between the compact projections and smooth on the left by an approximate identity, projecting back to the corner. The matrices converge to the prescribed matrices since compact-finite vectors are smooth and the corners are finite dimensional. Taking traces in a supposed linear relation now forces every coefficient to vanish. Additivity gives the last assertion.
+\end{proofnote}
+
+\begin{example}[Loss of the component character on restriction]\label{C-componentSign}
+\uses{C-componentSeparation,C-traceConventions}
+On $SL_2(\mathbb R)\times\{\pm1\}$ the trivial and sign representations have the same infinitesimal character and agree on all Cartans of the identity component. Their full distribution characters are linearly independent.
+\record{C-componentSign}{Direct computation on a disconnected reductive group}{characters.componentSign}
+\evidence{derived}
+\audit{The example diagnoses the missing component information in a reconstruction from connected Cartans.}
+\end{example}
+\begin{proofnote}{C-componentSign}{complete}
+Both differentials vanish. A test density of integral one supported on the identity component gives the pair $(1,1)$. Support it on the other component to get $(1,-1)$. The two evaluations separate the two traces.
+\end{proofnote}
+
+\section{Reconstruction from the identity component}\label{sec:C-clifford}
+
+\begin{theorem}[The component formula for a simple Harish--Chandra module]\label{C-cliffordTrace}
+\uses{H-componentClifford,H-componentGlobal,C-linearTrace,C-crossedIndependence,C-twistedComponent,H-componentData,H-embedding,H-invariantClosure}
+In \ref{H-componentData} take a full-group simple $V$ and the orbit $\mathscr O$ of its simple constituents on $N=G^0$. Write $M_W=\operatorname{Hom}_{(\mathfrak g,K_1)}(W,V)$. For the representative $k_f$ of a component and every test density $\phi$ on $N$,
+\[
+ \Theta_V((h\mapsto hk_f)_*\phi)
+ =\sum_{W\in\mathscr O,\ fW=W}
+ \operatorname{Tr}(\pi_W(\phi)A_{W,f})\,\operatorname{tr}(B_{W,f}).
+\]
+Here $A$ implements the twist on $W$ in a compatible Hilbert globalization and $B$ acts on its multiplicity space with the reciprocal multiplier. This holds also for nonunitary simples.
+\record{C-cliffordTrace}{Finite-isotype traces on a compatible Hilbert realization of Clifford data; extension of the unitary block trace}{characters.cliffordTrace}
+\evidence{derived}
+\audit{Identity intertwiners at $f=1$ give ordinary restriction. Keeping only the multiplicities $\dim M_W$ generally loses the other components.}
+\end{theorem}
+\begin{proofnote}{C-cliffordTrace}{complete}
+Apply \ref{H-componentClifford} and \ref{H-componentGlobal}. For each stabilizer one may start from a Hilbert realization of $W$ and take the graph norm from the finite family of translates by the chosen intertwiners. The completion sits in the finite sum of twisted realizations. The invariant graph closure has the prescribed compact-finite vectors by \ref{H-invariantClosure}. The multiplier relations, up to bounded compact translations, permute these finitely many norm terms with bounded scalar factors. Hence each chosen intertwiner and its inverse extend boundedly. Combine with the reciprocal multiplicity action and induce over the finite orbit. Now \ref{C-twistedComponent} applies. Convolution is trace class on the blocks. Only a fixed block contributes, and its tensor trace gives the displayed product. Independence of realization follows from the finite-corner comparison in \ref{C-crossedIndependence}.
+\end{proofnote}
+
+\begin{theorem}[Components acting by real inner automorphisms]\label{C-innerComponents}
+\uses{C-cliffordTrace,C-linearRegularity,C-linearDictionary,H-componentCategory,C-crossedIndependence}
+Write $N=G^0$. Suppose conjugation by $x\in G$ on $N$ is conjugation by $n_x\in N$. Put $z=n_x^{-1}x$. In the range of \ref{C-cliffordTrace}, the character on $Nz$ is locally integrable and analytic on $N_*z$. For a simple module let $z$ act on $W\otimes M_W$ by $1\otimes D_{W,z}$. Then
+\[
+ \theta_V(hz)=\sum_{W\in\mathscr O}\operatorname{tr}(D_{W,z})\theta_W(h)
+ \qquad(h\in N_*).
+\]
+If each component acts this way, regular values on these translates of all connected Cartans determine the full composition multiplicities.
+\record{C-innerComponents}{Inner component reduction to connected regularity and distributional independence}{characters.innerComponents}
+\evidence{derived}
+\audit{Real innerness is stronger than innerness after complexification. The element $z$ centralizes $N$ but need not centralize $G$.}
+\end{theorem}
+\begin{proofnote}{C-innerComponents}{complete}
+The element $z$ commutes with $N$, so every block is fixed and the intertwiner on $W$ can be the identity. Apply \ref{C-cliffordTrace}. The result is a finite linear combination of translates of connected characters. Regularity and local integrability follow from \ref{C-linearRegularity}, and additivity extends them to finite length. Cartan data on every translate determine these distributions by \ref{C-linearDictionary}. Summing on the disjoint components determines the full distribution. Now apply \ref{C-crossedIndependence}.
+\end{proofnote}
+
+\section{Open subgroups of real points}\label{sec:C-realPoints}
+
+\begin{theorem}[Patching on the entire open subgroup of real points]\label{C-realPointsAssembly}
+\uses{C-realPointsA,C-eigenAssembly,C-cartDataGlue,C-realWallAtlas,C-cayleyJetRows,C-hirai}
+In \ref{C-realPointsA} let $N=G^0$ and fix an exact infinitesimal character $\chi$. Use representatives of $N$-conjugacy classes of Cartans $H$ and include all their components in $G$. In \ref{C-cartDataGlue} take the conjugation group $N_N(H)/(N\cap H)$ and form the corresponding finite system $L^N_\chi$. Then
+\[
+ \mathcal D'(G)^N_\chi\simeq\ker L^N_\chi,\qquad
+ \mathcal D'(G)^G_\chi\simeq(\ker L^N_\chi)^{G/N}.
+\]
+The finite component group transports Cartans, points, positive systems and shifted derivatives together.
+\record{C-realPointsAssembly}{Adams--Herb 0809.1075v1, Remarks 20.21--20.22 and Thm. 20.23 p.104, with the component form of the finite jet system}{characters.realPointsAssembly}
+\evidence{derived}
+\audit{Both spaces on the left concern distributions on the whole group. Starting with distributions on $N$ could lose entire components.}
+\end{theorem}
+\begin{proofnote}{C-realPointsAssembly}{complete}
+The real points of each algebraic Cartan torus split into a compact part and a connected vector part. Passing to the open subgroup keeps the vector part and selects components of the compact part. Thus the period and sign calculation in \ref{C-realWallAtlas} still applies. Each regular element lies in the full Cartan determined by its centralizer algebra. Ambiguity in extension by $N$-conjugation is exactly the indicated normalizer quotient. The chamber solutions and wall equations of \ref{C-eigenAssembly} and \ref{C-cayleyJetRows} therefore assemble as before. Apply \ref{C-hirai} using condition A from the real-points hypothesis. This gives the first isomorphism. Conjugation by $G$ preserves the central character, and conjugation by $N$ is already trivial. Taking the remaining fixed vectors gives the second.
+\end{proofnote}
+
+\begin{theorem}[From a full trace to regular values on every component]\label{C-realPointsRegularity}
+\uses{C-realPointsA,C-realPointsAssembly,C-crossedIndependence,C-cliffordTrace,C-linearTrace,H-componentClifford,C-regularDiscriminant,C-hirai}
+In the setting of \ref{C-realPointsA} with the indicated trace globalization, the character of a finite-length module is represented by a locally integrable function, analytic on the regular semisimple locus of every component. If the factors have a common infinitesimal character $\chi$, it belongs to the second space of \ref{C-realPointsAssembly}. In general it belongs to a finite sum of such spaces. Equality on every actual regular Cartan of $G$ is equivalent to equality of semisimplifications.
+\record{C-realPointsRegularity}{Adams--Herb section 20 p.99, Def. 20.4 and Thm. 20.23; central trace calculation on compact truncations}{characters.realPointsRegularity}
+\evidence{derived}
+\audit{The statement concerns the sum of the characters of the constituents. The center can still act nonsemisimply on the module itself.}
+\end{theorem}
+\begin{proofnote}{C-realPointsRegularity}{complete}
+For a simple module, complex innerness ensures that the enveloping center commutes with every component. Schur's lemma gives an exact central character, and differentiation under convolution gives the corresponding equations on all components. Apply the regularity direction of \ref{C-hirai} in the group class of \ref{C-realPointsA}. The resulting regular functions are the data in \ref{C-realPointsAssembly}. Additivity and \ref{C-cliffordTrace} give the finite-length assertion. By \ref{C-regularDiscriminant} the regular set has full measure. Hence equality on its Cartans gives equality of the distributions. Now use \ref{C-crossedIndependence} and the converse by additivity.
+\end{proofnote}
+
+\begin{corollary}[The discriminant on a translated real component]\label{C-realPointsTwist}
+\uses{C-realPointsRegularity,C-twistedComponent,C-regularDiscriminant}
+For $G$ as in \ref{C-realPointsRegularity}, $x\in G$, $\alpha_x(n)=xnx^{-1}$, $N=G^0$ and $r=\operatorname{rank}_{\mathbb C}\mathfrak g$, the component trace $T_x$ is locally integrable. It is analytic on
+\[
+ N_{x,*}=\{n\in N:[t^r]\det((1+t)I-\operatorname{Ad}(n)d\alpha_x)\ne0\}.
+\]
+Its values there determine it uniquely and are invariant under $n\mapsto yn\alpha_x(y)^{-1}$.
+\record{C-realPointsTwist}{Right translation of the ordinary discriminant on the entire algebraic real group}{characters.realPointsTwist}
+\evidence{derived}
+\audit{Include the center in $r$. For automorphisms outer on the complexification the smallest possible fixed dimension can change.}
+\end{corollary}
+\begin{proofnote}{C-realPointsTwist}{complete}
+Right translation is an analytic diffeomorphism from $N$ onto $Nx$. The identity $\operatorname{Ad}(nx)=\operatorname{Ad}(n)d\alpha_x$ pulls the regular locus of \ref{C-regularDiscriminant} back to this open set with null complement. Apply \ref{C-realPointsRegularity}. Twisted invariance from \ref{C-twistedComponent} passes to analytic values, since continuous functions agreeing almost everywhere on an open set agree everywhere there.
+\end{proofnote}
+
+\begin{theorem}[Finite character coordinates on all components of real points]\label{C-realPointsJets}
+\uses{C-realPointsRegularity,C-realPointsAssembly,C-orbitTensor,C-singularModes,C-regularChamberModes,C-finiteCharacterTest,C-frequencySeparation,C-crossedIndependence,H-noetherianTensor,C-realPointsA,C-hirai}
+Use \ref{C-realPointsA} and a finite set of infinitesimal characters. Let $\Lambda_H$ contain all their distinct frequencies on a full Cartan $H$. For a finite-length module in this spectrum and any regular $b\in H$ the local formula is
+\[
+ e^{\rho_P(X)}\Delta_P^0(b\exp X)\theta_V(b\exp X)
+ =\sum_{\mu\in\Lambda_H}c(b,\mu)e^{\mu(X)}.
+\]
+One regular base point per connected component after removing the real-root walls, and derivatives of orders zero through $|\Lambda_H|-1$ in a separating direction, determine the full semisimplification.
+\record{C-realPointsJets}{Hecht--Schmid (3.35)--(3.43), pp.69--71, and Adams--Herb (C1)--(C2), extended by the adjoint lattice tensor argument}{characters.realPointsJets}
+\evidence{derived}
+\audit{Use full Cartans. The extension across the remaining nonreal singularities uses the analytic continuation in (C2).}
+\end{theorem}
+\begin{proofnote}{C-realPointsJets}{complete}
+Apply the chamber equations from \ref{C-realPointsAssembly} and \ref{C-hirai}. At a regular infinitesimal character the coefficients are constant by \ref{C-regularChamberModes}. The tensor argument of \ref{C-singularModes} still works on a nonidentity component. Indeed the root-lattice modules in \ref{C-orbitTensor} are pulled back from the complex adjoint group. By \ref{C-realPointsA} its action exists on all the components under consideration. Their orbit characters are evaluated on the full Cartan and every translating exponential at $b$ is nonzero. A sufficiently large regular translate again separates the ordered pairs of frequencies. Thus all polynomial coefficients are constant. Recover the expansion by the derivative argument of \ref{C-finiteCharacterTest}. Condition (C2) continues the signed numerator across nonreal singularities within the selected component. Use \ref{C-realPointsRegularity} and \ref{C-crossedIndependence} to conclude.
+\end{proofnote}
+
+\section{Permutation actions and twisted traces}\label{sec:C-permutedFactors}
+
+\begin{lemma}[The trace of a cyclic tensor permutation]\label{C-cycleTensorTrace}
+\uses{C-finiteCoverTrace,C-traceConventions}
+On a Hilbert space let $B$ be bounded and $T_1,\ldots,T_r$ trace class, $r\geq1$. On its completed tensor power set
+\[
+ P_B(v_1\otimes\cdots\otimes v_r)
+ =Bv_r\otimes v_1\otimes\cdots\otimes v_{r-1}.
+\]
+Then $\operatorname{Tr}((T_1\otimes\cdots\otimes T_r)P_B)
+ =\operatorname{Tr}(T_r\cdots T_1B)$.
+\record{C-cycleTensorTrace}{Trace of a cyclic tensor permutation with a single bounded return intertwiner}{characters.cycleTensorTrace}
+\evidence{derived}
+\audit{Only cyclic rotation of the right hand product preserves its trace without extra commutations.}
+\end{lemma}
+\begin{proofnote}{C-cycleTensorTrace}{complete}
+For rank-one $T_i$ the tensor operator has rank at most one. Taking its trace pairs each output vector with the next covector in the cycle, with $B$ inserted from the last slot to the first. This is exactly the scalar contraction in the right hand trace. Expand finite-rank operators as sums of rank-one maps. Both sides are multilinear and bounded in absolute value by $\|B\|\prod_i\|T_i\|_1$, using the trace norm on tensor products on the left and the ideal inequality on the right. Approximation in each trace norm gives the identity.
+\end{proofnote}
+
+\begin{proposition}[A twisted trace pulled back by reversed multiplication]\label{C-cycleSubmersion}
+\uses{C-cycleTensorTrace,C-twistedComponent,C-traceConventions,C-finiteCoverTrace}
+Let $\pi$ be trace class on the Lie group $S$, and let bounded invertible $B$ implement an automorphism $\sigma$ of $S$. On $S^r$ put
+\[
+ \alpha(g_1,\ldots,g_r)=(\sigma(g_r),g_1,\ldots,g_{r-1}),
+ \qquad p_r(g)=g_r\cdots g_1 .
+\]
+Assume the exterior tensor product is trace class. Then $P_B$ of \ref{C-cycleTensorTrace} implements $\alpha$ and $\Theta_{\pi^{\boxtimes r},P_B}=p_r^*\Theta_{\pi,B}$, with $\Theta_{\pi,B}(f)=\operatorname{Tr}(\pi(f)B)$. The map $p_r$ bijects the sets of twisted conjugacy classes for $\alpha$ and $\sigma$.
+\record{C-cycleSubmersion}{Integrated cyclic trace identity on tensor product densities and the submersion theorem}{characters.cycleSubmersion}
+\evidence{derived}
+\audit{Pullback of the distribution is defined by pushing test densities forward under the submersion. Regularity can therefore be read on the inverse image of a regular set in the return factor.}
+\end{proposition}
+\begin{proofnote}{C-cycleSubmersion}{complete}
+The action on elementary tensors proves the intertwining identity. Fixing the first $r-1$ variables makes $p_r$ a diffeomorphism in the last variable. Thus it is a submersion. On a product test density the pushforward is convolution in the order $r,\ldots,1$. Use the tensor trace formula and extend by density of finite sums of product tests. For twisted conjugation by $h$ the product changes to $h_r p_r(g)\sigma(h_r)^{-1}$ by cancellation. Conversely, given this relation between $p_r(g')$ and $p_r(g)$, start with that $h_r$ and solve $g'_j=h_jg_jh_{j-1}^{-1}$ for $h_{j-1}$ successively down to $j=2$. The product relation gives $g'_1=h_1g_1\sigma(h_r)^{-1}$. Surjectivity follows by putting the other entries equal to one.
+\end{proofnote}
+
+\begin{lemma}[Regularity for a return map realized by a real point]\label{C-realReturn}
+\uses{H-componentClifford,H-componentGlobal,C-cliffordTrace,C-realPointsTwist,S-global,S-split,S-theta}
+Let $S=\mathbf S(\mathbb R)^0$ for a geometrically connected semisimple algebraic group. Suppose $a\in\mathbf S(\mathbb R)$ normalizes a chosen maximal compact $K_S$, and the simple module $W$ is fixed up to equivalence by $\sigma=\operatorname{Ad}(a)|_S$. A compatible Hilbert globalization admits a bounded invertible implementer $B$. Its twisted trace is locally integrable and analytic for $s$ such that $sa$ is regular semisimple. Other nonzero compatible implementers change the answer by a scalar.
+\record{C-realReturn}{Cyclic component extension of a fixed simple module and algebraic real-point character regularity}{characters.realReturn}
+\evidence{derived}
+\audit{One must exhibit the real element in the indicated ambient group. Existence of a complex inner lift alone is insufficient.}
+\end{lemma}
+\begin{proofnote}{C-realReturn}{complete}
+Put $G_a=\langle S,a\rangle$ and $d=|G_a/S|$. First $N_S(K_S)=K_S$. In the polar decomposition $k\exp Y$ of a normalizing element, $\exp(\operatorname{ad}Y)$ preserves $\mathfrak k_0$. By self-adjointness of $\operatorname{ad}Y$ for the Cartan inner product, its logarithm is polynomial on the finite positive spectrum and preserves the same subspace. By \ref{S-split} this forces $[Y,\mathfrak k_0]=0$. Self-adjointness and the bracket inclusions now also give $[Y,\mathfrak p_0]=0$. Semisimplicity forces $Y=0$. Thus $a^d\in K_S$. An intertwiner for $\sigma$ raised to the $d$th power differs from the action of $a^d$ by a nonzero scalar. Rescale it by a complex $d$th root so the relation holds. This extends the compact action to $\langle K_S,a\rangle$. Use \ref{H-componentGlobal} for the extended module and \ref{C-realPointsTwist} on $Sa$. Schur's lemma gives the last assertion.
+\end{proofnote}
+
+\begin{theorem}[Characters on components permuting semisimple factors]\label{C-permutationCharacter}
+\uses{H-productDescent,C-cliffordTrace,C-cycleSubmersion,C-realReturn,C-crossedIndependence,C-finiteCoverTrace}
+Let $\pi$ globalize a simple admissible module for a linear real group $G$ with finitely many components, $N=G^0$ and $x\in K$. Assume the finite central cover of \ref{H-productDescent} is $p:Z\times\prod_c S_c^{r_c}\to N$. Suppose $\alpha_x$ lifts to an automorphism $\alpha_Z$ on $Z$ and the cycles of \ref{C-cycleSubmersion} on the other factors, compatibly with the compact groups. Require each return map to come from $a_c$ as in \ref{C-realReturn}. Each stabilized simple $W$ pulls back to $\zeta_W\boxtimes\bigboxtimes_c W_c^{\boxtimes r_c}$ with invariant central character and return-stable factors. With implementers $B_{W,c}$ and corresponding multiplicity operators $D_{W,x}$,
+\[
+ p^*\Theta_{\pi,x}
+ =\sum_{xW\simeq W}\operatorname{tr}(D_{W,x})\,
+    \zeta_W\boxtimes\bigboxtimes_c p_{r_c}^*\Theta_{W_c,B_{W,c}}.
+\]
+The component character is locally integrable and analytic on the open set where every $p_{r_c}(g_c)a_c$ is regular semisimple. Its complement has measure zero.
+\record{C-permutationCharacter}{Clifford block trace combined with cyclic tensor factorization and finite central descent}{characters.permutationCharacter}
+\evidence{derived}
+\audit{The regular set uses cycle products. An outer permutation need not have the absolute-rank discriminant of the identity component.}
+\end{theorem}
+\begin{proofnote}{C-permutationCharacter}{complete}
+Uniqueness in \ref{H-productDescent} makes the simple factors equal up to identification along each cycle and forces return stability. On the center it gives $\zeta_W\circ\alpha_Z=\zeta_W$. Form the tensor Hilbert realization. Projection to a product compact type is the tensor product of the finite-rank projections, so its compact-finite module is the algebraic product. Trace continuity follows in the range of \ref{C-finiteCoverTrace}. Apply \ref{C-cliffordTrace} with the tensor implementer and reciprocal multiplicity action. Unfixed blocks give no diagonal trace. Apply \ref{C-cycleSubmersion} on each remaining cycle. Scalar changes cancel between the implementer and the multiplicity trace. By \ref{C-realReturn}, each factor is locally integrable and analytic on its specified open set. In product coordinates a submersion is a projection, so local integrability and null complements pull back by Fubini. The finite covering is locally a diffeomorphism and the kernel acts trivially on the descending module. This proves the assertions on the component.
+\end{proofnote}
+
+\section{Central kernels and Cartan transport}\label{sec:C-coverExtras}
+
+\begin{definition}[The coefficient line of a central character]\label{C-centralLine}
+\uses{G-cover}
+Let $p:E\to G$ be a Lie covering with discrete central kernel $D$. Fix $\epsilon:D\to\mathbb C^\times$. Use
+\[
+ L_\epsilon=(E\times\mathbb C)/((e,z)\sim(de,\epsilon(d)z)).
+\]
+The frame from a local section $s$ is $[s,1]$. If $s'=ds$, this frame changes by $\epsilon(d)^{-1}$ and a coefficient changes by $F_{s'}=\epsilon(d)F_s$. A distributional section acts continuously and complex linearly on compactly supported smooth test densities valued in the dual line, whose coefficients change by $\epsilon(d)^{-1}$.
+\record{C-centralLine}{Associated line bundle of a discrete central cover; convention fixed here}{characters.centralFlatLine}
+\evidence{derived}
+\audit{This convention uses the linear dual. The covering kernel need not act unitarily for this construction.}
+\end{definition}
+
+\begin{theorem}[Distributional descent in a prescribed kernel type]\label{C-coverDistribution}
+\uses{C-centralLine}
+Use the convention $((L_d)^*T)(\omega)=T((L_d)_*\omega)$ on test densities. There is a linear bijection from distributions on $E$ satisfying $(L_d)^*T=\epsilon(d)T$ to distributional sections of the line in \ref{C-centralLine}. On a sheet with section $s$ take $T_s(\phi)=T(s_*\phi)$, extending by zero off that sheet.
+\record{C-coverDistribution}{Locality of distributions, partitions of unity and deck translations; C-centralLine convention}{characters.centralDescentOfDistributions}
+\evidence{derived}
+\audit{No local integrability or infinitesimal-character hypothesis is needed. Descent to an ordinary scalar distribution requires a trivialization.}
+\end{theorem}
+\begin{proofnote}{C-coverDistribution}{complete}
+Changing the section by a constant deck translation multiplies $T_s$ by $\epsilon(d)$. The same follows on pieces of an overlap for a locally constant translation. These are precisely the dual transition rules for pairing with the test density. Split each compactly supported test by a finite smooth partition of unity and sum the local pairings. Refining the partition gives the same result by the overlap rule. Conversely pull the coefficients back on each sheet, using that sheet as the section. Gluing by the same rule produces the equivariant distribution upstairs. The operations preserve continuity on each support compact and are inverse on every supported chart test, hence globally.
+\end{proofnote}
+
+\begin{proposition}[The centralizer obstruction to a nonzero lifted character]\label{C-coverConjugation}
+\uses{C-coverDistribution}
+An element $g\in G$ acts on $L_\epsilon$ by $[e,z]\mapsto[aea^{-1},z]$ using any lift $a$. This intertwines \ref{C-coverDistribution} with conjugation upstairs. For $g\in Z_G(x)$ and $p(e)=x$ the action in the fiber at $x$ is multiplication by $\epsilon([a,e])^{-1}$. If an invariant distribution has a continuous representative on an invariant neighborhood of $x$, this value must vanish whenever some such $g$ in the invariance group satisfies $\epsilon([a,e])\ne1$.
+\record{C-coverConjugation}{Direct computation in a central extension; compare R-pairing and ABPTV Prop. 2.2}{characters.isotropyOfCharacterLine}
+\evidence{derived}
+\audit{A distribution with no continuous representative has no intrinsic value at the point. The commutator survives even when the Cartan downstairs is abelian.}
+\end{proposition}
+\begin{proofnote}{C-coverConjugation}{complete}
+Two lifts differ by a central element and induce the same conjugation. Centrality also preserves the relation defining the line. Functoriality of test-density pushforward gives the intertwining. For $g$ centralizing $x$, the commutator $aea^{-1}e^{-1}$ lies in $D$, and the frame changes by its inverse character. Equality of continuous representatives follows from equality as distributions. A nontrivial scalar has no nonzero fixed vector on a line.
+\end{proofnote}
+
+\begin{example}[A period test for a distributional eigenfunction]\label{C-periodEigen}
+\uses{C-coverDistribution}
+For the historical comparison $\mathbb R\to\mathbb R/(2\pi\mathbb Z)$ prescribe $\epsilon(2\pi n)=u^n$, $u\in\mathbb C^\times$. The equation $\partial_tT=\lambda T$ has a nonzero solution of this kernel type exactly when $e^{2\pi\lambda}=u$, and then the solution space has dimension one.
+\record{C-periodEigen}{One-dimensional distributional differential equation and C-coverDistribution}{characters.periodAndCentralEigenvalue}
+\evidence{derived}
+\audit{This period calculation is retained only to illustrate dependence on a global lattice.}
+\end{example}
+\begin{proofnote}{C-periodEigen}{complete}
+The distribution $e^{-\lambda t}T$ has derivative zero. Every test of integral zero is the derivative of its compactly supported primitive. Hence the distribution is constant and $T=c e^{\lambda t}$. Translation by the generator multiplies it by $e^{2\pi\lambda}$. Compare with the transition rule of \ref{C-coverDistribution}.
+\end{proofnote}
+
+\begin{theorem}[Local representatives on a central cover]\label{C-coverCoefficients}
+\uses{C-coverDistribution,C-regularity,G-cover}
+Suppose an equivariant distribution as in \ref{C-coverDistribution} is represented by $F\in L^1_{\rm loc}(E)$ analytic on the regular set. On an evenly covered open set put $F_s=F\circ s$. For $s'=ds$ one has $F_{s'}=\epsilon(d)F_s$ almost everywhere and everywhere on the regular set. Conversely coefficients with these regularity and transition properties determine such an $F$ up to equality almost everywhere.
+\record{C-coverCoefficients}{Local trivializations of central Lie covers; equivariance and uniqueness of analytic representatives}{characters.coverLocalCoefficients}
+\evidence{derived}
+\audit{This is a local passage between representatives. Existence of a regular representative on a new cover must be established independently.}
+\end{theorem}
+\begin{proofnote}{C-coverCoefficients}{complete}
+A local diffeomorphism transports test densities and preserves local integrability. The distributional transition rule gives almost everywhere equality, and continuity on the regular locus improves it to equality there. Conversely on a sheet use its own section and pull back the coefficient. On overlapping sheets the transition rule gives agreement almost everywhere. A countable atlas permits all exceptional null sets to be discarded simultaneously. This yields the desired representative and its kernel law.
+\end{proofnote}
+
+\begin{proposition}[The change of sheet in a Cayley wall equation]\label{C-coverWallTransport}
+\uses{C-coverDistribution,C-hiraiData,C-hirai}
+Under \ref{C-coverDistribution} each invariant differential equation from the enveloping center, including each power of a shifted operator, is equivalent to its scalar equations in all local covering frames. At a Cayley wall $h$ as in \ref{C-hirai}, assume analytic regular values, the required chamber equations, continuation and one-sided limits. Lift the two Cartan germs $H,J$ through the same point $\tilde h=s(h)$. Pull back the roots, signs and denominators. Then the derivative equation (C3) in that frame equals the equation on the two lifted germs. If only the $J$ germ is based at $d\tilde h$, multiply its new side by $\epsilon(d)^{-1}$ for comparison.
+\record{C-coverWallTransport}{Local diffeomorphism of Lie covers; Adams--Herb 0809.1075v1 (13.2)--(13.4), Thm. 20.23 for global hypotheses}{characters.coverLocalWallTransport}
+\evidence{conditional}
+\audit{Global sufficiency requires the full group hypotheses of Hirai's theorem, including condition A and all Cartan checks. A local change of frame does not prove that theorem for a new cover. No commutativity of a full lifted Cartan is assumed.}
+\end{proposition}
+\begin{proofnote}{C-coverWallTransport}{complete}
+The curve $x\exp(tX)$ lifts locally from $s(x)$ to $s(x)\exp_E(t\tilde X)$ for $dp(\tilde X)=X$. This identifies invariant vector fields, their complex linear combinations and all products. Transpose on test densities. The transition scalars are locally constant, so differentiation adds no terms. At the chosen common lift the adjoint actions agree through $dp$, hence the root factors and all one-sided derivatives agree in the two descriptions. A deck translation on the second germ multiplies its coefficient and every derivative by the same $\epsilon(d)$. Undoing this scalar proves the formula.
+\end{proofnote}

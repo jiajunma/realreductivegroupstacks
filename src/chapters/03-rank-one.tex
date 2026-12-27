@@ -1,7 +1,9 @@
-\chapter{秩一的全局坐标与覆盖 Cartan}
-这一章把结构链走到可以求逆的乘法映射。覆盖 Cartan 则检验从李代数返回群时丢失的信息。
+\chapter{Rank-one comparisons and finite covering groups}
 
-\section{秩一坐标}\label{sec:R-section}
+These calculations test signs, lattices and changes of normalization in the general results. No rank-one classification or wall calculation in this chapter is an input to the geometric proof of exhaustion.
+
+\section{Global coordinates in real rank one}\label{sec:R-section}
+
 \begin{definition}[上半平面截面]\label{R-section}
 \uses{G-lie}
 对 $G=SL(2,\mathbb R)$，令 $K=G_i$ 为分式线性作用在 $i$ 的稳定子。对 $z=x+iy$，取 $s(z)=\left(\begin{smallmatrix}\sqrt y&x/\sqrt y\\0&1/\sqrt y\end{smallmatrix}\right)$，则 $s(z)i=z$。
@@ -21,7 +23,6 @@ $g\mapsto(gi,s(gi)^{-1}g)$ 与 $(z,k)\mapsto s(z)k$ 互逆，$K=SO(2)$ 由求解
 写 $g=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$。解 $(ai+b)/(ci+d)=i$ 得 $a=d,b=-c$，行列式一给 $a^2+c^2=1$，稳定子为 $SO(2)$。截面的定义给 $s(z)i=z$，故 $s(gi)^{-1}g$ 固定 $i$。将其代回乘法映射恢复 $g$；反向在 $s(z)k$ 上作用于 $i$ 恢复 $z$，再左除截面恢复 $k$。分式作用无实上半平面内的极点，平方根在正半轴上光滑。写正对角因子 $a(\log y/2)$ 即得全局坐标；对全式取逆转换次序。
 \end{proofnote}
 
-
 \begin{theorem}[秩一覆盖的紧方向]\label{R-cover}
 \uses{R-product,G-diff}
 对 $G$ 的每个连通覆盖，截面从单连通上半平面唯一提升（在 $i$ 取单位），同一逆公式给 $E\simeq\mathbb H\times p^{-1}K$。对 $m$ 重连通覆盖，角坐标模 $2\pi m$；通用覆盖角坐标取实数。
@@ -32,7 +33,6 @@ $g\mapsto(gi,s(gi)^{-1}g)$ 与 $(z,k)\mapsto s(z)k$ 互逆，$K=SO(2)$ 由求解
 \begin{proofnote}{R-cover}{complete}
 上半平面可缩，$s(i)=1$，从而 $s$ 有唯一保持基点的光滑提升 $\tilde s$。令 $z=p(e)i$，则 $e\mapsto(z,\tilde s(z)^{-1}e)$ 与 $(z,u)\mapsto\tilde s(z)u$ 互逆；第二坐标正落在 $p^{-1}K$。乘积第一因子连通，连通 $E$ 的第二因子也连通。由此 $p^{-1}K$ 是 $SO(2)$ 的连通覆盖；实线向圆群的通用覆盖有核 $2\pi\mathbb Z$，指数 $m$ 的唯一子群是 $2\pi m\mathbb Z$。无限指数时子群为零。这个方法同时给坐标和覆盖周期。
 \end{proofnote}
-
 
 \begin{theorem}[两种 Cartan 与实 Weyl 群]\label{R-cartans}
 \uses{R-product}
@@ -45,7 +45,6 @@ $g\mapsto(gi,s(gi)^{-1}g)$ 与 $(z,k)\mapsto s(z)k$ 互逆，$K=SO(2)$ 由求解
 \begin{proofnote}{R-cartans}{complete}
 实 Cartan 子代数复化为 $\mathfrak{sl}_2(\mathbb C)$ 中的一维 Cartan，故可取非零半单生成元 $X$，其行列式非零。若特征值实且异号，选两个实特征向量，调符号和长度使基的行列式为一。若特征值为非实共轭对，则 $J=X/\sqrt{\det X}$ 满足 $J^2=-I$。以 $v,Jv$ 为基，必要时用 $-X$ 使定向为正，再同时缩放归一化。两种标准线的中心化子分别是行列式一的对角群与复标量单位圆。在分裂端，保持特征线集合的正规化子只多出交换两线的陪集，$r(\pi/2)$ 是代表。椭圆端若反转 $J$，相应映射反复线性，实行列式为负，故该陪集在基群中不存在。
 \end{proofnote}
-
 
 \begin{theorem}[分裂 Cartan 的全逆像与覆盖中心]\label{R-cartansLift}
 \uses{R-cartans,R-cover,G-diff}
@@ -65,7 +64,6 @@ $g\mapsto(gi,s(gi)^{-1}g)$ 与 $(z,k)\mapsto s(z)k$ 互逆，$K=SO(2)$ 由求解
 中心的全逆像是中心，可用 G-centerPreimage，或对固定元素用其交换子入离散核及 $E$ 连通。旋转逆像的角参数由 R-cover 决定；其中落在 $I$ 及 $\{\pm I\}$ 上的参数分别为 $2\pi j$ 与 $\pi j$。因而两种全逆像分别由 $c^2$ 和 $c$ 生成。分裂端 $A$ 为实线，其单位提升唯一；任取分裂 Cartan 上方一点，除去与其正对角坐标相同的提升，余下即在 $p^{-1}\{\pm I\}$。中心与该提升相交平凡，因为投影后 $a(t)=\pm I$ 迫使 $t=0$。乘法给直积及所列周期。
 \end{proofnote}
 
-
 \begin{theorem}[两种 Cartan 的酉参数与四阶元素]\label{R-weights}
 \uses{R-cartansLift}
 在上述 $m$ 重连通覆盖，紧 Cartan 的酉特征为 $\tilde r(u)\mapsto e^{i\lambda u}$，$m\lambda\in\mathbb Z$。分裂 Cartan 的酉特征为 $c^j\tilde a(t)\mapsto\eta^j e^{i\nu t}$，$\eta^{2m}=1$ 且 $\nu\in\mathbb R$。这是圆群及向量群的连续酉特征分类与直积公式。在通用覆盖中 $\lambda\in\mathbb R$ 任取，$\eta\in U(1)$ 任取。两处指定相同核作用时须 $e^{2\pi i\lambda}=\eta^2$。
@@ -77,7 +75,6 @@ $g\mapsto(gi,s(gi)^{-1}g)$ 与 $(z,k)\mapsto s(z)k$ 互逆，$K=SO(2)$ 由求解
 \begin{proofnote}{R-weights}{complete}
 实线的连续酉特征为 $u\mapsto e^{i\lambda u}$，下降到角周期 $2\pi m$ 当且仅当 $\lambda m$ 为整数。对通用覆盖无需施加周期。分裂 Cartan 的两个直积因子可分别给特征；中心生成元值 $\eta$ 的唯一个周期约束是 $c$ 的阶数。核生成元在紧坐标对应 $2\pi$，在分裂坐标为 $c^2$，故相同核型要求 $e^{2\pi i\lambda}=\eta^2$。取 $m=2$ 并令此值为 $-1$ 即得半整数条件；$c$ 与 $c^{-1}$ 是 $-I$ 上的全部提升，平方皆为非平凡核元。
 \end{proofnote}
-
 
 \begin{theorem}[长根秩一子群检测连通覆盖]\label{R-longTest}
 \uses{G-cover,R-cover}
@@ -91,68 +88,7 @@ $g\mapsto(gi,s(gi)^{-1}g)$ 与 $(z,k)\mapsto s(z)k$ 互逆，$K=SO(2)$ 由求解
 Adams 2004 印刷 p.4045 把实根先经 Cayley 变换送为长非紧虚根，再将所得紧环面放入基本 Cartan 的极大紧环面 $T_K$。由命题 2.4、(2.11)，目标基本群写成 $R^\vee(G,T_K)/R^\vee(K,T_K)$，这里两个格按该文对紧环面限制根系的规范。由 (5.16)，根群紧方向生成环路在此商中取相应长余根之类。非零性的输入是该文 (3.6)；定理 1.4 给非平凡目标仅能为二阶循环群或无限循环群。前者由非零性即得满射；后者须用文中证明的长非紧余根类为原始生成元，仅有非零性不足。因而 $\pi_1(M_\alpha)\to\pi_1(G)$ 满。现在任取连通覆盖的核元 $d$；它为某个基点环路提升的终点。由满射，可把此环路类选在 $M_\alpha$ 内；同伦提升保证其终点仍为 $d$。根群全逆像中每点先用 $M_\alpha$ 的连通性提升一段路，再乘这样一个核元，故全逆像连通且纤维保留。余根格及原始性两步依赖 Adams 的结构定理；覆盖传递由本书的路径引理给出。
 \end{proofnote}
 
-
-\section{覆盖Cartan的纤维表示}\label{sec:R-pairing}
-\begin{definition}[覆盖环面的交换配对]\label{R-pairing}
-\uses{G-cover}
-若 $H$ 交换、核 $D$ 离散且中心，定义 $b(h,h')=[\tilde h,\tilde h']$。中心性保证与提升无关且双乘法；$Z(\tilde H)=p^{-1}(\mathrm{rad}\,b)$。当核为二阶时，genuine 指核生成元作用为负恒等。
-\record{R-pairing}{ABPTV section 2}{rankone.pairing}
-\evidence{derived}
-\audit{只在基 Cartan 交换时使用此配对。}
-\end{definition}
-
-\begin{theorem}[交换配对经分支群分解]\label{R-components}
-\uses{R-pairing}
-固定一个变量时 $b$ 为到离散核的连续同态，所以 $H^0\subset\mathrm{rad}\,b$。若 $\pi_0(H)$ 有限则 $\tilde H/Z(\tilde H)$ 有限。若核为二阶，则 $b(h^2,h')=1$，商 $V=H/\mathrm{rad}\,b$ 为初等二群。识别核与 $\mathbb F_2$ 后该配对在 $V$ 上非退化；有限时由辛基分解，$|V|=2^{2d}$。
-\record{R-components}{ABPTV Prop. 2.2; alternating forms over F2}{rankone.componentPairing}
-\evidence{derived}
-\audit{分支有限是充分条件。$H$ 连通时交换子恒平凡，即使覆盖不劈裂。}
-\end{theorem}
-\begin{proofnote}{R-components}{complete}
-在覆盖片中局部选两变量的提升可见 $b$ 连续；换片只改中心元素，不改交换子。固定 $h'$ 后 $b(-,h')$ 在 $H^0$ 上的连通像含单位且在离散核内，故恒为单位。双乘法又给 $b(h^2,h')=b(h,h')^2$，二阶核时每个平方属于根基。取根基之商后得到每个元素的平方均为单位的交换群，视为 $\mathbb F_2$ 向量空间。若商有限且非零，取非零向量并由非退化性找配对为一的伙伴；二者张成辛平面，其正交补仍非退化。归纳得维数 $2d$。当分支有限，商为 $H/H^0$ 的商，自动有限。
-\end{proofnote}
-
-
-\begin{theorem}[中心外的迹消失]\label{R-trace}
-\uses{R-pairing}
-设核二阶，非平凡元为 $\epsilon$，$\pi$ 是有限维复 genuine 表示。若 $x\notin Z(\tilde H)$，存在 $y$ 使 $yxy^{-1}=\epsilon x$；取迹得 $\operatorname{tr}\pi(x)=0$。若中心在 $\pi$ 上按 $\chi$ 作用，则中心值为 $\dim(\pi)\chi(x)$。
-\record{R-trace}{ABPTV Prop. 2.2, commutator argument}{rankone.traceOffCenter}
-\evidence{derived}
-\audit{这里只用矩阵迹的共轭不变性。无限维表示的分布特征标须另作定义。}
-\end{theorem}
-\begin{proofnote}{R-trace}{complete}
-非中心的定义给一个不与 $x$ 交换的 $y$。基群交换保证 $[y,x]\in D$，非平凡性及 $|D|=2$ 唯一确定 $[y,x]=\epsilon$。两矩阵 $\pi(yxy^{-1})$ 和 $\pi(x)$ 相似，迹相等，但前者也等于 $-\pi(x)$。在复数域这迫使迹为零。标量中心矩阵的迹为标量乘维数。
-\end{proofnote}
-
-
-\begin{theorem}[由真正中心特征重建]\label{R-central}
-\uses{R-components,R-trace}
-设核二阶，$Z=Z(\tilde H)$，$q=[\tilde H:Z]$ 有限。每个连续 genuine 中心特征 $\chi:Z\to\mathbb C^\times$ 对应唯一同构类的不可约有限维连续复表示 $\pi_\chi$，且
-\[
- (\dim\pi_\chi)^2=q,\qquad
- \operatorname{Ind}_{Z}^{\tilde H}\chi\simeq (\pi_\chi)^{\oplus\sqrt q}.
-\]
-连续 Lie 群特征自动光滑；有限指标使诱导在开陪集上光滑。将到任一不变子空间的投影按 $\tilde H/Z$ 共轭平均，中心标量相消，故该诱导完全可约。对中心特征相同的不可约 $U,W$，在 $\operatorname{Hom}(U,W)$ 上平均得到交织子空间的投影。R-trace 消去除单位陪集外的各项，故交织维数为 $\dim U\dim W/q$；Schur 引理给唯一性及维数。诱导的总维数给出重数。
-\record{R-central}{ABPTV Prop. 2.2; Adams--Trapa Lem. 5.1, p. 937}{rankone.central}
-\evidence{derived}
-\audit{对光滑局部有限表示，不可约性保证任一非零向量生成有限维全空间；任意其他拓扑表示范畴须先证相应中心特征存在。}
-\end{theorem}
-\begin{proofnote}{R-central}{complete}
-记 $I=\operatorname{Ind}_Z^{\tilde H}\chi$，取有限陪集模型。它维数 $q$，中心以 $\chi$ 作用。对其中任一不变子空间 $W$ 选线性投影到 $W$，将投影按共轭在 $q$ 个中心陪集上平均；中心标量保证选择无关。平均投影仍限制为 $W$ 上恒等且像在 $W$ 中，并与群作用交换，故 $I$ 是简单表示的直和，至少有一个简单表示 $U$。若 $V$ 为任一同中心型简单表示，对 $\operatorname{Hom}(U,V)$ 上的 $T\mapsto\pi_V(h)T\pi_U(h)^{-1}$ 也按陪集平均。其平均值是到交织空间的投影，迹即交织空间维数。单个变换的迹等于 $\operatorname{tr}\pi_V(h)\operatorname{tr}\pi_U(h^{-1})$，由 R-trace 只余单位陪集，所以维数是 $\dim U\dim V/q>0$。Schur 引理给 $U\simeq V$；取 $V=U$ 得 $\dim U=\sqrt q$。因此 $I$ 分析出的每个简单项都为 $U$，按总维数得其重数。此路线直接平均投影，也适用非酉的连续中心特征，无须先选择极化或延拓特征。
-\end{proofnote}
-
-
-\begin{theorem}[两条符号方向的非交换例]\label{R-quaternionCartan}
-\uses{S-global,R-components,R-central}
-取 $SL(3,\mathbb R)$ 的连通双覆盖与分裂对角 Cartan $H$。写 $H=A\times M$，其中 $A$ 为正对角行列式一群，$M$ 为对角符号矩阵组成的四元 Klein 群。由极分解，覆盖限制到 $SO(3)$ 给其连通双覆盖 $SU(2)$。在单位四元数模型中，$M$ 的三个非平凡元是绕三坐标轴的半周旋转，$M$ 的全逆像为 $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$。$A$ 单连通且其提升与 $Q_8$ 交换，故 $\tilde H=A\times Q_8$，$Z(\tilde H)=A\times\{\pm1\}$。特别地 $[i,j]=-1$，每个 genuine 中心特征给一个二维不可约表示。
-\record{R-quaternionCartan}{explicit Spin(3) computation; ABPTV Prop. 2.2 applied with q=4}{rankone.nonabelianCartanTest}
-\evidence{derived}
-\audit{该例实秩二；单个秩一子群的 Cartan 会漏掉不同符号方向之间的交换子。}
-\end{theorem}
-\begin{proofnote}{R-quaternionCartan}{complete}
-极分解将 $SL(3,\mathbb R)$ 形变收缩到 $SO(3)$，包含诱导基本群同构；故连通双覆盖在 $SO(3)$ 上的逆像仍连通，具体模型为单位四元数在纯虚四元数空间上以共轭旋转，核 $\{\pm1\}$。坐标轴半周旋转的提升分别为 $\pm i,\pm j,\pm k$，这八个元素给出完整符号群逆像。正对角群 $A$ 单连通，有规范提升。两因子投影交换；对固定符号提升，和 $A$ 中元素的交换子连续取离散值且起点为单位，故恒等。提升的 $A$ 与 $Q_8$ 交平凡，乘积覆盖整个 Cartan 原像。四元数关系给中心指数四，R-central 得 genuine 简单模维数二。
-\end{proofnote}
-
+\section{Linearity and splitting}\label{sec:R-linearity}
 
 \begin{theorem}[群内 Weyl 代表的平方]\label{R-weylLift}
 \uses{R-cartans,R-cartansLift}
@@ -165,7 +101,6 @@ Adams 2004 印刷 p.4045 把实根先经 Cayley 变换送为长非紧虚根，�
 满射下 $x$ 正规化全逆像当且仅当 $p(x)$ 正规化基群 Cartan。两个正规化子分别按 Cartan 取商，因此有相同的 Weyl 商。由 R-cartans 的矩阵代表知非单位陪集为 $\langle c\rangle\,\tilde a(\mathbb R)w$。共轭 $w\tilde a(t)w^{-1}$ 和 $\tilde a(-t)$ 都是同一基群路径的单位起点提升，故相等。$w^2=c$ 来自一参数群律。将代表自乘，裂向量与其逆相消，中心幂保留为 $c^{2j+1}$；在偶数阶或无限循环群里均非单位。因此阶二商群的生成元不能按同态截面提升。
 \end{proofnote}
 
-
 \begin{theorem}[秩一覆盖的最大有限维可见商]\label{R-linearResidual}
 \uses{R-cartansLift,G-periodDescent}
 对上述任一连通 $p:E\to SL(2,\mathbb R)$，所有有限维连续复表示的核之交恰为 $\langle c^2\rangle=\ker p$。因此 $SL(2,\mathbb R)$ 是由 $p$ 给出的线性商，所有有限维表示均唯一经其分解。任意非平凡连通覆盖均非线性；这包括有限核和无限核。
@@ -176,7 +111,6 @@ Adams 2004 印刷 p.4045 把实根先经 Cayley 变换送为长非紧虚根，�
 \begin{proofnote}{R-linearResidual}{complete}
 设 $\rho:E\to GL(V)$ 是有限维连续复表示。Lie 群之间连续同态自动光滑。微分复线性延拓为 $\mathfrak{sl}_2(\mathbb C)$ 表示，按单连通积分定理得 $SL(2,\mathbb C)$ 的表示；该复群由极分解形变收缩到 $SU(2)\simeq S^3$，确实单连通。经标准实嵌入及 $p$ 拉回，所得表示与 $\rho$ 在指数元处相同，因为二者微分相同；连通群由指数邻域生成，故处处相同。于是 $\ker p$ 包含于每个表示的核。反向取标准二维表示的拉回，其核就是 $\ker p$。此法避免逐一列出所有最高权。
 \end{proofnote}
-
 
 \begin{theorem}[非紧中心对群上平方可积性的障碍]\label{R-centralIntegrability}
 \uses{R-cartansLift,U-action}
@@ -190,8 +124,21 @@ Adams 2004 印刷 p.4045 把实根先经 Cayley 变换送为长非紧虚根，�
 矩阵系数连续；在一处不为零则存在紧的正 Haar 测度邻域 $C$ 和 $\epsilon>0$，使 $|f|\ge\epsilon$ 于 $C$。已选 $z_1,\ldots,z_n\in Z$ 后，$\bigcup_i z_i CC^{-1}$ 是紧集；$Z$ 闭且非紧，故可取 $z_{n+1}$ 于其外。于是各 $z_i C$ 两两不交。中心酉特征保证这些平移上仍有同一下界，Haar 不变性遂使平方积分发散。不可约酉表示的中心酉算子由 Schur 引理为标量；R-cartansLift 给通用覆盖的非紧闭中心。
 \end{proofnote}
 
+\begin{theorem}[Which global hypotheses survive in the basic examples]\label{G-test}
+\uses{G-class,G-analyticDerived,G-cover,G-finite,R-linearResidual}
+The real torus $\mathbb R^\times$, $GL_n(\mathbb R)$ for $n\ge1$, $SL_2(\mathbb R)$ and the connected twofold cover of the last group satisfy \ref{G-class}. The first two have two components. The last two are connected. The first three are linear and the connected double cover is nonlinear. In contrast the nonsplit square map on the circle has linear total group. The linear group $O(2)$ has reductive Lie algebra but fails complex innerness.
+\record{G-test}{Matrix polar decomposition, elementary center calculation, G-finite and R-linearResidual}{Groups.ScopeExamples}
+\evidence{derived}
+\audit{The torus has trivial derived group. None of the tests requires a finite center for the entire reductive group. The Lie group and representation arguments here still need separate Lean realizations on these examples.}
+\end{theorem}
+\begin{proofnote}{G-test}{complete}
+The nonzero real scalars have two contractible components and trivial conjugation. For $GL_n$ the sign of the determinant gives the components by polar decomposition and connectedness of $SO(n)$. Scalar and traceless matrices split $\mathfrak{gl}_n$ by the trace. For $n\ge2$ the traceless algebra is simple, as its complexification is simple, and the connected derived subgroup is $SL_n(\mathbb R)$ by \ref{G-analyticDerived} and polar decomposition with determinant one. Its center consists of real scalar matrices with $a^n=1$. Every invertible real matrix acts by complex inner conjugation, since a complex scalar multiple has determinant one and the complex special linear group is connected. The case $n=1$ is the torus. The defining matrix actions are faithful.
 
-\section{有限覆盖主系列的逐紧型酉性检验}\label{sec:R-principalLattice}
+The same calculation gives the connected $SL_2$ case. The double cover inherits the class by \ref{G-finite}. By \ref{R-linearResidual} for $m=2$ its deck element acts trivially in every continuous finite-dimensional complex representation, hence also in every real one by complexification. Squaring on the circle multiplies the fundamental group by two and has no continuous section, though the circle embeds in the rotation matrices. Finally a reflection in $O(2)$ inverts rotations and acts by $-1$ on the abelian Lie algebra. Its complex inner group is trivial.
+\end{proofnote}
+
+\section{Unitarity along a ladder of compact types}\label{sec:R-principalLattice}
+
 \begin{definition}[实秩一归一化诱导与紧型格]\label{R-principalLattice}
 \uses{R-cartansLift,R-weights,L-induce,L-compactTypes}
 在连通 $m$ 重覆盖 $E\to SL(2,\mathbb R)$，取上三角抛物的全逆像。写 $c=\tilde r(\pi)$；对 $\eta^{2m}=1$、$s\in\mathbb C$，令 $I(\eta,s)$ 为右平移的归一化诱导。具体取满足
@@ -286,34 +233,7 @@ Adams 2004 印刷 p.4045 把实根先经 Cayley 变换送为长非紧虚根，�
 其关于 $u$ 的一次系数为 $-1$。向正端递推及沿负端从 $-\tfrac32$ 向外递推时不再遇到零分母或零分子；在第一壁这些因子的值均为正。因此对每条上端权线，其型为正的解析单位；对每条下端权线，其型为 $u$ 乘以负的解析单位。每个紧型一维且彼此正交，故按整除 $u^k$ 定义的特殊纤维滤过逐权计算即可；允许变形向量时也不能提高非零权分量首项的消失阶。上端无零点，下端仅一阶零点，遂得上述两层和各层首项符号。到下一个可约候选值 $\tfrac32$ 之前全体递推因子未再变号，故惯性在该开区间恒定。此计算直接检验一次消失跨墙交换正负；高秩的多维重数空间仍须比较各阶初始型。
 \end{proofnote}
 
-\section{实秩一离散系列的紧谱}\label{sec:R-su21BlattnerFan}
-\begin{example}[两个离散参数的全部紧型]\label{R-su21BlattnerFan}
-\uses{Q-su21BottomWeights,Q-blattnerPartitions,Q-borelDiscreteSeries}
-在 $SU(2,1)$ 固定紧正根 $e_1-e_2$。对正序 $1>2>3$ 与 $1>3>2$ 各取 $\lambda=\rho$ 的离散系列，用 Blattner 公式。第一支紧最高权为 $B+a(e_1-e_3)$，$B=e_1+e_2-2e_3$，$a$ 非负整数。第二支为 $B+a(e_1-e_3)+b(e_3-e_2)$，$B=e_1-e_2$，$a,b$ 非负整数。两支非零重数均为一。
-\record{R-su21BlattnerFan}{KV 5.106--108, 11.178; evaluation for SU(2,1)}{rankOne.su21BlattnerSpectrum}
-\evidence{derived}
-\audit{中心参数同全 Weyl 轨道。}
-\end{example}
-
-\begin{proofnote}{R-su21BlattnerFan}{complete}
-记紧反射为 $s=(12)$，$\rho_c=(e_1-e_2)/2$。每室的两个非紧正根 $\alpha,\beta$ 线性独立，分拆数是其非负整锥的示性函数。置 $\mu=B+a\alpha+b\beta$，两组非紧根各构成 $A_2$ 根格整基。恒等项取 $(a,b)$；对紧整权 $\mu$，反射使 $\mu+\rho_c$ 改变紧根的整数倍，故两项在同一根格陪集。若 $a,b$ 不是一对整数，两项均无贡献。第一室 $\alpha=e_1-e_3,\beta=e_2-e_3$，$s$ 交换两根且 $s(B+\rho_c)-(B+\rho_c)=-\alpha+\beta$，故反射项取 $(b-1,a+1)$。紧占优即 $a\ge b$。整点处若 $b\ge1$ 两项相消，若 $b<0$ 两项皆零，只剩 $b=0,a\ge0$。第二室 $\alpha=e_1-e_3,\beta=e_3-e_2$，反射送两根到对方的负根，$s(B+\rho_c)-(B+\rho_c)=-3(\alpha+\beta)$。反射项取 $(-3-b,-3-a)$，紧占优要求 $a+b+2\ge0$，不可能两坐标均非负。因此只剩恒等项。
-\end{proofnote}
-
-
-\begin{corollary}[紧最高权的渐近方向]\label{R-su21AsymptoticK}
-\uses{R-su21BlattnerFan}
-取实际紧最高权 $\mu_i$ 和 $t_i\to0^+$，则 $t_i\mu_i$ 的所有收敛极限，对两支分别组成 $\mathbb R_{\ge0}(e_1-e_3)$ 与 $\mathbb R_{\ge0}(e_1-e_3)+\mathbb R_{\ge0}(e_3-e_2)$。
-\record{R-su21AsymptoticK}{Scaling limits of the computed K-types}{rankOne.su21AsymptoticK}
-\evidence{derived}
-\audit{这两个集合位于紧环面的实权空间，与轨道循环及稳定子纤维的比较需额外定理。}
-\end{corollary}
-
-\begin{proofnote}{R-su21AsymptoticK}{complete}
-固定平移 $B$ 经缩放趋于零。根独立，故其张成空间上的坐标连续，非负系数的极限仍非负。反之把非负系数乘整数 $N$ 后分别取整，取前条相应紧型再除以 $N$，即逼近给定组合。
-\end{proofnote}
-
-
-\section{球主系列的反向积分与首项系数}\label{sec:R-sphericalC}
+\section{The spherical intertwining integral}\label{sec:R-sphericalC}
 
 \begin{lemma}[反幂零积分的球标量]\label{R-sphericalC}
 \uses{R-product,R-principalLattice}
@@ -366,7 +286,22 @@ $r(u)a(t)$ 下行为 $(e^t\sin u,e^{-t}\cos u)$。被积函数有周期 $\pi$，
 对固定 $g$ 右平移后的光滑诱导函数，其在紧群上的绝对值有界，故前引理的可积函数乘上常数控制反幂零积分。在紧集内变动 $g$ 及作有限次右微分时，也由相应紧图像半范数给出统一界，因此可逐次微分。先记 $J_s f(g)=\int f(\bar n(x)g)\,dx$。左乘 $\bar n(y)$ 只平移 $x$；因 $\bar n(x)a(t)=a(t)\bar n(e^{2t}x)$，$J_s f(a(t)g)=e^{(s-1)t}J_s f(g)$。改在 $w g$ 求值后左协变指数为 $1-s$，且左侧幂零群回到 $N$，有限 Levi 作用仍平凡。积分与右平移交换。球向量在右乘 $w$ 时不变，故在单位处得到 $c_{dx}(s)$。归一化后权零标量为一。交织升降算子给 $(1+j+s)m_{j+2}=(1+j-s)m_j$；从权零分别向正负偶权递推得公式，参数取一般值后按亚纯函数延拓。每一有限权和只需有限多个标量，交换 $s$ 与 $-s$ 两乘积互逆。此证明没有把紧有限向量的逐项延拓提升成所有光滑向量的算子拓扑结论。
 \end{proofnote}
 
-\section{对称空间的径向 Laplace 算子与零参数球函数}\label{sec:R-radialMetric}
+\begin{corollary}[实秩一球面谱密度中的双曲正切]\label{P-aOneSpectralShape}
+\uses{R-sphericalC,R-sphericalNormalizedIntertwiner,P-sphericalCDensity}
+在 $SL_2(\mathbb R)$ 的平凡 Levi 型中，按 \ref{R-sphericalC} 以 $dx$ 和 Weyl 搬运的相同测度取两个未归一化交织。在 $s=i\tau$，$\tau\in\mathbb R\setminus\{0\}$，该对交织的复合标量之倒数为
+\[
+ |c_{dx}(i\tau)|^{-2}=\frac{\tau}{2\pi}\tanh\!\left(\frac{\pi\tau}{2}\right).
+\]
+若两个交织都改用使 $c(\rho)=1$ 的尺度，则新复合标量的倒数是上式的 $\pi^2$ 倍。与全群 Haar、参数 Lebesgue、Weyl 除数和 Levi 形式度数相配后，球面 Plancherel 密度在该轴上正比于 $\tau\tanh(\pi\tau/2)$。
+\record{P-aOneSpectralShape}{Euler reflection and shift formulas applied to the explicitly normalized SL2 integral; Wallach II 13.8.2 for the density comparison}{spectral.realRankOneSphericalShape}
+\evidence{derived}
+\audit{仅读出所定交织的复合标量及谱测度形状。两套 $c$ 依赖相差常数的幂零 Haar 测度，并未确定任意预选 $dg$ 的绝对谱测度。}
+\end{corollary}
+\begin{proofnote}{P-aOneSpectralShape}{complete}
+置 $y=\tau/2$。Gamma 函数的反射公式及递推给 $|\Gamma(iy)|^2=\pi/(y\sinh(\pi y))$，并给 $|\Gamma(1/2+iy)|^2=\pi/\cosh(\pi y)$；两式对 $y$ 的两种符号均成立。代入 $c_{dx}(s)=\sqrt\pi\,\Gamma(s/2)/\Gamma((1+s)/2)$ 即得倒数。首项系数规范将每个 $c_{dx}$ 除以 $\pi$，故倒数的平方模乘 $\pi^2$。所得偶函数可连续延至零，近零为 $\tau^2/4+O(\tau^4)$；这是密度代表的极限，毋须在亚纯交织的极点逐个代值。
+\end{proofnote}
+
+\section{Radial equations on the symmetric space}\label{sec:R-radialMetric}
 
 \begin{proposition}[正 Weyl 室中的不变 Laplace 算子]\label{R-radialMetric}
 \uses{S-kakHaar,S-weight,S-cartanProjection}
@@ -380,11 +315,9 @@ $r(u)a(t)$ 下行为 $(e^t\sin u,e^{-t}\cos u)$。被积函数有周期 $\pi$，
 \evidence{derived}
 \audit{此处作用于 $G/K$ 上的 $K$ 不变函数。群共轭特征标的 Cartan 径向部分使用另一轨道与分母，见 \ref{C-radial}。}
 \end{proposition}
-
 \begin{proofnote}{R-radialMetric}{complete}
 在平坦上，$H$ 方向的切向量按左平移回原点正是 $\mathfrak a$ 的向量。角方向来自 $\mathfrak k$ 的作用，左移后在 $\mathfrak p$ 中属于各非零限制根对应的方向，与 $\mathfrak a$ 正交。因而两个径向函数的梯度内积就是平坦上梯度的内积。取支撑于正则室内部的径向测试函数 $v$。按前项的 $KAK$ 公式，Green 公式两侧约去同一测度常数，右边成为 $-\int\langle\nabla u,\nabla v\rangle J\,dH$，其中 $J(H)=\prod_{\alpha>0}\sinh(\alpha(H))^{m_\alpha}$。在室内分部积分得到 $J^{-1}\operatorname{div}(J\nabla u)$；逐根求 $\log J$ 的导数即得公式。任一室内紧支撑测试函数可沿极坐标延为正则集上的径向测试函数，故此等式逐点成立。
 \end{proofnote}
-
 
 \begin{corollary}[秩一光滑球解在原点的归一化]\label{R-radialOrigin}
 \uses{R-radialMetric}
@@ -393,11 +326,9 @@ $r(u)a(t)$ 下行为 $(e^t\sin u,e^{-t}\cos u)$。被积函数有周期 $\pi$，
 \evidence{derived}
 \audit{使用弧长参数；改用非单位 $H$ 时沿 $tH$ 的二阶导数多出 $\|H\|^2$。这里只断言归一解的唯一性。}
 \end{corollary}
-
 \begin{proofnote}{R-radialOrigin}{complete}
 Weyl 反射给偶性。置 $J(t)=\prod_{\alpha>0}\sinh(t\alpha(H_0))^{m_\alpha}$，则 $J(t)=c t^{n-1}(1+O(t^2))$，$c>0$。正半轴上方程为 $(Ju')'=\lambda Ju$。光滑性及 $u'(0)=0$ 使原点边界项为零，故 $u'(t)=\lambda J(t)^{-1}\int_0^t J(r)u(r)\,dr$。将上式除以 $t$ 并取极限给出断言。两个解之差 $w$ 在零点为零。在充分小的区间，$J(r)/J(t)\le C(r/t)^{n-1}$ 对 $0<r<t$ 一致，故 $\sup_{[0,t]}|w|\le C|\lambda|t^2\sup_{[0,t]}|w|/(2n)$；缩小 $t$ 迫使差为零。离开原点以常微分方程唯一性延拓。
 \end{proofnote}
-
 
 \begin{theorem}[零参数球函数的临界衰减与可积指数]\label{R-xiCritical}
 \uses{R-sphericalAsymptotic,S-kakHaar}
@@ -410,8 +341,531 @@ Weyl 反射给偶性。置 $J(t)=\prod_{\alpha>0}\sinh(t\alpha(H_0))^{m_\alpha}$
 \evidence{derived}
 \audit{对有限中央覆盖，拉回改变 Haar 的常数而保留此临界指数。无限离散核的全群 Haar 在同一底部开集上有无穷多个等测度的提升；所拉回的非零连续函数在全群不属于任何有限 $L^p$，模核积分才恢复原式。}
 \end{theorem}
-
 \begin{proofnote}{R-xiCritical}{complete}
 前项证明中两次实变量代换在 $s=0$ 及每个有限 $t$ 仍成立。记 $R=e^{2t}$，则 $e^t\Xi(a(t))$ 是 $2/\pi$ 乘以 $\int_0^\infty[(1+y^2)(1+y^2/R^2)]^{-1/2}\,dy$。区间 $[0,1]$ 的积分至多为一，$[R,\infty)$ 上用 $R/y^2$ 控制亦至多为一。在 $[1,R]$，被积函数比 $1/y$ 小，两者之差至多为 $(y^{-2}+(y/R)^2)/(2y)$，因为 $0\le1-(1+x)^{-1/2}\le x/2$ 且两个因子均在 $[0,1]$。这一误差的积分一致有界，主项为 $\log R=2t$。唯一限制正根在 $tH$ 的值是 $2t$，重数一，故 Haar 径向密度为常数乘 $\sinh(2t)dt$。原点附近光滑；无穷端的积分与 $\int_1^\infty t^p e^{(2-p)t}dt$ 同敛散。这也排除了端点 $p=2$。
 \end{proofnote}
 
+\section{The compact spectrum of discrete series}\label{sec:R-su21BlattnerFan}
+
+\begin{example}[两个离散参数的全部紧型]\label{R-su21BlattnerFan}
+\uses{Q-su21BottomWeights,Q-blattnerPartitions,Q-borelDiscreteSeries}
+在 $SU(2,1)$ 固定紧正根 $e_1-e_2$。对正序 $1>2>3$ 与 $1>3>2$ 各取 $\lambda=\rho$ 的离散系列，用 Blattner 公式。第一支紧最高权为 $B+a(e_1-e_3)$，$B=e_1+e_2-2e_3$，$a$ 非负整数。第二支为 $B+a(e_1-e_3)+b(e_3-e_2)$，$B=e_1-e_2$，$a,b$ 非负整数。两支非零重数均为一。
+\record{R-su21BlattnerFan}{KV 5.106--108, 11.178; evaluation for SU(2,1)}{rankOne.su21BlattnerSpectrum}
+\evidence{derived}
+\audit{中心参数同全 Weyl 轨道。}
+\end{example}
+\begin{proofnote}{R-su21BlattnerFan}{complete}
+记紧反射为 $s=(12)$，$\rho_c=(e_1-e_2)/2$。每室的两个非紧正根 $\alpha,\beta$ 线性独立，分拆数是其非负整锥的示性函数。置 $\mu=B+a\alpha+b\beta$，两组非紧根各构成 $A_2$ 根格整基。恒等项取 $(a,b)$；对紧整权 $\mu$，反射使 $\mu+\rho_c$ 改变紧根的整数倍，故两项在同一根格陪集。若 $a,b$ 不是一对整数，两项均无贡献。第一室 $\alpha=e_1-e_3,\beta=e_2-e_3$，$s$ 交换两根且 $s(B+\rho_c)-(B+\rho_c)=-\alpha+\beta$，故反射项取 $(b-1,a+1)$。紧占优即 $a\ge b$。整点处若 $b\ge1$ 两项相消，若 $b<0$ 两项皆零，只剩 $b=0,a\ge0$。第二室 $\alpha=e_1-e_3,\beta=e_3-e_2$，反射送两根到对方的负根，$s(B+\rho_c)-(B+\rho_c)=-3(\alpha+\beta)$。反射项取 $(-3-b,-3-a)$，紧占优要求 $a+b+2\ge0$，不可能两坐标均非负。因此只剩恒等项。
+\end{proofnote}
+
+\begin{corollary}[紧最高权的渐近方向]\label{R-su21AsymptoticK}
+\uses{R-su21BlattnerFan}
+取实际紧最高权 $\mu_i$ 和 $t_i\to0^+$，则 $t_i\mu_i$ 的所有收敛极限，对两支分别组成 $\mathbb R_{\ge0}(e_1-e_3)$ 与 $\mathbb R_{\ge0}(e_1-e_3)+\mathbb R_{\ge0}(e_3-e_2)$。
+\record{R-su21AsymptoticK}{Scaling limits of the computed K-types}{rankOne.su21AsymptoticK}
+\evidence{derived}
+\audit{这两个集合位于紧环面的实权空间，与轨道循环及稳定子纤维的比较需额外定理。}
+\end{corollary}
+\begin{proofnote}{R-su21AsymptoticK}{complete}
+固定平移 $B$ 经缩放趋于零。根独立，故其张成空间上的坐标连续，非负系数的极限仍非负。反之把非负系数乘整数 $N$ 后分别取整，取前条相应紧型再除以 $N$，即逼近给定组合。
+\end{proofnote}
+
+\section{Compact types in the Dirac inequality}\label{sec:R-dirac}
+
+\begin{example}[旋转覆盖上的 Dirac 第一壁]\label{U-diracRankOne}
+\uses{U-diracBound,R-principalLadder,R-complementaryInterval,R-signatureRatio}
+取前述任一有限覆盖上的 $SL_2(\mathbb R)$ 归一化主系列 $I(\eta,s)$，$s$ 为实数。整个主系列若容许正定不变型，则
+\[
+ |s|\le \min_{j\in b+2\mathbb Z}|j+1|=1-|b|,\qquad -1<b\le1,\quad e^{i\pi b}=\eta .
+\]
+在 $b=0$ 与真正二重覆盖的 $b=\pm\tfrac12$ 下，第一壁分别为 $1$ 和 $\tfrac12$。当 $1-|b|>0$，不等式允许的端点恰给出此检验对于整个标准模非充分的例子。
+\record{U-diracRankOne}{Direct Casimir and spin weight calculation with the compact principal-series ladder}{unitary.rankOneDiracBound}
+\evidence{derived}
+\audit{在 $b=1,s=0$，奇主系列能正交分裂；不能把它算作非充分的端点例。}
+\end{example}
+\begin{proofnote}{U-diracRankOne}{complete}
+沿用升降算子条目的矩阵 $D_0=\mathrm{diag}(1,-1),S_0,J$ 及 $X_\pm=D_0\mp iS_0$，用下标区别于 Dirac 算子和 spin 空间。取 $B(A,A')=\tfrac12\operatorname{tr}(AA')$，使 $D_0,S_0$ 正正交，$B(J,J)=-1$。故 $\Omega_g=(X_+X_-+X_-X_+)/2-J^2$。相邻权的系数给前一项在 $e_j$ 上为 $s^2-1-j^2$，$-J^2$ 给 $j^2$。正根在 $-iJ$ 上权为 $2$，故 $Q(\rho_g)=1$，$Q(\Lambda)=s^2$。紧根集为空。旋转角 $u$ 的伴随作用在 $\mathfrak p_0$ 上转动 $2u$，spin 微分 $\alpha(J)=c(D_0)c(S_0)$ 有本征值 $\pm i$；两权 $+1,-1$ 在二维 spin 模中各一次。因此对角紧权为 $j\pm1$。两组权集相同，取绝对值的最小者即得所述界。在 $s=\pm(1-|b|)$ 且 $1-|b|>0$ 时，相邻权递推有一侧系数为零、另一侧非零，正定型不可能使两侧的正范数满足该等式。此时平方检验仍对每个权成立。
+\end{proofnote}
+
+\section{Flag modules and intertwiners}\label{sec:X-weightModel}
+
+A kernel can act trivially on the flag variety and nontrivially on a fiber. Pulling back ordinary equivariance supplies only the trivial kernel type.
+
+\begin{theorem}[实秩一的开轨道与两种系数]\label{X-signOrbit}
+\uses{X-intermediateImage}
+取 $G=SL(2,\mathbb R)$ 和未扭曲算子层。对角化 $SO(2,\mathbb C)$ 后，旗簇开轨道 $Q=\mathbb C^\times$ 的坐标 $z$ 按 $t^2z$ 变换，稳定子为 $\mu_2$。平凡系数的中间延拓为常层移位，其左微分模是 $\mathcal O_{\mathbb P^1}$。符号系数的两端局部单值化均为 $-1$；穿孔圆盘的局部上同调由 $T-1$ 的核与余核给出，两者都为零。于是 $j_!\tau[1]\longrightarrow Rj_*\tau[1]$ 为同构，等于中间延拓。
+\record{X-signOrbit}{Direct rank-one calculation; HMSW II, section 4, Prop. 4.10 for the parity comparison}{geometry.signOrbit}
+\audit{这里的中心为原线性群的 $\mu_2$。genuine 中心扩张还涉及覆盖 Cartan 及覆盖核在系数上的作用。}
+\evidence{derived}
+\end{theorem}
+\begin{proofnote}{X-signOrbit}{complete}
+取使复化旋转环面对角化的两条特征线。其坐标的商 $z$ 以权二变换，故开轨道是环面模 $\{\pm1\}$，其余恰为两端的固定点。绕任一端一次的环路提升到环面的终点相差 $-1$。符号系数因而有单值化 $T=-1$，圆周的胞腔上链复形的唯一微分 $T-1$ 可逆，两次上同调皆零。标准到余标准延拓的锥支撑于余下两点；两点处 $Rj_*$ 的 stalk 等于刚算得的穿孔圆盘上同调，两点处 $j_!$ 的 stalk 为零。故锥为零。所得延拓在曲线上为 perverse 层，也是中间延拓。平凡系数则延伸为全光滑曲线上的常系数联络；光滑曲线的单位交叉上同调层即常层移位。在全旗簇未扭曲的左模规范下，对应 $\mathcal O_{\mathbb P^1}$。
+\end{proofnote}
+
+\begin{lemma}[扭曲开轨道的齐次函数权模型]\label{X-weightModel}
+\uses{X-signOrbit,L-induce}
+取 $G=SL(2,\mathbb R)$，$t\in\mathbb C$，$d=t-1$。无穷小特征为 $t\rho$，几何扭曲为 $d\rho$，其中整数 $d$ 对应线丛 $\mathcal O(d)$。令 $\sigma_\varepsilon(-1)=(-1)^\varepsilon$，$\varepsilon=0,1$。指定中心奇偶的扭曲开轨道标准直像的截面与 $I(\sigma_\varepsilon,-t\rho)$ 的紧有限部分同构。二者的权基 $v_m$（$m\equiv\varepsilon\bmod 2$）满足
+\[
+ H v_m=-m v_m,\quad E v_m=\tfrac{d+m}{2}v_{m-2},\quad F v_m=\tfrac{d-m}{2}v_{m+2}.
+\]
+\record{X-weightModel}{HMSW II (2025), section 4, Lemma 4.6, p. 734; direct compact-picture computation}{geometry.twistedWeightModel}
+\audit{复扭曲由算子层的转移定义。标准开直像允许两端任意阶极点，简单延拓另需判据。}
+\evidence{derived}
+\end{lemma}
+\begin{proofnote}{X-weightModel}{complete}
+在 $z$ 图取 $E=\partial_z$、$F=-z^2\partial_z+d\cdot z$、$H=[E,F]=-2z\partial_z+d$。在 $w=1/z$ 图，$\partial_w$ 按 $F$ 转移；整数次时由 $\mathcal O(d)$ 的转移函数求导即得，任意复 $d$ 的同一公式也保持算子与函数的交换关系。在开轨道置 $\partial_z u=((d+\varepsilon)/2)u/z$。$H$ 在 $u$ 上为整数 $-\varepsilon$，按所得整数权定义环面作用，中心即作用以指定符号。稳定子为 $\mu_2$，故只有这两个相容纤维。仿射开轨道上取代数截面，得到 $v_m=z^{(m-\varepsilon)/2}u$；三个公式随即成立。
+
+实行向量写作 $(x,y)=(0,1)g$，利用此模型的正尺度齐次次数 $d$ 与模字符 $\delta_P^{1/2}=a$，得到诱导参数 $-t\rho$。紧有限函数由 $r^d e^{im\theta}$ 张成。在方向圆的可选对数弧上取 $u_\pm=x\pm iy$、$z=u_+/u_-$，权向量等于 $u_-^d z^{(d+m)/2}$。对线性代换微分，公共因子 $u_-^d$ 给 $F$ 的零阶扭曲项，$z$ 给射影向量场，故得到同一组三个公式。绕方向圆一次后无多值性，因为 $m$ 是整数。
+\end{proofnote}
+
+\begin{theorem}[非零指数的开轨道简单商]\label{X-openSimpleFamily}
+\uses{X-weightModel,X-intermediateImage}
+设 $\operatorname{Re}t>0$，若 $d=t-1\notin\varepsilon+2\mathbb Z$，则指定奇偶的开轨道标准层等于中间延拓，截面同构于不可约的正室标准模 $I(\sigma_\varepsilon,t\rho)$，故给其标准商。
+\record{X-openSimpleFamily}{HMSW II (2025), Lemmas 4.6 and 4.8, Prop. 4.10; weight recurrence}{geometry.openSimpleStandardQuotient}
+\audit{涵盖非整 $t$ 的两种奇偶及正整数 $t$ 的一种奇偶。交织先在紧有限范畴中构造。}
+\evidence{derived}
+\end{theorem}
+\begin{proofnote}{X-openSimpleFamily}{complete}
+记 $b_m=(d+m)/2$。在 $0$ 的联络指数模整数为 $b_m$；在 $\infty$ 的 $w$ 图，算子过渡给出指数 $d-b_m$。两者均非整数，故两端单值化均无特征值一。由穿孔圆盘的 $T-1$ 复形，标准与余标准延拓相同。每权一次，升降系数都非零，从任一非零子模用 $H$ 的多项式取出单个权，再沿权链可得所有权。
+
+令 $d'=-d-2$，这对应 $-t$ 的扭曲，齐次函数给所需的正室诱导。记其基为 $v'_m$，$b'_m=(d'+m)/2$。任意指定一项 $a_m\ne0$，沿整条奇偶格用 $a_m b'_m=b_m a_{m-2}$ 双向递推，所有除数都非零。故 $v_m\mapsto a_m v'_m$ 是交换 $E$ 及紧群的线性同构。先作用 $F$ 再作用 $E$ 的乘积系数为 $((d+1)^2-(m+1)^2)/4$，在 $d\leftrightarrow d'$ 下不变；约去目标权上非零的 $E$ 系数，即知也交换 $F$。所得正室标准模同构无需借用一般参数分类或假设几何比较。
+\end{proofnote}
+
+\begin{proposition}[整扭曲下的有限维商]\label{X-polynomialQuotient}
+\uses{X-weightModel,X-intermediateImage}
+若 $d=t-1\in\mathbb Z_{\ge0}$ 且 $d\equiv\varepsilon\bmod 2$，则开轨道简单延拓是带自然微分作用的 $\mathcal O(d)$。截面是 $d$ 次二元齐次多项式模，等于 $I(\sigma_\varepsilon,(d+1)\rho)$ 的唯一简单商。
+\record{X-polynomialQuotient}{HMSW II (2025), section 4; Wallach I, Thm. 5.4.1; direct density pairing}{geometry.integralPolynomialQuotient}
+\audit{开轨道允许极点的标准直像通常有更多截面。}
+\evidence{derived}
+\end{proposition}
+\begin{proofnote}{X-polynomialQuotient}{complete}
+$\mathcal O(d)$ 限制到开轨道的中心作用为 $(-1)^d$。它是简单扭曲微分模，因为局部在该线丛的平凡化中，导数稳定的非零理想不能在任何点有正消失阶。因此它给中间延拓。其截面在次数 $d$ 的齐次函数里为权 $-d,-d+2,\ldots,d$ 的多项式子模；两端的越界系数为零，中间连接非零，故简单。外部的每个权向量也能经非零升降走入该串，故每非零子模均包含它。
+
+次数 $d$ 与 $-d-2$ 的两齐次函数相乘后给偶的次数 $-2$ 函数。乘 $x\,dy-y\,dx$ 并在方向圆上积分，是不变配对；其在权 $m$ 与 $-m$ 间非退化。逐权有限维逆否遂把刚证明的唯一简单子模换成正室标准模的唯一简单商。有限维多项式模利用行列式配对的对称幂自对偶，给出所需的几何截面。这一步无需先调用 Langlands 分类的唯一性。
+\end{proofnote}
+
+\begin{lemma}[两个闭点的微分模截面]\label{X-pointSections}
+\uses{X-closedStandard,X-signOrbit}
+仍在上述未扭曲 $\mathbb P^1$ 模型。闭点 $0,\infty$ 的简单直像微分模分别为第一局部上同调层 $\mathcal H^1_{\{0\}}\mathcal O$、$\mathcal H^1_{\{\infty\}}\mathcal O$。其整体截面分别为 $\mathbb C[z^{-1}]/\mathbb C$、$\mathbb C[z]/\mathbb C$（向量空间商）。若 $E=\partial_z,F=-z^2\partial_z,H=-2z\partial_z$，则两模的 $H$ 权分别为 $2,4,\ldots$ 与 $-2,-4,\ldots$，每权一次；两端分别是最低权与最高权简单模。
+\record{X-pointSections}{Principal parts exact sequence on the projective line; HMSW II (2025), section 4 rank-one setup}{geometry.pointSections}
+\audit{这里使用左微分模的闭嵌入直像，正则函数模掉后，最靠近零的非零权为绝对值二。}
+\evidence{derived}
+\end{lemma}
+\begin{proofnote}{X-pointSections}{complete}
+以点 $0$ 为例。在曲线上对正则函数允许沿该点有限阶极点，主部的商层 $\mathcal O(*0)/\mathcal O$ 就是第一局部上同调层。在点的局部坐标中它由 $z^{-1}$ 的类及各阶导数生成，$z$ 杀掉生成元；这是点的左微分模直像的局部模型。由 $H^1(\mathbb P^1,\mathcal O)=0$，其全局截面是 $\Gamma(\mathcal O(*0))/\mathbb C$。仅在 $0$ 可有极点的有理函数恰是 $z^{-1}$ 的多项式。于是剔除常数项后，对 $n\ge1$，$Hz^{-n}=2n z^{-n}$，$Ez^{-n}=-n z^{-n-1}$，$Fz^{-n}=n z^{-n+1}$；最后一式在 $n=1$ 时为零类。每非零子模先借有限个不同 $H$ 本征值的插值多项式取出单个权向量，再用这两条不消失的边遍历所有权。因此模简单。对点 $\infty$ 换用 $1/z$，即得负偶权的另一条链。
+\end{proofnote}
+
+\begin{corollary}[秩一正室的几何与解析参数纤维]\label{X-positiveFibre}
+\uses{X-localize,X-simple,X-openSimpleFamily,X-polynomialQuotient,X-pointSections}
+在线性 $SL(2,\mathbb R)$ 的精确无穷小特征 $t\rho$，设 $\operatorname{Re}t>0$。非整 $t$ 时，全部不可约 HC 模为两个不同奇偶的不可约正室主系列。若 $t=d+1$ 为正整数，开轨道给有限维齐次多项式商和异奇偶不可约主系列；另有两闭点，给极值紧型绝对权 $d+2$ 的两支离散系列，各以 $G$ 自身为 Levi。
+\record{X-positiveFibre}{Rank-one twisted flag calculation; HMSW II (2025), Lemma 4.6 and Cor. 4.7; weighted disk model}{geometry.positiveRankOneFibre}
+\audit{虚轴上的 tempered 诱导还须检验可约性。本条未转移到一般中心覆盖。}
+\evidence{derived}
+\end{corollary}
+\begin{proofnote}{X-positiveFibre}{complete}
+开轨道的两种中心作用穷尽稳定子 $\mu_2$ 的表示，已知其简单延拓的截面。若一个简单模支撑于 $0$，则局部是点的微分模直像；生成元具有主部 $z^{-1}$ 的同一无穷小行为，$H$ 权为 $d+2$。另一端权为 $-(d+2)$。这些权要积分到实际环面，必须 $d$ 为整数；点的稳定子连通，微分指定后各恰有一个系数。因 $t$ 正则且其实部在正室，局部化等价使所有合格简单层均给非零简单截面，各出现一次。此几何穷尽未使用解析 Langlands 分类。
+
+若 $d\ge0$ 整数，在 $\infty$ 支撑的主部截面是 $\mathbb C[z]/\mathbb C[z]_{\le d}$，因 $H^1(\mathbb P^1,\mathcal O(d))=0$。令 $k=d+2$。取 $d+1$ 次导数，$z^{d+1+j}$ 变成 $z^j$ 的非零倍数，该算子与 $\partial_z$ 相交换，并将 $-z^2\partial_z+d\cdot z$ 交织到 $-z^2\partial_z-k\cdot z$，由乘积求导可验。这给出权 $k$ 的圆盘全纯多项式模；换旗坐标给反全纯的另一支。把群共轭为 $SU(1,1)$，以 Möbius 变换分母的 $-k$ 次幂作用，分母的复合定律及整数 $k$ 给实际群表示。其盘上范数用 $(1-|z|^2)^{k-2}dA$ 积分，由 Möbius 导数和 $1-|gz|^2$ 的换元式得酉性。多项式为全部紧有限向量，升降链给不可约性。单项式范数由 beta 积分求出，归一化盘测度总质量为一时，再生核为 $(1-z\bar a)^{-k}$。最低型在群元作用下成为单位相位乘 $(1-|a|^2)^{k/2}(1-z\bar a)^{-k}$，故系数绝对值为 $(1-|a|^2)^{k/2}|h(a)|$。在盘的不变测度 $(1-|a|^2)^{-2}dA$ 上对其平方积分即为原范数的固定倍数，给到 $L^2(G)$ 的等距嵌入。两支遂为离散系列。
+\end{proofnote}
+
+\begin{example}[旋转双覆盖的两个真正开轨道系数]\label{X-metaplecticOpen}
+\uses{X-coverEquivalence,X-signOrbit,X-weightModel,R-cartansLift}
+以 $SL_2(\mathbb R)$ 的连通二重覆盖作检验。在旋转圈的代数双覆盖上取坐标 $s$，$\widehat K=\mathbb C^\times\to SO(2,\mathbb C)$ 写作 $s\mapsto s^2$，在旗坐标上即 $z\mapsto s^4z$。未扭曲算子层的这个开轨道有两种真正的不可约等变局部系统，稳定子 $\mu_4$ 的四个字符中恰为奇幂的两个。二者在 $0,\infty$ 都清洁延拓，截面是两个不等价的简单 genuine $(\mathfrak{sl}_2,\widehat K)$ 模。
+\record{X-metaplecticOpen}{Direct calculation for the connected double cover, X-signOrbit with the lifted torus}{geometry.metaplecticOpenSystems}
+\audit{选定了真实旋转圈的双覆盖、其代数复化和未扭曲左算子。结论先在代数 Harish--Chandra 对中。任意多重覆盖的全局几何分类或这些模的 Hilbert 整体化都需要独立比较。}
+\evidence{derived}
+\end{example}
+\begin{proofnote}{X-metaplecticOpen}{complete}
+从开轨道的基点 $1$ 出发，纤维稳定子由 $s^4=1$ 刻画。覆盖核由 $s^2=1$ 给出；第 $r$ 次幂字符在 $-1$ 上取 $(-1)^r$。故取 $r=1,3$。两种局部系统的环路单值化为互逆的原始四次单位根；在两个缺点处 $T-1$ 都可逆，从而标准延拓即简单中间延拓。在 $z$ 图对这两种情形分别取联络生成元 $u$，$\partial_z u=(c/z)u$，其中 $c=1/4$ 或 $3/4$（若换环路方向则两者互换）。全局允许两端极点，权基为 $z^nu$，$n\in\mathbb Z$。未扭曲升降算子系数分别为 $n+c,-(n+c)$，从不为零。覆盖环面的微分为基环面微分的二倍，所以实际紧权为 $-4(n+c)$，都是奇数。两条模的紧权在模四下不同，且各自通过升降不可分，故不可约且互不同构。这一计算直接构造了 genuine 系数，未把线性群的简单层直接拉回。
+\end{proofnote}
+
+\begin{theorem}[复单根的秩一可约障碍]\label{X-rankOneObstruction}
+\uses{X-flag,X-intermediateImage}
+令 $Q$ 是 $K_{\mathbb C}$ 轨道，$\tau$ 是与 HMSW 的 $\lambda+\rho$ 相容的不可约齐性联络。轨道决定抽象 Cartan 上的对合 $\sigma_Q$。若简单正根 $\alpha$ 为 $Q$ 复根（$\sigma_Q\alpha\ne\pm\alpha$），$\sigma_Q\alpha$ 为负根且 $\langle\lambda,\alpha^\vee\rangle\in\mathbb Z$，则标准层 $I(Q,\tau)$ 可约。投影到对应的极小部分旗簇，在射影直线纤维限制标准层即可检测该障碍。
+\record{X-rankOneObstruction}{HMSW II (2025), p. 777, Lemma 8.1(i)}{geometry.rankOneObstruction}
+\audit{这里只给可约的充分条件；实根另需检查轨道稳定子表示的秩一奇偶性。推广到截面上的可约性需要忠实正合性，奇异参数可杀掉某些因子。}
+\evidence{source}
+\end{theorem}
+\begin{proofnote}{X-rankOneObstruction}{reference}
+沿简单根作部分旗投影，原问题局部化到射影直线的逆像。按轨道的复根分型和负号条件，HMSW II 8.1(i) 在整配对时为相应标准层构造非平凡组成层；此处采用其相对秩一降维与层的比较。其结论属于标准层。正则 D-仿射时截面正合且反映非零，可把一个非平凡子层及商一并送到模。奇异时一侧可能落在 $\ker\Gamma$，故单凭这个充分条件无法判定截面可约。
+\end{proofnote}
+
+\begin{theorem}[奇异扭曲的零截面实例]\label{X-vanishingExample}
+\uses{X-adjunction}
+在 $SL_2(\mathbb C)$ 旗簇 $\mathbb P^1$ 取作用于线丛 $\mathcal O(-1)$ 的微分算子层。该线丛是其非零简单左模，并带紧实形式 $SU(2)$ 所需的代数等变结构。整体截面为零：其截面将是负一次齐次多项式。按本书的 $\lambda-\rho$ 规范，$\mathcal O(-1)$ 的一次负基本权给 $\lambda=0$。故此奇异参数的截面函子不忠实。
+\record{X-vanishingExample}{Direct flag-line calculation; compare HMSW II, section 9}{geometry.vanishingExample}
+\audit{在局部平凡化中，线丛的子微分模对应导数稳定的理想；曲线局部环中取最低消失阶即知简单性。此例即使群连通且线性也会发生。}
+\evidence{derived}
+\end{theorem}
+\begin{proofnote}{X-vanishingExample}{complete}
+在仿射坐标图上用线丛的局部生成元作平凡化，子微分模成为函数环中对坐标导数稳定的理想。非零相干理想在曲线上至多在有限点有正的消失阶；若在某点取阶 $d>0$ 的生成元，导数的消失阶为 $d-1$，矛盾。故非零子模是全模。全局截面可在两个标准图上表示为多项式；负一次转移函数使其只能为零，等价地，全局齐次一次负次数部分为零。该线丛与微分算子层均带 $SL_2$ 的自然等变结构，故反例也在等变范畴内成立。
+\end{proofnote}
+
+\begin{theorem}[奇权开轨道截面与正室标准商]\label{X-oddComparison}
+\uses{X-signOrbit,L-induce}
+取 $A=\{\operatorname{diag}(a,a^{-1}):a>0\}$，$\rho(\log a)=\log a$，$M=\{\pm1\}$。在左微分模规范下，符号层的截面是 $\mathbb C[z,z^{-1}]u$，$\partial_z u=u/(2z)$。这是第五、六章意义下的不可约 HC 模，同构于正室标准模 $I(\mathrm{sgn},\rho)$ 自身，故给出其标准商。平凡系数的简单层则给平凡模。
+\record{X-oddComparison}{Direct homogeneous-function comparison with L-induce; HMSW II, section 4 for rank-one models}{geometry.oddComparison}
+\audit{该结论固定未扭曲算子层、正根与线性实群。选择坐标 $z=e^{2i\theta}$ 后奇权 Fourier 型与 $z^n u$ 一一对应。一般参数须再处理 twist、闭轨道与可约点。}
+\evidence{derived}
+\end{theorem}
+\begin{proofnote}{X-oddComparison}{complete}
+\uses{L-compactTypes}
+在开轨道符号联络的代数模型取生成元 $u$，$\partial_z u=u/(2z)$。在 $0,\infty$ 的留数模整数均为半整数，延拓允许沿这两点有限阶极点；这是上条已算得的 $j_*=j_{!*}$。故全局截面有基 $v_n=z^nu$，$n\in\mathbb Z$。在由三个向量场 $E=\partial_z,F=-z^2\partial_z,H=-2z\partial_z$ 给出的复 Lie 代数坐标中，$Ev_n=(n+1/2)v_{n-1}$，$Fv_n=-(n+1/2)v_{n+1}$，$Hv_n=-(2n+1)v_n$。权向量插值及相邻系数非零给不可约性。
+
+为与本书左协变、右平移的规范逐项比较，用右行向量 $v=(0,1)g$。上三角元左乘 $g$ 时此行被乘以裂坐标 $a^{-1}$ 和紧分量的符号。如 $f(g)=F(v)$ 且 $F$ 为奇函数，齐次次数 $d$ 给变换因子 $a^{-d}\mathrm{sgn}(m)$；因 $\delta_P^{1/2}=a$，零次对应 $\nu=-\rho$，负二次对应 $\nu=\rho$。零次奇函数限制于方向圆，紧有限部分有基 $e^{i(2n+1)\theta}$。坐标 $z=(v_1+iv_2)/(v_1-iv_2)=e^{2i\theta}$ 将它们逐项对应到 $z^nu$。射影作用微分经该坐标给全体射影向量场，零次函数的导数没有附加密度项，所以三个算子的作用正是上述公式。
+
+乘上 $v_1\,dv_2-v_2\,dv_1$ 将负二次奇函数变成奇一形式：它们水平且对正实数伸缩不变，恰好下降到方向圆；标准面积与径向场都受 $SL_2(\mathbb R)$ 保持。外微分从零次奇函数到这些形式是群交织，且把每个紧型乘以 $i(2n+1)$ 后配上 $d\theta$。逐个非零，故在紧有限部分给同构。这直接辨认正室的奇标准模和几何简单模；取其标准商仍为自身。平凡系数的截面是全射影直线上的常数。此路线只需秩一坐标，不以待证的全局参数双射为输入。
+\end{proofnote}
+
+\begin{corollary}[一个完整的正则整几何参数纤维]\label{X-rankOneFibre}
+\uses{X-localize,X-oddComparison,X-pointSections}
+对线性群 $SL(2,\mathbb R)$ 与平凡表示的精确无穷小特征，等价类共有四个。开轨道的平凡局部系统给一维平凡模，符号局部系统给奇权的不可约主系列；两闭轨道给上一条的一对极值权模。这对模分别由单位圆盘上的平方可积全纯一形式及其复共轭的紧有限向量实现，为两离散系列。因而在这个整参数处，对两个闭点取 $P=G$ 的缓增数据；开轨道两端分别取 $\sigma=1,\mathrm{sgn}$ 与 $\nu=\rho$ 的标准商，即得完整的诱导参数比较。
+\record{X-rankOneFibre}{Projective-line computation; Bergman realization and rank-one Cartan integration; compare C-discrete}{geometry.rankOneFibre}
+\audit{平凡模是偶密度诱导的积分商。两个极值权模互换于实形式的外自同构；固定取向和实际群后它们不同构。这里只计算一个正则整中心特征。}
+\evidence{derived}
+\end{corollary}
+\begin{proofnote}{X-rankOneFibre}{complete}
+\uses{X-simple,X-polynomialQuotient}
+旗簇的两固定点、一个开轨道穷尽所有轨道。点的稳定子是连通环面，在未扭曲的等变平坦联络上其微分为零，故在点上各有一个可能的纤维。开轨道的两个可能已由两种 $\mu_2$ 字符穷尽。每个简单层由其稠密支撑轨道及限制恢复，所以四个中间延拓互异且穷尽。中心特征对应 $\lambda=\rho$，正则占优，故局部化等价把这四层逐一送到不同的非零简单模。
+
+对平凡开轨道系数，正室偶主系列仍用次数 $-2$ 的函数表示。乘标准角形式后在方向圆积分是非零的不变泛函，给到一维平凡模的商；有限权链论证在 $d=0$ 时给出该商的唯一性（X-polynomialQuotient）。奇开轨道已由外微分辨认。
+
+为认出两极值权模的解析性质，把群共轭成作用在单位圆盘的 $SU(1,1)$。平方可积全纯一形式 $h(w)dw$ 的面积范数在双全纯变量代换下不变。紧型是各单项式 $w^j dw$，$j\ge0$，次数零的一型有绝对权二。向量场微分在一形式上为 $h\mapsto v h'+v'h$；取 $v=1,-w^2$ 分别给系数 $j,-(j+2)$，故链不可约。分部求导的同构 $[w^{j+1}]\mapsto(j+1)w^j dw$ 将多项式模常数的权链逐型辨认到这里；换圆盘的复共轭结构给另一条反向权链。再看它在正则表示中的出现。把面积测度按 $\pi^{-1}$ 归一化，单项式的平方范数为 $1/(j+1)$。于是 $\sum_{j\ge0}(j+1)(w\bar a)^j=(1-w\bar a)^{-2}$ 是 $a$ 点的再生核。常数一形式经把原点送到 $a$ 的 Möbius 变换作用，所得系数函数在单位相位下就是归一化核 $(1-|a|^2)(1-w\bar a)^{-2}$；可直接对逆 Möbius 变换求导。对应矩阵系数的绝对值为 $(1-|a|^2)|h(a)|$。取紧群质量为一，群上积分化为圆盘上常数倍的不变测度 $(1-|a|^2)^{-2}dA$，故该系数的 $L^2(G)$ 范数平方等于 $\|h\|^2$ 的固定正倍数。系数映射因而经重标为到正则表示的等距群交织，像闭；共轭空间同理。两模均是离散系列，可用实际群自身作 Levi。这里仅在已给出的秩一参数空间使用解析标准商唯一性；几何枚举四个对象的步骤独立完成。
+\end{proofnote}
+
+\section{The tempered wall and intertwining endomorphisms}\label{sec:R-tempered}
+
+\begin{proposition}[奇主系列零参数上的两个缓增直和因子]\label{L-oddWallSplit}
+\uses{L-compactTypes,L-unitary,X-weightModel,P-temperedSupport}
+在 $SL(2,\mathbb R)$ 取上三角 $P$，$K=SO(2)$，$M=\{\pm I\}$，正裂方向 $a_t=\operatorname{diag}(e^t,e^{-t})$。令 $I_\nu=I_P(\mathrm{sgn},\nu)$ 使用 $\delta_P^{1/2}(a_t)=e^t$ 和 $e^{\nu t}$。在 $\nu=0$ 时归一化酉诱导正交分解为 $D^+_1\oplus D^-_1$，两项分别有全部正、负奇数紧权，每权一次。它们是不可约、互不同构的离散系列极限。若 $0<|\nu|<2$，奇主系列的紧有限模不可约；特别地，$\nu\in i\mathbb R\setminus\{0\}$ 时无论其大小都不可约。
+\record{L-oddWallSplit}{Wallach I, section 5.6, 5.6.1--4, pp.156--159; rank-one raising and lowering operators}{induction.oddWallSummands}
+\evidence{derived}
+\audit{此处在奇权格上取零参数，首个非零实可约点的绝对值为二。偶主系列及正整数处的有限维商须分别检查。}
+\end{proposition}
+\begin{proofnote}{L-oddWallSplit}{complete}
+取紧有限权基 $e_j$（$j$ 为奇整数），连续权空间从左协变函数沿 $K$ 限制得到。在 X-weightModel 的齐次函数规范中令 $t=-\nu$、$j=-m$，再把两根向量同时乘负一，得到（亦参照 Wallach I 5.6.1）
+\[
+ E e_j=\tfrac12(\nu+1+j)e_{j+2},\qquad F e_j=\tfrac12(\nu+1-j)e_{j-2}.
+\]
+$\nu=0$ 时从 $1$ 向 $-1$ 和从 $-1$ 向 $1$ 的系数同时为零，其余均非零。正、负半串各自稳定，并直接拼成原模。任一非零紧有限子模都包含一个权向量：单个向量只有有限多个权分量，可用紧环面投影取出其中之一。半串内部可反复施升降生成元到达每个权，故两半串都简单，且因紧型集不交而不等价。在归一化酉诱导的 Hilbert 图像中各紧型正交；这两简单模的闭包为不变子空间（容许 Hilbert 实现的子模闭包，Wallach I 3.4、4.2.4），其正交直和为全空间，且每个闭包的紧有限向量正是原半串。两者在 Wallach I 5.6.4 的记号中是两个极限离散系列。在紧模型中，两紧有限函数有界，且酉诱导的相位模为一，故矩阵系数的绝对值至多为两上确界之积乘上球函数 $\Xi(g)=\int_K\delta_P(p(kg))^{1/2}\,dk$（写 $kg=p(kg)\kappa(kg)$）。这给出 Harish--Chandra 的缓增系数界，由 P-temperedSupport 也得弱包含。对 $\nu$ 在所述穿孔圆盘中，两系数不可能为零，因为零点只能是偶整数；对非零纯虚参数亦然。整条权串连通，由同一投影论证得不可约。
+\end{proofnote}
+
+\begin{lemma}[以最低正奇权归一化的 Weyl 交织]\label{L-wallInvolution}
+\uses{L-oddWallSplit,L-intertwine}
+在同一紧图像中把 Weyl 交织 $A_\nu:I_\nu\to I_{-\nu}$ 在权一归一为恒等。对 $|\nu|<2$ 的紧有限向量，该族在零点可去。对 $n\ge0$ 有
+\[
+ A_\nu e_{\pm(2n+1)}
+ =\pm\prod_{k=1}^n\frac{2k-\nu}{2k+\nu}\,e_{\pm(2n+1)} .
+\]
+故 $A_0$ 在两极限离散系列上分别为 $+1$、$-1$。在零点沿非零参数的延拓选择了这个自交织；仅在 $\nu=0$ 要求交织并固定权一上的标量不能确定负半串上的标量。
+\record{L-wallInvolution}{Wallach I, 5.6.1; standard intertwiner and direct normalized compact-type recurrence}{induction.oddWallInvolution}
+\evidence{derived}
+\audit{标量由权一规范固定，改变 Weyl 代表或整体标量会改变本征值标签。本文结论针对紧有限模块，在纯虚轴上各乘子的模为一。}
+\end{lemma}
+\begin{proofnote}{L-wallInvolution}{complete}
+$K$ 等变迫使算子逐权为标量 $a_j$。取不为零的 $\nu$ 在穿孔圆盘中，升算子的交织条件为 $(1+j+\nu)a_{j+2}=(1+j-\nu)a_j$。下降条件由同一递推得到。在 $j=-1$ 处消去非零 $\nu$，得 $a_{-1}=-a_1$。在两条半串上分别从 $a_1=1,a_{-1}=-1$ 递推，得到所列有限积；这些标量也直接给出交织同构。非零参数上源和靶简单，给定权一规范后交织唯一，因此它与按同一规范取值的标准交织亚纯族相同。每个权上的乘积在所列圆盘分母非零，有限权和可逐项取极限；特别是 $A_0^2=1$ 且不为标量。纯虚轴上的模一性使其延拓到整个酉空间；在零点两符号乘子亦与前条的正交分解一致。
+\end{proofnote}
+
+\begin{corollary}[墙上 R 群的字符与严格正室的标准商]\label{L-wallRGroup}
+\uses{L-wallInvolution,P-intertwiners,L-quotient,L-classify}
+在 $I_0$ 上 Knapp--Zuckerman 的 $R$ 群有两个元素。按 $A_0$ 的规范，两字符对应的幂等元 $(1\pm A_0)/2$ 恰投影到 $D^\pm_1$。各出现一次。$\nu$ 为非零纯虚数时 Weyl 稳定子平凡。若 $0<|\nu|<2$ 且 $\operatorname{Re}\nu>0$，标准商 $J(P,\mathrm{sgn},\nu)$ 就是 $I_\nu$ 本身。到了零点，两个 tempered 因子的严格 Langlands 数据分别取 $P'=G,\ \sigma'=D^\pm_1$ 及零连续参数。
+\record{L-wallRGroup}{Knapp--Zuckerman II, Thm. 11.1; Wallach I, 5.4.1 and 5.6.4; direct rank-one decomposition}{induction.wallRGroup}
+\evidence{derived}
+\audit{第一断言是零点的自交织交换代数。相邻纯虚参数处分解已经消失，$A_
+u$ 的靶是反射后的参数。零点全部标准商的唯一性假设要求另选 Levi。}
+\end{corollary}
+\begin{proofnote}{L-wallRGroup}{complete}
+$M$ 有限而 $\mathrm{sgn}$ 是其离散系列，且 $SL(2,\mathbb R)$ 连通线性、中心有限，故满足 P-intertwiners 的群类和 cuspidal 输入假设。$W(A)$ 的两元素均保持零参数及 $\mathrm{sgn}$。由半串分解与 Schur 引理，零点的交换代数为 $\mathbb C\oplus\mathbb C$；于是 \ref{P-intertwiners} 的张成界给 $2\le |R|\le |W(A)|=2$，故 $R$ 是完整的二元 Weyl 群。在非平凡反射的交织算子按本章规范取 $A_0$ 后，群代数的幂等元即题中投影。非零纯虚参数在反射下变号，因此稳定子已平凡；对右半圆盘用前条的不可约性和严格正实部的定义即得标准商。最后，零点的两个投影各有非零核并分别给出简单商，两个核不同，故原来的真抛物数据不可能在此给唯一最大真子模。按既有 Langlands 分类，tempered 不可约的正实指数为零，在有限中心群上标准代表取 $G$ 自身；此时两个不同的 tempered 输入各自得到自己的简单标准模。
+\end{proofnote}
+
+\begin{corollary}[同一 Weyl 稳定子下的偶权对照]\label{L-evenWallScalar}
+\uses{L-wallRGroup,P-multiplicity,X-weightModel}
+保持 $SL(2,\mathbb R)$ 与零参数不变，将 $M$ 输入改为平凡字符。此时 $W$ 仍有二阶，但 $R$ 平凡，偶权主系列 $I_P(1,0)$ 为不可约 tempered 模。在权零上固定 Weyl 交织为一，其零参数值为恒等。
+\record{L-evenWallScalar}{Wallach I, 5.6.1--4; Knapp--Zuckerman II, Prop. 12.4 and Thm. 12.6}{induction.evenWallScalar}
+\evidence{derived}
+\audit{零连续参数固定整个 Weyl 群。两种中心奇偶的零点有不同的自交织代数；这里只用有限 Levi 的平方可积字符。}
+\end{corollary}
+\begin{proofnote}{L-evenWallScalar}{complete}
+取偶数 $j$，上一计算的两个微分系数在零参数为 $(1+j)/2$、$(1-j)/2$，均非零。权串连通，于是紧有限模简单；酉性、缓增性沿奇权情形的紧模型范数和球函数估计成立。规范化交织在邻近参数满足相同的标量递推，从 $a_0=1$ 出发沿偶数向两边迭代；在 $\nu=0$ 时每一步的比值都是一，因此只得到恒等算子。不可约性的 Schur 引理给交换代数维数一。此处 $\mathfrak m=0$，P-multiplicity 所需检验的 Levi 根集为空，数据满足非退化条件，故 $|R|$ 等于交换代数维数，确为一。仅凭张成界 $1\le |R|$ 推不出这一步。
+\end{proofnote}
+
+\section{Weyl density and character limits}\label{sec:R-chars}
+
+\begin{example}[实秩一中两类 Cartan 的积分权重]\label{C-WeylSLtwo}
+\uses{C-WeylIntegral,R-cartans}
+在 $SL_2(\mathbb R)$ 取裂 Cartan 的测度为两个符号分支各 $dt$，旋转 Cartan 取 $d\theta/(2\pi)$，两个商测度各由同一 $dg$ 和自己的 Cartan 测度决定。裂项积分权重为 $\tfrac12\,4\sinh^2(t)$，积分对 $h=\pm a(t)$ 的两分支求和；旋转项权重为 $4\sin^2(\theta)$。可略去 $t=0$ 和 $\theta=0,\pi$。
+\record{C-WeylSLtwo}{Direct real Jacobian and normalizer computation for the two Cartans in SL2(R)}{character.weylSLtwo}
+\evidence{derived}
+\audit{这两个密度属于不同的齐性空间；只给参数测度、漏掉相应的商测度不能还原 $dg$。}
+\end{example}
+\begin{proofnote}{C-WeylSLtwo}{complete}
+裂端在切商上的伴随特征值为 $e^{2t},e^{-2t}$，中心符号不影响它们。两个差因子乘积的绝对值是 $4\sinh^2 t$；交换两实特征线可用行列式一的矩阵实现，Weyl 阶为二。旋转端在复化切商上的特征值为 $e^{2i\theta},e^{-2i\theta}$，其实行列式给 $4\sin^2\theta$。反转旋转方向须反转实平面取向，故实 Weyl 群平凡。这两类已经穷尽正则 Cartan，代回群上积分公式即得。
+\end{proofnote}
+
+\begin{definition}[两条实秩一切片及有向分子]\label{C-rankSlices}
+\uses{C-radial}
+取 $G=SL(2,\mathbb R)$，$a_t=\operatorname{diag}(e^t,e^{-t})$，$k_\theta$ 为逆时针转过 $\theta$ 的实旋转。以 $a_t$ 的第一本征线、$k_\theta$ 的本征值 $e^{i\theta}$ 固定两端分母。记
+\[
+ F_s(t)=2\sinh(t)\Theta(a_t),\qquad F_c(\theta)=2i\sin(\theta)\Theta(k_\theta).
+\]
+每个分子先只在对应正则集定义。$a_t$ 与 $a_{-t}$ 在实群内共轭，故 $F_s$ 是奇函数；一般 $k_\theta$ 与 $k_{-\theta}$ 不在实群内共轭。按 HC 同构取多项式 $x^2$ 所对应的移位 Casimir（$x$ 在裂端按 $t$ 求导）。若本征值为 $\nu^2$，则 $F_s^{\prime\prime}=\nu^2F_s$、$F_c^{\prime\prime}=-\nu^2F_c$；两条实参数的复化相差因子 $i$。
+\record{C-rankSlices}{Direct rank-one calculation; Schmid, Two character identities, (1)}{characters.orientedRankOneSlices}
+\evidence{derived}
+\audit{秩一计算均在单位元附近；另一中心元需同时平移两条切片。使用正平方根判别式会将裂端分母换成绝对值，左右极限的符号随之改变。}
+\end{definition}
+
+\begin{theorem}[主系列和有限维字符的两侧值]\label{C-rankPrincipal}
+\uses{C-rankSlices,C-induced}
+令 $I_{\epsilon,\nu}$ 为上三角抛物子群的归一化主系列，$\nu\in\mathbb C$，$a_t$ 的诱导字符为 $e^{\nu t}$，$-I$ 的字符为 $\epsilon\in\{1,-1\}$。在 $a_t$ 处，
+\[
+ F_s(t)=\operatorname{sgn}(t)(e^{\nu t}+e^{-\nu t}).
+\]
+在非中心 $k_\theta$ 处，$F_c(\theta)=0$。前式来自实射影线上的两条不动本征线：切线特征值为 $e^{\pm 2t}$，将不动点行列式与半密度合并，两项有共同分母 $|e^t-e^{-t}|$。椭圆元没有实不动线。对 $\operatorname{Sym}^{m}(\mathbb C^2)$（$m\ge0$），直接求权和则得 $F_s(t)=2\sinh((m+1)t)$，$F_c(\theta)=2i\sin((m+1)\theta)$。
+\record{C-rankPrincipal}{C-induced on the real projective line; symmetric-power weight computation}{characters.principalSeriesSlices}
+\evidence{derived}
+\audit{主系列有向裂分子在零处的右极限减左极限为四，有限维字符的对应差为零。主系列在负裂分支 $-a_t$ 的值另乘 $\epsilon$。这两个跳量均按本章分母定义。}
+\end{theorem}
+\begin{proofnote}{C-rankPrincipal}{complete}
+\uses{C-induced,C-rankSlices}
+在 $a_t$ 的两条本征直线上，Levi 投影分别有 $A$ 参数 $t,-t$。Levi 是对角 Cartan，其判别式为空乘积；$a_t$ 在商掉对角代数后的两个根方向给出的判别式绝对平方根为 $|e^t-e^{-t}|$。代入归一化诱导的定点和即得裂端有向分子。正则椭圆元没有实本征线，故固定点和为空。有限维模的旋转迹是 $\sum_{j=0}^m e^{i(m-2j)\theta}$，裂端把 $i\theta$ 换为 $t$；与各自有向分母相乘时除首末项外全部抵消。此法利用实旗空间的两个点，避免重复计算诱导核的迹。
+\end{proofnote}
+
+\begin{theorem}[可约主系列的三个因子]\label{C-rankFactors}
+\uses{C-rankPrincipal,C-compactFormula}
+取整数 $\ell\ge1$、$\epsilon=(-1)^{\ell+1}$。记 $D^+_{\ell+1}$、$D^-_{\ell+1}$ 为 $SO(2)$ 权从 $\ell+1$ 向上、从 $-\ell-1$ 向下步长二的离散系列。在有限长度范畴的 Grothendieck 群中，
+\[
+ [I_{\epsilon,\ell}]=[D^+_{\ell+1}]+[D^-_{\ell+1}]+[\operatorname{Sym}^{\ell-1}(\mathbb C^2)] .
+\]
+在紧模型的权 $j$（$(-1)^j=\epsilon$）上，升降算子的系数可分别选为 $(\ell+1+j)/2$、$(\ell+1-j)/2$。两个尾部各给不可约子模，中间各权在商中连成维数 $\ell$ 的不可约模。取相反诱导规范须重算子商方向。
+\record{C-rankFactors}{Compact-picture raising and lowering computation; Tan--Yao--Yu, Mackey analogy via D-module for SL(2,R), pp. 1750055-10--12, 1750055-15 (different parameter convention)}{characters.rankOneComposition}
+\evidence{derived}
+\audit{本章下标取最低或最高紧型的绝对值；Tan--Yao--Yu 的离散系列下标取 Harish--Chandra 参数。只在上述奇偶格点使用；$\ell=0$ 有极限离散系列，需单列。计算仅用两处系数为零及其余系数非零。}
+\end{theorem}
+\begin{proofnote}{C-rankFactors}{complete}
+\uses{C-rankSlices}
+用 $\mathbb R^2\setminus\{0\}$ 上齐次次数 $-(\ell+1)$ 且有给定奇偶的函数作紧模型，群按自变量的逆矩阵作用。以 $e_j(\theta)=e^{-ij\theta}$ 表示紧权 $j$。取 $H=\operatorname{diag}(1,-1)$，$\exp(-tH)$ 作用于单位向量时，对数半径及角坐标在 $t=0$ 的导数分别为 $-\cos(2\theta)$ 和 $\sin(2\theta)$，所以
+\[
+ d\pi(H)e_j=\tfrac{\ell+1+j}{2}e_{j+2}+\tfrac{\ell+1-j}{2}e_{j-2}.
+\]
+$\mathrm{Lie}(K)$ 与 $H$ 生成实 $\mathfrak{sl}_2$；投影到单个紧型便分离两个方向。格点 $j=\ell+1$ 的降项为零，$j=-\ell-1$ 的升项为零。两个尾部各自稳定，且同一尾部内相邻权间的两个系数均非零。非零子模一旦包含一个权，就包含该尾部的全部紧权。两尾分别具有相应离散系列的最低、最高权；由 $\mathfrak{sl}_2$ 最高权模的唯一简单商（最低权同理）确定同构类，$SO(2)$ 连通保证紧作用相符。中间的商同样不可约，维数为 $\ell$，故为 $\operatorname{Sym}^{\ell-1}$。短正合列给等式。紧模型保留了诱导方向，避免从相反模型误读子商。
+\end{proofnote}
+
+\begin{theorem}[离散系列的两侧导数匹配]\label{C-rankMatching}
+\uses{C-rankFactors,C-compactFormula}
+沿上述两条切片，$D^+_{\ell+1}$ 的紧分子为 $-e^{i\ell\theta}$，$D^-_{\ell+1}$ 的紧分子为 $e^{-i\ell\theta}$。二者裂分子均为 $\operatorname{sgn}(t)e^{-\ell|t|}$。紧端由紧 Cartan 公式按各自参数选正根，再换回同一分母；裂端因行列式负的对角矩阵共轭互换两个离散系列且固定 $a_t$，两者取值相等。从主系列分子减去有限维分子再除二即得裂端公式。在单位元有
+\[
+ F_s(0^+)-F_s(0^-)=2,\qquad F'_c(0)=iF'_s(0^+)=-i\ell .
+\]
+这里紧分子经解析延拓取导数，裂端取右导数的极限。主系列及有限维例子也满足 $F'_c(0)=iF'_s(0^+)$，导数分别为零和 $2i(m+1)$。
+\record{C-rankMatching}{Schmid, Two character identities, (1); C-rankPrincipal and C-rankFactors}{characters.discreteSeriesWallValues}
+\evidence{derived}
+\audit{计算固定旋转方向及有向分母。半正则元素上的其余根因子、覆盖核作用及一般本征分布的充要拼接条件仍由 C-jump 登记。}
+\end{theorem}
+\begin{proofnote}{C-rankMatching}{complete}
+\uses{C-rankPrincipal,C-trace}
+用紧 Cartan 公式的 $q=1$、平凡紧 Weyl 群以及两个互为负的参数，正根改变时同时换回本章所选分母，得到所列两个紧分子。裂端用行列式为负的 $b=\operatorname{diag}(1,-1)$ 共轭：它反转所有紧权并固定 $a_t$，故互换的两个尾部有相同裂端取值。对于 $t>0$，利用三个组成因子的关系和特征标的可加性，这两个裂分子的和是
+\[
+ (e^{\ell t}+e^{-\ell t})-(e^{\ell t}-e^{-\ell t})=2e^{-\ell t}.
+\]
+对 $t<0$ 用有向裂分子的奇性。取单边极限和导数就给匹配式。主系列的裂分子从右边求导在零为零；有限维模从 $\sinh$、$\sin$ 两式分别求导，再乘 $i$ 即匹配。这些论证不调用一般墙条件的充分性。
+\end{proofnote}
+
+\begin{example}[两支极限离散系列的紧型迹边值]\label{C-rankOneAbelBoundary}
+\uses{L-oddWallSplit,C-discreteModelTest}
+在 $SL_2(\mathbb R)$ 的旋转圈以 $\theta\bmod 2\pi$ 和概率 Haar 测度书写紧型迹。取奇主系列零参数的两个极限离散系列 $D_1^\pm$，将其紧型重数看成 Fourier 系数得到分布 $\tau_\pm$。在 $\theta\ne0,\pi$ 处它们分别等于 $\mp(2i\sin\theta)^{-1}$，在全圈上 $\tau_++\tau_-=(\delta_0-\delta_\pi)/2$。
+\record{C-rankOneAbelBoundary}{Wallach I, 5.6.1--4, pp.156--159 for the weight strings; Abel summation here}{character.rankOneAbelBoundary}
+\evidence{derived}
+\audit{这是限制表示的紧型迹。全群上的特征标相加由实际直和给出，此处无需将任意群分布沿环面拉回。}
+\end{example}
+\begin{proofnote}{C-rankOneAbelBoundary}{complete}
+由 \ref{L-oddWallSplit}，两串权为 $\pm(2n+1)$，$n\ge0$，重数各一。乘入 $r^{2n+1}$，$0<r<1$，两级数分别为 $r e^{\pm i\theta}/(1-r^2e^{\pm2i\theta})$。测试函数的 Fourier 系数速降，故 $r\uparrow1$ 时由控制收敛得到所定义的分布。在远离 $0,\pi$ 的紧集上分母一致有界离零，有理函数一致收敛给出所述值。和分布的奇频率系数为一、偶频率系数为零。$\delta_a$ 的第 $j$ 个系数为 $e^{-ija}$，故右端的系数逐个相同。Fourier 系数唯一性完成证明。
+\end{proofnote}
+
+\begin{corollary}[一般判据在本书秩一坐标中的形式]\label{C-rankNormalization}
+\uses{C-hirai,C-rankSlices}
+在 $SL(2,\mathbb R)$ 的单位元墙，按 $e^\alpha(a_t)=e^{2t}$、$e^\beta(k_\theta)=e^{2i\theta}$ 取两端正根并取相容的 Cayley 方向。若 $G$ 不变正则函数满足前两项，则第三项在此墙成立当且仅当 $F'_c(0)=iF'_s(0^+)$。全群判定还须检查另一中心元。
+\record{C-rankNormalization}{Adams--Herb (13.2)--(13.4), condition C3; change of denominator}{characters.rankOneHiraiNormalization}
+\evidence{derived}
+\audit{正侧按 $a_t$ 的 $t>0$。中心平移后在 $-I$ 重取同一局部检验；若规定中心字符，两边同时乘其中心标量。}
+\end{corollary}
+\begin{proofnote}{C-rankNormalization}{complete}
+在裂端 $\Psi_H(a_t)=\operatorname{sgn}(t)e^{-t}F_s(t)$，移位算子为 $\partial_t+1$，故其两侧导数的差是 $2F_s'(0^+)$，因为 $F_s$ 为奇函数。在紧端实根集为空，$\Psi_J(k_\theta)=e^{-i\theta}F_c(\theta)$。若 $K_0=\left.\tfrac{d}{d\theta}k_\theta\right|_0$，则 $\beta^\vee=-iK_0$，$D_{\beta^\vee}^{\rho_J}=-i\partial_\theta+1$。作用于该分子的边值为 $-iF'_c(0)$。代入第三项并消去因子二即得。先保留 $\rho$ 移位再消去指数，能同时校准相位与跳量系数。
+\end{proofnote}
+
+\begin{corollary}[两个秩一中心元的墙匹配]\label{C-rankOneCentralWalls}
+\uses{C-oneRootDerivative,C-cartanMatching,C-rankNormalization,C-hirai}
+在 $SL_2(\mathbb R)$ 取裂 Cartan 与旋转 Cartan，仍用 $\alpha(a_t)=e^{2t}$ 与 $\beta(k_\theta)=e^{2i\theta}$ 的根字符和相容的正系。对 $z=\varepsilon I$，$\varepsilon=\pm1$，置
+\[
+ F_{s,z}(t)=2\sinh(t)\Theta(za_t),\qquad
+ F_{c,z}(\theta)=2i\sin(\theta)\Theta(zk_\theta).
+\]
+设正则数据共轭不变，并满足 \ref{C-hirai} 的前两个条件及给定的精确中心特征。在每个 $z$ 处，HC 引理 35 要求的边值等式与 (20.17) 要求的边值等式均化为
+$F_{c,z}'(0)=iF_{s,z}'(0^+)$。因而通过两个中心元对应的检验后，即满足本群的全部实根墙条件。
+\record{C-rankOneCentralWalls}{Harish--Chandra, Lem. 35 pp.487--488; Adams--Herb 0809.1075v1, Lem. 20.18, Def. 20.19, Thm. 20.23; direct calculation on SL2(R)}{characters.rankOneBothCentralWalls}
+\evidence{derived}
+\audit{这里使用标准二维复化积分的 $\rho$ 字符；$z=-I$ 处两端同取负一。高秩群的 $\varpi_H$ 还含其他根的方向，不能用本算例消去它们。}
+\end{corollary}
+\begin{proofnote}{C-rankOneCentralWalls}{complete}
+取 $A=\operatorname{diag}(1,-1)$ 并令 $k_\theta=\exp(\theta J)$。$\alpha^\vee=A$，$\beta^\vee=-iJ$。两个 Cartan 上的 Killing 型均来自 $B(X,Y)=4\operatorname{tr}(XY)$，故 $B(A,A)=B(-iJ,-iJ)=8$，其根的 Killing 对偶分别为 $A/4$ 与 $-iJ/4$。秩一时全部正根的微分乘积只有这一因子。
+同一复化中的 $\rho$ 字符在 $za_t,zk_\theta$ 上分别取 $\varepsilon e^t,\varepsilon e^{i\theta}$，故 HC 的有向分子分别为 $\varepsilon F_{s,z}$、$\varepsilon F_{c,z}$。两边所需的有向导数连续值的等式为
+$\varepsilon F_{s,z}'(0^+)/4=-i\varepsilon F_{c,z}'(0)/4$。裂端 Weyl 对称使 $F_{s,z}$ 奇，两侧普通导数在有界极限存在时相等。
+对于 Adams--Herb 未乘实根符号的分子，两端分别为 $e^{-t}F_{s,z}$ 与 $e^{-i\theta}F_{c,z}$；移位余根导数为 $e^{-t}F_{s,z}'$ 与 $-ie^{-i\theta}F_{c,z}'$。极限存在性取自 (20.11) 与紧端的解析延拓，于是 (20.17) 与上式相同。简单正实根只有 $\alpha$，其在裂 Cartan 的字符为一恰在 $\pm I$。紧 Cartan 无实根，这两个 Cartan 的共轭类已穷尽本群。于是第三条件再无别处待查，充分性取自 20.23。
+\end{proofnote}
+
+\section{Solving the radial equations in rank one}\label{sec:C-recover}
+
+\begin{theorem}[实特殊线性二阶群的全部精确本征分布]\label{C-slTwoAllEigen}
+\uses{C-rankOneCentralWalls,C-rankSlices,C-hirai,C-unique,R-cartans}
+令 $G=SL_2(\mathbb R)$。固定移位 Casimir 值 $\nu^2$ 及中心元 $-I$ 的平移型 $\epsilon=\pm1$。记 $B(\theta)=F_c(\theta)$，$A(t)=F_s(t)$（$t>0$）。此型的共轭不变本征分布与下述数据线性双射
+\[
+ B''=-\nu^2B,\quad B(\theta+\pi)=-\epsilon B(\theta),\qquad
+ A(t)=a\cosh(\nu t)+\frac{B'(0)}{i}\frac{\sinh(\nu t)}{\nu}.
+\]
+$a$ 任取复数，$\nu=0$ 时商解释为 $t$。因此在 $\nu\ne0$、$\nu\in\mathbb Z$ 且 $\epsilon=(-1)^{\nu+1}$ 时维数三。在 $\nu=0$、$\epsilon=-1$ 时维数二。其余情形均为一。
+\record{C-slTwoAllEigen}{Both rank-one central walls, Adams--Herb 20.23 and the two constant-coefficient differential equations}{characters.slTwoAllEigen}
+\evidence{derived}
+\audit{此处没有附加缓增性或正定性。固定的是 $-I$ 的平移型与微分中心特征这两种不同数据。}
+\end{theorem}
+\begin{proofnote}{C-slTwoAllEigen}{complete}
+旋转 Cartan 无实根，第二条解析延拓条件使 $B$ 解析穿过全部 $\pi\mathbb Z$。分母随半转变号，给所写准周期。裂端负半轴由奇性确定，负实特征值分支按 $\epsilon$ 平移。单位元处的匹配给 $A'(0^+)=B'(0)/i$，故解常微分方程只余 $a=A(0^+)$。在 $-I$ 采用平移的局部分母，两侧导数同时乘 $\epsilon$，故不再添条件。
+
+反过来，这两类 Cartan 上所给数据与各自的实 Weyl 群相容，除以有向分母得到全正则集的共轭不变解析函数。径向中心由一个二次元生成，两墙条件均满足，故 \ref{C-hirai} 给唯一分布。$\nu\ne0$ 时两个紧端解为 $e^{\pm i\nu\theta}$，某一个符合准周期就要求 $e^{i\pi\nu}=-\epsilon$，此时两者均可用。零参数时 $B$ 仿射，周期迫使常数，半转再给 $\epsilon=-1$ 或 $B=0$。加上独立的 $a$ 即得维数。
+\end{proofnote}
+
+\begin{corollary}[按实际表示取基及读出重数]\label{C-slTwoCharacterBasis}
+\uses{C-slTwoAllEigen,C-rankPrincipal,C-rankFactors,C-rankMatching,L-oddWallSplit,C-linearDictionary}
+一维情形以 $I_{\epsilon,\nu}$ 的特征标为基。三维情形取 $\ell=|\nu|$，以 $D^+_{\ell+1},D^-_{\ell+1},\operatorname{Sym}^{\ell-1}\mathbb C^2$ 的特征标为基。若
+$B=b_+e^{i\ell\theta}+b_-e^{-i\ell\theta}$，其三个坐标依次为
+\[
+ m_+=m_f-b_+,\qquad m_-=m_f+b_-,\qquad
+ m_f=(a+b_+-b_-)/2 .
+\]
+二维情形以奇零主系列的两个极限离散系列的特征标为基。对实际有限长度模，上述简单基中的坐标是非负整数。
+\record{C-slTwoCharacterBasis}{Rank-one solutions and actual composition factors; principal series ladder and character independence}{characters.slTwoCharacterBasis}
+\evidence{derived}
+\audit{只给紧端 $B$ 少一个自由度。即便全部坐标已知，非分裂扩张也不能由迹区分。}
+\end{corollary}
+\begin{proofnote}{C-slTwoCharacterBasis}{complete}
+主系列的 $a=2$，$B=0$，故确实给非零方向。一维情形它若有不同的简单因子便与独立性矛盾，且其每个紧权重数为一，故自身简单。三维情形三个基元的 $(a,b_+,b_-)$ 分别为 $(1,-1,0),(1,0,1),(0,1,-1)$，解方程得到公式。二维情形由 \ref{L-oddWallSplit} 给两个不同简单模，它们有同一指定中心数据，独立性和维数即给基。若在这些基外还存在同参数简单模，其特征标将违反独立性。故所求坐标正是合成重数。
+\end{proofnote}
+
+\begin{theorem}[由负室特征标恢复最低同调指数]\label{C-osborneRecovery}
+\uses{C-osborne,C-osborneDomain,C-leading,C-homology,C-exponents}
+在连通线性实半单群取极小抛物 $P=MAN$，$M=Z_K(A)$ 紧。写 $H_j(\mathfrak n,V)_\nu$ 为微分广义权 $\nu+\rho_P$ 的部分，记
+$E_\nu=\sum_j(-1)^j[H_j(\mathfrak n,V)_\nu]$ 为虚 $M$ 模。对 $a=\exp H\in A^-$，有
+\[
+ e^{-\rho_P(H)}d_P(ma)\theta_V(ma)
+   =\sum_{\nu}e^{\nu(H)}\operatorname{tr}_{E_\nu}(m)
+\]
+（先在 $G$ 正则处取值）。左侧决定所有 $E_\nu$。以 \ref{C-leading} 的偏序取非零 $E_\nu$ 中极小的下标，恰为 $H_0$ 的极小下标，且此时 $E_\nu=[H_0(\mathfrak n,V)_\nu]$。
+\record{C-osborneRecovery}{Hecht--Schmid (1983), Prop. 2.32 p.60, Thm. 3.6 and Lem. 3.11 pp.64--66; extraction by compact orthogonality}{characters.osborneRecovery}
+\evidence{derived}
+\audit{恢复的是广义权空间作为 $M$ 模的重数。$A$ 的幂零块、各次高同调和单个矩阵系数的对数幂不可从交错迹读出。}
+\end{theorem}
+\begin{proofnote}{C-osborneRecovery}{complete}
+极小 Levi 的同调模有限维。事实上有限生成元只涉及有限个 $M$ 型，而包络代数中 $\mathfrak a$ 与 $M$ 交换，$\mathfrak m$ 保持各型，容许性使每型有限维。每个广义权上的 $a$ 为指数乘幺幂矩阵，幺幂部分保持每个 $M$ 等型分量且作用在重数空间，故取迹只见该空间的维数。代入 Osborne 公式即得等式。
+
+对固定严格负室 $H$，非 Levi 根方向无特征值一，故在 $M$ 的正则元先得到右侧函数，按右侧有限和连续延至全 $M$。按紧群字符正交对每个 $M$ 型取系数，再选一条分离所有不同指数的负室射线。不同复指数的一元指数函数线性无关，由在同一点逐次微分所得 Vandermonde 行列式可知。对两种可能的有限展开用它们并集选择射线，故系数唯一。最后任一正次同调权下方均有严格更小的零次权。所有零次极小权遂无抵消，其余权下方至少有一个这样的幸存者。
+\end{proofnote}
+
+\section{Kernel characters on the rotation cover}\label{sec:X-allRotationSectors}
+
+\begin{example}[旋转圈任意有限覆盖的非平凡扇区]\label{X-allRotationSectors}
+\uses{X-sectorOnOrbit,X-untwistedSectorList,X-metaplecticOpen}
+对 $SL_2(\mathbb R)$ 的连通 $q$ 重覆盖，$q\ge2$，取旋转群的复代数覆盖 $s\mapsto s^q$。在 $\mathbb P^1$ 上未扭曲，取精确中心特征 $\lambda=\rho$ 和这一强等变 HC 对。每个非平凡核字符 $\eta:\mu_q\to\mathbb C^\times$ 恰有两个简单对象。两者都是开轨道的中间延拓的截面，且两个闭点都不能贡献这种对象。
+\record{X-allRotationSectors}{Direct torus action on the rank-one flag; X-coverEquivalence at the untwisted parameter}{geometry.allRotationSectors}
+\evidence{derived}
+\audit{这里是代数对的简单对象计数。非平凡字符可有非平凡核，读作指定扇区；只有忠实核字符才检测每个覆盖层。}
+\end{example}
+\begin{proofnote}{X-allRotationSectors}{complete}
+在旋转特征基底中开轨道坐标变换为 $z\mapsto s^{2q}z$（取倒数坐标只换号）。故开轨道稳定子是 $\mu_{2q}$，两个固定点的稳定子均为整个 $\mathbb C^\times$。后者连通，前引理排除其上的非平凡核型。$\mu_{2q}$ 的角色 $s\mapsto s^j$ 以 $j\bmod 2q$ 编号，限制到 $\mu_q$ 取 $j\bmod q$，恰有两个延拓。在未扭曲的旗簇上 $\widehat K$ 经底环面作用，算子层和全局算子为该代数作用的自然推送；张量局部化与截面具有复合相容性，微分通过导出的向量场作用，与未覆盖强等变规范一致。两个不同的中间延拓于是有互异且简单的整体截面。为独立验证本扇区没有额外简单模，取 $[H,X]=2X$、$[H,Y]=-2Y$、$[X,Y]=H$；实际紧权 $j\in\mathbb Z$ 的 $H$ 权是 $w=j/q$，$X$ 使 $j$ 增加 $2q$。$\lambda=\rho$ 时 Casimir $H^2+2H+4YX$ 与平凡模同值零。故 $YX$ 在该权上为 $-w(w+2)/4$，$XY$ 为 $-w(w-2)/4$。固定非平凡核字符使 $j\bmod q$ 非零，所有 $w$ 均非整数，所有相邻升降互逆到非零标量。从任一非零权向量沿两向生成，每一权处只得一条线，因为任意反向折返都化为上述标量。在简单模中这已张成全模。在一条链上取基使所有 $X$ 为单位移位后，$Y$ 系数由 Casimir 唯一确定。每个 $j\bmod q$ 恰有两个 $j\bmod 2q$ 的链，故至多两个同构类，与前面构造的两个相合。
+\end{proofnote}
+
+\section{Principal parts and singular central fibers}\label{sec:X-resonantBoundary}
+
+\begin{proposition}[共振系数在两个闭点的子商]\label{X-resonantBoundary}
+\uses{X-intermediateImage,X-pointSections,X-weightModel}
+令 $B=\{0,\infty\}$，$j:Q=\mathbb P^1\setminus B\hookrightarrow\mathbb P^1$，$d\in\mathbb Z$。对作用在线丛 $A=\mathcal O(d)$ 上的算子层，取开轨道系数 $A|_Q$。置 $D_x=A(*x)/A$、$D_B=D_0\oplus D_\infty$。标准到余标准的自然映射有四项正合列
+\[
+ 0\longrightarrow D_B\longrightarrow j_!(A|_Q)\longrightarrow
+ j_*(A|_Q)\longrightarrow D_B\longrightarrow0 .
+\]
+中间的像为 $A$，由此截出的两条短正合列在每个边界点附近均不劈裂。
+\record{X-resonantBoundary}{Principal parts on a curve and holonomic duality; compare HTT, section 3.4 (minimal extensions)}{geometry.resonantBoundary}
+\evidence{derived}
+\audit{这里 $j_!,j_*$ 使用相应 holonomic 微分模的约定。整扭曲与其不共振的另一个中心奇偶须分别计算。}
+\end{proposition}
+\begin{proofnote}{X-resonantBoundary}{complete}
+先用张量 $A$ 的等价把普通左微分模运到本扭曲范畴。在普通范畴中 $j_*\mathcal O_Q=\mathcal O(*B)$，这是沿除子局部化，由开嵌入的仿射性没有正次直像。普通函数注入其中，商是两点处的主部直和。在点的局部参数 $u$ 下，每个主部由有限个 $u^{-n}$（$n\ge1$）张成，模正则函数取商；$u^{-1}$ 被 $u$ 消灭，其反复求导给所有阶，故为点的简单直像。商的两项支撑不交。局部化模内 $u$ 可逆，故点模到局部化模没有非零映射，局部短列不分裂。普通 holonomic 对偶交换 $j_*$ 与 $j_!$，并固定平凡联络及点的平凡系数直像，得到另一条不分裂短列。两个箭头经平凡联络拼合，在开集上为恒等，即为自然的标准到余标准映射。最后张量 $A$，两端点模同时张量 $A$；此步保留线丛的等变结构，无需假设 $A$ 在扭曲范畴中有通常线丛意义的自对偶。
+\end{proofnote}
+
+\begin{theorem}[零参数上的自然映射在截面中消失]\label{X-wallSections}
+\uses{X-resonantBoundary,X-vanishingExample,X-weightModel,L-oddWallSplit}
+取 $d=-1$，即无穷小特征 $t\rho=0$。上一条的 $A|_Q$ 对应奇中心型。标准与余标准的整体截面各同构于奇主系列的两个极限离散系列直和，但自然映射在截面上是零。两个边界点的简单对象分别实现最低实际紧权 $+1$ 和最高实际紧权 $-1$ 的简单模。
+\record{X-wallSections}{Direct principal-part computation at d=-1; Wallach I, section 5.6 for the analytic summands}{geometry.wallSections}
+\evidence{derived}
+\audit{这是两个非零模间指定箭头的计算，不能由它们有相同的组成因子来判定。正室 $t>0$ 的唯一标准商判据在此失去其参数前提。}
+\end{theorem}
+\begin{proofnote}{X-wallSections}{complete}
+两个仿射图上分别取线丛框架，$e_\infty=z^{-1}e_0$。以 $e_0$ 为单位，第一图的正则截面由非负次幂张成，第二图在交集上的截面由负次幂张成。两者交为零，和为全部 Laurent 多项式，所以 $H^0(A)=H^1(A)=0$。对前条的两条短正合列取上同调，分别得到 $\Gamma j_!\simeq\Gamma D_B$ 和 $\Gamma j_*\simeq\Gamma D_B$，中间的指定箭头因经 $\Gamma A$ 而为零。具体在 $\Gamma j_*$ 上以 $v_n=z^ne_0$ 为基，有 $Hv_n=(-1-2n)v_n$，$Ev_n=nv_{n-1}$，$Fv_n=(-1-n)v_{n+1}$。$n<0$ 的主部映到 $D_0$，$n\ge0$ 的主部映到 $D_\infty$。两串在内端截断，串内系数都不消失，故各自简单。由 \ref{X-weightModel} 这正是零参数奇主系列，\ref{L-oddWallSplit} 给其解析实现。
+\end{proofnote}
+
+\begin{theorem}[所有有限旋转覆盖的奇异精确中心纤维]\label{X-singularRotationFibre}
+\uses{X-wallSections,X-allRotationSectors,X-weightModel,L-evenWallScalar}
+仍取 $t=0$，令 $\widehat K=\mathbb C^\times\to SO(2,\mathbb C)$ 为 $s\mapsto s^q$，$q\ge1$。在这个代数 HC 对中，精确奇异中心特征的简单模按覆盖核 $\mu_q$ 分型。在平凡核型有三种，分别是不可约偶主系列和两个奇权极限离散系列。在每个非平凡核型恰有两个简单模，均由不同的无共振开轨道系数的清洁延拓取截面得到。
+\record{X-singularRotationFibre}{Direct sl2 Casimir and twisted flag-line calculation; compare HMSW II, section 4 and Wallach I, 5.6 for q=1}{geometry.singularRotationFibre}
+\evidence{derived}
+\audit{固定的作用是复化旋转圈在旗直线上的代数作用，扭曲为 $\mathcal O(-1)$ 的算子层。简单对象的穷尽可在代数对中直接证明，无须假设奇异局部化给出原范畴等价。}
+\end{theorem}
+\begin{proofnote}{X-singularRotationFibre}{complete}
+实际紧权 $j\in\mathbb Z$ 的 $H$ 权为 $w=j/q$。令 $[H,E]=2E$、$[H,F]=-2F$、$[E,F]=H$。奇异中心商中 $H^2+2H+4FE=-1$，故 $FE$ 在权 $w$ 上为 $-(w+1)^2/4$，$EF$ 为 $-(w-1)^2/4$。指定核型就是固定 $j\bmod q$，一条升降链是 $j\bmod 2q$。在非平凡核型两条链上的 $w$ 都非整数，边边可逆到非零标量。平凡核型的偶权链同样如此。由任一权向量生成，任意升降词都可消去折返，故每一权只张成一条线。简单时已得全模，选基使各个非零升算子系数为一后，所有降系数均由中心商确定。只余平凡核型的奇权链在 $-1,1$ 间断开：若从 $w=-1$ 处某向量升至非零的 $+1$ 权向量，所得向量必被 $F$ 杀死；其生成子模只有正权，故原模不可能简单。反向同理。简单奇权模恰为两条半链，存在性见 \ref{X-wallSections}。
+
+对每条无断边的链，还可直接构造其几何实现。在开轨道以局部框架记 $z\partial_z u=b u$，取 $b=(-1-w)/2$。相应 $H=-2z\partial_z-1$ 给 $H$ 权 $w$；令环面在 $u$ 上按整数 $j$ 作用，在 $z$ 的幂上按实际函数权作用，微分相容成立。$z^n u$ 的指数是 $b+n$，在 $\zeta=1/z$ 图用扭曲转移后指数模整数为 $-1-b$。两端指数皆非整数，故穿孔圆盘的单值化减一可逆，两个延拓等于中间延拓，整体截面是全部 $z^n u$，恰给上述一条链。平凡核的偶权链与 \ref{L-evenWallScalar} 一致。奇权剩下的共振开系数的中间延拓截面为零，其两个几何边界点已各给一个半链。这样在全部核型中同时检验了开限制与截面消失。
+\end{proofnote}
+
+\section{Nonintegral twists on finite rotation covers}\label{sec:X-nonintegralStrings}
+
+\begin{theorem}[按断边列尽非整精确中心纤维]\label{X-nonintegralStrings}
+\uses{R-principalLattice,R-principalLadder,X-singularRotationFibre}
+取 $q$ 重连通覆盖、实际旋转圈的代数复化 $s\mapsto s^q$，在其代数 HC 对中固定精确 Casimir 值 $t^2-1$，其中 $t\in\mathbb C\setminus\mathbb Z$。实际整数紧权 $j$ 的 $H=-iJ$ 权记为 $w=j/q$。每个核字符固定 $j\bmod q$，分成两条格 $C=b+2\mathbb Z$，$qb\in\mathbb Z$。一条格上，每两个相邻权之间连边，但删去所有从 $c$ 到 $c+2$ 且 $c=-1+t$ 或 $-1-t$ 的边。简单模与剩下的连通段逐一对应，支撑恰为该段，每权一次。因 $t$ 非整，每格至多删一边。固定核字符的简单模总数是二加上落在这个扇区的断边数。
+\record{X-nonintegralStrings}{Direct sl2 Casimir and weight-module computation in the finite-cover compact convention}{geometry.nonintegralRotationStrings}
+\evidence{derived}
+\audit{若 $qt$ 不是整数，全覆盖都无断边。若 $qt$ 为整数，两个断点各出现一次；当且仅当 $qt$ 是整数且 $2t$ 是奇整数，两断点才同时出现并位于同一核扇区的不同格上。这里只对实际等变紧型取 $j\in\mathbb Z$。}
+\end{theorem}
+\begin{proofnote}{X-nonintegralStrings}{complete}
+置 $E=X_+/2,F=X_-/2$，则 $[E,F]=H$，二者使 $w$ 各改变二。在 $w$ 权处 $H^2+2H+4FE=t^2-1$ 给 $FE=(t^2-(w+1)^2)/4$，在邻接的 $w+2$ 权处 $EF$ 是同一标量。若非零，升降互逆到标量。在断边，若有向右的非零像，它被 $F$ 杀死，从像向量生成的子模全在右段；向左的非零像同样生成左段的子模。这由包络代数的重排可见，或把升降词中的折返用中心等式删去。两边都有支撑便与简单性矛盾。两方向都为零时两段是直和。在任一剩余段，从一个权向量出发生成的模在各权至多一维，且值由连通性处处非零，简单时该子模就是全模。沿段选基使非零的 $E$ 系数为一，再把 $F$ 取为相应的折返标量，端点越界取零。由两相邻折返标量之差等于 $w$ 可验 $[E,F]=H$，从而得到一个实际简单模且至多一个，$q w$ 为整数给出代数紧群作用。两个候选断点相差 $2t$，故非整 $t$ 时不能在同一格。计数随之成立。
+\end{proofnote}
+
+\begin{proposition}[相反参数在断边的两个交织映射]\label{X-nonintegralArrows}
+\uses{X-nonintegralStrings,R-principalLadder}
+用 \ref{R-principalLadder} 的归一化右平移诱导，固定 $C=b+2\mathbb Z$、$\eta=e^{i\pi b}$，简记紧有限模 $I_+=I(\eta,t)$ 与 $I_-=I(\eta,-t)$。无断边时两模之间的非零交织都是同构。若唯一断边在 $c$，记左右简单段为 $L$（$w\le c$）与 $R$（$w\ge c+2$）。$c=t-1$ 时 $I_+$ 是以 $R$ 为子模、$L$ 为商的非分裂扩张，$I_-$ 的子商次序反转。$c=-1-t$ 时交换 $L,R$。每个方向的交织空间均一维，其非零映射把源的简单商同构到靶的简单子模；有断边时两个方向的复合均为零。
+\record{X-nonintegralArrows}{Finite-cover compact picture; weight-by-weight intertwining recurrence}{geometry.nonintegralStandardArrows}
+\evidence{derived}
+\audit{$\operatorname{Re}t>0$ 时 $I_+$ 是正室所用的标准族。此处求代数 HC 对的全部交织；亚纯交织积分在极点的取值还须指定标量归一化。}
+\end{proposition}
+\begin{proofnote}{X-nonintegralArrows}{complete}
+在 $I(\eta,s)$ 的权 $w$ 上，升系数为 $(1+s+w)/2$，降系数为 $(1+s-w)/2$。当 $c=t-1$，$I_+$ 在断边向右非零、向左为零，$I_-$ 在该边仅向左非零；$c=-1-t$ 的两方向对换。子模及商由此读出。权空间一维，子模的补若存在，只能取另一段全部权空间，但非零跨边映射使此段不稳定。交织在各权取标量 $a_w$。由 $E$ 得 $(1+t+w)a_{w+2}=(1-t+w)a_w$，非断边上双向递推且与 $F$ 相容，因为折返标量对两参数相同。无断点时选一项确定全体非零项。有断点时，一个端点的系数被迫为零，该侧全零；另一侧可任取一项再递推。跨边的降算子等式给同一条件。因此两个非零映射的像、核恰是上述段，其复合为零。
+\end{proofnote}
+
+\begin{theorem}[非整参数开轨道的标准层与正室商]\label{X-coverPositiveFibre}
+\uses{X-nonintegralArrows,X-weightModel,X-intermediateImage,X-resonantBoundary,R-principalLadder}
+在前条的每一条格 $C$，置 $d=t-1$。取旗直线 $\mathbb P^1$ 上具有 \ref{X-weightModel} 所给阶一算子转移的扭曲，令开轨道系数有实际 $\widehat K$ 权格 $qC$。则开直像的截面为 $I_-$。其简单中间延拓的截面在无断边时为全 $I_-$，有断边时为 $I_-$ 的唯一简单子模，即 $I_+$ 的唯一简单商。当 $c=t-1$ 时另一因子是 $0$ 点的主部；当 $c=-1-t$ 时是 $\infty$ 点的主部。对 $\operatorname{Re}t>0$ 这就按实际旗轨道和给定中心型认出了非整正室参数的标准商，连同上条点模给出该精确中心纤维的全部简单对象。
+\record{X-coverPositiveFibre}{Direct twisted flag charts and finite-cover compact model; X-weightModel with fractional compact weights}{geometry.coverPositiveFibre}
+\evidence{derived}
+\audit{此处在开轨道及两个旗坐标图直接给扭曲算子和实际紧群作用。非整 $d$ 时没有使用次数为 $d$ 的代数线丛。两处同时共振是整参数现象，需另作两点计算。}
+\end{theorem}
+\begin{proofnote}{X-coverPositiveFibre}{complete}
+选旗坐标使 $H=-2z\partial_z+d$，两个根算子在该模型上写作 $\partial_z$ 和 $-z^2\partial_z+d\cdot z$。给定 $w_0\in C$，令开轨道局部框架 $u$ 满足 $z\partial_z u=\beta u$，其中 $\beta=(d-w_0)/2$；在 $u$ 上以整数 $qw_0$ 作实际紧群权。于是 $z^nu$ 的 $H$ 权为 $w=w_0-2n$。这些单项式给全部开直像截面。向权 $w+2$、$w-2$ 的系数分别是 $(d-w)/2$、$(d+w)/2$。它们恰与 \ref{R-principalLadder} 中 $s=-t$ 的升降系数同时变号；在单项式与紧图像权基的对应上乘 $(-1)^n$ 即将两者交织，所给核型与相差二的单位旋转字符均保留。
+
+$0$ 端指数是 $\beta$，$\infty$ 端按扭曲转移为 $d-\beta$，均只需模整数。$\beta$ 整当且仅当 $C$ 含 $t-1$；$d-\beta$ 整当且仅当 $C$ 含 $-1-t$。两个指数均非整时，各点的单值化减一可逆，延拓清洁。只有一端整时，该端用整次幂代数换基后取正则格，另一端仍清洁。所得模是中间延拓：共振端的正则格是光滑曲线上的简单联络，没有点子模或点商，另一端的清洁延拓也没有边界子商。共振在 $0$ 时保留 $\beta+n\ge0$ 的单项式，即 $w\le d$，商是该点的负次主部。共振在 $\infty$ 时保留 $d-\beta-n\ge0$，即 $w\ge-d$，商是无穷点主部。每个局部主部只含有限个负次项，可逐项用全局的 $z^nu$ 代表，故对整体截面上述商仍为相应点模的全部截面。现在与 \ref{X-nonintegralArrows} 的两个非分裂扩张比较，正好是由 $I_+$ 向 $I_-$ 的非零交织的像。另一半段由点模实现。用 \ref{X-nonintegralStrings} 的权链穷尽，不需一般几何分类。
+\end{proofnote}
+
+\begin{example}[双覆盖第二个半整壁的两个正室商]\label{X-secondGenuineWall}
+\uses{X-coverPositiveFibre,X-nonintegralArrows,R-signatureRatio,R-principalLadder}
+取 $q=2,t=3/2$ 和非平凡核型。$I(i,t)$ 的简单商是最高 $H$ 权 $1/2$ 的模，其子模的最低权为 $5/2$；$I(-i,t)$ 的简单商是最低权 $-1/2$ 的模，其子模的最高权为 $-5/2$。两个简单商均不容许正定不变 Hermitian 型。
+\record{X-secondGenuineWall}{Direct rank-one computation at the second half-integral wall}{geometry.secondGenuineWall}
+\evidence{derived}
+\audit{两个格在中心元 $\tilde r(\pi)$ 上的标量不同，在覆盖核上同为非平凡字符。上述结论只说此实参数处指定的两个正室商。}
+\end{example}
+\begin{proofnote}{X-secondGenuineWall}{complete}
+两个断边起点是 $1/2$ 与 $-5/2$，分别落在 $1/2+2\mathbb Z$ 与 $-1/2+2\mathbb Z$ 上。应用前条的两个子商次序，即得四个端权。对于间接的酉化检验，在 \ref{R-principalLadder} 的实 Lie 代数基中 $X_+$ 与 $X_-$ 共轭，故正定不变型必满足 $E^*=-F$。第一简单商的最高权向量 $v$ 满足 $Ev=0$，因 $EFv=Hv$ 而有 $\|Fv\|^2=-\tfrac12\|v\|^2$。第二商的最低权向量 $u$ 满足 $Fu=0$，因 $FEu=-Hu$ 同样得到 $\|Eu\|^2=-\tfrac12\|u\|^2$。两式都与正定性矛盾。
+\end{proofnote}
