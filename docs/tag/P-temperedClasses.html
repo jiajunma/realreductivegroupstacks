@@ -9,6 +9,16 @@
 <p><strong>适用边界与待核项：</strong>使用非退化的写法。追溯第一篇的平移计算时应采用 1984 年印刷勘误 p.639 替换 1982 年 p.420。14.1 的离散系列诱导不相交性用于判别等价，已有一个平方维数公式还不能给参数穷尽。</p>
 </div><aside class="proof" id="proof:P-temperedClasses"><h3>文献证明 · <a href="P-temperedClasses.html">P-temperedClasses</a></h3>
 <p>Knapp–Zuckerman II 14.2 的存在性先用第一篇及 II §12 把不可约缓增特征标写成非退化基本数据；由 P-multiplicity 其 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math> 群必须平凡。反向，从非退化且 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math> 平凡得到不可约，缓增性则用其在离散系列诱导中的出现。要比较两组得到同一不可约类的数据，原文把它们嵌入离散系列诱导，并调用 14.1 的不相交定理后逐级恢复 Cartan 与室数据。这里依赖的是这个恢复步骤，不能只从“出现在同一诱导中”推出等价。</p>
-</aside><footer><p>来源 <a href="../book.html#source-72cbe537d34727625cb0">Knapp--Zuckerman II (1982), Thm. 14.1 and Thm. 14.2, pp.483--484</a> · 拟用名 <code>spectral.temperedParameterEquivalence</code></p><p class="prerequisites"><b>直接前项</b> <a href="P-completeReduction.html">P-completeReduction</a>、<a href="P-multiplicity.html">P-multiplicity</a>、<a href="L-tempered.html">L-tempered</a></p><nav aria-label="条目导航"><a href="P-completeReduction.html" rel="prev">上一项 P-completeReduction</a> · <a href="P-centralCoefficient.html" rel="next">下一项 P-centralCoefficient</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-72cbe537d34727625cb0">Knapp--Zuckerman II (1982), Thm. 14.1 and Thm. 14.2, pp.483--484</a> · 拟用名 <code>spectral.temperedParameterEquivalence</code></p><p class="prerequisites"><b>直接前项</b> <a href="P-completeReduction.html">P-completeReduction</a>、<a href="P-multiplicity.html">P-multiplicity</a>、<a href="L-tempered.html">L-tempered</a></p><nav aria-label="条目导航"><a href="P-completeReduction.html" rel="prev">上一项 P-completeReduction</a> · <a href="P-centralCoefficient.html" rel="next">下一项 P-centralCoefficient</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{theorem}[用平凡 R 群筛选缓增参数]\label{P-temperedClasses}
+\uses{P-completeReduction,P-multiplicity,L-tempered}
+在 Knapp--Zuckerman 的连通线性紧中心群类，每个不可约缓增特征标可写作非退化数据的基本特征标，其 $R$ 群平凡；反之每个这样的基本特征标均为不可约缓增特征标。两组这样的数据给出同一不可约类当且仅当存在同一个 $k\in K$ 共轭全部数据，包括 Levi、裂分量、紧 Cartan、离散权、室、群字符及连续参数。
+\record{P-temperedClasses}{Knapp--Zuckerman II (1982), Thm. 14.1 and Thm. 14.2, pp.483--484}{spectral.temperedParameterEquivalence}
+\evidence{source}
+\audit{使用非退化的写法。追溯第一篇的平移计算时应采用 1984 年印刷勘误 p.639 替换 1982 年 p.420。14.1 的离散系列诱导不相交性用于判别等价，已有一个平方维数公式还不能给参数穷尽。}
+\end{theorem}
+
+\begin{proofnote}{P-temperedClasses}{reference}
+Knapp--Zuckerman II 14.2 的存在性先用第一篇及 II §12 把不可约缓增特征标写成非退化基本数据；由 P-multiplicity 其 $R$ 群必须平凡。反向，从非退化且 $R$ 平凡得到不可约，缓增性则用其在离散系列诱导中的出现。要比较两组得到同一不可约类的数据，原文把它们嵌入离散系列诱导，并调用 14.1 的不相交定理后逐级恢复 Cartan 与室数据。这里依赖的是这个恢复步骤，不能只从“出现在同一诱导中”推出等价。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

@@ -1,0 +1,21 @@
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注记}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{problem}[theorem]{比较问题}
+\newcommand{\prooflink}[1]{\ifcsname r@proof:#1\endcsname\quad\hyperref[proof:#1]{论证}\fi}
+\newcommand{\record}[3]{\par\smallskip\noindent{\small 编号 \texttt{#1}\quad 来源 \textnormal{\detokenize{#2}}\quad 拟用名 \texttt{\detokenize{#3}}\prooflink{#1}}}
+\newcommand{\audit}[1]{\par\noindent{\small 适用边界与待核项：#1}}
+\newcommand{\evidence}[1]{\par\noindent{\small 证据标记：\texttt{#1}}}
+\newenvironment{proofnote}[2]
+  {\par\medskip\phantomsection\label{proof:#1}\noindent\textbf{\hyperref[#1]{\texttt{#1}} 的论证}\quad\texttt{#2}\par\nobreak}
+  {\par\smallskip}
+\title{实约化群的结构、特征标与表示}
+\author{项目 Blueprint}
+\date{}

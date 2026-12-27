@@ -11,6 +11,22 @@
 <p><strong>适用边界与待核项：</strong>左端取通常上同调层，右端取 Lie 代数同调。次数平移用去零线丛的复维数，比旗簇的复维数大一。任取另一个 Borel 时，测试的字符与根基都可能改变。</p>
 </div><aside class="proof" id="proof:B-enhancedFlagHomology"><h3>文献证明 · <a href="B-enhancedFlagHomology.html">B-enhancedFlagHomology</a></h3>
 <p>这是 ABV 命题 17.11，原书说明证明平行于其文献 [55] 命题 4.1 而略去。17.10 先把待测的纤维表示定位到 Cartan 的极限特征。17.11 比较的是这一指定型的逐次重数，不能仅由两端 Euler 数相等反推。对偶标准模的另一个校验来自 16.21(a,b)：配套的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>κ</mi><mi>Λ</mi></msub><annotation encoding="application/x-tex">\kappa_\Lambda</annotation></semantics></math> 在同标签的对偶标准模中只出现一次，次数为 17.9 给出的轨道余维，在其余标准极限特征标记的对偶标准模中不出现。</p>
-</aside><footer><p>来源 <a href="../book.html#source-f491f21b75f8eaae0e0a">ABV (1992), Props. 16.21 and 17.11, pp. 186--187 and 193--194</a> · 拟用名 <code>abv.enhancedFlagHomology</code></p><p class="prerequisites"><b>直接前项</b> <a href="B-enhancedFlagTest.html">B-enhancedFlagTest</a></p><p class="dependents"><b>用作前项的条目</b> <a href="B-simpleFlagFingerprint.html">B-simpleFlagFingerprint</a></p><nav aria-label="条目导航"><a href="B-enhancedFlagTest.html" rel="prev">上一项 B-enhancedFlagTest</a> · <a href="B-simpleFlagFingerprint.html" rel="next">下一项 B-simpleFlagFingerprint</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-f491f21b75f8eaae0e0a">ABV (1992), Props. 16.21 and 17.11, pp. 186--187 and 193--194</a> · 拟用名 <code>abv.enhancedFlagHomology</code></p><p class="prerequisites"><b>直接前项</b> <a href="B-enhancedFlagTest.html">B-enhancedFlagTest</a></p><p class="dependents"><b>用作前项的条目</b> <a href="B-simpleFlagFingerprint.html">B-simpleFlagFingerprint</a></p><nav aria-label="条目导航"><a href="B-enhancedFlagTest.html" rel="prev">上一项 B-enhancedFlagTest</a> · <a href="B-simpleFlagFingerprint.html" rel="next">下一项 B-simpleFlagFingerprint</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{proposition}[茎的普通上同调与 Borel 同调重数]\label{B-enhancedFlagHomology}
+\uses{B-enhancedFlagTest}
+沿用上条。给定有限长度 HC 模 $V$，记其解层为 $P_V$；给定轨道 $S$ 及其 genuine 简单局部系统 $\mathcal V$。依 ABV 17.9--11 为之选择 $T_{\mathbb R}$、Borel 的幂零根基 $\mathfrak n$ 及其对应极限特征 $\Lambda$。令 $\kappa_\Lambda=\Lambda_{\mathrm{can}}\otimes\rho(\mathfrak n)$，用原文的半和扭转。对每个整数 $i$，
+\[
+ [\,\mathcal H^i(P_V)|_S:\mathcal V\,]
+ =
+ [\,H_{i+\dim_{\mathbb C}Y}(\mathfrak n,V):\kappa_\Lambda\,].
+\]
+右侧在 $(\mathfrak t,T_{\mathbb R}\cap K_{\mathbb R})$ 范畴取组成重数。负同调次数按零计。
+\record{B-enhancedFlagHomology}{ABV (1992), Props. 16.21 and 17.11, pp. 186--187 and 193--194}{abv.enhancedFlagHomology}
+\evidence{source}
+\audit{左端取通常上同调层，右端取 Lie 代数同调。次数平移用去零线丛的复维数，比旗簇的复维数大一。任取另一个 Borel 时，测试的字符与根基都可能改变。}
+\end{proposition}
+
+\begin{proofnote}{B-enhancedFlagHomology}{reference}
+这是 ABV 命题 17.11，原书说明证明平行于其文献 [55] 命题 4.1 而略去。17.10 先把待测的纤维表示定位到 Cartan 的极限特征。17.11 比较的是这一指定型的逐次重数，不能仅由两端 Euler 数相等反推。对偶标准模的另一个校验来自 16.21(a,b)：配套的 $\kappa_\Lambda$ 在同标签的对偶标准模中只出现一次，次数为 17.9 给出的轨道余维，在其余标准极限特征标记的对偶标准模中不出现。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

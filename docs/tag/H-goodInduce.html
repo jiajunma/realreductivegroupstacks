@@ -9,6 +9,17 @@
 <p><strong>适用边界与待核项：</strong>在此处无需诱导模不可约。传递标准模的唯一整体化尚不能直接传给任意子商。</p>
 </div><aside class="proof" id="proof:H-goodInduce"><h3>文献证明 · <a href="H-goodInduce.html">H-goodInduce</a></h3>
 <p>BK 命题 9.6 先把 Levi 上的不可约输入嵌入其极小主系列。分步诱导在紧模型中给 Hilbert 嵌入，并用紧模型识别目标整体化；再用逆否与极小、极大整体化的对偶比较闭合两端。采用这一结果是为了在 H-global 中使用群的真实标准模，并保留对所有复参数的结论。</p>
-</aside><footer><p>来源 <a href="../book.html#source-e0801521c3170c44fb9d">Bernstein--Krotz 0812.1684v3, Prop. 9.6</a> · 拟用名 <code>modules.goodParabolicInduction</code></p><p class="prerequisites"><b>直接前项</b> <a href="H-minimal.html">H-minimal</a>、<a href="L-induce.html">L-induce</a>、<a href="H-embedding.html">H-embedding</a></p><p class="dependents"><b>用作前项的条目</b> <a href="H-global.html">H-global</a></p><nav aria-label="条目导航"><a href="H-goodExtension.html" rel="prev">上一项 H-goodExtension</a> · <a href="H-goodDeform.html" rel="next">下一项 H-goodDeform</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-e0801521c3170c44fb9d">Bernstein--Krotz 0812.1684v3, Prop. 9.6</a> · 拟用名 <code>modules.goodParabolicInduction</code></p><p class="prerequisites"><b>直接前项</b> <a href="H-minimal.html">H-minimal</a>、<a href="L-induce.html">L-induce</a>、<a href="H-embedding.html">H-embedding</a></p><p class="dependents"><b>用作前项的条目</b> <a href="H-global.html">H-global</a></p><nav aria-label="条目导航"><a href="H-goodExtension.html" rel="prev">上一项 H-goodExtension</a> · <a href="H-goodDeform.html" rel="next">下一项 H-goodDeform</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{lemma}[抛物诱导传递唯一整体化]\label{H-goodInduce}
+\uses{H-minimal,L-induce}
+在 BK 命题 9.6 的标准抛物设置，对于 $M_P$ 的不可约、具有唯一光滑缓增整体化的 HC 模和 $A_P$ 上任意复微分参数，归一化诱导的 HC 模也具有唯一光滑缓增整体化；其整体化为相应的光滑诱导实现。
+\record{H-goodInduce}{Bernstein--Krotz 0812.1684v3, Prop. 9.6}{modules.goodParabolicInduction}
+\evidence{source}
+\audit{在此处无需诱导模不可约。传递标准模的唯一整体化尚不能直接传给任意子商。}
+\end{lemma}
+
+\begin{proofnote}{H-goodInduce}{reference}
+\uses{H-embedding,L-induce}
+BK 命题 9.6 先把 Levi 上的不可约输入嵌入其极小主系列。分步诱导在紧模型中给 Hilbert 嵌入，并用紧模型识别目标整体化；再用逆否与极小、极大整体化的对偶比较闭合两端。采用这一结果是为了在 H-global 中使用群的真实标准模，并保留对所有复参数的结论。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

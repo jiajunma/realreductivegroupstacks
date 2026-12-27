@@ -9,6 +9,17 @@
 <p><strong>适用边界与待核项：</strong>横截条件只涉及支撑 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>；指数属于全旗上一般点的零次同调。要从这些权推断实群矩阵系数的衰减，还须在极大分裂 Cartan 上限制，并用渐近指数判据。单凭 Bruhat 相对位置不能恢复 Levi 的表示。</p>
 </div><aside class="proof" id="proof:X-transverseExponents"><h3>文献证明 · <a href="X-transverseExponents.html">X-transverseExponents</a></h3>
 <p>按 3.10 的证明，先借正则有限维最高权模把反占优参数平移到正则情形，利用交织及支撑在 Bruhat 对应中的增维确定那些可能贡献一般点同调的方向。3.9 把 Weyl 群的 Bruhat 次序转换成简单根系数实部的不等式，给第一断言。第二断言调用 3.10(ii) 的非消失定理，使用原层简单和截面存活，因而可把可能贡献的极大横截方向判为实际指数。后文 11.5 用下界得到平方可积的充分条件，11.6 用非消失给必要条件。</p>
-</aside><footer><p>来源 <a href="../book.html#source-9998de40bf4125e204b3">HMSW II (2025), 3.1(iii), definition preceding 3.9 and Theorem 3.10, pp. 717--724</a> · 拟用名 <code>geometry.transverseExponents</code></p><p class="prerequisites"><b>直接前项</b> <a href="X-orbitInvariant.html">X-orbitInvariant</a>、<a href="X-adjunction.html">X-adjunction</a></p><p class="dependents"><b>用作前项的条目</b> <a href="X-closedDiscreteFibre.html">X-closedDiscreteFibre</a></p><nav aria-label="条目导航"><a href="X-secondGenuineWall.html" rel="prev">上一项 X-secondGenuineWall</a> · <a href="X-closedDiscreteFibre.html" rel="next">下一项 X-closedDiscreteFibre</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-9998de40bf4125e204b3">HMSW II (2025), 3.1(iii), definition preceding 3.9 and Theorem 3.10, pp. 717--724</a> · 拟用名 <code>geometry.transverseExponents</code></p><p class="prerequisites"><b>直接前项</b> <a href="X-orbitInvariant.html">X-orbitInvariant</a>、<a href="X-adjunction.html">X-adjunction</a></p><p class="dependents"><b>用作前项的条目</b> <a href="X-closedDiscreteFibre.html">X-closedDiscreteFibre</a></p><nav aria-label="条目导航"><a href="X-secondGenuineWall.html" rel="prev">上一项 X-secondGenuineWall</a> · <a href="X-closedDiscreteFibre.html" rel="next">下一项 X-closedDiscreteFibre</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{theorem}[由横截的 Bruhat 相对位置检测截面指数]\label{X-transverseExponents}
+\uses{X-orbitInvariant,X-adjunction}
+用 HMSW 的复半单全旗 $X$，$\lambda$ 强反占优。设 $\mathcal V$ 是相干 $\mathcal D_\lambda$ 模，支撑 $S$ 不可约，$V=\Gamma(X,\mathcal V)$。对闭集 $S$，令 $E_w(S)$ 为对某个 $y\in S$ 与 $\mathfrak b_y$ 处于相对位置 $w$ 的各 $\mathfrak b_x$ 所成集合的闭包，方向取 $x$ 相对于 $y$。称 $w$ 横截，若 $\dim E_w(S)=\dim S+\ell(w)$。称 $\omega\in W\lambda$ 为截面指数，若在 $X$ 的某个稠密 Zariski 开集上 $H_0(\mathfrak n_x,V)=V/\mathfrak n_xV$ 出现 Cartan 权 $\omega+\rho$。
+对每个指数 $\omega$，存在横截 $w$ 满足 $\ell(w)=\operatorname{codim}S$，且 $\omega-w\lambda$ 的简单根系数均有非负实部。若 $\mathcal V$ 简单且 $V\ne0$，则每个这样横截且有此长度的 $w$ 都给实际指数 $w\lambda$。
+\record{X-transverseExponents}{HMSW II (2025), 3.1(iii), definition preceding 3.9 and Theorem 3.10, pp. 717--724}{geometry.transverseExponents}
+\evidence{source}
+\audit{横截条件只涉及支撑 $S$；指数属于全旗上一般点的零次同调。要从这些权推断实群矩阵系数的衰减，还须在极大分裂 Cartan 上限制，并用渐近指数判据。单凭 Bruhat 相对位置不能恢复 Levi 的表示。}
+\end{theorem}
+
+\begin{proofnote}{X-transverseExponents}{reference}
+按 3.10 的证明，先借正则有限维最高权模把反占优参数平移到正则情形，利用交织及支撑在 Bruhat 对应中的增维确定那些可能贡献一般点同调的方向。3.9 把 Weyl 群的 Bruhat 次序转换成简单根系数实部的不等式，给第一断言。第二断言调用 3.10(ii) 的非消失定理，使用原层简单和截面存活，因而可把可能贡献的极大横截方向判为实际指数。后文 11.5 用下界得到平方可积的充分条件，11.6 用非消失给必要条件。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

@@ -1,0 +1,484 @@
+\chapter{Hodge 滤过、签名与基本平行多面体}
+本章以实占优无穷小特征为基础。Hodge 滤过来自旗簇上的等变混合 Hodge 模，异于任取的好 PBW 滤过。
+
+\section{滤过与极化}\label{sec:HD-character}
+\begin{definition}[分次紧型特征]\label{HD-character}
+\uses{X-localize,AT-signature}
+给带 Hodge 滤过的整体截面 $V$，取 $\chi_H(V,t)=\sum_{p,\tau}t^p[\tau]\dim\operatorname{Hom}_K(\tau,\mathrm{gr}^F_p V)$。Tate 移位与极化权重改变指数的原点。
+\record{HD-character}{Schmid--Vilonen, Hodge theory and unitary representations; DV-L section 1}{hodge.character}
+\evidence{source}
+\audit{忘去分次给紧型特征，不是群的分布特征标。}
+\end{definition}
+
+\begin{theorem}[扭曲变形的单侧 Hodge 延拓]\label{HD-oneSidedWall}
+在光滑复代数簇 $Y$ 中取仿射嵌入的光滑局部闭子簇 $j:Q\hookrightarrow Y$，线丛 $L$ 及其在 $\overline Q$ 上的边界方程 $f$。给定 $L^a$ 扭曲的混合 Hodge 模 $\mathcal M$，实数族 $f^s\mathcal M$ 的扭曲随 $a+s$ 变化。对固定 $s$ 及充分小的 $\epsilon>0$，在 $T^*Y$ 上有相干分次层的规范同构
+\[
+ \operatorname{gr}^F j_!(f^{s-\epsilon}\mathcal M)\simeq
+ \operatorname{gr}^F j_!(f^s\mathcal M),\qquad
+ \operatorname{gr}^F j_*(f^{s+\epsilon}\mathcal M)\simeq
+ \operatorname{gr}^F j_*(f^s\mathcal M).
+\]
+在 $j_!\to j_*$ 为同构的参数区间上，中间延拓的关联分次同构类恒定。
+\record{HD-oneSidedWall}{Davis--Vilonen 2309.13215v3, Thms. 1.1 and 3.4, pp. 4, 19--20}{hodge.oneSidedWallCrossing}
+\evidence{source}
+\audit{两侧分次可在同一余切空间比较。原来的扭曲算子层随 $s$ 改变；壁处的结论区分 $j_!$ 和 $j_*$ 及逼近方向。}
+\end{theorem}
+
+\begin{proofnote}{HD-oneSidedWall}{reference}
+在边界的正规交叉模型上，沿每个不可约边界分量取 $V$ 滤过。变形指数增加 $s$ 相当于用 $s$ 乘该分量上方程的消失阶数来移动所选 $V$ 指标。正性保证消失阶数为正，故在固定 $s$ 的一侧跨越新指标前，$j_!$ 与 $j_*$ 各自使用的开、闭端点有明确方向。DV-L (3.2)--(3.3)、3.4 正是将这些局部不等式经过滤过推前变为余切空间上的规范同构，给出陈述中的两个方向；只比较底层算子模不能证明分次同构。在两延拓相等的开区间内，每点两侧都可用上述同构，故中间延拓的分次同构类局部恒定，因区间连通而恒定。
+\end{proofnote}
+
+\begin{theorem}[逐层消失]\label{HD-vanish}
+\uses{HD-character}
+在旗簇 $X$、实占优 $\lambda$ 和扭曲混合 Hodge 模 $\mathcal M$ 上，所有 $H^i(X,F_p\mathcal M)$ 对 $i>0$ 消失，故严格滤过正合列逐层取整体截面正合。
+\record{HD-vanish}{DV-L 1.3, 5.2, 5.4}{hodge.vanish}
+\evidence{source}
+\audit{消失允许奇异占优参数，范畴全忠实另需正则。}
+\end{theorem}
+
+\begin{proofnote}{HD-vanish}{reference}
+DV-L 第六节将消失化为关于核卷积和墙上轨道的命题，以 6.16 计算大投射对象的 Hodge 关联分次，6.17 提供所需 stalk 性质，再用 6.19 消去卷积的高次项；5.2 得出逐个 $F_p$ 的高次上同调消失。普通 Beilinson--Bernstein 在总体算子模上的正合性不能直接应用到单层相干 $\mathcal O_X$ 模。对一个严格滤过短正合列，固定 $p$ 即得相干层的短正合列；上述消失使截面长正合列在 $H^1$ 前截断，从而逐层取截面正合。这个最后的函子论推导也适用于奇异占优，但不能由此推出截面的忠实性。
+\end{proofnote}
+
+\begin{lemma}[整体截面与单层分次的比较映射]\label{HD-gradedSections}
+在任意环空间 $X$ 上，令 $F_{p-1}\mathcal M\subset F_p\mathcal M$ 为模层，记 $\mathcal G_p=F_p\mathcal M/F_{p-1}\mathcal M$。给 $V=\Gamma(X,\mathcal M)$ 赋诱导滤过 $F_pV=\Gamma(X,F_p\mathcal M)$。有自然单射
+\[
+ \operatorname{gr}_p^F V\longrightarrow\Gamma(X,\mathcal G_p).
+\]
+其余核规范同构于 $H^1(X,F_{p-1}\mathcal M)\to H^1(X,F_p\mathcal M)$ 的核。因此该比较为同构的充要条件是这一上同调映射为单射。
+\record{HD-gradedSections}{Sheaf cohomology long exact sequence for two consecutive filtration pieces; application to DV-L 5.2}{hodge.globalGradedComparison}
+\evidence{derived}
+\audit{逐个 $p$ 成立，既不要求 $\mathcal M$ 全局生成，又不要求整条滤过有界。此处不对各次数取无限乘积。}
+\end{lemma}
+\begin{proofnote}{HD-gradedSections}{complete}
+对 $0\to F_{p-1}\mathcal M\to F_p\mathcal M\to\mathcal G_p\to0$ 取上同调长正合列。$\Gamma(F_p\mathcal M)\to\Gamma(\mathcal G_p)$ 的核恰为 $\Gamma(F_{p-1}\mathcal M)$，故它在商上诱导单射。其像是连接同态 $\partial:\Gamma(\mathcal G_p)\to H^1(F_{p-1}\mathcal M)$ 的核，且 $\operatorname{im}\partial$ 就是陈述中的上同调映射的核。于是局部可提升的符号能否用全局滤过截面代表，恰由 $\partial$ 测量。
+\end{proofnote}
+
+\begin{corollary}[占优扭曲下的逐次截面公式]\label{HD-dominantSections}
+\uses{HD-vanish,HD-gradedSections}
+在 HD-vanish 的旗簇、实占优扭曲和混合 Hodge 模假设下，对每个 $p$ 有 $\operatorname{gr}^F_p\Gamma\mathcal M=\Gamma(\operatorname{gr}^F_p\mathcal M)$（经自然比较同构），且 $H^i(X,\operatorname{gr}^F_p\mathcal M)=0$ 对 $i>0$ 成立。对严格短正合列 $0\to\mathcal M'\to\mathcal M\to\mathcal M''\to0$，各层截面及各分次截面都给出短正合列。若 $\Gamma\mathcal M=0$，各分次层也都没有非零整体截面。
+\record{HD-dominantSections}{Davis--Vilonen 2309.13215v3, Thm. 1.3, Thm. 5.2 and Cor. 5.4; degreewise consequences}{hodge.dominantGradedAcyclicity}
+\evidence{derived}
+\audit{沿用扭曲混合 Hodge 模给出的 Hodge 滤过。奇异占优也适用；截面消失不能推出分次层本身为零。局部化等价所用的正则性见 X-localize。}
+\end{corollary}
+\begin{proofnote}{HD-dominantSections}{complete}
+\uses{HD-vanish,HD-gradedSections}
+HD-vanish 使前条的 $H^1(X,F_{p-1}\mathcal M)$ 为零，故自然单射满。长正合列中 $H^i(X,\mathcal G_p)$ 两侧的 $H^i(X,F_p\mathcal M)$ 和 $H^{i+1}(X,F_{p-1}\mathcal M)$ 也都为零，给出正次数消失。严格性保证原短正合列在每个 $F_p$ 上短正合；取截面后最左项在一次上同调的消失保证满射。再对 $p-1$ 与 $p$ 的两行逐列取商，得逐分次的正合性，借比较同构可将它写成分次层的截面短正合列。当 $V=0$ 时每个 $F_p V$ 都为零，第一式立即给出最后结论。深层输入只在对 $F_p$ 的消失，其余为逐次的正合列论证。
+\end{proofnote}
+
+\begin{example}[好算子滤过仍可漏掉全局符号]\label{HD-goodCounterexample}
+\uses{HD-gradedSections}
+取 $X=\mathbb P^1_{\mathbb C}$，$\mathcal M=\mathcal O_X^2$ 带平凡联络，作为左 $\mathcal D_X$ 模。取齐次坐标 $z_0,z_1$，令 $F_0$ 为 $\mathcal O(-2)$ 经 $a\mapsto(-z_1^2a,z_0^2a)$ 的像，$F_{p}=0$（$p<0$），$F_p=\mathcal M$（$p\ge1$）。这是相对于算子阶数的好滤过。比较映射在 $p=1$ 的像只有二维，$\Gamma(\operatorname{gr}^F_1\mathcal M)$ 却是三维。
+\record{HD-goodCounterexample}{Elementary construction on the projective line; homogeneous polynomials of degree two}{hodge.goodFiltrationFailure}
+\evidence{derived}
+\audit{例子用于检验任意好滤过的推广；没有为这条滤过指定混合 Hodge 模结构。}
+\end{example}
+\begin{proofnote}{HD-goodCounterexample}{complete}
+\uses{HD-gradedSections}
+$(u,v)\mapsto z_0^2u+z_1^2v$ 将 $\mathcal O_X^2$ 满射到 $\mathcal O_X(2)$，因为两个系数无公共零点；在两张标准仿射图检验，其核正是 $F_0$。阶零算子保 $F_0$，高阶算子作用于 $F_0$ 落在 $\mathcal M=F_1$ 中，故阶数相容。分次模只有两层，均为相干线丛；局部有限个 $\mathcal O_X$ 生成元亦是有限个 $\operatorname{gr}\mathcal D_X$ 生成元，得好滤过。$\mathcal O(-2)$ 无非零整体截面，$\Gamma(\mathcal O_X^2)=\mathbb C^2$。这两个常数方向分别映至 $z_0^2,z_1^2$，而 $\Gamma(\mathcal O_X(2))$ 中尚有 $z_0z_1$。故余核一维；其元素给上一引理中提升障碍的一个显式代表。
+\end{proofnote}
+
+\begin{theorem}[滤过生成与局部化]\label{HD-generate}
+\uses{HD-vanish}
+同一范围，若底层扭曲 D 模整体生成，则 Hodge 滤过整体生成；若 $\lambda$ 又正则，则 Hodge 整体化全忠实并保滤过正合。
+\record{HD-generate}{DV-L 1.6--1.7}{hodge.generate}
+\evidence{source}
+\audit{待与本书采用的左 D 模 twist 比较。}
+\end{theorem}
+
+\begin{proofnote}{HD-generate}{reference}
+\uses{HD-vanish}
+采取 DV-L 第七节的滤过伴随途径。对占优参数，以局部化伴随态射 $\Delta\Gamma\mathcal M\to\mathcal M$ 表示底层的整体生成；5.6 给它相容的混合 Hodge 模态射，因此一旦底层满射，就是严格的滤过满射。将 $\Delta$ 的诱导滤过写开，即获 5.3 的滤过生成。正则时底层局部化与截面互逆；5.10 用 Hodge 整体化记录的额外结构刻画哪些态射可提升，从而有全忠实。这里只有逐层正合部分可直接由 HD-vanish 获得；缺少伴随态射的严格性会使生成论证失效。
+\end{proofnote}
+
+\begin{theorem}[极化的签名]\label{HD-polar}
+\uses{HD-vanish,AT-signature}
+若 $\mathcal M$ 等变且纯权 $w$，$\chi_{\mathrm{sig}}(\mathcal M,\zeta)=\zeta^{\dim X-w}\chi_H(\mathcal M,\zeta)$ 于 $\zeta^2=1$ 下成立。有扩张紧群等变结构时同式记录对合特征。
+\record{HD-polar}{DV-L 1.9, 10.1--2}{hodge.polar}
+\evidence{source}
+\audit{签名等式在完备紧型环内成立。逐个滤过子空间上极化的非退化性仍需另证。从 $c$ 型转实形式型须跟踪 Cartan 对合。}
+\end{theorem}
+
+\begin{proofnote}{HD-polar}{reference}
+\uses{HD-oneSidedWall,HD-vanish}
+DV-L 第十节在表示环中比较两个逐紧型不变量。非 relevant 层先用 5.2 的滤过截面正合性得到分次截面为零。对 relevant 轨道，沿正变形穿过离散壁，在每个壁把两种延拓的差分解为 Jantzen 商层。零层是中间延拓，高层支撑落在轨道边界；由支撑维数归纳可对这些商层使用已知等式。单侧延拓的方向与极化的 Jantzen 符号配合，在签名环中产生次数奇偶因子。第 10.3 节完成普通等变比较，10.4 对扩张紧群逐型再做比较。文献输入是整个分次的签名等式；该归纳不宣称 $F_p$ 上的限制型本身处处非退化。
+\end{proofnote}
+
+\begin{theorem}[缓增简单层的局部滤过生成]\label{HD-temperedGeneration}
+\uses{X-simple,HD-generate}
+按 DV-L 的 $\mathcal D_\lambda$ 记号，$\lambda$ 实占优，$\mathcal M=j_{!*}\gamma$ 是非零整体截面的不可约 Harish--Chandra 层。设支撑轨道的 Cartan 对合满足 $\theta_Q\lambda=\lambda$。则其截面是缓增模，而且设 $c$ 为首个非零 Hodge 滤过次数，在规范 Hodge 结构下有 $F_{c+j}\mathcal M=(F_j\mathcal D_\lambda)F_c\mathcal M$ 对所有 $j\ge0$ 成立。
+\record{HD-temperedGeneration}{Davis--Vilonen 2309.13215v3, Def. 9.1, Thm. 9.2(1), p. 61; HMSW II Cor. 11.7}{hodge.temperedLocalGeneration}
+\evidence{source}
+\audit{这是层上的算子阶数生成。整体截面上的 PBW 生成涉及截面空间乘积映射的满性；不能直接从层等式取得。}
+\end{theorem}
+
+\begin{proofnote}{HD-temperedGeneration}{reference}
+\uses{HD-splitGraded}
+按 DV-L 9.4，缓增使相应部分旗簇中的轨道闭，且支撑轨道沿其纤维是一分裂 Levi 的开轨道。在纤维上取 9.7 已知的首层生成；沿齐性底等变搬运，在轨道闭包的模型上得到纤维方向的分次生成。最后用 4.1 的闭嵌入公式：分次推前以法向的对称代数扩充，另乘法向行列式并平移余维。新增的正次生成元是切算子符号，因此余维平移后的最低分次仍生成整体分次作为 $\operatorname{Sym}(T_X)$ 模。按次数提升，即得滤过的局部算子生成。此处沿用该文的纤维比较和闭嵌入公式；它们未给任意全局截面都由最低全局截面作 PBW 生成。
+\end{proofnote}
+
+\begin{proposition}[从整体符号检验 PBW 生成]\label{HD-pbwSymbolTest}
+\uses{HD-dominantSections}
+令 $V=\Gamma(X,\mathcal M)$ 处于 HD-dominantSections 的条件下，取 $c$ 使层滤过在 $c$ 以下为零。全局的 $\mathfrak g$ 作用按算子阶数保持移位滤过。$F_{c+j}V=U_{\le j}(\mathfrak g)F_cV$ 对每个 $j\ge0$ 成立，当且仅当下面的整体符号乘法对每个 $j\ge0$ 都满射：
+\[
+ \operatorname{Sym}^j(\mathfrak g)\otimes \Gamma(X,F_c\mathcal M)
+ \longrightarrow \Gamma(X,\operatorname{gr}^F_{c+j}\mathcal M).
+\]
+\record{HD-pbwSymbolTest}{PBW theorem and filtered lifting; apply DV-L 5.2, compare the distinction before 9.3 and Thm. 9.7}{hodge.globalPBWSymbolCriterion}
+\evidence{derived}
+\audit{左端取全局 Lie 代数的符号；层上用局部向量场生成与此满射有别。中心商上的 PBW 滤过取包络代数阶数的像，同一检验适用。}
+\end{proposition}
+\begin{proofnote}{HD-pbwSymbolTest}{complete}
+\uses{HD-dominantSections}
+对次数为 $j$ 的对称张量选 PBW 提升至 $U_{\le j}$，作用于首层截面，再将结果模 $F_{c+j-1}V$。提升之差在 $U_{\le j-1}$ 中，故此符号无关选择。占优截面公式把模去低次项的值域识别为右端的全体截面。若 PBW 已生成，给定分次截面提升至 $F_{c+j}V$，用阶数至多 $j$ 的算子写出，取其最高阶符号即得满射。反之，取 $v\in F_{c+j}V$，由满射选有限个符号张量表示其最高次类，再取相应算子提升。将这些算子作用在首层的和从 $v$ 中减去，余项降至 $F_{c+j-1}V$。从 $F_{c-1}V=0$ 起按 $j$ 归纳，得到所需生成式。这个论证没有将局部乘法的满性擅自搬到全局。
+\end{proofnote}
+
+\begin{theorem}[分裂情形最低层的评价映射]\label{HD-splitFiber}
+\uses{HD-generate,X-simple}
+在 DV-L 9.3 的几何群类，假设基群模中心分裂，$\lambda$ 实占优，简单缓增层 $j_{!*}\gamma$ 来自开 $K$ 轨道 $Q$。取规范 Hodge 次数使最低层为 $F_0$。在 $x\in Q$ 上，以 $\eta=\gamma_x$ 记稳定子表示。评价将 $\Gamma(F_0j_{!*}\gamma)$ 同构到 $\eta$，左边的作用给出 $\eta$ 上的不可约 $K$ 表示，并使 $F_0j_{!*}\gamma$ 等变同构于 $\mathcal O_X\otimes\eta$。
+\record{HD-splitFiber}{Davis--Vilonen 2309.13215v3, sec. 9.3, Prop. 9.5, pp. 62--63}{hodge.splitTemperedFiber}
+\evidence{source}
+\audit{高秩局部系统允许核在 $\eta$ 上非平凡。球形的线性例取 $\eta$ 平凡；一般纤维的 $K$ 作用来自评价同构。}
+\end{theorem}
+
+\begin{proofnote}{HD-splitFiber}{reference}
+\uses{HD-generate}
+DV-L 9.5 先沿每个简单根的 $\mathbb P^1$ 纤维作非特征限制；clean 的秩一实根模型使首层在这些纤维上平凡。由 5.3 的逐层生成得到 $\Gamma(F_0)\otimes\mathcal O_X\to F_0$ 满。若一个截面在 $x$ 消失，沿相应简单根的纤维限制为平凡丛的常截面，故沿该纤维都消失。原文在开轨道上的简单根纤维连通论证使消失传遍该轨道；首层无挠，遂处处为零。故在 $x$ 的评价单，结合满射即为同构。由等变性推广到开轨道，评价满射的核是局部自由层中的无挠子层，在稠密开集为零即为零。此得全旗簇上的平凡丛；纤维表示原对稳定子不可约，扩展到 $K$ 后仍不可约。
+\end{proofnote}
+
+\begin{theorem}[分裂缓增模的关联分次]\label{HD-splitGraded}
+\uses{HD-splitFiber,A-moment,A-variety}
+沿用上条设定，以 $U_\lambda$ 记精确无穷小特征中心商。作用给滤过同构 $\mathcal D_\lambda\otimes_{U(\mathfrak k)}\eta\simeq j_{!*}\gamma$ 与 $U_\lambda\otimes_{U(\mathfrak k)}\eta\simeq\Gamma(j_{!*}\gamma)$；左边分别取阶数及 PBW 诱导滤过。令 $\mathcal N_K^*=\mathcal N^*\cap(\mathfrak g/\mathfrak k)^*$ 带约化结构，$\mu:T^*X\to\mathcal N^*$ 为 Springer 映射。两侧的层和截面的关联分次分别为 $\mathcal O_{\mu^{-1}(\mathcal N_K^*)}\otimes\eta$ 与 $\mathbb C[\mathcal N_K^*]\otimes\eta$，逆像按概形取。
+\record{HD-splitGraded}{Davis--Vilonen 2309.13215v3, Thm. 9.7(1)--(2), p. 63 and Rem. 9.6}{hodge.splitTemperedGraded}
+\evidence{source}
+\audit{此处得到等变分次模，因而在截面端的每个顶维分支泛点长度为 $\dim\eta$。取秩会忘去核在 $\eta$ 上的作用。对一般缓增模目前只使用 HD-temperedGeneration 的局部生成结论。}
+\end{theorem}
+
+\begin{proofnote}{HD-splitGraded}{reference}
+\uses{HD-splitFiber,A-moment,HD-pbwSymbolTest}
+DV-L 9.7 的特殊群类保证有第零层的全局生成空间 $\eta$。从它的作用得到滤过态射 $\mathcal D_\lambda\otimes_{U(\mathfrak k)}\eta\to j_{!*}\gamma$。关键是证明此态射严格并识别核。原文引理 9.8--9.11 处理 PBW 的分次与余切原像、滤过对偶和底层算子模识别。原文的对偶态射在第零层截面上是不可约 $K$ 模之间的非零同构；利用相应诱导模由这一层生成，得到滤过分裂，再与底层同构合用得到滤过同构。对偶回去给层上结论，取截面用原文的滤过截面计算。在这个模型中，$\mathcal N_K^*$ 是嵌入 $\mathfrak g^*$ 的闭锥，其坐标环由 $\operatorname{Sym}(\mathfrak g)$ 满射得到。因而在原文已识别截面分次为 $\mathbb C[\mathcal N_K^*]\otimes\eta$ 后，逐次符号都由全局算子与首层 $\eta$ 生成，亦可用 HD-pbwSymbolTest 逐次提升。在每个顶维分支泛点局部化得到其函数域，故局部长度为 $\dim\eta$。这里长度可直接取；前面的识别涉及概形逆像及对偶，不能只用矩映射的集合值来替代。
+\end{proofnote}
+
+\begin{theorem}[逐分次的酉性判据]\label{HD-unitary}
+\uses{HD-polar,HD-generate}
+实无穷小特征的不可约 Hermitian HC 模上，Cartan 对合保持 Hodge 滤过。该模可酉化当且仅当可选一次整体符号，使 $\pm\Theta$ 在每个 $\mathrm{gr}^F_p V$ 上为 $(-1)^p$。
+\record{HD-unitary}{DV-L 1.8, 8.2}{hodge.unitary}
+\evidence{source}
+\audit{不是只查最低层；覆盖须满足该文几何等变范围。}
+\end{theorem}
+
+\begin{proofnote}{HD-unitary}{complete}
+\uses{HD-involution,HD-polar}
+按 DV-L 8.2，在实占优参数中取简单 Hodge 层及其与 Cartan 对合拉回的同构；几何提升保持 Hodge 滤过。由 DV-L 10.2，极化积分给的紧实形式型在扩张紧群的各型上满足 HD-polar 的签名等式。令 $c=\dim X-w$，$\tau$ 为扩张紧群的一个不可约型，$\epsilon_\tau\in\{1,-1\}$ 为中心对合在其上的标量。$\tau$ 的重数空间有限维，滤过穷尽；按该签名等式，紧实形式型的正、负指标分别为该重数空间中 $p+c$ 偶、奇的各次分次维数之和。由 DV-L (10.1)，实群的 Hermitian 型是先在一个变量施以对合再取紧实形式型，所以在此重数空间上将型乘以 $\epsilon_\tau$。实群型正定，等价于每个非零 $\tau$ 分次满足 $\epsilon_\tau=(-1)^{p+c}$；负定时所有符号同时反转。各次分次按这些紧型分解，因此这正是单一总体符号下对合在 $\mathrm{gr}^F_p$ 上等于 $(-1)^p$。取 Hermitian 型的一次换号即得可酉化的判据。这一推导只用签名环的两个整数坐标，不假定各 $F_p$ 上的型都非退化。
+\end{proofnote}
+
+\section{签名与重数}\label{sec:HD-jantzen}
+\begin{theorem}[Jantzen 商的纯性]\label{HD-jantzen}
+\uses{AT-jantzen,X-simple}
+对 DV-M 的扭曲标准延拓 $j_!\gamma$，每一非零 Jantzen 分次为纯 Hodge 模；沿变形去除消失阶所得型给出极化。
+\record{HD-jantzen}{DV-M 1.2, 3.2}{hodge.jantzen}
+\evidence{source}
+\audit{需指定变形方向、参数及极化符号。第三章 \ref{R-genuineSignatureWall} 在实际双覆盖第一壁算出两个首项型；要把其中的 Jantzen 商识别为本条的纯 Hodge 模，另须构造该 genuine 核字符的等变层及其极化变形。}
+\end{theorem}
+
+\begin{proofnote}{HD-jantzen}{reference}
+\uses{AT-jantzen}
+在 DV-M 第三节取边界正变形，比较标准及余标准两个延拓的形变态射。在一般参数处为同构；在特殊点取局部参数的消失阶，便得到负次数标号的几何 Jantzen 滤过。原文第七节通过 Beilinson 函子及 nearby cycles 的原始分解处理退化极化，7.4 把相对单值滤过和其原始极化变为 3.2 中各商层的纯性及残余型的极化。有限维 Hermitian 消元只给首项型，不能解释为什么相应的层纯；这里保留该几何输入。
+\end{proofnote}
+
+\begin{theorem}[奇异壁上的非零截面判据]\label{HD-relevance}
+\uses{X-singularQuotient,X-flag}
+在 DV-M 的线性群设置中，令 $\gamma=\mathcal O_Q(\lambda,\Lambda)$ 为一个 $K$ 轨道上的秩一扭曲等变局部系统。这里跟随该文用 $\lambda+\rho$ 作占优参数。称 $\gamma$ relevant，若 $\lambda+\rho$ 占优且 $\Gamma(j_{!*}\gamma)\ne0$。当 $\lambda+\rho$ 占优时，非零性等价于对每个满足 $\langle\lambda,\alpha^\vee\rangle=-1$ 的简单根都排除以下三种情形：紧虚根；复根且 $\theta_Q\alpha<0$；实根且 $\Lambda(\alpha^\vee(-1))=-1$。
+\record{HD-relevance}{Davis--Vilonen 2202.08797v3, Prop. 4.2, pp. 19--20, citing Chang 3.15}{hodge.relevantRootTest}
+\evidence{source}
+\audit{采用 DV-L 的标号时占优性用已平移的参数。非交换覆盖稳定子上的高秩纤维不属于本条的秩一输入。}
+\end{theorem}
+
+\begin{proofnote}{HD-relevance}{reference}
+\uses{X-singularQuotient}
+对占优参数，截面函子通过其 Serre 商保留某些简单对象，问题是辨认其核中的轨道局部系统。DV-M 4.2 引用 Chang 3.15 作秩一壁的判定：只检查 $\lambda+\rho$ 贴壁的简单根，再按 Cartan 对合分为紧虚、复及实三类。实根情形还需在实际局部系统上取 $m_\alpha$ 的符号；同样的无穷小特征可因这一个符号而分流。将三个消灭条件逐一排除即为非零截面。这里的充分性依赖所引秩一判定的穷尽性，并非从 Serre 商的普遍性质单独推出。
+\end{proofnote}
+
+\begin{theorem}[最低紧型的位置]\label{HD-lowest}
+\uses{HD-character,X-simple,HD-relevance}
+对 relevant 的扭曲局部系统，简单中间延拓整体截面的所有最低紧型在最低 Hodge 层，积分极化的符号因而可与规范 $c$ 型相认。
+\record{HD-lowest}{DV-M 1.3--1.4}{hodge.lowest}
+\evidence{source}
+\audit{relevance 与最低紧型定义不能从任意局部系统省略。}
+\end{theorem}
+
+\begin{proofnote}{HD-lowest}{reference}
+\uses{HD-relevance}
+DV-M 4.3 将余标准截面的最低紧型定位到中间延拓，4.4 进一步将它放入轨道上的相对典范丛截面。令 $c$ 为轨道余维；闭轨道上平移 $c$ 后的首层恰是该轨道丛的推前。对非闭轨道，6.3 节沿正边界方程变形，追踪该紧型在余标准与标准间商的 nearby cycles 像，使用第 6.2 节的交织比较归约到上述首层。取非零截面的 relevance 条件保证这个紧型没有在特殊化时被消掉。此步骤是最低紧型与 Hodge 次数的几何比较；最低紧型的重数和位置并不由分次维数的交错和给出。
+\end{proofnote}
+
+\begin{theorem}[最低层极化的正号]\label{HD-signNormalization}
+\uses{HD-relevance,HD-lowest}
+在上一条的 relevant 条件下，令 $c=\operatorname{codim}_X Q$，取规范 Hodge 位移的 $j_{!*}\gamma$。积分极化在 $\Gamma(F_c j_{!*}\gamma)$ 上正定。由于所有最低紧型均在此层，该型与规定在最低紧型上正定的紧实形式不变型在全简单模上只差一个正实标量。
+\record{HD-signNormalization}{Davis--Vilonen 2202.08797v3, Props. 4.4, 4.7, Thm. 4.5, Cor. 4.9}{hodge.positiveNormalization}
+\evidence{source}
+\audit{此处为紧实形式的 Hermitian 型。最低层的正性确定整个型的符号，对于原实形式的可酉化还要用 HD-unitary。}
+\end{theorem}
+
+\begin{proofnote}{HD-signNormalization}{complete}
+\uses{HD-lowest}
+取 DV-M 命题 4.7 为输入，它断言由极化积分所得的紧实形式不变型在 $\Gamma(F_c j_{!*}\gamma)$ 上正定。对 relevant 参数，最低紧型存在，且由最低紧型定理均在该层。取其中非零向量 $v$。规范紧实型在 $v$ 上的平方长度为正，积分型的平方长度也为正。两个型在简单模上都是非退化不变型；以它们给到 Hermitian 对偶的同构作商，由 Schur 引理，此商是标量。因两个型均 Hermitian，该标量为实数；在 $v$ 上计算知其严格为正。这就固定了换算签名所需的整体符号，而无须额外选定基。最低层正性本身在此调用文献。
+\end{proofnote}
+
+\begin{theorem}[定向数与 Hodge 位移的差]\label{HD-orientationShift}
+\uses{X-flag}
+在 DV-M 定义 2.5 的根型和扭曲约定中，$\ell=\dim Q$，$\ell_I$ 为整长度，$\ell_o$ 为定向数，$\ell_H$ 为 Hodge 位移。记 $N_\lambda$ 为相对于 $\lambda$ 非整的正根数，则
+\[
+ \ell_H(\gamma)=\ell_o(\gamma)+\ell_I(\gamma)-\ell(\gamma)+N_\lambda/2 .
+\]
+同一实扭曲下比较两个参数时，末项相消。实非整根在 $\ell_H$ 的贡献为 $\tfrac12(-1)^{\lfloor\langle\lambda+\rho_R,\alpha^\vee\rangle\rfloor}\Lambda(\alpha^\vee(-1))$，其中 $\rho_R$ 为正实根的半和。
+\record{HD-orientationShift}{Davis--Vilonen 2202.08797v3, Def. 2.5(1)--(4), Prop. 2.7, pp. 12--13}{hodge.orientationShift}
+\evidence{source}
+\audit{此处使用绝对正根的实、虚、复分类并保留整性。整长度与轨道的复维数可不同。}
+\end{theorem}
+
+\begin{proofnote}{HD-orientationShift}{reference}
+\uses{X-flag}
+DV-M 定义 2.5 对同一个正根系逐根计数。先将轨道维数写为全根的长度计数，再只保留整根，得到整长度；比较这两式应在同一 Cartan 对合下进行（2.6 的说明）。在非整实根项中令 $\epsilon_\alpha=(-1)^{\lfloor\langle\lambda+\rho_R,\alpha^\vee\rangle\rfloor}\Lambda(m_\alpha)$。定向数为这一项加 $1$ 当且仅当 $\epsilon_\alpha=1$，而 Hodge 位移贡献 $\epsilon_\alpha/2$；两数相减恒为 $1/2$。复根项须成对计入：分别按 $\theta_Q\alpha$ 的正负把它们放入整长度修正与定向数修正。命题 2.7 作完所有根型的计数，剩下常数 $N_\lambda/2$。在两个同扭曲参数的差中，此常数与轨道无关而消掉。这比将整长度直接当作轨道维数更能处理非整扭曲。
+\end{proofnote}
+
+\begin{theorem}[双分次 Hodge 重数与普通重数]\label{HD-twoGradings}
+\uses{X-flag,X-simple}
+对 DV-M 范畴中同一实扭曲的轨道局部系统参数 $\gamma,\gamma'$，令 $Q^h_{\gamma',\gamma}$ 记录标准延拓在简单中间延拓上的双 Hodge 分次重数，$Q^m_{\gamma',\gamma}$ 是普通重数多项式，$\ell_H$ 为定义 2.5 的 Hodge 位移。则
+\[
+ Q^h_{\gamma',\gamma}(t_1,t_2)=(t_1/t_2)^{(\ell_H(\gamma')-\ell_H(\gamma))/2}\,Q^m_{\gamma',\gamma}(t_1t_2).
+\]
+同一参数对出现的两个 Hodge 次数之差固定，一般局部系统仍可有非对角的 Hodge 型。
+\record{HD-twoGradings}{Davis--Vilonen 2202.08797v3, Thms. 1.1, 2.9; proof sec. 5}{hodge.bigradedMultiplicities}
+\evidence{source}
+\audit{两侧均取 DV-M 的标准对象与变量约定。换到本书的逆矩阵须另作换基。式子本身无需对截面施加最低紧型的 relevance 条件。}
+\end{theorem}
+
+\begin{proofnote}{HD-twoGradings}{reference}
+\uses{X-simple}
+采用 DV-M 第五节的重标号而不从签名结论反推 Hodge 双分次。先在标准延拓基上计算各秩一 Hecke 算子；5.12 的非整实根计算区分了 $t_1$ 和 $t_2$，忘去双分次后两者都会给同一权。以各参数的 $(t_1/t_2)^{\ell_H/2}$ 对标准基重新缩放，在每条秩一转移中此因子之比恰消去双分次的不对称，留下只依赖 $u=t_1t_2$ 的算子（5.16--17）。Hermitian 对偶在此换基下与混合模的半线性对偶相容。由 5.13--14 对偶与规范基的三角唯一性，已缩放的简单中间延拓基对应于普通混合基。比较两端各自的缩放即出现 $(\ell_H(\gamma')-\ell_H(\gamma))/2$；余下系数就是 $Q^m_{\gamma',\gamma}(t_1t_2)$。这里的几何难点是第一次的秩一 Hodge 计算，只有普通 KLV 系数本身不足以恢复两个次数。
+\end{proofnote}
+
+\begin{theorem}[Hodge 证明的签名公式]\label{HD-multiplicity}
+\uses{HD-jantzen,HD-signNormalization,HD-twoGradings,HD-orientationShift}
+对同一实扭曲下的两个 relevant 参数 $\gamma,\gamma'$，令 $d=(\ell-\ell_I)(\gamma')-(\ell-\ell_I)(\gamma)$。按 DV-M 的标准、简单基次序与 $\zeta^2=1$ 的签名环，Cor.~4.10 给
+\[
+ Q^c_{\gamma',\gamma}(u,\zeta)=u^{d/2}Q^h_{\gamma',\gamma}(u^{1/2},\zeta u^{1/2}).
+\]
+其中第二个变量的符号来自一个 Hodge 型 $( -p,-q)$ 的极化变号 $(-1)^q$。以 2.8 的整长度移位将混合重数改为原文普通 $Q$，再用定向数恒等式，得到 $Q^c_{\gamma',\gamma}(u,\zeta)=\zeta^{(\ell_o(\gamma)-\ell_o(\gamma'))/2}Q_{\gamma',\gamma}(\zeta u)$（在非零重数项上定向差为偶数）。
+\record{HD-multiplicity}{DV-M 1.1, 1.5--1.6}{hodge.multiplicity}
+\evidence{source}
+\audit{这条路线不用 AT-signed 作前提，却增添 Hodge 模、纯性和位移计算。}
+\end{theorem}
+
+\begin{proofnote}{HD-multiplicity}{complete}
+\uses{HD-jantzen,HD-signNormalization,HD-twoGradings,HD-orientationShift}
+先在纯 Jantzen 商层取一个由 $(-p,-q)$ 型一维 Hodge 结构扭转的简单直和项。由分次极化，积分得到的型等于简单项积分型乘上 $(-1)^q$ 并乘正标量；相关的简单参数由最低紧型校准为规范 $c$ 型。故在逐项重数上用 $\zeta^q$ 表示这个换号。总权次数用 $u^{(p+q)/2}$ 记录。将标准及简单的起始度从维数移为整长度，差值正是陈述中的 $u^{d/2}$（DV-M 4.10 的分次约定），得到第一式。这一步以纯商层的极化和有关参数的正号校准为输入。
+对于第二式，写 $\Delta b=b(\gamma')-b(\gamma)$。每个普通多项式的单项 $a_j u^j$ 在混合多项式中成为 $a_j u^{j-d/2}$，这里用了 DV-M 命题 2.8。由双分次公式，其对应的两个指数为 $j-d/2+\Delta\ell_H/2$ 和 $j-d/2-\Delta\ell_H/2$。令 $t_1=u^{1/2},t_2=\zeta u^{1/2}$，再乘 $u^{d/2}$；所得 $u$ 的指数为 $j$。同一扭曲下定向数恒等式给 $\Delta\ell_H=\Delta\ell_o-d$，所以第二个指数为 $j-\Delta\ell_o/2$。非零项的 Hodge 指数为整数，故这一步在实际签名环中有意义。将 $\zeta^{-\Delta\ell_o/2}$ 提出，余下为 $Q(\zeta u)$，得到所求公式。该路线使用 Hodge 纯性和最低紧型定理作为较重输入，但不把待比较的 ALTV 签名重数公式用作前提。
+\end{proofnote}
+
+\section{覆盖与Levi归约}\label{sec:HD-coverpair}
+\begin{definition}[有限覆盖的几何等变群]\label{HD-coverpair}
+\uses{G-cover,X-flag}
+取连通复约化代数群 $G$ 的实形式，实 Lie 群 $G_{\mathbb R}$ 有有限覆盖映射到其实点的一个开子群。取相容 Cartan 对合 $\theta$，以 $K_{\mathbb R}$ 为固定群的全逆像；其复化 $K$ 有限满射到 $G^\theta$ 的一个开子群。旗簇 $X=G/B$ 上的系数保留 $K$ 等变结构。覆盖核在基底平凡，在纤维可按指定的核表示作用。
+\record{HD-coverpair}{Davis--Mason-Brown 2411.01372v1, sec. 1.1, p. 3}{hodge.finiteCoverPair}
+\evidence{source}
+\audit{包含实点的非连通开子群及指定的非线性有限覆盖。无限核的紧群复化和等变范畴须另行构造。}
+\end{definition}
+
+\begin{theorem}[Hermitian 结构的 Cartan 对合]\label{HD-involution}
+\uses{HD-coverpair,AT-hermitian}
+实无穷小特征的不可约 $(\mathfrak g,K)$ 模 $M$ 有非退化实形式不变 Hermitian 型，当且仅当有 $K$ 等变线性对合 $T$ 满足 $T(Ym)=\theta(Y)T(m)$。两个这样的对合之比由 Schur 引理为标量，且标量平方为一。
+\record{HD-involution}{Davis--Mason-Brown 2411.01372v1, Lem. 2.4; ALTV}{hodge.hermitianCartanInvolution}
+\evidence{source}
+\audit{实无穷小特征用于存在性。各分次上用同一个对合。}
+\end{theorem}
+
+\begin{proofnote}{HD-involution}{reference}
+\uses{AT-hermitian}
+在实无穷小特征上可先选紧实形式不变的非退化 Hermitian 型。若另有原实形式不变型，把两型对应到对偶的同构作商；两种实结构的乘积给 Cartan 对合，所以所得可逆线性算子与 $K$ 交换且用 $\theta$ 交织无穷小作用。DM 2.4 的正规化选择使它平方为一。反向，由此交织算子作用在紧实形式型的一个变量上，取相容的整体标量，便得原实形式不变型。两个符合正规化的算子之商与整个 $(\mathfrak g,K)$ 作用交换，Schur 引理使它成为标量；在两者都平方为一的条件下，该标量为 $\pm1$。
+\end{proofnote}
+
+\begin{theorem}[支撑轨道检验上同调诱导]\label{HD-leviSupport}
+\uses{HD-coverpair,X-flag,L-cohomological}
+令 $\lambda$ 实占优，$\mathcal M$ 为不可约 $K$ 等变扭曲算子模，支撑轨道为 $Q$，$\Gamma\mathcal M\ne0$。取 $\theta$ 保持的抛物类型及投影 $\pi:X\to G/P$。从该型的 $\theta$ 稳定抛物上同调诱导得到 $\Gamma\mathcal M$，当且仅当 $\pi(Q)$ 含有对应的 $\theta$ 不动点 $y$。此时 $\pi(Q)=Ky$ 闭，在纤维 $X_L$ 上得到参数为 $\lambda-\rho_P$ 的 Levi 模，取截面后在弱好范围诱导回来。
+\record{HD-leviSupport}{Davis--Mason-Brown 2411.01372v1, Prop. 2.2; DV-L Prop. 8.4}{hodge.leviOrbitCriterion}
+\evidence{source}
+\audit{采用 DM 的左导诱导与扭曲标号，纤维上用 $K$ 内 Levi 逆像的作用。允许奇异占优且要求非零截面。}
+\end{theorem}
+
+\begin{proofnote}{HD-leviSupport}{reference}
+\uses{L-cohomological,X-flag}
+取 $\theta$ 不动点 $y$，它对应 $\theta$ 稳定抛物，$Ky$ 是闭轨道。$Q$ 的 $K$ 齐性性给出 $\pi(Q)=Ky$，故简单层支撑在 $\pi^{-1}(Ky)$。用闭嵌入等价先限制到此逆像，再在 $y$ 的纤维上取相应的 Levi 等变层；相对典范扭转产生原文的 $-\rho_P$。DV-L 8.4 将该几何过程取截面识别为指定次数的上同调诱导，原占优条件给弱好范围。逆向也需 8.4 对该抛物的几何诱导描述，由此来源的层支撑在该闭轨道的逆像。DM 2.2 对前向构造给出具体论证；核作用在取纤维中仍由实际 Levi 逆像保留。
+\end{proofnote}
+
+\begin{theorem}[负基本权扭转的整体生成]\label{HD-negativeTwist}
+\uses{X-flag}
+设 $\lambda$ 实占优且 $\langle\lambda,\alpha^\vee\rangle>1$，$\alpha$ 为简单根，$\varpi_\alpha$ 为其基本权。若 $\mathcal D_\lambda$ 模 $\mathcal M$ 整体生成，则 $\mathcal M\otimes\mathcal O(-\varpi_\alpha)$ 为整体生成的 $\mathcal D_{\lambda-\varpi_\alpha}$ 模。在最高权 $\varpi_\alpha$ 的表示中，其余权 $\eta$ 满足 $\|\lambda-\varpi_\alpha+\eta\|<\|\lambda\|$，故中心特征不同。由此分裂接上最高权表示的评价满射，取截面仍满。
+\record{HD-negativeTwist}{Davis--Mason-Brown 2411.01372v1, Lem. 3.2, (3.1)}{hodge.negativeFundamentalTwist}
+\evidence{source}
+\audit{基本权给旗簇上的线丛，有限维表示可在半单单连通提升上取，无须下降到非线性实群。严格不等式用于排除同一 Weyl 轨道。}
+\end{theorem}
+
+\begin{proofnote}{HD-negativeTwist}{complete}
+\uses{H-hciso}
+沿 DM 引理 3.2，在导群单连通提升上取 $\varpi=\varpi_\alpha$ 的最高权表示 $E$，以 $\mathcal O(\varpi)$ 的截面实现。评价序列的核有 Borel 稳定的旗，其线商的权为 $E$ 的非最高权 $\mu$。以 $\mathcal M(-\varpi)$ 张量评价满射，得 $\mathcal M(-\varpi)\otimes E\to\mathcal M$。评价序列在向量丛层面局部劈裂，取张量后仍正合。核有有限滤过，其子商的中心特征为 $\chi_{\lambda-\varpi+\mu}$，靶为 $\chi_\lambda$。选正定的 Weyl 不变内积。$\lambda-\varpi$ 占优且在 $\alpha$ 方向严格正；每个非最高权从最高权沿降低算子产生，其差 $\varpi-\mu$ 含 $\alpha$ 的严格正系数（第一个非零降低只能沿 $\alpha$）。所以 $(\lambda-\varpi,\varpi-\mu)>0$。权在 Weyl 轨道凸包内又给 $\|\mu\|\le\|\varpi\|$。展开平方得 $\|\lambda-\varpi+\mu\|^2<\|\lambda\|^2$。由中心同构，这些特征与靶特征不同。按有限个广义中心特征投影，$\chi_\lambda$ 分量同构到靶，因而取整体截面后的评价仍满射。其截面像已生成 $\mathcal M$，而评价经 $\Gamma(\mathcal M(-\varpi))\otimes\mathcal O(\varpi)\to\mathcal M$ 因子化；该映射遂满射。再张量 $\mathcal O(-\varpi)$ 就得所需的整体生成。此论证只需有限维最高权与中心特征分离；奇异占优的其余墙不影响严格不等式。
+\end{proofnote}
+
+\begin{theorem}[最低层的障碍]\label{HD-obstruct}
+\uses{HD-character,HD-involution,HD-leviSupport,HD-negativeTwist,HD-generate}
+在 DM 3.1 的实占优、不可约 Hermitian 设置，若某个绝对简单余根与 $\lambda$ 配对大于一，且模不能由真 Levi 弱好范围上同调诱导得到，则对合在最低非零 Hodge 分次上非标量。取对合在简单根中含该根的轨道，对应的基本权之和给出部分旗簇上的甚丰线丛。支撑轨道投影的一点与其对合像相异，选截面分离两点。将截面的对称与反对称部分乘以负扭转最低 Hodge 层中在该点非零的本征截面，得到最低层中符号相反的非零向量。
+\record{HD-obstruct}{Davis--Mason-Brown 3.1}{hodge.obstruct}
+\evidence{source}
+\audit{对群范围取其 section 1.1，有限覆盖的紧群复化不能遗忘。}
+\end{theorem}
+
+\begin{proofnote}{HD-obstruct}{complete}
+\uses{HD-involution,HD-leviSupport,HD-negativeTwist,HD-generate}
+按 DM 定理 3.1 前的约化可在导群的代数单连通提升上算：原不可约模的限制半单，相关组成因子的弱好范围诱导判据与原模相容。以下取对应的不可约扭曲层 $\mathcal M$，对 Hodge 次数作一次平移使首层为 $F_0$。取违反不等式的 $\alpha$，令 $\delta$ 为 Cartan 对合在基根数据上的置换，$D$ 为它生成的 $\alpha$ 的轨道。Hermitian 性与占优给 $\delta\lambda=\lambda$，故 $D$ 中每根配对均大于一。取权 $\mu=\sum_{\beta\in D}\varpi_\beta$，其线丛在删去这些根的部分旗簇 $Y$ 上甚丰，并有对合的线性化。对支撑轨道任一点 $x$，投影 $y$ 与 $\theta y$ 相异；否则由 Levi 轨道判据即在弱好范围从这个真 Levi 得到原模。
+取甚丰线丛的截面 $s$ 使 $s(y)\ne0$ 而 $s(\theta y)=0$。于是回拉到全旗簇的 $s_\pm=s\pm\theta s$ 都在 $x$ 非零，符号相反。简单层有非零整体截面，该截面生成的算子子模等于全层；微分作用在整体截面上仍给整体截面，而扭曲算子层由函数与 Lie 代数算子局部生成，故全层整体生成。依次对 $D$ 中的不同根用负基本权引理，每次减去一个基本权不改其他简单余根的配对，因此 $\mathcal M(-\mu)$ 仍整体生成。用滤过整体生成定理可知 $F_0\mathcal M(-\mu)$ 整体生成。其在 $x$ 的纤维非零（开轨道局部系统在规范最低度出现）。故有截面在 $x$ 非零，把它分为 $\theta$ 的两本征部分，至少一个部分 $v$ 在 $x$ 非零。乘积 $vs_+$ 和 $vs_-$ 都在 $\Gamma(F_0\mathcal M)$ 且在 $x$ 非零，并有相反 $\theta$ 符号。由于 $F_{-1}=0$，它们在首个分次仍非零。该推导以 DM 2.2、DV 滤过整体生成和基本权引理为输入；无需全套 Jantzen 签名递推。
+\end{proofnote}
+
+\begin{theorem}[FPP 的 Levi 归约]\label{HD-fpp}
+\uses{HD-obstruct,HD-unitary,L-goodrange}
+在 DM 的群类中，实占优无穷小特征的不可约酉模，若存在绝对简单余根 $\alpha^\vee$ 使 $\langle\lambda,\alpha^\vee\rangle>1$，则从真 Levi 在弱好范围内上同调诱导得到。
+\record{HD-fpp}{Davis--Mason-Brown 1.1}{hodge.fpp}
+\evidence{source}
+\audit{约束仅在半单方向，区域内仍须检验酉性。不限核的推广待查。}
+\end{theorem}
+
+\begin{proofnote}{HD-fpp}{complete}
+\uses{HD-obstruct,HD-unitary}
+令给定不可约酉模的正定型作 Hermitian 型。由实无穷小特征及 Hermitian 性，有保持 Hodge 滤过的 Cartan 对合；酉性判据给一个总体符号，使其在每个分次上都按该次数的奇偶作用。特别地，在最低的非零分次上它是标量。若配对大于一且不存在所述真 Levi 诱导，最低层障碍却给出两个相反本征值，矛盾。故必有这样的弱好范围诱导。这里仅使用酉性判据的必要方向；边界等于一时负扭转引理不给严格的中心特征分离，故本论证不裁决该面内的酉性。
+\end{proofnote}
+
+DM 的群类允许其 1.1 节指定的有限覆盖。不能以 DM 的范围扩大 ALTV 的参数算法，亦不能由其最低层障碍推出无限核群的酉性判定。
+
+\section{由分次生成元检验酉性}\label{sec:HD-generatorParity}
+
+\begin{lemma}[生成元商保留两种符号]\label{HD-generatorParity}
+设 $M=\bigoplus_j M_j$ 是底有界的有限生成分次 $S(\mathfrak p)$ 模，$\mathfrak p$ 的次数为一。设 $T$ 为保次线性对合，满足 $T(Xv)=-XT(v)$ 对所有 $X\in\mathfrak p$ 成立。令 $Q=M/\mathfrak p M$，在第 $j$ 次上置 $E=(-1)^jT$。则 $Q$ 有限维，$E$ 在 $Q$ 与 $M$ 上的本征值集合相同。
+\record{HD-generatorParity}{Graded Nakayama argument for the Cartan involution}{hodge.generatorParity}
+\evidence{derived}
+\audit{$Q$ 保留所有生成次数。最低次生成须另证。}
+\end{lemma}
+\begin{proofnote}{HD-generatorParity}{complete}
+对齐次 $v\in M_j$，有 $E(Xv)=(-1)^{j+1}(-X)T(v)=XE(v)$。故两个本征投影 $(1\pm E)/2$ 与符号作用交换，并有 $Q^\pm=M^\pm/\mathfrak p M^\pm$。若 $M^\pm$ 非零，其最低非零次数上没有非零向量来自更低次数乘以一次符号，因此商仍非零。反向由商映射满得到。有限组齐次生成元的像线性张成 $Q$。
+\end{proofnote}
+
+\begin{corollary}[Hodge 酉性判据的有限检验]\label{HD-generatorUnitarity}
+\uses{HD-unitary,HD-involution,HD-generatorParity}
+取 \ref{HD-unitary} 适用的非零不可约、实无穷小特征的 Hermitian 模 $V$。选一次 Cartan 对合 $T$，取该定理的 Hodge 滤过 $F$。设全局 $M=\operatorname{gr}^F V$ 底有界、对符号代数 $S(\mathfrak g)$ 有限生成，各 $F_jV$ 均 $K$ 稳定。则 $V$ 可酉化当且仅当存在同一个 $\delta\in\{1,-1\}$，使 $T|_{Q_j}=\delta(-1)^j I$ 对 $Q=M/\mathfrak p M$ 的每个非零齐次部分成立。
+\record{HD-generatorUnitarity}{Davis--Vilonen, 2309.13215v3, Thm. 1.8; finite generator reduction here}{hodge.generatorUnitarity}
+\evidence{derived}
+\audit{需要全局 Hodge 分次、符号作用与对合。覆盖须有适用的纯极化等变模型。}
+\end{corollary}
+\begin{proofnote}{HD-generatorUnitarity}{complete}
+Hermitian 性及实无穷小特征保证有线性 $K$ 等变 Cartan 对合，定理 1.8 保证它保持滤过。$\mathfrak k$ 的微分保持各层，故其一次符号消灭 $M$。全局符号作用遂经 $S(\mathfrak g/\mathfrak k)\simeq S(\mathfrak p)$，原有限生成性保留。$T$ 以 $\theta$ 交织 $\mathfrak g$ 作用，$\theta|_{\mathfrak p}=-1$，故前引理适用。逐层酉性条件恰为 $(-1)^jT$ 在全体 $M$ 上只有同一个本征值；整体换号与 Hodge 次数的整体平移只会改变 $\delta$。前引理把这一条件化为有限维 $Q$ 上的检验。
+\end{proofnote}
+
+\begin{corollary}[分裂开轨道上的首层检验]\label{HD-splitUnitarityTest}
+\uses{HD-splitGraded,HD-generatorUnitarity,HD-splitFiber}
+在 \ref{HD-splitGraded} 的范围，若其不可约模具有 \ref{HD-unitary} 要求的 Hermitian 结构并采用该定理的 Hodge 模型，则它可酉化。
+\record{HD-splitUnitarityTest}{Davis--Vilonen, Thms. 9.7 and 1.8; specialization via the generating fiber}{hodge.splitGeneratorTest}
+\evidence{derived}
+\audit{把首层置于零次。首层的全局生成在这里来自分裂开轨道的分次同构。此推论依赖 DV 酉性判据；不能用它作为该判据中缓增基例的独立证明。}
+\end{corollary}
+\begin{proofnote}{HD-splitUnitarityTest}{complete}
+分次同构给 $M=\mathbb C[\mathcal N_K^*]\otimes\eta$，其中坐标环是 $S(\mathfrak p)$ 的分次商，零次为 $\mathbb C$。模去正次符号的像后 $Q=\eta$，集中在零次。首层的 $K$ 表示 $\eta$ 不可约，$T$ 与 $K$ 交换，故由 Schur 引理在其上是一个标量；$T^2=1$ 使该标量为 $1$ 或 $-1$。前条的有限检验即得正定型。
+\end{proofnote}
+
+\begin{proposition}[分裂特殊线性群开轨道上的基本平行多面体界]\label{HD-openSLBound}
+\uses{HD-leviSupport,HD-obstruct,HD-unitary}
+令 $G_{\mathbb R}=SL_n(\mathbb R)$，$n\ge2$，$K_{\mathbb C}=SO_n(\mathbb C)$，$X$ 为完整旗簇。在 \ref{HD-leviSupport} 的实占优设置，设 $V$ 是不可约 Hermitian 模，由开 $K_{\mathbb C}$ 轨道上系数的简单中间延拓取非零截面得到。则 $V$ 不能由真 Levi 的模在弱好范围上同调诱导得到。若某绝对简单余根对参数的配对大于一，其最低非零 Hodge 分次上有两个 Cartan 对合符号，因而 $V$ 不可酉化。
+\record{HD-openSLBound}{Davis--Mason-Brown 2411.01372v1, comment after Thm. 1.1, Prop. 2.2 and Thm. 3.1; direct orbit test for split SL here}{hodge.openSpecialLinearBound}
+\evidence{derived}
+\audit{以开轨道实现为输入，奇异参数仍须另验截面非零。边界配对等于一时本障碍不裁决酉性。只在实际开轨道模型与解析参数已比较时才将该检验转至指定主系列商。}
+\end{proposition}
+\begin{proofnote}{HD-openSLBound}{complete}
+任取真抛物类型，部分旗簇 $Y$ 至少记录一个维数 $d$，其中 $1\le d<n$。若 $K_{\mathbb C}$ 在 $Y$ 上传递，忘去其余子空间的等变满射会使它在 $d$ 维 Grassmannian 上也传递。取标准非退化对称双线性型。前 $d$ 个坐标向量张成的子空间上型非退化。另取各向同性直线 $\ell$，在 $\ell\subset W\subset\ell^\perp$ 中取 $\dim W=d$（允许两端相等），则 $W$ 的根基含 $\ell$。两者不能被 $SO_n(\mathbb C)$ 互换，故 $Y$ 上传递性不成立。开轨道在 $X$ 中稠密，像在 $Y$ 中也稠密：任意非空开集的原像均为非空开集。若 $V$ 来自该型的弱好范围诱导，几何支撑判据使轨道像为单一闭轨道，于是它须为全 $Y$，矛盾。逐一排除真抛物后，最低层障碍给出所称相反符号，逐层酉性判据排除正定型。
+\end{proofnote}
+
+\section{从占优参数确定一种 Levi 类型}\label{sec:HD-fixedOutside}
+
+\begin{lemma}[一条越界简单根指定的部分旗投影]\label{HD-fixedOutside}
+\uses{HD-involution,HD-negativeTwist,HD-generate,HD-unitary}
+取 DM 命题 2.2 及定理 3.1 的不可约 Hermitian 几何输入 $V=\Gamma(\mathcal M)\ne0$，$\lambda$ 实占优。先在原文第 8--9 页归约后的半单代数单连通模型上工作，使各基本权可积并按根图对合置换。更一般地，下述论证只要求逐根扭转所用的权可积，且下文轨道和权的线丛在相应部分旗簇有平方为一的 $\theta$ 线性化，在相反扭转上用其对偶使张量积恢复原对合。设 $T$ 在最低非零 Hodge 层上为标量（例如 $V$ 可酉化）。记 $O$ 为支撑轨道，$\Delta$ 为抽象简单根集，$\delta$ 为 $\theta$ 在其上的置换。若 $\langle\lambda,\alpha^\vee\rangle>1$，$D=\{\alpha,\delta\alpha\}$，则对任意 $x\in O$，包含 $B_x$、Levi 简单根型为 $\Delta\setminus D$ 的抛物 $P_{\Delta\setminus D}(x)$ 被 $\theta$ 保持。
+\record{HD-fixedOutside}{Davis--Mason-Brown 2411.01372v1, proof of Thm. 3.1, pp. 8--9; localized use of its separation argument}{hodge.outsideRootFixedProjection}
+\evidence{derived}
+\audit{DM 的定理用所有真 Levi 都不适用作假设。此处从其证明中抽取对选定根轨道的局部结论。在一般约化群中，导群单连通并不保证基本权在原群的字符格中有对合不变的提升。例如 $GL_2$ 的逆转置给 $\delta(a,b)=(-b,-a)$，固定条件与 $a-b=1$ 对整权不相容。回到原群须核上述线丛与对偶扭转的相容性。}
+\end{lemma}
+\begin{proofnote}{HD-fixedOutside}{complete}
+令 $y$ 为 $x$ 在指定部分旗簇的像。若 $y\ne\theta y$，取 $\mu=\sum_{\beta\in D}\varpi_\beta$。其线丛在此部分旗簇甚丰，可选截面 $s$ 在 $y$ 非零而在 $\theta y$ 为零。由所设线丛线性化，$s\pm\theta s$ 为相反符号的本征截面且两者都在 $y$ 非零。Hermitian 性给 $\delta\lambda=\lambda$，$D$ 中每个配对都大于一。简单层 $\mathcal M$ 由非零整体截面生成作微分模，且 Lie 代数算子保持整体截面，故作为函数层模也由整体截面生成。依次沿 $D$ 用负基本权扭转引理，每次减去一个基本权保持其他简单余根配对，得到 $\mathcal M(-\mu)$ 整体生成。按原文定理 2.3 其 Hodge 层亦整体生成；线丛扭转保持最低次数。首层在 $x$ 的纤维非零，故有一个 $T$ 本征截面 $v$ 在 $x$ 非零。乘以两个拉回的 $s\pm\theta s$，就在 $\mathcal M$ 的最低截面层中得到非零且符号相反的向量，矛盾。原证明关于其他抛物的假设只用于推出所选 $y$ 与 $\theta y$ 相异，本条已直接以此为反设。
+\end{proofnote}
+
+\begin{proposition}[所有越界根给出同一好范围归约]\label{HD-prescribedLevi}
+\uses{HD-fixedOutside,HD-leviSupport,Q-fibreStandard,Q-fibreCoefficient}
+在前引理的范围，设 $J=\{\alpha\in\Delta:\langle\lambda,\alpha^\vee\rangle>1\}$ 非空，取 $I=\Delta\setminus J$。则对给定 $x\in O$，$P_I(x)$ 为 $\theta$ 稳定的真抛物。在此抛物上按 DM 2.2 从纤维取回 $Z$，有 $\mathcal L_S(Z)\simeq V$，且处于严格好范围。$Z$ 的 Levi 参数 $\lambda_L=\lambda-\rho_P$ 在 Levi 的每个绝对简单余根上的配对都属于 $[0,1]$。若 $V$ 可酉化，按 DM §1.1 所用的非零好范围酉性定理，$Z$ 也可酉化。
+\record{HD-prescribedLevi}{Deduction from Davis--Mason-Brown 2411.01372v1, pp. 3--4, Prop. 2.2 p. 6, rootwise proof pp. 8--9}{hodge.prescribedGoodLevi}
+\evidence{derived}
+\audit{此类型由 $\lambda$ 唯一指定。取得实际几何旗点后，抛物表示元与纤维一起随 $K$ 共轭。可能还有其他类型的诱导呈现。从抽象 Langlands 标签计算支撑旗点与纤维系数仍需参数比较。}
+\end{proposition}
+\begin{proofnote}{HD-prescribedLevi}{complete}
+$J$ 是若干 $\delta$ 轨道 $D$ 的不交并。对每个 $D$，前引理给出 $\theta$ 稳定的 $P_{\Delta\setminus D}(x)$。这些抛物包含同一 Borel，按标准抛物的根群描述，其交正好是 $P_I(x)$：相反方向中只有支撑包含于每个 $\Delta\setminus D$ 的根仍保留。交仍 $\theta$ 稳定。于是相应投影点不动，DM 2.2 给出纤维构造、半和移位及取截面后的诱导等式；等式右端非零，故 $Z$ 也非零。这里固定 DM 的负 Borel 规范，$\rho_P$ 是 $\mathfrak g/\mathfrak p$ 中正根的半和。对其中每个根，正余根在简单余根基底中系数非负，它的支撑与该根相同，至少含一项属于 $J$。以 $\lambda_L+\rho_P=\lambda$ 配对时，此项严格正，其余项非负，故每项好范围检验均严格。Levi 的简单反射置换 $\mathfrak g/\mathfrak p$ 中的根，因而固定 $\rho_P$。它在 $I$ 中每个简单余根上的配对为零，$\lambda_L$ 在这些余根上的值即 $\lambda$ 的原值。由 $I$ 的定义和原参数占优性得到两端界。纤维给出简单 Levi 几何层，$\lambda_L$ 在 Levi 根上占优。其截面非零，由 Levi 的截面定理（DM 2.1）不可约。此时从非零输出的酉性向 Levi 反推使用 DM 第 4 页所引 Vogan 定理 1.3，单由根不等式不能推出任意给定 $Z$ 可酉化。
+\end{proofnote}
+
+\begin{proposition}[由实际 HC 模的局部化取回唯一简单层]\label{HD-localizedHead}
+\uses{X-adjunction,H-hciso,X-localize}
+在 DM §2.1 的群类，固定整占优意义下的 $\lambda$，即没有正余根与 $\lambda$ 配成负整数。令 $V$ 为具有精确中心特征 $\chi_\lambda$ 的实际简单 HC 模，$U_\chi=U(\mathfrak g)/(\ker\chi_\lambda)U(\mathfrak g)$，沿 DM 的标签置 $D_\lambda=\operatorname{Diff}(\mathcal O(\lambda-\rho))$ 于线丛存在时，通常取同标号的扭曲算子层。则 $D_\lambda\otimes_{U_\chi}V$ 在相干强等变范畴有唯一极大真子模，模去它所得简单层 $\mathcal M$ 满足 $\Gamma\mathcal M\simeq V$。在正则占优参数上，等变局部化本身已简单。若另满足 \ref{HD-prescribedLevi} 的实占优、最低层符号和越界假设，则知道其支撑旗点后可以按指定类型取回 Levi 纤维。
+\record{HD-localizedHead}{Davis--Mason-Brown 2411.01372v1, Thm. 2.1, pp. 5--6; tensor-sections adjunction}{hodge.recoverSimpleLocalizedHead}
+\evidence{derived}
+\audit{张量必须以实际模的作用或表示矩阵及关系来定义。求极大子模、读出支撑旗点与简单等变系数仍需相应构造。这是范畴论逆取回，尚未给标签运算的复杂度或终止界。}
+\end{proposition}
+\begin{proofnote}{HD-localizedHead}{complete}
+由 DM 2.1，整体截面把具有非零截面的简单层同构类双射到简单 HC 模同构类，且简单层的截面若非零即简单。故有唯一的此类 $\mathcal M$ 对应给定 $V$。张量与截面的等变伴随给出从局部化到 $\mathcal M$ 的非零映射，因靶简单而为满射。若另有简单商 $\mathcal S$，同一伴随给 $V\to\Gamma\mathcal S$ 的非零同态，故是同构且 $\mathcal S\simeq\mathcal M$。进一步，$\operatorname{Hom}(V,\Gamma\mathcal M)$ 由 Schur 引理为一维，故向此简单层的任意两条满射只差标量，核相同。极大真子模恰是简单商的核，这就确定了唯一者。此论证在奇异参数也适用，且无须把所有奇异局部化都看成简单。正则占优情形直接用 \ref{X-localize} 的等价性即可。DM 的算子层标号把平凡无穷小特征记为 $\rho$，与第七章的 $\lambda-\rho$ 扭曲相配。
+\end{proofnote}
+
+\section{从实际离散系列参数取回非紧 Levi 模}\label{sec:HD-discreteClosedOrbit}
+
+\begin{proposition}[紧 Cartan 离散参数确定闭旗轨道和扭曲系数]\label{HD-discreteClosedOrbit}
+\uses{Q-borelDiscreteSeries,Q-oppositeDictionary,HD-localizedHead}
+限于连通线性半单有限中心实群，其复化和 $K$ 在 DM、DV-L 的等变局部化范围，$K$ 连通。取紧 Cartan $T_0$，复化为 $T$。给定的是实际离散系列的 Langlands 数据 $P_{\mathbb R}=G_{\mathbb R}$、$\nu=0$、$\sigma=D_\lambda$，其中紧 Cartan 参数 $\lambda$ 给至 $W_K$ 共轭。选一代表，取使其严格占优的正系，假设 $\xi=\lambda-\rho$ 是可积的整权并取其实际代数字符。在 DV-L 的负 Borel 规范，令 $x$ 对应含 $T$、根基权为该系负根的 Borel $B^-$。则对应的简单扭曲层支撑在闭轨道 $Kx$。其内在轨道系数由环面点模 $\mathbb C_\xi$ 经 $K\times_{K\cap B^-}\{x\}$ 的等变搬运得到；这里取 DV-L 命题 8.4 的扭曲标号。
+\record{HD-discreteClosedOrbit}{KV XI.8, Thm. 11.178; Davis--Vilonen 2309.13215v3, Prop. 8.4, pp. 58--59; Davis--Mason-Brown 2411.01372v1, Thm. 2.1, p. 5}{hodge.discreteClosedOrbit}
+\evidence{derived}
+\audit{实际离散参数同时指定紧 Weyl 轨道与室。计算的是闭嵌入之前的内在系数，左微分模直像所得最低层另有法向行列式。此处不涉及一般非线性覆盖。}
+\end{proposition}
+\begin{proofnote}{HD-discreteClosedOrbit}{complete}
+紧 Cartan 的对合固定其 Lie 代数，故保持相对于它的每一复根空间，因而 $B^-$ 对合稳定。取 $P=B^-$，Levi 旗纤维只是 $x$，$K\cap B^-$ 为 $K$ 的 Borel，$Kx$ 射影故闭。该稳定子的幺根不变部分在点系数上作用平凡，环面作用为所给的 $\xi$。由 DV-L 命题 8.4，把此系数等变搬运到 $Kx$ 再作闭直像，其整体截面是 $\mathcal L_S(\mathbb C_\xi)$，其中 $S=\dim(K/(K\cap B^-))$。扭曲标号由 $\xi$ 加上 $\mathfrak g/\mathfrak b^-$ 的半和 $\rho$ 得 $\lambda$。闭直像保持简单性；按 \ref{Q-borelDiscreteSeries} 及相反抛物换算，这些截面就是标签指定的非零 $D_\lambda$。DM 2.1 的唯一性辨认了几何层。改用紧 Weyl 共轭的参数，只是由紧正规化子的代表同时搬运 $x$ 与 $\xi$。此步使用离散系列的解析参数化，不把它反用于从几何重证分类。
+\end{proofnote}
+
+\begin{example}[$SU(2,1)$ 的非紧 Levi 及其离散参数]\label{HD-su21LeviLabel}
+\uses{HD-discreteClosedOrbit,HD-prescribedLevi,Q-fibreCoefficient,Q-rankOneLadder}
+取 $SU(2,1)$ 及标准 Hermitian 型 $\operatorname{diag}(1,1,-1)$，以 $E_i$ 记三个坐标直线，$e_i$ 为行列式一的对角环面的第 $i$ 个字符。取 $1>2>3$ 的正根次序，$\rho=e_1-e_3$，$\omega_1=e_1$。对任意整数 $d\ge1$ 给出上条的实际标签 $D_{\rho+d\omega_1}$。其支撑轨道由 $x=(E_3\subset E_2\oplus E_3)$ 给出。指定的好范围抛物在复群中稳定平面 $E_2\oplus E_3$，真实 Levi 为 $L_{\mathbb R}=S(U(1)\times U(1,1))$。经第二因子 $A$ 将它识别为 $U(1,1)$，所取回的 $Z$ 是中心平凡延拓的 $SU(1,1)$ 最低权离散系列 $D_2^+$ 再扭 $\det(A)^{-d}$。其所有紧权为 $de_1+(k+1)(e_2-e_3)$，$k\ge0$，各一次。
+\record{HD-su21LeviLabel}{Direct type A2 calculation from the closed orbit; Davis--Vilonen Prop. 8.4, p. 59; DM Prop. 2.2, p. 6; KV XI.8}{hodge.specialUnitaryLeviLabel}
+\evidence{derived}
+\audit{源端 $D_2^+$ 以 $\operatorname{diag}(1,t,t^{-1})$ 的极端权 $+2$ 定号。输入包括给定室内的 Harish--Chandra 参数，不能只给全 Weyl 中心轨道。}
+\end{example}
+\begin{proofnote}{HD-su21LeviLabel}{complete}
+$K=S(GL_2\times GL_1)$，紧 Weyl 群只交换 $e_1,e_2$。给定室的负 Borel 为下三角群，正好稳定题中的旗。源端环面权为 $de_1$。两个简单余根上配对依次为 $d+1$ 与 $1$，故按 \ref{HD-prescribedLevi} 只删 $e_1-e_2$，$e_2-e_3$ 留在 Levi 内。闭轨道的旗都以 $E_3$ 为直线、以 $E_3$ 和某正线张成平面。因此取回给定平面上方的旗纤维时，轨道与该纤维只交于直线 $E_3$。$\rho_P=((e_1-e_2)+(e_1-e_3))/2$，纤维扭曲参数是 $\lambda_L=de_1+(e_2-e_3)/2$。在该 Levi 的旗曲线上，支撑为负 Borel 固定的闭点。先取内在等变系数，其环面作用仍是 $t_1^d$。由 \ref{Q-fibreCoefficient} 取 Levi 简单层的截面。也可以再对 Levi 自身用 DV-L 8.4：从这个点按 Levi 的负 Borel 诱导，正的切根 $\beta=e_2-e_3$ 贡献权 $\beta$ 的行列式，PBW 的每次升高再加 $\beta$。$K_L$ 是对角环面，故这次中度数为零，得到题述完整权列。权 $de_1$ 沿 $SU(1,1)$ 平凡，沿全 Levi 则为 $\det(A)^{-d}$；去掉这个扭转后，极端权在 $\beta^\vee$ 上为二，其后每次加二，根作用由 \ref{Q-rankOneLadder} 的秩一关系确定。该离散系列在 $SU(1,1)$ 的 $-I$ 上作用平凡，故可沿 $(U(1)\times SU(1,1))/\mu_2$ 取中心平凡延拓。扭回行列式即得真实 $Z$，而不只是它的无穷小特征。
+\end{proofnote}
+
+\section{有限覆盖的核型与旗线丛}\label{sec:HD-neutralTwist}
+
+\begin{lemma}[测试线丛的扭转保持覆盖核字符]\label{HD-neutralTwist}
+\uses{HD-coverpair}
+取 \ref{HD-coverpair} 中的有限映射 $K\to G^\theta$，在此设其核 $D$ 中心。设旗簇或部分旗簇 $Y$ 上的 $K$ 等变对象 $\mathcal M$ 有核型 $\eta$，即 $d\in D$ 诱导的层自同态为标量 $\eta(d)$。若 $L$ 有 $G$ 线性化，通过 $K\to G$ 赋予 $L$ 等变结构，则 $\mathcal M\otimes L$ 与 $\mathcal M\otimes L^\vee$ 仍有核型 $\eta$。在 \ref{HD-fixedOutside} 的 $\theta$ 线性化和生成假设下，乘以其证明使用的两个 $\theta$ 本征截面，所得向量仍在原核型中。
+\record{HD-neutralTwist}{Davis--Mason-Brown 2411.01372v1, secs. 1.1, 2.1--2.3, proof of Thm. 3.1, pp. 8--9; central action on tensor products}{hodge.neutralFlagTwist}
+\evidence{derived}
+\audit{可由 $G$ 得到线性化的是用于检测支撑的线丛。输入 $\mathcal M$ 本身使用实际覆盖的 $K$ 等变结构。对于非平凡的 $\eta$，这种操作亦不能将输入降至 $K/D$。}
+\end{lemma}
+\begin{proofnote}{HD-neutralTwist}{complete}
+在线丛的给定线性化中，$d$ 的像为 $1_G$，故 $d$ 在每个纤维及全部截面上是恒等。张量积上的两个因子相乘，给出 $\eta(d)$；对偶线丛相同。若 $s$ 是分离两个旗点所用的截面，则 $s$ 与 $\theta s$ 均是该中性线丛的截面。对 $d$ 而言 $s\pm\theta s$ 都有平凡字符，故乘积向量保持 $\eta$。这里不要求任意一个选出的截面在整个 $K$ 下不变。通过 $K/D$ 拉回的对象在 $D$ 上恒等，与非平凡标量作用不相容。
+\end{proofnote}
+
+\begin{example}[旗线丛全部中性而开轨道上有真正系数]\label{HD-slThreeGenuineFlag}
+\uses{HD-neutralTwist,R-quaternionCartan,X-sectorOnOrbit,X-localize,X-simple,X-coverEquivalence}
+取 $SL_3(\mathbb R)$ 的连通非平凡二重覆盖，复底群为 $G=SL_3(\mathbb C)$。实际紧群的复化为 $K=SL_2(\mathbb C)$，标准三维正交作用经 $SO_3(\mathbb C)$，核 $D=\{\pm1\}$。在完全旗簇或两种极大部分旗簇上，每个代数 $K$ 线性化线丛均有平凡核型。另一方面，在完全旗簇的开轨道上有核 $-1$ 作用为 $-I$ 的不可约秩二普通等变局部系统。其未扭曲中间延拓，在 $\lambda=\rho$ 的左算子约定下给出 genuine 的简单代数 HC 模。
+\record{HD-slThreeGenuineFlag}{Direct calculation for SL(3) flags and the binary stabilizer; DM 2.1 for localization, with regular twist}{hodge.binaryFlagCoefficient}
+\evidence{derived}
+\audit{秩二系数给出可供等变局部化使用的对象。此例未验证其酉性，且 $\lambda=\rho$ 不满足越界简单根的不等式。}
+\end{example}
+\begin{proofnote}{HD-slThreeGenuineFlag}{complete}
+紧方向沿通常 $Spin(3)\to SO(3)$ 提升。两种极大部分旗簇分别是 $\mathbb P^2$ 及其对偶，各自 Picard 群由超平面线丛生成。完全旗簇是两者的关联子簇；投到线空间时为秩二商丛的射影丛，另一侧的超平面类在每条射影直线纤维上次数为一。因此 Picard 群由两侧超平面类的拉回生成。它们都有标准 $SL_3$ 线性化，拉回给 $K$ 时核平凡。给同一线丛另取一种 $K$ 线性化，两者之商在每个群元素上为底空间的可逆正则函数；因底空间射影连通，此函数为常数。乘法相容性迫使这些常数给 $K$ 的代数角色，而 $SL_2$ 无非平凡代数角色。故全部旗线丛的核型都已算到。
+用标准非退化对称型看完全旗 $(\ell\subset P)$。在 $\ell$ 和 $P$ 上的限制均非退化是稠密开条件；正交化使每个这样的旗可由一个行列式为一的正交标架得到。稳定标准旗等于保持正交标架的三条有序直线的符号群，即积为一的三个符号。其在 $K$ 中的逆像为四元数群 $Q_8$，可取绕前两个坐标轴的半周旋转提升为 $i,j$，它们满足 $ij=-ji$。$SL_2$ 的标准二维表示限到 $Q_8$ 的中心 $-1$ 作用为负恒等；$i$ 的两条特征线被 $j$ 交换，故表示不可约。沿开轨道的齐性空间得到该强等变局部系统。中间延拓保持核型及简单性；在未扭曲的正则占优参数 $\lambda=\rho$ 处，BB 等价以整体截面保留非零简单对象并与核作用相容。此局部系统不能由任何 $K$ 线性化旗线丛给出。
+\end{proofnote}

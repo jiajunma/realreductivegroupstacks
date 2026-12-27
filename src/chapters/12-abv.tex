@@ -1,0 +1,692 @@
+\chapter{对偶群上的几何参数与包}
+以下 ABV 章号、印刷页范围见文献矩阵。固定复连通约化群、内类、extended group 的 Whittaker 数据及相应对偶端；失去这些数据时不主张参数化。
+
+对于分类，先在环面上辨明基准强形式和覆盖核的字符，再以有基 Cartan 配对进入 \ref{B-classify}；这条路线不预设几何重数公式。对于虚表示的系数，在标准基上计算传递时只须限制一个轨道的局部系统（\ref{B-transferStandard}），若直接在简单基上做同样计算，就需控制整个 IC 拉回的 perverse 上同调。对于微局部稳定虚和，按任意构造复形求配对并用固定点公式（\ref{B-transferMic}）可避开这种分解；代价是两端的通用协向量条件及带系数的 Lefschetz 定理。分别选择这三条路线，使配对矩阵 \ref{B-matrices} 的线性代数推论不被反用来构造配对。
+
+
+\section{强实形式与参数空间}\label{sec:B-real}
+\begin{theorem}[内类的拟分裂代表]\label{B-real}
+\uses{G-class}
+同一内类的实形式中有唯一共轭类的拟分裂形式。选定外陪集元 $\delta$，其共轭反全纯且 $\delta^2$ 为有限阶中心元，则它定义强实形式；强形式按 $G$ 共轭，遗忘 $\delta$ 可能合并不同强形式。
+\record{B-real}{ABV ch.2 Prop. 2.7, Def. 2.13}{abv.real}
+\evidence{source}
+\audit{平方与分支数据不可从 Lie 代数恢复。}
+\end{theorem}
+
+\begin{proofnote}{B-real}{complete}
+给 $G$ 选定钉扎，即 Borel、其中的极大环面及各简单根向量。内类中的反全纯实形式把这套数据送到另一套，按 ABV 2.8 用内自同构拉回原钉扎。如此复合得到的反全纯自同构保 Borel，并按图自同构置换简单根向量；其平方是内自同构并保持整套钉扎，故为恒等。它是同一内类中的拟分裂实形式。
+
+反之，若实形式保 Borel，在 Borel 的环面商中选对所有简单根为正的实室内元素，将它与其对合像相加。所得元素正则，在 Borel Lie 代数中用平均取不动提升，其中心化子给不变极大环面（2.7 的证明）。在被置换的两简单根空间上选成对向量；在固定的根空间上，反线性对合有非零实不动向量。因此任何拟分裂实形式都保持某一钉扎。把两套钉扎共轭后一同固定，同一内类中二作用之比是保钉扎的内自同构，故二者相等。强形式的其余断言直接由外陪集元的共轭平方等于其中心平方的内自同构而得。
+\end{proofnote}
+
+\begin{theorem}[中心范数商与强实形式的穷尽]\label{B-centralNorm}
+\uses{B-real}
+设 $Z$ 为可非连通的复约化交换代数群，$\sigma$ 为反全纯对合。则 $Z^\sigma/N_\sigma Z$ 有限，每个类有有限阶代表，其中 $N_\sigma z=z\sigma(z)$。故给定连通复约化群的弱扩张 $G^\Gamma$，强实形式遗忘后的像恰是一整个内类。若实现指定内形式的 $\delta_1$ 的平方还不是有限阶，可用 $z\in Z(G)$ 替换为 $z\delta_1$，仍实现原内形式而平方改变一个范数。
+\record{B-centralNorm}{ABV Prop. 2.14 and Lem. 2.15, p. 38}{abv.centralNormQuotient}
+\evidence{source}
+\audit{已核原书。范数商用于调节平方；它不按自身枚举所有强实形式或其表示。}
+\end{theorem}
+
+\begin{proofnote}{B-centralNorm}{complete}
+写 $A=Z^\sigma$。其实 Lie 代数为 $d\sigma$ 的不动部分。范数同态在单位元的微分是 $1+d\sigma$，它把每个不动向量的一半送到该向量。因此范数像在 $A$ 中含单位邻域，含 $A^0$。$A$ 是实代数群的实点群，有有限个连通分支，故所求商有限。每个 $a\in A$ 有某次幂 $a^m\in A^0$。连通交换 Lie 群 $A^0$ 的指数映射满，因而幂映射满；取 $u\in A^0$ 使 $u^m=a^m$。$au^{-1}$ 是同一范数类中的有限阶元。
+
+按 ABV 2.12，同一弱扩张的外陪集诱导固定内类的反全纯作用，而内类中每个指定实形式由某个 $\delta_1$ 实现。其共轭作用为对合，故 $c=\delta_1^2$ 属于中心且固定于 $\sigma_Z$。将 $\delta_1$ 改为 $z\delta_1$ 时，平方变为 $cN_{\sigma_Z}(z)$。上段可使此平方具有有限阶。此法只需对中心取范数，无须先枚举所有强实形式。
+\end{proofnote}
+
+\begin{theorem}[弱扩张的两个不变量]\label{B-weakExtensions}
+\uses{B-centralNorm}
+固定连通复约化群 $G$。弱扩张在限制到 $G$ 为恒等的同构下由一对数据分类：有基根数据上的对合 $a$ 和一个类 $[z]\in Z(G)^{\sigma_Z}/N_{\sigma_Z}Z(G)$。这里 $\sigma_Z$ 是对应内类在中心的反全纯作用，$[z]$ 取实现该内类拟分裂形式的外陪集元的平方。每对这样的数据都能实现。
+\record{B-weakExtensions}{ABV Cor. 2.16(a--c), pp. 38--40}{abv.weakExtensionInvariants}
+\evidence{source}
+\audit{已核原书；弱扩张先于选 Whittaker 数据的扩张。相同内类仍须比较第二不变量。}
+\end{theorem}
+
+\begin{proofnote}{B-weakExtensions}{complete}
+按 ABV 2.7、2.12，对给定 $a$ 选内类中的拟分裂反全纯对合 $\sigma$。在已给弱扩张中选择外陪集元 $d$ 实现它。$d^2=c\in Z(G)^{\sigma_Z}$；实现同一个 $\sigma$ 的两个提升相差一个中心元，故平方类只依赖该扩张。拟分裂代表改取共轭形式时，可一同共轭 $d$，中心平方不变。反过来，给定固定的代表 $c$，把 $G$ 和 $Gd$ 粘成不交并，规定 $dg=\sigma(g)d$ 及 $d^2=c$。三个外陪集元素相乘的结合律由 $\sigma(c)=c$ 保证，其余情形由 $\sigma^2=1$ 和 $c$ 中心性保证；两份 $G$ 的实 Lie 结构给所需弱扩张。若 $c'=z\sigma(z)c$，将第二个模型的生成元送到 $zd$ 就得到在 $G$ 上为恒等的同构。任一原扩张由 $G,d$ 生成并满足这些乘法式，故此构造也给唯一性。
+\end{proofnote}
+
+\begin{definition}[Whittaker 规范与对偶端]\label{B-extended}
+\uses{B-real}
+扩充数据包括指标二扩张以及符合 1.12 的 $(\delta,N,\chi)$ 共轭类，$\chi$ 在简单根方向非退化。对偶 L 群由对偶基根数据与 Galois 作用形成，E 群另取指定有限阶提升共轭类。
+\record{B-extended}{ABV chs.3--4, Lem. 3.2, Def. 4.6}{abv.extended}
+\evidence{source}
+\audit{不同 E 群与 weak extended group 的选择分别记录。}
+\end{definition}
+
+\begin{theorem}[强实形式上的表示不交并]\label{B-disjoint}
+\uses{B-real}
+取强实形式共轭类代表 $\delta_i$，写 $G_i=G^{\mathrm{Ad}(\delta_i)}$。表示对 $(\pi,\delta)$ 的等价类是各 $G_i$ 的不可约容许表示无穷小等价类的不交并。等价要求同一 $g\in G$ 将 $\delta$ 共轭到 $\delta'$ 并将表示搬运为无穷小等价的表示。选定代表后，两种共轭选择的差属于 $G_i$，其内自同构保持表示类。
+\record{B-disjoint}{ABV Defs. 1.13--14, Lem. 1.15, pp. 7--8}{abv.strongFormDisjointUnion}
+\evidence{source}
+\audit{不同指标可以给同构的实点群；不交并保留强实形式。}
+\end{theorem}
+
+\begin{proofnote}{B-disjoint}{complete}
+将每个表示对的强实形式共轭到选出的代表 $\delta_i$ 并搬运表示。两个可选搬运元的比落在 $Z_G(\delta_i)=G_i$，差一个内自同构；表示该群元素的算子实现相应等价。不同的 $i$ 不会在表示对的等价关系下相遇。逆映射把 $G_i$ 的表示直接与 $\delta_i$ 配对，两次复合均保持等价类。这也解释为何即使抽象实点群同构仍需保留指标。
+\end{proofnote}
+
+\begin{theorem}[Weil 同态的有限维坐标]\label{B-weilPair}
+\uses{B-extended}
+ABV 的 quasiadmissible 同态 $\phi:W_\mathbb R\to{}^LG$ 连续、与 Galois 投影相容，且 $\phi(\mathbb C^\times)$ 由半单元组成。其集合等变地对应于二元组 $(y,\lambda)$，其中 $y\in{}^LG\setminus\widehat G$，$\lambda\in\widehat{\mathfrak g}$ 半单，$y^2=\exp(2\pi i\lambda)$ 且 $[\lambda,\mathrm{Ad}(y)\lambda]=0$。
+\record{B-weilPair}{ABV Def. 1.5, Prop. 1.6, pp. 3--4; ch. 5}{abv.weilParameterCoordinates}
+\evidence{source}
+\audit{整内类的参数不要求对某一预先选定的非拟分裂实形式 relevant；限制到该实形式时才检查。}
+\end{theorem}
+
+\begin{proofnote}{B-weilPair}{complete}
+写 $W_{\mathbb R}=\mathbb C^\times\sqcup j\mathbb C^\times$，$j^2=-1$，$jzj^{-1}=\bar z$。半单交换的连通像包含于复环面内，故准容许同态在 $\mathbb C^\times$ 上可唯一写成
+\[
+ \phi(e^{u+iv})=\exp\bigl(u(\lambda+\lambda')+iv(\lambda-\lambda')\bigr).
+\]
+这里 $u,v$ 为实数，二参数是交换的半单元；从两条实单参数子群的微分可恢复它们。单值性正是 $\exp(2\pi i(\lambda-\lambda'))=1$。置 $t=\phi(j)$，两条群关系给 $\mathrm{Ad}(t)\lambda=\lambda'$、$\mathrm{Ad}(t)\lambda'=\lambda$ 和 $t^2=\exp(\pi i(\lambda-\lambda'))$。于是 $y=\exp(\pi i\lambda)t$ 满足所列条件。
+
+反过来，由 $(y,\lambda)$ 定义 $\lambda'=\mathrm{Ad}(y)\lambda$、$t=\exp(-\pi i\lambda)y$。$y^2=\exp(2\pi i\lambda)$ 蕴含 $\mathrm{Ad}(y)\lambda'=\lambda$ 和 $\exp(2\pi i\lambda')=\exp(2\pi i\lambda)$。两权交换，故上式对 $v$ 加 $2\pi$ 不变；计算 $t^2$ 和 $\mathrm{Ad}(t)$ 恢复两条群关系。这便定义连续同态，且环面部分由交换的半单元指数化，满足准容许条件。两构造互逆且与共轭相容。此坐标证明无需先建立参数簇的光滑性。
+\end{proofnote}
+
+\begin{definition}[从 Weil 参数到代数簇]\label{B-orbit}
+\uses{B-weilPair}
+对半单 $\lambda\in\widehat{\mathfrak g}$，置 $\mathfrak n(\lambda)=\bigoplus_{n\in\mathbb Z_{>0}}\ker(\mathrm{ad}(\lambda)-n)$，$\Lambda(\lambda)=\lambda+\mathfrak n(\lambda)$。这些仿射子空间分割每个半单共轭类 $\mathcal O$，$e(\Lambda)=\exp(2\pi i\lambda)$ 与 $\lambda\in\Lambda$ 的选取无关。$X(\mathcal O)$ 的点为 $(y,\Lambda)$，其中 $\Lambda\subset\mathcal O$，$y\in{}^LG\setminus\widehat G$，$y^2=e(\Lambda)$。
+\record{B-orbit}{ABV chs.5--6, Def. 1.8, Props. 6.16--17}{abv.orbit}
+\evidence{source}
+\audit{仅取正整数特征值；非整数方向不进入该直和。}
+\end{definition}
+
+\begin{theorem}[幺幂纤维与稳定子的 Levi]\label{B-unipotentFibre}
+\uses{B-orbit}
+固定 $\mathcal O$，$X(\mathcal O)$ 光滑，$\widehat G$ 的轨道有限。$(y,\lambda)\mapsto(y,\Lambda(\lambda))$ 在轨道集上为双射。每一纤维为幺幂代数群的主齐性空间，$\widehat G_\phi$ 是 $\widehat G_{p(\phi)}$ 的 Levi 子群。因此两稳定子的分支群同构。
+\record{B-unipotentFibre}{ABV Lem. 1.9, Prop. 1.10, pp. 5--6; Props. 6.16--17}{abv.unipotentParameterFibre}
+\evidence{source}
+\audit{不同连通分量可有不同维数；有限轨道结论固定无穷小共轭类。}
+\end{theorem}
+
+\begin{proofnote}{B-unipotentFibre}{reference}
+采用 ABV 6.16–17 的原文归约。6.16 先在固定无穷小共轭类的各分量建立光滑与轨道有限性。对 $x=(y,\Lambda)$，由 B-weilPair，纤维要求 $\lambda\in\Lambda$ 与 $\mathrm{Ad}(y)\lambda$ 交换。在 ABV 6.19 的积分中心化群内置 $\theta=\mathrm{Ad}(y)$。6.18 给抛物 $P(\Lambda)$ 内的 $\theta$ 稳定极大环面，选其 Lie 代数中的 $\lambda\in\Lambda$ 即得所求交换性。6.19(c) 分解 $G_x=P(\Lambda)\cap K(y)$，6.20(a–d) 把同纤维中两选择间的共轭元改到该群的幺幂根基中。因此根基过渡，且固定 $\lambda$ 的子群为 Levi；根基与 Levi 的交平凡，故根基自由过渡。幺幂根基连通，分支群不因取商而改变。在此调用了 6.18 的根分解与 6.20 的消元，未将光滑性或过渡性从李代数同构直接推出。
+\end{proofnote}
+
+\begin{definition}[完整几何参数]\label{B-complete}
+\uses{B-unipotentFibre}
+取轨道 $S$ 与其上不可约等变局部系统 $\mathcal V$，等变群允许对偶群的有限代数覆盖，或等价地以 pro-algebraic cover 给定有限型作用。由稳定子分支的有限维不可约表示恢复 $\mathcal V$。
+\record{B-complete}{ABV ch.7 Def. 7.6; Def. 1.17}{abv.complete}
+\evidence{source}
+\audit{所用分支群可能大于普通 Langlands 分支群。}
+\end{definition}
+
+\begin{theorem}[轨道对参数化简单层]\label{B-perverse}
+\uses{B-complete}
+固定有限轨道的参数分量与等变类型，每个简单 perverse 层是唯一一对 $(S,\mathcal V)$ 的中间延拓；在 $S$ 上以复维数移位。可构造层的 Grothendieck 类亦可按轨道 stalk 展开。
+\record{B-perverse}{ABV chs.7--8; BBD}{abv.perverse}
+\evidence{source}
+\audit{与实群自身旗簇上的 $K_\mathbb C$ 轨道分别编号。}
+\end{theorem}
+
+\begin{proofnote}{B-perverse}{complete}
+在非零简单对象 $F$ 的支撑中，取所有极大轨道的并为开集，记 $j$ 为包含。简单性排除了支撑在闭补中的非零子对象和商对象，且 $j^*F\ne0$。由 perverse 开闭粘合，对象有这两个消失性质恰当且仅当等于 $j_{!*}j^*F$：在 $ {}^pH^0j_!j^*F\to F\to{}^pH^0Rj_*j^*F$ 中，第一个箭头的余核与第二个箭头的核均支撑在闭补，故中间对象即复合的像。若 $j^*F$ 有真非零子对象 $V$，$j_{!*}V\to j_{!*}j^*F$ 的核在边界，而中间延拓无边界子对象；其像限制到开集为 $V$，故是真非零子对象，矛盾。开集上各轨道开闭，所以简单限制只在一条轨道非零，且为不可约等变局部系统移位复维数。反过来这类局部系统的中间延拓也简单，因为其任何子对象限制后只能为零或全部，两种情形分别用边界无子对象、无商对象排除非平凡子对象。限制到自身轨道恢复参数。对普通构造层，用每个开层与闭补的开闭分解逐层求 Grothendieck 类，即得以各轨道 stalk 写出的展开。
+\end{proofnote}
+
+\begin{theorem}[环面分类的基础情形]\label{B-torus}
+\uses{B-extended}
+对实代数环面 $T$，普通连续准特征对应 $H^1(W_\mathbb R,\widehat T)$；ABV 的强形式与指定代数覆盖须再配以格上的分支数据。
+\record{B-torus}{ABV ch.9, Props. 9.6--9.8}{abv.torus}
+\evidence{source}
+\audit{普通环面比较不能消掉 canonical cover 的核。}
+\end{theorem}
+
+\begin{proofnote}{B-torus}{reference}
+采用 ABV 9.4 的实环面 Langlands 对应：选对偶环面的分裂 $L$ 群，把 Weil 同态写为分裂截面乘以连续对偶环面 $1$-余循环；在对偶环面中共轭使余循环改变一个余边界。9.4 将这个余循环类对应到普通实点环面的一个连续准特征。此处环面 LLC 的双射性用该文献，不仅是重写余循环条件。若还保留强形式，9.10 给出外陪集中的中心范数条件与共轭商；9.8(c)、9.10(d) 与 9.12 把强形式类识别为通用分支群字符的主齐性空间。为得到指定双射，按 p.112 需固定扩张结构给出的基准强形式，并送它到平凡字符。
+\end{proofnote}
+
+\begin{definition}[规范覆盖上的射影表示]\label{B-projective}
+\uses{B-real,B-torus}
+对强实形式取其在 $G^{can}$ 中的逆像。固定核字符（type $z$）时规范射影表示指逆像上的普通表示，核按指定标量作用。
+\record{B-projective}{ABV ch.10 Def. 10.3, Thms. 10.4, 10.11}{abv.projective}
+\evidence{source}
+\audit{此处的覆盖与独立选定的 metaplectic 双覆盖需要另建映射。}
+\end{definition}
+
+\begin{theorem}[极限特征与 Cartan 参数]\label{B-cartan}
+\uses{B-projective}
+ABV 的 limit character 给出标准表示；在 11.9 的情形该标准表示为零当且仅当存在配对为零的简单紧虚根。非零参数在指定等价下用来分类；12.3 与 12.9 分别把表示和 Weil 端写成 extended Cartan 数据。
+\record{B-cartan}{ABV chs.11--12, Prop. 11.9 and Thms. 12.3, 12.9}{abv.cartan}
+\evidence{source}
+\audit{全范围调用 ABV 的极限特征分类。L-classify 仅在线性连通且两端参数相容的范围提供比较。极限参数还含正虚根选择，不能删成单个微分权。}
+\end{theorem}
+
+\begin{proofnote}{B-cartan}{reference}
+原文 §11 由带正虚根选择和规范覆盖字符的 limit character 构造极限标准表示。11.9 用平移原理将正则参数推到指定奇异参数，检测在配对为零的简单紧虚根上发生的消失；对非紧虚根的变化还需 11.12 的 Hecht--Schmid 恒等式。仅有微分权不能判定所得标准对象。12.3 把非零极限参数的表示侧分类改写成扩张 Cartan 上的等价类，12.9 独立完成 Weil 端的同类改写。这里采用原文的正根与覆盖字符规范；两侧相同仍需 B-based 和 §13 的比较。
+\end{proofnote}
+
+\begin{theorem}[有基 Cartan 的唯一提升]\label{B-based}
+\uses{B-cartan}
+给定扩张群的 Cartan 与正实、正虚根系，恰有一个相容的 extended Cartan 结构使之有基；E 群端也有唯一相应结构。两端根/余根配对识别 Weyl 群与对合。
+\record{B-based}{ABV chs.13--14, Lem. 13.3, Props. 13.6 and 13.8}{abv.based}
+\evidence{source}
+\audit{第14章为存在与唯一性的证明；特殊正根和选代表需分端检查。}
+\end{theorem}
+
+\begin{proofnote}{B-based}{reference}
+在表示端，先固定扩张 Cartan 和正实、正虚根。须在 Cartan 的强形式类中挑出与给定 Whittaker 规范相容的类；换简单根的选择能改变字符，不能只通过根系同构消去。ABV 13.5 把相容性写成条件，§14 用秩一根型变化证明 13.6 的存在与唯一。对偶端改用 13.7 的 E 结构及相容正虚根条件，13.8 是其对应的存在唯一性。两边的 based 数据确定后，再用 13.3 的 Weyl 不定性与 13.10–12 的配对将剩余根格选择匹配。此处引用 §14 的逐根验证；省略它不能由规范名直接得到唯一性。
+\end{proofnote}
+
+\section{分类与几何配对}\label{sec:B-classify}
+\begin{theorem}[强实形式上的完备分类]\label{B-classify}
+\uses{B-based,B-complete,B-disjoint}
+在 1.18 的固定扩充规范下，各强实形式的不可约表示（连同强形式取等价）与完整几何参数双射。同一对偶轨道在指定实形式上的纤维给其 L 包。
+\record{B-classify}{ABV ch.1 Thm. 1.18; chs.9--14}{abv.classify}
+\evidence{source}
+\audit{单个实形式可只有部分增强；不声称一般非线性群有这种 L 群。}
+\end{theorem}
+
+\begin{proofnote}{B-classify}{reference}
+先以 B-disjoint 按强形式记住源端对象，以 12.3 将其换成表示侧 extended Cartan 参数的等价类；在对偶端依 12.9 与轨道局部系统的稳定子描述，把完整几何参数换成对偶 Cartan 参数。ABV 13.13 给这两个 Cartan 参数集间的双射。其输入是 B-based 的规范选择、环面比较及正根改变时的字符扭转，输出已是商去相应 Weyl 与 Cartan 共轭后的类。因而三步双射可复合，且逆映射按相反次序给出。此即原书 p.156 对 10.4 的归约；取 1.18 所用的类型给本条普通表示的版本。遗忘轨道局部系统即忘记参数增强，固定强形式后，同一轨道上存活的类按普通 Langlands 参数的定义构成相应 $L$ 包。
+\end{proofnote}
+
+\begin{theorem}[表示与层的整配对]\label{B-pair}
+\uses{B-classify,B-perverse,V-dual}
+固定无穷小分量，有限长度表示的 $K_0$ 与对偶参数空间等变层的 $K_0$ 有完美整配对。写 $M_\xi,\pi_\xi$ 为标准与不可约表示，$\mu_\xi,P_\xi$ 为不移位的零延拓与 perverse 中间延拓，$d_\xi=\dim_\mathbb C S_\xi$，$e_\xi$ 为强实形式的 Kottwitz 符号。则 $\langle M_\xi,\mu_\gamma\rangle=e_\xi\delta_{\xi\gamma}$，$\langle\pi_\xi,P_\gamma\rangle=e_\xi(-1)^{d_\xi}\delta_{\xi\gamma}$。前一配对取 stalk 上局部系统的重数，后一配对取 perverse 范畴的简单因子重数。
+\record{B-pair}{ABV chs.15--17, Thms. 1.24, 16.22, 16.24; Lem. 17.9}{abv.pair}
+\evidence{source}
+\audit{两个等式用 ABV 1.26(a,b) 的文字核对；有限和按 1.24 取基对偶，容许无限形式和时取 1.26 的整线性泛函。}
+\end{theorem}
+
+\begin{proofnote}{B-pair}{reference}
+按 15.11，在标准表示基和轨道零延拓基上用同参数的 Kottwitz 符号规定双线性形式，立即得到有限支撑部分的整基对偶。简单表示与 IC 中间延拓能否也按同一参数对角化，牵涉两套重数矩阵，不能由两边基的基数相同推出。ABV 16.22、16.24 将该等式归约到平移、分次上同调及带符号的逆转置，§17 以双侧 Cartan 数据和既有对偶结果验证比较，给出 15.12 的简单基配对。将 perverse 的复维数移位还原到未移位轨道层产生 $(-1)^{d_\xi}$。此处关键重数比较采用原文，B-matrices 才是以本条为输入的线性代数推论。
+\end{proofnote}
+
+\begin{theorem}[两个重数矩阵的符号逆转置]\label{B-matrices}
+\uses{B-pair}
+以输入参数为列写 $M_\xi=\sum_\gamma m_r(\gamma,\xi)\pi_\gamma$，$\mu_\xi=(-1)^{d_\xi}\sum_\gamma m_g(\gamma,\xi)P_\gamma$。令 $D_{\gamma\gamma}=(-1)^{d_\gamma}$ 为对角矩阵。则 $m_r^{\mathsf T}D m_g=D$。将两组展开代入配对便得到该式，因为 $m_r(\gamma,\xi)\ne0$ 蕴含二者属于同一强实形式，从而 $e_\gamma=e_\xi$。
+\record{B-matrices}{ABV (1.21), (1.22d), Cor. 1.25(a) and 1.26(a,b), pp. 10--14}{abv.signedInverseTranspose}
+\evidence{derived}
+\audit{在固定有限块或参数支撑上读矩阵乘积。扩张群的实形式符号在基配对中保留，在本矩阵恒等式中约去。}
+\end{theorem}
+
+\begin{proofnote}{B-matrices}{complete}
+对第 $\xi$ 个标准表示和第 $\eta$ 个零延拓作配对。按第一组规范其值是 $e_\xi\delta_{\xi\eta}$；用不可约与 IC 基分别展开，再用第二组规范，其值是
+\[
+ (-1)^{d_\eta}\sum_\gamma m_r(\gamma,\xi)m_g(\gamma,\eta)e_\gamma(-1)^{d_\gamma}.
+\]
+每个有贡献的 $\gamma$ 是 $\xi$ 所在强形式的标准模的组成因子，故 $e_\gamma=e_\xi$。约去此非零符号并乘 $(-1)^{d_\eta}$，右侧的和正是 $(m_r^{\mathsf T}D m_g)_{\xi\eta}$，另一侧为 $D_{\xi\eta}$。这里每列读取的是同一有限块中的实际展开；无需从另一套 KLV 参数重建符号。
+\end{proofnote}
+
+\begin{theorem}[稳定性判据]\label{B-stable}
+\uses{B-pair,C-independent}
+在 1.26 的完成中，称家族强稳定，若每个强实形式上的和有限，且任两强实形式在共同的强正则半单元上的特征标值相等。它们恰对应于下述泛函：只在有限多个 $\mathcal O$ 分量上非零，每个分量上由各轨道的 stalk Euler 特征泛函整生成。限制到拟分裂代表可检测强稳定族。
+\record{B-stable}{ABV ch.18, Thms. 1.29, 18.7}{abv.stable}
+\evidence{source}
+\audit{要区分单一实形式上稳定与跨强实形式的兼容。}
+\end{theorem}
+
+\begin{proofnote}{B-stable}{reference}
+以一个对偶轨道 $S$ 为指标，ABV 18.13 对固定的普通参数形成按强形式取 Kottwitz 符号的稳定标准虚和；18.15 把它与 B-pair 配对，所得泛函就是该轨道上 stalk 的 Euler 特征。由此已知每个几何生成元的具体逆像。所有强稳定虚和皆由这样的逆像张成，则用 18.7 的跨内形式稳定性及 18.14 的基定理，含 Shelstad 关于拟分裂强形式的比较；这一步不是局部系统线性代数。保持原文局部有限和及无穷小轨道的支撑条件后，反方向由生成元的稳定性和加性得到。
+\end{proofnote}
+
+\begin{theorem}[局部与微局部泛函的整三角变换]\label{B-kashiwara}
+\uses{B-perverse,A-characteristic}
+对有限轨道的光滑复代数簇及 ABV 1.30 的等变群，记 $l_T(P)=\sum_i(-1)^i\dim H^i(P)_t$（$t\in T$），记 $u_S(P)$ 为 $\overline{T^*_S X}$ 在特征循环中的重数。存在仅依赖分层几何的整数 $c(S,T)$，使 $u_S=\sum_{S\subset\overline T}c(S,T)l_T$，且 $c(S,S)=(-1)^{\dim_\mathbb C S}$。故两族泛函生成同一整格；在 perverse 对象上 $u_S$ 非负。
+\record{B-kashiwara}{ABV Defs. 1.28, 1.30, Thm. 1.31, pp. 16--18; ch. 24}{abv.localMicrolocalIntegralChange}
+\evidence{source}
+\audit{可用第 24 章的局部 Morse 对及其 Euler 特征证明三角性；显式计算各非对角系数仍需轨道奇点资料。}
+\end{theorem}
+
+\begin{proofnote}{B-kashiwara}{complete}
+取 $S$ 上一点的通用法向 Morse 对 $(J,K)$。ABV 24.10、24.16 把 $u_S$ 写作相对超上同调 Euler 特征乘轨道维数符号。把 $J,K$ 作与各轨道相容的有限分层，Euler 特征的开闭可加性将其化为各层 stalk Euler 特征的整线性组合，系数是相应层的紧支撑 Euler 特征之差。缩小切片后，仅有闭包含 $S$ 的轨道相交。为确定对角项，对 $S$ 上秩一常值层作零延拓，不移位；其 stalk 泛函只有 $l_S=1$。在 $S$ 的正则余法方向上，移位 $\dim_{\mathbb C}S$ 后的单层局部系统具有一次的微局部重数（24.8(a,b)），故移位前系数是 $(-1)^{\dim S}$。有限轨道的闭偏序可延拓为全序，所得整数三角矩阵的对角为单位，逐行消去给整逆。最后，perverse 对象的重数是微局部局部系统的秩，故非负。只需要 Euler 特征信息；此证明并不计算每个非对角系数的数值。
+\end{proofnote}
+
+\begin{theorem}[微包与 L 包]\label{B-micro}
+\uses{B-stable,B-kashiwara}
+固定对偶轨道 $S$，取其余法丛的特征循环重数泛函，配对后得强稳定形式虚表示；有非零系数的不可约类构成微包并包含相应 L 包。
+\record{B-micro}{ABV ch.19 Def. 19.15; Cor. 1.32}{abv.micro}
+\evidence{source}
+\audit{系数由余法重数决定，不能用轨道闭包含代替。}
+\end{theorem}
+
+\begin{proofnote}{B-micro}{complete}
+由 B-kashiwara，把给定的余法重数泛函 $u_S$ 写成有限个轨道 stalk Euler 泛函的整数和。在 B-stable 的稳定性判据下，这种和仍对应强稳定形式虚表示。与某个简单 IC 层配对，用 B-pair 的不可约基规范读出的系数是 $u_S(P_\gamma)$ 乘可逆符号，因此当且仅当该余法重数非零时，$\pi_\gamma$ 出现在此虚和中。若参数轨道正是 $S$，在 $S$ 的余法开部其 IC 层的重数为原局部系统的正秩，故整个相应的普通包均出现。此论证用于支撑和整数重数；非单位分支元素上的特征标值还须保留微局部纤维表示。
+\end{proofnote}
+
+\section{Arthur参数与内窥}\label{sec:B-richardson}
+\begin{theorem}[部分旗簇到对偶 HC 模]\label{B-richardson}
+\uses{A-moment,B-perverse}
+部分旗簇 $Y$ 的矩映射像有唯一稠密 Richardson 轨道。在 21.1 的分量与零化理想约束下，指定对偶 HC 模、部分旗簇等变 D 模和参数层之间有等价与简单对象双射。
+\record{B-richardson}{ABV chs.20--21, Prop. 20.4, Thm. 21.2}{abv.richardson}
+\evidence{source}
+\audit{须保留 $I_{P(\lambda)_0}$ 及 $j$ 分量，不能用于所有 HC 模。}
+\end{theorem}
+
+\begin{proofnote}{B-richardson}{reference}
+在选定的复约化群和抛物下，把部分旗簇的余切丛看作由幂零根基诱导的齐性向量丛；矩映射是纤维的余伴随搬运。20.4 的 Richardson 定理给该像中唯一的稠密轨道。为了再与参数上的单对象比较，按 21.1 先选分量 $j$、相应部分旗簇与理想 $I_{P(\lambda)_0}$。21.2 的第一步应用满足该理想条件的 8.3 局部化，其次应用 7.14 的光滑基变换，所需群作用和光滑性参数条件由 6.24 建立。两步均为范畴等价，故诱导简单对象间的双射。若还需表示参数，要另外输入 10.4。这个论证只引用标明的等价，未以矩映射的稠密性冒充等价的证明。
+\end{proofnote}
+
+\begin{definition}[Arthur 参数与局部系数]\label{B-arthur}
+\uses{B-orbit,B-micro}
+取 $W_\mathbb R\times SL(2,\mathbb C)$ 的参数，其 Weil 端 tempered、第二因子代数且两像交换。关联 Langlands 参数取第二因子上的标准模字符对角元。轨道 stalk 给普通局部群表示，通用余法方向的 Morse 群给 microlocal 局部表示。
+\record{B-arthur}{ABV chs.22--24, Defs. 22.4, 24.11; Cor. 23.3}{abv.arthur}
+\evidence{source}
+\audit{Arthur 包与微包的识别须用指定余法方向；维数不足以恢复分支群表示。}
+\end{definition}
+
+\begin{theorem}[固定轨道与横向余切空间]\label{B-fixedStrata}
+\uses{B-orbit}
+设复代数群 $D$ 在光滑复代数簇 $X$ 上作用且轨道有限，$\alpha$ 是群和簇的相容有限阶自同构。取 $H=D^\alpha$，$Y$ 为 $X^\alpha$ 中 $H$ 稳定的开闭子簇，$y\in Y$。则 $Y$ 光滑，每个 $\alpha$ 稳定轨道 $S$ 的固定点集分成有限个开闭的 $H$ 轨道，自然限制给出 $(T^*_{D y,y}X)^\alpha\simeq T^*_{H y,y}Y$。若固定协向量在 $X$ 上正则，其限制在 $Y$ 上正则；反向的正则性须另验。
+\record{B-fixedStrata}{ABV Lemmas 25.3, 25.5 and Thm. 25.6(a--b), pp. 268--271}{abv.fixedOrbitConormals}
+\evidence{source}
+\audit{已核原书；取整个固定群已经适用于所述陈述，原文还允许 25.1(c) 的子群。正则在此指分层的余法正则集。}
+\end{theorem}
+
+\begin{proofnote}{B-fixedStrata}{complete}
+有限群作用在光滑复簇上的不动点集光滑，其切空间是不变切向量（ABV 25.3）。对 $S=Dy$，切空间是 $\mathfrak d/\mathfrak d_y$；在有限阶作用下平均使取不变量正合，故 $(T_yS)^\alpha=\mathfrak d^\alpha/(\mathfrak d_y)^\alpha=T_y(Hy)$。所以 $Hy$ 在 $S^\alpha$ 中开；对所有 $y$ 亦然，每条轨道的补集也是开集。有限型代数簇仅有有限多个连通分支，故开闭轨道有限。对 $T_yS\subset T_yX$ 的对偶正合列作同一平均，可将不变余法纤维限制同构到 $Y$ 中的余法纤维。若限制协向量是不同 $H$ 轨道的余法方向的极限，则经固定子空间包含也得 $X$ 的余法极限。取得趋向 $y$ 的子序列时不可能一直留在 $S^\alpha$ 中另一 $H$ 轨道，因为 $Hy$ 在 $S^\alpha$ 中开。用有限轨道性选定一条不同的 $D$ 轨道，即与 $X$ 中正则性矛盾。这一方向才是固定点公式所需的方向。
+\end{proofnote}
+
+\begin{theorem}[有限阶固定点与传递]\label{B-fixed}
+\uses{B-fixedStrata,B-morse}
+在 25.1 的设定取带相容有限阶 $\alpha$ 作用的等变可构造复形 $\mathcal F$，并取 $\alpha$ 固定、在 $X$ 上余法正则的 $(y,\nu)$。记 $\chi_X,\chi_Y$ 为 (25.1)(j) 规范下的微局部交错迹，$d_X=\dim_{\mathbb C}(D y)$、$d_Y=\dim_{\mathbb C}(H y)$。则 $(-1)^{d_X}\chi_X(\mathcal F)(\alpha)=(-1)^{d_Y}\chi_Y(\mathcal F|_Y)(\alpha)$。即使 $\mathcal F$ 是 perverse，限制复形仍须取交错迹。该公式用于 B-transferMic 的配对计算。
+\record{B-fixed}{ABV Thm. 25.8 and (25.9), pp. 272--274}{abv.fixed}
+\evidence{source}
+\audit{轨道维数符号按原书 p.273 的相对 Morse 对计算及 p.293 应用交叉核读。ABV 用 Morse 对的相对上同调与 Goresky--MacPherson 固定点定理；p.274 的初等简证是作者的期望。}
+\end{theorem}
+
+\begin{proofnote}{B-fixed}{reference}
+取 ABV 25.1 的有限阶作用和在整体上正则的不动协向量，给 $X$ 选择不变度量及横截片。将定义 Morse 对的试验函数按有限群平均，保留其在基点的值、微分及 ABV 25.8 证明中规定的局部 Morse 数据。于是 $J,K$ 同时不变，相对上同调上的交错迹是两绝对 Lefschetz 数之差。ABV pp.272–274 应用 Goresky–MacPherson 的局部固定点定理分别计算这两个数，得到固定子空间内相应 Morse 对的 Lefschetz 数之差。用 B-fixedStrata 在两边识别协向量并放回各自的轨道维数移位，即得符号。此处两次局部固定点计算依赖文献定理；仅用光滑不动点集的切空间维数不足以推出对带系数复形的迹等式。
+\end{proofnote}
+
+\begin{definition}[特殊幺幂表示的参数端]\label{B-unipotent}
+\uses{B-arthur,B-richardson}
+unipotent Arthur 参数要求在 $W_\mathbb R^0=\mathbb C^\times$ 上平凡；在 27.2 的范围可用 $PGL_2$ 的 L 群同态描述。给定对偶幂零轨道的三元组，半中性元给无穷小特征，特殊幺幂包的零化理想条件另行比较。
+\record{B-unipotent}{ABV ch.27 Def. 27.1, Prop. 27.2}{abv.unipotent}
+\evidence{source}
+\audit{所属个别包由轨道的余法重数判别。固定无穷小特征后所有幺幂包的并集另有原始理想判据。}
+\end{definition}
+
+\begin{theorem}[幺幂 Arthur 参数的中心化子枚举]\label{B-unipotentClasses}
+\uses{B-unipotent}
+固定 weak E 群和代数同态 $a:SL_2(\mathbb C)\to\widehat G$。在整个扩张中取像的中心化子 $C$，置 $C_0=C\cap\widehat G$。限制为 $a$ 的幺幂参数逐一对应于 $C\setminus C_0$ 中平方为一的元素 $y_0$。等价关系是 $C_0$ 共轭，Arthur 分支群为 $\pi_0(Z_{C_0}(y_0))$。这是因 $W_\mathbb R/\mathbb C^\times$ 为二阶群且两因子像交换。允许 $a$ 变化时参数等价类仍有限。
+\record{B-unipotentClasses}{ABV Prop. 27.2, Cors. 27.3--4, pp. 295--297}{abv.unipotentParameterClasses}
+\evidence{source}
+\audit{例如 split $GL(n)$ 中，固定 $a$ 的不同维数不可约分量的重数为 $m_i$ 时，类数为 $\prod_i(m_i+1)$，由各重数空间上的负一特征空间维数枚举（例 27.5）。}
+\end{theorem}
+
+\begin{proofnote}{B-unipotentClasses}{complete}
+幺幂参数的 Weil 因子降到阶二商，故只需给非平凡陪集的像 $y_0$，且必须落在扩张的外分支、平方为一。乘积群的两因子交换，恰使 $y_0$ 落在 $a(SL_2)$ 的中心化子 $C$ 中。反之给定这样的 $y_0$，定义 Weil 部分为该二阶群同态，其像有限故缓增；与 $a$ 相乘给所需参数。保持 $a$ 的等价变换正是 $C_0$，稳定两因子的群是 $Z_{C_0}(y_0)$。有限性用 ABV 27.4 所用的两个有限性输入：复约化 Lie 代数的幂零共轭类有限，Jacobson--Morozov 给 $SL_2$ 同态的共轭类有限；固定 $a$ 后，有限分支复约化群内有界阶数的半单元仅有有限多个共轭类。由全群换成有限指数正规子群的共轭至多将每类分为有限类。
+\end{proofnote}
+
+\begin{theorem}[幺幂包的余法判据和重数]\label{B-unipotentCycle}
+\uses{B-unipotentClasses,B-richardson,B-micro}
+取 ABV 21.1 的分量 $X_j$，无穷小轨道来自 27.7 的 $SL_2$ 同态，固定所支撑的幺幂参数轨道 $S$。令 $S_K$ 为其在部分旗簇 $Y$ 上对应的 $K_j$ 轨道，$Z_S$ 为 27.10 对应的 Richardson 类与负特征空间交集中的 $K_j$ 轨道。在 21.2 的简单对象双射下，以下条件等价：被 $I_{P(\lambda)_0}$ 杀掉的对偶 HC 模的关联支撑含 $Z_S$；旗簇算子模的特征支撑含 $T^*_{S_K}Y$；参数空间算子模的特征支撑含 $T^*_S X_j$。三端所选循环分支的重数相等。在 10.4 的附加数据下，对应表示正是这个 Arthur 包的 type $z$ 规范射影表示，重数为包权。
+\record{B-unipotentCycle}{ABV Thms. 27.10 and 27.12, pp. 300--302}{abv.unipotentPacketCycleCriterion}
+\evidence{source}
+\audit{左端是对偶对上的模。27.8 在指定的积分中心化群内给矩映射度一，是保留重数的几何输入；不推出所有 Richardson 矩映射度一。}
+\end{theorem}
+
+\begin{proofnote}{B-unipotentCycle}{reference}
+固定 27.7 所给 $\lambda$ 和 21.1 的 $j$；27.8 的度一结论及 27.10 先把指定参数轨道 $S$ 识别为部分旗簇上的 $S_K$、再识别为对应的 $Z_S$。对 21.2 关联的三个对象，20.18 比较关联循环在 $Z_S$ 的系数和部分旗簇特征循环在 $S_K$ 余法方向的系数，21.4 再以光滑基变换识别参数侧相应余法系数。非零系数正是相应分支属于支撑，故支撑判据与重数等式同时传过这两步。最后以 22.6 对 $\psi$ 的包的定义将参数侧条件翻为表示归属。这里不推广为稳定子纤维表示的相等，p.303 指出 20.18 的那一步还需另外的微分算子模型。
+\end{proofnote}
+
+\begin{theorem}[极大原始理想检测幺幂包的并集]\label{B-maxPrimitive}
+\uses{B-unipotentCycle,A-annihilator}
+设 $\mathcal O$ 是由 27.7 的对偶 $SL_2$ 同态确定的无穷小特征，$J_{\max}(\mathcal O)$ 是 $U(\mathfrak g)$ 中具有该中心特征的极大原始理想。对具有该特征、type $z$ 的强实形式不可约规范射影表示 $\pi$，存在某个幺幂 Arthur 参数 $\psi$ 使 $\pi\in\Pi_\psi$ 当且仅当 $J_{\max}(\mathcal O)\pi=0$。
+\record{B-maxPrimitive}{ABV Cor. 27.13, p. 303; Thms. 21.6, 21.8, 27.12}{abv.specialUnipotentAnnihilator}
+\evidence{source}
+\audit{左侧是存在量词，固定 $\mathcal O$ 的不同包可以相交；共同的理想不能识别指定单个包。27.12 的重数比较也没有给出三端分支群表示的比较，见 p. 303。}
+\end{theorem}
+
+\begin{proofnote}{B-maxPrimitive}{complete}
+设 $M$ 为 21.2 对应于 $\pi$ 的对偶 Harish--Chandra 模。由 21.8 的反序原始理想双射，$J_{\max}(\mathcal O)$ 对应 $I_{P(\lambda)_0}$，而 $\operatorname{Ann}\pi$ 对应 $\operatorname{Ann}M$。因此题设的零化等价于 $\operatorname{Ann}M=I_{P(\lambda)_0}$。由 21.6(a,d)，这又等价于参数算子模的特征支撑含有某个正则轨道的余法丛。对当前来自 $SL_2$ 的无穷小特征，27.10 识别这些正则轨道与相应幺幂参数；再按 27.12，含有其中一个余法丛等价于属于该参数的包。每一步都是双向的，但最后一步作了存在量化，所以不能用该理想给一个已指定的包分离成员。
+\end{proofnote}
+
+\begin{lemma}[平凡增强的强实形式]\label{B-trivialStrongForm}
+\uses{B-classify,B-based,B-torus}
+在 ABV 1.18 的普通表示、指定扩张结构 $\mathcal W$ 的规范下，对每条参数轨道 $S$ 取平凡等变局部系统 $\mathbf1_S$。相应 $\pi(S,\mathbf1)$ 的强实形式属于 $\mathcal W$ 指定的拟分裂强形式共轭类；所有轨道共用这一类。
+\record{B-trivialStrongForm}{ABV Def. 1.13 and following parenthesis p.7; Cor. 9.12 p.112; (12.11e), pp.144--145; 13.5(c), 13.12--13, pp.150--156}{abv.trivialEnhancementDistinguishedForm}
+\evidence{derived}
+\audit{只判定表示所在的强形式；未主张每个 Langlands 商均有 Whittaker 模型。}
+\end{lemma}
+
+\begin{proofnote}{B-trivialStrongForm}{complete}
+在 12.9 选取的对偶 Cartan 上，完整参数的分支表示 $\tau$ 沿 (12.11e) 的满射拉回为 $\tau_1$；这里二者都是平凡字符。13.12 的构造先选配对的 based Cartan，再将 $\delta\in\mathcal W(T^\Gamma)$ 改为 $\delta(\tau_1)=e(r/2)\delta$，其中 $r$ 代表 $\tau_1$ 的格商类。9.8(c)、9.10 与 9.12 的规范把平凡字符送到基准强形式，故可取 $r=0$。因 13.5(c) 要求此 $\delta$ 配上某个 $(N,\chi)$ 后属于全群指定的 $\mathcal W$，它作为全群强形式就在所称共轭类：1.13 后的说明将 $\mathcal W$ 中各 $\delta$ 识别为同一个 $G$ 共轭类。13.13 保证 Cartan 或正根选择改变时仍给同一参数等价类。因此对不同轨道重作选择也保持同一个全群强形式类。
+\end{proofnote}
+
+\begin{lemma}[参数簇各无穷小分量上的奇偶消失]\label{B-stalkParity}
+\uses{B-perverse,B-orbit}
+对 ABV 参数簇分量 $X(\mathcal O)$ 的任一完整几何参数 $\gamma=(S^\prime,\tau^\prime)$，令 $d^\prime=\dim_\mathbb C S^\prime$。以 $P_\gamma|_{S^\prime}=\tau^\prime[d^\prime]$ 为规范，则 $H^{-d^\prime+i}(P_\gamma)=0$ 对所有奇数 $i$ 成立。
+\record{B-stalkParity}{ABV Lem. 8.7, Prop. 8.8(b), pp.102--104; Prop. 7.15(a,b), pp.94--95; Thm. 16.19(a), pp.185--186; Lusztig--Vogan, Invent. math. 71 (1983), Thm. 1.12(a)}{abv.parityAtSingularInfinitesimalCharacter}
+\evidence{derived}
+\audit{16.19(a) 在正则无穷小轨道下引用；奇异分量通过参数簇的光滑拉回降回。已核 Lusztig--Vogan 1.12(a) 的奇度消失与 ABV p.104 对固定点群覆盖的说明。Larson--Romanov 2203.09007v2 的另一种范畴化在 1.3.1 使用连通 $K$；Adams--Arancibia Robert--Mezo 2108.05788v2 的主结果比较实经典群的 Arthur 包。两者均不补充此处的通用拟分裂闭包结论。}
+\end{lemma}
+
+\begin{proofnote}{B-stalkParity}{complete}
+若 $\mathcal O$ 正则，直接用 16.7–16.12 范围的 16.19(a)；原文 p.104 说明 (8.9) 的对称对模型如何使用这一奇偶性。若 $\mathcal O$ 奇异，由 8.7 选至正则 $\mathcal O^\prime$ 的平移数据；8.8(b)、7.15 给反向的光滑满射 $f:X(\mathcal O^\prime)\to X(\mathcal O)$，纤维连通，在所用分量记相对维数为 $r$。$f^*P_\gamma[r]$ 是 $f^{-1}S^\prime$ 的稠密开轨道所标的简单 IC，对应轨道维数为 $d^\prime+r$。正则情形在次数 $-d^\prime-r+i$ 给零。这一层正是 $f^*H^{-d^\prime+i}(P_\gamma)$；每个点均有原像，故原层为零。此步不需要断言实群的平移函子对所有对象忠实。
+\end{proofnote}
+
+\begin{lemma}[常系数 IC 的最低层在闭包上的不变线]\label{B-bottomConstant}
+\uses{B-perverse}
+在有限轨道的复参数簇中取轨道 $S^\prime$、维数 $d^\prime$、闭包 $Y$ 和 $j:S^\prime\hookrightarrow Y$。对自然平凡等变增强的 $P=P(S^\prime,\mathbf1)$，在 $Y$ 上有 $\mathcal H^{-d^\prime}P=j_*\mathbf1_{S^\prime}$。在每个 $x\in Y$，该 stalk 含一条稳定子平凡作用的常数线。
+\record{B-bottomConstant}{Middle-perversity IC truncation construction; ABV (7.10)--(7.11) for the orbit shift}{abv.bottomConstantStalk}
+\evidence{derived}
+\audit{未假定轨道闭包正规或有理光滑。最低层秩可大于一；只取恒等于一的截面。}
+\end{lemma}
+
+\begin{proofnote}{B-bottomConstant}{complete}
+忘去 perverse 移位，从次数零的常值层出发，按递增的复余维把边界层逐层加入。中 perversity 的 Deligne 构造在跨越复余维 $c\ge1$ 时取导出开直像，再取普通上截断到 $c-1$；若中间缺少某个余维，只跳过该空层。复形始终无负次上同调，故直像的第零层就是普通开直像作用于原第零层；截断界非负，不改变它。复合各次开直像即得 $j_*\mathbf1$，移回 $d^\prime$ 得所述等式。每个 $x$ 的任一足够小邻域都遇 $S^\prime$，因此截面 $1$ 的芽不为零；自然等变结构把常数截面送到常数截面，给出不变线。
+\end{proofnote}
+
+\begin{example}[有闭包含而指定局部系统的边界 stalk 消失]\label{B-signBoundary}
+\uses{B-perverse,B-bottomConstant}
+在 $SL_2(\mathbb C)$ 的旗簇 $\mathbb P^1$ 上以对角环面 $K=\mathbb C^\times$ 作用，取仿射坐标使作用为 $t\cdot z=t^2z$。开轨道 $\mathbb C^\times$ 的稳定子为 $\{\pm1\}$。取符号字符给出的等变局部系统 $L_-$，其 IC 延拓在 $0$ 与 $\infty$ 的 stalk 都为零；取平凡字符则两处的最低次 stalk 均为一维。
+\record{B-signBoundary}{Rank-one torus action on the flag curve; IC middle extension on a complex curve}{abv.signBoundaryStalk}
+\evidence{derived}
+\audit{此处只检验几何上的量词。轨道闭包含不能对每个预先指定的上层增强保证重数非零。}
+\end{example}
+
+\begin{proofnote}{B-signBoundary}{complete}
+轨道映射 $t\mapsto t^2$ 是连通双覆盖，局部系统 $L_-$ 绕零一周的单值化为 $-1$。一个穿孔小圆盘收缩到圆，其带系数上同调由两项复形 $V\to V$ 计算，微分是单值化减恒等，即 $-2$。在复系数下此复形正合，所以导出开直像在边界的 stalk 为零；作中间延拓的截断仍为零。在无穷远处用反向绕行，单值化仍为 $-1$。平凡字符的中间延拓是整条光滑曲线的常值层移位一，故最低次 stalk 为 $\mathbb C$。
+\end{proofnote}
+
+\begin{theorem}[轨道闭包与标准模组成因子]\label{B-closure}
+\uses{B-classify,B-matrices,B-trivialStrongForm,B-stalkParity,B-bottomConstant,B-arthurDense}
+令 $G(\mathbb R)$ 拟分裂，$\phi,\phi'$ 是其 Langlands 参数，$S,S'$ 为对应轨道。$S\subset\overline{S'}$ 当且仅当存在 $\pi\in\Pi_\phi$、$\pi'\in\Pi_{\phi'}$，使 $\pi'$ 出现在以 $\pi$ 为唯一不可约商的标准模中。缓增参数的轨道在相应的 $X(\mathcal O)$ 中开。
+\record{B-closure}{ABV Prop. 1.11 and following caveat, p. 6; Cor. 1.25(b), (7.11), Prop. 22.9(b)}{abv.closureAndConstituents}
+\evidence{derived}
+\audit{原书 p.6 说明没有刊出完整双向证明。下文是从另列引理拼出的原书外推导，取 1.18 的普通 L 群类型与同一拟分裂强形式；没有推广至任意不平凡增强。}
+\end{theorem}
+
+\begin{proofnote}{B-closure}{complete}
+若 $\pi(\gamma)$ 出现在 $M(\xi)$ 中，1.25(b) 说明 $P_\gamma$ 在 $\xi$ 所在轨道上的 stalk Euler 类有非零 $\xi$ 系数。因 $P_\gamma$ 支撑在其轨道闭包内，得所需包含。此方向只用支撑。
+
+反过来，设 $S\subset\overline{S^\prime}$，同时取 $\xi=(S,\mathbf1)$ 与 $\gamma=(S^\prime,\mathbf1)$。由 B-trivialStrongForm 二者对应同一指定的拟分裂强形式。取 $x\in S$。B-bottomConstant 使平凡稳定子表示出现在 $\mathcal H^{-d^\prime}P_\gamma|_x$ 中。有限型等变局部系统在该轨道上的表示经有限分支商，复系数下半单。由 B-stalkParity，所有非零上同调次数均与 $-d^\prime$ 同奇偶。因此对含该平凡表示的各次重数取交错和，绝对值至少为一。由 1.25(b)（见 (7.11) 的 stalk 约定），这个绝对值就是 $[M(\xi):\pi(\gamma)]$。按 1.18 两轨道分别给所需的普通包，从而取 $\pi=\pi(\xi)$ 与 $\pi^\prime=\pi(\gamma)$ 即可。对非平凡局部系统，边界最低次芽可为零；此证明的存在量词由平凡增强保证。
+
+若参数缓增，令其 Arthur 延拓的 $SL_2$ 因子平凡。此时 B-arthurDense 中的 $E_\psi=0$，而零向量轨道在余法纤维中稠密仅当该纤维为零。参数簇光滑，故轨道开。
+\end{proofnote}
+
+\begin{theorem}[Morse 群记录微局部系数]\label{B-morse}
+\uses{B-kashiwara,B-complete}
+在 1.33 的有限轨道光滑参数簇上，选 $x\in S$ 及通用余法协向量 $\eta\in T^*_{S,x}X$。取等变群 $H$，定义 $A^{\mathrm{mic}}_S=\pi_0(H_{x,\eta})$。对不可约等变 perverse 层 $P$，局部 Morse 对的相对超上同调集中于所选 perverse 规范的一度，给该群的表示，其维数为 $u_S(P)$；在开轨道，余法纤维为零，分支群退化为 $\pi_0(H_x)$。
+\record{B-morse}{ABV Def. 1.33, pp. 19--20; Lem. 24.3, Thm. 24.8 and Cor. 24.9}{abv.microlocalComponentRepresentation}
+\evidence{source}
+\audit{若 $H$ 是代数通用覆盖，则稳定子的分支群可为 profinite，有限维代数作用经有限商。遗忘作用后所得维数不足以计算非单位元上的迹。}
+\end{theorem}
+
+\begin{proofnote}{B-morse}{reference}
+按 ABV 24.7 先在正则余法纤维里取满足 24.3(f) 的通用开集，才可用 $(x,\eta)$ 的稳定子分支计算泛群。24.8 把局部 Morse 对上所得数据粘为等变微局部系统；对 perverse 输入，相对超上同调按 24.10 的维数规范集中于单度。24.8(a) 将其秩与特征循环系数比较，24.9 再取该通用点的纤维，得到稳定子分支的表示。若 $S$ 开，则余法只有零截面，稳定点对就是固定 $x$ 者。只算相对 Euler 数会丢失这里的分支作用，因此完整系数须保留等变系统。
+\end{proofnote}
+
+\begin{theorem}[Arthur 协向量的稠密轨道]\label{B-arthurDense}
+\uses{B-arthur,B-unipotentFibre}
+对 Arthur 参数 $\psi$ 与其 Langlands 参数 $\phi_\psi$ 的点 $x$、轨道 $S$，把 $SL_2$ 正根生成元经 $d\psi$ 送至 $E_\psi$。按 22.8 的余法识别，$E_\psi\in T^*_{S,x}X$。$\widehat G_x$ 在 $E_\psi$ 上的轨道为余法纤维中的 Zariski 开稠密轨道；$\widehat G$ 在 $(x,E_\psi)$ 上的轨道在整个余法丛中开稠密。参数像的中心化子是 $(x,E_\psi)$ 稳定子的 Levi 子群，因此普通及书中指定代数覆盖的分支群分别同构。
+\record{B-arthurDense}{ABV Prop. 22.9(a--e), pp. 244--246; Def. 24.15, pp. 263--264}{abv.arthurDenseConormalOrbit}
+\evidence{source}
+\audit{已核原书。使用 Weil 因子的缓增性、Arthur 三元组权分解和 22.9(a) 的切空间满射。一般 Langlands 轨道的余法丛无需有稠密单轨道。}
+\end{theorem}
+
+\begin{proofnote}{B-arthurDense}{reference}
+取 $SL_2$ 的半中性元给出的半整权分解，再与缓增 Weil 部分的半单微分同时分解。ABV (22.10) 计算相应 Cartan 对合对双权的作用，由此确定点稳定子的 Lie 代数以及余法空间。升算子在每个不可约 $\mathfrak{sl}_2$ 分量中对通向正权的箭头满射；按 (22.10)(e–g) 取对合的相应特征部分，得到 22.9(a) 的括号满射。这正是 $E_\psi$ 轨道映射的微分满射，故该轨道在余法纤维开且稠密。由齐性丛描述从纤维传到整丛。最后一步用 22.9(d) 的稳定子 Levi 计算，而非仅由轨道维数推出；其余幺幂根基连通，给普通及指定覆盖分支群的识别。
+\end{proofnote}
+
+\begin{theorem}[微局部纤维的正合性与首轨道]\label{B-morseExact}
+\uses{B-morse,B-perverse}
+对有限轨道光滑参数簇及各轨道 $S$，在 24.7 的通用开集选择点后，取微局部纤维给从等变 perverse 层到 $A^{\mathrm{mic}}_S$ 表示的正合函子。对简单对象 $P(S,\tau)$ 在自身首轨道上，这个表示正是 $\tau\circ i_S$，其中 $i_S:A^{\mathrm{mic}}_S\to A^{\mathrm{loc}}_S$ 来自稳定子包含。若余法丛有开轨道，$i_S$ 满射。
+\record{B-morseExact}{ABV Def. 24.7, Thm. 24.8(b--c), Cor. 24.9(b--c), pp. 258--259}{abv.morseExactLeadingOrbit}
+\evidence{source}
+\audit{已核原书；无开轨道时，通用微分支群独立于选择到自同构，有开轨道时可加强至内自同构。}
+\end{theorem}
+
+\begin{proofnote}{B-morseExact}{complete}
+把 ABV 24.8 的微局部局部系统函子与取一个通用点的纤维复合。前者在 perverse 范畴上正合，后者对局部系统逐纤维正合；稳定子的作用及其交织映射在两步中都保留。24.8(b) 说，若支撑于 $\overline S$，在自身余法正则部分该系统正是轨道上的 $-\dim S$ 次 stalk 层之拉回。简单中间延拓在 $S$ 的该次 stalk 是 $\tau$，故稳定子作用沿 $i_S$ 限制。最后，若余法纤维有开轨道，其在不可约的向量空间内稠密且连通；稳定子群 $H_y$ 的各分支都保持这条轨道，$H_y^0$ 已在该轨道传递。因此每一分支含有固定 $\nu$ 的元素，经分支群就得到 $i_S$ 的满射。
+\end{proofnote}
+
+\begin{theorem}[Arthur 包的包含关系与稳定系数]\label{B-arthurStablePacket}
+\uses{B-arthurDense,B-morseExact,B-stable,B-micro}
+在 10.4 的扩张类型中，$\Pi_\psi$ 是与 $\phi_\psi$ 相应的微包。它含普通 $L$ 包 $\Pi_{\phi_\psi}$，且对每个固定强实形式只多出有限项。若 $m_\psi(\pi)$ 记所对应 IC 层在 $T^*_{S_\psi}X$ 的重数，包上各 $m_\psi(\pi)$ 为正整数，$\sum_{\pi\in\Pi_\psi}e(\pi)(-1)^{d(\pi)-d(\phi_\psi)}m_\psi(\pi)\pi$ 为强稳定形式虚特征标。经稠密余法轨道上的分支群识别，该正整数也是附着于 $\pi$ 的 Arthur 分支群表示的维数。
+\record{B-arthurStablePacket}{ABV Def. 22.6, Thm. 22.7, p. 242; Thm. 24.14 and Def. 24.15, pp. 263--264}{abv.stableArthurPacketCharacter}
+\evidence{source}
+\audit{已核原书。强形式上的局部有限性是逐强形式的量词。一般成员的 Arthur 分支群表示允许可约。}
+\end{theorem}
+
+\begin{proofnote}{B-arthurStablePacket}{complete}
+按 22.6 先对 $\phi_\psi$ 应用 B-micro。普通包中每个表示的局部系统在自身轨道给正的首重数，故包含关系成立；逐强形式的有限支撑使用 ABV 19.16 的局部有限性。将 $u_{S_\psi}$ 乘 $(-1)^{d(\phi_\psi)}$，仍为强稳定族。对每个 $P_\pi$ 求值并用 B-pair 的带符号简单基配对，虚表示中 $\pi$ 的系数即 $e(\pi)(-1)^{d(\pi)-d(\phi_\psi)}u_{S_\psi}(P_\pi)$。24.8(a) 把该正整数重数解释为微局部纤维的维数；B-arthurDense 和 24.15 将纤维的作用识别为 Arthur 分支群作用。
+\end{proofnote}
+
+\begin{definition}[层拉回的转置与内窥数据]\label{B-transferDatum}
+\uses{B-pair,B-extended,B-projective}
+给定 26.1 的两侧扩张群、E 群、第二不变量以及 $L$ 同态 $\epsilon:{}^LH\to{}^LG$。给对偶侧覆盖核商 $Q$，拉回对偶覆盖并取单位分支，得核 $Q_H$ 及相应强形式类型 $J_H,J$。对两侧 26.2 的形式复虚表示定义 $T_\epsilon$ 为几何参数空间拉回的转置，即 $\langle T_\epsilon v,\mathcal F\rangle_G=\langle v,\epsilon^*\mathcal F\rangle_H$。对 26.15 的内窥数据还给出对偶覆盖中半单元 $s^Q$，其像 $s$ 的中心化子含弱 E 子群为开子群；该子群另配 E 结构。在此情形 Lift 是 $T_\epsilon$ 对规定的强 $\sigma_H$ 稳定子空间的限制。
+\record{B-transferDatum}{ABV Thm. 26.2, Defs. 26.3, 26.15, 26.18, pp. 275--277, 285--288}{abv.endoscopicTransferDatum}
+\evidence{source}
+\audit{已核原书。形式虚表示允许无穷个系数；要求其在某一强形式上给实际虚特征标时须检查相应局部有限性。}
+\end{definition}
+
+\begin{theorem}[标准传递的系数与简单传递的支撑]\label{B-transferStandard}
+\uses{B-transferDatum,B-complete}
+写 $\xi_i=(S_i,\tau_i)$ 为源、靶完整参数，$\Phi(\epsilon)$ 为轨道集映射，$a_\epsilon$ 为稳定子分支群同态。若 $\Phi(\epsilon)S_H\ne S_G$，则 $T_\epsilon M_H(\xi_H)$ 中标准基 $M_G(\xi_G)$ 的系数为零。若轨道相等，该系数是 $e(\xi_G)e(\xi_H)^{-1}\dim\operatorname{Hom}(\tau_H,\tau_G\circ a_\epsilon)$，其中 $e$ 为强形式的 Kottwitz 符号。对不可约基，若 $\Phi(\epsilon)S_H$ 不在 $\overline{S_G}$ 中则 $\pi_G(\xi_G)$ 的系数为零。
+\record{B-transferStandard}{ABV Prop. 26.4(a--c), pp. 277--278; Prop. 23.7}{abv.transferStandardCoefficient}
+\evidence{source}
+\audit{已核原书。轨道落在闭包只给必要条件；不可约展开还涉及 IC 拉回复形的 perverse 上同调。}
+\end{theorem}
+
+\begin{proofnote}{B-transferStandard}{complete}
+用 ABV 26.3 的转置定义，将 $T_\epsilon M_H(\xi_H)$ 对 $\mu_G(\xi_G)$ 的配对写成 $M_H(\xi_H)$ 对 $\epsilon^*\mu_G(\xi_G)$ 的配对。左侧等于待求标准系数乘 $e_G$。右侧由源轨道的 stalk 决定：若像不在 $S_G$ 上，零延拓在整个源轨道上的 stalk 为零；若像在 $S_G$，该局部系统的稳定子表示为 $\tau_G\circ a_\epsilon$。分支群表示经有限商，在复数上可分解，故 $\tau_H$ 的重数是所述 Hom 维数。乘源符号 $e_H$ 并除以 $e_G$；二者均为正负一，所得比值亦为 $e_G/e_H$。对于不可约基改与 $P_G(\xi_G)$ 配对。如果源轨道的像不在其支撑闭包内，则原像闭支撑与源轨道不交，拉回复形及各 perverse 上同调均支撑于该原像，因而其中没有支撑为源轨道闭包的简单因子。用 B-pair 的第二式便得消失。
+\end{proofnote}
+
+\begin{theorem}[以有限阶代表实现参数空间的固定分量]\label{B-transferFixedLocus}
+\uses{B-transferDatum,B-orbit}
+设 $D$ 为可非连通复代数群、$s$ 为半单元、$C=Z_D(s)$。在 $s(Z(C)_{\mathrm{ss}})^0$ 中可选择有限阶 $s^\prime$ 使 $C$ 在 $Z_D(s^\prime)$ 中开。对 26.17 的内窥情形按 26.21 更换等价数据后，令 $\alpha$ 为该有限阶像的作用；内窥参数空间由包含映入 $X({}^LG)^\alpha$ 为开闭子簇。因此 B-fixedStrata 给出相应固定余法空间。
+\record{B-transferFixedLocus}{ABV Lemmas 26.19--20, (26.21), Lem. 26.22, pp. 288--291}{abv.endoscopicFixedLocus}
+\evidence{source}
+\audit{已核原书。无限 profinite 核的提升可有无限阶；仅能逐个有限代数商应用有限阶定理。在全顺序中本条的固定分量先于微局部迹比较。}
+\end{theorem}
+
+\begin{proofnote}{B-transferFixedLocus}{complete}
+令 $T=Z(C)_{\mathrm{ss}}$。$T^0$ 为复环面，其有限阶点 Zariski 稠密（Laurent 多项式若在各单位根上消失，逐变量看即恒零）。在另一分支上取 $t$ 及 $m>0$ 使 $t^m\in T^0$，通过 $T^0$ 上满射的 $m$ 次幂调节 $t$ 得有限阶代表，故该分支的有限阶点也稠密。对 $a\in T$，恒有 $C\subset Z_D(a)$，两者等维正是 $\mathrm{Ad}(a)-1$ 在 $\mathfrak d/\mathfrak c$ 上可逆的开条件（半单性保证在商中不会另产生固定向量）。该开集含 $s$，故在 $sT^0$ 中取到有限阶 $s'$；包含且等维的代数子群是开子群。
+
+按 ABV 26.19、26.21，所得替换可在等价内窥数据内完成，并逐有限代数商实现有限阶作用。对 $X({}^LG)$ 的一个固定点 $(y,\Lambda)$，$y$ 与 $s'$ 交换且 $s'$ 保持仿射平坦 $\Lambda$。有限轨道的重心属于 $\Lambda$ 且被固定；于是 $\Lambda$ 含有固定 Lie 子代数中的代表。用 6.21 的闭嵌入描述，属于 $X({}^LH)$ 的附加限制就是选定固定群的开闭分支数据（26.22）。其原像也开闭。此处选择的是在中央化子中开的表示数据，并未断言两个中央化子在所有分支上相等。
+\end{proofnote}
+
+\begin{theorem}[通用余法方向上的内窥传递]\label{B-transferMic}
+\uses{B-transferFixedLocus,B-fixed,B-transferStandard,B-morse}
+在 26.17 的内窥数据下，令 $\phi_G=\epsilon\phi_H$，选 $\phi_H$ 对应点 $x$ 的通用余法协向量 $\nu$。假定经 26.23 的固定余法识别送出的 $(\epsilon x,\epsilon\nu)$ 在靶端也通用。此时有微分支群同态 $A^{\mathrm{mic}}(\epsilon)$，令 $a_H$ 为内窥中心元在源微分支群的指定像，$a_G=A^{\mathrm{mic}}(\epsilon)a_H$。对 26.8 的形式虚表示函数有 $\mathrm{Lift}(\eta^{\mathrm{mic}}_{\phi_H}(a_H))=\eta^{\mathrm{mic}}_{\phi_G}(a_G)$。该函数在配对上以对应 Morse 群上的迹及轨道维数符号求值。
+\record{B-transferMic}{ABV Def. 26.8, Lem. 26.9, Prop. 26.23(d), Thm. 26.24, pp. 280--281, 291--293}{abv.microlocalEndoscopicTransfer}
+\evidence{conditional}
+\audit{已核原书的两侧通用性条件。该结论涉及分支群元素的迹；只知道 Morse 群的维数不能恢复结果。}
+\end{theorem}
+
+\begin{proofnote}{B-transferMic}{complete}
+由 ABV 26.19 可先替换为等价内窥数据。B-transferFixedLocus 允许在每个有关的代数商使用有限阶代表，并把源参数簇认作固定点簇的开闭部分。源、靶的通用性使 26.23(d) 真的在两端定义微分支群同态。因此 $\alpha$ 的两个微局部迹分别是题设指定的 $a_H,a_G$ 的迹。取任意靶端构造复形类 $[F]$。按内窥传递的转置定义，左边在 $[F]$ 上的配对等于源虚表示在 $[\epsilon^*F]$ 上的配对。由 ABV 26.9，这等于源端微局部交错迹乘 $(-1)^{d_H}$，其中 $d_H$ 为源轨道复维数。B-fixed 将它换成靶端微局部交错迹乘 $(-1)^{d_G}$；再用 26.9 得右边在 $[F]$ 上的配对。26.2 的对偶识别说明对每个类同值足以推出虚表示相等。此证明直接对全体构造复形求值，因而不必分解 IC 拉回为简单因子。
+\end{proofnote}
+
+\begin{theorem}[Arthur 参数的传递与拟分裂源]\label{B-transferArthur}
+\uses{B-transferMic,B-arthurDense,B-arthurStablePacket}
+在 26.17 固定相关类型与内窥数据，令 $\psi_H$ 是 Arthur 参数、$\psi_G=\epsilon\circ\psi_H$。以 24.15 的识别把 Arthur 分支群换成微分支群，并取 $a_{\psi_G}$ 为 $a_{\psi_H}$ 在靶端的像。则 $\mathrm{Lift}(\eta_{\psi_H}(a_{\psi_H}))=\eta_{\psi_G}(a_{\psi_G})$。选择源端指定的拟分裂强形式后，26.14 与 26.18 将强 $\sigma_H$ 稳定的传递写成从该强形式稳定虚特征标出发的映射；选定靶强形式仅抽取结果的对应分量。
+\record{B-transferArthur}{ABV Thm. 26.14, Def. 26.18, Thm. 26.25, pp. 284--288, 293--294}{abv.arthurEndoscopicTransfer}
+\evidence{conditional}
+\audit{已核原书；唯一延展到强稳定族的结论使用源强形式拟分裂。此处没有一般非线性实际群上的任意转移因子。}
+\end{theorem}
+
+\begin{proofnote}{B-transferArthur}{complete}
+取与 $\psi_H$、$\psi_G$ 分别关联的 Langlands 参数 $\phi_H,\phi_G$。22.4 的构造只需预合成固定的 Weil 范数对角映射，故 $\phi_G=\epsilon\phi_H$。按 ABV 22.8–9，源端由三元组产生的 $E_{\psi_H}$ 映为 $E_{\psi_G}$；B-arthurDense 保证两端协向量通用。24.15 的分支群识别与稳定子包含相容，于是 B-transferMic 的 $a_H,a_G$ 正是此处两个 Arthur 分支群元素，虚表示也是同一微局部虚和。代入即得整内类的传递式。最后按 ABV 26.14、26.18，在指定的拟分裂强形式上限制识别源的稳定虚特征标空间；靶上按 B-disjoint 的形式指标取分量即得逐强形式的式子。
+\end{proofnote}
+
+\begin{example}[伴随 $A_1$ 的四参数与标准重数矩阵]\label{B-adjointAOneMatrix}
+\uses{B-signBoundary,B-pair,B-matrices,B-trivialStrongForm}
+取 ABV 19.17 中 $G=PGL_2(\mathbb C)$ 的内类、平凡表示的无穷小特征与普通 $L$ 群类型，$\widehat G=SL_2(\mathbb C)$。记两个闭轨道的平凡参数为 $a,b$，开轨道的平凡、符号参数为 $+,-$。顺序固定为 $(a,b,+,-)$。令 $A_{\xi\gamma}$ 是 $P_\gamma$ 的 stalk Euler 类在下层局部系统 $\xi$ 上的系数，$m_r(\gamma,\xi)=[M_\xi:\pi_\gamma]$。则
+\[
+ A=\begin{pmatrix}1&0&-1&0\\0&1&-1&0\\0&0&-1&0\\0&0&0&-1\end{pmatrix},
+ \qquad
+ m_r=\begin{pmatrix}1&0&0&0\\0&1&0&0\\1&1&1&0\\0&0&0&1\end{pmatrix}.
+\]
+两个闭轨道各自的标准模都有 $\pi_+$ 一次，均没有 $\pi_-$。反向矩阵位置给 $[M_+:\pi_a]=[M_+:\pi_b]=0$。
+\record{B-adjointAOneMatrix}{ABV Ex. 19.17, pp.220--221, specialized to adjoint type A1; Def. 15.8, Lem. 15.9, Cor. 1.25(b)}{abv.adjointRankOneMultiplicityMatrix}
+\evidence{derived}
+\audit{四行四列数值是本书对原书参数空间的手算。取整个 $\widehat G$ 轨道的复维数；开轨道的两个增强有不同的强实形式符号。}
+\end{example}
+
+\begin{proofnote}{B-adjointAOneMatrix}{complete}
+由于 $A_1$ 的基根数据无外自同构，可以写 $ {}^LG=SL_2(\mathbb C)\times\Gamma$。平凡表示的无穷小特征在此取半和 $\lambda=\operatorname{diag}(1/2,-1/2)$，故 $e^{2\pi i\lambda}=z(\rho)=-I$。依 19.17，参数是平方为 $-I$ 的外陪集元配一个 Borel。其矩阵部分皆共轭于 $h=\operatorname{diag}(i,-i)$，中心化子为对角环面 $T$；故这一参数簇是 $\widehat G\times^T\mathbb P^1$。底为二维 $\widehat G/T$，在纤维中正是 B-signBoundary 的平方作用。两个不动点给二维闭轨道，稳定子 $T$ 连通；其余点给三维开轨道，稳定子为 $\{\pm I\}$。对偶群已经单连通，所以恰有题中四个增强。
+
+对两个闭轨道的 IC，局部系统移位二后闭嵌入整个空间，只在自身轨道产生系数 $+1$。开部平凡 IC 是整个光滑空间的常值层移位三，在三个轨道的平凡局部系统上均给 $-1$。开部符号 IC 同样移位三；在每一闭轨道的法向圆盘，单值化为 $-1$，故边界 stalk 消失（B-signBoundary）。这逐列给出 $A$。15.8–9 令 $z(\rho)$ 在每个增强上的作用给出强实形式的 Kottwitz 符号，故 $E=\operatorname{diag}(1,1,1,-1)$；另有 $D=\operatorname{diag}(1,1,-1,-1)$ 记录轨道维数。
+
+现直接计算同一个配对 $\langle M_\xi,P_\gamma\rangle$。在零延拓基中它是 $e_\xi A_{\xi\gamma}$，在不可约表示基中则是 $m_r(\gamma,\xi)e_\gamma(-1)^{d_\gamma}$。于是 $m_r^{\mathsf T}ED=EA$，给出题设矩阵。特别是 $\langle M_a,P_+\rangle=-1$，除以 $e_+(-1)^3=-1$ 后得 $[M_a:\pi_+]=1$；而 $\langle M_+,P_a\rangle=0$。符号增强的检验是 $\langle M_-,P_-\rangle=(-1)(-1)=1$，其中两个负号分别来自 $z(\rho)$ 和移位三，故仍有 $[M_-:\pi_-]=1$。这在纸面上同时检测了转置方向与强实形式符号。
+\end{proofnote}
+
+\begin{corollary}[闭轨道的微稳定和与标准和不同]\label{B-adjointAOneMicro}
+\uses{B-adjointAOneMatrix,B-micro,B-kashiwara}
+沿用四参数例，取一个闭轨道 $a$。四个 IC 在其余法方向上的重数依次为 $(1,0,0,1)$。ABV 19.16 的维数符号规范给出 $\eta^{\mathrm{mic}}_a=\pi_a+\pi_-$，而标准展开给 $M_a=\pi_a+\pi_+$。
+\record{B-adjointAOneMicro}{ABV Cor. 19.16 and Ex. 19.17, pp.219--221; transverse disk calculation}{abv.adjointRankOneMicropacket}
+\evidence{derived}
+\audit{把 $a$ 取为 19.17 的指定轨道时，前一等式给原例的平凡表示稳定化。微局部系数与该闭轨道上的普通 stalk 系数不同。}
+\end{corollary}
+
+\begin{proofnote}{B-adjointAOneMicro}{complete}
+在 $a$ 的法向横截圆盘上取线性坐标，余法重数为每个 perverse 层在该测试方向的 Morse 群维数。移去切向光滑因子的移位后，第一个层是原点的单个点层，邻近纤维为零，给一维消失群；第二个支撑与该圆盘不交，给零。开部平凡层在整个圆盘光滑，其中心到邻近纤维是同构，消失群为零。对开部符号层，中心 stalk 为零，邻近一般纤维是一维，因此消失群一维。19.16 在项 $\gamma$ 上乘 $e_\gamma(-1)^{d_\gamma-d_a}$；$a$ 项符号为 $+1$，$-$ 项为 $(-1)(-1)^{3-2}=+1$。标准模的式子直接读上一例 $m_r$ 的第一列。
+\end{proofnote}
+
+ABV 的 canonical cover 和对偶端的有限代数覆盖各有指定的构造。与给定非线性实群覆盖之间没有可直接略去的比较；一般无限覆盖未纳入 1.18。
+
+\begin{proposition}[指定普通实形式与平方的强实形式纤维]\label{B-fixedSquareFibre}
+\uses{B-real}
+固定 $\delta$ 及 $\sigma=\operatorname{Int}(\delta)|_G$、$a=\delta^2$。在同一扩张中，固定平方 $a$ 和普通实结构的内共轭类，强实形式的共轭类以 $\delta$ 为原点，由 $Z^1(\sigma,Z)/B$ 标记。这里 $Z=Z(G)$，$Z^1=\{z:z\sigma(z)=1\}$，$B=\{g\sigma(g)^{-1}:g\in G,\ g\sigma(g)^{-1}\in Z\}$。
+\record{B-fixedSquareFibre}{ABV, Def. 2.13; calculation at fixed square}{abv.fixedSquareFibre}
+\evidence{derived}
+\audit{表示参数的相关性另须检验。}
+\end{proposition}
+
+\begin{proofnote}{B-fixedSquareFibre}{complete}
+将导出的自同构共轭为 $\sigma$。两个提升相差中心元，提升形如 $z\delta$，平方为 $z\sigma(z)a$。保持自同构的共轭元恰使 $g\sigma(g)^{-1}$ 属于中心，其作用是乘该元。这些 $g$ 构成子群，因所得值居中，该映射是同态且值的范数为一。每个范数一中心元均给同平方提升。
+\end{proofnote}
+\begin{example}[分裂与紧的固定平方纤维]\label{B-slTwoStrongFibre}
+\uses{B-fixedSquareFibre}
+在 $SL_2(\mathbb C)\rtimes\langle\gamma\rangle$ 取逐项共轭 $\gamma$。导出分裂实形式且平方为 $I$ 的纤维有一类，导出紧实形式且平方为 $-I$ 的纤维有两类。
+\record{B-slTwoStrongFibre}{Direct calculation for SL2}{abv.slTwoStrongFibre}
+\evidence{derived}
+\audit{两端复群中心相同。}
+\end{example}
+
+\begin{proofnote}{B-slTwoStrongFibre}{complete}
+分裂端取 $g=\operatorname{diag}(i,-i)$，$g\gamma(g)^{-1}=-I$。紧端取 $J$ 为行向量 $(0,1),(-1,0)$ 的矩阵，$\delta=J\gamma$ 平方为 $-I$，其作用为 $\sigma_c(g)=(g^*)^{-1}$。故 $g\sigma_c(g)^{-1}=gg^*$ 正定，两个提升 $\pm\delta$ 不共轭。
+\end{proofnote}
+
+
+\section{普通实群旗上的参数检验}\label{sec:B-enhancedFlagTest}
+
+\begin{proposition}[从提升的旗轨道到极限特征]\label{B-enhancedFlagTest}
+\uses{B-real,B-cartan,X-flag}
+取 ABV 第十七章 (17.1)--(17.7) 及 (11.1) 的固定线性实群 $G_{\mathbb R}$、极大紧群的复化 $K_{\mathbb C}$ 和正则无穷小特征 $\chi_0$。在该章取对偶端的中心类型 $z=1$，固定正系及其半和 $\rho_0$，使 $n(\lambda_0-\rho_0)$ 是整角色，$n>0$。在原群的旗簇 $\mathcal B$ 上取 (17.2) 的相应代数线丛，删去零截面记为 $Y$。令 $H=K_{\mathbb C}\times\mathbb C^\times$ 按 (17.2c) 作用。则 $H$ 在 $Y$ 上的轨道与 $K_{\mathbb C}$ 在 $\mathcal B$ 上的轨道一一对应；在各轨道上配以 ABV (17.9)--(17.10) 指定 genuine 类型的简单等变局部系统，合起来与该实群在 $\chi_0$ 的极限特征等价类一一对应。有限长度、精确特征 $\chi_0$ 的代数 HC 模由 (17.8) 反变等价于相应 genuine 等变 perverse 层。
+\record{B-enhancedFlagTest}{ABV (1992), (17.1)--(17.4), Thm. 17.7, Cor. 17.8, Lem. 17.9, (17.10), pp. 189--193}{abv.enhancedFlagLimitCharacter}
+\evidence{source}
+\audit{此处的旗属于原群。$Y$ 上辅助标量作用的 $\mu_n$ 与一个实 Lie 群覆盖的核是两种数据。(17.3d) 固定算子模上的逆自然字符 $u\mapsto u^{-1}$；到层使用解函子的反变规范。对原群的任意非线性覆盖，还须构造实际相容的范畴。}
+\end{proposition}
+
+\begin{proofnote}{B-enhancedFlagTest}{reference}
+标量的 $n$ 次幂作用在每个非零纤维上传递。设 $b$ 是旗点，$B_K$ 是它在 $K_{\mathbb C}$ 中的稳定子，$\gamma$ 是纤维角色；提起点的稳定子在 (17.10d) 中由 $\gamma(h)=u^{-n}$ 的 $(h,u)$ 给出。投影到 $B_K$ 的核为 $\mu_n$。第二坐标角色的微分按原文为 $\rho-\lambda$，在 (17.10e) 中用它抵消 $B_K$ 角色的 $\lambda-\rho$ 微分。由此读出分支群上的局部系统；反向先解去扭转，再用微分与紧 Cartan 部分恢复实 Cartan 字符，最后按 (11.3) 恢复极限特征。ABV 引理 17.9 给此字典。命题 17.5 以推前的权 $-1$ 部分回收扭曲算子模，再用 17.7 的局部化及 17.8 的解层函子得到所述范畴方向。
+\end{proofnote}
+
+\begin{proposition}[茎的普通上同调与 Borel 同调重数]\label{B-enhancedFlagHomology}
+\uses{B-enhancedFlagTest}
+沿用上条。给定有限长度 HC 模 $V$，记其解层为 $P_V$；给定轨道 $S$ 及其 genuine 简单局部系统 $\mathcal V$。依 ABV 17.9--11 为之选择 $T_{\mathbb R}$、Borel 的幂零根基 $\mathfrak n$ 及其对应极限特征 $\Lambda$。令 $\kappa_\Lambda=\Lambda_{\mathrm{can}}\otimes\rho(\mathfrak n)$，用原文的半和扭转。对每个整数 $i$，
+\[
+ [\,\mathcal H^i(P_V)|_S:\mathcal V\,]
+ =
+ [\,H_{i+\dim_{\mathbb C}Y}(\mathfrak n,V):\kappa_\Lambda\,].
+\]
+右侧在 $(\mathfrak t,T_{\mathbb R}\cap K_{\mathbb R})$ 范畴取组成重数。负同调次数按零计。
+\record{B-enhancedFlagHomology}{ABV (1992), Props. 16.21 and 17.11, pp. 186--187 and 193--194}{abv.enhancedFlagHomology}
+\evidence{source}
+\audit{左端取通常上同调层，右端取 Lie 代数同调。次数平移用去零线丛的复维数，比旗簇的复维数大一。任取另一个 Borel 时，测试的字符与根基都可能改变。}
+\end{proposition}
+
+\begin{proofnote}{B-enhancedFlagHomology}{reference}
+这是 ABV 命题 17.11，原书说明证明平行于其文献 [55] 命题 4.1 而略去。17.10 先把待测的纤维表示定位到 Cartan 的极限特征。17.11 比较的是这一指定型的逐次重数，不能仅由两端 Euler 数相等反推。对偶标准模的另一个校验来自 16.21(a,b)：配套的 $\kappa_\Lambda$ 在同标签的对偶标准模中只出现一次，次数为 17.9 给出的轨道余维，在其余标准极限特征标记的对偶标准模中不出现。
+\end{proofnote}
+
+\begin{corollary}[已给定简单候选的有限检验]\label{B-simpleFlagFingerprint}
+\uses{B-enhancedFlagHomology,B-enhancedFlagTest,X-intermediateImage,X-simple}
+固定上述实形式和正则有理参数。给两个实际不可约 HC 模，对每个允许的轨道局部系统计算上一命题右侧的重数，其中同调次数从 $0$ 到 $\dim_{\mathbb C}\mathfrak n$。这些数全部相同当且仅当两模同构。若一端改为给定的简单层，可直接计算其左侧来作相同检验。
+\record{B-simpleFlagFingerprint}{Deduction from ABV 17.8--11 and the open-stratum characterization of a simple perverse sheaf}{abv.simpleFlagFingerprint}
+\evidence{derived}
+\audit{可用于 \ref{X-compare} 中已构造的简单头或简单子模。此判据不能仅靠极限特征产生标准 Levi 的诱导数据，也不能从给定非简单对象的茎重数判定扩张类；\ref{X-geometricClassification} 的独立穷尽问题仍须另证。}
+\end{corollary}
+
+\begin{proofnote}{B-simpleFlagFingerprint}{complete}
+同构保持全部测试。反过来，在对应于简单模的简单 perverse 层中，支撑是一个轨道 $S_0$ 的闭包；限制到 $S_0$ 恰为一个简单局部系统置于次数 $-\dim_{\mathbb C}S_0$。因此在所有至少有一个非零测试的轨道中，$S_0$ 是唯一维数最大的轨道：其他非零茎都在其边界，维数严格下降。顶部对应的同调次数是 $\dim_{\mathbb C}Y-\dim_{\mathbb C}S_0$，等于投影旗轨道在旗簇中的余维，因为轨道包含一维缩放纤维；故在 $0$ 与 $\dim\mathfrak n$ 之间。在 $S_0$ 上只有上述简单局部系统的重数为一，确定了系数。上一命题给出的各次重数遂恢复同一轨道与系数，两简单层均是同一中间延拓，由反变等价得到两模同构。轨道数有限，每个稳定子的代数分支群有限，允许的简单系统亦有限，各 $\mathfrak n$ 的同调在外幂长度以外为零，故所需比较是有限个。
+\end{proofnote}
+
+
+\begin{example}[分裂实环面的两个同微分候选]\label{B-splitTorusFlagTest}
+\uses{B-simpleFlagFingerprint,B-torus}
+取 $G=\mathbb C^\times$、$G_{\mathbb R}=\mathbb R^\times$ 与微分为零的参数，取 $n=1$。平凡与符号两个不可约 HC 模给出的 $Y$ 都是同一条轨道。按轨道局部系统的顺序 $(1,\operatorname{sgn})$ 排列，前条的同调测试列分别为 $(1,0)$、$(0,1)$；两个解层若忘却等变结构则同构。
+\record{B-splitTorusFlagTest}{Direct split-torus computation in the setting of ABV 17.2 and 17.11}{abv.splitTorusFlagTest}
+\evidence{derived}
+\audit{两个简单候选都是一维酉字符，中心微分和轨道完全一样。差别由同一旗点稳定子的不连通部分检测。}
+\end{example}
+
+\begin{proofnote}{B-splitTorusFlagTest}{complete}
+根系空，正则性自动成立，旗簇是一点。线丛去零截面是 $Y=\mathbb C^\times$，标量群在 $Y$ 上自由且传递，$K_{\mathbb C}=\{\pm1\}$ 作用平凡，故稳定子为 $\{\pm1\}$。两简单等变局部系统是常值一维系统附上不同的稳定子字符。幂零根基为零，$\rho(\mathfrak n)=0$，同调仅在次数零等于原模，分别限制为偶型和奇型。这给出所写两列，也检出普通茎应放在次数 $0-\dim_{\mathbb C}Y=-1$。忘却稳定子作用后，两解层都是同一常值系数平移一位。
+\end{proofnote}
+
+
+\section{分裂秩二的开旗标准模}\label{sec:B-splitA2OpenStandard}
+
+\begin{lemma}[分裂实旗点及其紧图像]\label{B-splitA2Orbit}
+\uses{S-kan,X-flag}
+在 $G_0=SL_3(\mathbb R)$ 取 $K=SO(3)$、上三角极小抛物 $P=MAN$，其中 $A$ 为正对角群、$M$ 为行列式一的对角符号群。令 $X=SL_3(\mathbb C)/B$，$B$ 为上三角 Borel。标准旗点 $x=B$ 的 $K_{\mathbb C}=SO_3(\mathbb C)$ 轨道 $Q$ 是开轨道且 $Q=K_{\mathbb C}/M$。其上的实紧轨道为 $G_0/P=K/M$。因而在 $x$ 处连同有限稳定子作用给定一条线后，$Q$ 上该齐性线丛的正则截面限制到 $K/M$，恰给同纤维作用的全部光滑 $K$ 有限截面。
+\record{B-splitA2Orbit}{Direct open-orbit computation for SL(3,R); compact realization and Peter--Weyl}{abv.splitA2OpenOrbit}
+\evidence{derived}
+\audit{这条轨道在原群旗簇上。实群的非紧 Cartan 在此例是裂对角群，$M$ 有四个元素。}
+\end{lemma}
+
+\begin{proofnote}{B-splitA2Orbit}{complete}
+上三角正交矩阵的逆同时为上三角矩阵和其下三角转置，故必是对角矩阵，各对角元的平方为一。于是稳定子恰为 $M$。轨道和全旗簇的复维数同为三，轨道局部闭、满维，故为开稠密轨道。实群的 Iwasawa 坐标给 $G_0=KP$，实旗就是 $K/M$。若 $\eta$ 为纤维角色，两种截面均写作满足 $v(km)=\eta(m)^{-1}v(k)$ 的函数。$K$ 的有限维不可约表示是 $SO_3(\mathbb C)$ 的代数表示的限制（由 $SU(2)$ 的偶最高权分类），Peter--Weyl 的有限部分正是这些表示的矩阵系数。限制在矩阵系数上给满射，$K$ 的 Zariski 稠密性给单射。对有限群 $M$ 取对应等型部分仍为双射。
+\end{proofnote}
+
+\begin{proposition}[开轨道标准直像等于反室主系列]\label{B-splitA2OpenStandard}
+\uses{B-splitA2Orbit,L-induce,B-enhancedFlagTest,X-affineOrbit}
+以 $e_i$ 表示对角权，$\rho=e_1-e_3$。取 $t\in\mathbb Q_{>0}$，$\lambda=t\rho$、$d=\lambda-\rho$，整数 $n>0$ 使 $nd$ 为角色。为明确左算子规范，取齐性线丛 $\mathcal L=SL_3(\mathbb C)\times_B\mathbb C_{-nd}$，其秩一有理扭曲是作用于 $\mathcal L^{1/n}$ 的算子：局部把 $\mathcal L$ 的换标对数微分除以 $n$，不要求有全局线丛的 $n$ 次根。令 $\tau_\eta$ 是 $Q$ 上以 $M$ 对几何纤维的实际角色 $\eta$ 标记的强 $K_{\mathbb C}$ 等变扭曲联络，$j:Q\hookrightarrow X$。则在本书第六章的归一化规范下有实际的 HC 模同构
+\[
+\Gamma(X,j_+\tau_\eta)\simeq I_P(\eta,-\lambda)_{K\text{-fin}}.
+\]
+\record{B-splitA2OpenStandard}{Direct normalized comparison; HMSW I (1987), sec. 2, pp. 305--306, and ABV (1992), (17.1)--(17.5), pp. 189--191, for standard extension and rational TDO}{abv.splitA2OpenPrincipal}
+\evidence{derived}
+\audit{若从一个整线丛乘普通局部系统起步，$\eta$ 要取二者纤维角色的乘积。本条参数线满足 $-w_0\lambda=\lambda$，未把任意权与其负权默认为同一 Weyl 轨道。}
+\end{proposition}
+
+\begin{proofnote}{B-splitA2OpenStandard}{complete}
+先说明联络的存在。沿 $K_{\mathbb C}\to Q$ 拉回 $\mathcal L$，可用一个非零基向量的各个 $k$ 像作为全局标架。换 $k$ 为 $km$ 时标架只变一个常数。因此在这个有限 étale 覆盖上，有理扭曲的算子就是普通算子；每个甲板变换在算子上的附加对数微分为零。取平凡联络并赋予纤维 $M$ 作用 $\eta$，沿该覆盖下降，即得 $\tau_\eta$。$K_{\mathbb C}$ 左移保持这一平凡化规范，故所得联络强等变。依 HMSW I 第 2 节的开浸入标准直像，零次直像的全局截面就是 $Q$ 上的截面；开浸入无额外法丛因子。由前引理两端的紧图像相同，还须核对整个 Lie 代数作用。
+
+对 $k\in K_{\mathbb C}$、$X_1\in\mathfrak {sl}_3(\mathbb C)$，将 $-\operatorname{Ad}(k^{-1})X_1=U+V$ 按 $\mathfrak {so}_3(\mathbb C)\oplus\mathfrak b$ 分解。这是直和，因为交为零且维数相加为八。于 $s=0$ 附近把 $\exp(-sX_1)k$ 唯一局部写作 $k(s)b(s)$，取 $k(0)=k,b(0)=1$，则 $k'(0)=kU$、$b'(0)=V$。线丛标量作用的逆角色是 $+nd$，所以在局部 $n$ 次根规范中，对该表达式微分给
+\[
+(R_U v)(k)+d(V_{\mathfrak a})v(k),
+\qquad
+(R_U v)(k)=\left.\frac{d}{ds}\right|_{0}v(k\exp(sU)),
+\]
+其中 $V_{\mathfrak a}$ 是 $V$ 的对角部分，$U$ 按当前点 $k$ 取值。另一局部分支只差常数单位根，公式不变。这是在 $K_{\mathbb C}$ 平凡化中扭曲向量场的作用。
+
+第六章的左协变函数取 $F(g)=f(g^{-1})$ 后转为左平移模型，有 $F(gman)=\eta(m)^{-1}a^{-(\nu+\rho)}F(g)$，因为本群的正半模字符为 $a^\rho$。令 $\nu=-\lambda$，则 $-(\nu+\rho)=d$。对实 $X_1$，上述局部分解为实数分解且 $b(s)$ 在 $AN$ 中，故微分得到完全相同的 $R_U+d(V_{\mathfrak a})$。复线性延拓给全复 Lie 代数的相容性。这个比较使用两个实际模型的算子，不需借解析分类给它们预先编号。
+\end{proofnote}
+
+\begin{corollary}[从简单子层到正室标准商]\label{B-splitA2OpenQuotient}
+\uses{B-splitA2OpenStandard,X-localize,X-intermediateImage,L-oppositeSocle,L-quotient}
+仍取上述参数与几何纤维 $\eta$。以 $w_0$ 表示反序排列，用行列式一的带符号置换矩阵代表它，置 $(w_0\eta)(m)=\eta(w_0^{-1}mw_0)$。则
+\[
+ \Gamma(X,j_{!*}\tau_\eta)\simeq J_P(w_0\eta,\lambda).
+\]
+例如取 $t=3/4$ 与 $\eta(\operatorname{diag}(\epsilon_1,\epsilon_2,\epsilon_3))=\epsilon_1$，正室的 Levi 数据是 $m\mapsto\epsilon_3$ 与 $\nu=3\rho/4$。
+\record{B-splitA2OpenQuotient}{Deduction from the open compact-picture identification, regular BB localization (ABV 17.7), and the normalized intertwining-image theorem}{abv.splitA2OpenQuotient}
+\evidence{derived}
+\audit{对 \ref{X-compare} 给出同一高秩开轨道的四个稳定子角色及正有理参数的实际对应。一般非开轨道、非裂 Levi 的系数恢复及非线性覆盖上的等变范畴仍需另证。}
+\end{corollary}
+
+\begin{proofnote}{B-splitA2OpenQuotient}{complete}
+此左扭曲在整次时由 Borel 角色 $-d$ 锚定；本规范的 BB 占优参数是 $-w_0d+\rho=\lambda$。有理次在同一标架公式中除以 $n$ 取得，$t>0$ 保证严格占优正则，故截面是精确中心范畴的等价。中间延拓是 $j_+\tau_\eta$ 的唯一简单子模：开集限制上系数简单，且开直像没有全支撑在边界的非零子模。因而取截面给前条反室诱导的简单 socle。用 $w_0$ 共轭该诱导，得到从相反抛物 $\bar P$ 诱导的数据 $(w_0\eta,-w_0\lambda)=(w_0\eta,\lambda)$。$M$ 有限，$w_0\eta$ 缓增，$\lambda$ 对 $P$ 严格正，故由正规化交织的简单像定理，此反抛物诱导的 socle 正是 $P$ 正室标准模的唯一简单商。此步用解析交织结果识别商，不构成几何独立重证全群的标准模分类。
+\end{proofnote}
+
+
+\section{分裂秩二双覆盖上的 genuine 标准对象}\label{sec:B-spinA2CompactModel}
+
+\begin{lemma}[真实抛物的覆盖及其紧图像]\label{B-spinA2CompactModel}
+\uses{B-splitA2Orbit,R-quaternionCartan,S-lift,L-induce}
+令 $q:\widetilde G_0\to SL_3(\mathbb R)$ 为连通双覆盖，并沿用前节的 $P=MAN$、$K=SO(3)$ 与 $Q$。则 $\widetilde K=SU(2)$，$\widetilde P=q^{-1}P=(Q_8\times A)N$，其中 $A,N$ 使用单位元处的唯一群提升。取 $SU(2)$ 的标准二维表示限制到 $Q_8$，记为 $(S,E)$。这是给定非平凡核型的唯一不可约表示，酉且缓增。以右协变函数写相应归一化主系列时，$F(gman)=S(m)^{-1}a^{-(\nu+\rho)}F(g)$。其紧图像由 $v:\widetilde K\to E$、$v(km)=S(m)^{-1}v(k)$ 的左紧有限光滑函数组成。
+\record{B-spinA2CompactModel}{Direct calculation for the connected cover; Iwasawa decomposition and the Spin(3) realization of its compact group}{abv.spinA2CompactModel}
+\evidence{derived}
+\audit{核元在二维纤维上取负恒等。只给普通符号群 $M$ 的一个标量角色，得不到这类诱导。$\widetilde P$ 是实际 Lie 群中的闭子群。}
+\end{lemma}
+
+\begin{proofnote}{B-spinA2CompactModel}{complete}
+提升的 $A,N$ 通过连通单连通性与原群同构。$Q_8$ 正规化这两个提升；在 $A$ 上的共轭投影为恒等，因而由提升唯一性也是恒等，在 $N$ 上则提升基群的共轭。给 $q^{-1}(P)$ 中的元素，将其投影的 $A,N$ 因子剥去即得到 $q^{-1}(M)$，且表示唯一。由 \ref{R-quaternionCartan} 该逆像是 $Q_8$。其交换化阶四，给出四个核平凡的一维表示。在定义表示上，中心 $-1$ 作用为负恒等，四元数 $i$ 的两条特征线被 $j$ 交换，故该二维表示不可约。四个一维平方维数加上二维的平方已等于八，因而已穷尽。有限群的酉不可约表示为正则表示的直和项，满足缓增要求。提升的 $KAN$ 给紧图像；正模半次幂只由 $\operatorname{Ad}(A)$ 在 $\mathfrak n$ 上的行列式决定，仍为 $a^\rho$。
+\end{proofnote}

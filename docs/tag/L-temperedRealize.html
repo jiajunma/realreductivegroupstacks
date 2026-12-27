@@ -9,6 +9,17 @@
 <p><strong>适用边界与待核项：</strong>选使剩余 Levi 指数快速衰减的面，再用平方可积实现。分解纯虚诱导还须自交织代数。</p>
 </div><aside class="proof" id="proof:L-temperedRealize"><h3>文献证明 · <a href="L-temperedRealize.html">L-temperedRealize</a></h3>
 <p>依 Wallach I 5.2.5，在极小抛物的逆否指数中挑选使严格负的简单方向数目最少的一项。tempered 不等式使其余方向的移位实部为零，确定的标准 Levi 因而有纯虚的外部参数。取对应广义权空间的不可约商，再用 5.2.3 的评价互反得到到诱导模的嵌入（按逆否翻译方向）。若 Levi 内的某个剩余方向再出现零边界，分步取余不变量会给原群一个严格负方向更少的指数，与极小选择冲突。因此剩余 Levi 数据满足严格衰减条件。5.1.3 把这条件转成平方可积酉实现，5.2.4 的对偶与 5.2.5 将所给模识别为纯虚酉诱导的直和因子，5.2.6 得酉实现。此处用于面选择的是线性指数判据；无需预设 Langlands 分类的唯一商。</p>
-</aside><footer><p>来源 <a href="../book.html#source-55ff51eac123ef0620b8">Wallach I, 5.1.3 and 5.2.5--6</a> · 拟用名 <code>induction.temperedRealize</code></p><p class="prerequisites"><b>直接前项</b> <a href="L-growth.html">L-growth</a>、<a href="L-unitary.html">L-unitary</a>、<a href="L-stageCoinvariants.html">L-stageCoinvariants</a></p><p class="dependents"><b>用作前项的条目</b> <a href="L-extremal.html">L-extremal</a></p><nav aria-label="条目导航"><a href="L-growth.html" rel="prev">上一项 L-growth</a> · <a href="L-intertwine.html" rel="next">下一项 L-intertwine</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-55ff51eac123ef0620b8">Wallach I, 5.1.3 and 5.2.5--6</a> · 拟用名 <code>induction.temperedRealize</code></p><p class="prerequisites"><b>直接前项</b> <a href="L-growth.html">L-growth</a>、<a href="L-unitary.html">L-unitary</a>、<a href="L-stageCoinvariants.html">L-stageCoinvariants</a></p><p class="dependents"><b>用作前项的条目</b> <a href="L-extremal.html">L-extremal</a></p><nav aria-label="条目导航"><a href="L-growth.html" rel="prev">上一项 L-growth</a> · <a href="L-intertwine.html" rel="next">下一项 L-intertwine</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{theorem}[代数 tempered 模的酉实现]\label{L-temperedRealize}
+\uses{L-growth,L-unitary}
+在 Wallach 5.1.1 的群类中，满足该节指数判据的不可约模是某个 $I_P(\delta,i\xi)$ 的直和因子，其中 $\delta$ 为 $M$ 上不可约平方可积酉表示，$\xi$ 为实线性泛函。因而该模有不可约酉实现。
+\record{L-temperedRealize}{Wallach I, 5.1.3 and 5.2.5--6}{induction.temperedRealize}
+\evidence{source}
+\audit{选使剩余 Levi 指数快速衰减的面，再用平方可积实现。分解纯虚诱导还须自交织代数。}
+\end{theorem}
+
+\begin{proofnote}{L-temperedRealize}{reference}
+\uses{L-stageCoinvariants}
+依 Wallach I 5.2.5，在极小抛物的逆否指数中挑选使严格负的简单方向数目最少的一项。tempered 不等式使其余方向的移位实部为零，确定的标准 Levi 因而有纯虚的外部参数。取对应广义权空间的不可约商，再用 5.2.3 的评价互反得到到诱导模的嵌入（按逆否翻译方向）。若 Levi 内的某个剩余方向再出现零边界，分步取余不变量会给原群一个严格负方向更少的指数，与极小选择冲突。因此剩余 Levi 数据满足严格衰减条件。5.1.3 把这条件转成平方可积酉实现，5.2.4 的对偶与 5.2.5 将所给模识别为纯虚酉诱导的直和因子，5.2.6 得酉实现。此处用于面选择的是线性指数判据；无需预设 Langlands 分类的唯一商。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

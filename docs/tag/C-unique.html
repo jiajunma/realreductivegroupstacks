@@ -9,6 +9,17 @@
 <p><strong>适用边界与待核项：</strong>用所有共轭类的 Cartan；仅给一个紧 Cartan 的取值一般不足。扩到非连通群时须在每个分支验证所用的正则集稠密及其补集零测。</p>
 </div><aside class="proof" id="proof:C-unique"><h3>完整证明 · <a href="C-unique.html">C-unique</a></h3>
 <p>在正则半单开集上，每点与某实 Cartan 的点共轭，因而两函数的差处处为零。考察伴随作用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle mathvariant="normal"><mi>A</mi><mi>d</mi></mstyle><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathrm{Ad}(g)</annotation></semantics></math> 的特征多项式在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math> 处的展开；次数为复绝对秩的系数（按 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t-1</annotation></semantics></math> 展开）在正则半单元上非零，而在其补集上为零。这一实解析函数在连通 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math> 上不恒为零，故零集在每个坐标图 Lebesgue 零测，也为 Haar 零测。由正则性，两分布均有局部可积代表。其差几乎处处为零，乘上任何测试函数积分即零。若去掉局部可积前提，单位元的 Dirac 质量即能躲开正则开集（取非平凡半单 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>）。</p>
-</aside><footer><p>来源 <a href="../book.html#source-b935b6dc21e5a9635000">HC regularity theorem, uniqueness corollary; Wallach I, ch. 8</a> · 拟用名 <code>characters.regularRestrictionInjective</code></p><p class="prerequisites"><b>直接前项</b> <a href="C-regularity.html">C-regularity</a></p><p class="dependents"><b>用作前项的条目</b> <a href="C-slTwoAllEigen.html">C-slTwoAllEigen</a></p><nav aria-label="条目导航"><a href="C-regularity.html" rel="prev">上一项 C-regularity</a> · <a href="C-independent.html" rel="next">下一项 C-independent</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-b935b6dc21e5a9635000">HC regularity theorem, uniqueness corollary; Wallach I, ch. 8</a> · 拟用名 <code>characters.regularRestrictionInjective</code></p><p class="prerequisites"><b>直接前项</b> <a href="C-regularity.html">C-regularity</a></p><p class="dependents"><b>用作前项的条目</b> <a href="C-slTwoAllEigen.html">C-slTwoAllEigen</a></p><nav aria-label="条目导航"><a href="C-regularity.html" rel="prev">上一项 C-regularity</a> · <a href="C-independent.html" rel="next">下一项 C-independent</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{theorem}[正则限制的单射性]\label{C-unique}
+\uses{C-regularity}
+在连通半单群上，两个不变本征分布若在每个 Cartan 的正则半单部分取值相同，则在全群相等。每个正则半单元素共轭入 Cartan，正则半单开集的补集由非零解析判别式的零集给出，Haar 零测。故两个局部可积代表几乎处处相等，对每个测试函数的积分均相等。
+\record{C-unique}{HC regularity theorem, uniqueness corollary; Wallach I, ch. 8}{characters.regularRestrictionInjective}
+\evidence{derived}
+\audit{用所有共轭类的 Cartan；仅给一个紧 Cartan 的取值一般不足。扩到非连通群时须在每个分支验证所用的正则集稠密及其补集零测。}
+\end{theorem}
+
+\begin{proofnote}{C-unique}{complete}
+\uses{C-regularity}
+在正则半单开集上，每点与某实 Cartan 的点共轭，因而两函数的差处处为零。考察伴随作用 $\mathrm{Ad}(g)$ 的特征多项式在 $1$ 处的展开；次数为复绝对秩的系数（按 $t-1$ 展开）在正则半单元上非零，而在其补集上为零。这一实解析函数在连通 $G$ 上不恒为零，故零集在每个坐标图 Lebesgue 零测，也为 Haar 零测。由正则性，两分布均有局部可积代表。其差几乎处处为零，乘上任何测试函数积分即零。若去掉局部可积前提，单位元的 Dirac 质量即能躲开正则开集（取非平凡半单 $G$）。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

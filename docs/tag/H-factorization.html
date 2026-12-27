@@ -9,6 +9,17 @@
 <p><strong>适用边界与待核项：</strong>此结论的有限和强于近似恒等给出的稠密张成。形式上还要区别光滑向量的输入与 Banach 空间内任意向量的输入。</p>
 </div><aside class="proof" id="proof:H-factorization"><h3>文献证明 · <a href="H-factorization.html">H-factorization</a></h3>
 <p>采用 Dixmier–Malliavin 的有限卷积分解，以 BK 备注 2.19 对光滑 Fréchet 表示的表述为准。Gårding 稠密定理只给极限，这里需要的是空间中每个向量的有限和，因此极小整体化路线上保留因子分解输入。</p>
-</aside><footer><p>来源 <a href="../book.html#source-614b62127ba5817eaa0d">Dixmier--Malliavin factorization; Bernstein--Krotz 0812.1684v3, Rem. 2.19</a> · 拟用名 <code>modules.finiteSmoothFactorization</code></p><p class="prerequisites"><b>直接前项</b> <a href="H-smooth.html">H-smooth</a>、<a href="H-density.html">H-density</a></p><p class="dependents"><b>用作前项的条目</b> <a href="H-schwartzAction.html">H-schwartzAction</a></p><nav aria-label="条目导航"><a href="H-frechetClosure.html" rel="prev">上一项 H-frechetClosure</a> · <a href="H-schwartzAction.html" rel="next">下一项 H-schwartzAction</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-614b62127ba5817eaa0d">Dixmier--Malliavin factorization; Bernstein--Krotz 0812.1684v3, Rem. 2.19</a> · 拟用名 <code>modules.finiteSmoothFactorization</code></p><p class="prerequisites"><b>直接前项</b> <a href="H-smooth.html">H-smooth</a>、<a href="H-density.html">H-density</a></p><p class="dependents"><b>用作前项的条目</b> <a href="H-schwartzAction.html">H-schwartzAction</a></p><nav aria-label="条目导航"><a href="H-frechetClosure.html" rel="prev">上一项 H-frechetClosure</a> · <a href="H-schwartzAction.html" rel="next">下一项 H-schwartzAction</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{theorem}[光滑作用的卷积分解]\label{H-factorization}
+\uses{H-smooth,H-density}
+设 $G$ 为 Lie 群，$E$ 为光滑 Fréchet 表示。对每个 $v\in E$ 存在有限多个 $f_i\in C_c^\infty(G)$ 和 $v_i\in E$，使 $v=\sum_i\pi(f_i)v_i$。特别对连续 Banach 表示的光滑向量空间取其微分拓扑也适用。
+\record{H-factorization}{Dixmier--Malliavin factorization; Bernstein--Krotz 0812.1684v3, Rem. 2.19}{modules.finiteSmoothFactorization}
+\evidence{source}
+\audit{此结论的有限和强于近似恒等给出的稠密张成。形式上还要区别光滑向量的输入与 Banach 空间内任意向量的输入。}
+\end{theorem}
+
+\begin{proofnote}{H-factorization}{reference}
+\uses{H-smooth}
+采用 Dixmier--Malliavin 的有限卷积分解，以 BK 备注 2.19 对光滑 Fréchet 表示的表述为准。Gårding 稠密定理只给极限，这里需要的是空间中每个向量的有限和，因此极小整体化路线上保留因子分解输入。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

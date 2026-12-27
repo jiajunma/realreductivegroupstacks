@@ -9,6 +9,16 @@
 <p><strong>适用边界与待核项：</strong>测度唯一性用到固定的 Haar 和每个纤维的标准算子迹。实群的 CCR 条件需另验。</p>
 </div><aside class="proof" id="proof:P-plancherel"><h3>文献证明 · <a href="P-plancherel.html">P-plancherel</a></h3>
 <p>本章以 Wallach II 14.11.2 作为谱测度和酉变换的来源。普通的 type I 分解仅确定测度类，无法由此选出与给定 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>g</mi></mrow><annotation encoding="application/x-tex">dg</annotation></semantics></math> 相配的质量。该定理先分解双边作用，再用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>L</mi><mn>1</mn></msup><mo>∩</mo><msup><mi>L</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">L^1\cap L^2</annotation></semantics></math> 上的 Hilbert–Schmidt 平方范数恒等式固定各纤维的权重，唯一性是其第 (3) 项的结论。下文的支撑、原子和改换 Haar 的公式均从这里正向推出。</p>
-</aside><footer><p>来源 <a href="../book.html#source-408877e184f937b1dfb0">Wallach II, Thm. 14.11.2 and 14.A, pp.340--341</a> · 拟用名 <code>spectral.biregularPlancherel</code></p><p class="prerequisites"><b>直接前项</b> <a href="P-transform.html">P-transform</a>、<a href="U-ccrDecomposition.html">U-ccrDecomposition</a></p><p class="dependents"><b>用作前项的条目</b> <a href="P-spectralSupport.html">P-spectralSupport</a>、<a href="P-atom.html">P-atom</a>、<a href="P-density.html">P-density</a>、<a href="P-atomDegree.html">P-atomDegree</a>、<a href="P-finiteSectorMeasure.html">P-finiteSectorMeasure</a></p><nav aria-label="条目导航"><a href="P-transform.html" rel="prev">上一项 P-transform</a> · <a href="P-spectralSupport.html" rel="next">下一项 P-spectralSupport</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-408877e184f937b1dfb0">Wallach II, Thm. 14.11.2 and 14.A, pp.340--341</a> · 拟用名 <code>spectral.biregularPlancherel</code></p><p class="prerequisites"><b>直接前项</b> <a href="P-transform.html">P-transform</a>、<a href="U-ccrDecomposition.html">U-ccrDecomposition</a></p><p class="dependents"><b>用作前项的条目</b> <a href="P-spectralSupport.html">P-spectralSupport</a>、<a href="P-atom.html">P-atom</a>、<a href="P-density.html">P-density</a>、<a href="P-atomDegree.html">P-atomDegree</a>、<a href="P-finiteSectorMeasure.html">P-finiteSectorMeasure</a></p><nav aria-label="条目导航"><a href="P-transform.html" rel="prev">上一项 P-transform</a> · <a href="P-spectralSupport.html" rel="next">下一项 P-spectralSupport</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{theorem}[双正则表示的 Plancherel 分解]\label{P-plancherel}
+\uses{P-transform,U-ccrDecomposition}
+若 $G$ 为第二可数、局部紧、幺模的 CCR 群，则固定 $dg$ 后有唯一 Plancherel 测度 $\mu_G$。对 $f\in L^1\cap L^2$，$\widehat f(\pi)$ 几乎处处是 Hilbert--Schmidt 算子，$\|f\|_2^2=\int_{\widehat G}\|\widehat f(\pi)\|_{\mathrm{HS}}^2\,d\mu_G(\pi)$。变换延拓为到这些 Hilbert--Schmidt 纤维直积分的酉同构，纤维上的 $G\times G$ 表示为 $\pi\boxtimes\pi^\vee$。
+\record{P-plancherel}{Wallach II, Thm. 14.11.2 and 14.A, pp.340--341}{spectral.biregularPlancherel}
+\evidence{source}
+\audit{测度唯一性用到固定的 Haar 和每个纤维的标准算子迹。实群的 CCR 条件需另验。}
+\end{theorem}
+
+\begin{proofnote}{P-plancherel}{reference}
+本章以 Wallach II 14.11.2 作为谱测度和酉变换的来源。普通的 type I 分解仅确定测度类，无法由此选出与给定 $dg$ 相配的质量。该定理先分解双边作用，再用 $L^1\cap L^2$ 上的 Hilbert--Schmidt 平方范数恒等式固定各纤维的权重，唯一性是其第 (3) 项的结论。下文的支撑、原子和改换 Haar 的公式均从这里正向推出。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

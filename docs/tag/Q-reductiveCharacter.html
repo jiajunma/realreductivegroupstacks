@@ -10,6 +10,21 @@
 <p><strong>适用边界与待核项：</strong>中心带来的相对上同调需另计 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle mathvariant="fraktur"><mi>𝔷</mi></mstyle><mo>∩</mo><mstyle mathvariant="fraktur"><mi>𝔭</mi></mstyle></mrow><annotation encoding="application/x-tex">\mathfrak z\cap\mathfrak p</annotation></semantics></math> 的外幂。非连通群上的其他分支还需要 <a href="C-twistedComponent.html">C-twistedComponent</a> 的交织算子。</p>
 </div><aside class="proof" id="proof:Q-reductiveCharacter"><h3>完整证明 · <a href="Q-reductiveCharacter.html">Q-reductiveCharacter</a></h3>
 <p>取出中心因子后应用半单群定理。一维酉张量保持不可约性和正定不变型。对 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>×</mo><msub><mi>G</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">Z\times G_s</annotation></semantics></math> 上的张量测试密度，卷积迹分解为中心指数积分乘导群的分布迹。由线性组合的稠密性延及任意测试密度。中心交上的字符相等使函数与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">zh</annotation></semantics></math> 的写法无关。在乘法的局部逆图推送测试密度，得商群上的迹，最后由正则集的解析性逐点成立。</p>
-</aside><footer><p>来源 <a href="../book.html#source-638b7e27f9e187658932">Central product descent of the semisimple Aq character formula and KV good-range theorem</a> · 拟用名 <code>cohomology.reductiveCharacter</code></p><p class="prerequisites"><b>直接前项</b> <a href="Q-centerReduction.html">Q-centerReduction</a>、<a href="Q-AqGood.html">Q-AqGood</a>、<a href="Q-AqFundamental.html">Q-AqFundamental</a>、<a href="C-linearTrace.html">C-linearTrace</a>、<a href="C-linearRegularity.html">C-linearRegularity</a></p><nav aria-label="条目导航"><a href="Q-centerReduction.html" rel="prev">上一项 Q-centerReduction</a> · <a href="Q-partitionFunction.html" rel="next">下一项 Q-partitionFunction</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-638b7e27f9e187658932">Central product descent of the semisimple Aq character formula and KV good-range theorem</a> · 拟用名 <code>cohomology.reductiveCharacter</code></p><p class="prerequisites"><b>直接前项</b> <a href="Q-centerReduction.html">Q-centerReduction</a>、<a href="Q-AqGood.html">Q-AqGood</a>、<a href="Q-AqFundamental.html">Q-AqFundamental</a>、<a href="C-linearTrace.html">C-linearTrace</a>、<a href="C-linearRegularity.html">C-linearRegularity</a></p><nav aria-label="条目导航"><a href="Q-centerReduction.html" rel="prev">上一项 Q-centerReduction</a> · <a href="Q-partitionFunction.html" rel="next">下一项 Q-partitionFunction</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{corollary}[连通线性群上的一维酉输入与基本 Cartan 公式]\label{Q-reductiveCharacter}
+\uses{Q-centerReduction,Q-AqGood,Q-AqFundamental,C-linearTrace,C-linearRegularity}
+若实际 $\lambda$ 为酉字符且 $\lambda_s$ 满足 \ref{Q-AqGood} 的容许条件，则 $A_{\mathfrak q}(\lambda)$ 非零、不可约且无穷小酉，非中度数右导模消失。令 $H_s$ 为导群的基本 Cartan。在 $H=ZH_s$ 的正则集上，
+\[
+ \theta_{A_{\mathfrak q}(\lambda)}(zh)=
+ \zeta(z)\,\theta_{A_{\mathfrak q_s}(\lambda_s)}(h).
+\]
+右侧由 \ref{Q-AqFundamental} 计算。
+\record{Q-reductiveCharacter}{Central product descent of the semisimple Aq character formula and KV good-range theorem}{cohomology.reductiveCharacter}
+\evidence{derived}
+\audit{中心带来的相对上同调需另计 $\mathfrak z\cap\mathfrak p$ 的外幂。非连通群上的其他分支还需要 \ref{C-twistedComponent} 的交织算子。}
+\end{corollary}
+
+\begin{proofnote}{Q-reductiveCharacter}{complete}
+取出中心因子后应用半单群定理。一维酉张量保持不可约性和正定不变型。对 $Z\times G_s$ 上的张量测试密度，卷积迹分解为中心指数积分乘导群的分布迹。由线性组合的稠密性延及任意测试密度。中心交上的字符相等使函数与 $zh$ 的写法无关。在乘法的局部逆图推送测试密度，得商群上的迹，最后由正则集的解析性逐点成立。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

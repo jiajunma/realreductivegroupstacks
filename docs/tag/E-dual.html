@@ -9,6 +9,16 @@
 <p><strong>适用边界与待核项：</strong>存在性见 1.1，构造见 9.8。8.6 的判据只需 (8.8)；反向再作一次不保证返回原块，特别是非整参数。</p>
 </div><aside class="proof" id="proof:E-dual"><h3>文献证明 · <a href="E-dual.html">E-dual</a></h3>
 <p>8.6 是已给第二个 genuine 字符时的判别，存在性还须用 AT12 第 9 节的构造。先处理导群及其单连通覆盖，选与第一侧参数满足根系和对合条件的对偶实形式，匹配 weak bigrading；9.8 选择使提升非零的 lifting data，再取某个 genuine 成分进入第二块。此时用 E-dualTest，所得离散参数配对把第一侧合成系数变为第二侧带符号的特征标系数。反向是否恢复原块须重新验证全部输入。</p>
-</aside><footer><p>来源 <a href="../book.html#source-3b8a8e11375d33cc5b4e">AT12 Thms. 1.1, 8.6; RT05 Part II</a> · 拟用名 <code>covers.dual</code></p><p class="prerequisites"><b>直接前项</b> <a href="E-dualTest.html">E-dualTest</a>、<a href="V-inverse.html">V-inverse</a></p><nav aria-label="条目导航"><a href="E-dualTest.html" rel="prev">上一项 E-dualTest</a> · <a href="E-transferSum.html" rel="next">下一项 E-transferSum</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-3b8a8e11375d33cc5b4e">AT12 Thms. 1.1, 8.6; RT05 Part II</a> · 拟用名 <code>covers.dual</code></p><p class="prerequisites"><b>直接前项</b> <a href="E-dualTest.html">E-dualTest</a>、<a href="V-inverse.html">V-inverse</a></p><nav aria-label="条目导航"><a href="E-dualTest.html" rel="prev">上一项 E-dualTest</a> · <a href="E-transferSum.html" rel="next">下一项 E-transferSum</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{theorem}[覆盖的对偶块]\label{E-dual}
+\uses{E-dualTest,V-inverse}
+在 AT12 定理 1.1 的 simply laced 实代数群实点、admissible 二重覆盖及 genuine 正则块范围，存在另一覆盖上的 genuine 对偶块，写参数双射为 $\gamma\mapsto\gamma&#x27;$。按 AT12 的 (4.2a) 有 $m(\delta,\gamma)=\epsilon(\delta,\gamma&#x27;)M(\gamma&#x27;,\delta&#x27;)$，其中 $m$ 是合成重数而 $M$ 是不可约类的标准展开系数。
+\record{E-dual}{AT12 Thms. 1.1, 8.6; RT05 Part II}{covers.dual}
+\evidence{conditional}
+\audit{存在性见 1.1，构造见 9.8。8.6 的判据只需 (8.8)；反向再作一次不保证返回原块，特别是非整参数。}
+\end{theorem}
+
+\begin{proofnote}{E-dual}{reference}
+8.6 是已给第二个 genuine 字符时的判别，存在性还须用 AT12 第 9 节的构造。先处理导群及其单连通覆盖，选与第一侧参数满足根系和对合条件的对偶实形式，匹配 weak bigrading；9.8 选择使提升非零的 lifting data，再取某个 genuine 成分进入第二块。此时用 E-dualTest，所得离散参数配对把第一侧合成系数变为第二侧带符号的特征标系数。反向是否恢复原块须重新验证全部输入。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

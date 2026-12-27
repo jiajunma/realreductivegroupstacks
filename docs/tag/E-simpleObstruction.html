@@ -9,6 +9,16 @@
 <p><strong>适用边界与待核项：</strong>已核必要条件。仅凭一个候选复根或实根不作可约性断言。</p>
 </div><aside class="proof" id="proof:E-simpleObstruction"><h3>文献证明 · <a href="E-simpleObstruction.html">E-simpleObstruction</a></h3>
 <p>RT05 7.1 的可约性判据先给 7.2 的正根候选。若有正复根被 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math> 送到负侧，7.3 将条件下降到一条简单复根。否则 7.4 使实根由简单实根张成，7.5 才允许把某个实根满足 parity 的条件下降为某个简单实根满足。7.7 又指出复根条件只需要整根，所有通过 parity 的实根已在扩展整根系内，故同一推理适用于该根系。取逆否即得可用的不可约性检验。</p>
-</aside><footer><p>来源 <a href="../book.html#source-c1fd3ba6bda1900bba7c">RT05 Prop. 7.6 and Rem. 7.7, p. 935</a> · 拟用名 <code>covers.simpleReducibilityObstruction</code></p><p class="prerequisites"><b>直接前项</b> <a href="E-parityTest.html">E-parityTest</a></p><p class="dependents"><b>用作前项的条目</b> <a href="E-gspLowestTwo.html">E-gspLowestTwo</a></p><nav aria-label="条目导航"><a href="E-lowestMultiplicity.html" rel="prev">上一项 E-lowestMultiplicity</a> · <a href="E-gspMixedCover.html" rel="next">下一项 E-gspMixedCover</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-c1fd3ba6bda1900bba7c">RT05 Prop. 7.6 and Rem. 7.7, p. 935</a> · 拟用名 <code>covers.simpleReducibilityObstruction</code></p><p class="prerequisites"><b>直接前项</b> <a href="E-parityTest.html">E-parityTest</a></p><p class="dependents"><b>用作前项的条目</b> <a href="E-gspLowestTwo.html">E-gspLowestTwo</a></p><nav aria-label="条目导航"><a href="E-lowestMultiplicity.html" rel="prev">上一项 E-lowestMultiplicity</a> · <a href="E-gspMixedCover.html" rel="next">下一项 E-gspMixedCover</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{theorem}[标准模可约所需的简单根]\label{E-simpleObstruction}
+\uses{E-parityTest}
+取 RT05 第 7 节的 genuine 标准模 $X(\gamma)$。若它可约，在 $\widetilde R^+(\gamma)$ 中必有一个简单根 $\alpha$，或为复根且 $\theta\alpha\notin\widetilde R^+(\gamma)$，或为满足 parity 的实根。因而逐个简单根排除两种情形，即可判定该标准模不可约。
+\record{E-simpleObstruction}{RT05 Prop. 7.6 and Rem. 7.7, p. 935}{covers.simpleReducibilityObstruction}
+\evidence{source}
+\audit{已核必要条件。仅凭一个候选复根或实根不作可约性断言。}
+\end{theorem}
+
+\begin{proofnote}{E-simpleObstruction}{reference}
+RT05 7.1 的可约性判据先给 7.2 的正根候选。若有正复根被 $\theta$ 送到负侧，7.3 将条件下降到一条简单复根。否则 7.4 使实根由简单实根张成，7.5 才允许把某个实根满足 parity 的条件下降为某个简单实根满足。7.7 又指出复根条件只需要整根，所有通过 parity 的实根已在扩展整根系内，故同一推理适用于该根系。取逆否即得可用的不可约性检验。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

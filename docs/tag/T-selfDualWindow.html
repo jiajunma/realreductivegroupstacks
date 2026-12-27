@@ -10,6 +10,21 @@
 <p><strong>适用边界与待核项：</strong>这里比较的是两种发生集以及不可约伙伴。若要给出伙伴的完整参数，仍须进一步计算。</p>
 </div><aside class="proof" id="proof:T-selfDualWindow"><h3>完整证明 · <a href="T-selfDualWindow.html">T-selfDualWindow</a></h3>
 <p>零塔层的维数为偶数。自对偶守恒给 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mn>0</mn></msub><mo>≤</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">N_0\le n</annotation></semantics></math>，且 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mn>0</mn></msub><mo>+</mo><msub><mi>N</mi><mrow><mo>±</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">N_0+N_{\pm1}=2n+1</annotation></semantics></math>。在这两对上分别应用取等定理，再把签差 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t\ne0</annotation></semantics></math> 与零塔作代数收缩，得到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>t</mi></msub><mo>≥</mo><mn>2</mn><mi>n</mi><mo>+</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>t</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>−</mo><mn>2</mn><mi>c</mi></mrow><annotation encoding="application/x-tex">A_t\ge 2n+|t|-2c</annotation></semantics></math>。稳定范围从 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">j=n</annotation></semantics></math> 起，故只有所列层既未排除代数发生、又未保证光滑发生。</p>
-</aside><footer><p>来源 <a href="../book.html#source-82b132577e5747039ce8">Algebraic contraction with the balanced tower and the two self-dual conservation equalities</a> · 拟用名 <code>howe.selfDualWindow</code></p><p class="prerequisites"><b>直接前项</b> <a href="T-quaternionicEqualityPair.html">T-quaternionicEqualityPair</a>、<a href="T-quaternionicSelfDualTowers.html">T-quaternionicSelfDualTowers</a>、<a href="T-fixedSignature.html">T-fixedSignature</a></p><p class="dependents"><b>用作前项的条目</b> <a href="T-oStarSixSelfDual.html">T-oStarSixSelfDual</a>、<a href="T-balancedPartition.html">T-balancedPartition</a></p><nav aria-label="条目导航"><a href="T-quaternionicSmallTower.html" rel="prev">上一项 T-quaternionicSmallTower</a> · <a href="T-oStarSixSelfDual.html" rel="next">下一项 T-oStarSixSelfDual</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-82b132577e5747039ce8">Algebraic contraction with the balanced tower and the two self-dual conservation equalities</a> · 拟用名 <code>howe.selfDualWindow</code></p><p class="prerequisites"><b>直接前项</b> <a href="T-quaternionicEqualityPair.html">T-quaternionicEqualityPair</a>、<a href="T-quaternionicSelfDualTowers.html">T-quaternionicSelfDualTowers</a>、<a href="T-fixedSignature.html">T-fixedSignature</a></p><p class="dependents"><b>用作前项的条目</b> <a href="T-oStarSixSelfDual.html">T-oStarSixSelfDual</a>、<a href="T-balancedPartition.html">T-balancedPartition</a></p><nav aria-label="条目导航"><a href="T-quaternionicSmallTower.html" rel="prev">上一项 T-quaternionicSmallTower</a> · <a href="T-oStarSixSelfDual.html" rel="next">下一项 T-oStarSixSelfDual</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{corollary}[自对偶源的待比较层数]\label{T-selfDualWindow}
+\uses{T-quaternionicEqualityPair,T-quaternionicSelfDualTowers,T-fixedSignature}
+令 $\pi\simeq\pi^\vee$，写 $N_0=2c$。则 $0\le c\le\lfloor n/2\rfloor$，
+\[
+ A_0=N_0,\quad A_{\pm1}=N_{\pm1}=2n+1-2c,\qquad
+ |t|+2(n-c)\le A_t\le N_t\le |t|+2n\quad(t\ne0).
+\]
+故每座 $|t|\ge2$ 的塔只须比较 $n-c\le j&lt;n$ 的 $c$ 层。
+\record{T-selfDualWindow}{Algebraic contraction with the balanced tower and the two self-dual conservation equalities}{howe.selfDualWindow}
+\evidence{derived}
+\audit{这里比较的是两种发生集以及不可约伙伴。若要给出伙伴的完整参数，仍须进一步计算。}
+\end{corollary}
+
+\begin{proofnote}{T-selfDualWindow}{complete}
+零塔层的维数为偶数。自对偶守恒给 $N_0\le n$，且 $N_0+N_{\pm1}=2n+1$。在这两对上分别应用取等定理，再把签差 $t\ne0$ 与零塔作代数收缩，得到 $A_t\ge 2n+|t|-2c$。稳定范围从 $j=n$ 起，故只有所列层既未排除代数发生、又未保证光滑发生。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

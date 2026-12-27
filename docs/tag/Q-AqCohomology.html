@@ -11,6 +11,22 @@
 <p><strong>适用边界与待核项：</strong>系数在张量积中为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>。改用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>F</mi><mo>∨</mo></msup><annotation encoding="application/x-tex">F^\vee</annotation></semantics></math> 时须重取最低权。原文第 5 节只给推广论证的要点，反向存在不包括抛物唯一性。</p>
 </div><aside class="proof" id="proof:Q-AqCohomology"><h3>文献证明 · <a href="Q-AqCohomology.html">Q-AqCohomology</a></h3>
 <p>不匹配时比较 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>F</mi><mo>∨</mo></msup><annotation encoding="application/x-tex">F^\vee</annotation></semantics></math> 和输出的中心特征，Wigner 引理给消失。匹配时第 5.5 定理把次数减去 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math> 转到 Levi 的平凡系数复形。对称对满足 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><mstyle mathvariant="fraktur"><mi>𝔩</mi></mstyle><mo>∩</mo><mstyle mathvariant="fraktur"><mi>𝔭</mi></mstyle><mo>,</mo><mstyle mathvariant="fraktur"><mi>𝔩</mi></mstyle><mo>∩</mo><mstyle mathvariant="fraktur"><mi>𝔭</mi></mstyle><mo stretchy="true" form="postfix">]</mo></mrow><mo>⊂</mo><mstyle mathvariant="fraktur"><mi>𝔩</mi></mstyle><mo>∩</mo><mstyle mathvariant="fraktur"><mi>𝔨</mi></mstyle></mrow><annotation encoding="application/x-tex">[\mathfrak l\cap\mathfrak p,\mathfrak l\cap\mathfrak p]\subset\mathfrak l\cap\mathfrak k</annotation></semantics></math>，故其相对微分为零。逆向用原文 5.4 比较连续和相对上同调，再由 5.6 取回抛物和字符。Dirac 不等式取等、Kumaresan 引理的带系数版本及 5.16 至 5.6 的最后一步是尚待展开的输入。</p>
-</aside><footer><p>来源 <a href="../book.html#source-06ce749c2c00f5eea847">Vogan--Zuckerman Thms. 3.3, 4.1, 5.5--5.6, Prop. 5.4, pp.64,68,74--75; proof discussion pp.75--78</a> · 拟用名 <code>cohomology.AqCohomology</code></p><p class="prerequisites"><b>直接前项</b> <a href="Q-AqRecognition.html">Q-AqRecognition</a>、<a href="J-cochains.html">J-cochains</a>、<a href="J-wigner.html">J-wigner</a></p><p class="dependents"><b>用作前项的条目</b> <a href="Q-AqRankOneComparison.html">Q-AqRankOneComparison</a>、<a href="Q-su21PartialCharacter.html">Q-su21PartialCharacter</a></p><nav aria-label="条目导航"><a href="Q-AqFundamental.html" rel="prev">上一项 Q-AqFundamental</a> · <a href="Q-centerReduction.html" rel="next">下一项 Q-centerReduction</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-06ce749c2c00f5eea847">Vogan--Zuckerman Thms. 3.3, 4.1, 5.5--5.6, Prop. 5.4, pp.64,68,74--75; proof discussion pp.75--78</a> · 拟用名 <code>cohomology.AqCohomology</code></p><p class="prerequisites"><b>直接前项</b> <a href="Q-AqRecognition.html">Q-AqRecognition</a>、<a href="J-cochains.html">J-cochains</a>、<a href="J-wigner.html">J-wigner</a></p><p class="dependents"><b>用作前项的条目</b> <a href="Q-AqRankOneComparison.html">Q-AqRankOneComparison</a>、<a href="Q-su21PartialCharacter.html">Q-su21PartialCharacter</a></p><nav aria-label="条目导航"><a href="Q-AqFundamental.html" rel="prev">上一项 Q-AqFundamental</a> · <a href="Q-centerReduction.html" rel="next">下一项 Q-centerReduction</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{theorem}[有限维系数的非零上同调与反向分类]\label{Q-AqCohomology}
+\uses{Q-AqRecognition,J-cochains,J-wigner}
+沿用上述群和容许线，取实际有限维不可约 $G$ 模 $F$，相容正系下最低权为 $-\gamma$。当 $\gamma=\lambda|_{\mathfrak h}$ 时，
+\[
+ H^i(\mathfrak g,K; A_{\mathfrak q}(\lambda)\otimes F)
+ \simeq\operatorname{Hom}_{\mathfrak l\cap\mathfrak k}
+ (\bigwedge^{i-R}(\mathfrak l\cap\mathfrak p),\mathbb C).
+\]
+负次数或超过维数的外幂作零。若不匹配，各次均零。反之，对不可约酉 $\pi$，若 $H^*_{\mathrm{ct}}(G,\pi\otimes F)\ne0$，则存在上述 $\mathfrak q$，使 $F/\mathfrak u F$ 是微分为 $-\lambda$ 的一维酉 $L$ 模且 $\pi_K\simeq A_{\mathfrak q}(\lambda)$。
+\record{Q-AqCohomology}{Vogan--Zuckerman Thms. 3.3, 4.1, 5.5--5.6, Prop. 5.4, pp.64,68,74--75; proof discussion pp.75--78}{cohomology.AqCohomology}
+\evidence{source}
+\audit{系数在张量积中为 $F$。改用 $F^\vee$ 时须重取最低权。原文第 5 节只给推广论证的要点，反向存在不包括抛物唯一性。}
+\end{theorem}
+
+\begin{proofnote}{Q-AqCohomology}{reference}
+不匹配时比较 $F^\vee$ 和输出的中心特征，Wigner 引理给消失。匹配时第 5.5 定理把次数减去 $R$ 转到 Levi 的平凡系数复形。对称对满足 $[\mathfrak l\cap\mathfrak p,\mathfrak l\cap\mathfrak p]\subset\mathfrak l\cap\mathfrak k$，故其相对微分为零。逆向用原文 5.4 比较连续和相对上同调，再由 5.6 取回抛物和字符。Dirac 不等式取等、Kumaresan 引理的带系数版本及 5.16 至 5.6 的最后一步是尚待展开的输入。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

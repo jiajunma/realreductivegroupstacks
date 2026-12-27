@@ -9,6 +9,17 @@
 <p><strong>适用边界与待核项：</strong>原证明借幂零根基上同调和穿墙精确列；这里明确保留 Levi 的半单性前提，不能由一条 Hecke 递推反推出扩张分裂。</p>
 </div><aside class="proof" id="proof:V-extParity"><h3>文献证明 · <a href="V-extParity.html">V-extParity</a></h3>
 <p>采用 II 定理 7.2(b) 的归约。其直接输入还包括对 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math> 与每个所用 Levi 的猜想 2.5，以及两参数的长度顺序。原文在上同调长正合列中利用中间子商的分裂来归纳；出现一个非零的一次扩张，便受到相邻次数的 Levi 组成因子的奇偶限制。以定义 7.1 的整长度衡量，这给出两个长度差为奇数。此处引用原文的归纳，不把这个已经使用半单性的结论反用为半单性的证明。</p>
-</aside><footer><p>来源 <a href="../book.html#source-1b43ceae65795995e1dd">Vogan II, Conj. 2.5, Thm. 7.2(b), printed pp. 807--808 and section 7</a> · 拟用名 <code>vogan.conditionalExtParity</code></p><p class="prerequisites"><b>直接前项</b> <a href="V-headSocle.html">V-headSocle</a></p><nav aria-label="条目导航"><a href="V-wallReflection.html" rel="prev">上一项 V-wallReflection</a> · <a href="V-eulerLevi.html" rel="next">下一项 V-eulerLevi</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-1b43ceae65795995e1dd">Vogan II, Conj. 2.5, Thm. 7.2(b), printed pp. 807--808 and section 7</a> · 拟用名 <code>vogan.conditionalExtParity</code></p><p class="prerequisites"><b>直接前项</b> <a href="V-headSocle.html">V-headSocle</a></p><nav aria-label="条目导航"><a href="V-wallReflection.html" rel="prev">上一项 V-wallReflection</a> · <a href="V-eulerLevi.html" rel="next">下一项 V-eulerLevi</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{theorem}[穿墙半单性蕴含扩张奇偶约束]\label{V-extParity}
+\uses{V-headSocle}
+设 $G$ 为 II 定理 7.2 所用的线性实群。假设 II 猜想 2.5 对 $G$ 及各 $\theta$ 稳定抛物的 Levi 因子成立。取同一正则无穷小特征的不同正则伪字符参数 $\gamma_1,\gamma_2$，并依该定理取长度顺序 $\ell(\gamma_1)\ge\ell(\gamma_2)$。若 $\operatorname{Ext}^1_{(\mathfrak g,K)}(J_{\gamma_1},J_{\gamma_2})\ne0$，则整长度 $\ell_I(\gamma_1)-\ell_I(\gamma_2)$ 为奇数。对正则整参数，长度的加法常数对该差没有影响。
+\record{V-extParity}{Vogan II, Conj. 2.5, Thm. 7.2(b), printed pp. 807--808 and section 7}{vogan.conditionalExtParity}
+\evidence{conditional}
+\audit{原证明借幂零根基上同调和穿墙精确列；这里明确保留 Levi 的半单性前提，不能由一条 Hecke 递推反推出扩张分裂。}
+\end{theorem}
+
+\begin{proofnote}{V-extParity}{reference}
+\uses{V-headSocle}
+采用 II 定理 7.2(b) 的归约。其直接输入还包括对 $G$ 与每个所用 Levi 的猜想 2.5，以及两参数的长度顺序。原文在上同调长正合列中利用中间子商的分裂来归纳；出现一个非零的一次扩张，便受到相邻次数的 Levi 组成因子的奇偶限制。以定义 7.1 的整长度衡量，这给出两个长度差为奇数。此处引用原文的归纳，不把这个已经使用半单性的结论反用为半单性的证明。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

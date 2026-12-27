@@ -9,6 +9,20 @@
 <p><strong>适用边界与待核项：</strong>这里没有对任意 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>O</mi><mo>*</mo></msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O^*(6)</annotation></semantics></math> 源假设自对偶。平凡源在零塔第零层发生，各非零塔由稳定首层判据确定。</p>
 </div><aside class="proof" id="proof:T-oStarSixSelfDual"><h3>完整证明 · <a href="T-oStarSixSelfDual.html">T-oStarSixSelfDual</a></h3>
 <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">n=3</annotation></semantics></math> 时 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">c\le1</annotation></semantics></math>，而零维振子只给平凡源，故 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">c=1</annotation></semantics></math>。代入上一条。在正签差的候选层，若一个最低次数型有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>κ</mi><mn>1</mn></msub><mo>&lt;</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">\kappa_1&lt;t</annotation></semantics></math>，其三个坐标均在真空权之下，联合调和要求 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">q\ge3</annotation></semantics></math>，矛盾。负签差的证明用正坐标个数与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> 比较。</p>
-</aside><footer><p>来源 <a href="../book.html#source-3352ec299b09f35298cf">Self-dual tower bound specialized to quaternionic dimension three; lowest-degree length obstruction</a> · 拟用名 <code>howe.oStarSixSelfDual</code></p><p class="prerequisites"><b>直接前项</b> <a href="T-selfDualWindow.html">T-selfDualWindow</a>、<a href="T-distantSignature.html">T-distantSignature</a></p><p class="dependents"><b>用作前项的条目</b> <a href="T-range.html">T-range</a></p><p class="mentions"><b>文中引用者</b> <a href="T-range.html">T-range</a></p><nav aria-label="条目导航"><a href="T-selfDualWindow.html" rel="prev">上一项 T-selfDualWindow</a> · <a href="T-quaternionicJets.html" rel="next">下一项 T-quaternionicJets</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-3352ec299b09f35298cf">Self-dual tower bound specialized to quaternionic dimension three; lowest-degree length obstruction</a> · 拟用名 <code>howe.oStarSixSelfDual</code></p><p class="prerequisites"><b>直接前项</b> <a href="T-selfDualWindow.html">T-selfDualWindow</a>、<a href="T-distantSignature.html">T-distantSignature</a></p><p class="dependents"><b>用作前项的条目</b> <a href="T-range.html">T-range</a></p><p class="mentions"><b>文中引用者</b> <a href="T-range.html">T-range</a></p><nav aria-label="条目导航"><a href="T-selfDualWindow.html" rel="prev">上一项 T-selfDualWindow</a> · <a href="T-quaternionicJets.html" rel="next">下一项 T-quaternionicJets</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{corollary}[斜维数三的非平凡自对偶源]\label{T-oStarSixSelfDual}
+\uses{T-selfDualWindow,T-distantSignature}
+对于 $O^*(6)$ 的每个非平凡自对偶不可约 Casselman--Wallach 表示，
+\[
+ A_0=N_0=2,\qquad A_1=N_1=A_{-1}=N_{-1}=5 .
+\]
+当 $|t|\ge2$，若代数图与光滑图在此源上不同，唯一可能的层是 $j=2$。在 $t&gt;0$ 一侧该层为 $(p,q)=(t+2,2)$，且每个使 $h_t$ 最小的紧型都必须有 $\kappa_1\ge t$。在 $t&lt;0$ 一侧交换两端签名并要求 $\kappa_3\le t$。
+\record{T-oStarSixSelfDual}{Self-dual tower bound specialized to quaternionic dimension three; lowest-degree length obstruction}{howe.oStarSixSelfDual}
+\evidence{derived}
+\audit{这里没有对任意 $O^*(6)$ 源假设自对偶。平凡源在零塔第零层发生，各非零塔由稳定首层判据确定。}
+\end{corollary}
+
+\begin{proofnote}{T-oStarSixSelfDual}{complete}
+$n=3$ 时 $c\le1$，而零维振子只给平凡源，故 $c=1$。代入上一条。在正签差的候选层，若一个最低次数型有 $\kappa_1&lt;t$，其三个坐标均在真空权之下，联合调和要求 $q\ge3$，矛盾。负签差的证明用正坐标个数与 $p$ 比较。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

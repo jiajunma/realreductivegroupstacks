@@ -13,6 +13,26 @@
 <p><strong>适用边界与待核项：</strong>13.5 在 HC 类，20.23 为条件 A 版本，20.18 将 (20.17) 换成两侧导数差。若分别在各 Cartan 指派数据，须先验证能拼成 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>G</mi><mn>0</mn></msup><annotation encoding="application/x-tex">G^0</annotation></semantics></math> 不变函数（20.22）；全 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math> 不变还需分支共轭（20.21）。genuine 要另加核字符。Hirai 自身的版本要求条件 B 且 acceptable。</p>
 </div><aside class="proof" id="proof:C-hirai"><h3>文献证明 · <a href="C-hirai.html">C-hirai</a></h3>
 <p>选附录的文献路线。Hirai 1976 第11节在较窄群类以乘过 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mi>ρ</mi></msup><annotation encoding="application/x-tex">e^\rho</annotation></semantics></math> 的分子表达判据。Adams–Herb 20.8、20.10、20.18 对照两种分子与微分，并在 20.23 的证明中作群的归约再调用 Hirai。去掉 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mi>ρ</mi></msup><annotation encoding="application/x-tex">e^\rho</annotation></semantics></math> 同时把算子换成 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>D</mi><mi>ρ</mi></msup><annotation encoding="application/x-tex">D^\rho</annotation></semantics></math>，因而不需在非线性群上积分 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>。从充分性得分布，由局部可积性与正则限制的几乎处处决定性得唯一。这里采用 Hirai 的充分性及附录的群类归约两项文献输入。</p>
-</aside><footer><p>来源 <a href="../book.html#source-a98fff9e34bb90889ec6">Adams--Herb 0809.1075v1, Thm. 13.5, Lems. 20.8,10,14--18, Def. 20.19, Thms. 20.20,23 pp.98--105</a> · 拟用名 <code>characters.hiraiCriterion</code></p><p class="prerequisites"><b>直接前项</b> <a href="C-hiraiData.html">C-hiraiData</a></p><p class="dependents"><b>用作前项的条目</b> <a href="C-rankNormalization.html">C-rankNormalization</a>、<a href="C-rankOneCentralWalls.html">C-rankOneCentralWalls</a>、<a href="C-slTwoAllEigen.html">C-slTwoAllEigen</a>、<a href="C-A2WallCancellation.html">C-A2WallCancellation</a>、<a href="C-regularCayleyCancellation.html">C-regularCayleyCancellation</a>、<a href="C-coverWallTransport.html">C-coverWallTransport</a></p><p class="mentions"><b>文中引用者</b> <a href="C-rankOneCentralWalls.html">C-rankOneCentralWalls</a>、<a href="C-slTwoAllEigen.html">C-slTwoAllEigen</a>、<a href="C-A2WallCancellation.html">C-A2WallCancellation</a></p><nav aria-label="条目导航"><a href="C-hiraiData.html" rel="prev">上一项 C-hiraiData</a> · <a href="C-rankNormalization.html" rel="next">下一项 C-rankNormalization</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-a98fff9e34bb90889ec6">Adams--Herb 0809.1075v1, Thm. 13.5, Lems. 20.8,10,14--18, Def. 20.19, Thms. 20.20,23 pp.98--105</a> · 拟用名 <code>characters.hiraiCriterion</code></p><p class="prerequisites"><b>直接前项</b> <a href="C-hiraiData.html">C-hiraiData</a></p><p class="dependents"><b>用作前项的条目</b> <a href="C-rankNormalization.html">C-rankNormalization</a>、<a href="C-rankOneCentralWalls.html">C-rankOneCentralWalls</a>、<a href="C-slTwoAllEigen.html">C-slTwoAllEigen</a>、<a href="C-A2WallCancellation.html">C-A2WallCancellation</a>、<a href="C-regularCayleyCancellation.html">C-regularCayleyCancellation</a>、<a href="C-coverWallTransport.html">C-coverWallTransport</a></p><p class="mentions"><b>文中引用者</b> <a href="C-rankOneCentralWalls.html">C-rankOneCentralWalls</a>、<a href="C-slTwoAllEigen.html">C-slTwoAllEigen</a>、<a href="C-A2WallCancellation.html">C-A2WallCancellation</a></p><nav aria-label="条目导航"><a href="C-hiraiData.html" rel="prev">上一项 C-hiraiData</a> · <a href="C-rankNormalization.html" rel="next">下一项 C-rankNormalization</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{theorem}[不变本征分布的室间充要判据]\label{C-hirai}
+\uses{C-hiraiData}
+设 $G$ 为约化 Lie 群，满足 Adams--Herb 定义 20.1 的条件 A，即其伴随像包含于复导代数的连通复伴随群（在中心上平凡）。存在以 $\Theta$ 为正则限制、中心按 $\nu$ 作用的 $G^0$ 不变分布，当且仅当下面三项均满足。存在时分布局部可积，由正则值唯一确定。
+
+对每个 $H,P$，第一，$\Psi_H$ 在正则集解析且 $D^\rho\Psi_H=\nu(D)\Psi_H$ 对每个 $D\in S(\mathfrak h)^W$ 成立。第二，$\Psi_H$ 解析延拓至 $H$ 中所有实根字符均异于一的开集。即使 $H$ 没有实根，也须检验上述两项。
+
+第三，对每个实根 $\alpha$ 取使之在正实根系中为简单根的选择，取符合原文 (4.14a,b) 的 Cayley 变换 $c$，记另一 Cartan 为 $J$，$\beta=c^*\alpha$，$P_J=c^*P$。在 $e^\alpha(h)=1$ 且除 $\pm\alpha$ 外所有根字符均异于一的 $h\in H$ 处，要求
+\[
+ \lim_{t\downarrow0}D_{\alpha^\vee}^{\rho}\Psi_H(h\exp(t\alpha^\vee))
+ -\lim_{t\uparrow0}D_{\alpha^\vee}^{\rho}\Psi_H(h\exp(t\alpha^\vee))
+ =2D_{\beta^\vee}^{\rho_J}\Psi_J(h).
+\]
+在 $J$ 上 $i\beta^\vee$ 是实方向，微分以复线性延拓定义。
+\record{C-hirai}{Adams--Herb 0809.1075v1, Thm. 13.5, Lems. 20.8,10,14--18, Def. 20.19, Thms. 20.20,23 pp.98--105}{characters.hiraiCriterion}
+\evidence{source}
+\audit{13.5 在 HC 类，20.23 为条件 A 版本，20.18 将 (20.17) 换成两侧导数差。若分别在各 Cartan 指派数据，须先验证能拼成 $G^0$ 不变函数（20.22）；全 $G$ 不变还需分支共轭（20.21）。genuine 要另加核字符。Hirai 自身的版本要求条件 B 且 acceptable。}
+\end{theorem}
+
+\begin{proofnote}{C-hirai}{reference}
+选附录的文献路线。Hirai 1976 第11节在较窄群类以乘过 $e^\rho$ 的分子表达判据。Adams--Herb 20.8、20.10、20.18 对照两种分子与微分，并在 20.23 的证明中作群的归约再调用 Hirai。去掉 $e^\rho$ 同时把算子换成 $D^\rho$，因而不需在非线性群上积分 $\rho$。从充分性得分布，由局部可积性与正则限制的几乎处处决定性得唯一。这里采用 Hirai 的充分性及附录的群类归约两项文献输入。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

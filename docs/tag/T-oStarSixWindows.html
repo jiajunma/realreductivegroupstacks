@@ -17,6 +17,28 @@
 <p><strong>适用边界与待核项：</strong>表列必要条件，不断言每行均由某个给定参数实现。表值零时紧端图比较仍有效，却未判定某个具体源在紧端是否出现。</p>
 </div><aside class="proof" id="proof:T-oStarSixWindows"><h3>完整证明 · <a href="T-oStarSixWindows.html">T-oStarSixWindows</a></h3>
 <p>代数发生的换号用 Bao 引理 3.4，光滑换号用 Sun–Zhu (88) 和保持性。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>≥</mo><mi>Q</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">P\ge Q\ge0</annotation></semantics></math> 且 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>+</mo><mi>Q</mi><mo>≤</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">P+Q\le3</annotation></semantics></math> 只给表列六种。负签差用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mi>p</mi><mo>≥</mo><mn>3</mn><mo>−</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">j=p\ge3-Q</annotation></semantics></math>，中间用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mi>p</mi><mo>−</mo><mi>t</mi><mo>≥</mo><mn>3</mn><mo>−</mo><mi>Q</mi><mo>−</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">j=p-t\ge3-Q-t</annotation></semantics></math>，右侧用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mi>q</mi><mo>≥</mo><mn>3</mn><mo>−</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">j=q\ge3-P</annotation></semantics></math>。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">j=0</annotation></semantics></math> 用紧端，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">j\ge3</annotation></semantics></math> 用稳定范围。小塔在首现前两图都空，自首现起两图都有同一伙伴。相邻塔的陈述用小塔定理。</p>
-</aside><footer><p>来源 <a href="../book.html#source-8e1e7c2fabb377205b09">All nonnegative pairs with P at least Q and sum at most three; Bao Lem. 3.4 and Sun--Zhu (88) for swapping signatures</a> · 拟用名 <code>howe.oStarSixWindows</code></p><p class="prerequisites"><b>直接前项</b> <a href="T-quaternionicAsymmetric.html">T-quaternionicAsymmetric</a>、<a href="T-quaternionicSmallTower.html">T-quaternionicSmallTower</a>、<a href="T-compactGraph.html">T-compactGraph</a>、<a href="T-fixedSignature.html">T-fixedSignature</a>、<a href="T-cosetConservation.html">T-cosetConservation</a>、<a href="T-persistence.html">T-persistence</a></p><p class="dependents"><b>用作前项的条目</b> <a href="T-range.html">T-range</a></p><p class="mentions"><b>文中引用者</b> <a href="T-range.html">T-range</a></p><nav aria-label="条目导航"><a href="T-quaternionicAsymmetric.html" rel="prev">上一项 T-quaternionicAsymmetric</a> · <a href="T-compactVacuumNeighbor.html" rel="next">下一项 T-compactVacuumNeighbor</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-8e1e7c2fabb377205b09">All nonnegative pairs with P at least Q and sum at most three; Bao Lem. 3.4 and Sun--Zhu (88) for swapping signatures</a> · 拟用名 <code>howe.oStarSixWindows</code></p><p class="prerequisites"><b>直接前项</b> <a href="T-quaternionicAsymmetric.html">T-quaternionicAsymmetric</a>、<a href="T-quaternionicSmallTower.html">T-quaternionicSmallTower</a>、<a href="T-compactGraph.html">T-compactGraph</a>、<a href="T-fixedSignature.html">T-fixedSignature</a>、<a href="T-cosetConservation.html">T-cosetConservation</a>、<a href="T-persistence.html">T-persistence</a></p><p class="dependents"><b>用作前项的条目</b> <a href="T-range.html">T-range</a></p><p class="mentions"><b>文中引用者</b> <a href="T-range.html">T-range</a></p><nav aria-label="条目导航"><a href="T-quaternionicAsymmetric.html" rel="prev">上一项 T-quaternionicAsymmetric</a> · <a href="T-compactVacuumNeighbor.html" rel="next">下一项 T-compactVacuumNeighbor</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{example}[斜维数三的小签名与两侧候选层]\label{T-oStarSixWindows}
+\uses{T-quaternionicAsymmetric,T-quaternionicSmallTower,T-compactGraph,T-fixedSignature,T-cosetConservation,T-persistence}
+取 $n=3$。若 $a&lt;0$，先用逆否及交换签名化到 $a&gt;0$。表中列出 $a\ge0$ 时小签名的所有整数候选及代数发生所必需的 $j=\min(p,q)$ 下界。中栏按 $t=0,1,\ldots,a-1$ 顺列，空区间以横线标记。
+\[
+ \begin{array}{c|c|c|c|c}
+ (P,Q)&amp;a&amp;t&lt;0&amp;0\le t&lt;a&amp;t&gt;a\\\hline
+ (0,0)&amp;0&amp;3&amp;-&amp;3\\
+ (1,1)&amp;0&amp;2&amp;-&amp;2\\
+ (1,0)&amp;1&amp;3&amp;3&amp;2\\
+ (2,1)&amp;1&amp;2&amp;2&amp;1\\
+ (2,0)&amp;2&amp;3&amp;3,2&amp;1\\
+ (3,0)&amp;3&amp;3&amp;3,2,1&amp;0
+ \end{array}
+\]
+在 $t=a$ 已知首现为 $j=Q$。其余各列中，比较两张图只须看不小于表值的 $j=1,2$，且至少有一座邻塔首现已由守恒取等。
+\record{T-oStarSixWindows}{All nonnegative pairs with P at least Q and sum at most three; Bao Lem. 3.4 and Sun--Zhu (88) for swapping signatures}{howe.oStarSixWindows}
+\evidence{derived}
+\audit{表列必要条件，不断言每行均由某个给定参数实现。表值零时紧端图比较仍有效，却未判定某个具体源在紧端是否出现。}
+\end{example}
+
+\begin{proofnote}{T-oStarSixWindows}{complete}
+代数发生的换号用 Bao 引理 3.4，光滑换号用 Sun--Zhu (88) 和保持性。$P\ge Q\ge0$ 且 $P+Q\le3$ 只给表列六种。负签差用 $j=p\ge3-Q$，中间用 $j=p-t\ge3-Q-t$，右侧用 $j=q\ge3-P$。$j=0$ 用紧端，$j\ge3$ 用稳定范围。小塔在首现前两图都空，自首现起两图都有同一伙伴。相邻塔的陈述用小塔定理。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

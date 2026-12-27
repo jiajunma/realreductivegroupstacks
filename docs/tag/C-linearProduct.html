@@ -9,6 +9,20 @@
 <p><strong>适用边界与待核项：</strong>这里的线性实约化群采用代数实点的标准设置。仅知李代数约化时不能由微分推出核有限。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math> 包括紧中心方向和裂中心方向。</p>
 </div><aside class="proof" id="proof:C-linearProduct"><h3>完整证明 · <a href="C-linearProduct.html">C-linearProduct</a></h3>
 <p>约化代数群的导群为半单代数群，其 Lie 代数为导代数，导群的代数中心有限。连通实点分支中与全部实 Lie 代数交换的元素也与其复化交换，故 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mi>s</mi></msub><annotation encoding="application/x-tex">G_s</annotation></semantics></math> 的中心有限。乘法微分为中心与导代数的直和同构，像为开子群，由连通性满。核按式计算。中心按标量时，第二因子的任意不变子空间仍对整个乘积不变，故限制不可约。对核逐元检验得下降条件。</p>
-</aside><footer><p>来源 <a href="../book.html#source-641dddf4af0439463e2b">Reductive algebraic group structure and the multiplication differential; central character descent</a> · 拟用名 <code>characters.linearProduct</code></p><p class="prerequisites"><b>直接前项</b> <a href="G-wallach.html">G-wallach</a>、<a href="G-class.html">G-class</a>、<a href="G-kv.html">G-kv</a></p><p class="dependents"><b>用作前项的条目</b> <a href="C-linearTrace.html">C-linearTrace</a>、<a href="C-linearRegularity.html">C-linearRegularity</a>、<a href="Q-centerReduction.html">Q-centerReduction</a></p><nav aria-label="条目导航"><a href="X-spFourDiscreteLabels.html" rel="prev">上一项 X-spFourDiscreteLabels</a> · <a href="C-traceConventions.html" rel="next">下一项 C-traceConventions</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-641dddf4af0439463e2b">Reductive algebraic group structure and the multiplication differential; central character descent</a> · 拟用名 <code>characters.linearProduct</code></p><p class="prerequisites"><b>直接前项</b> <a href="G-wallach.html">G-wallach</a>、<a href="G-class.html">G-class</a>、<a href="G-kv.html">G-kv</a></p><p class="dependents"><b>用作前项的条目</b> <a href="C-linearTrace.html">C-linearTrace</a>、<a href="C-linearRegularity.html">C-linearRegularity</a>、<a href="Q-centerReduction.html">Q-centerReduction</a></p><nav aria-label="条目导航"><a href="X-spFourDiscreteLabels.html" rel="prev">上一项 X-spFourDiscreteLabels</a> · <a href="C-traceConventions.html" rel="next">下一项 C-traceConventions</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{lemma}[中心乘法与参数的下降]\label{C-linearProduct}
+\uses{G-wallach,G-class,G-kv}
+本章主线取定义在实数上的连通约化代数群的实点单位分支 $G$，选与 Cartan 对合相容的线性实现及极大紧群 $K$。置 $Z=Z(G)^0$，$G_s$ 为代数导群实点的单位分支。则
+\[
+ m:Z\times G_s\longrightarrow G,\quad(z,s)\longmapsto zs
+\]
+满且局部为微分同胚，核由 $(d,d^{-1})$、$d\in Z\cap G_s$ 组成，为有限中心群。$G_s$ 连通半单有限中心。若不可约表示在 $Z$ 上按字符 $\zeta$ 作用，则其拉回为 $\zeta\boxtimes\pi_s$，其中 $\pi_s$ 不可约。这样的张量能下降恰当且仅当 $\pi_s(d)=\zeta(d)I$。
+\record{C-linearProduct}{Reductive algebraic group structure and the multiplication differential; central character descent}{characters.linearProduct}
+\evidence{derived}
+\audit{这里的线性实约化群采用代数实点的标准设置。仅知李代数约化时不能由微分推出核有限。$Z$ 包括紧中心方向和裂中心方向。}
+\end{lemma}
+
+\begin{proofnote}{C-linearProduct}{complete}
+约化代数群的导群为半单代数群，其 Lie 代数为导代数，导群的代数中心有限。连通实点分支中与全部实 Lie 代数交换的元素也与其复化交换，故 $G_s$ 的中心有限。乘法微分为中心与导代数的直和同构，像为开子群，由连通性满。核按式计算。中心按标量时，第二因子的任意不变子空间仍对整个乘积不变，故限制不可约。对核逐元检验得下降条件。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

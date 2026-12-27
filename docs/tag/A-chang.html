@@ -9,6 +9,20 @@
 <p><strong>适用边界与待核项：</strong>奇异参数时须选有非零截面的简单对象。按 SV 规范选 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math> 的 Weyl 轨道代表；整占优条件不要求所有配对都是整数。结论是普通重数，未给稳定子纤维表示。</p>
 </div><aside class="proof" id="proof:A-chang"><h3>文献证明 · <a href="A-chang.html">A-chang</a></h3>
 <p>Schmid–Vilonen 的 (7.23) 首先把 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle mathvariant="normal"><mi>D</mi><mi>R</mi></mstyle><mstyle mathvariant="script"><mi>ℳ</mi></mstyle></mrow><annotation encoding="application/x-tex">\mathrm{DR}\mathcal M</annotation></semantics></math> 的特征循环和微分模的特征循环识别。在这个步骤比较复余切与实余切取向。对微分模用复取向展开为各余法分支的整数组合 (7.31)。固定顶维像轨道及其一般点，只对映到该轨道的分支求和；可能有多个分支贡献。每项是原分支重数乘以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>c</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>λ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><annotation encoding="application/x-tex">e^{c(\lambda)}</annotation></semantics></math> 在其 Springer 纤维循环上的积分。依 Chang 的重数多项式恒等式（SV 重述为 (7.33)），在局部化参数取值即给此轨道在关联循环中的重数。(7.34) 将右边识别为 A-weightedPush。此处对 (7.23) 和 Chang 的恒等式使用文献结果，单凭 Springer 纤维的维数只能预言所积类的次数。</p>
-</aside><footer><p>来源 <a href="../book.html#source-5b952ab34ce303ca6633">Schmid--Vilonen (2000), (7.2)--(7.4), Prop. 7.5, p. 1110, reformulating J.-T. Chang</a> · 拟用名 <code>cycles.changMultiplicities</code></p><p class="prerequisites"><b>直接前项</b> <a href="A-weightedPush.html">A-weightedPush</a>、<a href="A-cycle.html">A-cycle</a>、<a href="X-simple.html">X-simple</a></p><p class="dependents"><b>用作前项的条目</b> <a href="A-sv.html">A-sv</a></p><nav aria-label="条目导航"><a href="A-weightedPush.html" rel="prev">上一项 A-weightedPush</a> · <a href="A-analyticPush.html" rel="next">下一项 A-analyticPush</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-5b952ab34ce303ca6633">Schmid--Vilonen (2000), (7.2)--(7.4), Prop. 7.5, p. 1110, reformulating J.-T. Chang</a> · 拟用名 <code>cycles.changMultiplicities</code></p><p class="prerequisites"><b>直接前项</b> <a href="A-weightedPush.html">A-weightedPush</a>、<a href="A-cycle.html">A-cycle</a>、<a href="X-simple.html">X-simple</a></p><p class="dependents"><b>用作前项的条目</b> <a href="A-sv.html">A-sv</a></p><nav aria-label="条目导航"><a href="A-weightedPush.html" rel="prev">上一项 A-weightedPush</a> · <a href="A-analyticPush.html" rel="next">下一项 A-analyticPush</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{theorem}[代数侧矩映射的重数公式]\label{A-chang}
+\uses{A-weightedPush,A-cycle,X-simple}
+在 SV (2000) 的线性实形式范围，$\pi$ 不可约容许，选择给出其无穷小特征的参数 $\lambda$，使它对选定正根 integrally dominant，即正根余根与 $\lambda$ 的配对均不属严格负整数。令 $\mathcal M$ 是第 (7.4) 式中具有非零截面且截面为 $\pi_K$ 的唯一不可约等变扭曲微分模。取 SV 的 de Rham 函子。则
+\[
+ (\mathrm{gr}\,\mu_*)_\lambda\,CC(\mathrm{DR}\mathcal M)=AC(\pi_K)
+\]
+在幂零层的数值循环群中成立。
+\record{A-chang}{Schmid--Vilonen (2000), (7.2)--(7.4), Prop. 7.5, p. 1110, reformulating J.-T. Chang}{cycles.changMultiplicities}
+\evidence{source}
+\audit{奇异参数时须选有非零截面的简单对象。按 SV 规范选 $\lambda$ 的 Weyl 轨道代表；整占优条件不要求所有配对都是整数。结论是普通重数，未给稳定子纤维表示。}
+\end{theorem}
+
+\begin{proofnote}{A-chang}{reference}
+Schmid--Vilonen 的 (7.23) 首先把 $\mathrm{DR}\mathcal M$ 的特征循环和微分模的特征循环识别。在这个步骤比较复余切与实余切取向。对微分模用复取向展开为各余法分支的整数组合 (7.31)。固定顶维像轨道及其一般点，只对映到该轨道的分支求和；可能有多个分支贡献。每项是原分支重数乘以 $e^{c(\lambda)}$ 在其 Springer 纤维循环上的积分。依 Chang 的重数多项式恒等式（SV 重述为 (7.33)），在局部化参数取值即给此轨道在关联循环中的重数。(7.34) 将右边识别为 A-weightedPush。此处对 (7.23) 和 Chang 的恒等式使用文献结果，单凭 Springer 纤维的维数只能预言所积类的次数。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

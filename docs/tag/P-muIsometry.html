@@ -9,6 +9,16 @@
 <p><strong>适用边界与待核项：</strong>只在这个点取正实平方根。对多个 Weyl 代表选择全纯归一化及证明乘法律，仍须交织算子的相位资料。</p>
 </div><aside class="proof" id="proof:P-muIsometry"><h3>完整证明 · <a href="P-muIsometry.html">P-muIsometry</a></h3>
 <p>按 10.5.6，紧图像上标准算子的形式伴随取反向算子并将参数变为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mover><mi>ζ</mi><mo accent="true">¯</mo></mover></mrow><annotation encoding="application/x-tex">-\overline{\zeta}</annotation></semantics></math>；在酉轴上参数不变。对紧有限 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> 配上前条给出的复合式，得 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><msub><mi>J</mi><mrow><mover><mi>P</mi><mo accent="true">‾</mo></mover><mo stretchy="false" form="prefix">|</mo><mi>P</mi></mrow></msub><mi>v</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>=</mo><msup><mi>μ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="false" form="postfix">∥</mo><mi>v</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\|J_{\bar P|P}v\|^2=\mu^{-1}\|v\|^2</annotation></semantics></math>。交换两抛物给反向同式。两个缩放算子在紧有限稠密子空间上相互为逆且等距，故在 Hilbert 完备化上也相互为逆。标准算子原已在光滑紧图像中交织：任取光滑向量用紧型和在光滑拓扑中逼近，其作用与有界延拓一致，继由光滑向量稠密及群作用连续得到全空间上的交织。</p>
-</aside><footer><p>来源 <a href="../book.html#source-4d77aa1077214fb926e6">Wallach II, 10.5.5--7; Hilbert completion of the opposite composite</a> · 拟用名 <code>spectral.muAxisIsometry</code></p><p class="prerequisites"><b>直接前项</b> <a href="P-muComposite.html">P-muComposite</a>、<a href="L-unitary.html">L-unitary</a></p><nav aria-label="条目导航"><a href="P-muComposite.html" rel="prev">上一项 P-muComposite</a> · <a href="P-sphericalCDensity.html" rel="next">下一项 P-sphericalCDensity</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-4d77aa1077214fb926e6">Wallach II, 10.5.5--7; Hilbert completion of the opposite composite</a> · 拟用名 <code>spectral.muAxisIsometry</code></p><p class="prerequisites"><b>直接前项</b> <a href="P-muComposite.html">P-muComposite</a>、<a href="L-unitary.html">L-unitary</a></p><nav aria-label="条目导航"><a href="P-muComposite.html" rel="prev">上一项 P-muComposite</a> · <a href="P-sphericalCDensity.html" rel="next">下一项 P-sphericalCDensity</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{corollary}[酉轴非零点上的等距交织]\label{P-muIsometry}
+\uses{P-muComposite,L-unitary}
+在上述酉轴上取两向 $J$ 均正则且 $\mu(\delta,i\nu)&gt;0$ 的点。用相应紧图像 Hilbert 范数，$\sqrt{\mu(\delta,i\nu)}J_{\bar P|P}(i\nu)$ 延成满的酉交织算子，其逆为 $\sqrt{\mu(\delta,i\nu)}J_{P|\bar P}(i\nu)$。
+\record{P-muIsometry}{Wallach II, 10.5.5--7; Hilbert completion of the opposite composite}{spectral.muAxisIsometry}
+\evidence{derived}
+\audit{只在这个点取正实平方根。对多个 Weyl 代表选择全纯归一化及证明乘法律，仍须交织算子的相位资料。}
+\end{corollary}
+
+\begin{proofnote}{P-muIsometry}{complete}
+按 10.5.6，紧图像上标准算子的形式伴随取反向算子并将参数变为 $-\overline{\zeta}$；在酉轴上参数不变。对紧有限 $v$ 配上前条给出的复合式，得 $\|J_{\bar P|P}v\|^2=\mu^{-1}\|v\|^2$。交换两抛物给反向同式。两个缩放算子在紧有限稠密子空间上相互为逆且等距，故在 Hilbert 完备化上也相互为逆。标准算子原已在光滑紧图像中交织：任取光滑向量用紧型和在光滑拓扑中逼近，其作用与有界延拓一致，继由光滑向量稠密及群作用连续得到全空间上的交织。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

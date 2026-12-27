@@ -9,6 +9,20 @@
 <p><strong>适用边界与待核项：</strong>不能把紧型的形式和直接当作 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math> 上的分布，也不能沿 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>↪</mo><mi>G</mi></mrow><annotation encoding="application/x-tex">K\hookrightarrow G</annotation></semantics></math> 无条件拉回分布。判断实际字符仍要核非中度数消失和非零性。</p>
 </div><aside class="proof" id="proof:Q-eulerDistribution"><h3>完整证明 · <a href="Q-eulerDistribution.html">Q-eulerDistribution</a></h3>
 <p>顶外幂张量正合。由 PBW，包络代数在抛物包络代数上自由，余诱导的相应 Hom 正合。取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math> 有限部分时可在 PBW 的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math> 稳定齐次分量上用紧群分裂提升。故右导函子给长正合列。将长列按像拆为短列，每个中间像在交错和里出现两次，符号相反。对每项应用第八章的迹可加性即得首断言。若仅留 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mi>S</mi></mrow><annotation encoding="application/x-tex">j=S</annotation></semantics></math>，该项系数恰为一。逐紧型取重数使用 <a href="Q-euler.html">Q-euler</a>，不涉及限制群分布。最后由严格好定理排除零及可约输出。</p>
-</aside><footer><p>来源 <a href="../book.html#source-df53ce4011bce5e477bc">Long exact sequence of right derived functors, KV 5.64 and the character map of chapter 8</a> · 拟用名 <code>cohomology.eulerDistribution</code></p><p class="prerequisites"><b>直接前项</b> <a href="Q-directions.html">Q-directions</a>、<a href="Q-weakGood.html">Q-weakGood</a>、<a href="Q-fair.html">Q-fair</a>、<a href="C-linearTrace.html">C-linearTrace</a>、<a href="C-linearDictionary.html">C-linearDictionary</a>、<a href="Q-euler.html">Q-euler</a></p><p class="dependents"><b>用作前项的条目</b> <a href="Q-su21PartialCharacter.html">Q-su21PartialCharacter</a></p><nav aria-label="条目导航"><a href="Q-fair.html" rel="prev">上一项 Q-fair</a> · <a href="Q-compactCartanWeight.html" rel="next">下一项 Q-compactCartanWeight</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-df53ce4011bce5e477bc">Long exact sequence of right derived functors, KV 5.64 and the character map of chapter 8</a> · 拟用名 <code>cohomology.eulerDistribution</code></p><p class="prerequisites"><b>直接前项</b> <a href="Q-directions.html">Q-directions</a>、<a href="Q-weakGood.html">Q-weakGood</a>、<a href="Q-fair.html">Q-fair</a>、<a href="C-linearTrace.html">C-linearTrace</a>、<a href="C-linearDictionary.html">C-linearDictionary</a>、<a href="Q-euler.html">Q-euler</a></p><p class="dependents"><b>用作前项的条目</b> <a href="Q-su21PartialCharacter.html">Q-su21PartialCharacter</a></p><nav aria-label="条目导航"><a href="Q-fair.html" rel="prev">上一项 Q-fair</a> · <a href="Q-compactCartanWeight.html" rel="next">下一项 Q-compactCartanWeight</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{proposition}[上同调诱导的虚特征标与实际特征标]\label{Q-eulerDistribution}
+\uses{Q-directions,Q-weakGood,Q-fair,C-linearTrace,C-linearDictionary,Q-euler}
+在连通线性群上固定 $\mathfrak q$。考虑使全部 $\mathcal R^j(Z)$ 为有限长度且仅有限多个非零的 Levi 输入，短正合列的三项均取此类。定义
+\[
+ \mathcal E_{\mathfrak q}(Z)=\sum_j(-1)^{j-S}\Theta_{\mathcal R^j(Z)}.
+\]
+此分布对输入正合列可加。若非中度数消失，则它是中度数模的实际特征标。在 \ref{Q-euler} 的条件下，其虚模逐紧型重数为该条右端乘 $(-1)^S$。在严格好范围的不可约输入情形，若适用 \ref{Q-weakGood}，则它是单个非零简单模的特征标。
+\record{Q-eulerDistribution}{Long exact sequence of right derived functors, KV 5.64 and the character map of chapter 8}{cohomology.eulerDistribution}
+\evidence{derived}
+\audit{不能把紧型的形式和直接当作 $G$ 上的分布，也不能沿 $K\hookrightarrow G$ 无条件拉回分布。判断实际字符仍要核非中度数消失和非零性。}
+\end{proposition}
+
+\begin{proofnote}{Q-eulerDistribution}{complete}
+顶外幂张量正合。由 PBW，包络代数在抛物包络代数上自由，余诱导的相应 Hom 正合。取 $J$ 有限部分时可在 PBW 的 $J$ 稳定齐次分量上用紧群分裂提升。故右导函子给长正合列。将长列按像拆为短列，每个中间像在交错和里出现两次，符号相反。对每项应用第八章的迹可加性即得首断言。若仅留 $j=S$，该项系数恰为一。逐紧型取重数使用 \ref{Q-euler}，不涉及限制群分布。最后由严格好定理排除零及可约输出。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

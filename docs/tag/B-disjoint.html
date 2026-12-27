@@ -9,6 +9,16 @@
 <p><strong>适用边界与待核项：</strong>不同指标可以给同构的实点群；不交并保留强实形式。</p>
 </div><aside class="proof" id="proof:B-disjoint"><h3>完整证明 · <a href="B-disjoint.html">B-disjoint</a></h3>
 <p>将每个表示对的强实形式共轭到选出的代表 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>δ</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\delta_i</annotation></semantics></math> 并搬运表示。两个可选搬运元的比落在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mi>G</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>δ</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>G</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">Z_G(\delta_i)=G_i</annotation></semantics></math>，差一个内自同构；表示该群元素的算子实现相应等价。不同的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> 不会在表示对的等价关系下相遇。逆映射把 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mi>i</mi></msub><annotation encoding="application/x-tex">G_i</annotation></semantics></math> 的表示直接与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>δ</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\delta_i</annotation></semantics></math> 配对，两次复合均保持等价类。这也解释为何即使抽象实点群同构仍需保留指标。</p>
-</aside><footer><p>来源 <a href="../book.html#source-cba3134d27e1d751a5ee">ABV Defs. 1.13--14, Lem. 1.15, pp. 7--8</a> · 拟用名 <code>abv.strongFormDisjointUnion</code></p><p class="prerequisites"><b>直接前项</b> <a href="B-real.html">B-real</a></p><p class="dependents"><b>用作前项的条目</b> <a href="B-classify.html">B-classify</a></p><nav aria-label="条目导航"><a href="B-extended.html" rel="prev">上一项 B-extended</a> · <a href="B-weilPair.html" rel="next">下一项 B-weilPair</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-cba3134d27e1d751a5ee">ABV Defs. 1.13--14, Lem. 1.15, pp. 7--8</a> · 拟用名 <code>abv.strongFormDisjointUnion</code></p><p class="prerequisites"><b>直接前项</b> <a href="B-real.html">B-real</a></p><p class="dependents"><b>用作前项的条目</b> <a href="B-classify.html">B-classify</a></p><nav aria-label="条目导航"><a href="B-extended.html" rel="prev">上一项 B-extended</a> · <a href="B-weilPair.html" rel="next">下一项 B-weilPair</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{theorem}[强实形式上的表示不交并]\label{B-disjoint}
+\uses{B-real}
+取强实形式共轭类代表 $\delta_i$，写 $G_i=G^{\mathrm{Ad}(\delta_i)}$。表示对 $(\pi,\delta)$ 的等价类是各 $G_i$ 的不可约容许表示无穷小等价类的不交并。等价要求同一 $g\in G$ 将 $\delta$ 共轭到 $\delta&#x27;$ 并将表示搬运为无穷小等价的表示。选定代表后，两种共轭选择的差属于 $G_i$，其内自同构保持表示类。
+\record{B-disjoint}{ABV Defs. 1.13--14, Lem. 1.15, pp. 7--8}{abv.strongFormDisjointUnion}
+\evidence{source}
+\audit{不同指标可以给同构的实点群；不交并保留强实形式。}
+\end{theorem}
+
+\begin{proofnote}{B-disjoint}{complete}
+将每个表示对的强实形式共轭到选出的代表 $\delta_i$ 并搬运表示。两个可选搬运元的比落在 $Z_G(\delta_i)=G_i$，差一个内自同构；表示该群元素的算子实现相应等价。不同的 $i$ 不会在表示对的等价关系下相遇。逆映射把 $G_i$ 的表示直接与 $\delta_i$ 配对，两次复合均保持等价类。这也解释为何即使抽象实点群同构仍需保留指标。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

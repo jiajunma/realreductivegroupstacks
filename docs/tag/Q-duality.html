@@ -9,6 +9,17 @@
 <p><strong>适用边界与待核项：</strong>从 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math> 的型先得代数诱导空间上的型，然后才换紧群。关于退化核、整体符号和正定性的结论另有前提。更一般的紧群对须保留相对顶外幂的定向字符。</p>
 </div><aside class="proof" id="proof:Q-duality"><h3>文献证明 · <a href="Q-duality.html">Q-duality</a></h3>
 <p>紧方向的互补度数对偶用相对切空间的顶次配对，其复维数为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>S</mi></mrow><annotation encoding="application/x-tex">2S</annotation></semantics></math>。KV 引言 0.43–0.45 在所述群类中分别建立同一模上的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> 对 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>S</mi><mo>−</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">2S-j</annotation></semantics></math> 比较，以及 Hermitian 对偶前后相同度数的比较。将第一种比较取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mi>S</mi></mrow><annotation encoding="application/x-tex">j=S</annotation></semantics></math>，度数保持不变；再把原 Levi 型看成到 Hermitian 对偶的交织映射，沿第二种比较与诱导函子复合，就得到诱导模到自己 Hermitian 对偶的映射。对极性作相应共轭得到的即是不变 Hermitian 型。这里不推断型仍然非退化；非退化或正定的传递分别用 Q-weakGood 的附加假设。</p>
-</aside><footer><p>来源 <a href="../book.html#source-b4f90a91c8fb8fd04508">Knapp--Vogan (1995), Prop. 0.43, Thm. 0.44 and Cor. 0.45, pp.27--28; ch.III</a> · 拟用名 <code>cohomology.middleDuality</code></p><p class="prerequisites"><b>直接前项</b> <a href="Q-directions.html">Q-directions</a></p><p class="dependents"><b>用作前项的条目</b> <a href="Q-fair.html">Q-fair</a></p><nav aria-label="条目导航"><a href="Q-shift.html" rel="prev">上一项 Q-shift</a> · <a href="Q-euler.html" rel="next">下一项 Q-euler</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-b4f90a91c8fb8fd04508">Knapp--Vogan (1995), Prop. 0.43, Thm. 0.44 and Cor. 0.45, pp.27--28; ch.III</a> · 拟用名 <code>cohomology.middleDuality</code></p><p class="prerequisites"><b>直接前项</b> <a href="Q-directions.html">Q-directions</a></p><p class="dependents"><b>用作前项的条目</b> <a href="Q-fair.html">Q-fair</a></p><nav aria-label="条目导航"><a href="Q-shift.html" rel="prev">上一项 Q-shift</a> · <a href="Q-euler.html" rel="next">下一项 Q-euler</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{theorem}[中度数的形式由对偶传递]\label{Q-duality}
+\uses{Q-directions}
+在 KV 引言第五节的连通半单有限中心群范围，对 $(\mathfrak g,J)$ 模 $W$ 及 $0\le j\le2S$，有自然同构 $\Pi_j(W)\simeq\Gamma^{2S-j}(W)$，且 $(\Pi_j W)^h\simeq\Gamma^j(W^h)$，其中 $h$ 为相应紧群有限的 Hermitian 对偶。于 $j=S$ 两式的次数相遇。因此对有限长度 Levi 模 $Z$，其不变 Hermitian 型自然诱导 $\mathcal L_S(Z)$ 上的不变 Hermitian 型。
+\record{Q-duality}{Knapp--Vogan (1995), Prop. 0.43, Thm. 0.44 and Cor. 0.45, pp.27--28; ch.III}{cohomology.middleDuality}
+\evidence{source}
+\audit{从 $Z$ 的型先得代数诱导空间上的型，然后才换紧群。关于退化核、整体符号和正定性的结论另有前提。更一般的紧群对须保留相对顶外幂的定向字符。}
+\end{theorem}
+
+\begin{proofnote}{Q-duality}{reference}
+\uses{Q-directions}
+紧方向的互补度数对偶用相对切空间的顶次配对，其复维数为 $2S$。KV 引言 0.43--0.45 在所述群类中分别建立同一模上的 $j$ 对 $2S-j$ 比较，以及 Hermitian 对偶前后相同度数的比较。将第一种比较取 $j=S$，度数保持不变；再把原 Levi 型看成到 Hermitian 对偶的交织映射，沿第二种比较与诱导函子复合，就得到诱导模到自己 Hermitian 对偶的映射。对极性作相应共轭得到的即是不变 Hermitian 型。这里不推断型仍然非退化；非退化或正定的传递分别用 Q-weakGood 的附加假设。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

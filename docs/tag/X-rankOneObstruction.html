@@ -9,6 +9,16 @@
 <p><strong>适用边界与待核项：</strong>这里只给可约的充分条件；实根另需检查轨道稳定子表示的秩一奇偶性。推广到截面上的可约性需要忠实正合性，奇异参数可杀掉某些因子。</p>
 </div><aside class="proof" id="proof:X-rankOneObstruction"><h3>文献证明 · <a href="X-rankOneObstruction.html">X-rankOneObstruction</a></h3>
 <p>沿简单根作部分旗投影，原问题局部化到射影直线的逆像。按轨道的复根分型和负号条件，HMSW II 8.1(i) 在整配对时为相应标准层构造非平凡组成层；此处采用其相对秩一降维与层的比较。其结论属于标准层。正则 D-仿射时截面正合且反映非零，可把一个非平凡子层及商一并送到模。奇异时一侧可能落在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ker</mo><mi>Γ</mi></mrow><annotation encoding="application/x-tex">\ker\Gamma</annotation></semantics></math>，故单凭这个充分条件无法判定截面可约。</p>
-</aside><footer><p>来源 <a href="../book.html#source-4dfec3311f37c8c81c31">HMSW II (2025), p. 777, Lemma 8.1(i)</a> · 拟用名 <code>geometry.rankOneObstruction</code></p><p class="prerequisites"><b>直接前项</b> <a href="X-flag.html">X-flag</a>、<a href="X-intermediateImage.html">X-intermediateImage</a></p><nav aria-label="条目导航"><a href="X-closedStandard.html" rel="prev">上一项 X-closedStandard</a> · <a href="X-orbitInvariant.html" rel="next">下一项 X-orbitInvariant</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-4dfec3311f37c8c81c31">HMSW II (2025), p. 777, Lemma 8.1(i)</a> · 拟用名 <code>geometry.rankOneObstruction</code></p><p class="prerequisites"><b>直接前项</b> <a href="X-flag.html">X-flag</a>、<a href="X-intermediateImage.html">X-intermediateImage</a></p><nav aria-label="条目导航"><a href="X-closedStandard.html" rel="prev">上一项 X-closedStandard</a> · <a href="X-orbitInvariant.html" rel="next">下一项 X-orbitInvariant</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{theorem}[复单根的秩一可约障碍]\label{X-rankOneObstruction}
+\uses{X-flag,X-intermediateImage}
+令 $Q$ 是 $K_{\mathbb C}$ 轨道，$\tau$ 是与 HMSW 的 $\lambda+\rho$ 相容的不可约齐性联络。轨道决定抽象 Cartan 上的对合 $\sigma_Q$。若简单正根 $\alpha$ 为 $Q$ 复根（$\sigma_Q\alpha\ne\pm\alpha$），$\sigma_Q\alpha$ 为负根且 $\langle\lambda,\alpha^\vee\rangle\in\mathbb Z$，则标准层 $I(Q,\tau)$ 可约。投影到对应的极小部分旗簇，在射影直线纤维限制标准层即可检测该障碍。
+\record{X-rankOneObstruction}{HMSW II (2025), p. 777, Lemma 8.1(i)}{geometry.rankOneObstruction}
+\audit{这里只给可约的充分条件；实根另需检查轨道稳定子表示的秩一奇偶性。推广到截面上的可约性需要忠实正合性，奇异参数可杀掉某些因子。}
+\evidence{source}
+\end{theorem}
+
+\begin{proofnote}{X-rankOneObstruction}{reference}
+沿简单根作部分旗投影，原问题局部化到射影直线的逆像。按轨道的复根分型和负号条件，HMSW II 8.1(i) 在整配对时为相应标准层构造非平凡组成层；此处采用其相对秩一降维与层的比较。其结论属于标准层。正则 D-仿射时截面正合且反映非零，可把一个非平凡子层及商一并送到模。奇异时一侧可能落在 $\ker\Gamma$，故单凭这个充分条件无法判定截面可约。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

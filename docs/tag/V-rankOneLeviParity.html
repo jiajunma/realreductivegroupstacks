@@ -10,6 +10,21 @@
 <p><strong>适用边界与待核项：</strong>相应 Cartan 范畴半单是这里 Hom 正合的充分条件。广义权空间可能有非平凡扩张。公式检验根算子的余不变量和原向量，未直接给任意简单 Levi 模的组成重数。</p>
 </div><aside class="proof" id="proof:V-rankOneLeviParity"><h3>完整证明 · <a href="V-rankOneLeviParity.html">V-rankOneLeviParity</a></h3>
 <p>对两列短正合列取给定的商向 Hom。因假设正合，两端维数之和给中项维数。将一维根线从定义域移到目标后需张它的对偶。中项维数由 III 定理 7.3 给出，指数非整数或为负时系数取零。两项非负，系数消失使二者同时消失。</p>
-</aside><footer><p>来源 <a href="../book.html#source-5c463a6ac01567d92afa">Vogan III, Thm. 7.3, pp.407--408; two-column comparison here</a> · 拟用名 <code>vogan.rankOneLeviParity</code></p><p class="prerequisites"><b>直接前项</b> <a href="V-twoColumnHomology.html">V-twoColumnHomology</a>、<a href="V-borelMultiplicity.html">V-borelMultiplicity</a></p><p class="dependents"><b>用作前项的条目</b> <a href="V-parity.html">V-parity</a></p><nav aria-label="条目导航"><a href="V-twoColumnHomology.html" rel="prev">上一项 V-twoColumnHomology</a> · <a href="V-suThreeBorelTest.html" rel="next">下一项 V-suThreeBorelTest</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-5c463a6ac01567d92afa">Vogan III, Thm. 7.3, pp.407--408; two-column comparison here</a> · 拟用名 <code>vogan.rankOneLeviParity</code></p><p class="prerequisites"><b>直接前项</b> <a href="V-twoColumnHomology.html">V-twoColumnHomology</a>、<a href="V-borelMultiplicity.html">V-borelMultiplicity</a></p><p class="dependents"><b>用作前项的条目</b> <a href="V-parity.html">V-parity</a></p><nav aria-label="条目导航"><a href="V-twoColumnHomology.html" rel="prev">上一项 V-twoColumnHomology</a> · <a href="V-suThreeBorelTest.html" rel="next">下一项 V-suThreeBorelTest</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{corollary}[秩一 Levi 的 KLV 边项公式]\label{V-rankOneLeviParity}
+\uses{V-twoColumnHomology,V-borelMultiplicity}
+兼取 III 定理 7.3 的整特征数据，令 $M=X(\delta)$、$L=L_{\gamma,x}$、$d=\operatorname{codim}Q_\delta$。要求其 Borel 细化上述抛物，$\dim\mathfrak v=1$，指定 Cartan 对保持分解，且在前条短正合列上 $\operatorname{Hom}_{(\mathfrak h,H\cap K)}(-,L)$ 正合。记 $h_L(B)$ 为此 Hom 的维数。则
+\[
+h_L(M_i/e_\alpha M_i)+h_{L\otimes\mathfrak v^*}(\ker(e_\alpha|M_{i-1}))
+   =[u^{(i-d)/2}]P_{\gamma,\delta}(u).
+\]
+若该系数为零，两个边项的指定重数分别为零。
+\record{V-rankOneLeviParity}{Vogan III, Thm. 7.3, pp.407--408; two-column comparison here}{vogan.rankOneLeviParity}
+\evidence{conditional}
+\audit{相应 Cartan 范畴半单是这里 Hom 正合的充分条件。广义权空间可能有非平凡扩张。公式检验根算子的余不变量和原向量，未直接给任意简单 Levi 模的组成重数。}
+\end{corollary}
+
+\begin{proofnote}{V-rankOneLeviParity}{complete}
+对两列短正合列取给定的商向 Hom。因假设正合，两端维数之和给中项维数。将一维根线从定义域移到目标后需张它的对偶。中项维数由 III 定理 7.3 给出，指数非整数或为负时系数取零。两项非负，系数消失使二者同时消失。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

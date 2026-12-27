@@ -1,0 +1,629 @@
+\chapter{Vogan 的四篇特征标论文}
+固定实际参数族及有限长度广义中心特征范畴。I--III 的群假设随条目标出；IV 单列其允许非连通群的约定。研究正则整块时，始终保留可积分的权格。
+
+\section{块与穿墙函子}\label{sec:V-block}
+\begin{definition}[块与两个基]\label{V-block}
+\uses{H-length,H-center,L-classify}
+在广义特征范畴，以简单对象之间非零一阶扩张生成的等价关系定义块。$K_0$ 由短正合列关系生成；简单类给基。标准模类是否给基，需以参数穷尽和标准模的单位三角性证明。
+\record{V-block}{Vogan I--IV; Vogan book chs. 7--9}{vogan.block}
+\evidence{derived}
+\audit{双边 Ext 均计入；定义关系与短正合列群只需有限长度范畴。调用 L-classify 仅在其群类内支持标准参数的穷尽；较广群类另需相应分类。矩阵须标行列。}
+\end{definition}
+
+\begin{definition}[平移与穿墙]\label{V-translate}
+\uses{H-center,V-block}
+对可积有限维 $F$，令 $T_\lambda^\mu(V)=\mathrm{pr}_\mu(F\otimes V)$；选 $F$ 的极端权为 $\mu-\lambda$ 的 Weyl 共轭。在适用的邻接正则点与单壁点间，先平移到壁再返回定义穿墙函子。正合来自张量和广义特征投影的正合性。
+\record{V-translate}{Vogan I section 2; Vogan book ch.7}{vogan.translate}
+\evidence{source}
+\audit{奇异稳定子和有限维表示能否积分到当前群须分别检查。}
+\end{definition}
+
+\begin{theorem}[相干延拓控制特征标]\label{V-coherent}
+\uses{V-translate,C-independent}
+在 I 的非奇异参数及相干族格点上，张量有限维表示的特征标等于按其权及重数平移后求和；简单整反射的相干作用由壁上消失及 $U_\alpha$ 的组成因子给定。知道这些非负重数即可递推不可约特征标。
+\record{V-coherent}{Vogan I, Defs. 2.6, 3.8; Thm. 3.7, Lem. 3.11}{vogan.coherent}
+\evidence{source}
+\audit{作者用 Duflo 原始理想简化旧证明；须计入该定理的代价。}
+\end{theorem}
+
+\begin{proofnote}{V-coherent}{reference}
+\uses{V-translate,C-independent}
+相干族的张量恒等式把 $F$ 的每个权 $\xi$ 送到格点 $\lambda+\xi$，以该权空间维数计重。I 定义 2.6 及第三节给出与简单整反射的相干延拓兼容的平移；3.7、3.9、3.11 决定壁子商如何贡献附加特征标。最终使用该文对参数的归约次序来递推，而非仅从某一个有限维 $F$ 的张量恒等式反解全部未知数。特征标的线性无关允许在这一过程中比较每个不可约类的坐标。
+\end{proofnote}
+
+\begin{definition}[局部系统的 IC 次数约定]\label{V-icDegrees}
+\uses{X-flag}
+在 Lusztig--Vogan 的设置，取奇素数 $p$ 的有限素域之代数闭包 $\overline{\mathbb F}_p$ 上的连通约化群及其代数对合，$K$ 是对合固定群内含单位分支的有限指标闭子群，系数取 $\overline{\mathbb Q}_\ell$（$\ell\ne p$）。对旗簇上的 $K$ 轨道 $Q$ 与不可约等变局部系统 $\eta$，令 $I(Q,\eta)$ 为中间延拓复形，移动次数使其在 $Q$ 上为第零次的 $\eta$。因此在我们的 perverse 约定下须再移位 $[\dim Q]$ 才是 perverse 对象。对 $Q'$ 上的 $\eta'$，写 $a_j(Q',\eta';Q,\eta)$ 为 $\mathcal H^j(I(Q,\eta))|_{Q'}$ 中 $\eta'$ 的重数。
+\record{V-icDegrees}{Lusztig--Vogan, Singularities of Closures of K-orbits on Flag Manifolds, Defs. 1.1, 1.5, pp. 365--366}{vogan.unshiftedICMultiplicities}
+\evidence{source}
+\audit{这里的稳定子分支群中各元素的平方为一，允许非平凡秩一局部系统。等变群、基域和层系数均是输入。}
+\end{definition}
+
+\begin{theorem}[轨道限制的偶次性与系数]\label{V-stalkEven}
+\uses{V-icDegrees}
+在上述旗簇上，对所有两对参数，奇数 $j$ 有 $a_j=0$。以轨道维数作长度、用原文变量 $u$，其规范基多项式为 $P_{(Q',\eta'),(Q,\eta)}(u)=\sum_{i\ge0}a_{2i}(Q',\eta';Q,\eta)u^i$。从而系数逐项非负，在同一轨道上常数项为两局部系统同构的指标。
+\record{V-stalkEven}{Lusztig--Vogan, Invent. Math. 71 (1983), Thms. 1.10--1.12, pp. 367--368}{vogan.flagStalkEvenness}
+\evidence{source}
+\audit{文献定理。平移到 perverse 次数后奇偶类随 $\dim Q$ 改变。将这些限制重数解释为实群的幂零上同调，须另给局部化、函子与次数的比较；原文导言说明其计算也用到表示论输入。}
+\end{theorem}
+
+\begin{proofnote}{V-stalkEven}{reference}
+\uses{V-icDegrees}
+Lusztig--Vogan 定理 1.12 对规定的 IC 归一化给出奇次消失及偶次重数公式。原文先在 1.10 构造对偶，再在 1.11 确定规范基；证明还用到权、Frobenius 和特定秩一算子的输入。由 1.12 得到非负性；同轨道上的数值则由 $I(Q,\eta)|_Q=\eta[0]$ 直接给出。若主张实群模上同调的奇偶性，仍要另证相应上同调函子对应哪种几何限制。
+\end{proofnote}
+
+\begin{theorem}[同一开轨道上的两种一维系数]\label{V-rankOneSystems}
+\uses{V-icDegrees}
+取 $SL(2,\overline{\mathbb F}_p)$ 与对角环面 $K$，在旗簇 $\mathbb P^1$ 的仿射坐标中作用为 $z\mapsto a^2z$。零点和无穷远点无非平凡等变不可约局部系统。开轨道的稳定子为 $\{\pm1\}$，故有平凡与符号两个等变不可约局部系统。全旗簇共有四个参数；仅记录三个轨道会漏掉一个标准基向量。
+\record{V-rankOneSystems}{Lusztig--Vogan, Invent. Math. 71 (1983), Ex. 1.3, pp. 365--366}{vogan.rankOneLocalSystems}
+\evidence{source}
+\audit{这里符号来自开轨道的稳定子，基群与覆盖核须另行辨别。特征二会改变稳定子群概形。}
+\end{theorem}
+
+\begin{proofnote}{V-rankOneSystems}{complete}
+\uses{V-icDegrees}
+对角元 $\mathrm{diag}(a,a^{-1})$ 在坐标 $z=x/y$ 上作 $a^2z$。域代数闭，开集 $z\ne0,\infty$ 是一个轨道；其余两个点各自固定。齐性空间上等变局部系统由稳定子在纤维的作用确定，其单位分支作用平凡。两端的稳定子是连通环面，各有一个不可约类型。开轨道在 $z=1$ 处的稳定子满足 $a^2=1$，在奇特征下是常二阶群。在特征零的系数域中，生成元的最小多项式整除 $(X-1)(X+1)$，故不可约类型恰为两个一维特征。总数为 $1+1+2=4$。
+\end{proofnote}
+
+\begin{example}[秩一开轨道的两列 IC 系数]\label{V-rankOneColumns}
+\uses{V-rankOneSystems,V-icDegrees}
+在上述环面作用的 $\mathbb P^1$ 中，设 $\eta_+,\eta_-$ 为开轨道的平凡和符号局部系统。在第零次归一化下，$I(Q,\eta_+)$ 在两边界点各有一维第零次茎，$I(Q,\eta_-)$ 在两点的全部茎均为零。两者在开轨道上的高次普通上同调层均为零。因此每个边界点对应的多项式在开轨道平凡列为 $1$，在符号列为 $0$。
+\record{V-rankOneColumns}{Lusztig--Vogan, Ex. 1.3, Def. 1.5 and Thm. 1.12; direct finite square map calculation}{vogan.rankOneStalkColumns}
+\evidence{derived}
+\audit{这是 V-parity 在几何一侧的显式检验。两列仅相差稳定子特征；此计算没有用到实群模上幂零代数的上同调。}
+\end{example}
+
+\begin{proofnote}{V-rankOneColumns}{complete}
+\uses{V-rankOneSystems,V-icDegrees,X-intermediateImage}
+取有限平方映射 $\nu:\mathbb P^1\to\mathbb P^1$，$w\mapsto w^2$。源取 $w\mapsto aw$ 的环面作用，使 $\nu$ 等变。对合 $w\mapsto-w$ 与环面作用交换。开轨道上 $\nu_*\overline{\mathbb Q}_\ell$ 的纤维为两张片的置换表示，按对合的两个特征值分裂为 $\eta_+$ 与 $\eta_-$。每个边界点只余一个几何点，由固有基变换定理，推前在该点只有第零次一维茎，对合在其上平凡。须检查这个推前确实算中间延拓：源曲线光滑，常层移位 $[1]$ 是 perverse；有限映射的推前对 perverse 次数正合。边界点的普通茎集中在 $-1$ 次，故到支撑在该点的 perverse 层（零次向量空间）的态射全为零。由光滑曲线的对偶及固有推前与对偶交换，对偶对象有同一性质（允许 Tate 扭转）；这也排除支撑在边界的子对象。于是推前的两个直和因子都是各自的中间延拓。移回 $[-1]$ 得所述边界茎，再按偶次系数定义读取两列。球面上的有限映射足以算本例，省去一般 IC 多项式递推。
+\end{proofnote}
+
+\begin{problem}[上同调重数与奇偶消失]\label{V-parity}
+\uses{V-coherent,V-stalkEven,V-borelMultiplicity,V-rankOneLeviParity,V-antidominantLeviKlv}
+在 II 的正则参数块，对简单对象取相应幂零代数上同调并抽指定 Cartan 型，按次数组成多项式。要验证与长度不合奇偶的项消失，剩余次数给穿墙中的重数。
+\record{V-parity}{Vogan II, The Kazhdan--Lusztig conjectures}{vogan.parity}
+\evidence{gap}
+\audit{几何侧的偶次性已由 V-stalkEven 核实。表示侧须识别 $H^i(\mathfrak u,J)$ 中的 Levi 型与哪个 IC 限制相配，核对 Borel、对偶及维数位移。II 定理 7.2 的归约对群及相关 Levi 显式假设猜想 2.5；整特征所需的每个 Levi 参数还须落入 III 推论 7.18 的适用群类。III pp.383--384 已区分几何展开及奇偶定理；要向 II 的一般 Levi 上同调移用，当 Levi 的 Borel 根基一维时，两个边项之和已由 V-rankOneLeviParity 确定。若各行同调由有限维 Levi 类型半单分解，指定测试权反占优时，V-antidominantLeviKlv 已抽出一个实际 Levi 上同调重数。其余测试型、非半单行和无限维 Levi 模仍须分析高次微分、过滤及具体参数。}
+\end{problem}
+
+\begin{theorem}[整情形的 KLV 解释]\label{V-ic}
+\uses{V-translate,X-simple,V-stalkEven}
+在 III §2 取实定义约化代数群 $G_{\mathbb C}$ 及其实点群的有限指标子群 $G$。对其正则整块及 (1.1) 的 $K_{\mathbb C}$ 齐性平坦线丛，几何 IC 的分次限制给 KLV 多项式；其在一处的值经长度符号给不可约类在标准基中的系数。III 定理 1.6 将 (1.5) 的几何重数接到 (1.3) 的标准展开；定理 1.12 给出奇次消失与偶次重数。标准对象与 Langlands 模的识别见 1.13、推论 4.8。
+\record{V-ic}{Vogan III, (1.3), (1.5), Thms. 1.6, 1.12--1.13, pp. 383--384, Cor. 4.8; Lusztig--Vogan Thm. 1.12}{vogan.ic}
+\evidence{source}
+\audit{长度按轨道复维计算。若要使用本书正向抛物的标准商，须先转换相反诱导、逆否和两个坐标矩阵。未嵌入代数实点的覆盖不由此条纳入。}
+\end{theorem}
+
+\begin{proofnote}{V-ic}{reference}
+\uses{V-stalkEven,X-simple}
+在 III 的参数约定中，先用 1.13（推论 4.8）识别几何轨道标准对象和诱导标准模，保留简单子模方向。以 1.6 将简单类的标准展开系数读为带符号几何重数；1.12 把以开轨道为零次归一化的 IC 限制分解为偶次项，按原文分次变量得到多项式。把变量代入一，以长度差给符号即得标准展开。这里引用原文的几何与表示范畴比较；仅引用 LV 关于有限特征旗簇的层计算尚不足以识别 $G$ 的标准模。
+\end{proofnote}
+
+\begin{theorem}[Borel 同调的整特征分次重数]\label{V-borelMultiplicity}
+\uses{V-ic,V-icDegrees}
+对 III 的整特征参数 $\gamma,\delta$，取 $\gamma$ 的轨道中一点 $x$，并按 III 定理 7.3 选择相应 Borel、其幂零根基 $\mathfrak n$ 与 $\theta$ 稳定的 Cartan 数据。记 $d$ 为 $\delta$ 轨道在复旗簇中的复余维，$X(\delta)$ 为对应的简单模。以 $\gamma$ 的局部系统在 $x$ 的特征扭转固定有限维模 $F$ 的一维余不变量 $F/\mathfrak n F$，得原文规定的 $(\mathfrak h,H\cap K)$ 型 $L_{\gamma,x}$。则
+\[
+ \dim\operatorname{Hom}_{(\mathfrak h,H\cap K)}(H_q(\mathfrak n,X(\delta)),L_{\gamma,x})
+ =[u^{(q-d)/2}]P_{\gamma,\delta}(u).
+\]
+对非整数或负指数约定系数为零，故非零必有 $q\ge d$ 和 $q\equiv d\pmod 2$。
+\record{V-borelMultiplicity}{Vogan III, Thm. 7.3, pp. 407--408}{vogan.integralBorelHomologyParity}
+\evidence{source}
+\audit{此处取同调到一维型的商向 Hom，$d$ 是 $\delta$ 支撑的余维。II 的一般 $\theta$ 稳定抛物的上同调组成因子要另行换算。}
+\end{theorem}
+
+\begin{proofnote}{V-borelMultiplicity}{reference}
+\uses{V-ic,V-stalkEven}
+在固定 $x$ 与原文余不变量扭转后，III 定理 7.3 的比较把同调次数 $q$ 换成几何次数 $q-d$；原文印刷页 408 取 $u^{(q-d)/2}$ 的系数。由 V-stalkEven，$u^i$ 计第 $2i$ 次普通 IC 限制重数，且 $i$ 为非负整数。这给出所述 Hom 维数和两种消失情形。用商向 Hom 是这一步的假设；把 Hom 的方向倒转或从同调直接改成上同调，会改变所问重数。
+\end{proofnote}
+
+\begin{corollary}[余维次数识别简单参数]\label{V-borelTopDegree}
+\uses{V-borelMultiplicity,V-canonicalPolynomial}
+在 V-borelMultiplicity 的整情形，记 $Q_\eta$ 为参数 $\eta$ 的轨道，$c_\eta=\operatorname{codim}_{\mathbb C}Q_\eta$。对 $\gamma$ 的旗和相应的 $\mathfrak n,L_{\gamma,x}$，若 $q=c_\gamma$，则 $H_q(\mathfrak n,X(\delta))$ 到 $L_{\gamma,x}$ 的相容 Hom 维数等于 $\mathbf 1_{\gamma=\delta}$。更一般地，若 $\gamma\ne\delta$ 且该 Hom 非零，则 $Q_\gamma\subset\overline{Q_\delta}$，且 $c_\delta\le q<c_\gamma$、$q\equiv c_\delta\pmod 2$。
+\record{V-borelTopDegree}{Degree bound in Vogan III, Thms. 1.12 and 7.3; cf. the recognition test in Cor. 4.7}{vogan.borelCodimensionTest}
+\evidence{derived}
+\audit{测试须随 $\gamma$ 同时选旗与商型，保留局部系统字符。在所有 $\gamma$ 上取余维次数的测试构成单位矩阵。这只在已识别的整特征参数范围有效。}
+\end{corollary}
+
+\begin{proofnote}{V-borelTopDegree}{complete}
+\uses{V-borelMultiplicity,V-canonicalPolynomial}
+设旗簇维数为 $N$，故 $c_\eta=N-\ell(\eta)$。当 $\gamma=\delta$ 时 $P_{\gamma,\gamma}=1$；7.3 的系数仅在 $q=c_\delta$ 为一。取 $\gamma\ne\delta$。非零系数须来自 $IC$ 在 $Q_\gamma$ 上的非零限制，所以 $Q_\gamma$ 在上述闭包内。由普通多项式的非负整数次数及其界，
+\[
+ 0\le (q-c_\delta)/2
+ \le (\ell(\delta)-\ell(\gamma)-1)/2 .
+\]
+消去 $c_\delta=N-\ell(\delta)$ 得 $q\le c_\gamma-1$；整数次数同时给出同余条件。这证明了余维次数恰可识别含局部系统的完整参数。
+\end{proofnote}
+
+\begin{theorem}[合成重数与特征标重数]\label{V-inverse}
+\uses{V-block}
+若标准类及简单类均给同一块的整基，以标准为列、简单为行组成 $m$；以简单为列、标准为行组成 $M$。两个坐标变换复合为恒等，故 $mM=Mm=1$。
+\record{V-inverse}{Vogan III--IV, change of basis}{vogan.inverse}
+\evidence{derived}
+\audit{此为同一块的逆；跨块对偶还含参数双射、转置与符号。}
+\end{theorem}
+
+\begin{proofnote}{V-inverse}{complete}
+\uses{V-block}
+固定同一块的两个有序参数集。写 $[I_\delta]=\sum_\gamma m_{\gamma\delta}[J_\gamma]$ 及 $[J_\gamma]=\sum_\eta M_{\eta\gamma}[I_\eta]$。将第二个展开代入第一个，标准基在第 $\eta$ 项的坐标为 $\sum_\gamma M_{\eta\gamma}m_{\gamma\delta}$，由标准类的线性无关性，它等于 $\delta_{\eta\delta}$。逆向代入并利用简单类的线性无关性得 $mM=1$。每列求和有限。两基的存在是本条前提，此换算无需再对两个块构造配对；跨块交换指标和长度符号另见块对偶定理。
+\end{proofnote}
+
+\section{对偶块与参数}\label{sec:V-weakRealForm}
+\begin{definition}[IV 的群类与整根]\label{V-weakRealForm}
+\uses{G-class,S-cartan,H-hciso}
+给定连通复约化代数群 $G_{\mathbb C}$ 和其中的连通实形式 $G^0$。IV 允许以此为单位分支的实 Lie 群 $G$，条件为 $G/G^0$ 有限，$\mathrm{Ad}(G)\subset\mathrm{Ad}(G_{\mathbb C})$，且对每一实 Cartan 子代数 $\mathfrak h_0$，$Z_G(\mathfrak h_0)$ 交换。固定非奇异中心参数 $\lambda$，记 $R_\lambda=\{\alpha\in R:\langle\lambda,\alpha^\vee\rangle\in\mathbb Z\}$。$\ell_I$ 是 IV 定义 12.1 的整长度，加法常数在整个块同时选定。
+\record{V-weakRealForm}{Vogan IV, (2.1a--c), (2.6), Def. 12.1}{vogan.weakRealForm}
+\evidence{source}
+\audit{整体群未必嵌入给定的复群。应用于中心覆盖时须逐个检验覆盖 Cartan 的交换性。}
+\end{definition}
+
+\begin{theorem}[构造配对的第二个块]\label{V-dualParameters}
+\uses{V-weakRealForm,V-block}
+给定 IV 群类中的固定非奇异块 $B$，在与整根系 $R_\lambda$ 对偶的单连通复半单群中，可以选实形式、相应实群与一正则整块 $B^\vee$，并取得双射 $d:B\to B^\vee$。配对的强双分次互为对偶，整 Weyl 群的 cross action 由 $d$ 交织，适用的 Cayley 变换在两侧对应（多值情形按集合取像）。选几乎极小参数先重建一端的群和参数，再沿这两种操作延拓。
+\record{V-dualParameters}{Vogan IV, Prop. 4.11, Thms. 10.1, 11.1, 11.9(a--d)}{vogan.dualParameterBijection}
+\evidence{source}
+\audit{此步用根系、格与实形式数据。双射含选择，二次应用构造不保证严格返回原实群。}
+\end{theorem}
+
+\begin{proofnote}{V-dualParameters}{reference}
+\uses{V-weakRealForm,V-block}
+IV 的构造从几乎极小参数的根格、实形式及参数数据出发选择对偶端，再以 cross action 和 Cayley 变换延拓到块。命题 4.11 及定理 10.1、11.1、11.9 提供所需的参数存在性、双分次和变换相容性；此处引用这些比较。仅由两个块的基数相同无法得到算子模对应，尤其多值 Cayley 变换要以整组邻居配对。
+\end{proofnote}
+
+\begin{lemma}[三角对偶规范的唯一性]\label{V-barUniqueness}
+\uses{V-block}
+设有限下区间的偏序基上有整长度 $\ell$，每个严格下项长度严格减小。令 $D$ 为半线性算子，将 $u$ 换为 $u^{-1}$，并满足 $D\delta=u^{-\ell(\delta)}\delta+$ 严格下项。若 $C,C'$ 都以 $\gamma$ 为首项，首系数均为一，其他项均支撑在 $\delta<\gamma$，其系数为最高幂至多 $(\ell(\gamma)-\ell(\delta)-1)/2$ 的 Laurent 多项式，且 $DC=u^{-\ell(\gamma)}C,\ DC'=u^{-\ell(\gamma)}C'$，则 $C=C'$。
+\record{V-barUniqueness}{Triangular coefficient argument for Lusztig--Vogan, Thm. 1.11 and Vogan IV, Lem. 12.15}{vogan.barDegreeUniqueness}
+\evidence{derived}
+\audit{唯一性只需控制最高幂。若去掉最高幂限制，系数 $1+u^d$ 在 $h(u)=u^d h(u^{-1})$ 下不变，极大项论证就失效。}
+\end{lemma}
+
+\begin{proofnote}{V-barUniqueness}{complete}
+\uses{V-block}
+若 $C-C'$ 非零，取其有限支撑中的一极大项 $\delta$，置 $h(u)$ 为其系数、$d=\ell(\gamma)-\ell(\delta)>0$。由于 $D$ 只产生较低项，其他支撑元素对 $\delta$ 的系数没有贡献，于是 $u^{-\ell(\delta)}h(u^{-1})=u^{-\ell(\gamma)}h(u)$。这要求 $h(u)=u^dh(u^{-1})$。左边的幂次至多 $(d-1)/2$；右边的每个非零幂次至少为 $(d+1)/2$。两边相等只能均为零，与所选 $\delta$ 矛盾。这个论证只做唯一性，存在性需从实际对偶算子及三角校正或 IC 几何另证。
+\end{proofnote}
+
+\begin{lemma}[整系数三角校正的存在和终止]\label{V-triangularCorrection}
+\uses{V-barUniqueness}
+在上述自由 $\mathbb Z[u,u^{-1}]$ 模中，假设每个主下集有限，$D^2=1$，且对于每个标准基元 $\delta$ 有
+\[
+ u^{\ell(\delta)}D\delta=\delta+\sum_{\epsilon<\delta}R_{\epsilon,\delta}(u)\epsilon,\qquad
+ R_{\epsilon,\delta}\in\mathbb Z[u],\quad \deg R_{\epsilon,\delta}\le\ell(\delta)-\ell(\epsilon).
+\]
+则对每个 $\gamma$ 存在 V-barUniqueness 所述的规范元，严格下项的系数可取普通多项式。沿任意逆线性扩序每个下标只需校正一次，最后结果相同。
+\record{V-triangularCorrection}{Coefficient elimination using the hypotheses of Lusztig--Vogan, Thms. 1.10--1.11 and Vogan IV, Lemmas 12.14--12.15}{vogan.integralTriangularCorrection}
+\evidence{derived}
+\audit{纯代数结论。实际块须提供对偶算子、三角支持和次数界；此校正不证明系数非负或表示论解释。}
+\end{lemma}
+
+\begin{proofnote}{V-triangularCorrection}{complete}
+\uses{V-barUniqueness}
+固定 $\gamma$，写 $B=u^{\ell(\gamma)}D$，因半线性而有 $B^2=1$。从 $v=\gamma$ 开始，按从大到小的线性扩序遍历 $\gamma$ 的严格下集。归纳令已处理的下标在误差 $Bv-v$ 中系数为零，并令当前 $v$ 的非首项均满足要求的次数界。初始时首项自动消去。取当前下标 $\delta$，记 $e(u)$ 为误差在 $\delta$ 上的系数，$d=\ell(\gamma)-\ell(\delta)>0$。对任意已加入的 $h(u)\eta$，其 $B$ 像等于 $u^{\ell(\gamma)-\ell(\eta)}h(u^{-1})(\eta+\sum_{\epsilon<\eta}R_{\epsilon,\eta}\epsilon)$。由次数界，每个 $\epsilon$ 项只有非负幂，最高幂至多 $\ell(\gamma)-\ell(\epsilon)$。因此 $e$ 为次数至多 $d$ 的普通多项式。
+
+由于 $B(Bv-v)=-(Bv-v)$ 且更大的下标已消去，取 $\delta$ 项得 $u^de(u^{-1})=-e(u)$。其幂次 $j$ 和 $d-j$ 的系数互为相反数；当 $d$ 偶数时中间系数为零，因为系数环为 $\mathbb Z$。取 $h$ 为 $e$ 在 $j<d/2$ 的截断，则 $e=h-u^dh(u^{-1})$。把 $v$ 换为 $v+h\delta$，新误差消去 $\delta$，而所有已处理下标不受影响。有限主下集保证遍历终止；最终 $Bv=v$，每个非首项满足次数界。在任何逆线性扩序下均获满足同一规范的元，V-barUniqueness 保证结果相同。
+\end{proofnote}
+
+\begin{theorem}[三角规范确定块多项式]\label{V-canonicalPolynomial}
+\uses{V-weakRealForm,V-block,V-barUniqueness}
+固定 IV 引理 12.14 的块 Hecke 模及其对偶算子 $D$，按原文为该块选整值长度的加法常数，采用变量 $u$，以正则字符为标准基。对每个 $\gamma$，存在唯一线性组合 $C_\gamma=\sum_\delta P_{\delta,\gamma}(u)\,\delta$，满足 $D C_\gamma=u^{-\ell_I(\gamma)}C_\gamma$、$P_{\gamma,\gamma}=1$。其余非零项必有 $\delta<\gamma$，且为次数至多 $(\ell_I(\gamma)-\ell_I(\delta)-1)/2$ 的整系数多项式。
+\record{V-canonicalPolynomial}{Vogan III, Cor. 6.12 and Thm. 7.1 as cited in IV, Lem. 12.15}{vogan.canonicalBlockPolynomials}
+\evidence{conditional}
+\audit{存在性来自带有指定对偶的模，可沿序作三角校正；唯一性用次数和对偶限制。III p.405 推论 6.12 从给定的 $D$ 与规范条件得唯一性和可计算性；p.407 定理 7.1 才提供所需存在性。移植 OCR 所见的算子符号仍须对校。}
+\end{theorem}
+
+\begin{proofnote}{V-canonicalPolynomial}{complete}
+\uses{V-triangularCorrection}
+取 IV 引理 12.14 的归一化，把该条的对偶展开写为 $u^{\ell_I(\delta)}D\delta=\delta+\sum_{\epsilon<\delta}R_{\epsilon,\delta}\epsilon$（若 $R$ 采用带长度符号的记法，将该符号吸收到系数中）。引理的 (a)、(d)--(f) 给半线性、支持、整多项式次数界及平方恒等。固定块的有限偏序中严格下项长度更小，故可对每个 $\gamma$ 应用 V-triangularCorrection。所得多项式系数的元就是引理 12.15 的规范元，其特征值来自 $u^{\ell_I(\gamma)}DC_\gamma=C_\gamma$。采用系数校正即可证明结论，几何解释留给需要系数非负性和特征标重数的定理。
+\end{proofnote}
+
+\begin{theorem}[有理张成条件下的特征标系数]\label{V-rationalSpan}
+\uses{V-canonicalPolynomial,V-ic}
+在上述非奇异块内，若 $R\cap\mathrm{span}_{\mathbb Q}(R_\lambda)=R_\lambda$，则 $P_{\delta,\gamma}$ 的系数非负。令 $I_\delta$ 为参数 $\delta$ 的标准模，$J_\gamma$ 为参数 $\gamma$ 的简单模，则 $[J_\gamma]$ 在 $[I_\delta]$ 上的坐标为 $(-1)^{\ell_I(\gamma)-\ell_I(\delta)}P_{\delta,\gamma}(1)$。
+\record{V-rationalSpan}{Vogan IV, Conj. 12.16 and Thm. 12.17, p. 1044; cites III, Thms. 1.6 and 1.12}{vogan.characterUnderRootSpan}
+\evidence{source}
+\audit{全整情形自动满足假设。IV 在定理 12.17 后说明可归约到整情形；超出该条件的非整块仍须另给比较证明。}
+\end{theorem}
+
+\begin{proofnote}{V-rationalSpan}{reference}
+\uses{V-canonicalPolynomial,V-ic}
+整参数时，III 的几何特征标公式及茎重数解释给系数非负，以及列 $\gamma$ 带长度符号的 $u=1$ 特化。IV 定理 12.17 对更广的有理张成条件作出同样断言，并指出以其所引 [21] 的方法归约至整情形。在此引用该归约；只有形式 Hecke 模等价而没有标准与简单类的识别，不能单凭整情形的矩阵得到非整群的特征标。
+\end{proofnote}
+
+\begin{theorem}[对偶块的多项式逆转置]\label{V-dualHecke}
+\uses{V-dualParameters,V-canonicalPolynomial,V-dualGenerator}
+在 IV 定理 11.9(a--d) 的配对下，把两个块的下标用 $d$ 识别，两侧各自仍以标准参数为行、规范元为列。写 $P$、$P^\vee$ 为规范基系数矩阵，$S$ 为原块的对角符号矩阵（第 $\gamma$ 项取 $(-1)^{\ell_I(\gamma)-\ell_I(\gamma_0)}$，任选同块参考点 $\gamma_0$）。则 $P^{-1}=S(P^\vee)^tS$。这是 Laurent 多项式环中的矩阵等式。
+\record{V-dualHecke}{Vogan IV, Prop. 13.12, Lem. 13.7(3), Thm. 13.13(a), pp. 1050--1051}{vogan.dualPolynomialInverse}
+\evidence{source}
+\audit{长度只以差进入。此处的输入是已经配对的算子模；将其用于非整参数的表示重数还需两侧的 12.16。}
+\end{theorem}
+
+\begin{proofnote}{V-dualHecke}{reference}
+\uses{V-dualParameters,V-canonicalPolynomial,V-dualGenerator}
+采用 IV 命题 13.12 的配对，识别一侧 Hecke 模的带符号对偶与另一侧的参数模。此识别须验证简单算子与对偶算子相容；原文的根型比较及引理 13.7(3) 提供这一输入。对偶基的变换矩阵取逆转置，相容性把两侧规范元对应起来，由三角次数界保证唯一。将识别标准基时的长度符号写成 $S$，即 IV 定理 13.13(a) 的公式。该步骤依赖实际模的交织，不能由同块的基变换单独得到。
+\end{proofnote}
+
+\begin{corollary}[单侧整性的转置判据]\label{V-oneSidedDuality}
+\uses{V-dualParameters,V-dualHecke,V-rationalSpan,V-inverse}
+给定 IV §2 的任意非奇异块 $B$，令 $d:B\to B^\vee$ 为定理 11.9 的配对，$B^\vee$ 取该定理构造的非奇异整块。对 $B$ 的形式多项式有
+\[
+ P^B_{\delta,\gamma}(1)=[I^\vee_{d\delta}:J^\vee_{d\gamma}].
+\]
+因此其在一处的数值为非负整数。若进一步 $R\cap\mathrm{span}_{\mathbb Q}(R_\lambda)=R_\lambda$，由 IV 定理 12.17 才可在原侧直接以带符号的 $P^B(1)$ 写出简单类的标准展开。特别地，IV 定理 1.15 的有限维中心特征假设保证该步成立。
+\record{V-oneSidedDuality}{Vogan IV, (1.1)--(1.3), Thms. 11.9(a--d), 12.17, 13.13(a); one-sided specialization}{vogan.evaluateViaIntegralDual}
+\evidence{derived}
+\audit{下标 $\delta$ 指原侧标准行，却指对偶侧标准列；$\gamma$ 指原侧简单列，却指对偶侧简单行。本条单侧推论只需要 11.9 给对偶侧的整性，初始块可以非整。}
+\end{corollary}
+
+\begin{proofnote}{V-oneSidedDuality}{complete}
+\uses{V-dualParameters,V-dualHecke,V-rationalSpan,V-inverse}
+用 $d$ 同时排列两块，写 $S$ 为以参考点为原点的长度符号对角矩阵。长度差在两端相反，故这两个符号矩阵相等且 $S^2=1$。13.13(a) 的形式等式为 $(P^B)^{-1}=S(P^\vee)^t S$。令 $u=1$，再求逆转置，得到 $(P^B(1))^t=S(P^\vee(1))^{-1}S$。另一方面，11.9(a) 保证对偶块整，12.17 在该侧给 $M^\vee=SP^\vee(1)S$。由同块换基 $m^\vee=(M^\vee)^{-1}$；合并即 $m^\vee=(P^B(1))^t$。这一串等式没有代入原块的特征标猜想；原块也满足 12.17 时，再代入 $M^B=S P^B(1)S$ 即可。对特殊化数值的重数解释本身不提供每一分次的组成重数。
+\end{proofnote}
+
+\begin{theorem}[特征标与重数的块对偶]\label{V-dual}
+\uses{V-inverse,V-dualParameters,V-rationalSpan}
+在 IV 定理 1.15 中，$B$ 的中心特征等于某有限维表示的中心特征。对上条双射 $d$，写 $M^B_{\delta,\gamma}$ 为 $[J_\gamma]$ 用标准类展开时 $[I_\delta]$ 的系数，$m^{B^\vee}_{d\gamma,d\delta}=[I_{d\delta}:J_{d\gamma}]$。则 $M^B_{\delta,\gamma}=(-1)^{\ell_I(\delta)-\ell_I(\gamma)}m^{B^\vee}_{d\gamma,d\delta}$，并有交换两块的相应公式。对一般非奇异参数，13.13(a) 先识别形式多项式矩阵的逆；13.13(b) 的表示论解释另要求两侧成立 12.16。
+\record{V-dual}{Vogan IV, (1.1)--(1.3), Thms. 1.15, 11.9, 12.17 and 13.13}{vogan.dual}
+\evidence{source}
+\audit{行列互换来自对偶模上的配对。同一块的基变换求逆见 V-inverse。两侧的表示论公式只在其各自的适用域内代入。}
+\end{theorem}
+
+\begin{proofnote}{V-dual}{complete}
+\uses{V-dualHecke,V-inverse,V-rationalSpan}
+用 $d$ 拉回对偶块的参数，使两个方阵使用同一组下标。相应参数的长度差互为相反数，故以同一参考参数固定两个对角符号时有 $S^\vee=S$。令 $M,m$ 和 $M^\vee,m^\vee$ 分别为两块按 V-inverse 方向所写的矩阵。原文 12.16 在两侧均成立时，有 $M=SP(1)S$、$M^\vee=S P^\vee(1) S$。由多项式逆转置得 $(P^\vee(1))^{-1}=S P(1)^t S$，故 $m^\vee=(M^\vee)^{-1}=P(1)^t$。消去 $P(1)$ 即 $M=S(m^\vee)^t S$，逐项就是所述公式，交换两块亦同。定理 1.15 的有限维中心特征情形由 11.9 配对块并由 12.17 给两侧表示论解释；一般块只允许在相应假设已经核实后作此最后代入。
+\end{proofnote}
+
+\section{穿墙复形与扩张}\label{sec:V-wallComplex}
+\begin{definition}[到壁的平移与中间子商]\label{V-wallComplex}
+\uses{V-wallAdjunction}
+在 I 第三节的非奇异中心特征 $\lambda$ 和简单整根 $\alpha$ 处，固定相邻的单壁参数 $\mu$ 及文中准许的有限维平移数据。写 $T=T_\lambda^\mu$，$T'=T_\mu^\lambda$，$\Theta_\alpha=T'T$。对不可约 $X$，以 $TX=0$ 判别 $\alpha\in\tau(X)$。若 $TX\ne0$，由两个伴随给出 $i:X\to\Theta_\alpha X$ 及 $p:\Theta_\alpha X\to X$。在下条定理的条件下，记 $U_\alpha(X)=\ker(p)/i(X)$。
+\record{V-wallComplex}{Vogan I, Def. 3.8 and Thm. 3.9; II, (2.2)--(2.4)}{vogan.wallComplex}
+\evidence{source}
+\audit{平移取广义中心特征投影。墙上选择在整根系内进行；新参数及有限维权必须可用于对应的群。}
+\end{definition}
+
+\begin{lemma}[秩一平移的两项输入]\label{V-wallInput}
+\uses{V-wallComplex}
+在 I 定理 3.7 的非奇异参数和简单整根设置，设 $X$ 简单且 $TX\ne0$。则 $TX$ 简单，两伴随的复合 $X\to T'TX\to X$ 为零，且在壁上广义中心特征的 Grothendieck 群有 $[TT'TX]=2[TX]$。
+\record{V-wallInput}{Vogan I, Prop. 3.2, Thm. 3.7(a,b), and its first character calculation, pp. 69--72}{vogan.wallRankOneInput}
+\evidence{source}
+\audit{简单性与复合为零都是秩一输入。最后的等式只断言组成因子，允许壁上非平凡扩张。}
+\end{lemma}
+
+\begin{proofnote}{V-wallInput}{reference}
+\uses{V-wallComplex}
+I 定理 3.7 把复合非零或到壁模可约归结为来回平移模分裂，从而 Casimir 元按标量作用；原文以最高权模的秩一计算排除这一可能。证明开头用平移的特征标公式计算到壁后再来回的类，得到二倍壁上类。此处引用这一秩一表示论计算；仅有两个伴随不能推出 Casimir 的作用。
+\end{proofnote}
+
+\begin{theorem}[穿墙对象的头和底]\label{V-headSocle}
+\uses{V-wallComplex}
+在 I 定理 3.9 的 Harish--Chandra 范畴，$X$ 不可约且 $\alpha\notin\tau(X)$ 时，$i$ 单、$p$ 满、$pi=0$。$\Theta_\alpha X$ 的唯一简单子模为 $i(X)$，唯一简单商由 $p$ 给出。$U_\alpha(X)$ 有限长，中心在其上按标量作用，且 $TU_\alpha(X)=0$。若令 $K_\alpha=\ker p$，则短正合列 $0\to K_\alpha\to\Theta_\alpha X\to X\to0$ 及 $0\to X\to K_\alpha\to U_\alpha(X)\to0$ 给出 $[\Theta_\alpha X]=2[X]+[U_\alpha(X)]$。
+\record{V-headSocle}{Vogan I, Thm. 3.9(a,b); II, Thm. 2.1, Def. 2.3}{vogan.wallHeadSocle}
+\evidence{source}
+\audit{证明路线是平移的双伴随及 Schur 引理，接着用平移到壁的正合性控制中层。等式在 Grothendieck 群中成立。}
+\end{theorem}
+
+\begin{proofnote}{V-headSocle}{complete}
+\uses{V-wallInput,V-wallAdjunction}
+记 $P=T'TX$。$TX$ 的恒等映射非零，故两个伴随态射 $i,p$ 非零；由 $X$ 简单分别为单、满。秩一输入给 $pi=0$。以 $K_\alpha=\ker p$ 和 $U=K_\alpha/i(X)$ 得两个短正合列，相加即得 $[P]=2[X]+[U]$。正合的 $T$ 将上式送到壁上，秩一输入的二倍公式给 $[TU]=0$；由有限长度，$TU=0$，所以 $U$ 的每个简单组成因子都被 $T$ 杀掉。
+
+双伴随和 $TX$ 的简单性给 $\operatorname{Hom}(X,P)=\operatorname{Hom}(P,X)=\mathbb C$（作为向量空间）。若简单 $Y\not\simeq X$ 出现在 $P$ 的底部或顶部，则它须为 $U$ 的组成因子，故 $TY=0$。但伴随使 $\operatorname{Hom}(Y,P)$ 与 $\operatorname{Hom}(P,Y)$ 都为零。因此最底部与头部都仅有上述一份 $X$。最后 $U$ 没有 $X$ 因子。对每个中心元 $z$，令 $d=z-\chi_X(z)$；它在 $K_\alpha$ 上的像为子模，且因其杀掉 $i(X)$ 而为 $U$ 的商。若像非零，则含一个简单子模，只能是 $X$，与 $U$ 的组成因子矛盾。故 $dK_\alpha=0$，特别地 $dU=0$。
+\end{proofnote}
+
+\begin{theorem}[穿墙子商检测一阶扩张]\label{V-wallExt}
+\uses{V-headSocle}
+在上述条件下另取有限长度模 $B$，其广义中心特征为 $\lambda$，且 $TB=0$。在 $(\mathfrak g,K)$ 模范畴中有 $\operatorname{Hom}(B,U_\alpha(X))\simeq\operatorname{Ext}^1(B,X)$。当 $B$ 简单时左侧计其在中层底部的重数。若中层完全可约，即得其组成重数。
+\record{V-wallExt}{Vogan I, Thm. 3.9(c)}{vogan.extOneWall}
+\evidence{source}
+\audit{伴随把涉及 $\Theta_\alpha X$ 的项转到壁上，短正合列的连接映射给出同构。只计底部重数的步骤无需假设整个中层半单。}
+\end{theorem}
+
+\begin{proofnote}{V-wallExt}{complete}
+\uses{V-wallAdjunction,V-headSocle}
+取 $Y=TX$ 及 $Q=T'Y/i(X)$。先证 $\operatorname{Hom}(B,T'Y)=\operatorname{Ext}^1(B,T'Y)=0$。前者由 $TB=0$ 和伴随。给定扩张 $0\to T'Y\xrightarrow{a}E\to B\to0$，经 $T$ 得同构 $Ta:T T'Y\to TE$。以 $(Ta)^{-1}$ 后接余单位 $T T'Y\to Y$；其伴随态射 $r:E\to T'Y$ 满足 $ra=1$，这是余单位的三角恒等式。故扩张分裂。于是 $0\to X\to T'Y\to Q\to0$ 的连接同态给 $\operatorname{Hom}(B,Q)\simeq\operatorname{Ext}^1(B,X)$。再用 $0\to U_\alpha(X)\to Q\to X\to0$。若有从 $B$ 到简单 $X$ 的非零态射，它必满，正合的 $T$ 将给出从零到 $TX\ne0$ 的满射。因此 $\operatorname{Hom}(B,X)=0$，从而可将 $\operatorname{Hom}(B,Q)$ 换成 $\operatorname{Hom}(B,U_\alpha(X))$。当 $B$ 简单时，其像落在底部；若整个中间层半单，此数即为相应的组成重数。此路线只用一次扩张，不要求导出范畴的伴随定理。
+\end{proofnote}
+
+\begin{theorem}[简单反射的两种作用]\label{V-wallReflection}
+\uses{V-headSocle,V-coherent}
+在 I 引理 3.11 的相干延拓表示中，记简单整反射为 $s_\alpha$。在不可约特征标类的基中，若 $\alpha\in\tau(X)$，则 $s_\alpha[X]=-[X]$；否则 $s_\alpha[X]=[X]+[U_\alpha(X)]$。后一式的附加项中，每个简单组成因子 $Y$ 均满足 $\alpha\in\tau(Y)$。因此对任意同中心特征虚类 $v$ 和满足 $\alpha\notin\tau(X)$ 的 $X$，$v$ 与 $s_\alpha v$ 在 $X$ 上的系数相同。
+\record{V-wallReflection}{Vogan I, Prop. 3.2, Def. 3.8, Lem. 3.11(a--c)}{vogan.simpleReflectionCharacter}
+\evidence{source}
+\audit{此处相干作用为穿墙作用在 Grothendieck 群上减去恒等。比较 Hecke 正规化时须先固定生成元。}
+\end{theorem}
+
+\begin{proofnote}{V-wallReflection}{complete}
+\uses{V-headSocle,V-coherent}
+I 命题 3.2(b) 的相干延拓特征标公式给 $s_\alpha[X]=[T'TX]-[X]$。若 $TX=0$，右边即为 $-[X]$；若 $TX\ne0$，利用已得的两条短正合列代入得到 $[X]+[U_\alpha(X)]$。正合的 $T$ 杀掉后项的全部组成因子。于是对每个基向量 $[Y]$，差 $s_\alpha[Y]-[Y]$ 都由被 $T$ 杀掉的简单类生成；线性延拓至虚类便给出余下的系数不变性。此推导不需要 $U_\alpha(X)$ 完全可约。
+\end{proofnote}
+
+\begin{theorem}[穿墙半单性蕴含扩张奇偶约束]\label{V-extParity}
+\uses{V-headSocle}
+设 $G$ 为 II 定理 7.2 所用的线性实群。假设 II 猜想 2.5 对 $G$ 及各 $\theta$ 稳定抛物的 Levi 因子成立。取同一正则无穷小特征的不同正则伪字符参数 $\gamma_1,\gamma_2$，并依该定理取长度顺序 $\ell(\gamma_1)\ge\ell(\gamma_2)$。若 $\operatorname{Ext}^1_{(\mathfrak g,K)}(J_{\gamma_1},J_{\gamma_2})\ne0$，则整长度 $\ell_I(\gamma_1)-\ell_I(\gamma_2)$ 为奇数。对正则整参数，长度的加法常数对该差没有影响。
+\record{V-extParity}{Vogan II, Conj. 2.5, Thm. 7.2(b), printed pp. 807--808 and section 7}{vogan.conditionalExtParity}
+\evidence{conditional}
+\audit{原证明借幂零根基上同调和穿墙精确列；这里明确保留 Levi 的半单性前提，不能由一条 Hecke 递推反推出扩张分裂。}
+\end{theorem}
+
+\begin{proofnote}{V-extParity}{reference}
+\uses{V-headSocle}
+采用 II 定理 7.2(b) 的归约。其直接输入还包括对 $G$ 与每个所用 Levi 的猜想 2.5，以及两参数的长度顺序。原文在上同调长正合列中利用中间子商的分裂来归纳；出现一个非零的一次扩张，便受到相邻次数的 Levi 组成因子的奇偶限制。以定义 7.1 的整长度衡量，这给出两个长度差为奇数。此处引用原文的归纳，不把这个已经使用半单性的结论反用为半单性的证明。
+\end{proofnote}
+
+\begin{theorem}[稳定抛物的上同调特征标公式]\label{V-eulerLevi}
+\uses{H-length,C-regularity}
+在 II 第八节的群类中取 $\theta$ 稳定抛物子代数 $\mathfrak q=\mathfrak l+\mathfrak u$ 及相应实 Levi $L$，$X$ 为有限长度的 Harish--Chandra 模。各 $H^j(\mathfrak u,X)$ 有可定义全局特征标的有限长度 $(\mathfrak l,L\cap K)$ 模结构。对 $L$ 内在 $G$ 正则的元素 $x$，以 $D_{\mathfrak u}^*(x)$ 表示余链因子 $\sum_j(-1)^j\operatorname{tr}(x\mid\bigwedge^j\mathfrak u^*)$，则 $D_{\mathfrak u}^*(x)\Theta_X(x)=\sum_j(-1)^j\Theta_{H^j(\mathfrak u,X)}(x)$。
+\record{V-eulerLevi}{Vogan II, Cor. 4.3, Thm. 8.1, p. 855}{vogan.thetaStableEulerCharacter}
+\evidence{source}
+\audit{实抛物上的 Osborne 公式在本书用同调及相应行列式；此处取余链的对偶外幂。迁移到另一套幂零根基和左右作用时须同步换分母。}
+\end{theorem}
+
+\begin{proofnote}{V-eulerLevi}{reference}
+\uses{C-regularity,H-length}
+先按 II 推论 4.3 保证各阶幂零上同调有可取特征标的有限长度 Levi 模结构。余链第 $j$ 项的有限维因子为 $\bigwedge^j\mathfrak u^*$，故交错因子的函数为 $\det(1-\mathrm{Ad}(x)\vert_{\mathfrak u^*})$，在 $\mathfrak u^*$ 上取对偶作用。把 $G$ 的特征标径直当成 $L$ 模的迹有容许性障碍。原文定理 8.1、引理 8.2 及推论 8.3 在 Cartan 上比较指数并利用特征标的匹配；此处依赖它们在正则集上识别交错和。
+\end{proofnote}
+
+\begin{theorem}[几何推拉的分次 Grothendieck 模]\label{V-geometricModule}
+\uses{V-icDegrees,X-simple}
+改取复连通约化代数群、全纯对合及固定群的有限指标代数子群 $K$。在有理系数的 $K$ 等变导出范畴中，取所有轨道简单 IC 对象的有限直和、直和因子及整数移位生成的加性范畴。沿极小抛物投影作推拉，得到几何 Hecke 范畴的右作用；取按直和关系定义的分裂 Grothendieck 群，连同由移位给出的参数，所得右 Hecke 模同构于 Lusztig--Vogan 模。
+\record{V-geometricModule}{Larson--Romanov, arXiv 2203.09007v2, Thms. 1.2.1, 4.1.3, secs. 1.1--1.2, 4.1--4.3}{vogan.geometricHeckeModule}
+\evidence{source}
+\audit{文献定理。这一步在复旗簇上解释分次系数。文中关于等变超上同调全忠实的定理 1.3.1 另限平凡块；整个加性范畴的分裂 Grothendieck 群不记录 HC 范畴内的扩张类。}
+\end{theorem}
+
+\begin{proofnote}{V-geometricModule}{reference}
+\uses{V-icDegrees,X-simple}
+在复旗簇上，沿 $G/B\to G/P_s$ 作推拉给每个简单反射的卷积作用。Larson--Romanov 定理 4.1.3 按稳定子局部系统的根型检验其分次特征标满足 Hecke 模的规则，对轨道顺序用 IC 限制的三角性识别基。由源范畴的直和及移位分别读出加法及分次变量，即得所述分裂 Grothendieck 群。本条引用分解定理和根型检验；推拉的几何定义独自还不能断言所有分解重数。
+\end{proofnote}
+
+\begin{theorem}[墙上伴随的平移]\label{V-wallAdjunction}
+\uses{V-translate}
+设正则参数与同一室闭包的单壁参数之间由可积有限维表示 $F$ 的极端权连接，用彼此对偶的有限维张量因子定义到壁与离壁的平移函子 $T,T'$。在有限长度广义无穷小特征范畴中两者正合，且 $T$ 既为 $T'$ 的左伴随也为其右伴随。若 $TX=0$，则 $\Theta_\alpha X=0$；否则对 $TX$ 的恒等映射用两次伴随，得到定义墙复形的两个自然映射。
+\record{V-wallAdjunction}{Vogan, The Kazhdan--Lusztig conjecture for real reductive groups, (8.1)--(8.7), Prop. 8.5, pp. 258--259}{vogan.translationBiadjunction}
+\evidence{derived}
+\audit{有限维张量具有左右对偶，中心的直和投影与对应直和因子的包含左右伴随。所需极端权未在原群积分时，文献允许另过覆盖，此时须记录群改变。伴随本身不推出复合为零。}
+\end{theorem}
+
+\begin{proofnote}{V-wallAdjunction}{complete}
+\uses{V-translate}
+以 $E$ 表示到壁所用的有限维模，反向用 $E^*$。对两个广义中心特征不同的有限长度模，任一态射在各中心分量上为零；故取某分量既左伴随又右伴随于该分量的包含。张量 $E$ 的两个伴随都是张量 $E^*$，其中一个伴随用有限维自然同构 $E^{**}\simeq E$。把这两组伴随按包含、张量、投影的次序复合，得到 $T\dashv T'$ 和 $T'\dashv T$；每步正合，故两个平移正合。若 $TX=0$ 则 $T'TX=0$。若 $TX\ne0$，将 $\mathrm{id}_{TX}$ 用两个 Hom 伴随分别转回，所得态射正是 $X\to T'TX$ 和 $T'TX\to X$。这里不需要半单性或一种奇异参数的分类。
+\end{proofnote}
+
+\begin{theorem}[用一次扩张检验中间子商是否半单]\label{V-splittingTest}
+\uses{V-headSocle}
+在一个有限长度的阿贝尔范畴内，设 $U=U_\alpha(X)$，$\mathcal S$ 为其简单组成因子的同构类。若每对 $S,T\in\mathcal S$ 均满足 $\operatorname{Ext}^1(S,T)=0$，则 $U$ 是简单对象的直和。此命题适用于包含这些核、商及有限直和的精确中心特征模范畴，Ext 在同一范畴内取。
+\record{V-splittingTest}{Elementary finite-length criterion; applied to the middle cohomology of Vogan II, Def. 2.3}{vogan.wallSplittingCriterion}
+\evidence{derived}
+\audit{这是充分条件，包含 $S=T$。II 的 7.2(b) 仅讨论不同的简单对象，且该定理的前提已经包括墙半单性，不能再用它证明该前提。}
+\end{theorem}
+
+\begin{proofnote}{V-splittingTest}{complete}
+\uses{V-headSocle}
+对组成因子均属 $\mathcal S$ 的有限长度对象 $M$ 按长度归纳。长度零时结论成立。否则取简单商 $S$，设核为 $N$；由归纳 $N=\bigoplus_j T_j$，各 $T_j\in\mathcal S$。扩张类属于 $\operatorname{Ext}^1(S,N)=\bigoplus_j\operatorname{Ext}^1(S,T_j)$，此处为有限直和，各项按假设为零。故 $M\to S$ 有截面，$M\simeq N\oplus S$。取 $M=U_\alpha(X)$ 即得结论。当只掌握 Grothendieck 类时，这一步无法判定扩张类。例如复数代数 $\mathbb C[t]/(t^2)$ 的正则模和两个平凡简单模的直和有同样的组成重数；前一模上 $t$ 的秩为一，后一模上为零。
+\end{proofnote}
+
+\begin{theorem}[条件的 Levi 上同调半单性]\label{V-leviCohomology}
+\uses{V-headSocle}
+在 II 定理 7.2 的线性群、正则伪字符及 $\theta$ 稳定抛物 $\mathfrak q=\mathfrak l+\mathfrak u$ 的设置中，假设墙半单性对 $G$ 和有关的所有 $\theta$ 稳定抛物 Levi 因子成立，则 $H^i(\mathfrak u,J_\gamma)$ 作为原文 Levi 模完全可约。对该定理 (d) 准许的简单整根，若 $J_\delta$ 出现在 $U_\alpha(J_\gamma)$，则 $\ell_I(\delta)-\ell_I(\gamma)$ 为奇数。
+\record{V-leviCohomology}{Vogan II, Conj. 2.5, Def. 7.1 and Thm. 7.2(c,e), p. 840}{vogan.conditionalLeviCohomology}
+\evidence{conditional}
+\audit{条件命题。对非线性群，II 第七节开头明确指出所用的奇偶规范存在障碍。组成因子的奇偶性缺少自扩张信息，不能单独给出 V-splittingTest 的假设。}
+\end{theorem}
+
+\begin{proofnote}{V-leviCohomology}{reference}
+\uses{V-headSocle}
+II 定理 7.2 先固定 $\theta$ 稳定抛物，然后按群维数及参数长度进行双重归纳。可分裂的墙子商允许将一个不可约直和项从整个墙对象的上同调中分离。(c) 给各阶 Levi 模完全可约，(e) 在 (d) 的适用根型下给中间子商组成因子的奇偶条件。对有限长度模随意取组成列只会给 Euler 和，故本条实际调用原文的半单性及归纳前提。
+\end{proofnote}
+
+\begin{lemma}[把墙上的分裂搬回表示范畴]\label{V-wallTransport}
+\uses{V-wallComplex}
+设 $\Phi$ 是从正则参数模范畴到另一个阿贝尔范畴的正合全忠实函子。对给定有限长度简单模 $X$，若已经构造比较同构，将 $\Phi$ 作用于 $X\to T'TX\to X$ 所得复形识别为目标范畴中的墙复形（容许两个微分分别乘非零标量），则 $\Phi(U_\alpha(X))$ 同构于目标复形的中间上同调。若目标中层半单，则 $U_\alpha(X)$ 半单。
+\record{V-wallTransport}{Exact comparison of the wall complex in Vogan II, Def. 2.3; elementary abelian category argument}{vogan.wallTransport}
+\evidence{derived}
+\audit{所需资料是复形的两张实际态射和适用范畴上的全忠实性。只给两端对象、Grothendieck 类或分次重数时，函子层面的比较仍待建立。}
+\end{lemma}
+
+\begin{proofnote}{V-wallTransport}{complete}
+\uses{V-wallComplex}
+正合性给 $\Phi(\ker p)=\ker\Phi(p)$、$\Phi(i(X))=\operatorname{im}\Phi(i)$，并与商相容。目标微分乘非零标量不改变像与核，因而得到两中层的同构。取 $U$ 的任意子对象 $a:A\hookrightarrow U$；若 $\Phi(U)$ 半单，则有 $r:\Phi(U)\to\Phi(A)$ 满足 $r\Phi(a)=1$。全性给出原像 $r_0$，忠实性给 $r_0a=1$。所以每个子对象都为直和因子；对有限长度取一简单子对象并归纳其补，即得完全可约。这一步无需 $\Phi$ 在整个目标范畴本质满。
+\end{proofnote}
+
+\begin{theorem}[整无穷小特征的墙中层完全可约]\label{V-wallSemisimplicity}
+\uses{V-wallComplex,V-headSocle,V-ic}
+取 III §2 的实群（实定义约化代数群实点的有限指标子群）及该文固定的有限维不可约表示 $F$。设不可约 Harish--Chandra 模 $X$ 的无穷小特征与 $F$ 相同；对简单整根 $\alpha\notin\tau(X)$，相邻单壁的伴随复形的中间子商 $U_\alpha(X)$ 完全可约。因此它的简单组成因子及其重数已由底部决定。对任一壁上平移为零的简单模 $B$，其重数等于 $\dim\operatorname{Ext}^1(B,X)$。
+\record{V-wallSemisimplicity}{Vogan III, Cor. 7.18, p. 413; compare I, Conj. 3.15, and II, Conj. 2.5}{vogan.wallSemisimplicity}
+\evidence{source}
+\audit{原文确认 I 的猜想在此整特征群类成立。超出 III 的非整参数、不能满足群积分条件的平移和非线性覆盖须另证；将别种墙函子搬运到同一结论须核对两张伴随态射。}
+\end{theorem}
+
+\begin{proofnote}{V-wallSemisimplicity}{reference}
+\uses{V-wallExt,V-ic}
+III 推论 7.18 直接处理同一 $U_\alpha(X)$。采用作者第七节的秩一归纳，(7.5) 区分低长度参数的中层半单性与多项式比较两个归纳断言；记 $A(m)$ 表示长度严格小于 $m$ 的半单性，$B(m)$ 表示长度至多 $m$ 的两种多项式相等。原文引理 7.13 由 $A(m)$ 与 $B(m-1)$ 推出 $B(m)$；(7.14) 由 $A(m)$ 与 $B(m)$ 推出 $A(m+1)$。初始的 $A(0)$ 为空，在原文的递推中使用推论 7.2 和引理 7.15。采用这些有长度界的引理才可推出 7.18，不需预设所有中层半单。半单时，简单 $B$ 的组成重数等于其到底部的 Hom 维数；由 V-wallExt 即得最后的扩张公式。此处采用 7.18 的书面证明。p.385 所述 Beilinson--Bernstein 用分解定理的另一证明未在该附记展开。
+\end{proofnote}
+
+这里以线性实群定理建立整参数基准。非整墙与非交换 Cartan 表示移到第十三章，必须更换算子输入并保留参数族。
+
+\section{抛物根基与 Borel 同调}\label{sec:V-nestedHomology}
+
+\begin{lemma}[抛物根基的分次比较]\label{V-nestedHomology}
+\uses{L-coinvariants}
+在复约化 Lie 代数中取抛物 $\mathfrak q=\mathfrak l\oplus\mathfrak u$ 和 Levi 的 Borel 根基 $\mathfrak v$。则 $\mathfrak n=\mathfrak v\ltimes\mathfrak u$ 为全代数的 Borel 根基。对任一 $\mathfrak q$ 模 $M$ 有同调谱序列
+\[
+ E^2_{p,q}=H_p(\mathfrak v,H_q(\mathfrak u,M))\Longrightarrow H_{p+q}(\mathfrak n,M),
+ \qquad d_r:E^r_{p,q}\longrightarrow E^r_{p-r,q+r-1}.
+\]
+保持分解且与系数相容的群等变地作用于此谱序列。
+\record{V-nestedHomology}{Hochschild--Serre homology sequence; filtration of Chevalley--Eilenberg chains}{vogan.nestedHomology}
+\evidence{derived}
+\audit{比较 III 定理 7.3 还须使用该定理的旗、有限维模与相容 Cartan 型。双复形的存在不足以保证第二页退化。}
+\end{lemma}
+
+\begin{proofnote}{V-nestedHomology}{complete}
+用至多含 $p$ 个 $\mathfrak v$ 因子的外积过滤 $\bigwedge^k\mathfrak n\otimes M$。根基 $\mathfrak u$ 是理想，$\mathfrak v$ 是子代数，微分分成保持 $p$ 和降 $p$ 一步的两项。前者是 $\mathfrak u$ 的链微分，差外积排序的符号，故第一页为 $\bigwedge^p\mathfrak v\otimes H_q(\mathfrak u,M)$。后者含 $\mathfrak v$ 对 $M$ 的作用与混合括号在外幂上的导子作用，正是商代数同调微分，再取同调得第二页。每个总次数上过滤有限，极限页给出总同调的关联分次。相容等变性由链构造的自然性成立。
+\end{proofnote}
+
+\begin{lemma}[同调改作上同调的行列式字符]\label{V-parabolicDualDegree}
+\uses{V-nestedHomology}
+置 $a=\dim_{\mathbb C}\mathfrak u$。有 Levi 等变同构
+\[
+ H_j(\mathfrak u,M)\simeq H^{a-j}(\mathfrak u,M\otimes\det\mathfrak u)
+ \simeq H^{a-j}(\mathfrak u,M)\otimes\det\mathfrak u .
+\]
+行列式线为 $\bigwedge^a\mathfrak u$，Levi 在其上按伴随作用的行列式作用。
+\record{V-parabolicDualDegree}{Chevalley--Eilenberg exterior pairing for a finite-dimensional nilpotent radical}{vogan.parabolicDualDegree}
+\evidence{derived}
+\audit{根基在自己的顶外幂上平凡，Levi 的中心在同一条线上可有非平凡字符。若只给 Lie 代数模，等变性仅对 Levi 代数断言。}
+\end{lemma}
+
+\begin{proofnote}{V-parabolicDualDegree}{complete}
+完美外积配对将 $A\otimes m\in\bigwedge^j\mathfrak u\otimes M$ 送至 $B\mapsto m\otimes(B\wedge A)$，其中 $B\in\bigwedge^{a-j}\mathfrak u$。取一组基，在上链微分中展开系数作用与输入括号。作用于 $m$ 的项给链微分中删去一个因子的项；将伴随作用沿外积按导子展开，两两括号项与链微分的括号项对应，作用于顶外幂的迹项为 $\operatorname{tr}(\operatorname{ad}X|\mathfrak u)=0$，因为 $X\in\mathfrak u$ 的作用幂零。外积排序使两个微分至多差只依次数的整体符号，可从端点逐次调整配对的符号。配对自然，故诱导的同构保留给定的 Levi 作用。第二个同构逐项将根基作用平凡的行列式线提出。
+\end{proofnote}
+
+\begin{proposition}[秩一 Levi 的两个边项]\label{V-twoColumnHomology}
+\uses{V-nestedHomology,V-parabolicDualDegree}
+设 $\mathfrak v=\mathbb C e_\alpha$，记 $M_i=H_i(\mathfrak u,M)$，$M_{-1}=0$。有保持上述数据的 Cartan 等变短正合列
+\[
+0\longrightarrow M_i/e_\alpha M_i\longrightarrow H_i(\mathfrak n,M)
+\longrightarrow\mathfrak v\otimes\ker(e_\alpha|M_{i-1})\longrightarrow0 .
+\]
+如以 $\mathfrak u$ 上同调表达，$M_i$ 应换成 $H^{a-i}(\mathfrak u,M)\otimes\det\mathfrak u$。
+\record{V-twoColumnHomology}{Two-column Hochschild--Serre filtration; one-dimensional Lie algebra homology}{vogan.twoColumnHomology}
+\evidence{derived}
+\audit{右端保留一维根线及其完整的 Cartan 作用。短正合列的存在不指定自然分裂。}
+\end{proposition}
+
+\begin{proofnote}{V-twoColumnHomology}{complete}
+第二页仅有 $p=0,1$ 两列。一维代数的链微分为 $e_\alpha\otimes m\mapsto e_\alpha m$，两列分别为余核和带根线的核。对 $r\ge2$ 每个微分的源或目标越界，极限页等于第二页。总次数 $i$ 的零列是过滤的子空间，第一列是商空间。应用行列式配对得上同调写法。
+\end{proofnote}
+
+\begin{corollary}[秩一 Levi 的 KLV 边项公式]\label{V-rankOneLeviParity}
+\uses{V-twoColumnHomology,V-borelMultiplicity}
+兼取 III 定理 7.3 的整特征数据，令 $M=X(\delta)$、$L=L_{\gamma,x}$、$d=\operatorname{codim}Q_\delta$。要求其 Borel 细化上述抛物，$\dim\mathfrak v=1$，指定 Cartan 对保持分解，且在前条短正合列上 $\operatorname{Hom}_{(\mathfrak h,H\cap K)}(-,L)$ 正合。记 $h_L(B)$ 为此 Hom 的维数。则
+\[
+h_L(M_i/e_\alpha M_i)+h_{L\otimes\mathfrak v^*}(\ker(e_\alpha|M_{i-1}))
+   =[u^{(i-d)/2}]P_{\gamma,\delta}(u).
+\]
+若该系数为零，两个边项的指定重数分别为零。
+\record{V-rankOneLeviParity}{Vogan III, Thm. 7.3, pp.407--408; two-column comparison here}{vogan.rankOneLeviParity}
+\evidence{conditional}
+\audit{相应 Cartan 范畴半单是这里 Hom 正合的充分条件。广义权空间可能有非平凡扩张。公式检验根算子的余不变量和原向量，未直接给任意简单 Levi 模的组成重数。}
+\end{corollary}
+
+\begin{proofnote}{V-rankOneLeviParity}{complete}
+对两列短正合列取给定的商向 Hom。因假设正合，两端维数之和给中项维数。将一维根线从定义域移到目标后需张它的对偶。中项维数由 III 定理 7.3 给出，指数非整数或为负时系数取零。两项非负，系数消失使二者同时消失。
+\end{proofnote}
+
+\begin{example}[紧型 $A_2$ 的两列计算]\label{V-suThreeBorelTest}
+\uses{V-twoColumnHomology}
+取紧群 $SU(3)$ 的复化、平凡系数及上三角 Borel，记 $\alpha=e_1-e_2$、$\beta=e_2-e_3$。对块 $(2,1)$ 的标准抛物，$H_i(\mathfrak n,\mathbb C)$ 在 $i=0,1,2,3$ 的权集依次为 $\{0\},\{\alpha,\beta\},\{2\alpha+\beta,\alpha+2\beta\},\{2\alpha+2\beta\}$，各权重数一。
+\record{V-suThreeBorelTest}{Direct matrix-unit computation in type A2}{vogan.suThreeBorelTest}
+\evidence{derived}
+\audit{抛物根基第一同调的权 $\alpha+\beta$ 在 Borel 第一同调中不出现。这里紧环面作用可分解为权空间。}
+\end{example}
+
+\begin{proofnote}{V-suThreeBorelTest}{complete}
+$\mathfrak u$ 是 $E_{23},E_{13}$ 张成的交换理想，其同调即外幂。$E_{12}$ 将 $E_{23}$ 送至 $E_{13}$，在 $1,E_{13},E_{23}\wedge E_{13}$ 上为零。故零列在总次数 $0,1,2$ 分别贡献权 $0,\beta,\alpha+2\beta$；第一列在总次数 $1,2,3$ 分别贡献权 $\alpha,2\alpha+\beta,2\alpha+2\beta$。按总次数合并即得结果。
+\end{proofnote}
+
+\section{对偶 Hecke 算子与相干延拓的胞腔}\label{sec:V-dualGenerator}
+
+\begin{lemma}[简单 Hecke 算子的带符号转置]\label{V-dualGenerator}
+\uses{V-dualParameters}
+取 IV 定理 11.9(a--d) 的配对，用 $d$ 排列两个标准基。在 $A=\mathbb Z[u,u^{-1}]$ 上采用列向量，设 $S$ 的第 $\gamma$ 个对角项为 $(-1)^{\ell_I(\gamma)-\ell_I(\gamma_0)}$，两侧长度差互为相反数。写 $T_s$ 为 IV 定义 12.3 的原块算子，$T_s^\vee$ 为对偶块上对应简单反射的算子。则
+\[
+ T_s^\vee=(u-1)I-ST_s^t S.
+\]
+这里 $t$ 是普通矩阵转置。由此，在 $u=1$ 时简单反射的形式 Hecke 算子在两端交换 $+1$ 和 $-1$ 特征重数（取有理系数）。
+\record{V-dualGenerator}{Vogan IV, Def. 13.3(b--d), p.1046, Prop. 13.10(a--b), pp.1049--1050}{vogan.signedTransposeGenerator}
+\evidence{source}
+\audit{定义 13.3 先构造抽象对偶，命题 13.10(b) 才按 cross action 和 Cayley 根型识别真实对偶参数模的算子。此处不需要两端的表示论重数公式。}
+\end{lemma}
+
+\begin{proofnote}{V-dualGenerator}{complete}
+在标准基上 IV 定义 13.3(b) 的配对乘以全块一个常数符号后为 $x^tSy$。故相对于此配对的转置是 $ST_s^tS$。定义 13.3(d) 用 $(u-1)I$ 减去该转置，命题 13.10(b) 的算子识别即给所述公式。可独立检验二次关系：$T_s^2=(u-1)T_s+uI$ 使右边也等于 $-u(ST_s^tS)^{-1}$，从而满足同一 Hecke 二次关系。取 $u=1$，真实对偶算子与 $-T_s(1)^t$ 相似；因二次多项式在有理数域有相异根 $\pm1$，两特征空间维数相应交换。
+\end{proofnote}
+
+\begin{proposition}[标准到简单基的配对与群元逆序]\label{V-coherentDualPairing}
+\uses{V-dualGenerator,V-dualHecke,V-rationalSpan}
+仍取上述配对，假设 IV 的表示论公式 12.16 在两端均成立，例如两端均在定理 12.17 的范围内。记 $Z(B)$ 为以简单类或标准类为整基的块 Grothendieck 群，$t_B$ 为 IV 定义 14.4 的整 Weyl 群相干延拓作用。在标准基上以 $S$ 为配对矩阵，在简单基上同样有 $\langle J_\gamma,J^\vee_{d\delta}\rangle=S_{\gamma\gamma}\mathbf1_{\gamma=\delta}$。对每个整 Weyl 群元 $w$，有
+\[
+ \langle t_B(w)x,y\rangle=\operatorname{sgn}(w)\langle x,t_{B^\vee}(w^{-1})y\rangle.
+\]
+\record{V-coherentDualPairing}{Vogan IV, Lem. 14.5(a--b), p.1052, Cor. 14.9(b), p.1054; verification in standard coordinates}{vogan.coherentDualPairing}
+\evidence{conditional}
+\audit{整长度 $\ell_I$ 标记块参数，$\operatorname{sgn}(w)$ 是 Weyl 群的符号。配对是双线性配对。群元的逆来自对一串简单反射依次转置。}
+\end{proposition}
+
+\begin{proofnote}{V-coherentDualPairing}{complete}
+两侧都按标准模为行、简单模为列，写 $P=P^B(1)$、$P'=P^{B^\vee}(1)$。12.16 给两侧换基分别为 $SPS,SP'S$。因 $P^{-1}=S(P')^tS$，新配对矩阵 $(SPS)^tS(SP'S)=S$。IV 引理 14.5(a) 在标准基上的特殊化映射将 $\gamma$ 乘长度符号送至其标准类，并将 $-T_s$ 换成 $t_B(s)$；故 $t_B(s)=-ST_s(1)S$，对偶端亦然。代入前条得 $t_{B^\vee}(s)=-S t_B(s)^t S$，即任意一端的简单反射转移至另一端时产生负号。对一个既约表达式逐因子转移，阅读次序反转即 $w^{-1}$，符号相乘为 $\operatorname{sgn}(w)$。
+\end{proofnote}
+
+\begin{corollary}[双胞腔的逆序与逆否表示]\label{V-cellOpposition}
+\uses{V-coherentDualPairing}
+保留前条的两侧假设。在简单基上，若某简单反射作用于 $J_\gamma$ 的展开中 $J_\delta$ 有非零系数，规定 $\delta\preceq\gamma$，并取传递自反闭包。双胞腔是互有此关系的等价类。则 $\delta\preceq_B\gamma$ 当且仅当 $d\gamma\preceq_{B^\vee}d\delta$。对每个胞腔 $\mathcal C$，以其下闭包的整线性包除以严格在它之下的胞腔之包，得表示 $V_{\mathcal C}$，且
+\[
+ V_{\mathcal C}\simeq (V_{d\mathcal C})^*\otimes\operatorname{sgn}.
+\]
+\record{V-cellOpposition}{Vogan IV, Def. 14.6, pp.1052--1053 and Cor. 14.9(a--c), p.1054}{vogan.doubleCellOpposition}
+\evidence{conditional}
+\audit{此处的胞腔序由相干延拓的简单基系数生成。它与用于规范多项式的参数三角序各有定义。}
+\end{corollary}
+
+\begin{proofnote}{V-cellOpposition}{complete}
+以简单反射代替定义 14.6 中的所有群元得到同一传递闭包：积的一个矩阵元非零，就至少有一串非零简单反射矩阵元相连。相干配对在简单基上逐项对角且对角项为单位，前条的简单反射公式将每个非零系数对应到对偶端交换下标的非零系数。故每条边及其有向路径均反转，得到逆序双射。下闭包及其严格下部均为不变子群，商以胞腔自身为自由基。把本胞腔的下闭包与对偶胞腔的下闭包相配，指标能相遇处恰为本胞腔；两端的严格下部均配为零。所诱导的整配对有单位对角，因而完美。在商上再用前条的群元公式便得带符号的逆否表示。
+\end{proofnote}
+
+\section{用反占优权筛取 Levi 重数}\label{sec:V-antidominantKostant}
+
+\begin{lemma}[有限维 Levi 模的 Borel 同调权]\label{V-antidominantKostant}
+\uses{V-nestedHomology}
+取连通复约化 Levi 群 $L$，取 Borel 正系、极大环面 $T$、正幂零根基 $\mathfrak v$，记 $w_0^L$ 为最长元、$\rho_L$ 为正根半和。若 $E_\lambda$ 为最高权 $\lambda$ 的有限维简单有理 $L$ 模，置 $\lambda^\star=-w_0^L\lambda$。则在 $H_p(\mathfrak v,E_\lambda)$ 中，权为 $\rho_L-w(\lambda^\star+\rho_L)$，每个长度 $p$ 的 $w\in W_L$ 各贡献一个一维权空间。在闭反占优室中，只有 $p=0$ 的最低权 $w_0^L\lambda$ 可以出现。
+\record{V-antidominantKostant}{Kostant, Lie Algebra Cohomology and the Generalized Borel-Weil Theorem, Thm. 5.14, pp.362--363, Cor. 5.15, p.364; dualized here}{vogan.kostantHomologyTest}
+\evidence{source}
+\audit{这是 $\mathfrak v$ 同调，正负号按所选正 Borel。$L$ 的中心在公式中仍按原中心字符作用。若系数是无限维不可约 Levi 模，须另行分析。}
+\end{lemma}
+
+\begin{proofnote}{V-antidominantKostant}{complete}
+对有限维链复形逐项取线性对偶，得到系数为 $E_\lambda^*$ 的 $\mathfrak v$ 上链复形，作用按逆否规范。该系数最高权为 $\lambda^\star$。Kostant 的定理 5.14 与推论 5.15 在 Borel 情形给第 $p$ 次上同调权 $w(\lambda^\star+\rho_L)-\rho_L$，重数一。此处引用该有限维公式；约化中心的字符沿两次对偶保留。再取对偶即得同调权。若 $w\ne1$，严格占优的 $\lambda^\star+\rho_L$ 被送出占优室，至少在一个简单余根上有负配对。因此 $\rho_L-w(\lambda^\star+\rho_L)$ 在该余根上取正值，与反占优不容。$w=1$ 时所得权恰为 $-\lambda^\star$。
+\end{proofnote}
+
+\begin{proposition}[单个权上的谱序列退化]\label{V-antidominantEdge}
+\uses{V-antidominantKostant,V-nestedHomology}
+在根基分次比较的设置中，设 $T$ 在全部链项上按有理权分解且行动相容，每个 $M_q=H_q(\mathfrak u,M)$ 都是有限维有理简单 $L$ 模的代数直和。在 $T$ 的任一整反占优权 $\mu$ 上，谱序列从第二页起只余零列。设所问重数有限，则对任意 $i$，
+\[
+ \dim H_i(\mathfrak n,M)_\mu=[H_i(\mathfrak u,M):E_{w_0^L\mu}].
+\]
+\record{V-antidominantEdge}{Kostant, Cor. 5.15, and Hochschild--Serre filtration; one-weight edge argument}{vogan.antidominantLeviEdge}
+\evidence{derived}
+\audit{只要求各行同调有上述 Levi 分解。一个充分条件是整个 $\mathfrak u$ 链复形带相容的局部有限有理 $L$ 作用，例如紧 Levi 作用能在这些链项上按其复化积分。其他权的高次微分由本条不能判定。}
+\end{proposition}
+
+\begin{proofnote}{V-antidominantEdge}{complete}
+$\mathfrak v$ 同调与代数直和交换，因为外幂链复形逐项对直和分配，直和取核及取像均逐项计算。对 $M_q$ 的各简单项使用前条。取 $\mu$ 时，第 $p>0$ 列全为零；零列上每一份最低权为 $\mu$ 的简单项恰给一维。该项只能是 $E_{w_0^L\mu}$。取权算子在 $T$ 权分解范畴中正合，故每页都能先取 $\mu$ 权再计算同调。此权没有高次微分的源或目标可与零列相连；每个总次数的过滤只余一个非零商，所以无需给整个谱序列或整个 $L$ 模作分裂。
+\end{proofnote}
+
+\begin{corollary}[由 III 的测试型抽取一个 Levi 上同调重数]\label{V-antidominantLeviKlv}
+\uses{V-antidominantEdge,V-parabolicDualDegree,V-borelMultiplicity}
+取 III 定理 7.3 的整特征参数、旗 $x$、简单系数 $M=X(\delta)$，并令其 Borel 细化满足前条假设的 $\theta$ 稳定抛物。设 $H=H\cap K$ 是连通紧 Cartan，复化为所用 $T$，令 III 指定的一维 $L_{\gamma,x}$ 的整权 $\mu$ 对 Levi 正系反占优。记 $a=\dim\mathfrak u$、$d=\operatorname{codim}Q_\delta$。对 $0\le i\le a$ 有
+\[
+ [H^{a-i}(\mathfrak u,M):E_{w_0^L\mu}\otimes(\det\mathfrak u)^*]
+       =[u^{(i-d)/2}]P_{\gamma,\delta}(u).
+\]
+\record{V-antidominantLeviKlv}{Vogan III, Thm. 7.3, pp.407--408; Kostant, Cor. 5.15; homology-to-cohomology degree reversal}{vogan.antidominantLeviKlv}
+\evidence{conditional}
+\audit{对一般 Levi 的无限维简单模，此纯有限维类型的退化论证可能失效。更换 $\mu$ 为其他反占优权可使用零列公式，但不能沿用 7.3 的同一多项式。非连通 Cartan 还要按分支作用匹配纤维。}
+\end{corollary}
+
+\begin{proofnote}{V-antidominantLeviKlv}{complete}
+紧 Cartan 的有理权分解使商向 Hom 的维数等于指定权的维数。7.3 给出 $H_i(\mathfrak n,M)_\mu$ 的维数；零列公式将它换成 $M_i$ 中最低权为 $\mu$ 的 Levi 重数。再用行列式同构 $M_i=H^{a-i}(\mathfrak u,M)\otimes\det\mathfrak u$，将行列式移到被测试的简单类型即得公式。指数负或非整数时系数取零。
+\end{proofnote}
+
+\begin{example}[紧群 $SU(4)$ 中一个 KLV 测试型的边界]\label{V-suFourLeviTest}
+\uses{V-antidominantLeviKlv,V-antidominantEdge}
+取 $SU(4)$、上三角 Borel 与块 $(2,2)$ 的标准抛物，Levi 的半单根系为 $A_1\times A_1$。令 $\alpha=e_1-e_2$、$\beta=e_2-e_3$、$\xi=e_3-e_4$。对平凡系数 $F=M$，III 的块只有一个参数，$P_{\gamma,\gamma}=1$，其测试权为 $0$，在 $H_i(\mathfrak u,M)$ 中抽到的平凡 Levi 类型仅在 $i=0$ 出现一次。另一个反占优 Levi 权 $\beta$ 对应的简单类型却在 $H_1(\mathfrak u,M)$ 出现一次，换成该类型后无法从同一多项式按同一度数抽系数。
+\record{V-suFourLeviTest}{Direct compact A3 computation with the (2,2) parabolic; Vogan III, Thm. 7.3 applied only to its specified type}{vogan.suFourLeviTest}
+\evidence{derived}
+\audit{此例有两条简单 Levi 根，紧群的 Cartan 连通。比较的是指定测试权与另一个反占优权，不能据此否定含更多参数数据的 Levi 重数公式。}
+\end{example}
+
+\begin{proofnote}{V-suFourLeviTest}{complete}
+紧群的复化在旗簇上传递，Borel 稳定子连通。平凡有限维 $F$ 的商向 $\mathfrak n$ 余不变量和局部系统皆平凡，故 $d=0$，$\mu=0$。紧群代数模中平凡无穷小特征仅给平凡简单模；几何多项式的对角项为一。此抛物根基为右上二乘二矩阵块，是交换代数，所以 $H_i(\mathfrak u,\mathbb C)=\bigwedge^i\mathfrak u$。Levi 中心元 $\operatorname{diag}(1,1,-1,-1)/2$ 在该外幂上以 $i$ 作用，故平凡类型只在零次出现。一次的根基本身是左标准二阶模张右标准二阶模的对偶，是简单 Levi 模，最低权为 $e_2-e_3$，最高权为 $e_1-e_4=w_0^L\beta$。它由 $H_1(\mathfrak n,\mathbb C)=\mathfrak n/[\mathfrak n,\mathfrak n]$ 中的 $\beta$ 根线检出，而 III 指定测试型取 $[u^{1/2}]1=0$。由此直接区分两个次数相同的测试。
+\end{proofnote}

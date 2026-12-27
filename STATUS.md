@@ -8,3 +8,9 @@
 - 暂存后再次运行 `python3 export.py`，`git diff --exit-code -- docs` 通过。
 
 本次仅验证静态转换和数据一致性。未做浏览器界面测试、数学证明审核或 Lean 构建。
+
+## TeX 原稿与网页
+
+已纳入同一版 TeX 原稿。Pandoc 2.19.2 从 TeX 重建后，原全书阅读页、目录、索引和 tags.json 与首次导出逐字节相同。796 个条目页新增可展开的 TeX 原文。check.py 检查依赖无环，verify.py 核对源码摘要、条目和论证原文、公式及站内链接，重复导出无差异。未编译印刷版 PDF。
+
+用户配置 Pages 后，正式域名的首页、G-lie 和检索数据返回 HTTP 200。

@@ -9,6 +9,17 @@
 <p><strong>适用边界与待核项：</strong>不同延拓改变迹符号；扭曲矩阵须有独立初值与递推。</p>
 </div><aside class="proof" id="proof:AT-twisted"><h3>完整证明 · <a href="AT-twisted.html">AT-twisted</a></h3>
 <p>固定稳定参数、其延拓及某一分次，重数空间带一个平方为一的线性算子 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>。在特征零域中，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(1+T)/2</annotation></semantics></math> 与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(1-T)/2</annotation></semantics></math> 是互补幂等元。其秩之和为普通重数，秩之差为拓展端的迹，故两个延拓的重数分别为普通重数加、减迹后除以二。迹改变符号时两者互换。将这个计算应用到由 AT-involutionTrace 的几何比较确定的每个次数，再合并同种参数，即得稳定部分；对奇异参数仍需先行平移筛选。这个还原没有给出迹的初始值，计算迹须输入独立的扭曲递推。</p>
-</aside><footer><p>来源 <a href="../book.html#source-c38bd5edc10888be2f4c">ALTV sections 18--19, Cor. 18.12</a> · 拟用名 <code>atlas.twisted</code></p><p class="prerequisites"><b>直接前项</b> <a href="AT-klSingular.html">AT-klSingular</a>、<a href="AT-involutionTrace.html">AT-involutionTrace</a></p><p class="dependents"><b>用作前项的条目</b> <a href="AT-signed.html">AT-signed</a>、<a href="AT-oddColumn.html">AT-oddColumn</a>、<a href="AT-twistedPrimitive.html">AT-twistedPrimitive</a>、<a href="AT-twistedCondense.html">AT-twistedCondense</a></p><nav aria-label="条目导航"><a href="AT-involutionTrace.html" rel="prev">上一项 AT-involutionTrace</a> · <a href="AT-signed.html" rel="next">下一项 AT-signed</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-c38bd5edc10888be2f4c">ALTV sections 18--19, Cor. 18.12</a> · 拟用名 <code>atlas.twisted</code></p><p class="prerequisites"><b>直接前项</b> <a href="AT-klSingular.html">AT-klSingular</a>、<a href="AT-involutionTrace.html">AT-involutionTrace</a></p><p class="dependents"><b>用作前项的条目</b> <a href="AT-signed.html">AT-signed</a>、<a href="AT-oddColumn.html">AT-oddColumn</a>、<a href="AT-twistedPrimitive.html">AT-twistedPrimitive</a>、<a href="AT-twistedCondense.html">AT-twistedCondense</a></p><nav aria-label="条目导航"><a href="AT-involutionTrace.html" rel="prev">上一项 AT-involutionTrace</a> · <a href="AT-signed.html" rel="next">下一项 AT-signed</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{theorem}[普通与扭曲重数]\label{AT-twisted}
+\uses{AT-klSingular,AT-involutionTrace}
+普通 KL 重数记录标准与不可约基的变换。对稳定参数与选定延拓，扩张端还须计入 involution 在分次重数空间的迹；与普通维数合起来恢复两个特征空间的维数。
+\record{AT-twisted}{ALTV sections 18--19, Cor. 18.12}{atlas.twisted}
+\evidence{source}
+\audit{不同延拓改变迹符号；扭曲矩阵须有独立初值与递推。}
+\end{theorem}
+
+\begin{proofnote}{AT-twisted}{complete}
+\uses{AT-involutionTrace,AT-klSingular}
+固定稳定参数、其延拓及某一分次，重数空间带一个平方为一的线性算子 $T$。在特征零域中，$(1+T)/2$ 与 $(1-T)/2$ 是互补幂等元。其秩之和为普通重数，秩之差为拓展端的迹，故两个延拓的重数分别为普通重数加、减迹后除以二。迹改变符号时两者互换。将这个计算应用到由 AT-involutionTrace 的几何比较确定的每个次数，再合并同种参数，即得稳定部分；对奇异参数仍需先行平移筛选。这个还原没有给出迹的初始值，计算迹须输入独立的扭曲递推。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

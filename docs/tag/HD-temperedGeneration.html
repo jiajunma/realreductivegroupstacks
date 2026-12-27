@@ -9,6 +9,17 @@
 <p><strong>适用边界与待核项：</strong>这是层上的算子阶数生成。整体截面上的 PBW 生成涉及截面空间乘积映射的满性；不能直接从层等式取得。</p>
 </div><aside class="proof" id="proof:HD-temperedGeneration"><h3>文献证明 · <a href="HD-temperedGeneration.html">HD-temperedGeneration</a></h3>
 <p>按 DV-L 9.4，缓增使相应部分旗簇中的轨道闭，且支撑轨道沿其纤维是一分裂 Levi 的开轨道。在纤维上取 9.7 已知的首层生成；沿齐性底等变搬运，在轨道闭包的模型上得到纤维方向的分次生成。最后用 4.1 的闭嵌入公式：分次推前以法向的对称代数扩充，另乘法向行列式并平移余维。新增的正次生成元是切算子符号，因此余维平移后的最低分次仍生成整体分次作为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>Sym</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>T</mi><mi>X</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\operatorname{Sym}(T_X)</annotation></semantics></math> 模。按次数提升，即得滤过的局部算子生成。此处沿用该文的纤维比较和闭嵌入公式；它们未给任意全局截面都由最低全局截面作 PBW 生成。</p>
-</aside><footer><p>来源 <a href="../book.html#source-bdc11eaa38724589121b">Davis--Vilonen 2309.13215v3, Def. 9.1, Thm. 9.2(1), p. 61; HMSW II Cor. 11.7</a> · 拟用名 <code>hodge.temperedLocalGeneration</code></p><p class="prerequisites"><b>直接前项</b> <a href="X-simple.html">X-simple</a>、<a href="HD-generate.html">HD-generate</a>、<a href="HD-splitGraded.html">HD-splitGraded</a></p><nav aria-label="条目导航"><a href="HD-polar.html" rel="prev">上一项 HD-polar</a> · <a href="HD-pbwSymbolTest.html" rel="next">下一项 HD-pbwSymbolTest</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-bdc11eaa38724589121b">Davis--Vilonen 2309.13215v3, Def. 9.1, Thm. 9.2(1), p. 61; HMSW II Cor. 11.7</a> · 拟用名 <code>hodge.temperedLocalGeneration</code></p><p class="prerequisites"><b>直接前项</b> <a href="X-simple.html">X-simple</a>、<a href="HD-generate.html">HD-generate</a>、<a href="HD-splitGraded.html">HD-splitGraded</a></p><nav aria-label="条目导航"><a href="HD-polar.html" rel="prev">上一项 HD-polar</a> · <a href="HD-pbwSymbolTest.html" rel="next">下一项 HD-pbwSymbolTest</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{theorem}[缓增简单层的局部滤过生成]\label{HD-temperedGeneration}
+\uses{X-simple,HD-generate}
+按 DV-L 的 $\mathcal D_\lambda$ 记号，$\lambda$ 实占优，$\mathcal M=j_{!*}\gamma$ 是非零整体截面的不可约 Harish--Chandra 层。设支撑轨道的 Cartan 对合满足 $\theta_Q\lambda=\lambda$。则其截面是缓增模，而且设 $c$ 为首个非零 Hodge 滤过次数，在规范 Hodge 结构下有 $F_{c+j}\mathcal M=(F_j\mathcal D_\lambda)F_c\mathcal M$ 对所有 $j\ge0$ 成立。
+\record{HD-temperedGeneration}{Davis--Vilonen 2309.13215v3, Def. 9.1, Thm. 9.2(1), p. 61; HMSW II Cor. 11.7}{hodge.temperedLocalGeneration}
+\evidence{source}
+\audit{这是层上的算子阶数生成。整体截面上的 PBW 生成涉及截面空间乘积映射的满性；不能直接从层等式取得。}
+\end{theorem}
+
+\begin{proofnote}{HD-temperedGeneration}{reference}
+\uses{HD-splitGraded}
+按 DV-L 9.4，缓增使相应部分旗簇中的轨道闭，且支撑轨道沿其纤维是一分裂 Levi 的开轨道。在纤维上取 9.7 已知的首层生成；沿齐性底等变搬运，在轨道闭包的模型上得到纤维方向的分次生成。最后用 4.1 的闭嵌入公式：分次推前以法向的对称代数扩充，另乘法向行列式并平移余维。新增的正次生成元是切算子符号，因此余维平移后的最低分次仍生成整体分次作为 $\operatorname{Sym}(T_X)$ 模。按次数提升，即得滤过的局部算子生成。此处沿用该文的纤维比较和闭嵌入公式；它们未给任意全局截面都由最低全局截面作 PBW 生成。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

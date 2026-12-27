@@ -1,0 +1,1121 @@
+\chapter{从迹到特征标公式}
+
+先取连通线性实约化群 $G$，例如 $GL_n(\mathbb R)^0$，并取极大紧群 $K$。本章的主定理是 \ref{C-linearDictionary}。给有限长度 Harish--Chandra 模，首先构造分布，再证明它有局部可积且正则处解析的代表。将这个代表记在各实 Cartan 上，恰能恢复合成因子及其重数。半单情形的结果用来处理导群，中心的作用单独计算。
+
+读公式时先区分三个问题。给定表示求值时，抛物诱导用实固定旗，离散系列用紧 Cartan，负室用同调。反过来给定室上的函数，要用墙条件判定能否拼成全群的本征分布。最后还要辨认哪些分布是表示的迹。\ref{C-slTwoCharacterBasis} 在 $SL_2(\mathbb R)$ 上把这三步全部算出。非连通分支和覆盖的额外数据放在主线之后。
+
+\section{特征标的三种写法与紧型估计}\label{sec:C-traceCovers}
+
+\begin{lemma}[中心乘法与参数的下降]\label{C-linearProduct}
+\uses{G-wallach,G-class,G-kv}
+本章主线取定义在实数上的连通约化代数群的实点单位分支 $G$，选与 Cartan 对合相容的线性实现及极大紧群 $K$。置 $Z=Z(G)^0$，$G_s$ 为代数导群实点的单位分支。则
+\[
+ m:Z\times G_s\longrightarrow G,\quad(z,s)\longmapsto zs
+\]
+满且局部为微分同胚，核由 $(d,d^{-1})$、$d\in Z\cap G_s$ 组成，为有限中心群。$G_s$ 连通半单有限中心。若不可约表示在 $Z$ 上按字符 $\zeta$ 作用，则其拉回为 $\zeta\boxtimes\pi_s$，其中 $\pi_s$ 不可约。这样的张量能下降恰当且仅当 $\pi_s(d)=\zeta(d)I$。
+\record{C-linearProduct}{Reductive algebraic group structure and the multiplication differential; central character descent}{characters.linearProduct}
+\evidence{derived}
+\audit{这里的线性实约化群采用代数实点的标准设置。仅知李代数约化时不能由微分推出核有限。$Z$ 包括紧中心方向和裂中心方向。}
+\end{lemma}
+\begin{proofnote}{C-linearProduct}{complete}
+约化代数群的导群为半单代数群，其 Lie 代数为导代数，导群的代数中心有限。连通实点分支中与全部实 Lie 代数交换的元素也与其复化交换，故 $G_s$ 的中心有限。乘法微分为中心与导代数的直和同构，像为开子群，由连通性满。核按式计算。中心按标量时，第二因子的任意不变子空间仍对整个乘积不变，故限制不可约。对核逐元检验得下降条件。
+\end{proofnote}
+
+
+\begin{definition}[特征标的三种写法]\label{C-traceConventions}
+\uses{U-integrated,H-density,C-finiteDistribution}
+固定左 Haar 密度 $dg$，$f*h(x)=\int_G f(y)h(y^{-1}x)\,dy$。称强连续 Hilbert 表示可取迹，若 $f\mapsto\pi(f)=\int_G f(g)\pi(g)\,dg$ 从 $C_c^\infty(G)$ 连续到迹类理想（迹范数）。其分布特征标、局部可积代表及有向 Cartan 分子依次记为
+\[
+ \Theta_\pi(f\,dg)=\operatorname{Tr}\pi(f),\qquad
+ \Theta_\pi(f\,dg)=\int_G f(g)\theta_\pi(g)\,dg,\qquad
+ F_{H,P}=e^{\rho_P}\Delta_P^0\,\theta_\pi|_{H_{\mathrm{reg}}} .
+\]
+后两式分别要求代表存在、正则部分有解析代表并已选指数分支。书中在正则元处写 $\Theta_\pi(g)$ 时指该解析值。这里 $P$ 是正根系，$\rho_P$ 为其半和。
+\record{C-traceConventions}{Test densities, the regular representative and the local Weyl numerator}{characters.threeForms}
+\evidence{derived}
+\audit{通常 $\pi(g)$ 本身无迹。$F_{H,P}$ 和 \ref{C-hiraiData} 的 $\Psi_H$ 相差因子 $e^{\rho_P}\epsilon_{r,P}$。不能把分母改成正平方根后沿用同一跳跃号。}
+\end{definition}
+
+\begin{lemma}[有限生成与有限重数给出多项式界]\label{C-gradedTypeBound}
+\uses{H-isotype,H-exactTypes}
+设连通紧 Lie 群 $K_c$ 按自同构连续作用在有限维复 Lie 代数 $\mathfrak l$ 上。设 $V$ 为局部有限连续 $K_c$ 模，有相容的 $\mathfrak l$ 作用，即 $k(Xv)=(kX)(kv)$。若 $V$ 在 $U(\mathfrak l)$ 上有限生成且每个 $K_c$ 型重数有限，则存在 $C,d$ 使
+$\dim V[\tau_\lambda]\le C(1+\|\lambda\|)^d$。
+$\lambda$ 为含中心坐标的最高权，左端计整个等型空间。
+\record{C-gradedTypeBound}{PBW filtration, Cartan multiplication and compact averaging; project derivation independent of parabolic embedding}{characters.gradedTypeBound}
+\evidence{derived}
+\audit{不要求 $K_c$ 嵌入线性实约化群。此界不追求最优次数，线性群另见 \ref{H-typeGrowth}。}
+\end{lemma}
+\begin{proofnote}{C-gradedTypeBound}{complete}
+取包含生成元的有限维稳定空间 $E$，过滤 $U_{\le m}(\mathfrak l)E$。PBW 给 $M=\operatorname{gr}V$ 为 $S(\mathfrak l)$ 上有限生成分次模。紧型投影正合，故遗忘次数时各重数不变。
+
+取 $B=\bigoplus_\lambda\tau_\lambda^\vee$，以最高向量归一化的嵌入 $\tau_{\lambda+\mu}\to\tau_\lambda\otimes\tau_\mu$ 的对偶作乘法。三因子中最高张量的唯一性给结合律，交换张量因子给交换律，各次乘法满射。占优整权幺半群是有理多面锥与权格的交，有限生成。事实上锥的直线方向取双向生成元，将格点沿有限条整生成射线减掉系数整数部分后，只余有界集中的有限格点。故 $B$ 是有限生成代数。
+
+置 $R=(S(\mathfrak l)\otimes B)^{K_c}$、$L=(M\otimes B)^{K_c}$。$R$ 有限生成且 $L$ 为有限生成 $R$ 模。为验证此点，任一有限生成、局部有限的交换 $K_c$ 代数都是某有限维稳定生成空间的对称代数的商，取不变量由平均保持满射。在对称代数内，正次数不变量所生理想由有限多个正次齐次不变量生成。把任一正次齐次不变量写成这些生成元的组合并平均系数，按次数递降即得代数有限生成。将此论证用于以 $M\otimes B$ 为平方零理想的平凡扩张，取模次数一部分即得模的论断。可取 PBW 次数和 $B$ 权标的双齐次生成元。
+
+记 $R$ 的非常数生成元为 $r_i$，权标为 $\gamma_i$。其 PBW 次数均正，因为 $B^{K_c}=\mathbb C$。取 $L$ 的一个齐次模生成元 $u$。每个权标的全部次数之和 $L_\lambda=\operatorname{Hom}_{K_c}(\tau_\lambda,M)$ 有限维。若 $b\in\mathbb N^s$ 非零且 $\sum b_i\gamma_i=0$，则 $(r^b)^N u=0$ 对充分大 $N$ 成立，因为 PBW 次数严格上升。因此对所有非零 $r^a u$ 有
+\[
+ \sum_i a_i\le C_u(1+\|\textstyle\sum_i a_i\gamma_i\|).
+\]
+否则将反例的 $a$ 除以坐标和取子列极限，得到坐标和为一的非负实零关系。在其正支撑上方程有理，故可取同支撑的正整零关系 $b$。沿子列最终 $a_i\ge Nb_i$，与消失矛盾。这样给定权标 $\lambda$ 时，只需计数半径至多线性增长的非负整数组。对有限多个 $u$ 求和，再乘 Weyl 维数公式给出的维数界即得结论。
+\end{proofnote}
+
+\begin{theorem}[用紧型增长判定卷积迹类]\label{C-traceEstimate}
+\uses{H-isotype,H-smooth}
+令 $\pi$ 为强连续 Hilbert 表示，在紧 Lie 子群 $K$ 上酉化。对 $\mathfrak k_0$ 的不变内积取正交基 $Y_j$，置 $D=1-\sum_jY_j^2$，在 $\tau$ 等型空间上的特征值记为 $c_\tau$。若 $\sum_\tau\dim(\mathcal H_\tau)c_\tau^{-N}<\infty$ 对某整数 $N\ge0$ 成立，则每个 $f\in C_c^\infty(G)$ 给出迹类算子。事实上 $D^{-N}$ 的迹范数等于该和；由卷积微分有 $\pi(f)=D^{-N}\pi(D_L^N f)$，其中 $D_L$ 由左乘平移在测试函数上的微分给出，第二因子有界。故迹在固定紧支撑上由有限阶导数控制。
+\record{C-traceEstimate}{Compact Peter--Weyl expansion; BK 0812.1684v3, Thm 4.5 for the growth input}{characters.traceEstimate}
+\evidence{conditional}
+\audit{计整个等型空间的维数。H-typeGrowth 在其群类内给多项式界，结合紧群权格计数和 Casimir 增长可选 $N$。无限覆盖的紧群逆像可非紧。}
+\end{theorem}
+\begin{proofnote}{C-traceEstimate}{complete}
+\uses{H-isotype,H-smooth}
+以 $K$ 上归一化 Haar 测度平均原 Hilbert 内积，连续性与紧性给上下界，故范数等价。Peter--Weyl 分解给等型空间的正交 Hilbert 直和；取在每个等型空间上为标量 $c_\tau^{-N}$ 的正算子 $A$。其有限等型截断的迹范数为相应有限和；由可求和假设，这些截断在迹范数下收敛到 $A$。
+
+对 $v$ 任意，$x\mapsto\pi(x)\pi(f)v=\int f(x^{-1}g)\pi(g)v\,dg$ 可任意求导。固定紧支撑时，任一导数的积分由半范数 $\sup|\partial^\alpha f|$ 与 $\sup_{g\in L}\|\pi(g)\|$ 控制，后者由一致有界原理有限。用 $D^N$ 求导得到 $D^N\pi(f)v=\pi(D_L^N f)v$。在等型分量逐个乘以 $c_\tau^{-N}$ 并相加，就有 $\pi(f)=A\pi(D_L^N f)$。迹理想的乘积估计给出所需迹范数界和连续性。这里选择紧型估计，所用假设是章首可检验的求和式；推广到整类表示要另供紧型增长界。
+\end{proofnote}
+
+\begin{theorem}[不经主系列嵌入的迹类判据]\label{C-finiteCoverTrace}
+\uses{C-gradedTypeBound,C-traceEstimate,C-traceConventions,H-exactTypes}
+设 $G$ 为实 Lie 群，$K$ 为紧 Lie 子群，$\pi$ 为强连续 Hilbert 表示。若每个 $K$ 型重数有限，且 $K$ 有限向量在 $U(\mathfrak g)$ 上有限生成，则 $\pi$ 可取迹。其分布特征标不变，在闭不变子空间及 Hilbert 商之间可加。对有限 Lie 覆盖，可取紧群的全逆像，包含非连通情形。
+\record{C-finiteCoverTrace}{Compact-type polynomial estimate and the convolution trace ideal bound; no linearity assumption}{characters.finiteCoverTrace}
+\evidence{derived}
+\audit{有限覆盖保证紧群逆像紧。容许性与生成性仍是表示的假设。此处不要求中心特征正则，也不要求不可约。}
+\end{theorem}
+\begin{proofnote}{C-finiteCoverTrace}{complete}
+令 $K_c=K^0$。每个 $K_c$ 型诱导到 $K$ 为有限维模，故由紧群互反性在限制中仍只有有限重数。对有限个陪集代表平移一个有限维 $K_c$ 轨道张成空间，所得和仍有限维，所以两种有限向量相同。由 \ref{H-isotype} 它们光滑。作用相容性来自微分群共轭。
+
+取紧 Lie 代数正定不变内积，含中心方向。$1-\sum Y_j^2$ 的特征值 $1+\|\lambda+\rho_c\|^2-\|\rho_c\|^2$ 至少为 $1+\|\lambda\|^2$。若权格秩为 $r$，按二进壳层计数，取 $2N>d+r$ 即使 \ref{C-traceEstimate} 的和收敛。共轭推送测试密度对应有界可逆共轭，故不改变迹。按闭子空间与其正交补写上三角分块，两个对角块均为迹类，且迹和等于原迹。取商时用正交补识别商 Hilbert 空间，不要求补空间本身不变。
+\end{proofnote}
+
+\section{从迹类算子到正则限制}\label{sec:C-traces}
+
+\begin{theorem}[从卷积到不变分布]\label{C-trace}
+\uses{H-finite,H-length,C-traceEstimate}
+在容许有限长度 Hilbert 整体化中，对 $f\in C_c^\infty(G)$，$\pi(f)=\int f(g)\pi(g)\,dg$ 为迹类。$f\mapsto\operatorname{tr}\pi(f)$ 是共轭不变分布，短正合列上可加。
+\record{C-trace}{Wallach I, 2.1.1, 4.2.3, 8.1.1--6, pp.290--294; compact-type trace estimate}{characters.trace}
+\evidence{source}
+\audit{固定 Haar。本证明在连通半单有限中心范围使用 Wallach 的群类、紧图像与紧型估计；无限中心的相应输入须另证。}
+\end{theorem}
+\begin{proofnote}{C-trace}{complete}
+\uses{C-traceEstimate,G-adjointModel,L-subrepresentation,L-compactTypes,H-exactTypes}
+在本段的连通半单有限中心群，伴随实现给 Wallach I 定义 2.1.1 所允许的有限覆盖。对有限长度容许模的每个简单因子，使用 Wallach 的主系列嵌入：它嵌入从极小抛物的有限维输入 $\sigma_i$ 得到的归一化诱导。限制到 $K$，互反性给该因子中 $\tau$ 的重数上界 $\dim\operatorname{Hom}_{M}(\tau,\sigma_i)\le \dim\tau\dim\sigma_i$。紧型投影对有限合成列正合，所以总等型空间维数至多为 $(\sum_i\dim\sigma_i)(\dim\tau)^2$。这里 $M=Z_K(A)$ 紧；未用整体化的范畴等价倒推嵌入。若书中分类节点限在线性群，当前范围的嵌入输入直接取 Wallach I §4.2。
+
+$K$ 紧连通。若 $\lambda$ 为 $\tau$ 的最高权，Weyl 维数公式使 $\dim\tau$ 至多按 $1+\|\lambda\|$ 多项式增长。用在整个 $\mathfrak k_0$ 上正定的不变内积取 Casimir，含中心环面方向，有 $c_\tau=1+\|\lambda+\rho_K\|^2-\|\rho_K\|^2$。最高权落在固定有限秩格中，半径 $r$ 球内格点数也至多多项式增长；选足够大的 $N$ 即给 C-traceEstimate 的有限和。故卷积为迹类且在测试函数拓扑下迹连续。共轭引起有界共轭 $\pi(x)\pi(f)\pi(x)^{-1}$，迹不变。
+
+若给有限长度模的一条短正合列，在中项的 Hilbert 实现中对子模取闭包。取任一紧型投影，有限维等型空间中子空间已闭，因而此闭包的紧有限部分恰为原子模；商的紧有限部分给原商模。对闭子空间及其正交补，卷积算子为上三角分块，取一组适应分块的正交基即可把迹写成两个对角块的迹之和。比较不同的 Hilbert 实现时，Wallach I 8.1.2 在每个紧型上以代数迹认同各项，8.1.1 保证求和收敛。这样的证明同时交代可求和、可加与可比较三个输入。
+\end{proofnote}
+
+
+\begin{theorem}[中心的微分方程]\label{C-eigen}
+\uses{C-trace,H-center}
+若中心精确作用为 $\chi$，特征标满足中心微分算子的相应本征方程（分布作用按转置约定）。广义分量给广义本征分布。
+\record{C-eigen}{Wallach I, 8.1.6 pp.293--294; differentiation of convolution}{characters.eigen}
+\evidence{derived}
+\audit{以 \ref{C-linearTrace} 的左微分约定为准。若以 $g\mapsto\pi(g^{-1})$ 作积分核，应先换成逆否参数。}
+\end{theorem}
+\begin{proofnote}{C-eigen}{complete}
+\uses{C-trace,H-center}
+以 $\pi(u\cdot f)=d\pi(u)\pi(f)$ 固定测试函数的微分方向，并在分布上用其转置。该等式在 Lie 代数上由对紧支撑积分求导得出，按乘积延伸至包络代数。若 $z\in\mathcal Z$ 精确按 $\chi(z)$ 作用，则对等式取迹就给本征方程。若是单个广义分量且 $(\ker\chi)^nV=0$，取 $n$ 个该理想中算子的积即得广义湮没方程。进一步，若所选范畴的迹对于有限合成列可加，则单个广义 $\chi$ 分量的每个简单因子均有精确特征 $\chi$，故它们的迹之和仍为精确本征分布。这个加强仅用了实际表示及其迹的加法。
+\end{proofnote}
+
+\begin{theorem}[半单点附近的下降]\label{C-descent}
+\uses{G-lie}
+对半单 $s$，取 $Z_G(s)$ 中 $1$ 的足够小邻域。$(g,u)\mapsto gsug^{-1}$ 在 $(1,1)$ 为浸没；其横向微分为 $1-\mathrm{Ad}(s)$ 在中心化子补空间上的同构。因而给定分布可沿该浸没拉回到乘积开集。
+\record{C-descent}{HC, Invariant eigendistributions on a semisimple Lie group, section 7, Lemmas 14--15, pp. 466--467}{characters.descent}
+\evidence{source}
+\audit{推送时须补齐 Jacobian 和 Haar；非连通中心化子保留共轭作用。}
+\end{theorem}
+\begin{proofnote}{C-descent}{complete}
+在 $s$ 处用右平移把切空间送回单位元。沿 $g=\exp(tX),u=\exp(tY)$ 求导得到 $X-\mathrm{Ad}(s)X+Y$；$Y$ 遍历 $\mathfrak m_0=\ker(1-\mathrm{Ad}(s))$。半单性使 $\mathrm{Ad}(s)$ 在复化上可对角化，所以其不动空间和 $1-\mathrm{Ad}(s)$ 的像构成实直和。这给全秩，同时给一切充分小且满足同样横向可逆条件的 $u$ 处的浸没。在投影形的浸没坐标中，先沿纵向变量积分测试密度，再交给底部的分布，就是浸没拉回。对称性来自第一因子的左平移在底部诱导共轭。
+\end{proofnote}
+
+\begin{theorem}[由测试密度刻画下降]\label{C-sliceTests}
+\uses{C-descent}
+令 $s$ 为半单元，$M=Z_G(s)$，$\mathfrak m_0=\mathrm{Lie}(M)$。取 $M$ 中包含单位元的共轭不变开集 $U$，使每个 $u\in U$ 满足 $1-\mathrm{Ad}(su)$ 在 $\mathfrak g_0/\mathfrak m_0$ 上可逆。于是 $q(g,u)=gsug^{-1}$ 是到开集 $\Omega=\{gsug^{-1}:g\in G,u\in U\}$ 的满浸没。固定 Haar 密度 $dg,du$。对 $a\in C_c^\infty(G\times U)$，记 $q_*a$ 为推送密度 $q_*(a\,dg\,du)$ 相对于 $\Omega$ 上 Haar 密度的系数，并记 $b_a(u)=\int_G a(g,u)\,dg$。每个 $\Omega$ 上共轭不变分布 $T$ 唯一决定 $M$ 不变分布 $S$ 于 $U$，满足
+\[
+       T(q_*a)=S(b_a).
+\]
+若 $S=0$ 则 $T=0$。若 $T$ 由连续类函数给出，$S$ 正是 $u\mapsto T(su)$ 相对于 $du$ 的分布。
+\record{C-sliceTests}{HC (1965), sec. 7 Lems. 14--15 pp.466--467; corollary p.468}{characters.submersionTestDescent}
+\evidence{source}
+\audit{这里下降的是分布，浸没推送吸收了 Jacobian；写成径向微分方程时还要乘判别式。开集 $U$ 应稳定于所用整个中心化子的共轭。}
+\end{theorem}
+\begin{proofnote}{C-sliceTests}{complete}
+\uses{C-descent}
+对 $u\in U$，横向满秩与沿 $M$ 方向的切空间合起来，说明 $q$ 处处为浸没。浸没坐标中的推送就是沿纤维积分光滑紧支撑密度。它满射到 $C_c^\infty(\Omega)$：在每一小坐标盒选一个积分为一的纵向 bump 密度，乘上底部测试密度即可得到局部原像，再对紧支撑取有限分割。
+
+设 $L(a)=T(q_*a)$。由 $q(xg,u)=xq(g,u)x^{-1}$，$L$ 对第一因子左平移不变。固定 $\beta\in C_c^\infty(U)$，则 $b\mapsto L(b\otimes\beta)$ 为 $G$ 上的左不变分布。对积分为一的紧支撑光滑逼近单位 $e_j$，不变性给 $L((b*e_j)\otimes\beta)=(\int b)\,L(e_j\otimes\beta)$。取一个固定、积分为一的 $b_0$，用 $b_0*e_j\to b_0$ 得到右侧标量极限 $S(\beta)=L(b_0\otimes\beta)$。对一般 $b$ 取同一极限，就有 $L(b\otimes\beta)=(\int b)S(\beta)$。有限和的张量测试函数在乘积测试函数空间稠密（小坐标盒内可用带截断的光滑 Fourier 级数），故 $L(a)=S(b_a)$。这个公式给唯一性；$q_*$ 的满射性给单射性。对 $m\in M$ 换元 $(g,u)\mapsto(gm^{-1},mum^{-1})$ 不改变 $q$；$G$ 幺模，且 $\mathrm{Ad}(m)$ 保持 $\mathfrak m_0$ 上的非退化 Killing 限制型，故相应 Haar 密度保持，$S$ 为 $M$ 不变。若 $T$ 是连续类函数，代回积分即得所述 $T(su)$。选用测试密度使法向行列式留在 $q_*$，无需对奇异支撑的分布作逐点限制。
+\end{proofnote}
+
+\begin{theorem}[Cartan 上的径向部分]\label{C-radial}
+\uses{C-sliceTests,S-cartan,H-hciso}
+在正则 Cartan 的局部上选 Weyl 分母 $D$，中心算子在类函数上的径向限制经 $D$ 共轭成为 HC 同构所给的常系数算子。因此 $D\Theta$ 在每个正则连通室解常系数本征系统。
+\record{C-radial}{HC (1965), sec. 7 Lem. 13; sec. 15 proof of Lem. 25 pp.477--478; Knapp, characters}{characters.radial}
+\evidence{source}
+\audit{$\rho$ 未必积分，分母用局部选择或 rho-cover。}
+\end{theorem}
+\begin{proofnote}{C-radial}{reference}
+\uses{C-sliceTests,H-hciso}
+在正则半单点从中心化子切片取局部 Cartan 坐标，横向共轭方向的行列式非零。HC 群论文引理 13 计算中心算子在该切片上的径向部分，§15 引理 25 的证明把它化为常系数系统：以所选的局部有向 Weyl 分母作乘法共轭，余下的对称多项式按 HC 同构作用。由 §7 引理 15 后的推论，这个操作同分布上的中心微分相容。如此可由同一算子恒等式处理所有中心本征分布；固定局部 $\rho$ 选择后才进行换算。
+\end{proofnote}
+
+\begin{definition}[完全不变开集和中心有限的分布]\label{C-finiteDistribution}
+\uses{H-center}
+令 $\mathcal Z=Z(U(\mathfrak g))$，在群上以对应的双不变微分算子作用。开集 $\Omega\subset G$ 称完全不变，若每个紧集 $L\subset\Omega$ 的全部共轭平移的并在 $G$ 中的闭包仍含于 $\Omega$。其上的共轭不变分布 $T$ 称中心有限，若有理想 $I\subset\mathcal Z$ 满足 $\dim_{\mathbb C}\mathcal Z/I<\infty$ 且 $IT=0$。这等价于 $\mathcal Z T$ 有限维，因为该循环模是按湮没理想取的商。
+\record{C-finiteDistribution}{HC, Invariant eigendistributions on a semisimple Lie group (1965), p.461, Thm. 2 p.477}{characters.centralFiniteDistribution}
+\evidence{source}
+\audit{取 $\Omega=G$ 自动满足开集条件。中心有限允许广义特征和若干广义分量；仅取一个精确特征会缩小原定理。}
+\end{definition}
+
+\begin{theorem}[零径向部分消灭不变分布]\label{C-radialKernel}
+\uses{C-sliceTests,C-finiteDistribution}
+设 $\Omega$ 为连通实半单群内完全不变开集，$D$ 为其上共轭不变的解析微分算子。如果 $D$ 在 $\Omega$ 内每个正则元素处的径向部分恒为零，则 $DT=0$ 对 $\Omega$ 上每个共轭不变分布 $T$ 成立。于是两个这样的算子若具有相同的全部正则径向部分，在不变分布上便作用相同。
+\record{C-radialKernel}{HC (1965), Theorem 1, p.471}{characters.radialKernelOnInvariants}
+\evidence{source}
+\audit{对象可有奇异支撑，亦无需中心有限。所用的原典输入是 HC 定理 1，不能只由正则点稠密推出对分布的结论。}
+\end{theorem}
+\begin{proofnote}{C-radialKernel}{reference}
+\uses{C-sliceTests}
+采用 HC 群论文定理 1 的归纳路线：先用完全不变性把 $\mathrm{Supp}(DT)$ 的非空性归到含有半单点。在非中心半单点切到维数较小的中心化子；在中心点先平移到单位元，再用指数坐标转入 Lie 代数上的不变微分算子定理。降维、径向算子与分布的相容来自原文 §§7–13。这样可处理支撑全在奇异集的 $T$，不必预先假设 $T$ 有函数代表。对具有相同径向部分的两个算子取差即得最后一句。
+\end{proofnote}
+
+\begin{theorem}[正则性与局部可积性]\label{C-regularity}
+\uses{C-finiteDistribution,C-descent,C-radial}
+设 $G$ 为连通实半单 Lie 群，$\Omega$ 为完全不变开集。每个中心有限的共轭不变分布在 $\Omega$ 上由局部可积函数 $F$ 表示，且 $F$ 在 $\Omega$ 的正则半单部分实解析。这适用于任意共轭不变的中心联合本征分布，包括不可约容许表示的迹分布。
+\record{C-regularity}{HC, Invariant eigendistributions on a semisimple Lie group (1965), Thm. 2 p.477; cf. p.457}{characters.regularity}
+\evidence{source}
+\audit{该版本的连通半单情形不要求全群中心有限；局部可积性及奇异支撑的排除调用 HC 正则性原定理。}
+\end{theorem}
+\begin{proofnote}{C-regularity}{reference}
+\uses{C-radialKernel,C-finiteDistribution}
+调用 HC 1965 定理 2。§15 先用正则 Cartan 切片及有限余维中心理想得到正则集上的解析性；这仅给开稠密部分。非中心半单点用中心化子的较低维结论和归一化下降，中心点平移至单位元后用 Lie 代数正则性。§3 的完全不变开集引理使这些邻域覆盖所需的分布支撑问题。整条论证的关键文献输入是 Lie 代数上对奇异集的控制；只证明解析解在正则集上唯一不能排除集中于奇异集的附加分布。结论对中心有限分布统一成立，实际中心本征迹由此前的中心作用公式代入。
+\end{proofnote}
+
+\begin{theorem}[正则限制的单射性]\label{C-unique}
+\uses{C-regularity}
+在连通半单群上，两个不变本征分布若在每个 Cartan 的正则半单部分取值相同，则在全群相等。每个正则半单元素共轭入 Cartan，正则半单开集的补集由非零解析判别式的零集给出，Haar 零测。故两个局部可积代表几乎处处相等，对每个测试函数的积分均相等。
+\record{C-unique}{HC regularity theorem, uniqueness corollary; Wallach I, ch. 8}{characters.regularRestrictionInjective}
+\evidence{derived}
+\audit{用所有共轭类的 Cartan；仅给一个紧 Cartan 的取值一般不足。扩到非连通群时须在每个分支验证所用的正则集稠密及其补集零测。}
+\end{theorem}
+\begin{proofnote}{C-unique}{complete}
+\uses{C-regularity}
+在正则半单开集上，每点与某实 Cartan 的点共轭，因而两函数的差处处为零。考察伴随作用 $\mathrm{Ad}(g)$ 的特征多项式在 $1$ 处的展开；次数为复绝对秩的系数（按 $t-1$ 展开）在正则半单元上非零，而在其补集上为零。这一实解析函数在连通 $G$ 上不恒为零，故零集在每个坐标图 Lebesgue 零测，也为 Haar 零测。由正则性，两分布均有局部可积代表。其差几乎处处为零，乘上任何测试函数积分即零。若去掉局部可积前提，单位元的 Dirac 质量即能躲开正则开集（取非平凡半单 $G$）。
+\end{proofnote}
+
+\begin{theorem}[线性无关及唯一性]\label{C-independent}
+\uses{C-trace,C-regularity}
+在本段连通半单有限中心群、实际迹整体化范围内，有限个两两不同的不可约容许模的分布特征标线性无关。故相等特征标决定有限长度模的半单化；证明可在有限个 $K$ 型上以卷积代数分离简单模。
+\record{C-independent}{Wallach I, 8.1.3--5 pp.292--293; Knapp X.1 Thm. 10.6 pp.336--338 (linear case); compact-type interpolation}{characters.independent}
+\evidence{derived}
+\audit{不能恢复扩张类；genuine 与下降表示要保留中心作用。}
+\end{theorem}
+\begin{proofnote}{C-independent}{complete}
+\uses{C-trace,H-isotype,S-global}
+取紧群的有限型集，使每个被比较的简单模 $V_i$ 的相应等型空间和 $E_i$ 非零，令 $e$ 为对应紧型投影测度。各 $E_i$ 有限维。由极分解和 $G$ 的连通性知 $K$ 连通，因每个向量属于有限维 $K$ 空间，$\mathfrak g$ 子模自动 $K$ 稳定；相互不同的简单 $(\mathfrak g,K)$ 模也是两两不同的简单 $U(\mathfrak g)$ 模。其交换自同态在任一非零有限维等型空间上有特征值，减去该标量所得核为非零子模，故自同态为标量。
+
+给每个 $E_i$ 选基 $(v_{ij})$。把整个元组放进有限直和 $\bigoplus_i V_i^{\dim E_i}$。它是循环向量：否则其生成子模的商非零，因总空间半单，有一个到某 $V_i$ 的非零商映射杀掉该元组。按上段，此映射在同型的各个拷贝上都是标量，在其余拷贝上为零，这与基向量线性无关矛盾。因此可用一个 $u\in U(\mathfrak g)$ 同时在各 $E_i$ 上实现指定的像，特别是只在一个指定基向量上为恒等，其余为零。
+
+把 $u$ 看作单位元支撑的微分分布，取光滑紧支撑逼近单位 $\eta_n$。$e*\eta_n*u*e$ 是光滑紧支撑测试函数。每个表示中其作用位于 $E_i$ 内，在 $E_i$ 上逐点趋于指定算子；这是有限维收敛，迹也收敛。若各特征标的线性组合为零，取上述测试并过极限即可逐个读出组合系数皆零。最后按短正合列的迹可加性，对比简单因子的重数即得半单化。此法用紧型截断处理任意有限个模，避开了先行分类的依赖。
+\end{proofnote}
+
+\section{各 Cartan 共轭换元的积分公式}\label{sec:C-WeylIntegral}
+
+\begin{lemma}[伴随判别式在每个分支选出余零测开集]\label{C-regularDiscriminant}
+\uses{G-class,S-cartan}
+设 $G$ 是第二可数的实 Lie 群，实 Lie 代数约化，$\mathrm{Ad}(G)$ 在复化 $\mathfrak g$ 上属于连通复内自同构群。令 $\ell=\operatorname{rank}_{\mathbb C}\mathfrak g$（含中心维数），以 $d(g)$ 表示多项式 $\det((1+t)I-\mathrm{Ad}(g))$ 的 $t^\ell$ 系数。则 $G_*=\{d\ne0\}$ 开且补集为 Haar 零集。在 $G_*$ 上伴随作用半单，它的不动实子代数是一实 Cartan 子代数。每个 $g\in G_*$ 恰属于一组形如 $H=Z_G(\mathfrak h_0)$ 的 Cartan 中的一个。
+\record{C-regularDiscriminant}{Root decomposition and multiplicative Jordan decomposition in the complex adjoint group; componentwise discriminant argument}{character.regularDiscriminant}
+\evidence{derived}
+\audit{保留全群复内性。若允许外分支，例如 $O(2)$ 中的反射在旋转代数上取负号，则所有旋转 Cartan 的共轭都不能覆盖反射分支。}
+\end{lemma}
+\begin{proofnote}{C-regularDiscriminant}{complete}
+在复连通伴随代数群中对 $\mathrm{Ad}(g)$ 作乘法 Jordan 分解 $su$。特征值一的代数重数等于半单部 $s$ 的不动代数维数。在含 $s$ 的极大环面上按根分解，含中心计入后此维数至少是 $\ell$，等于 $\ell$ 恰当且仅当没有根在 $s$ 上取一。这时 $s$ 的中心化子单位分支就是该极大环面。与 $s$ 交换的幂幺部 $u$ 位于此单位分支（取其幂幺单参数群），只能是单位元。故 $d\ne0$ 正好选出上述最小重数的半单情形。不动子代数为复 Cartan，取其实形式即得实 Cartan。$g$ 逐点固定它；若 $g$ 还逐点固定另一 Cartan，维数相同，二者必相等。
+多项式 $d$ 在复伴随群上非零，因为可在极大环面避开有限个根超曲面。$\mathrm{Ad}(G^\circ)$ 在复伴随群中 Zariski 稠密：其 Zariski 闭包的 Lie 代数含 $\mathrm{ad}(\mathfrak g_0)$ 的复张成，即整个复伴随代数。任一分支的伴随像是这个稠密集在同一复群内的平移，故 $d$ 在该分支上不恒为零。实解析函数在一个连通分支上非恒零则其零集为零测集；第二可数性允许对分支取可数并。
+\end{proofnote}
+
+\begin{lemma}[正则共轭映射的次数与 Jacobian]\label{C-cartanConjugationDegree}
+\uses{C-regularDiscriminant}
+取一实 Cartan 子代数 $\mathfrak h_0$，$H=Z_G(\mathfrak h_0)$，$H_*=H\cap G_*$，$W_H=N_G(\mathfrak h_0)/H$。令 $(g,h)\sim(ga,a^{-1}ha)$（$a\in H$）。共轭映射 $[g,h]\mapsto ghg^{-1}$ 从 $G\times_H H_*$ 到其开像是 $|W_H|$ 层的局部微分同胚。取 Haar 测度 $dg,dh$ 及商密度 $d\dot g=dg/dh$，以底上的商密度和纤维上的 $dh$ 比较，其绝对 Jacobian 为
+\[
+ J_H(h)=\left|\det\nolimits_{\mathfrak g_0/\mathfrak h_0}(I-\mathrm{Ad}(h)^{-1})\right|.
+\]
+\record{C-cartanConjugationDegree}{HC, Invariant eigendistributions on a semisimple Lie group, sec.20 pp.488--489 (finite quotient using the Cartan centre); associated bundle and density calculation here}{character.cartanConjugationDegree}
+\evidence{derived}
+\audit{这里按整个 $H$ 取伴随丛。HC 原处按 Cartan 的中心取商，其有限群及覆叠次数要与本条的源空间一起换算。}
+\end{lemma}
+\begin{proofnote}{C-cartanConjugationDegree}{complete}
+复内性将 $W_H$ 单射到复 Weyl 群，核按定义为逐点稳定子。$G$ 幺模，因为内自同构在复 Lie 代数上行列式一；$H$ 在自身 Lie 代数上作用平凡，也幺模。商密度存在，沿纤维的共轭换标架保持 $dh$。取 $\mathfrak h_0$ 的线性补空间作 $G/H$ 的局部坐标，在 $[1,h]$ 沿 $[\exp(sX),h\exp(sY)]$ 微分并用左平移搬回单位元，所得为 $(\mathrm{Ad}(h)^{-1}-I)X+Y$。切商上的块有上述绝对行列式，垂直块是恒等，行列式与补空间无关。共轭不变的 $dg$ 把该公式带到其余点。正则半单时切商块可逆，故像开。$W_H$ 在伴随丛上按 $[g,h]\mapsto[gn^{-1},nhn^{-1}]$ 自由作用；纤维中两个代表给出同一正则元时由上一引理的不动子代数唯一性，它们的共轭元相差正规化子。故作用的轨道恰是纤维。有限自由作用的商到像为双射局部微分同胚，给所称覆盖。
+\end{proofnote}
+
+\begin{theorem}[群上的 Weyl 积分公式]\label{C-WeylIntegral}
+\uses{C-regularDiscriminant,C-cartanConjugationDegree}
+在上述群类，取各 $G$ 共轭类 Cartan 的代表 $H$。对非负 Borel 函数 $f$，或对 $f\in L^1(G,dg)$，有
+\[
+ \int_G f(g)\,dg
+ =\sum_{[H]}\frac1{|W_H|}\int_{G/H}
+       \left(\int_{H_*} f(xhx^{-1})J_H(h)\,dh\right)d\dot x .
+\]
+非负情形容许无穷值。对任意离散中心 Lie 覆盖，底群满足上述伴随条件时总群在第二可数假设下也适用，测度须按总群重新配对。
+\record{C-WeylIntegral}{Wallach I, sect. 2.4.4, pp.63--64 (inner type); Knapp VIII.5 Thm. 8.60 (compact connected case); HC sect. 20, pp. 488--489; associated-bundle proof here}{character.groupWeylIntegration}
+\evidence{derived}
+\audit{即使 $G$ 非连通也按全群共轭和全群正规化子计数。若 $H$ 非交换，$f(xhx^{-1})$ 对固定 $h$ 未必是 $G/H$ 上的函数，内层对 $h$ 的积分才与 $x$ 的选择无关。}
+\end{theorem}
+\begin{proofnote}{C-WeylIntegral}{complete}
+用正则元的不动子代数将 $G_*$ 写成互不相交的共轭开片。非空片在第二可数空间至多可数。对每片沿上一引理的有限覆盖换元，每个像点计入 $|W_H|$ 次，除去此重数即得像片积分。沿 $G/H$ 的局部截面先在纤维积分；若 $x$ 改为 $xa$，$a\in H$，变量 $h$ 的共轭同时保持 $H_*,J_H,dh$，故内层粘为底上的函数。按非负换元及可数可加性求和，补集零测。绝对可积情形由分解实虚部与正负部得到。中心覆盖的微分交织两群伴随表示，且上层 Cartan 为相应逐点稳定子的全逆像，所以同一证明有效。
+\end{proofnote}
+
+\begin{example}[实秩一中两类 Cartan 的积分权重]\label{C-WeylSLtwo}
+\uses{C-WeylIntegral,R-cartans}
+在 $SL_2(\mathbb R)$ 取裂 Cartan 的测度为两个符号分支各 $dt$，旋转 Cartan 取 $d\theta/(2\pi)$，两个商测度各由同一 $dg$ 和自己的 Cartan 测度决定。裂项积分权重为 $\tfrac12\,4\sinh^2(t)$，积分对 $h=\pm a(t)$ 的两分支求和；旋转项权重为 $4\sin^2(\theta)$。可略去 $t=0$ 和 $\theta=0,\pi$。
+\record{C-WeylSLtwo}{Direct real Jacobian and normalizer computation for the two Cartans in SL2(R)}{character.weylSLtwo}
+\evidence{derived}
+\audit{这两个密度属于不同的齐性空间；只给参数测度、漏掉相应的商测度不能还原 $dg$。}
+\end{example}
+\begin{proofnote}{C-WeylSLtwo}{complete}
+裂端在切商上的伴随特征值为 $e^{2t},e^{-2t}$，中心符号不影响它们。两个差因子乘积的绝对值是 $4\sinh^2 t$；交换两实特征线可用行列式一的矩阵实现，Weyl 阶为二。旋转端在复化切商上的特征值为 $e^{2i\theta},e^{-2i\theta}$，其实行列式给 $4\sin^2\theta$。反转旋转方向须反转实平面取向，故实 Weyl 群平凡。这两类已经穷尽正则 Cartan，代回群上积分公式即得。
+\end{proofnote}
+
+\section{连通线性实约化群的特征标定理}\label{sec:C-linearMain}
+
+\begin{theorem}[实际模的迹与中心本征方程]\label{C-linearTrace}
+\uses{C-linearProduct,C-finiteCoverTrace,H-length,H-embedding,H-matrixAnalytic,H-invariantClosure,H-center}
+对上述连通线性群，在第五章 Hilbert 整体化适用的有限长度 Harish--Chandra 模范畴中，$\Theta_V$ 存在，与所取 Hilbert 整体化无关，关于短正合列可加。若所有合成因子有同一无穷小特征 $\chi$，则
+\[
+ \Theta_V(z_L f\,dg)=\chi(z)\Theta_V(f\,dg),\qquad
+ \pi(z_L f)=d\pi(z)\pi(f),\quad z\in Z(U(\mathfrak g)).
+\]
+一般有限长度时不同特征对应的迹之和为中心有限。上述 $z_L$ 从 $X_L f(g)=\left.\frac{d}{dt}f(\exp(-tX)g)\right|_0$ 乘法延拓。
+\record{C-linearTrace}{BK 0812.1684v3, Thms. 4.3--4.5, Lem. 6.1; finite-dimensional isotype traces and exactness}{characters.linearTrace}
+\evidence{derived}
+\audit{单个广义中心分量的迹已满足精确方程。一般广义本征分布没有合成列，不能这样消去其幂零部分。}
+\end{theorem}
+\begin{proofnote}{C-linearTrace}{complete}
+以第五章的嵌入构造一个 Hilbert 实现，并把内积在 $K$ 上平均。由紧型估计，卷积为迹类。取有限个紧型投影之和 $e$，$\operatorname{Tr}(e\pi(f)e)$ 是有限个紧有限矩阵系数的积分和，按 \ref{H-matrixAnalytic} 只由代数模决定。投影强趋于恒等时左右截断在迹范数收敛，这先对有限秩算子成立，再用迹范数逼近及投影范数至多一。故迹不依赖实现。子模闭包稳定，子模和商模的紧有限部分由 \ref{H-invariantClosure} 及投影正合性识别，分块取迹即得可加性。
+
+在简单模上中心按标量作用。对紧有限矩阵系数在左变量微分，因 $\mathrm{Ad}(G)$ 为内，中心作用可移到紧有限向量。于是每个截断的迹满足所写方程，取极限后仍成立。对同特征的合成列求和，最后对有限多个不同特征取其极大理想之交。
+\end{proofnote}
+
+\begin{theorem}[约化群上的中心有限分布正则性]\label{C-linearRegularity}
+\uses{C-linearProduct,C-finiteDistribution,C-regularity,C-regularDiscriminant}
+在连通线性群 $G$ 的全群上，任一中心有限的共轭不变分布 $T$ 都由局部可积函数表示，在正则半单集有唯一的实解析代表。在乘积坐标的中心对数图内，代表是有限和
+\[
+ \sum_{\xi,b} e^{\xi(Y)}Y^b\,F_{\xi,b}(s),\qquad m(z_0\exp Y,s)=z_0\exp(Y)s,
+\]
+其中 $F_{\xi,b}$ 在 $G_s$ 上局部可积、在正则集解析。若中心 Lie 代数按单一精确特征作用，中心方向只有一个指数，无多项式因子。
+\record{C-linearRegularity}{Harish-Chandra, Invariant eigendistributions on a semisimple Lie group (1965), Thm. 2 p.477; extension by a finite system in the central variables}{characters.linearRegularity}
+\evidence{derived}
+\audit{先处理全群。任意小开集不一定是 HC 定理要求的完全不变开集。局部函数下降不把有限乘法核的阶乘进函数值。}
+\end{theorem}
+\begin{proofnote}{C-linearRegularity}{complete}
+沿 $m$ 以局部微分同胚拉回分布。将拉回后的中心微分轨道的一组基排成列 $\mathbf T$。在中心坐标下，$\partial_{Y_i}\mathbf T=A_i\mathbf T$，其中 $A_i$ 是两两交换的常矩阵。乘上 $\exp(-\sum_iY_iA_i)$ 后各偏导数为零，故在连通坐标盒上为常分布张量 $G_s$ 上的分布列。具体地，沿某一坐标积分为零的测试函数在该坐标有紧支撑原函数。逐坐标减去固定积分为一的 bump 乘积分项，就只余所有中心变量的积分。恢复矩阵指数并对交换矩阵作同时广义权分解得到上式。
+
+系数列可用固定中心测试密度从变换后的列取出。因此它们仍对 $G_s$ 共轭不变，且被原湮灭理想在 $Z(U(\mathfrak g_s))$ 中的交所杀。该交余维有限，因为相应商嵌入原有限维商。逐项应用半单群正则性，再以 Fubini 得到局部可积性。乘积的正则条件只检测半单因子。局部逆图上的代表在交叠处几乎处处相同，正则处由解析性逐点相同，故下降。若只有精确中心权，矩阵指数已为标量指数。
+\end{proofnote}
+
+\begin{theorem}[由各类 Cartan 的值恢复合成重数]\label{C-linearDictionary}
+\uses{C-linearTrace,C-linearRegularity,C-regularDiscriminant,C-WeylIntegral,H-isotype}
+对本节的有限长度模 $V,W$，以下四个条件等价。第一，二者在由短正合列定义的 Grothendieck 群中相等。第二，分布特征标相等。第三，在每个实 Cartan 共轭类代表的全部正则部分，解析特征标相等。第四，每个简单模在两者中的合成重数相等。不可约特征标作为分布或全部正则 Cartan 上的函数族均线性无关。
+\record{C-linearDictionary}{Finite-isotype interpolation, Jordan--Holder, regularity and Weyl integration; cf. Wallach I 8.1.3--5}{characters.linearDictionary}
+\evidence{derived}
+\audit{这里恢复的是半单化。Cartan 可能不连通，即使 $G$ 连通也要取全体分支。第十一章的标准模展开因此可以在实际虚特征标上验证。}
+\end{theorem}
+\begin{proofnote}{C-linearDictionary}{complete}
+合成列和 Jordan--Hölder 定理给第一、四项等价。迹可加给第一项到第二项。局部可积代表在正则集上连续，故第二项给第三项。反过来，令 $f$ 为测试函数，$J_H$ 为共轭 Jacobian。对局部可积代表乘 $f$ 应用 Weyl 积分，有
+\[
+ \Theta_V(f\,dg)=\sum_{[H]}\frac1{|W_H|}
+ \int_{G/H}\int_{H_*} f(xhx^{-1})\,\theta_V(h) J_H(h)\,dh\,d\dot x .
+\]
+绝对可积性来自紧支撑和局部可积性，因而第三项恢复第二项。
+
+对有限个互异简单模，$K$ 由极分解连通，所以简单相容模也是简单包络代数模，任一包络代数交织都与 $K$ 交换。各自交换子为标量，因为它保持一个非零有限维紧等型空间，取特征值后对应的核为非零子模。各取一个非零紧型，令 $e$ 为所选全部紧型的投影和，$E_i=eV_i$。把每个 $E_i$ 的一组基合成一个向量放入 $\bigoplus_i V_i^{\dim E_i}$。该向量循环，否则半单商给一个杀掉它的非零映射到某 $V_i$，依 Schur 引理将给该组基的线性关系。故一个 $u\in U(\mathfrak g)$ 可在所有这些基上同时实现所指定的秩一投影或零映射。用光滑逼近单位 $\eta_n$，则 $e*\eta_n*u*e$ 在各有限维角上趋于指定矩阵，角外为零。取迹极限逐一读出虚和中各系数。这证明独立性及第二项到第四项。
+\end{proofnote}
+
+\section{离散系列、归一化诱导及秩一检验}\label{sec:C-rank-one}
+
+\begin{theorem}[离散系列判据]\label{C-discrete}
+\uses{S-cartan,L-tempered,C-radial}
+连通半单有限中心群存在离散系列当且仅当有紧 Cartan $T$。固定正根后，参数是满足 $\lambda-\rho$ 可积的正则参数按紧 Weyl 群取商。在紧 Cartan 正则集，分母乘特征标由紧 Weyl 群的交错指数和给出。
+\record{C-discrete}{Wallach I, 6.8.3, 7.6.1, 7.7.1 pp.259--260, 8.7.1--4 pp.323--325; HC, Discrete series I, II}{characters.discrete}
+\evidence{source}
+\audit{非紧中心要换为模中心版本。两篇 HC 原始论文的符号仍待私库核读。}
+\end{theorem}
+\begin{proofnote}{C-discrete}{reference}
+\uses{S-cartan,G-adjointModel,L-tempered}
+采用 Wallach I 的构造与穷尽方法。连通半单有限中心群由伴随实现属于定义 2.1.1，且无非平凡连续正实字符，满足第7章 $G={}^{0}G$ 的假设。7.7.1 将 7.6.1 的 cusp 部分判据与 6.8.3 的构造合用，得到平方可积不可约存在当且仅当有紧 Cartan。逆向的要点是平方可积表示的紧有限矩阵系数给非零 cusp 函数；正向从紧 Cartan 正则参数构造实际平方可积模。这里无需先由一条形式 Weyl 和推断表示存在。
+
+有紧 Cartan 时，8.7.1 的 $\pi_\tau$ 取遍正则紧 Cartan 数据，同一紧 Weyl 轨道给同一参数。8.7.3--4 用该族在 cusp 空间上的特征标检验穷尽：若还有一个平方可积不可约不在其中，取其紧有限矩阵系数，正交使全部检验消失，而可选该系数在单位元非零，矛盾；最后用紧型特征标区分紧 Weyl 轨道。把参数写成 Harish--Chandra 参数时，选正根后的半和移位给 $\lambda-\rho$ 可积。固定符号的紧端公式另用 Schmid 的定位；原始 HC I、II 的逐式对校仍保留，不影响上述教材存在与穷尽路线。
+\end{proofnote}
+
+
+\begin{theorem}[紧 Cartan 分母与离散系列的符号]\label{C-compactFormula}
+\uses{C-discrete}
+取有紧 Cartan $T$ 的连通半单有限中心群，先按 Schmid 的约定假设群 acceptable，使正根半和 $\rho$ 在 $T$ 上可积。取可积正则 Harish--Chandra 参数 $\lambda$，以 $\lambda$ 占优选正根。记 $q=\dim_{\mathbb R}(G/K)/2$、$W_K=N_K(T)/T$、$\Delta(t)=e^\rho(t)\prod_{\alpha>0}(1-e^{-\alpha}(t))$。在 $T$ 的正则集上，
+\[
+ \Delta(t)\Theta_\lambda(t)=(-1)^q\sum_{w\in W_K}\det(w)e^{w\lambda}(t).
+\]
+该参数的 tempered 不变本征分布由此紧 Cartan 公式唯一刻画。允许一般不变本征分布时，仅给紧 Cartan 值并无此唯一性。
+\record{C-compactFormula}{Schmid, Two character identities for semisimple Lie groups, pp. 196--198, (1)}{characters.compactCartanFormula}
+\evidence{source}
+\audit{半和可积性是此版本把分母写成群上函数的输入。一般参数改在半和覆盖上写分子与分母，需比较中心作用；固定正根再越过其壁时不能保持本式符号不变。}
+\end{theorem}
+\begin{proofnote}{C-compactFormula}{reference}
+\uses{C-discrete}
+采用 Schmid 印刷页 197 式 (1)。先对给定紧 Cartan 参数取使其占优的正根，再依同一正系把 Weyl 分母写为 $e^\rho\prod_{\alpha>0}(1-e^{-\alpha})$。在此规范中原文的交错和遍历紧 Weyl 群，并带 $(-1)^{\dim(G/K)/2}$。这直接给正则紧 Cartan 上的函数等式；变更正根时分母也变号。此处已输入离散系列及其参数化，不能凭空将一个交错和认成既存在又平方可积的表示。
+\end{proofnote}
+
+\begin{theorem}[诱导特征标的支撑]\label{C-induced}
+\uses{L-induce,C-trace,S-bruhat}
+归一化诱导的特征标在不共轭入 Levi 的正则半单元上为零。令 $L=MA$、$\sigma$ 为 $L$ 的有限长度容许表示、$g$ 正则半单。对 $(G/P)^g$ 的每个实固定点 $xP$，令 $l_x$ 为 $x^{-1}gx\in P$ 在 $L$ 的投影。写 $d_J(h)=|\det(1-\mathrm{Ad}(h)|_{\mathfrak j/\mathfrak j_h})|$，则
+\[
+ \sqrt{d_G(g)}\,\Theta_{\operatorname{Ind}_P^G(\sigma)}(g)
+ =\sum_{xP\in(G/P)^g}\sqrt{d_L(l_x)}\,\Theta_\sigma(l_x).
+\]
+固定点孤立且非退化；定点的切向 Jacobian 与归一化诱导的半密度给出该判别式比。
+\record{C-induced}{Wallach II, 12.1.1 pp.134--136 and 12.A.1.1; Knapp, Representation Theory of Semisimple Groups, X.3 (10.27); regular change of variables}{characters.induced}
+\evidence{derived}
+\audit{在实旗空间实际固定点上求和；输入采用归一化诱导，测试密度来自同一 Haar 分解。12.1.1 提供分布迹输入；这里的正则判别式比由切映射换元得到。一般 genuine 诱导需另验证紧图像及迹公式的范围。}
+\end{theorem}
+\begin{proofnote}{C-induced}{complete}
+\uses{C-trace,L-induce,L-compactTypes,S-faceGrading}
+先取归一化诱导及与抛物积分相容的 Haar 密度。Wallach II 12.1.1 先在紧图像计算算子值核，再以 12.A.1.1 取对角迹。将紧图像变量写成 $x\in X=G/P$，局部取 $k_x\in K$ 投到 $x$，其结果是在 $p=nl$ 的坐标中，把密度
+\[
+  \Theta_\sigma(l)\,\delta_P(l)^{-1/2}\,dn\,dl\,dx
+\]
+沿 $(x,p)\mapsto k_x p k_x^{-1}$ 推到群上。这里 $l\in MA$，连续参数已并入 $\sigma$；$dn\,dl$ 是按 $p=nl$ 写的右 Haar 密度，$dx$ 由紧图像的商测度给定。在 Wallach 的公式，左乘诱导函数的半密度与 Iwasawa 积分因子相乘恰给 $a^{-\rho_P}$。对不可约 Levi 输入，中心裂环面按一个指数作用，正是该原文公式；一般有限长度输入按组成列、紧图像中诱导的正合性和 C-trace 的迹可加性线性延拓。故当测试函数的支撑限制在下述正则图内，可以使用 Levi 特征标的正则函数代表。
+
+求固定的正则半单元 $g$ 的值。推送映射的纤维由 $X$ 上固定点逐一标号，因为每个 $x$ 已唯一确定 $p=k_x^{-1}g k_x$。在右平移的切坐标、商掉 $\mathfrak p$ 后，$x$ 方向的导数是 $1-B$，$B$ 为 $\mathrm{Ad}(p)$ 在 $\mathfrak g/\mathfrak p$ 上的作用；沿 $p$ 本身的坐标导数为恒等。分解 $\mathfrak g$ 的抛物分次时，$n$ 在相伴分次上平凡，故各分次的本征值由 $l$ 决定。Levi 的复秩等于全群复秩，$g$ 正则半单意味着全部 $1$ 本征方向已在 Levi 内，所以 $l$ 在 Levi 正则半单且 $1-B$ 可逆。固定点是孤立点且组成紧集，故有限；$X$ 紧还保证在 $g$ 的足够小邻域中只需这些局部逆图。若纤维为空，整个邻域的推送为零。
+
+在一个逆图换元，测试密度推送的系数是 $\delta_P(l)^{-1/2}\Theta_\sigma(l)/|\det(1-B)|$；切片与群使用同一组商密度，换截面在两端的坐标因子抵消。因为 $\mathfrak g/\mathfrak p$ 与 $\mathfrak n$ 对偶，$|\det B|=\delta_P(l)^{-1}$，另有
+\[
+ \frac{d_G(g)}{d_L(l)}
+ =|\det(1-B)|\,|\det(1-B^{-1})|
+ =\frac{|\det(1-B)|^2}{|\det B|}.
+\]
+逐点相加即得公式。如果有固定点，$p$ 共轭进 $L$：在 $N$ 的降中心列逐次解掉 $nl$ 的幂零分量，$1-\mathrm{Ad}(l)$ 在各分次均可逆。这样也得出不共轭入 Levi 时的支撑结论。选择先用紧图像的分布迹公式，再作正则变换，避免把 $g$ 本身的群作用算子误当成迹类。
+\end{proofnote}
+
+
+\begin{definition}[两条实秩一切片及有向分子]\label{C-rankSlices}
+\uses{C-radial}
+取 $G=SL(2,\mathbb R)$，$a_t=\operatorname{diag}(e^t,e^{-t})$，$k_\theta$ 为逆时针转过 $\theta$ 的实旋转。以 $a_t$ 的第一本征线、$k_\theta$ 的本征值 $e^{i\theta}$ 固定两端分母。记
+\[
+ F_s(t)=2\sinh(t)\Theta(a_t),\qquad F_c(\theta)=2i\sin(\theta)\Theta(k_\theta).
+\]
+每个分子先只在对应正则集定义。$a_t$ 与 $a_{-t}$ 在实群内共轭，故 $F_s$ 是奇函数；一般 $k_\theta$ 与 $k_{-\theta}$ 不在实群内共轭。按 HC 同构取多项式 $x^2$ 所对应的移位 Casimir（$x$ 在裂端按 $t$ 求导）。若本征值为 $\nu^2$，则 $F_s^{\prime\prime}=\nu^2F_s$、$F_c^{\prime\prime}=-\nu^2F_c$；两条实参数的复化相差因子 $i$。
+\record{C-rankSlices}{Direct rank-one calculation; Schmid, Two character identities, (1)}{characters.orientedRankOneSlices}
+\evidence{derived}
+\audit{秩一计算均在单位元附近；另一中心元需同时平移两条切片。使用正平方根判别式会将裂端分母换成绝对值，左右极限的符号随之改变。}
+\end{definition}
+
+\begin{theorem}[主系列和有限维字符的两侧值]\label{C-rankPrincipal}
+\uses{C-rankSlices,C-induced}
+令 $I_{\epsilon,\nu}$ 为上三角抛物子群的归一化主系列，$\nu\in\mathbb C$，$a_t$ 的诱导字符为 $e^{\nu t}$，$-I$ 的字符为 $\epsilon\in\{1,-1\}$。在 $a_t$ 处，
+\[
+ F_s(t)=\operatorname{sgn}(t)(e^{\nu t}+e^{-\nu t}).
+\]
+在非中心 $k_\theta$ 处，$F_c(\theta)=0$。前式来自实射影线上的两条不动本征线：切线特征值为 $e^{\pm 2t}$，将不动点行列式与半密度合并，两项有共同分母 $|e^t-e^{-t}|$。椭圆元没有实不动线。对 $\operatorname{Sym}^{m}(\mathbb C^2)$（$m\ge0$），直接求权和则得 $F_s(t)=2\sinh((m+1)t)$，$F_c(\theta)=2i\sin((m+1)\theta)$。
+\record{C-rankPrincipal}{C-induced on the real projective line; symmetric-power weight computation}{characters.principalSeriesSlices}
+\evidence{derived}
+\audit{主系列有向裂分子在零处的右极限减左极限为四，有限维字符的对应差为零。主系列在负裂分支 $-a_t$ 的值另乘 $\epsilon$。这两个跳量均按本章分母定义。}
+\end{theorem}
+\begin{proofnote}{C-rankPrincipal}{complete}
+\uses{C-induced,C-rankSlices}
+在 $a_t$ 的两条本征直线上，Levi 投影分别有 $A$ 参数 $t,-t$。Levi 是对角 Cartan，其判别式为空乘积；$a_t$ 在商掉对角代数后的两个根方向给出的判别式绝对平方根为 $|e^t-e^{-t}|$。代入归一化诱导的定点和即得裂端有向分子。正则椭圆元没有实本征线，故固定点和为空。有限维模的旋转迹是 $\sum_{j=0}^m e^{i(m-2j)\theta}$，裂端把 $i\theta$ 换为 $t$；与各自有向分母相乘时除首末项外全部抵消。此法利用实旗空间的两个点，避免重复计算诱导核的迹。
+\end{proofnote}
+
+\begin{theorem}[可约主系列的三个因子]\label{C-rankFactors}
+\uses{C-rankPrincipal,C-compactFormula}
+取整数 $\ell\ge1$、$\epsilon=(-1)^{\ell+1}$。记 $D^+_{\ell+1}$、$D^-_{\ell+1}$ 为 $SO(2)$ 权从 $\ell+1$ 向上、从 $-\ell-1$ 向下步长二的离散系列。在有限长度范畴的 Grothendieck 群中，
+\[
+ [I_{\epsilon,\ell}]=[D^+_{\ell+1}]+[D^-_{\ell+1}]+[\operatorname{Sym}^{\ell-1}(\mathbb C^2)] .
+\]
+在紧模型的权 $j$（$(-1)^j=\epsilon$）上，升降算子的系数可分别选为 $(\ell+1+j)/2$、$(\ell+1-j)/2$。两个尾部各给不可约子模，中间各权在商中连成维数 $\ell$ 的不可约模。取相反诱导规范须重算子商方向。
+\record{C-rankFactors}{Compact-picture raising and lowering computation; Tan--Yao--Yu, Mackey analogy via D-module for SL(2,R), pp. 1750055-10--12, 1750055-15 (different parameter convention)}{characters.rankOneComposition}
+\evidence{derived}
+\audit{本章下标取最低或最高紧型的绝对值；Tan--Yao--Yu 的离散系列下标取 Harish--Chandra 参数。只在上述奇偶格点使用；$\ell=0$ 有极限离散系列，需单列。计算仅用两处系数为零及其余系数非零。}
+\end{theorem}
+\begin{proofnote}{C-rankFactors}{complete}
+\uses{C-rankSlices}
+用 $\mathbb R^2\setminus\{0\}$ 上齐次次数 $-(\ell+1)$ 且有给定奇偶的函数作紧模型，群按自变量的逆矩阵作用。以 $e_j(\theta)=e^{-ij\theta}$ 表示紧权 $j$。取 $H=\operatorname{diag}(1,-1)$，$\exp(-tH)$ 作用于单位向量时，对数半径及角坐标在 $t=0$ 的导数分别为 $-\cos(2\theta)$ 和 $\sin(2\theta)$，所以
+\[
+ d\pi(H)e_j=\tfrac{\ell+1+j}{2}e_{j+2}+\tfrac{\ell+1-j}{2}e_{j-2}.
+\]
+$\mathrm{Lie}(K)$ 与 $H$ 生成实 $\mathfrak{sl}_2$；投影到单个紧型便分离两个方向。格点 $j=\ell+1$ 的降项为零，$j=-\ell-1$ 的升项为零。两个尾部各自稳定，且同一尾部内相邻权间的两个系数均非零。非零子模一旦包含一个权，就包含该尾部的全部紧权。两尾分别具有相应离散系列的最低、最高权；由 $\mathfrak{sl}_2$ 最高权模的唯一简单商（最低权同理）确定同构类，$SO(2)$ 连通保证紧作用相符。中间的商同样不可约，维数为 $\ell$，故为 $\operatorname{Sym}^{\ell-1}$。短正合列给等式。紧模型保留了诱导方向，避免从相反模型误读子商。
+\end{proofnote}
+
+\begin{theorem}[离散系列的两侧导数匹配]\label{C-rankMatching}
+\uses{C-rankFactors,C-compactFormula}
+沿上述两条切片，$D^+_{\ell+1}$ 的紧分子为 $-e^{i\ell\theta}$，$D^-_{\ell+1}$ 的紧分子为 $e^{-i\ell\theta}$。二者裂分子均为 $\operatorname{sgn}(t)e^{-\ell|t|}$。紧端由紧 Cartan 公式按各自参数选正根，再换回同一分母；裂端因行列式负的对角矩阵共轭互换两个离散系列且固定 $a_t$，两者取值相等。从主系列分子减去有限维分子再除二即得裂端公式。在单位元有
+\[
+ F_s(0^+)-F_s(0^-)=2,\qquad F'_c(0)=iF'_s(0^+)=-i\ell .
+\]
+这里紧分子经解析延拓取导数，裂端取右导数的极限。主系列及有限维例子也满足 $F'_c(0)=iF'_s(0^+)$，导数分别为零和 $2i(m+1)$。
+\record{C-rankMatching}{Schmid, Two character identities, (1); C-rankPrincipal and C-rankFactors}{characters.discreteSeriesWallValues}
+\evidence{derived}
+\audit{计算固定旋转方向及有向分母。半正则元素上的其余根因子、覆盖核作用及一般本征分布的充要拼接条件仍由 C-jump 登记。}
+\end{theorem}
+\begin{proofnote}{C-rankMatching}{complete}
+\uses{C-rankPrincipal,C-trace}
+用紧 Cartan 公式的 $q=1$、平凡紧 Weyl 群以及两个互为负的参数，正根改变时同时换回本章所选分母，得到所列两个紧分子。裂端用行列式为负的 $b=\operatorname{diag}(1,-1)$ 共轭：它反转所有紧权并固定 $a_t$，故互换的两个尾部有相同裂端取值。对于 $t>0$，利用三个组成因子的关系和特征标的可加性，这两个裂分子的和是
+\[
+ (e^{\ell t}+e^{-\ell t})-(e^{\ell t}-e^{-\ell t})=2e^{-\ell t}.
+\]
+对 $t<0$ 用有向裂分子的奇性。取单边极限和导数就给匹配式。主系列的裂分子从右边求导在零为零；有限维模从 $\sinh$、$\sin$ 两式分别求导，再乘 $i$ 即匹配。这些论证不调用一般墙条件的充分性。
+\end{proofnote}
+
+\section{离散系列模型的参数比较}\label{sec:C-ellipticCoefficient}
+
+\begin{proposition}[从一个紧 Cartan 恢复离散系列的虚重数]\label{C-ellipticCoefficient}
+\uses{C-compactFormula}
+取该公式中的连通 acceptable 半单有限中心群和紧 Cartan $T$，令 $dt$ 为 $T$ 上的概率 Haar 测度。在普通离散系列中取两两不同的正则参数轨道 $W_K\lambda_j$，固定各自的代表和使其占优的正系 $P_j$。给定一个固定正系 $P_0$，记 $\epsilon_j=\Delta_{P_0}/\Delta_{P_j}\in\{\pm1\}$。若 $\Theta=\sum_j n_j\Theta_{\lambda_j}$ 是这些表示的有限虚和，则 $F=\Delta_{P_0}\Theta|_{T_{\mathrm{reg}}}$ 有唯一连续延拓至 $T$，且 $n_j=(-1)^q\epsilon_j\int_T F(t)\overline{e^{\lambda_j}(t)}\,dt$。
+\record{C-ellipticCoefficient}{Schmid, Two character identities, p. 197 (1); orthogonality on the compact torus}{character.ellipticDiscreteCoefficient}
+\evidence{derived}
+\audit{须先知道待比较两端属于这些离散系列的有限虚包络。奇异参数使轨道求和可能相消。}
+\end{proposition}
+
+\begin{proofnote}{C-ellipticCoefficient}{complete}
+由 \ref{C-compactFormula}，在正则集上 $F$ 是有限个指数和，延拓由该开稠密集唯一决定。改变正系时，每一对翻转的根把 Weyl 分母贡献变号，故两个分母之比是常数 $\epsilon_j=\pm1$。与 $e^{\lambda_j}$ 配对，紧环面上不同字符正交，只能留下轨道含 $\lambda_j$ 的项。各轨道互异，且 $\lambda_j$ 正则，其稳定子平凡；在第 $j$ 项中仅恒等元保留，系数为 $(-1)^q\epsilon_j n_j$。
+\end{proofnote}
+
+\begin{corollary}[比较两个离散系列实现的有限检验]\label{C-discreteModelTest}
+\uses{C-ellipticCoefficient,C-induced,L-unitary,P-temperedSupport}
+若两种构造已独立证明所得是上述有限离散系列虚和，则两者的虚类相等当且仅当对两侧实际可能出现的参数并集逐个作前条积分得到同一数值。若各自实现单一不可约酉表示，虚类相等给出酉等价。若允许任意缓增输入，仅比较紧 Cartan 的值不足以识别表示。
+\record{C-discreteModelTest}{Compact Cartan coefficient test; Knapp X.3, Prop. 10.19 for the support obstruction}{character.discreteModelTest}
+\evidence{derived}
+\audit{应用于调和 Dolbeault 模型时，须验证线丛权、复结构、非零次数和平方可积性；不能用该检验预先假定所需实现。}
+\end{corollary}
+
+\begin{proofnote}{C-discreteModelTest}{complete}
+前条逐项恢复虚类中各离散系列的重数，故有限个积分既必要也充分。对于单个不可约表示，只有其自身的系数为一。为检验限制范围，在 $SL_2(\mathbb R)$ 从极小抛物以非零纯虚参数、平凡有限 Levi 型作归一化酉诱导。它是非零缓增表示；由诱导特征标的支撑公式，其在椭圆正则元上为零，因为这些元素不能共轭进分裂 Cartan。分别取此主系列和零虚表示，即得紧 Cartan 限制相同而虚类不同的例子。
+\end{proofnote}
+
+\begin{lemma}[紧根墙上的椭圆分子]\label{C-singularAlternant}
+\uses{C-compactFormula}
+在该公式的紧环面 $T$ 上取概率 Haar 测度。对任意可积权 $\lambda$ 置 $A_\lambda=\sum_{w\in W_K}\det(w)e^{w\lambda}$。若 $\lambda$ 落在紧根墙上，$A_\lambda=0$；若对全部紧根正则，则 $\|A_\lambda\|_2^2=|W_K|$，即使 $\lambda$ 对全根系奇异。
+\record{C-singularAlternant}{Schmid, Two character identities, p.197 (1) for regular parameters; Weyl alternant calculation}{character.singularAlternant}
+\evidence{derived}
+\audit{此检验只判断候选分子；墙上表示的存在、非零及平方可积性要另证。}
+\end{lemma}
+
+\begin{proofnote}{C-singularAlternant}{complete}
+固定 $\lambda$ 的紧根反射 $s$ 将 $w$ 与 $ws$ 配对，字符相同而符号相反。若 $\lambda$ 紧正则，则在开室内；紧 Weyl 群单传递地置换开室，故稳定子平凡。各项于是为互异的环面字符，在概率测度下两两正交，范数均为一。展开范数平方即得断言。
+\end{proofnote}
+
+\begin{example}[两支极限离散系列的紧型迹边值]\label{C-rankOneAbelBoundary}
+\uses{L-oddWallSplit,C-discreteModelTest}
+在 $SL_2(\mathbb R)$ 的旋转圈以 $\theta\bmod 2\pi$ 和概率 Haar 测度书写紧型迹。取奇主系列零参数的两个极限离散系列 $D_1^\pm$，将其紧型重数看成 Fourier 系数得到分布 $\tau_\pm$。在 $\theta\ne0,\pi$ 处它们分别等于 $\mp(2i\sin\theta)^{-1}$，在全圈上 $\tau_++\tau_-=(\delta_0-\delta_\pi)/2$。
+\record{C-rankOneAbelBoundary}{Wallach I, 5.6.1--4, pp.156--159 for the weight strings; Abel summation here}{character.rankOneAbelBoundary}
+\evidence{derived}
+\audit{这是限制表示的紧型迹。全群上的特征标相加由实际直和给出，此处无需将任意群分布沿环面拉回。}
+\end{example}
+
+\begin{proofnote}{C-rankOneAbelBoundary}{complete}
+由 \ref{L-oddWallSplit}，两串权为 $\pm(2n+1)$，$n\ge0$，重数各一。乘入 $r^{2n+1}$，$0<r<1$，两级数分别为 $r e^{\pm i\theta}/(1-r^2e^{\pm2i\theta})$。测试函数的 Fourier 系数速降，故 $r\uparrow1$ 时由控制收敛得到所定义的分布。在远离 $0,\pi$ 的紧集上分母一致有界离零，有理函数一致收敛给出所述值。和分布的奇频率系数为一、偶频率系数为零。$\delta_a$ 的第 $j$ 个系数为 $e^{-ija}$，故右端的系数逐个相同。Fourier 系数唯一性完成证明。
+\end{proofnote}
+
+\section{奇异点处的 Cartan 边值}\label{sec:C-wall-boundary}
+
+\begin{definition}[根字符、实根墙与有向分母]\label{C-rootWalls}
+\uses{C-radial}
+在 HC 1965 第18节的 acceptable 连通半单群上，给实际 Cartan $H$ 及正根系 $P$。记 $\xi_\alpha$ 为 $H$ 在根线上的字符，以同一 acceptable 复化固定积分了 $\rho=\tfrac12\sum_{\alpha\in P}\alpha$ 的字符 $\xi_\rho$。令
+\[
+ D_H(h)=\xi_\rho(h)\prod_{\alpha\in P}(1-\xi_\alpha(h)^{-1}),
+ \qquad H_{\mathrm{rw}}=\{h\in H:\xi_\alpha(h)\ne 1\ \text{对每个正实根 }\alpha\}.
+\]
+实根相对于 $\mathrm{Lie}(H)$ 取实值。$H_{\mathrm{rw}}$ 可以包含全群中的奇异元；有紧 Cartan 且其根全虚时，整个该 Cartan 均在此开集内。
+\record{C-rootWalls}{HC (1965), secs. 18--19 pp.483--485}{characters.realRootWalls}
+\evidence{source}
+\audit{定义 $\xi_\rho$ 需选能使其下到群的复化；非 acceptable 群或 genuine Cartan 表示须另行比较。}
+\end{definition}
+
+\begin{theorem}[除去实根墙后的解析延拓]\label{C-wallAnalytic}
+\uses{C-rootWalls,C-regularity}
+给定上条群类、完全不变开集 $\Omega$ 及中心有限不变分布的正则函数 $F$。其有向分子 $\Phi_H=D_HF$ 在 $H\cap\Omega$ 的正则部分定义，并唯一实解析延拓到 $H_{\mathrm{rw}}\cap\Omega$。因此，非实根造成的分母零点可由分子延拓越过。
+\record{C-wallAnalytic}{HC (1965), sec. 19 Lem. 31 p.484, proof pp.485--487}{characters.numeratorAnalyticExtension}
+\evidence{source}
+\audit{唯一性来自正则集稠密。实根墙上的不连续可见 C-rankPrincipal；把分母改为绝对值会改变此命题。}
+\end{theorem}
+\begin{proofnote}{C-wallAnalytic}{reference}
+\uses{C-sliceTests,C-regularity}
+采用 HC 引理 31。在 $h\in H_{\mathrm{rw}}\cap\Omega$ 处先下降到 $Z_G(h)$。原文引理 32 在指数图中给出下降函数与 Jacobian，33 说明由群变到 Lie 代数时两种 Cartan 分子只差非零常数。Lie 代数上的解析延拓结论在无实根墙处可用；延拓从稠密正则集粘合且唯一。这条路线覆盖任意中心有限不变分布，含有实际表示分解无法处理的输入。
+\end{proofnote}
+
+\begin{theorem}[反不变导数的连续边值]\label{C-wallDerivative}
+\uses{C-wallAnalytic}
+固定 $h\in H\cap\Omega$。若 $u\in S(\mathfrak h)$ 对每个满足 $\xi_\alpha(h)=1$ 的实根反射 $s_\alpha$ 均有 $s_\alpha u=-u$，则不变常系数算子 $\partial(u)$ 作用于正则分子 $\Phi_H$ 后，在 $h$ 附近有连续延拓。特别地，取全部正根的 Killing 对偶向量的乘积 $\varpi_H=\prod_{\alpha\in P}H_\alpha$，其中 $B(H_\alpha,X)=\alpha(X)$。此乘积对每个根反射反不变，故 $\partial(\varpi_H)\Phi_H$ 在 $H\cap\Omega$ 有连续延拓 $\Psi_H$。
+\record{C-wallDerivative}{HC (1965), sec. 19 Lem. 34 p.487; Some results on an invariant integral (1964), sec. 4 p.554}{characters.skewDerivativeBoundary}
+\evidence{source}
+\audit{反射条件依赖实际落在 $h$ 处的实根；$\varpi_H$ 的 Killing 对偶规范要在各 Cartan 间保持相同。}
+\end{theorem}
+\begin{proofnote}{C-wallDerivative}{reference}
+\uses{C-wallAnalytic}
+HC 引理 34 在同一中心化子指数图上调用 Lie 代数篇引理 19，所需假设恰是关于所有经过 $h$ 的实根反射的反不变性。由群与 Lie 代数分子只差非零常数，把连续边值搬回原 Cartan。$\varpi_H$ 的条件可直接检查：全部正根的乘积按 Weyl 群的行列式字符变换，Killing 型的不变性将等式送到对偶向量的乘积。连续延拓由稠密正则集唯一决定。这里保留 Lie 代数篇的边值结论为外部输入。
+\end{proofnote}
+
+\begin{theorem}[相交 Cartan 上的必要匹配]\label{C-cartanMatching}
+\uses{C-wallDerivative,C-descent}
+若 $H,H'$ 是上条同一群的两个 Cartan，$\Psi_H$ 和 $\Psi_{H'}$ 来自同一个不变分布，则在 $H\cap H'\cap\Omega$ 上 $\Psi_H=\Psi_{H'}$。两边可各自选正根：单根变号时 $\varpi$ 与有向分母同步变号。原证明把公共半单点附近的比较下降到中心化子 Lie 代数，并比较两侧根方向微分。
+\record{C-cartanMatching}{HC (1965), sec. 19 Lem. 35 pp.487--488; sec. 20 Lem. 37 p.489}{characters.commonCartanBoundary}
+\evidence{source}
+\audit{这是从已存在分布得到的必要匹配。由给定的室内解反向构造全局分布仍需充分条件。}
+\end{theorem}
+\begin{proofnote}{C-cartanMatching}{reference}
+\uses{C-sliceTests,C-wallDerivative}
+在公共半单点 $h$，两套 Cartan 先对同一个 $T$ 取同一中心化子的下降，再各按中心化子的根与其余根方向拆分 $\varpi$。HC 引理 35 比较两个限制算子在中心化子 Lie 代数上的边值，用引理 33 核准两端常数。因此两套连续延拓在 $h$ 相等。从各室常系数方程单独解出的分子未必来自同一分布，不能用这个证明反推出所有室数据可粘合。
+\end{proofnote}
+
+\begin{theorem}[一维拼接的点支撑余项]\label{C-boundaryTerms}
+在实开区间的内点 $0$ 两侧给定 $C^2$ 函数 $f_\pm$，延至 $0$ 的一侧均为 $C^2$，且 $f_\pm''=c f_\pm$，$c\in\mathbb C$。以 $f$ 表示拼成的局部可积函数，以 $[g]=g(0^+)-g(0^-)$ 表示跳量。则作为分布
+\[
+ (\partial_t^2-c)f=[f']\delta_0+[f]\delta'_0 .
+\]
+因此在整个区间上满足齐次方程等价于两种跳量都为零。$|t|$ 给出室内解而拼接后有点质量的例子。
+\record{C-boundaryTerms}{Distributional differentiation by parts on two half intervals}{characters.scalarJumpTerms}
+\evidence{derived}
+\audit{这是同一实坐标中的标量原型；真正的 Cayley 变换还需中心化子、轨道积分与两张 Cartan 切片，不能把这个零跳量条件原样用于 $D_HF$。}
+\end{theorem}
+\begin{proofnote}{C-boundaryTerms}{complete}
+取支撑在区间内的测试函数 $\phi$。以 $f''(\phi)=f(\phi'')$ 定义二阶分布导数，分别在两侧积分两次分部。区间外端的项因紧支撑消失，$0$ 端的总和为 $[f']\phi(0)-[f]\phi'(0)$；内部积分由 $f_\pm''=cf_\pm$ 恰与 $cf(\phi)$ 抵消。$\delta'_0(\phi)=-\phi'(0)$ 给出两个系数。选择支撑在零点附近且能独立指定 $\phi(0),\phi'(0)$ 的测试函数，即得充要性。取 $f=|t|, c=0$ 时得到 $2\delta_0$。这条计算只测量统一实坐标里的缺陷项。
+\end{proofnote}
+
+\begin{definition}[带实根符号的径向检验数据]\label{C-hiraiData}
+\uses{H-hciso}
+令 $\nu$ 是 $\mathcal Z=Z(U(\mathfrak g))$ 的字符，$\Theta$ 是正则半单集上 $G^0$ 共轭不变的函数。对每个 Cartan $H$ 和每个正根系 $P$，以 $P_r$ 记其中实根，置
+\[
+ \Delta^0_P=\prod_{\alpha\in P}(1-e^{-\alpha}),\quad
+ \epsilon_{r,P}=\operatorname{sgn}\prod_{\alpha\in P_r}(1-e^{-\alpha}),\quad
+ \Psi_H=\epsilon_{r,P}\Delta^0_P\Theta .
+\]
+把 $D_X^\rho=\partial_X+\langle\rho,X\rangle$ 乘法延至 $S(\mathfrak h)$，通过 HC 同构把 $\nu$ 看作 $S(\mathfrak h)^W$ 的字符。这些检验无需 $e^\rho$ 在群上单值。
+\record{C-hiraiData}{Adams--Herb 0809.1075v1, (5.1), (13.1)--(13.4), pp.63--65}{characters.shiftedHiraiData}
+\evidence{source}
+\audit{附录另用去掉实根符号的 $\Psi_H^0$；边值由原文 20.14--18 换算。}
+\end{definition}
+
+\begin{theorem}[不变本征分布的室间充要判据]\label{C-hirai}
+\uses{C-hiraiData}
+设 $G$ 为约化 Lie 群，满足 Adams--Herb 定义 20.1 的条件 A，即其伴随像包含于复导代数的连通复伴随群（在中心上平凡）。存在以 $\Theta$ 为正则限制、中心按 $\nu$ 作用的 $G^0$ 不变分布，当且仅当下面三项均满足。存在时分布局部可积，由正则值唯一确定。
+
+对每个 $H,P$，第一，$\Psi_H$ 在正则集解析且 $D^\rho\Psi_H=\nu(D)\Psi_H$ 对每个 $D\in S(\mathfrak h)^W$ 成立。第二，$\Psi_H$ 解析延拓至 $H$ 中所有实根字符均异于一的开集。即使 $H$ 没有实根，也须检验上述两项。
+
+第三，对每个实根 $\alpha$ 取使之在正实根系中为简单根的选择，取符合原文 (4.14a,b) 的 Cayley 变换 $c$，记另一 Cartan 为 $J$，$\beta=c^*\alpha$，$P_J=c^*P$。在 $e^\alpha(h)=1$ 且除 $\pm\alpha$ 外所有根字符均异于一的 $h\in H$ 处，要求
+\[
+ \lim_{t\downarrow0}D_{\alpha^\vee}^{\rho}\Psi_H(h\exp(t\alpha^\vee))
+ -\lim_{t\uparrow0}D_{\alpha^\vee}^{\rho}\Psi_H(h\exp(t\alpha^\vee))
+ =2D_{\beta^\vee}^{\rho_J}\Psi_J(h).
+\]
+在 $J$ 上 $i\beta^\vee$ 是实方向，微分以复线性延拓定义。
+\record{C-hirai}{Adams--Herb 0809.1075v1, Thm. 13.5, Lems. 20.8,10,14--18, Def. 20.19, Thms. 20.20,23 pp.98--105}{characters.hiraiCriterion}
+\evidence{source}
+\audit{13.5 在 HC 类，20.23 为条件 A 版本，20.18 将 (20.17) 换成两侧导数差。若分别在各 Cartan 指派数据，须先验证能拼成 $G^0$ 不变函数（20.22）；全 $G$ 不变还需分支共轭（20.21）。genuine 要另加核字符。Hirai 自身的版本要求条件 B 且 acceptable。}
+\end{theorem}
+\begin{proofnote}{C-hirai}{reference}
+选附录的文献路线。Hirai 1976 第11节在较窄群类以乘过 $e^\rho$ 的分子表达判据。Adams--Herb 20.8、20.10、20.18 对照两种分子与微分，并在 20.23 的证明中作群的归约再调用 Hirai。去掉 $e^\rho$ 同时把算子换成 $D^\rho$，因而不需在非线性群上积分 $\rho$。从充分性得分布，由局部可积性与正则限制的几乎处处决定性得唯一。这里采用 Hirai 的充分性及附录的群类归约两项文献输入。
+\end{proofnote}
+
+\begin{corollary}[一般判据在本书秩一坐标中的形式]\label{C-rankNormalization}
+\uses{C-hirai,C-rankSlices}
+在 $SL(2,\mathbb R)$ 的单位元墙，按 $e^\alpha(a_t)=e^{2t}$、$e^\beta(k_\theta)=e^{2i\theta}$ 取两端正根并取相容的 Cayley 方向。若 $G$ 不变正则函数满足前两项，则第三项在此墙成立当且仅当 $F'_c(0)=iF'_s(0^+)$。全群判定还须检查另一中心元。
+\record{C-rankNormalization}{Adams--Herb (13.2)--(13.4), condition C3; change of denominator}{characters.rankOneHiraiNormalization}
+\evidence{derived}
+\audit{正侧按 $a_t$ 的 $t>0$。中心平移后在 $-I$ 重取同一局部检验；若规定中心字符，两边同时乘其中心标量。}
+\end{corollary}
+\begin{proofnote}{C-rankNormalization}{complete}
+在裂端 $\Psi_H(a_t)=\operatorname{sgn}(t)e^{-t}F_s(t)$，移位算子为 $\partial_t+1$，故其两侧导数的差是 $2F_s'(0^+)$，因为 $F_s$ 为奇函数。在紧端实根集为空，$\Psi_J(k_\theta)=e^{-i\theta}F_c(\theta)$。若 $K_0=\left.\tfrac{d}{d\theta}k_\theta\right|_0$，则 $\beta^\vee=-iK_0$，$D_{\beta^\vee}^{\rho_J}=-i\partial_\theta+1$。作用于该分子的边值为 $-iF'_c(0)$。代入第三项并消去因子二即得。先保留 $\rho$ 移位再消去指数，能同时校准相位与跳量系数。
+\end{proofnote}
+
+\section{相干族在相邻正系的比较}\label{sec:C-schmidTwoIdentities}
+\begin{definition}[沿非紧简单根的相干诱导项]\label{C-schmidCayleyInput}
+\uses{C-compactFormula,L-quotientHalfDensity}
+在 Schmid 的连通、半单、有限中心、acceptable 群中取紧 Cartan $T$、正系 $P$ 与 $T$ 的角色格元 $\lambda$。令 $\Theta(P,\lambda)$ 为从 $P$ 占优正则区的离散系列特征标按原文 (2) 所取的相干族。对非紧简单根 $\beta$，作 Cayley 变换得 Cartan $B_\beta=T_\beta A_\beta$，其中 $A_\beta$ 一维分裂。令 $M_\beta A_\beta=Z_G(A_\beta)$，$P_\beta=M_\beta A_\beta N_\beta$ 取原文 (11) 的方向。在 $M_\beta^\circ$ 上，以原正系的 Levi 部分和限制参数取相干分布。按 (17)–(18) 乘中心化子的角色 $e^{\lambda-\rho_0}$，延到对 $M_\beta^\circ$ 作用为内的子群；按 (19) 各分支共轭求和并在补集取零。以 Cayley 移动后的 $\lambda$ 在 $\mathfrak a_\beta$ 上的限制给 $A_\beta$ 角色，所得项归一化诱导到 $G$，记为 $I(P,\beta,\lambda)$。
+\record{C-schmidCayleyInput}{Schmid, Two character identities, pp. 197--203, (2)--(21)}{character.schmidCayleyInput}
+\evidence{source}
+\audit{使用原文 (17) 相容的正系构造半和。延拓到 Levi 所有分支的过程含共轭和，单取其单位分支不能定义这一项。}
+\end{definition}
+\begin{theorem}[变动正系的两个分布恒等式]\label{C-schmidTwoIdentities}
+\uses{C-schmidCayleyInput}
+固定同一个格元 $\lambda$，对 $P$ 的简单根 $\alpha$，若其为紧根，则 $\Theta(P,\lambda)+\Theta(s_\alpha P,\lambda)=0$；若其为非紧根，则两项之和等于 $I(P,\alpha,\lambda)$。等式在 $G$ 的不变本征分布空间中成立，对奇异格元也有意义。
+\record{C-schmidTwoIdentities}{Schmid, Two character identities for semisimple Lie groups, p. 198, Theorem (a),(b); pp. 199--203}{character.schmidTwoIdentities}
+\evidence{source}
+\audit{变动的是正系。相干族远离适当室时可以不缓增。此处的群类允许符合原假设的非线性群。}
+\end{theorem}
+
+\begin{proofnote}{C-schmidTwoIdentities}{reference}
+采用原文的非构造性证明。先在适当参数区域控制各项增长，用低分裂秩 Cartan 上的显式比较及原文的唯一性定理，将这些比较提升为全群恒等；再对两侧作相干延拓到整个格。诱导项的相干性是文中引理 (40) 的输入。这个论证已使用离散系列及其紧 Cartan 公式，不能反用以证明离散系列的存在；单凭紧 Cartan 分母变号也不足以确定非紧根的右端。
+\end{proofnote}
+
+
+\begin{lemma}[单实根墙上的同侧算子比较]\label{C-oneRootDerivative}
+\uses{C-wallDerivative,C-hiraiData}
+取两书共同的连通 acceptable 半单群、同一复化与正系，设 $h\in H(\alpha)$ 只有 $\pm\alpha$ 两个根字符为一，$\alpha$ 为实根。令 $\Psi_H^0=\prod_{\gamma>0}(1-e^{-\gamma})\Theta$ 为未乘实根符号的分子。对来自中心有限不变分布的 $\Theta$，$D_{\alpha^\vee}^{\rho}\Psi_H^0$ 在 $h$ 有连续边值。其值乘 $\xi_\rho(h)B(H_\alpha,H_\alpha)/2$，即 HC 引理 34 对 $u=H_\alpha$ 的边值。
+\record{C-oneRootDerivative}{Harish--Chandra, Invariant eigendistributions on a semisimple Lie group, Lem. 34 p.487; Adams--Herb 0809.1075v1 (20.11)--(20.12), Lem. 20.18(3)}{characters.singleWallDerivativeComparison}
+\evidence{derived}
+\audit{连续性只用同一 Cartan 及 HC 的中心有限条件。将两个 Cartan 的导数相等用作充要判据时，另取 Adams--Herb 要求的精确无穷小特征。}
+\end{lemma}
+
+\begin{proofnote}{C-oneRootDerivative}{complete}
+设 $B(H_\alpha,X)=\alpha(X)$。根反射送 $H_\alpha$ 到 $-H_\alpha$；墙上无其他消失实根，因此 HC 引理 34 直接适用于这一阶算子。由余根定义，
+$H_\alpha=B(H_\alpha,H_\alpha)\alpha^\vee/2$。HC 的分子是 $\Phi_H=\xi_\rho\Psi_H^0$。在正则集上，积的导数给
+\[
+ D_{H_\alpha}\Phi_H
+ =\frac{B(H_\alpha,H_\alpha)}{2}\xi_\rho
+ (D_{\alpha^\vee}+\rho(\alpha^\vee))\Psi_H^0 .
+\]
+字符处处非零，故左端的连续延拓给右边移位导数的连续延拓。沿 $h\exp(t\alpha^\vee)$ 的双侧极限就是 (20.11) 指定的方向。不能单独对可能有跳跃的未移位分子求分布导数并删去墙上项；这里比较正则集导数的连续边值。
+\end{proofnote}
+
+\begin{corollary}[两个秩一中心元的墙匹配]\label{C-rankOneCentralWalls}
+\uses{C-oneRootDerivative,C-cartanMatching,C-rankNormalization,C-hirai}
+在 $SL_2(\mathbb R)$ 取裂 Cartan 与旋转 Cartan，仍用 $\alpha(a_t)=e^{2t}$ 与 $\beta(k_\theta)=e^{2i\theta}$ 的根字符和相容的正系。对 $z=\varepsilon I$，$\varepsilon=\pm1$，置
+\[
+ F_{s,z}(t)=2\sinh(t)\Theta(za_t),\qquad
+ F_{c,z}(\theta)=2i\sin(\theta)\Theta(zk_\theta).
+\]
+设正则数据共轭不变，并满足 \ref{C-hirai} 的前两个条件及给定的精确中心特征。在每个 $z$ 处，HC 引理 35 要求的边值等式与 (20.17) 要求的边值等式均化为
+$F_{c,z}'(0)=iF_{s,z}'(0^+)$。因而通过两个中心元对应的检验后，即满足本群的全部实根墙条件。
+\record{C-rankOneCentralWalls}{Harish--Chandra, Lem. 35 pp.487--488; Adams--Herb 0809.1075v1, Lem. 20.18, Def. 20.19, Thm. 20.23; direct calculation on SL2(R)}{characters.rankOneBothCentralWalls}
+\evidence{derived}
+\audit{这里使用标准二维复化积分的 $\rho$ 字符；$z=-I$ 处两端同取负一。高秩群的 $\varpi_H$ 还含其他根的方向，不能用本算例消去它们。}
+\end{corollary}
+
+\begin{proofnote}{C-rankOneCentralWalls}{complete}
+取 $A=\operatorname{diag}(1,-1)$ 并令 $k_\theta=\exp(\theta J)$。$\alpha^\vee=A$，$\beta^\vee=-iJ$。两个 Cartan 上的 Killing 型均来自 $B(X,Y)=4\operatorname{tr}(XY)$，故 $B(A,A)=B(-iJ,-iJ)=8$，其根的 Killing 对偶分别为 $A/4$ 与 $-iJ/4$。秩一时全部正根的微分乘积只有这一因子。
+同一复化中的 $\rho$ 字符在 $za_t,zk_\theta$ 上分别取 $\varepsilon e^t,\varepsilon e^{i\theta}$，故 HC 的有向分子分别为 $\varepsilon F_{s,z}$、$\varepsilon F_{c,z}$。两边所需的有向导数连续值的等式为
+$\varepsilon F_{s,z}'(0^+)/4=-i\varepsilon F_{c,z}'(0)/4$。裂端 Weyl 对称使 $F_{s,z}$ 奇，两侧普通导数在有界极限存在时相等。
+对于 Adams--Herb 未乘实根符号的分子，两端分别为 $e^{-t}F_{s,z}$ 与 $e^{-i\theta}F_{c,z}$；移位余根导数为 $e^{-t}F_{s,z}'$ 与 $-ie^{-i\theta}F_{c,z}'$。极限存在性取自 (20.11) 与紧端的解析延拓，于是 (20.17) 与上式相同。简单正实根只有 $\alpha$，其在裂 Cartan 的字符为一恰在 $\pm I$。紧 Cartan 无实根，这两个 Cartan 的共轭类已穷尽本群。于是第三条件再无别处待查，充分性取自 20.23。
+\end{proofnote}
+
+\section{同调、负室与单位元渐近}\label{sec:C-asymptotics}
+
+\begin{theorem}[幂零同调在 Levi 上的有限性]\label{C-homology}
+\uses{H-pair,S-man}
+本条及以下同调公式使用 Hecht--Schmid (2.1) 的群类：实约化 Lie 群，分支有限，导群 $[G,G]$ 有限中心，伴随作用在复化代数上为内自同构。取任一实抛物 $P=MAN$、$\mathfrak n=(\operatorname{Lie}N)_{\mathbb C}$ 和其 (2.2) 意义的 HC 模 $V$。李代数同调 $H_j(\mathfrak n,V)$ 与上同调 $H^j(\mathfrak n,V)$ 自然是 $MA$ 的 HC 模；特别可取其 $MA$ 分布特征标。作用来自正规化 $\mathfrak n$ 的 $\mathfrak m\oplus\mathfrak a$ 与 $M\cap K$。
+\record{C-homology}{Hecht--Schmid, Characters, asymptotics and n-homology, (2.1)--(2.2), Prop. 2.24}{characters.nilradicalHomology}
+\evidence{source}
+\audit{此处直接列原文的群类，任意给定覆盖均须核导群中心条件。有限性不是链群有限维的推论，链群本身含有 V。}
+\end{theorem}
+\begin{proofnote}{C-homology}{reference}
+按 Hecht--Schmid 命题 2.24，先用推论 2.23 在 $U(\mathfrak p)$ 上逐次取有限秩自由分解。PBW 给 $U(\mathfrak p)$ 在 $U(\mathfrak n)$ 上自由，故逐项取 $\mathfrak n$ 余不变量所得复形计算所需同调，项在 Levi 包络代数上有限生成。同调的自然 $M\cap K$ 作用与这个计算相容，以及紧型容许性，使用命题 2.24 后续论证；仅靠有限生成不能推出容许。上同调经原文 (2.18) 的对应获得，保留顶外幂扭转。
+\end{proofnote}
+
+\begin{theorem}[首同调指数没有高次抵消]\label{C-leading}
+\uses{C-homology}
+置 $\rho_P=\tfrac12\sum_{\alpha>0}(\dim\mathfrak g_\alpha)\alpha$，和取于 $\mathfrak n$ 在 $\mathfrak a$ 上的权。以 $\nu$ 标记微分广义权 $\nu+\rho_P$。定义 $\nu<\mu$ 当且仅当 $\mu-\nu$ 为这些正权的非零非负整数组合。若 $j>0$ 且 $H_j(\mathfrak n,V)_\mu\ne0$，则存在 $\nu<\mu$ 使 $H_0(\mathfrak n,V)_\nu\ne0$。所以全部同调指数中的极小者只在零次出现。
+\record{C-leading}{Hecht--Schmid, (2.28)--(2.31), Prop. 2.32, p. 60}{characters.leadingHomologyExponent}
+\evidence{source}
+\audit{归一化的指数与未经平移的微分权差一个 $\rho_P$。极小性是根偏序的极小性，可有多个互不可比的指数。}
+\end{theorem}
+\begin{proofnote}{C-leading}{reference}
+\uses{C-homology}
+使用 Hecht--Schmid 命题 2.32：对 $j>0$ 的每个非零同调广义权 $\mu$，存在严格低于 $\mu$ 的零次同调权 $\nu$。其证明经 (2.33) 的幂零局部有限对偶及 Casselman 的比较，而非只靠链复形中楔幂的权。应用到全部同调权中的极小元立刻排除其在正次数的出现；所有权同时平移 $\rho_P$ 保持严格根序。这一步可在同调特征标交错和中排除首指数的抵消。
+\end{proofnote}
+
+\begin{definition}[Osborne 公式的开域]\label{C-osborneDomain}
+\uses{S-man}
+对上述实抛物记 $A^-=\{a\in A:e^\alpha(a)<1\text{ 对所有 }\mathfrak n\text{ 中的权 }\alpha\}$，其中 $e^\alpha(\exp H)=\exp(\alpha(H))$。在 $MA$ 上记 $d_P(y)=\det(1-\mathrm{Ad}(y)|_{\mathfrak n})$。定义 $(MA)^-$ 为下列闭集在 $MA$ 中的内部：对每个 $a\in A^-$ 有 $d_P(ya)\ge0$ 的 $y\in MA$。此判别式等于有限维 $MA$ 模 $\bigwedge^j\mathfrak n$ 的特征标交错和，因为 $\mathrm{Ad}(y)$ 是实算子的复化。
+\record{C-osborneDomain}{Hecht--Schmid, (3.1)--(3.5), p. 64}{characters.osborneDomain}
+\evidence{source}
+\audit{这是由实根空间行列式和 P 的方向确定的内点条件。真正取商还要求 y 在 G 中正则半单，从而分母非零。}
+\end{definition}
+
+\begin{theorem}[一般抛物的同调特征标公式]\label{C-osborne}
+\uses{C-homology,C-osborneDomain,C-regularity}
+取上述群、HC 模 $V$ 和任一实抛物。对 $y\in(MA)^-$ 且在 $G$ 中正则半单，
+\[
+ d_P(y)\Theta_V(y)=\sum_{j=0}^{\dim_{\mathbb C}\mathfrak n}
+ (-1)^j\Theta^{MA}_{H_j(\mathfrak n,V)}(y).
+\]
+长正合列的 Euler 特征给分子关于短正合列的可加性，故同一恒等式可线性扩展到虚特征标。若 $P$ 极小、$m\in M$ 为紧元且 $a\in A^-$，则严格收缩的 $ma$ 在该开域内。
+\record{C-osborne}{Hecht--Schmid, Thm. 3.6, Lem. 3.11, (3.13), pp. 64--66}{characters.osborne}
+\evidence{source}
+\audit{正文第六节先处理极小抛物，第七节推广一般抛物。这里只在指定开域评价比值；由该值恢复整个群的分布需另用其他 Cartan 的信息。}
+\end{theorem}
+\begin{proofnote}{C-osborne}{reference}
+\uses{C-homology,C-osborneDomain}
+取 Hecht--Schmid 定理 3.6 以及引理 3.11 后的 (3.13)。先由幂零同调的有限性解释各个 $MA$ 特征标。原文先证极小抛物情形，再处理一般抛物，在规定的负域以幺零方向的行列式校准限制；这里只在该域的正则点应用公式。长正合列中每个边界映像以相反符号出现两次，故交错和对短正合列可加。这样取得对虚特征标的线性延拓，没有把矩阵系数的渐近首项误作全部同调的等式。
+\end{proofnote}
+
+\begin{theorem}[矩阵系数的渐近指数]\label{C-exponents}
+\uses{H-pair,S-kan}
+先取 Casselman--Miličić 的连通半单有限中心范围，极小抛物的正根由 $\mathfrak n$ 给定，$V$ 为有限生成容许模。以 $v\in V,\ \tilde v\in V^\vee$ 取紧有限矩阵系数。对 $\alpha\in\Delta$ 置 $x_\alpha=e^{\alpha(H)}$，在负室 $\alpha(H)<0$ 上按 $x^s(\log x)^m$ 展开 $c_{v,\tilde v}(\exp H)$。原文 8.8 给相应的唯一系数泛函；指数属于有限个起始指数加非负整数单根组合。由 8.10、8.22，全模的首字符只有有限个，且每个都在未移位的 $H_0(\mathfrak n,V)$ 上作为 $A$ 权出现。正室按逆矩阵写成逆否模的负室矩阵系数，从而其首指数取 $V^\vee$ 的上述指数的负号。
+\record{C-exponents}{Casselman--Milicic, Duke Math. J. 49 (1982), Thms. 5.6, 6.2, 8.8, Cor. 8.10 and Thm. 8.22, pp.910,914--915}{characters.exponents}
+\evidence{source}
+\audit{这里直接用 $V/\mathfrak n V$ 的权。若约定归一化余不变量为它张量 $e^{-\rho_P}$，归一化权为原权减 $\rho_P$。单个系数可使某个首项消失。}
+\end{theorem}
+\begin{proofnote}{C-exponents}{reference}
+对两端向量取紧群的有限维包络，系数成为双紧型的向量值球函数。有限生成、容许蕴涵有限余维的中心湮没理想。Casselman--Miličić 的室坐标微分系统具有正则奇点，5.6 给幂次乘对数的级数；6.2 还处理沿指定墙的展开，此处只用室内范围。8.8 将展开组合成矩阵系数的双线性系数泛函，8.10 给整个模首指数集的有限性。幂零方向改变渐近次数，8.18 对照渐近滤过和 $\mathfrak n$-进滤过，8.22 再由零次余不变量上的多项式湮没关系限制首字符。这一步不依赖 Langlands 分类。由于 $x^s=\exp(\sum_\alpha s_\alpha\alpha(H))$ 而 $\log x_\alpha=\alpha(H)$，对数项成为 Cartan 坐标多项式。对正室换 $H\mapsto-H$ 时，恒等式 $\langle\tilde v,\pi(\exp H)v\rangle=\langle\pi^\vee(\exp(-H))\tilde v,v\rangle$ 同时交换表示端和指数符号；不能只把室换掉而沿用原模的指数。
+\end{proofnote}
+
+
+\begin{theorem}[单位元处首项]\label{C-germ}
+\uses{C-regularity}
+先取 Schmid--Vilonen 导言范围中的线性实约化群和不可约容许表示，在指数邻域按 Lie 代数尺度放大其特征标；首非零齐次项为实幂零余轨道测度 Fourier 变换的有限线性组合。固定辛测度与 Fourier 符号后系数定义波前循环。
+\record{C-germ}{Barbasch--Vogan; Schmid--Vilonen, Characteristic cycles and wave front cycles (2000), p.1072, (1.2)}{characters.germ}
+\evidence{source}
+\audit{此处仅首项；全阶渐近与半单点处的下降另证，不引入非阿局部常值展开。}
+\end{theorem}
+\begin{proofnote}{C-germ}{reference}
+\uses{C-regularity}
+在单位元的指数图上先把特征标视为实 Lie 代数上的分布，在测试密度上实行正尺度的拉回。采用 Barbasch--Vogan 的齐次渐近结果；Schmid--Vilonen 第 1072 页在 (1.2) 给出其首项经 Fourier 变换后在实幂零余轨道上的循环解释。所用首项是分布的首项，直接对正则函数在一点取极限不能构造它。将前后 Fourier 的方向与轨道测度同时固定，才允许把系数读为循环重数。更强的关联循环比较留在第九章，此处不以它为先决条件。
+\end{proofnote}
+
+\section{从径向方程到实际字符的两种计算}\label{sec:C-recover}
+
+\begin{proposition}[奇异特征与广义特征的指数多项式]\label{C-chamberPolynomial}
+\uses{C-radial,H-hciso,C-hiraiData}
+在连通对数坐标小室上，令解析分子 $F$ 被 $S(\mathfrak h)^W$ 的有限余维理想 $I$ 以常系数微分消去。记 $B=S(\mathfrak h)/I S(\mathfrak h)$，则
+\[
+ F(X)=\sum_{\mu}e^{\mu(X)}P_\mu(X).
+\]
+指数只来自 $I$ 的有限多个 Weyl 轨道，且每个非零多项式的次数小于 $B$ 在该点的局部代数维数。每项仍须满足原方程。在相容局部分母下，这适用于中心有限分布的径向系统，含连通线性群的中心坐标。
+\record{C-chamberPolynomial}{Finite Weyl quotient and commuting derivative matrices; compare Harish-Chandra (1965), proof of Lemma 25, pp.477--478}{characters.chamberPolynomial}
+\evidence{derived}
+\audit{即使中心特征精确，奇异轨道的纤维也可非约化。正则单轨道的常系数结论见 \ref{C-regularChamberModes}。此计算不提供跨墙匹配。}
+\end{proposition}
+\begin{proofnote}{C-chamberPolynomial}{complete}
+任一坐标函数 $x$ 满足首一方程 $\prod_{w\in W}(T-wx)=0$（代入 $T=x$），系数不变。有限多个坐标的幂可依次约化，故 $B$ 有限维。有限群不变量分离不同轨道，因为能在两个有限轨道上插值为零和一再平均。全部常系数导数作用于 $F$ 所得空间是 $B$ 的循环商，分解为有限个局部分量。每个分量的方向导数是标量 $\mu$ 加交换的幂零算子。局部代数极大理想的幂严格下降直至为零，幂零阶至多其维数。除去指数后该阶的全部混合导数消失，故剩下次数严格更小的多项式。连通性把局部 Taylor 多项式粘成一个。约化群上按中心和半单部分分开，径向分母只含半单根。
+\end{proofnote}
+
+\begin{theorem}[实特殊线性二阶群的全部精确本征分布]\label{C-slTwoAllEigen}
+\uses{C-rankOneCentralWalls,C-rankSlices,C-hirai,C-unique,R-cartans}
+令 $G=SL_2(\mathbb R)$。固定移位 Casimir 值 $\nu^2$ 及中心元 $-I$ 的平移型 $\epsilon=\pm1$。记 $B(\theta)=F_c(\theta)$，$A(t)=F_s(t)$（$t>0$）。此型的共轭不变本征分布与下述数据线性双射
+\[
+ B''=-\nu^2B,\quad B(\theta+\pi)=-\epsilon B(\theta),\qquad
+ A(t)=a\cosh(\nu t)+\frac{B'(0)}{i}\frac{\sinh(\nu t)}{\nu}.
+\]
+$a$ 任取复数，$\nu=0$ 时商解释为 $t$。因此在 $\nu\ne0$、$\nu\in\mathbb Z$ 且 $\epsilon=(-1)^{\nu+1}$ 时维数三。在 $\nu=0$、$\epsilon=-1$ 时维数二。其余情形均为一。
+\record{C-slTwoAllEigen}{Both rank-one central walls, Adams--Herb 20.23 and the two constant-coefficient differential equations}{characters.slTwoAllEigen}
+\evidence{derived}
+\audit{此处没有附加缓增性或正定性。固定的是 $-I$ 的平移型与微分中心特征这两种不同数据。}
+\end{theorem}
+\begin{proofnote}{C-slTwoAllEigen}{complete}
+旋转 Cartan 无实根，第二条解析延拓条件使 $B$ 解析穿过全部 $\pi\mathbb Z$。分母随半转变号，给所写准周期。裂端负半轴由奇性确定，负实特征值分支按 $\epsilon$ 平移。单位元处的匹配给 $A'(0^+)=B'(0)/i$，故解常微分方程只余 $a=A(0^+)$。在 $-I$ 采用平移的局部分母，两侧导数同时乘 $\epsilon$，故不再添条件。
+
+反过来，这两类 Cartan 上所给数据与各自的实 Weyl 群相容，除以有向分母得到全正则集的共轭不变解析函数。径向中心由一个二次元生成，两墙条件均满足，故 \ref{C-hirai} 给唯一分布。$\nu\ne0$ 时两个紧端解为 $e^{\pm i\nu\theta}$，某一个符合准周期就要求 $e^{i\pi\nu}=-\epsilon$，此时两者均可用。零参数时 $B$ 仿射，周期迫使常数，半转再给 $\epsilon=-1$ 或 $B=0$。加上独立的 $a$ 即得维数。
+\end{proofnote}
+
+\begin{corollary}[按实际表示取基及读出重数]\label{C-slTwoCharacterBasis}
+\uses{C-slTwoAllEigen,C-rankPrincipal,C-rankFactors,C-rankMatching,L-oddWallSplit,C-linearDictionary}
+一维情形以 $I_{\epsilon,\nu}$ 的特征标为基。三维情形取 $\ell=|\nu|$，以 $D^+_{\ell+1},D^-_{\ell+1},\operatorname{Sym}^{\ell-1}\mathbb C^2$ 的特征标为基。若
+$B=b_+e^{i\ell\theta}+b_-e^{-i\ell\theta}$，其三个坐标依次为
+\[
+ m_+=m_f-b_+,\qquad m_-=m_f+b_-,\qquad
+ m_f=(a+b_+-b_-)/2 .
+\]
+二维情形以奇零主系列的两个极限离散系列的特征标为基。对实际有限长度模，上述简单基中的坐标是非负整数。
+\record{C-slTwoCharacterBasis}{Rank-one solutions and actual composition factors; principal series ladder and character independence}{characters.slTwoCharacterBasis}
+\evidence{derived}
+\audit{只给紧端 $B$ 少一个自由度。即便全部坐标已知，非分裂扩张也不能由迹区分。}
+\end{corollary}
+\begin{proofnote}{C-slTwoCharacterBasis}{complete}
+主系列的 $a=2$，$B=0$，故确实给非零方向。一维情形它若有不同的简单因子便与独立性矛盾，且其每个紧权重数为一，故自身简单。三维情形三个基元的 $(a,b_+,b_-)$ 分别为 $(1,-1,0),(1,0,1),(0,1,-1)$，解方程得到公式。二维情形由 \ref{L-oddWallSplit} 给两个不同简单模，它们有同一指定中心数据，独立性和维数即给基。若在这些基外还存在同参数简单模，其特征标将违反独立性。故所求坐标正是合成重数。
+\end{proofnote}
+
+\begin{theorem}[由负室特征标恢复最低同调指数]\label{C-osborneRecovery}
+\uses{C-osborne,C-osborneDomain,C-leading,C-homology,C-exponents}
+在连通线性实半单群取极小抛物 $P=MAN$，$M=Z_K(A)$ 紧。写 $H_j(\mathfrak n,V)_\nu$ 为微分广义权 $\nu+\rho_P$ 的部分，记
+$E_\nu=\sum_j(-1)^j[H_j(\mathfrak n,V)_\nu]$ 为虚 $M$ 模。对 $a=\exp H\in A^-$，有
+\[
+ e^{-\rho_P(H)}d_P(ma)\theta_V(ma)
+   =\sum_{\nu}e^{\nu(H)}\operatorname{tr}_{E_\nu}(m)
+\]
+（先在 $G$ 正则处取值）。左侧决定所有 $E_\nu$。以 \ref{C-leading} 的偏序取非零 $E_\nu$ 中极小的下标，恰为 $H_0$ 的极小下标，且此时 $E_\nu=[H_0(\mathfrak n,V)_\nu]$。
+\record{C-osborneRecovery}{Hecht--Schmid (1983), Prop. 2.32 p.60, Thm. 3.6 and Lem. 3.11 pp.64--66; extraction by compact orthogonality}{characters.osborneRecovery}
+\evidence{derived}
+\audit{恢复的是广义权空间作为 $M$ 模的重数。$A$ 的幂零块、各次高同调和单个矩阵系数的对数幂不可从交错迹读出。}
+\end{theorem}
+\begin{proofnote}{C-osborneRecovery}{complete}
+极小 Levi 的同调模有限维。事实上有限生成元只涉及有限个 $M$ 型，而包络代数中 $\mathfrak a$ 与 $M$ 交换，$\mathfrak m$ 保持各型，容许性使每型有限维。每个广义权上的 $a$ 为指数乘幺幂矩阵，幺幂部分保持每个 $M$ 等型分量且作用在重数空间，故取迹只见该空间的维数。代入 Osborne 公式即得等式。
+
+对固定严格负室 $H$，非 Levi 根方向无特征值一，故在 $M$ 的正则元先得到右侧函数，按右侧有限和连续延至全 $M$。按紧群字符正交对每个 $M$ 型取系数，再选一条分离所有不同指数的负室射线。不同复指数的一元指数函数线性无关，由在同一点逐次微分所得 Vandermonde 行列式可知。对两种可能的有限展开用它们并集选择射线，故系数唯一。最后任一正次同调权下方均有严格更小的零次权。所有零次极小权遂无抵消，其余权下方至少有一个这样的幸存者。
+\end{proofnote}
+
+\section{三阶边值能否恢复一阶跳跃}\label{sec:C-A2WallOperators}
+
+\begin{proposition}[三阶算子在一段实根墙上的分解]\label{C-A2WallOperators}
+\uses{C-oneRootDerivative,C-cartanMatching,C-hiraiData}
+取 $G=SL_3(\mathbb R)$。在裂 Cartan 的正分支以 $h(s,t)=\operatorname{diag}(e^{s+t},e^{s-t},e^{-2s})$ 为坐标。固定 $s_0\ne0$，在 $(s_0,0)$ 附近只有根 $\pm(e_1-e_2)$ 消失。Cayley 一侧用 $j(s,\theta)=\operatorname{diag}(e^s k_\theta,e^{-2s})$（左上二阶块为旋转），对其复特征值依次取 $e^{s+i\theta},e^{s-i\theta},e^{-2s}$。两边分别用 $z=t,i\theta$，取 $i<j$ 的根 $e_i-e_j$ 为正。令 $\Phi=D\Theta$ 为未带实根符号的 HC 有向分子，$N=\partial_t$ 或 $-i\partial_\theta$。则两边都有
+\[
+ D=4\sinh z\,(\cosh(3s)-\cosh z),\qquad
+ \partial(\varpi)=\frac{N(\partial_s^2-N^2)}{864}.
+\]
+在已满足室内方程、解析性且相关边值存在的数据中，Adams--Herb (20.17) 是两端 $N\Phi$ 的边值相等；HC 引理 35 所要求的比较是两端上述三阶表达式作用于 $\Phi$ 后的边值相等。
+\record{C-A2WallOperators}{HC, Invariant eigendistributions on a semisimple Lie group, Lem.35 pp.487--488; Adams--Herb 0809.1075v1 (20.11),(20.17), Lem.20.18; SL3 matrix calculation}{character.aTwoWallOperators}
+\evidence{derived}
+\audit{墙上的切向变量 $s$ 自由变化。此处排除 $s=0$，因为这时另外两对根也消失。所有测向均依所列复特征值的顺序。}
+\end{proposition}
+\begin{proofnote}{C-A2WallOperators}{complete}
+三个根在指数坐标的值是 $2z,3s+z,3s-z$，$\xi_\rho=e^{3s+z}$。将三个半根双曲正弦因子相乘得所列 $D$。在裂侧设 $A=\operatorname{diag}(1,-1,0)$、$S=\operatorname{diag}(1,1,-2)$。Killing 型为 $6\operatorname{tr}(XY)$，三个正根的对偶向量依 $12,13,23$ 顺序为 $A/6,(S+A)/12,(S-A)/12$；Cayley 变换保持 $S$，把 $A$ 送到旋转生成元的 $-i$ 倍。相乘给三阶算子。对于 (20.17)，以 $\xi_\rho$ 乘未移位分母后消去移位导数，两端在墙点的 $\xi_\rho$ 均为 $e^{3s}$。$\alpha^\vee=A$，故一阶比较正是 $N\Phi$。若用带实根符号的两侧跳差，裂侧另两实根因子在墙点相等且非零，其符号之积为一；紧化侧没有实根。于是两侧差的系数二与 20.18 的规范相同。
+\end{proofnote}
+
+\begin{theorem}[正则无穷小特征时可消去切向算子]\label{C-A2WallCancellation}
+\uses{C-A2WallOperators,C-hirai,C-cartanMatching}
+在上条墙的一个开段，取同一精确 HC 参数的两侧室数据；假设满足 \ref{C-hirai} 的前两条件和共轭不变性。以 $\lambda=(\lambda_1,\lambda_2,\lambda_3)\in\mathbb C^3$，$\sum_i\lambda_i=0$，标记该中心特征。若 $\lambda_i$ 两两不同，则在整个开段上，HC 三阶匹配等价于 (20.17) 的一阶匹配。无需 $\lambda$ 可积。
+\record{C-A2WallCancellation}{HC and Adams--Herb boundary operators as in C-A2WallOperators; constant-coefficient elimination for the A2 joint eigencharacter}{character.aTwoWallCancellation}
+\evidence{derived}
+\audit{等式作为墙段上的函数恒等使用，单在一点比较三阶值不能消去切向微分。结论针对这条单根墙的局部匹配；全群分布还须验证其余 Cartan 与墙。}
+\end{theorem}
+\begin{proofnote}{C-A2WallCancellation}{complete}
+两侧在各室内的 $\Phi$ 都满足未移位的 Weyl 不变常系数本征方程，因为 $\xi_\rho$ 已乘回分子；带实根符号时该符号在室内是常数。二次不变量给
+$(\partial_s^2+3N^2)\Phi=\kappa\Phi$，其中 $\kappa=6\sum_i\lambda_i^2$。事实上任意迹零频率 $x$ 对应 $v=x_1+x_2-2x_3=-3x_3$、$u=x_1-x_2$，有 $v^2+3u^2=6\sum_i x_i^2$。切向算子另满足 $p(\partial_s)\Phi=0$，其中 $p(v)=\prod_i(v+3\lambda_i)$。为见后式，将恒等式 $\prod_i(-3x_3+3x_i)=0$ 展开：除去 $v=-3x_3$ 的幂外，其余系数均为 $x$ 的对称函数；用本征方程代入 $\lambda$ 的对称函数即可。
+在每个小矩形的半室，切向常微分方程的解可写成 $\sum_i e^{-3\lambda_i s}b_i(z)$，因 $p$ 的根互异。由解在室内的解析性可取 $b_i$ 解析（在某个固定 $s$ 的函数及其前两阶导数解 Vandermonde 方程即可）。二次方程再给 $3N^2b_i=(\kappa-9\lambda_i^2)b_i$，故各 $b_i$ 及其导数从该半室延至墙，边值可逐项求。裂侧 Weyl 反射换 $t$ 为 $-t$，有向分子变号，故 $N\Phi$ 的两单侧极限相等。
+记一阶边值之差为 $L(s)$（裂端减旋转端）。用二次方程消去三阶式的 $N^3$ 得三阶差等于 $(4\partial_s^2-\kappa)L/(3\cdot864)$。对 $v=-3\lambda_i$ 的每个模式，设 $\{i,j,k\}=\{1,2,3\}$、$u=\lambda_j-\lambda_k$，则
+$4v^2-\kappa=3(v^2-u^2)=12(\lambda_j-\lambda_i)(\lambda_k-\lambda_i)\ne0$。
+所以在实际的有限维切向频率空间中该算子可逆。三阶差恒零恰当且仅当 $L$ 恒零。
+\end{proofnote}
+
+\begin{example}[奇异中心特征的一阶缺陷]\label{C-A2WallCounterexample}
+\uses{C-A2WallOperators,C-A2WallCancellation}
+仍在上述墙段，取 $\lambda=(1,-2,1)$，在裂端指定 $\Phi_H=e^{-3s}(e^{3t}-e^{-3t})$，在另一端指定 $\Phi_J=0$。这些局部室数据满足精确中心特征的室内本征方程。HC 的所列三阶匹配成立，(20.17) 的一阶匹配失败。
+\record{C-A2WallCounterexample}{Direct singular-frequency test on the semiregular SL3 wall}{character.aTwoWallCounterexample}
+\evidence{derived}
+\audit{这是对室数据的局部测试。它不假设存在群上的本征分布；一阶匹配的失败正好妨碍这个延拓。}
+\end{example}
+\begin{proofnote}{C-A2WallCounterexample}{complete}
+在裂端两个指数来自互换前两个坐标的 Weyl 共轭参数，故具有相同的全部不变算子特征。分子关于 $t$ 为奇，除以同为奇的 $D$ 给 Weyl 不变的正则函数。在足够小的墙邻域中第三个特征值与前两个隔开，故没有其他局部 Weyl 识别要加；虚端的零值也共轭不变。两端室内的符号修正为常数，满足所需解析性。在两个指数上 $\partial_s^2=N^2=9$，故三阶导数都等于零。反之裂端 $N\Phi_H$ 在墙上为 $6e^{-3s}$，与虚端的零值不同。这一非零差恰被 $4\partial_s^2-36$ 消去。
+\end{proofnote}
+
+\begin{example}[奇异中心特征的全正则集室数据]\label{C-aTwoGlobalWallData}
+\uses{C-A2WallCounterexample,C-cartanMatching,C-hiraiData}
+取前条的奇异参数 $\lambda=(1,-2,1)$。在 $SL_3(\mathbb R)$ 的正则半单集上存在一个共轭不变解析函数，分别满足各 Cartan 上的室内本征方程与实正则延拓条件，并使 HC 引理 35 所比的全部三阶值均为零，但在一段半正则墙上违反 Adams--Herb 的一阶条件。
+\record{C-aTwoGlobalWallData}{Global Weyl extension of the singular-frequency example; HC Lem. 35 and Adams--Herb (20.17)}{character.globalSingularWallData}
+\evidence{derived}
+\audit{对象是正则集上的类函数；其墙数据阻碍作为同一精确中心特征的全群不变本征分布延拓。}
+\end{example}
+
+\begin{proofnote}{C-aTwoGlobalWallData}{complete}
+在裂 Cartan 正分支的室 $h_1>h_2>h_3>0$ 写 $\Phi=e^{-3s}(e^{3t}-e^{-3t})$。每个正则实正对角元有唯一严格排序，故把 $\Phi$ 按 Weyl 符号扩张到其他室使 $\Theta=\Phi/D$ 唯一定义并共轭不变。裂 Cartan 其余符号分支及混合 Cartan 上令 $\Theta=0$。这些 Cartan 的正则共轭像分解成开集，局部坐标见 \ref{C-cartanConjugationDegree}，故这给全正则集的解析类函数。裂 Cartan 上所有根均实，因此向实正则集的延拓不跨实墙；混合端恒零。每一指数都在 $W\lambda$ 中，故满足径向中心方程。整套 Killing 正根导数的乘积在每一指数上都为零，因为 $\lambda$ 奇异，故各三阶比较两侧同为零。在 $s>0,t=0$ 处，所选室正是前例 $t>0$ 的一侧，取向后另一裂室提供同一有向边值，而虚端为零；所缺的一阶条件由前例算出。
+\end{proofnote}
+
+\section{正则中心参数的一阶墙判据}\label{sec:C-regularChamberModes}
+
+\begin{lemma}[正则精确中心特征的有限室频率]\label{C-regularChamberModes}
+\uses{C-radial,C-hiraiData}
+令复半单代数的 Cartan 为 $\mathfrak h$，Weyl 群为 $W$。在其实 Cartan 的一个连通对数坐标小室上，设光滑函数 $F$ 满足每个不变常系数算子的方程
+$\partial(D)F=D(\lambda)F$，$D\in S(\mathfrak h)^W$。若 $\lambda$ 正则，则 $F$ 是有限个 $e^{\langle\mu,X\rangle}$ 的常系数线性组合，$\mu\in W\lambda$。在小室贴近一张平墙时，这个表达式和它的每阶微分均从本侧解析延至墙。
+\record{C-regularChamberModes}{Joint constant-coefficient equations from the radial centre; spectral projectors and separation of finite Weyl orbits}{character.regularChamberModes}
+\evidence{derived}
+\audit{每个室独立选择系数，指数形式只用于局部对数坐标。这里使用精确中心特征，不必先有表示的整体化或全局匹配。}
+\end{lemma}
+\begin{proofnote}{C-regularChamberModes}{complete}
+选取实 Cartan 的一组基 $Y_j$，每个基向量都避开有限多个使两个不同轨道权取值相同的真线性子空间。对每个 $Y_j$，把 $\prod_{\mu\in W\lambda}(T-\mu(Y_j))$ 中的 $\lambda$ 暂换为可变权。因 $\lambda$ 正则，此积可按全部 $w\in W$ 编号，系数是不变多项式。代 $T=\partial_{Y_j}$ 并把可变权替为微分变量，所得算子恒为零，因为恒等 Weyl 元所给因子为零；在 $F$ 上又可把所有不变系数换回在 $\lambda$ 的值。因此 $\partial_{Y_j}$ 在 $F$ 的微分循环空间上由这个无重根的多项式湮灭。各方向的 Lagrange 谱投影可交换，乘积把 $F$ 分成有限个共同特征函数。每一非零分量解一阶方程，除掉其指数后各方向导数为零，故为常数。其频率在全部不变多项式上的值等于 $\lambda$ 的值。不变多项式分离有限群的不同轨道：在两条不交有限轨道之并上以多项式插值赋零与一，再对群平均即可。因此实际频率必在 $W\lambda$ 中。各指数本身有整延拓，得到每一侧的全部边值。
+\end{proofnote}
+
+\begin{lemma}[消去完整根积中的切向因子]\label{C-WeylTangentialFactor}
+\uses{C-regularChamberModes,C-wallDerivative}
+给定正根系 $P$、其中的根 $\alpha$ 和 Killing 型 $B$。写 $L=\ker\alpha$、$A=H_\alpha$、$b=B(A,A)\ne0$，使 $\mathfrak h=L\oplus\mathbb C A$。将 $\varpi_P=\prod_{\gamma\in P}H_\gamma$ 作常系数微分。在精确中心本征值 $\lambda$ 的小室解上，存在只用切向微分的多项式算子 $R_\lambda$，满足
+\[
+ \partial(\varpi_P)F=R_\lambda\,\partial_A F,\qquad
+ R_\lambda(\mu|_L)=\prod_{\gamma\in P,\ \gamma\ne\alpha}\mu(H_\gamma)
+ \quad(\mu\in W\lambda).
+\]
+若 $\lambda$ 正则，$R_\lambda$ 在这些频率的墙上指数张成空间中可逆。
+\record{C-WeylTangentialFactor}{Skew Weyl product and the quadratic invariant of the Killing form; substitution on the joint eigencharacter}{character.weylTangentialFactor}
+\evidence{derived}
+\audit{这里的切向空间是复超平面 $\ker\alpha$。当根与其共轭不成比例时，实零集的切空间复化为 $\ker\alpha\cap\ker\bar\alpha$，不能据此把复切向微分都限制到实零集。实墙上的应用只取实或纯虚根。仅在实际有限频率空间中作逆运算。多项式微分算子在任意墙函数空间上无此可逆性。}
+\end{lemma}
+\begin{proofnote}{C-WeylTangentialFactor}{complete}
+反射 $s_\alpha$ 同时对 $\varpi_P$ 和 $A$ 改号，故商多项式 $R=\varpi_P/A$ 不变。由于反射逐点固定 $L$，只翻转法向，它属于 $S(L)[A^2]$。Killing 型的对偶二次元按正交直和写成 $Q=Q_L+A^2/b$。以 $b(Q(\lambda)-Q_L)$ 代入 $R$ 的变量 $A^2$，即得切向多项式；这是在本征方程上等价的替代，因为所有算子可交换。对 $\mu\in W\lambda$，有 $Q(\mu)=Q(\lambda)$；故在其切向限制处代回，取值恰是 $R(\mu)$。不同频率若有相同切向限制，所得数由同一切向多项式给出。正则时每个因子均非零，由上一引理，限制到墙的不同指数只可能来自该有限集。算子在各实际指数线上乘一非零数，遂在其张成空间可逆。
+\end{proofnote}
+
+\begin{theorem}[相位和算子均已对齐的单实根墙]\label{C-regularCayleyCancellation}
+\uses{C-WeylTangentialFactor,C-oneRootDerivative,C-cartanMatching,C-hirai}
+在 HC 引理 35 与 Adams--Herb (20.17) 的共同连通 acceptable 半单群类上，取单实根墙的一张开片，只有 $\pm\alpha$ 的根字符为一。要求原文的 Cayley 变换在两张小 Cartan 的复化之间保持 Killing 型、逐点固定墙的切空间 $L$，送 $\alpha$ 至 $\beta$、送正系 $P$ 至 $P_J$。两端的有向 HC 分子取与 (20.16) 相同的 $\Phi=\xi_\rho\Psi^0$，并在公共墙片上通过同一 acceptable 复化辨认 $\xi_{\rho_J}=\xi_\rho$。在使用同一墙点为原点的对数图中，中心参数经这个 Cayley 映射识别。对满足 (C1)、(C2) 的共轭相容正则集数据，若精确中心参数正则，则在这张墙片上 HC 的完整根积边值相等，当且仅当 Adams--Herb 的一次移位余根导数边值相等。
+\record{C-regularCayleyCancellation}{HC Lem.35 pp.487--488; Adams--Herb (20.11),(20.16)--(20.17), Lem.20.18(3); finite-frequency cancellation here}{character.regularCayleyCancellation}
+\evidence{conditional}
+\audit{结论针对开墙片上的函数等式。原始根映射、正系、两套分母的相位和紧侧复法向都是输入；不涉及多根相交点的独立边界数据。应用定理 20.23 的充分方向还要验证所有 Cartan 及其他全局假设。}
+\end{theorem}
+\begin{proofnote}{C-regularCayleyCancellation}{complete}
+在每一侧小室的正则集，乘回 $\xi_\rho$ 并去掉室内常值实根符号后，(C1) 给未移位的常系数联合本征方程。由 \ref{C-regularChamberModes} 可逐个指数限制和微分；实根侧未乘符号的移位导数有共同的双侧极限，取 Adams--Herb (20.11)。令 $D$ 为两侧 $\partial_{H_\alpha}\Phi_H$ 与 $\partial_{H_\beta}\Phi_J$ 的边值差（虚侧的方向按复线性解释）。由 \ref{C-oneRootDerivative} 及相位假设，$D=0$ 正好是 (20.17)：两 Killing 对偶各是相应余根乘同一非零常数。完整根积的差则是 $R_\lambda D$，因为 Cayley 变换同时保持正根、二次元和切空间上的算子。$D$ 属于前引理的有限指数空间，故 $R_\lambda D=0$ 等价于 $D=0$。若只给一个点的值，则无从在墙片上对函数应用这一步。
+\end{proofnote}
+
+\begin{corollary}[$SL_n(\mathbb R)$ 的每个单实根墙片]\label{C-splitAWallCancellation}
+\uses{C-regularCayleyCancellation,C-A2WallOperators}
+取 $n\ge2$。沿用前条的共轭相容室数据及 (C1)、(C2)，在同一公共墙原点固定有向分子和取向。在 $SL_n(\mathbb R)$ 的实 Cartan 上选 $\pm\alpha$ 为唯一根字符取一的根对，且 $\alpha$ 为实根。取与 Cayley 另一侧相容的正系，使 $\alpha$ 正而简单。若精确无穷小特征 $\lambda=(\lambda_1,\ldots,\lambda_n)$ 的和为零、各坐标互异，则逐墙的一阶与完整根积匹配等价。此断言既适用于分裂 Cartan，也适用于实块与共轭复块共存的 Cartan 上的这种实根墙。
+\record{C-splitAWallCancellation}{SLn diagonal Cartans over C, real and conjugate-pair eigenlines; common-wall specialization of the preceding lemma}{character.splitAWallCancellation}
+\evidence{derived}
+\audit{负实特征值分支也须用同一公共墙点比较。在所排复对角标架上，$\rho$ 是代数字符 $\prod_{i=1}^n t_i^{n-i}$，与半和坐标相差总迹方向。故偶数 $n=2k$ 时在 $-I$ 上取 $(-1)^k$，无需对单个负坐标取半整数幂。虚根墙、复根墙和高余维交点未由这个单实根计算逐个处理。}
+\end{corollary}
+\begin{proofnote}{C-splitAWallCancellation}{complete}
+在复特征线上写绝对根 $e_i-e_j$。实共轭固定实特征线、互换其余共轭对；一条实根受其固定，故两个指标都是实特征线。把这两个坐标列为 $1,2$，墙点在该二维实平面上的作用是同一非零实标量，旁边各块与之分离。Cayley 只在此平面中把 $\operatorname{diag}(1,-1)$ 送到旋转生成元的 $-i$ 倍，其余块及两坐标相等的切方向逐点保留。此共轭可在 $SL_n(\mathbb C)$ 中实现；其在该平面上与墙点标量对易。因此采用同一复化且采用运输的正系时，积分了 $\rho$ 的字符在公共墙上相同（任一正系的 $\rho$ 是 $SL_n(\mathbb C)$ 的整权）。这同时核对负实标量的相位。其他坐标可在复化的对角基中计算，故混合 Cartan 不改变下列算子。
+写 $N=\partial_{E_{11}-E_{22}}$、$D_{ij}=\partial_{E_{ii}-E_{jj}}$、$T_j=(D_{1j}+D_{2j})/2$，$m=n(n-1)/2$。选标准顺序时 Killing 型 $2n\operatorname{tr}(XY)$ 给出
+\[
+ \partial(\varpi)=(2n)^{-m}N
+ \prod_{j=3}^n(T_j^2-N^2/4)
+ \prod_{3\le i<j\le n}D_{ij}.
+\]
+$T_j$ 及最后一组微分都是切向的。取迹配对的二次元，切向部分记作 $\Delta_L$；由于 $E_{11}-E_{22}$ 的迹范数平方为二，法向 $N^2$ 可用 $2(\sum_i\lambda_i^2-\Delta_L)$ 替换。于是在每个频率 $\mu=w\lambda$ 的切向投影，法向一次导数外的乘数为 $(2n)^{-m}\prod_{(i,j)\ne(1,2),\,i<j}(\mu_i-\mu_j)$，不为零。其他相容正系按正根重排与改号，所需的非零性不变。两侧按上条比较，得证。
+\end{proofnote}
+
+\section{从单位分支到全群的修正}\label{sec:C-components}
+
+\begin{proposition}[逐分支的扭曲迹]\label{C-twistedComponent}
+\uses{C-finiteCoverTrace,C-traceConventions,H-centerOrbit}
+设线性实约化群 $G$ 有限分支，$G_1=G^0$，$\pi$ 满足本章迹类判据。对 $x\in G$，令 $\alpha_x(y)=xyx^{-1}$，以 $h\mapsto hx$ 标记分支。则这张图上的迹为
+\[
+ T_x(f)=\operatorname{Tr}\bigl(\pi|_{G_1}(f)\pi(x)\bigr).
+\]
+它在 $h\mapsto yh\alpha_x(y)^{-1}$ 下不变，且 $T_{ux}$ 以 $h\mapsto hu$ 从 $T_x$ 拉回，$u\in G_1$。由所有分支的这些分布恢复全群特征标时，另须按 $x\mapsto gxg^{-1}$ 和 $h\mapsto ghg^{-1}$ 同时搬运。
+\record{C-twistedComponent}{Direct pushforward of test densities and the trace of a product on each component}{characters.twistedComponent}
+\evidence{derived}
+\audit{当分支作用为外自同构时，单位分支上的普通正则性定理不直接给其他分支的扭曲正则性。全群可只保留一个无穷小特征轨道。}
+\end{proposition}
+\begin{proofnote}{C-twistedComponent}{complete}
+将测试密度沿 $h\mapsto hx$ 推送。积分算子先按 $\pi(x)$ 作用再作 $G_1$ 上的卷积，后者为迹类，因为 $G_1$ 开，测试密度可延零。直接计算 $y(hx)y^{-1}=yh\alpha_x(y)^{-1}x$，取迹得不变性。另取代表 $ux$ 时 $hux=(hu)x$，用推送密度得到换图关系。全群是各分支的不交并，测试密度按分支分解，最后的相容性恰是全群共轭不变性。
+\end{proofnote}
+
+\begin{corollary}[只有被固定的同型块贡献扭曲迹]\label{C-fixedSummandTrace}
+\uses{C-twistedComponent,U-finiteOrbitCommutant,U-schur}
+在上述条件下设 $\pi$ 不可约酉，将 $\pi|_{G_1}$ 写成互异的 $\sigma$ 与有限维重数空间 $M_\sigma$ 的直和。若 $\sigma\circ\alpha_x^{-1}\simeq\sigma$，选酉算子 $A_{\sigma,x}$ 实现
+$A_{\sigma,x}\sigma(h)A_{\sigma,x}^{-1}=\sigma(\alpha_x h)$。
+则这一块上 $\pi(x)=A_{\sigma,x}\otimes B_{\sigma,x}$，并且
+\[
+ T_x(f)=\sum_{\sigma\circ\alpha_x^{-1}\simeq\sigma}
+   \operatorname{Tr}(\sigma(f)A_{\sigma,x})\operatorname{tr}(B_{\sigma,x}).
+\]
+若没有被固定的块，整分支上的迹为零。
+\record{C-fixedSummandTrace}{Finite-index restriction, Schur commutant and the diagonal blocks of a trace-class operator}{characters.fixedSummandTrace}
+\evidence{derived}
+\audit{改变交织算子的相位使重数算子带相反相位。单独的扭曲字符需要规范化。}
+\end{corollary}
+\begin{proofnote}{C-fixedSummandTrace}{complete}
+有限指标限制定理给有限直和。$\pi(x)$ 将 $\sigma$ 块送入被扭转后的块，卷积 $\pi|_{G_1}(f)$ 保持各块，故未固定者没有对角贡献。在固定块先乘 $A_{\sigma,x}^{-1}\otimes1$，结果与 $G_1$ 交换，按 Schur 引理只能作用在重数空间。有限维张量积的迹因式分解给公式。
+\end{proofnote}
+
+\begin{proposition}[非连通时在整个紧群上分离特征标]\label{C-componentSeparation}
+\uses{C-finiteCoverTrace,U-integrated,H-isotype,H-density}
+对同一 $G,K$，取有限个满足上述条件的拓扑不可约 Hilbert 表示 $\pi_i$。要求对某有限紧型集的投影测度 $e$，每个 $E_i=\pi_i(e)\mathcal H_i$ 非零，且这些 $e*C_c^\infty(G)*e$ 模两两不同构。则可用一个光滑紧支撑函数任意指定各 $\pi_i$ 的迹。对两两不等价的不可约酉表示，任取使各 $E_i$ 非零的 $e$，该不同构条件自动成立。
+\record{C-componentSeparation}{Finite-dimensional convolution corners, compact projections and unitary cyclic reconstruction}{characters.componentSeparation}
+\evidence{derived}
+\audit{该证明不要求分支作用为内。只用 $U(\mathfrak g)$ 时可能丢掉整个分支群的作用。}
+\end{proposition}
+\begin{proofnote}{C-componentSeparation}{complete}
+记 $A=e*C_c^\infty(G)*e$。任取 $0\ne v\in E_i$。$\pi_i(C_c^\infty(G))v$ 的闭包为全空间，因为平移保持该空间，逼近单位给出 $v$。投影后 $\pi_i(A)v$ 在有限维 $E_i$ 中稠密，因而等于 $E_i$。所有 $E_i$ 均为简单模。将各 $E_i$ 的一组基拼成 $\bigoplus_i E_i^{\dim E_i}$ 中的一个元组。若其 $A$ 轨道张成真子模，半单性给到某 $E_i$ 的非零商映射在该轨道上为零。由 Schur 引理，这等于该组基的非零线性组合被 $A$ 消灭，矛盾。故可在各有限维角上同时指定矩阵。$A$ 在角外为零，取指定迹即可。
+
+在酉情形，紧投影正交，角代数对对合封闭。若两个角同构，取同构的极分解可得酉同构 $J$。于是 $v,w\in E_i$ 与 $Jv,Jw$ 对所有 $\pi(f)$ 的矩阵系数相等，因为插入两侧投影不改变配对。以逼近点质量的测试密度得到对每个群元的相等。于是 $\sum\pi_i(g_a)v_a\mapsto\sum\pi_j(g_a)Jv_a$ 保持范数，由不可约性在两侧稠密，延拓为酉等价，矛盾。
+\end{proofnote}
+
+\begin{theorem}[非连通线性群上保留全部紧群作用的独立性]\label{C-crossedIndependence}
+\uses{C-linearDictionary,C-finiteCoverTrace,H-matrixAnalytic,H-invariantClosure,H-isotype}
+设 $G$ 为有限分支线性实约化群，$K$ 遇到每个分支。在 \ref{H-matrixAnalytic} 和 \ref{H-invariantClosure} 的整体化范围内，全部互不同构简单 $(\mathfrak g,K)$ 模的分布特征标线性无关。全群分布特征标仍决定有限长度模的半单化，无须假设非单位分支已知正则函数公式。
+\record{C-crossedIndependence}{Finite-corner interpolation using both compact translations and the enveloping algebra}{characters.crossedIndependence}
+\evidence{derived}
+\audit{线性无关在分布层面成立。若要把迹改作逐分支正则函数，还须证明相应的扭曲正则性和正则限制单射。}
+\end{theorem}
+\begin{proofnote}{C-crossedIndependence}{complete}
+沿用连通情形按紧型截断计算迹的论证。给定紧有限向量与紧有限对偶向量，单位分支上的矩阵系数由其单位元的全部导数及解析性确定。其他分支写成 $G^0k$，只需先将输入向量换成 $kv$。因而截断迹与整体化无关，子模闭包稳定给可加性。
+
+在有限个待分离的不等价简单模上，同时考虑由 $U(\mathfrak g)$ 和所有 $k\in K$ 生成的算子代数。各模对这个代数简单，彼此无交织，各自的交换子由有限重数为标量。故 \ref{C-linearDictionary} 中基元组的循环论证逐字适用。由 $kX=\mathrm{Ad}(k)X\,k$，所得插值算子写成有限和 $\sum_j u_j k_j$。用紧支撑分布 $\sum_j u_j*\delta_{k_j}$ 替代单位元处的微分分布，仍可在两边加紧型投影，并在左边加光滑逼近单位。每个 $k_j$ 保持所选有限维角，微分作用于光滑紧有限向量，故压缩矩阵收敛至指定矩阵。取迹极限即得结论。
+\end{proofnote}
+
+\begin{example}[单位分支不能检测扭转]\label{C-componentSign}
+\uses{C-componentSeparation,C-traceConventions}
+在 $G=SL_2(\mathbb R)\times\{\pm1\}$ 上，平凡表示与第二因子符号表示的无穷小特征相同，在单位分支的所有正则 Cartan 上也相同。两者的全群特征标线性无关。
+\record{C-componentSign}{Direct computation on a disconnected reductive group}{characters.componentSign}
+\evidence{derived}
+\audit{取每个分支上的测试密度各一个便足够。此例中的伴随作用甚至是内的。}
+\end{example}
+\begin{proofnote}{C-componentSign}{complete}
+取支撑分别在两分支、积分各为一的光滑紧支撑密度。两行迹值为 $(1,1)$ 与 $(1,-1)$，行列式为 $-2$。微分都为零，故任何只看单位分支的检验均失去第二列。
+\end{proofnote}
+
+\section{覆盖的局部系数与全局拼接}\label{sec:C-coverExtras}
+
+有限覆盖沿 Lie 代数同构共享局部径向算子。genuine 特征标对核平移按指定字符变换；不同分支上取值、跨墙符号、Haar 及分布的整体拼接需独立处理。无限覆盖还需控制中心方向。
+
+\begin{definition}[离散中心字符的平坦线丛]\label{C-centralLine}
+\uses{G-cover}
+给定 Lie 群覆盖 $p:E\to G$、离散中心核 $D$ 及字符 $\epsilon:D\to\mathbb C^\times$，取
+\[
+ L_\epsilon=(E\times\mathbb C)/((e,z)\sim(de,\epsilon(d)z)).
+\]
+局部截面 $s$ 给平坦标架 $[s,1]$。若 $s'=ds$，则 $[s',1]=\epsilon(d)^{-1}[s,1]$，截面的系数满足 $F_{s'}=\epsilon(d)F_s$。分布截面定义为紧支撑光滑 $L_\epsilon^\vee$ 值测试密度上的连续复线性泛函；测试密度系数的过渡因子为 $\epsilon(d)^{-1}$。这里采用线性对偶，无复共轭或酉性要求。
+\record{C-centralLine}{Associated line bundle of a discrete central cover; convention fixed here}{characters.centralFlatLine}
+\evidence{derived}
+\audit{沿闭路将 $e$ 提升至 $de$ 时，沿途保持坐标常值得到的平坦平行移动在初始标架中为 $\epsilon(d)^{-1}$。}
+\end{definition}
+
+\begin{theorem}[核等变分布与线丛分布的对应]\label{C-coverDistribution}
+\uses{C-centralLine}
+对 $E$ 上分布规定 $((L_d)^*T)(\omega)=T((L_d)_*\omega)$，$\omega$ 为紧支撑测试密度。满足 $(L_d)^*T=\epsilon(d)T$ 的全部分布与 $G$ 上 $L_\epsilon$ 的分布截面自然线性双射。在一张覆盖图中，对应截面的坐标分布为 $T_s(\phi)=T(s_*\phi)$，右边在该片外补零。这个对应既不要求中心有限作用，也不要求分布具有局部可积代表。
+\record{C-coverDistribution}{Locality of distributions, partitions of unity and deck translations; C-centralLine convention}{characters.centralDescentOfDistributions}
+\evidence{derived}
+\audit{推送使用密度而非函数的未归一化和；若 $D$ 无限，紧支撑测试密度在局部仍只涉及有限个片。}
+\end{theorem}
+\begin{proofnote}{C-coverDistribution}{complete}
+在一张均匀覆盖图 $U$，$T_s$ 是分布，因为片上微分同胚后的补零映射在紧支撑测试密度空间上连续。将 $s$ 替换为 $ds$ 时，先细分到 $d$ 常值的开片；核型给 $T_{ds}(\phi)=T_s(\epsilon(d)\phi)$。故配上按逆因子变换的对偶线丛测试密度时所得值相同，用单位分解即可定义全局分布截面。
+
+反向，把 $E$ 上任意紧支撑密度 $\omega$ 送到一个 $L_\epsilon^\vee$ 值密度 $P_\epsilon\omega$，其局部系数为
+\[
+ (P_\epsilon\omega)_s=\sum_{d\in D}\epsilon(d)(L_d\circ s)^*\omega .
+\]
+在 $U$ 中任一相对紧的小邻域，其闭包在支撑中的全逆像交为紧集，且由不交的片覆盖，故只需有限项。换 $s'=bs$ 时换指标 $d\mapsto db$ 给因子 $\epsilon(b)^{-1}$。所得密度的支撑包含于原支撑的紧投影；紧支撑测试空间上的连续性可在有限个覆盖坐标和单位分解中检验。若 $S$ 是线丛分布，则 $T(\omega)=S(P_\epsilon\omega)$ 具有给定核型，由 $P_\epsilon((L_b)_*\omega)=\epsilon(b)P_\epsilon\omega$ 即见。取 $\omega=s_*\phi$ 恢复原来的各片坐标；反之对 $\omega$ 在支撑附近按有限张片作分解并用核型，可恢复原 $T$。因此两种构造互逆。这里不对无限核求 Haar 平均。
+\end{proofnote}
+
+\begin{proposition}[共轭与中心化子在纤维上的作用]\label{C-coverConjugation}
+\uses{C-coverDistribution}
+$g\in G$ 在 $L_\epsilon$ 上按 $[e,z]\mapsto[a e a^{-1},z]$ 作用，其中 $p(a)=g$。上条双射交织此作用与 $E$ 的共轭。特别地，设 $g\in Z_G(x)$，$p(e)=x$；在 $x$ 的纤维上此作用为 $\epsilon([a,e])^{-1}$。若共轭不变的分布在含 $x$ 的不变开集上有连续函数截面代表，则只要某个所要求的不变群中的 $g$ 满足 $\epsilon([a,e])\ne1$，该代表在 $x$ 必为零。
+\record{C-coverConjugation}{Direct computation in a central extension; compare R-pairing and ABPTV Prop. 2.2}{characters.isotropyOfCharacterLine}
+\evidence{derived}
+\audit{对仅 $G^0$ 不变的数据只用 $Z_G(x)\cap G^0$。不能据此在支撑奇异的分布上逐点取值。若基 Cartan 交换而其全逆像不交换，交换子给出的纤维作用仍须计算。}
+\end{proposition}
+\begin{proofnote}{C-coverConjugation}{complete}
+中心性保证用 $a$ 或 $da$ 都得到同一个共轭映射，也保证它与每个 $L_b$ 交换。因此在测试密度公式中，先共轭再按片求和等于先求和再沿线丛的共轭提升变换。若 $g$ 固定 $x$，则 $a e a^{-1}=[a,e]e$ 且交换子属于 $D$，由线丛定义即得所述标量，换两边的任何提升都不改变它。不变连续截面的点值必须是固定向量；纤维一维且标量不等于一时只有零向量。连续代表的不变性由分布等式对每个固定 $g$ 推得，因连续函数几乎处处相等即处处相等。
+\end{proofnote}
+
+\begin{example}[一维无限覆盖的特征限制]\label{C-periodEigen}
+\uses{C-coverDistribution}
+取加法群覆盖 $\mathbb R\to\mathbb R/(2\pi\mathbb Z)$，指定核字符 $\epsilon(2\pi n)=u^n$，$u\in\mathbb C^\times$。分布方程 $\partial_t T=\lambda T$ 在上层有非零核型 $\epsilon$ 的解，当且仅当 $e^{2\pi\lambda}=u$，此时解空间为一维。这给出相同局部方程却因全局核型而改变允许参数的例子。
+\record{C-periodEigen}{One-dimensional distributional differential equation and C-coverDistribution}{characters.periodAndCentralEigenvalue}
+\evidence{derived}
+\audit{核可以无限；即使 $u$ 非酉，测试密度有紧支撑，同一换算仍有效。圆群的普通标量周期函数是 $u=1$ 的情形。}
+\end{example}
+\begin{proofnote}{C-periodEigen}{complete}
+令 $S=e^{-\lambda t}T$，分布的 Leibniz 法则给 $S'=0$。每个积分为零的测试密度 $\phi(t)\,dt$ 都有紧支撑光滑原函数，故 $S$ 在这些测试密度上为零，因而是常数函数的分布。于是 $T$ 由 $c e^{\lambda t}$ 给出；平移 $2\pi$ 同时按 $e^{2\pi\lambda}$ 和指定标量 $u$ 作用，非零性给等式，反之该函数本身即为解。
+\end{proofnote}
+
+\begin{example}[实特殊线性群双覆盖上的强制零点]\label{C-quaternionZeros}
+\uses{C-coverConjugation,R-quaternionCartan}
+取 $SL(3,\mathbb R)$ 的连通二重覆盖，$H$ 为分裂 Cartan，$\epsilon(-1)=-1$ 表示非平凡核型。若正则对角元 $x\in H$ 恰有两个负对角项，对每个共轭不变且在正则集有连续函数代表的核型 $\epsilon$ 分布，该代表在 $x$ 的两点逆像均为零。
+\record{C-quaternionZeros}{R-quaternionCartan applied to centralizer action on the character line}{characters.genuineZerosOnSplitCartan}
+\evidence{derived}
+\audit{此结论检验实际分裂 Cartan 的分支；微分方程在各片相同这一事实单独给不出这些零点。}
+\end{example}
+\begin{proofnote}{C-quaternionZeros}{complete}
+按 R-quaternionCartan，上层分裂 Cartan 为 $A\times Q_8$，$A$ 是正对角分支的单位提升。$x$ 的符号分量为非单位的对角符号矩阵，故其提升在 $Q_8$ 中属于三对非中心元素之一。另取一对不同的非中心四元数单位中的一个元，其像在基 Cartan 与 $x$ 交换，而两个提升的交换子为核元 $-1$。连通基群允许该共轭，不变性与非平凡核型在此纤维分别要求标量为自身和其相反数，故代表为零。换另一提升只乘 $-1$，结论一致。
+\end{proofnote}
+
+\begin{theorem}[中心覆盖上的局部特征标系数]\label{C-coverCoefficients}
+\uses{C-coverDistribution,C-regularity}
+令 $p:E\to G$ 为离散中心核 $D$ 的 Lie 群覆盖，$\epsilon:D\to\mathbb C^\times$ 为字符。若 $E$ 上的分布 $T$ 在核平移下有型 $\epsilon$（函数约定 $F(d e)=\epsilon(d)F(e)$），且由正则集上解析的局部可积函数 $F$ 表示，则在基群每个均匀覆盖开集 $U$ 上，选局部截面 $s$ 得到局部可积的系数 $F_s(x)=F(s(x))$。若另一截面为 $s'=ds$，其中 $d$ 是局部常值的 $D$ 值函数，则正则集上逐点有 $F_{s'}=\epsilon(d)F_s$，全开集上几乎处处同样成立。反向，按此过渡律给定的一族局部系数唯一确定 $E$ 上上述核型的局部可积函数类。核无限时结论仍为局部结论。
+\record{C-coverCoefficients}{Local trivializations of central Lie covers; equivariance and uniqueness of analytic representatives}{characters.coverLocalCoefficients}
+\evidence{derived}
+\audit{若采用单位元处微分和同一 Haar 密度下的局部拉回，局部径向算子也随 $dp$ 搬运。此处由核型构造的是系数数据；genuine 不可约表示的存在性和跨墙充分条件仍需另外的定理。}
+\end{theorem}
+\begin{proofnote}{C-coverCoefficients}{complete}
+\uses{G-cover}
+用 $dp$ 把底群的 Haar 密度局部搬到提群，选定一个均匀覆盖图。在其中一片上 $p$ 是微分同胚，零测集和局部可积性在两个方向都保持。另一截面在每个连通小片上等于 $d\,s$，其中 $d$ 固定。将两函数与任意支撑于该小片的测试密度配对，分布的核型给出因子 $\epsilon(d)$，故两函数几乎处处满足过渡律。正则开集上差连续，若非零必在一个非空开集上非零，和几乎处处相等矛盾。反向由过渡律把局部系数拼接：对 $e=d\,s(x)$ 赋 $\epsilon(d)F_s(x)$。换截面时两个因子相消。选可数坐标覆盖后各零测例外仍合为零测集，所得函数类唯一，且在每片上局部可积。此论证逐片进行，无须对无限核求和。
+\end{proofnote}
+
+\begin{proposition}[径向方程与墙条件在一张覆盖图中的换算]\label{C-coverWallTransport}
+\uses{C-coverDistribution,C-hiraiData,C-hirai}
+令 $\Omega\subset G$ 为均匀覆盖开集，选截面 $s$。分布截面 $S$ 用该标架写为 $S_s$。与 Lie 代数中心元 $z$ 对应的群不变微分算子，在 $p^{-1}\Omega$ 的提升与 $S_s$ 上的同一算子相对应；所以 $(z-\nu(z))T=0$ 等价于所有覆盖图上 $(z-\nu(z))S_s=0$。此局部等价也可逐个算子应用于广义中心方程。
+
+再假设 $h\in H(\alpha)$ 是 C-hirai 中所用的墙点，$H,J$ 及其 Cayley 根、正根系满足该条假设。在 $p^{-1}H$、$p^{-1}J$ 中取经过同一 $\tilde h=s(h)$ 的两个局部提升，以 $dp$ 识别 Lie 代数，根字符、$\Delta_P^0$ 和实根符号均从基群拉回。若 $T$ 在正则部分有解析函数代表，且在相应 Cartan 开集上满足检验所需的室内方程、解析延拓与单侧极限存在性，则用 $S_s$ 所写的 (C3) 与用提升函数在 $\tilde h$ 所写的同一两侧导数等式等价。若提升的 $J$ 端改以 $d\tilde h$ 为基点而 $H$ 端不变，则比较时须把新 $J$ 端的值乘 $\epsilon(d)^{-1}$。
+
+\record{C-coverWallTransport}{Local diffeomorphism of Lie covers; Adams--Herb 0809.1075v1 (13.2)--(13.4), Thm. 20.23 for global hypotheses}{characters.coverLocalWallTransport}
+\evidence{conditional}
+\audit{此处只在已给底群 Cartan 数据的局部提升上换算等式。全逆像作为群可非交换。若在 $E$ 上应用充要定理，须验证 $E$ 属其约化群类、具条件 A，有全局 $E^0$ 共轭不变的正则函数，并对所有实际 Cartan 检查 (C1)--(C3)。广义中心方程的局部搬运本身不给精确中心版本之外的拼接充分性。}
+\end{proposition}
+\begin{proofnote}{C-coverWallTransport}{complete}
+左不变向量场由曲线 $x\exp(tX)$ 定义。在 $s(\Omega)$ 中，该曲线从选定点的唯一提升是 $s(x)\exp_E(t\tilde X)$，其中 $dp(\tilde X)=X$。因此在该片上坐标表示的微分算子完全一致，对测试密度取转置给分布版本。重叠处过渡标量局部常值，微分它不产生附加项；这也解释所有局部中心方程可合并。根方向的复微分须把实向量上的等式复线性延拓。
+
+在墙点两条切片的同一提升附近，$\mathrm{Ad}_E$ 与 $\mathrm{Ad}_G\circ p$ 经 $dp$ 相等，故根字符给出的正则点、分母和移位一致。$s$ 在两条一参数曲线上都取以 $\tilde h$ 为起点的唯一提升，因而两端的各个单侧极限与底群局部标架中的极限逐项相同。把 $J$ 端的起点单独乘 $d$ 会使代表函数、其分子及其导数一同乘常数 $\epsilon(d)$；原等式的右端因此要用逆因子校回。两侧若同时换同一张片，等式整体乘同一标量。这个论证不需把非交换覆盖 Cartan 的表示替换成一维字符。
+\end{proofnote}
+
+\begin{problem}[跨秩一墙的匹配]\label{C-jump}
+\uses{C-cartanMatching,C-boundaryTerms,C-rankMatching,C-coverConjugation,C-coverWallTransport,C-rankNormalization,C-oneRootDerivative,C-rankOneCentralWalls,C-A2WallCancellation,C-A2WallCounterexample,C-aTwoGlobalWallData,C-regularCayleyCancellation,C-splitAWallCancellation,C-slTwoAllEigen,C-slTwoCharacterBasis}
+条件 A 且中心精确的充要判据见 C-hirai，本书秩一有向分母的换算见 C-rankNormalization。核型数据及同片墙公式的搬运见 C-coverDistribution 至 C-coverWallTransport。余下须对实际群逐一证明其 Cartan 枚举、分支相容与全局参数穷尽；若分支外作用违反条件 A，或中心只有广义特征，则另需适用的全局充要条件。
+\record{C-jump}{Adams--Herb 0809.1075v1, secs. 13,20; Hirai II, Japan. J. Math. 2 (1976), 27--89, sec. 11}{characters.jump}
+\evidence{gap}
+\audit{$SL_2(\mathbb R)$ 的全空间和实际字符基见 \ref{C-slTwoAllEigen}、\ref{C-slTwoCharacterBasis}。已核 Adams--Herb 的原文。Hirai 1976 原件仍待独立校读。条件 A 内的定理及秩一换算已登记。 $SL_3(\mathbb R)$ 单实根墙的正则精确参数可消去高阶式中的切向因子；奇异参数已有三阶相等而一阶不等的室数据。 现已在 $SL_n(\mathbb R)$ 的单实根墙完成正则精确特征的消元；其他群类可在 \ref{C-regularCayleyCancellation} 的公共坐标和相位条件下使用同一结论。}
+\end{problem}

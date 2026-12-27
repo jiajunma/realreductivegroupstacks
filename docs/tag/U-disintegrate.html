@@ -9,6 +9,17 @@
 <p><strong>适用边界与待核项：</strong>该结论只给某个标准空间和分解。按不可约等价类统一测度类及重数另须 type I 条件。</p>
 </div><aside class="proof" id="proof:U-disintegrate"><h3>文献证明 · <a href="U-disintegrate.html">U-disintegrate</a></h3>
 <p>把表示先按 U-integrated 看作可分群 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>C</mi><mo>*</mo></msup><annotation encoding="application/x-tex">C^*</annotation></semantics></math> 代数的非退化表示。Wallach II 14.9.4 在交换子中选极大交换 von Neumann 代数，沿其可测谱表示作直积分；证明的实质是从极大性推出纤维交换子几乎处处为标量，需要可分性和可测选择。14.9.5 将结果送回群表示。所选极大交换代数不唯一，这一步尚未在对偶上建立唯一分解。</p>
-</aside><footer><p>来源 <a href="../book.html#source-8318e8c34a6d83c67c8f">Wallach II, Thm. 14.9.4 and Cor. 14.9.5, pp. 327--329</a> · 拟用名 <code>unitary.irreducibleDisintegration</code></p><p class="prerequisites"><b>直接前项</b> <a href="U-field.html">U-field</a>、<a href="U-integrated.html">U-integrated</a>、<a href="U-schur.html">U-schur</a></p><p class="dependents"><b>用作前项的条目</b> <a href="U-kirillovMeasure.html">U-kirillovMeasure</a></p><nav aria-label="条目导航"><a href="U-field.html" rel="prev">上一项 U-field</a> · <a href="U-essentialNorm.html" rel="next">下一项 U-essentialNorm</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-8318e8c34a6d83c67c8f">Wallach II, Thm. 14.9.4 and Cor. 14.9.5, pp. 327--329</a> · 拟用名 <code>unitary.irreducibleDisintegration</code></p><p class="prerequisites"><b>直接前项</b> <a href="U-field.html">U-field</a>、<a href="U-integrated.html">U-integrated</a>、<a href="U-schur.html">U-schur</a></p><p class="dependents"><b>用作前项的条目</b> <a href="U-kirillovMeasure.html">U-kirillovMeasure</a></p><nav aria-label="条目导航"><a href="U-field.html" rel="prev">上一项 U-field</a> · <a href="U-essentialNorm.html" rel="next">下一项 U-essentialNorm</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{theorem}[不可约分解的存在]\label{U-disintegrate}
+\uses{U-field,U-integrated}
+每个第二可数局部紧群在可分 Hilbert 空间上的强连续酉表示，可实现为某标准测度空间上的可测不可约表示场的直积分。对可分群代数的表示，从交换子选极大交换 von Neumann 子代数作对角化，纤维上交换子几乎处处只剩标量。
+\record{U-disintegrate}{Wallach II, Thm. 14.9.4 and Cor. 14.9.5, pp. 327--329}{unitary.irreducibleDisintegration}
+\evidence{source}
+\audit{该结论只给某个标准空间和分解。按不可约等价类统一测度类及重数另须 type I 条件。}
+\end{theorem}
+
+\begin{proofnote}{U-disintegrate}{reference}
+\uses{U-schur}
+把表示先按 U-integrated 看作可分群 $C^*$ 代数的非退化表示。Wallach II 14.9.4 在交换子中选极大交换 von Neumann 代数，沿其可测谱表示作直积分；证明的实质是从极大性推出纤维交换子几乎处处为标量，需要可分性和可测选择。14.9.5 将结果送回群表示。所选极大交换代数不唯一，这一步尚未在对偶上建立唯一分解。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

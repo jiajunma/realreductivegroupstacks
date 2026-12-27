@@ -9,6 +9,16 @@
 <p><strong>适用边界与待核项：</strong>该计算直接在实际紧群与复 Lie 代数构成的 HC 对中进行，不假定任意覆盖有旗簇上的解析局部化。</p>
 </div><aside class="proof" id="proof:Q-fourfoldDualWeights"><h3>完整证明 · <a href="Q-fourfoldDualWeights.html">Q-fourfoldDualWeights</a></h3>
 <p>紧群在两侧相同，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">S=0</annotation></semantics></math>。底群的正根权为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>，提升到四重覆盖后变成 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8</mn><annotation encoding="application/x-tex">8</annotation></semantics></math>。顶外幂把生成向量的输入权 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math> 移到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>9</mn><annotation encoding="application/x-tex">9</annotation></semantics></math>。沿相反 Borel 诱导，由 PBW，正根生成元的各个幂作用于该向量给一组基，每次增加 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8</mn><annotation encoding="application/x-tex">8</annotation></semantics></math>。取旋转圈的有限线性逆否逐个使权变号，再取共轭又使这些权变号；同一基底上不同核标量因而不能由等变同构识别。</p>
-</aside><footer><p>来源 <a href="../book.html#source-dd922b27da0938d0d393">Direct PBW calculation on the fourth rotation cover</a> · 拟用名 <code>cohomology.fourfoldDualWeightTest</code></p><p class="prerequisites"><b>直接前项</b> <a href="Q-sectorDualTest.html">Q-sectorDualTest</a>、<a href="Q-directions.html">Q-directions</a></p><nav aria-label="条目导航"><a href="Q-sectorDualTest.html" rel="prev">上一项 Q-sectorDualTest</a> · <a href="Q-fibreStandard.html" rel="next">下一项 Q-fibreStandard</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-dd922b27da0938d0d393">Direct PBW calculation on the fourth rotation cover</a> · 拟用名 <code>cohomology.fourfoldDualWeightTest</code></p><p class="prerequisites"><b>直接前项</b> <a href="Q-sectorDualTest.html">Q-sectorDualTest</a>、<a href="Q-directions.html">Q-directions</a></p><nav aria-label="条目导航"><a href="Q-sectorDualTest.html" rel="prev">上一项 Q-sectorDualTest</a> · <a href="Q-fibreStandard.html" rel="next">下一项 Q-fibreStandard</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{example}[四重覆盖上两种对偶的紧权检验]\label{Q-fourfoldDualWeights}
+\uses{Q-sectorDualTest,Q-directions}
+在 $SL(2,\mathbb R)$ 的连通四重覆盖上，用 $s\mapsto s^4$ 描述提升旋转群到原紧环面的映射。取紧 Cartan Borel 使 $\mathfrak u$ 的权为 $8$，以实际字符 $s\mapsto s$ 输入。在归一化左导模中紧权为 $9+8n$（$n\ge0$），线性逆否的权为 $-9-8n$，Hermitian 对偶为 $9+8n$。中心核生成元 $i$ 在两种对偶中分别作用为 $-i$ 与 $i$。
+\record{Q-fourfoldDualWeights}{Direct PBW calculation on the fourth rotation cover}{cohomology.fourfoldDualWeightTest}
+\evidence{derived}
+\audit{该计算直接在实际紧群与复 Lie 代数构成的 HC 对中进行，不假定任意覆盖有旗簇上的解析局部化。}
+\end{example}
+
+\begin{proofnote}{Q-fourfoldDualWeights}{complete}
+紧群在两侧相同，$S=0$。底群的正根权为 $2$，提升到四重覆盖后变成 $8$。顶外幂把生成向量的输入权 $1$ 移到 $9$。沿相反 Borel 诱导，由 PBW，正根生成元的各个幂作用于该向量给一组基，每次增加 $8$。取旋转圈的有限线性逆否逐个使权变号，再取共轭又使这些权变号；同一基底上不同核标量因而不能由等变同构识别。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

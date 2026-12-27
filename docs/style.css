@@ -21,3 +21,6 @@ footer{border-top:1px solid #bdccc9;margin-top:2em;padding-top:1em}
 math[display=block],pre,table{max-width:100%;overflow-x:auto}
 :target{scroll-margin-top:1rem}
 @media(max-width:36rem){.row{display:block}.row code{display:block}.top{gap:.7em}aside{padding:.7rem}}
+details{margin:1.5rem 0;background:#edf4f1;padding:.7rem 1rem}
+summary{color:#146260;cursor:pointer}
+details pre{white-space:pre-wrap;font-size:.9rem;line-height:1.65}

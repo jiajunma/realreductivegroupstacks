@@ -10,6 +10,21 @@
 <p><strong>适用边界与待核项：</strong>右端保留一维根线及其完整的 Cartan 作用。短正合列的存在不指定自然分裂。</p>
 </div><aside class="proof" id="proof:V-twoColumnHomology"><h3>完整证明 · <a href="V-twoColumnHomology.html">V-twoColumnHomology</a></h3>
 <p>第二页仅有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p=0,1</annotation></semantics></math> 两列。一维代数的链微分为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mi>α</mi></msub><mo>⊗</mo><mi>m</mi><mo>↦</mo><msub><mi>e</mi><mi>α</mi></msub><mi>m</mi></mrow><annotation encoding="application/x-tex">e_\alpha\otimes m\mapsto e_\alpha m</annotation></semantics></math>，两列分别为余核和带根线的核。对 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">r\ge2</annotation></semantics></math> 每个微分的源或目标越界，极限页等于第二页。总次数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> 的零列是过滤的子空间，第一列是商空间。应用行列式配对得上同调写法。</p>
-</aside><footer><p>来源 <a href="../book.html#source-641a854394567b6a4988">Two-column Hochschild--Serre filtration; one-dimensional Lie algebra homology</a> · 拟用名 <code>vogan.twoColumnHomology</code></p><p class="prerequisites"><b>直接前项</b> <a href="V-nestedHomology.html">V-nestedHomology</a>、<a href="V-parabolicDualDegree.html">V-parabolicDualDegree</a></p><p class="dependents"><b>用作前项的条目</b> <a href="V-rankOneLeviParity.html">V-rankOneLeviParity</a>、<a href="V-suThreeBorelTest.html">V-suThreeBorelTest</a></p><nav aria-label="条目导航"><a href="V-parabolicDualDegree.html" rel="prev">上一项 V-parabolicDualDegree</a> · <a href="V-rankOneLeviParity.html" rel="next">下一项 V-rankOneLeviParity</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-641a854394567b6a4988">Two-column Hochschild--Serre filtration; one-dimensional Lie algebra homology</a> · 拟用名 <code>vogan.twoColumnHomology</code></p><p class="prerequisites"><b>直接前项</b> <a href="V-nestedHomology.html">V-nestedHomology</a>、<a href="V-parabolicDualDegree.html">V-parabolicDualDegree</a></p><p class="dependents"><b>用作前项的条目</b> <a href="V-rankOneLeviParity.html">V-rankOneLeviParity</a>、<a href="V-suThreeBorelTest.html">V-suThreeBorelTest</a></p><nav aria-label="条目导航"><a href="V-parabolicDualDegree.html" rel="prev">上一项 V-parabolicDualDegree</a> · <a href="V-rankOneLeviParity.html" rel="next">下一项 V-rankOneLeviParity</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{proposition}[秩一 Levi 的两个边项]\label{V-twoColumnHomology}
+\uses{V-nestedHomology,V-parabolicDualDegree}
+设 $\mathfrak v=\mathbb C e_\alpha$，记 $M_i=H_i(\mathfrak u,M)$，$M_{-1}=0$。有保持上述数据的 Cartan 等变短正合列
+\[
+0\longrightarrow M_i/e_\alpha M_i\longrightarrow H_i(\mathfrak n,M)
+\longrightarrow\mathfrak v\otimes\ker(e_\alpha|M_{i-1})\longrightarrow0 .
+\]
+如以 $\mathfrak u$ 上同调表达，$M_i$ 应换成 $H^{a-i}(\mathfrak u,M)\otimes\det\mathfrak u$。
+\record{V-twoColumnHomology}{Two-column Hochschild--Serre filtration; one-dimensional Lie algebra homology}{vogan.twoColumnHomology}
+\evidence{derived}
+\audit{右端保留一维根线及其完整的 Cartan 作用。短正合列的存在不指定自然分裂。}
+\end{proposition}
+
+\begin{proofnote}{V-twoColumnHomology}{complete}
+第二页仅有 $p=0,1$ 两列。一维代数的链微分为 $e_\alpha\otimes m\mapsto e_\alpha m$，两列分别为余核和带根线的核。对 $r\ge2$ 每个微分的源或目标越界，极限页等于第二页。总次数 $i$ 的零列是过滤的子空间，第一列是商空间。应用行列式配对得上同调写法。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

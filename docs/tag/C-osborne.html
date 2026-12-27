@@ -10,6 +10,22 @@
 <p><strong>适用边界与待核项：</strong>正文第六节先处理极小抛物，第七节推广一般抛物。这里只在指定开域评价比值；由该值恢复整个群的分布需另用其他 Cartan 的信息。</p>
 </div><aside class="proof" id="proof:C-osborne"><h3>文献证明 · <a href="C-osborne.html">C-osborne</a></h3>
 <p>取 Hecht–Schmid 定理 3.6 以及引理 3.11 后的 (3.13)。先由幂零同调的有限性解释各个 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">MA</annotation></semantics></math> 特征标。原文先证极小抛物情形，再处理一般抛物，在规定的负域以幺零方向的行列式校准限制；这里只在该域的正则点应用公式。长正合列中每个边界映像以相反符号出现两次，故交错和对短正合列可加。这样取得对虚特征标的线性延拓，没有把矩阵系数的渐近首项误作全部同调的等式。</p>
-</aside><footer><p>来源 <a href="../book.html#source-5ad4ba0408ccdc41d9c1">Hecht--Schmid, Thm. 3.6, Lem. 3.11, (3.13), pp. 64--66</a> · 拟用名 <code>characters.osborne</code></p><p class="prerequisites"><b>直接前项</b> <a href="C-homology.html">C-homology</a>、<a href="C-osborneDomain.html">C-osborneDomain</a>、<a href="C-regularity.html">C-regularity</a></p><p class="dependents"><b>用作前项的条目</b> <a href="C-osborneRecovery.html">C-osborneRecovery</a></p><nav aria-label="条目导航"><a href="C-osborneDomain.html" rel="prev">上一项 C-osborneDomain</a> · <a href="C-exponents.html" rel="next">下一项 C-exponents</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-5ad4ba0408ccdc41d9c1">Hecht--Schmid, Thm. 3.6, Lem. 3.11, (3.13), pp. 64--66</a> · 拟用名 <code>characters.osborne</code></p><p class="prerequisites"><b>直接前项</b> <a href="C-homology.html">C-homology</a>、<a href="C-osborneDomain.html">C-osborneDomain</a>、<a href="C-regularity.html">C-regularity</a></p><p class="dependents"><b>用作前项的条目</b> <a href="C-osborneRecovery.html">C-osborneRecovery</a></p><nav aria-label="条目导航"><a href="C-osborneDomain.html" rel="prev">上一项 C-osborneDomain</a> · <a href="C-exponents.html" rel="next">下一项 C-exponents</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{theorem}[一般抛物的同调特征标公式]\label{C-osborne}
+\uses{C-homology,C-osborneDomain,C-regularity}
+取上述群、HC 模 $V$ 和任一实抛物。对 $y\in(MA)^-$ 且在 $G$ 中正则半单，
+\[
+ d_P(y)\Theta_V(y)=\sum_{j=0}^{\dim_{\mathbb C}\mathfrak n}
+ (-1)^j\Theta^{MA}_{H_j(\mathfrak n,V)}(y).
+\]
+长正合列的 Euler 特征给分子关于短正合列的可加性，故同一恒等式可线性扩展到虚特征标。若 $P$ 极小、$m\in M$ 为紧元且 $a\in A^-$，则严格收缩的 $ma$ 在该开域内。
+\record{C-osborne}{Hecht--Schmid, Thm. 3.6, Lem. 3.11, (3.13), pp. 64--66}{characters.osborne}
+\evidence{source}
+\audit{正文第六节先处理极小抛物，第七节推广一般抛物。这里只在指定开域评价比值；由该值恢复整个群的分布需另用其他 Cartan 的信息。}
+\end{theorem}
+
+\begin{proofnote}{C-osborne}{reference}
+\uses{C-homology,C-osborneDomain}
+取 Hecht--Schmid 定理 3.6 以及引理 3.11 后的 (3.13)。先由幂零同调的有限性解释各个 $MA$ 特征标。原文先证极小抛物情形，再处理一般抛物，在规定的负域以幺零方向的行列式校准限制；这里只在该域的正则点应用公式。长正合列中每个边界映像以相反符号出现两次，故交错和对短正合列可加。这样取得对虚特征标的线性延拓，没有把矩阵系数的渐近首项误作全部同调的等式。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

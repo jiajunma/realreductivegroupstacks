@@ -12,6 +12,27 @@
 <p><strong>适用边界与待核项：</strong>引理 3.2(1) 检验在整个 Fock 模中出现的紧型，(2) 检验联合调和。把第二个界用到任意非最低次数紧型会误排真实的商。</p>
 </div><aside class="proof" id="proof:T-quaternionicLengths"><h3>完整证明 · <a href="T-quaternionicLengths.html">T-quaternionicLengths</a></h3>
 <p>非零代数映射满到简单模，紧投影把每个目标型的一个非零向量提升到源中的同型向量。按 Bao (23)，剥去真空权 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>,</mo><mi>…</mi><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(t,\ldots,t)</annotation></semantics></math> 后，正、负两段分别是分拆与逆序负分拆。引理 3.2(1) 给长度上界，(25) 给其在多项式中的最低次数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mi>t</mi></msub><annotation encoding="application/x-tex">h_t</annotation></semantics></math>。这些次数是非负整数，故最小值可取到。用代数图取实际伙伴。由定理 3.1 的反向断言，各最低次数型均出现于联合调和中，且对应到伙伴的最低次数型。引理 3.2(2) 将长度界各缩小一半并按所写顺序恢复两段分拆。</p>
-</aside><footer><p>来源 <a href="../book.html#source-6bca670ad5684218e620">Bao, JFA 271 (2016), pp.2435--2436, Thm. 3.1, (23)--(25), Lem. 3.2(1),(2)</a> · 拟用名 <code>howe.quaternionicTypeLengths</code></p><p class="prerequisites"><b>直接前项</b> <a href="T-fixedSignature.html">T-fixedSignature</a>、<a href="T-harmonics.html">T-harmonics</a>、<a href="T-degree.html">T-degree</a>、<a href="T-graph.html">T-graph</a></p><p class="dependents"><b>用作前项的条目</b> <a href="T-distantSignature.html">T-distantSignature</a>、<a href="T-balancedPartition.html">T-balancedPartition</a>、<a href="T-oStarSixStandard.html">T-oStarSixStandard</a>、<a href="T-compactVacuumNeighbor.html">T-compactVacuumNeighbor</a></p><nav aria-label="条目导航"><a href="T-fixedSignature.html" rel="prev">上一项 T-fixedSignature</a> · <a href="T-distantSignature.html" rel="next">下一项 T-distantSignature</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-6bca670ad5684218e620">Bao, JFA 271 (2016), pp.2435--2436, Thm. 3.1, (23)--(25), Lem. 3.2(1),(2)</a> · 拟用名 <code>howe.quaternionicTypeLengths</code></p><p class="prerequisites"><b>直接前项</b> <a href="T-fixedSignature.html">T-fixedSignature</a>、<a href="T-harmonics.html">T-harmonics</a>、<a href="T-degree.html">T-degree</a>、<a href="T-graph.html">T-graph</a></p><p class="dependents"><b>用作前项的条目</b> <a href="T-distantSignature.html">T-distantSignature</a>、<a href="T-balancedPartition.html">T-balancedPartition</a>、<a href="T-oStarSixStandard.html">T-oStarSixStandard</a>、<a href="T-compactVacuumNeighbor.html">T-compactVacuumNeighbor</a></p><nav aria-label="条目导航"><a href="T-fixedSignature.html" rel="prev">上一项 T-fixedSignature</a> · <a href="T-distantSignature.html" rel="next">下一项 T-distantSignature</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{proposition}[真空移位及两个长度检验]\label{T-quaternionicLengths}
+\uses{T-fixedSignature,T-harmonics,T-degree,T-graph}
+对 $\pi_K$ 中一个 $U(n)$ 最高权 $\kappa=(\kappa_1\ge\cdots\ge\kappa_n)$，令
+\[
+ r_t(\kappa)=\#\{i:\kappa_i&gt;t\},\quad
+ s_t(\kappa)=\#\{i:\kappa_i&lt;t\},\quad
+ h_t(\kappa)=\sum_i|\kappa_i-t|.
+\]
+若 $\pi$ 在 $(p,q)$ 代数发生，则每个 $\kappa$ 都有 $r_t(\kappa)\le 2p,\ s_t(\kappa)\le2q$。对使 $h_t$ 最小的每个 $\kappa$，还有 $r_t(\kappa)\le p,\ s_t(\kappa)\le q$，并在伙伴中得到最低次数紧型
+\[
+ (\kappa_1-t,\ldots,\kappa_{r_t}-t,0,\ldots,0\,;\,
+   t-\kappa_n,\ldots,t-\kappa_{n-s_t+1},0,\ldots,0).
+\]
+左右分别补到 $p,q$ 项，空段视为无正部。
+\record{T-quaternionicLengths}{Bao, JFA 271 (2016), pp.2435--2436, Thm. 3.1, (23)--(25), Lem. 3.2(1),(2)}{howe.quaternionicTypeLengths}
+\evidence{source}
+\audit{引理 3.2(1) 检验在整个 Fock 模中出现的紧型，(2) 检验联合调和。把第二个界用到任意非最低次数紧型会误排真实的商。}
+\end{proposition}
+
+\begin{proofnote}{T-quaternionicLengths}{complete}
+非零代数映射满到简单模，紧投影把每个目标型的一个非零向量提升到源中的同型向量。按 Bao (23)，剥去真空权 $(t,\ldots,t)$ 后，正、负两段分别是分拆与逆序负分拆。引理 3.2(1) 给长度上界，(25) 给其在多项式中的最低次数 $h_t$。这些次数是非负整数，故最小值可取到。用代数图取实际伙伴。由定理 3.1 的反向断言，各最低次数型均出现于联合调和中，且对应到伙伴的最低次数型。引理 3.2(2) 将长度界各缩小一半并按所写顺序恢复两段分拆。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

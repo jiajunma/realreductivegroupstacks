@@ -9,6 +9,16 @@
 <p><strong>适用边界与待核项：</strong>实约化群的解析比较另见 <a href="P-temperedSupport.html">P-temperedSupport</a>。任意局部紧群的本条只涉及商范数。</p>
 </div><aside class="proof" id="proof:U-reduced"><h3>完整证明 · <a href="U-reduced.html">U-reduced</a></h3>
 <p>以左正则范数完备化等同于将 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><msup><mi>C</mi><mo>*</mo></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A=C^*(G)</annotation></semantics></math> 除以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ker</mo><msub><mi>λ</mi><mi>G</mi></msub></mrow><annotation encoding="application/x-tex">\ker\lambda_G</annotation></semantics></math>。星表示通过该商当且仅当其核包含 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ker</mo><msub><mi>λ</mi><mi>G</mi></msub></mrow><annotation encoding="application/x-tex">\ker\lambda_G</annotation></semantics></math>。应用 U-kernel 即得弱包含；相应不可约类是该理想的 hull，按 Fell 闭包判据为闭集。</p>
-</aside><footer><p>来源 <a href="../book.html#source-63466a8f8447177ceb06">Wallach II, sections 14.6--14.7; quotient norm criterion</a> · 拟用名 <code>unitary.reducedDual</code></p><p class="prerequisites"><b>直接前项</b> <a href="U-kernel.html">U-kernel</a></p><p class="dependents"><b>用作前项的条目</b> <a href="P-spectralSupport.html">P-spectralSupport</a>、<a href="P-temperedSupport.html">P-temperedSupport</a></p><nav aria-label="条目导航"><a href="U-kernel.html" rel="prev">上一项 U-kernel</a> · <a href="U-centralSectors.html" rel="next">下一项 U-centralSectors</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-63466a8f8447177ceb06">Wallach II, sections 14.6--14.7; quotient norm criterion</a> · 拟用名 <code>unitary.reducedDual</code></p><p class="prerequisites"><b>直接前项</b> <a href="U-kernel.html">U-kernel</a></p><p class="dependents"><b>用作前项的条目</b> <a href="P-spectralSupport.html">P-spectralSupport</a>、<a href="P-temperedSupport.html">P-temperedSupport</a></p><nav aria-label="条目导航"><a href="U-kernel.html" rel="prev">上一项 U-kernel</a> · <a href="U-centralSectors.html" rel="next">下一项 U-centralSectors</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{theorem}[约化酉对偶]\label{U-reduced}
+\uses{U-kernel}
+$\pi$ 的积分表示通过 $C^*(G)\twoheadrightarrow C_r^*(G)$ 分解，当且仅当 $\pi\prec\lambda_G$。被左正则表示弱包含的不可约类构成酉对偶的闭子集，其理想是 $\ker\lambda_G$。
+\record{U-reduced}{Wallach II, sections 14.6--14.7; quotient norm criterion}{unitary.reducedDual}
+\evidence{derived}
+\audit{实约化群的解析比较另见 \ref{P-temperedSupport}。任意局部紧群的本条只涉及商范数。}
+\end{theorem}
+
+\begin{proofnote}{U-reduced}{complete}
+以左正则范数完备化等同于将 $A=C^*(G)$ 除以 $\ker\lambda_G$。星表示通过该商当且仅当其核包含 $\ker\lambda_G$。应用 U-kernel 即得弱包含；相应不可约类是该理想的 hull，按 Fell 闭包判据为闭集。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

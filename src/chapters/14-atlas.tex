@@ -1,0 +1,540 @@
+\chapter{从参数枚举到签名算法}
+采用 ALTV 的线性代数实群范围。紧实形式的不变型记为 $c$ 型，实形式的不变型记为 $h$ 型；系数环 $W=\mathbb Z[\zeta]/(\zeta^2-1)$。以下为算法的数学规格。
+
+\section{参数枚举}\label{sec:AT-rootdata}
+\begin{definition}[从根数据到单边空间]\label{AT-rootdata}
+\uses{B-based}
+固定基根数据、内类与 pinned 外自同构，在相应扩张中取正规化选定复环面 $H$、平方在中心的强对合。以 $H$ 共轭取商得到单边空间；固定强实形式的纤维参数化其复紧群在旗簇上的轨道。
+\record{AT-rootdata}{Adams--du Cloux sections 7--11, (8.1), Def. 9.2}{atlas.rootdata}
+\evidence{source}
+\audit{无限中心情形应指定平方代表或采用 reduced parameter space。}
+\end{definition}
+
+\begin{theorem}[强实形式的旗轨道纤维]\label{AT-flagFiber}
+\uses{AT-rootdata}
+对 AdC 的复连通约化 $G$ 固定 $B\supset H$。单边空间内与强对合 $\xi_i$ 共轭的类，与 $K_i\backslash G/B$ 自然双射，其中 $K_i=G^{\mathrm{Int}(\xi_i)}$。在所有强实形式代表上取不交并即得整个单边空间。
+\record{AT-flagFiber}{Adams--du Cloux 0807.3093v1, Props. 8.2, 9.5, Cor. 9.9}{atlas.oneSidedFlagFibers}
+\evidence{source}
+\audit{在对 $(\xi,B')$ 的轨道中固定第一坐标后，剩余共轭群为 $K_i$。同一实形式若有不同强对合仍须分别编号。}
+\end{theorem}
+
+\begin{proofnote}{AT-flagFiber}{complete}
+\uses{AT-rootdata}
+AdC 9.5 将单边空间识别为相容对 $(\xi,B')$ 的同时共轭类。固定其中第一项的 $G$ 共轭类并取代表 $\xi_i$。任一对可共轭到 $(\xi_i,gB)$；两次共轭的差别正好属于 $Z_G(\xi_i)=K_i$。故留下的全部等价关系正是左边的 $K_i$ 轨道。反向由轨道代表配上 $\xi_i$ 即得原来的同时共轭类，两作法互逆。不同第一坐标共轭类之间不能相认，于是取不交并。这里需要引用 9.5 从正规化 Cartan 的原始定义到成对数据的识别；轨道计算本身只是稳定子原则。
+\end{proofnote}
+
+\begin{theorem}[固定平方的纤维]\label{AT-squareFiber}
+\uses{AT-rootdata}
+固定扩张 Weyl 群中外陪集的对合 $\tau$ 及中心元素 $z$。在正规化复环面 $H$ 的强对合中，诱导 $\tau$ 且平方为 $z$ 者模 $H$ 共轭，若非空，构成 $\ker(h\mapsto h\tau(h))/\{a\tau(a)^{-1}:a\in H\}$ 的主齐性空间，基数为二的幂。若内类在中心的作用不固定 $z$，则纤维为空。
+\record{AT-squareFiber}{Adams--du Cloux 0807.3093v1, (11.1), Prop. 11.2}{atlas.fixedSquareFiber}
+\evidence{derived}
+\audit{两提升差 $h$，比较平方得到 $h\tau(h)=1$，比较共轭得到分母。分母是核的单位分支，商被二杀死；有限性逐个固定平方成立。}
+\end{theorem}
+
+\begin{proofnote}{AT-squareFiber}{complete}
+\uses{AT-rootdata}
+在固定诱导对合及固定平方的非空纤维内选一提升 $\xi$，任意另一提升写为 $h\xi$。由 $\xi h\xi^{-1}=\tau(h)$，平方相等当且仅当 $h\tau(h)=1$；用 $a\in H$ 共轭正好将 $h$ 乘以 $a\tau(a)^{-1}$。于是换提升给所述商的自由传递作用。对每个核元素，$h^2=h/\tau(h)$，故其类阶除二。核与商的分母均为复代数环面的代数子群；在 Lie 代数上 $\ker(1+\tau)=\operatorname{im}(1-\tau)$，分母为连通环面的像，因而恰是核的单位分支。代数群只有有限个分支，所以商为有限初等二群。最后，$\xi$ 与自身平方交换，故没有 $\tau$ 固定性便无提升。此论证算的是固定一次平方的纤维，未用 Atlas 的后继枚举。
+\end{proofnote}
+
+\begin{definition}[有限的约简单边空间]\label{AT-reduced}
+\uses{AT-squareFiber}
+设 $Z=Z(G)$，$\theta$ 为固定内类在 $Z$ 上的对合。选 $Z^\theta/\{z\theta(z):z\in Z\}$ 的一组代表 $Z_0$。令约简单边空间为各 $c\in Z_0$ 上平方为 $c$ 的纤维之并。中心乘法 $x\mapsto zx$ 将平方 $c$ 改为 $z\theta(z)c$，并保持所对应的旗轨道图。中心为对角化代数群，商群有限，结合有限个扭曲对合及固定平方纤维的有限性，得此空间有限。
+\record{AT-reduced}{Adams--du Cloux 0807.3093v1, section 13, Def. 13.4}{atlas.reducedOneSided}
+\evidence{source}
+\audit{代表集是一项选择；一个实形式上仍可有多个强实形式代表。约简时必须保留平方数据。}
+\end{definition}
+
+\begin{theorem}[参数枚举的 Tits 群输入]\label{AT-tits}
+\uses{AT-rootdata}
+选定 pinning，并取与之相容的秩一 Weyl 代表 $\sigma_\alpha$。它们生成有限群 $\widetilde W$，在到 $W$ 的满射下，核由 $m_\alpha=\sigma_\alpha^2=\alpha^\vee(-1)$ 生成。代表满足辫关系，因此对每个 $w$ 用任一最短词相乘得无关选择的 $\dot w$。每个 $\widetilde W$ 元唯一写作 $\dot w h$，$h$ 属上述核。给定单边参数 $x$，可在其 $H$ 共轭类选正规化 $\widetilde W$ 的强对合提升 $\xi$。
+\record{AT-tits}{Adams--du Cloux 0807.3093v1, Thm. 15.2, Lem. 15.3, (15.6)}{atlas.titsSection}
+\evidence{source}
+\audit{固定 pinning 才有此集合截面；$\sigma_\alpha^2$ 记录长度下降时的修正。一般 $\dot w$ 不给群同态截面。}
+\end{theorem}
+
+\begin{proofnote}{AT-tits}{reference}
+\uses{AT-rootdata}
+在每个简单根的钉扎 $SL_2$ 中取 Weyl 代表，平方在该秩一环面按余根计算，给 $m_\alpha$。AdC 15.2 的实质输入是这些选定代表满足秩二辫关系且由平方生成的环面子群正好是到 $W$ 的核。由约化词的辫变换连通性，同一 $w$ 的约化提升无歧义。固定一个这样的提升，将任意原像左除以它便唯一落入核。最后选能同时正规化此有限群的强对合提升须用 15.3，不能只从 $W$ 上的对合推回一个任意秩一符号。
+\end{proofnote}
+
+\begin{theorem}[穷尽指定强实形式的 KGB 图]\label{AT-kgbClosure}
+\uses{AT-tits,AT-flagFiber,AT-reduced}
+取基本 Cartan 上的初始点 $x$ 及上述提升 $\xi$。给定 $\widetilde W$、$\mathrm{Int}(\xi)$ 在其上的作用、初始虚根的紧与非紧分级及 AdC 的初始二群 $M_\delta\cap A_\delta$，其第 15 节队列算法返回与 $x$ 属同一强实形式的全部单边参数。对每个扭曲对合 $\tau$ 先展开虚 Weyl 群的 cross 轨道，用 $M_\tau/(M_\tau\cap A_\tau)$ 的像去重；继而沿简单非紧虚根作 Cayley 变换，并沿简单反射共轭移动扭曲对合。
+\record{AT-kgbClosure}{Adams--du Cloux 0807.3093v1, Props. 12.18--19, Lemmas 14.11, 14.17, pp. 63--64}{atlas.kgbOrbitEnumeration}
+\evidence{source}
+\audit{有限性本身不能推出穷尽。12.18--19 与秩一 Cayley、cross 规则把各所需 Cartan 和其纤维接到初始类。以已发现的 $\tau$ 和每纤维已存的陪集作去重标记，则队列在有限个纤维后耗尽。指定强实形式的根分级是输入。}
+\end{theorem}
+
+\begin{proofnote}{AT-kgbClosure}{reference}
+\uses{AT-tits,AT-squareFiber}
+固定基本 Cartan 的起始强实形式，把候选分为 Cartan 扭曲对合的纤维。先以 cross 作用及纤维二群商比较同一纤维中的候选，后者使等价检验成为有限群运算。简单非紧虚根的 Cayley 变换才生成改变 Cartan 类的边；仅在 Weyl 群中共轭不会生成它们。AdC 12.18--19、14.11、14.17 保证这些操作保持强实形式且能从基本点到达该形式的每个候选。保存已见键，只将首次出现的键加入队列；固定实际强形式后只有有限个扭曲对合和每个有限纤维，因此队列终止。这个终止论证依赖数学键的相等判据，不能证明任意哈希实现的正确性。
+\end{proofnote}
+
+\begin{theorem}[双边参数与穷尽]\label{AT-enumerate}
+\uses{AT-kgbClosure,B-classify}
+固定正则整无穷小特征、基群与对偶群相容的中心类，将单边数据配对，以两边 Cartan 对合负转置相容为筛选条件。AdC 的双边参数给出指定强实形式族中不可约类的枚举。
+\record{AT-enumerate}{Adams--du Cloux 0807.3093v1, Thm. 10.3, Def. 13.4}{atlas.enumerate}
+\evidence{source}
+\audit{先分别计算两侧单边空间，再按负转置条件过滤。其 10.3 固定正则代表族；若只取一个中心特征，须再筛选相应切片。}
+\end{theorem}
+
+\begin{proofnote}{AT-enumerate}{reference}
+\uses{AT-flagFiber,AT-kgbClosure}
+先分别在两侧选择中心类及强实形式，对于每个选择列出已去重的单边轨道。成对阶段只遍历两个有限列表的笛卡儿积，并按 Cartan 格上的负转置条件筛选。穷尽性和两对何时给相同不可约模使用 AdC 10.3、13.4 的双边参数化；有限枚举本身只能保证没有漏遍历某个给定列表，不能替代该参数化。保留强实形式标签，避免把两个同构的实点群上的不同纯内数据提前合并。
+\end{proofnote}
+
+\begin{definition}[环面、格和 rho-cover]\label{AT-torus}
+\uses{S-cartan}
+复环面由 $\operatorname{Hom}(X^*,\mathbb C^\times)$ 恢复。实结构诱导格对合，实 Cartan 分裂为紧方向与向量方向。选正根时用 $\{(h,z):z^2=(2\rho)(h)\}$ 记 rho-cover；真正字符可编码半整移位权。
+\record{AT-torus}{ALTV sections 3--5, Props. 4.2--3}{atlas.torus}
+\evidence{source}
+\audit{这是环面的辅助覆盖，与 $p^{-1}H$ 的非交换结构分别比较。}
+\end{definition}
+
+\section{标准参数及不变型}\label{sec:AT-standard}
+\begin{theorem}[离散与连续参数]\label{AT-standard}
+\uses{L-classify,AT-torus}
+在 ALTV 的 final 参数范围，$J(\Lambda,\nu)$ 给出容许不可约的无穷小等价类，等价关系包括 Cartan 共轭与离散数据的稳定子对 $\nu$ 的作用。固定 $\Lambda$ 后可在同一紧图像上实现变形到 $t\nu$ 的标准模。
+\record{AT-standard}{ALTV sections 2,6,9; Prop. 14.2}{atlas.standard}
+\evidence{source}
+\audit{L-classify 提供连通群分类的接口。具有多个实分支的代数实群需用 ALTV 6.1 完整分类及等价关系。}
+\end{theorem}
+
+\begin{proofnote}{AT-standard}{reference}
+\uses{AT-torus,L-classify}
+在 ALTV 6.1 规定的实点群范围，以标准模的不可约商取得映射；其中的 final 条件排除了应转移到另一个 Cartan 的退化参数。固定离散数据后用 6.6 识别等价关系，只有稳定该离散数据的真实 Weyl 元作用于连续参数。实点非连通时使用 6.1 本身。在固定紧图像内限制诱导函数到 $K$，诱导协变性中的连续 $A$ 字符限制到紧方向消失，故底层紧型空间不随连续参数变化；14.2 在此空间上构造变形交织算子。分类的简单商和紧图像上的解析族承担不同环节。
+\end{proofnote}
+
+\begin{definition}[型、签名和可酉性]\label{AT-signature}
+\uses{H-pair,U-action}
+若 $h$ 为非退化不变 Hermitian 型，对每个紧型 $\tau$ 取重数空间的正负指数 $p_\tau,q_\tau$，得 $\sum(p_\tau+\zeta q_\tau)[\tau]$。不可约 Hermitian 模可酉化当且仅当选择一次整体符号后每个 $q_\tau=0$。
+\record{AT-signature}{ALTV sections 1,7,8,15}{atlas.signature}
+\evidence{source}
+\audit{在允许无限紧型的完备群中计算。代入 $1$ 给紧型重数，代入 $-1$ 给惯性差。}
+\end{definition}
+
+\begin{theorem}[参数的 Hermitian 对偶]\label{AT-hermitian}
+\uses{AT-standard,AT-signature}
+实形式对偶将连续参数送到 $-\bar\nu$；紧实形式对偶送到 $\bar\nu$。不可约参数同构于相应对偶正是不变非退化型存在条件。等秩且 Cartan 对合由中心紧元素 $x$ 实现时，经 $x$ 及 $x^2$ 中心标量的平方根可把 $c$ 型换成 $h$ 型。
+\record{AT-hermitian}{ALTV sections 10--11, Props. 10.4, 10.7, Thm. 11.2}{atlas.hermitian}
+\evidence{source}
+\audit{判定自对偶须比较整个 Cartan 参数的共轭等价类；固定离散参数后，在其稳定子 $W^\Lambda$ 中比较连续参数及其相应的共轭或负共轭。非等秩比较两种型时用扩张群。}
+\end{theorem}
+
+\begin{proofnote}{AT-hermitian}{reference}
+\uses{AT-standard,AT-signature}
+不变型等价于到相应 Hermitian 对偶的交织同构。简单模的非零交织必为同构；取其共轭转置并作 Hermitian 对称化，必要时先乘 $i$，得到非零 Hermitian 型，其根空间为真子模，故为零。再用 ALTV 10.4、10.7 把对偶作用写成全参数上的作用。对已选实结构与紧实结构分别得到所述连续参数，判断等价须同时搬运离散参数。若 Cartan 对合由 $x$ 内实现，$x^2$ 的中心标量固定后用一个平方根正规化 $x$ 的作用，使它成为对合；以此对合作变量变换，经 11.2 核对 Lie 代数的不变性即可换型。
+\end{proofnote}
+
+\begin{theorem}[虚部中心化 Levi 的酉性归约]\label{AT-imaginaryLevi}
+\uses{AT-standard,AT-hermitian}
+对 ALTV 6.1 的 final 参数 $\Gamma=(\Lambda,\nu)$，写 $\nu=\xi+i\eta$，$\xi,\eta\in\mathfrak a_0^*$。按 7.1 取 $L_\eta=G_\eta$，其根由在 $\eta$ 上配对为零的余根给出。令 $J_{L_\eta}(\Gamma)$ 为同一数据在该 Levi 上的不可约模。它到 $G$ 的规范化抛物诱导不可约，同构于 $J_G(\Gamma)$。Hermitian 条件是有 $w\in W^\Lambda$ 同时满足 $w\eta=\eta$ 和 $w\xi=-\xi$；该 $w$ 属于 Levi 的 Weyl 稳定子。$J_G(\Gamma)$ 可酉化当且仅当 $J_{L_\eta}(\Gamma)$ 可酉化。在 $L_\eta$ 上解除连续参数中的中心酉扭转 $i\eta$，可将后一判定归约到实连续参数 $\xi$。
+\record{AT-imaginaryLevi}{ALTV 1212.2192v5, Thm. 7.1 and following paragraph, pp. 34--35; Knapp, ch. XVI}{atlas.imaginaryLeviReduction}
+\evidence{source}
+\audit{约定实部给正实字符、纯虚部给酉字符。先换到中央化虚部的实际 Levi，再处理其实参数。中心方向可能使 $L_\eta=G$，此时只需酉扭转；任意 nonlinear 覆盖的同一结论需独立输入。}
+\end{theorem}
+
+\begin{proofnote}{AT-imaginaryLevi}{reference}
+\uses{AT-standard,AT-hermitian}
+从完整离散参数的对偶判据出发，将稳定子的方程按 $\xi+i\eta$ 的实、虚部拆开，得到一个同时固定 $\eta$ 且反转 $\xi$ 的 Weyl 元。ALTV 7.1 的关键 Knapp--Zuckerman 输入是固定虚部的 Levi 上所得标准商到 $G$ 的规范化诱导已经不可约，并且实型与该诱导相容。因此可酉性在两端等价。由于 $\eta$ 在该 Levi 的导代数上为零，其对应的纯虚连续因子为中心方向的酉字符；张量其逆保持 Hermitian 型的正性而移去虚部。若先在整个 $G$ 上去除 $i\eta$，这一步未必由 $G$ 的字符实现。
+\end{proofnote}
+
+\begin{theorem}[固定离散参数的酉区域]\label{AT-hermitianFacets}
+\uses{AT-imaginaryLevi,AT-standard}
+固定 ALTV 的离散参数 $\Lambda$ 及其真实 Weyl 稳定子 $W^\Lambda$。从实连续参数空间删去奇实余根给出的禁超平面并模 $W^\Lambda$。Hermitian 参数恰有代表落在某个 $\ker(w+1)$ 中，$w\in W^\Lambda$。把 6.6 的候选可约超平面限制到这些实子空间得到局部有限分层。在每个相对开面上以一致规范选型，Langlands 商的逐紧型签名恒定。对每个 $w$ 有紧有理多面域 $P_w$，是有限多个这样的面的并；可酉化的参数恰为在某个 $P_w$ 中的有效参数。
+\record{AT-hermitianFacets}{ALTV 1212.2192v5, Prop. 6.6 and Cor. 7.2(1)--(4), pp. 35--36}{atlas.unitaryFacets}
+\evidence{source}
+\audit{结论逐个固定 $\Lambda$。面须含低维面，单取开室会漏掉可约端点的商。一般标准族的签名与该点不可约商的签名须分算。}
+\end{theorem}
+
+\begin{proofnote}{AT-hermitianFacets}{reference}
+\uses{AT-imaginaryLevi,AT-crossSignature}
+实连续参数使 Hermitian 方程简化为 $w\nu=-\nu$。由 6.6 的判别式，对于固定离散参数，可能出现新组成因子的条件来自有限个根方向上的算术整超平面；有界集只遇有限个整数，得到局部有限性。仍应去掉非 final 的奇实余根墙。7.2 在每一面上以一致规范选非退化型，给出整个面内 Langlands 商的签名恒定，含处处落在可约墙上的面；单靠穿越单个临界点的惯性局部公式不能推出后者。紧有理多面域的有界性取自 7.2(4)，不能从局部有限直接推出紧性。
+\end{proofnote}
+
+\begin{theorem}[扩张群参数与限制]\label{AT-extended}
+\uses{AT-hermitian,AT-enumerate}
+对 ALTV 的指标二扩张，稳定的不可约参数有两种互差商群符号的延拓；不稳定的共轭二元轨道诱导出一个不可约类。13.15 以 extended Langlands 数据分类这些对象。
+\record{AT-extended}{ALTV sections 12--13, Prop. 12.6, Thm. 13.15}{atlas.extended}
+\evidence{source}
+\audit{这里扩张引入 Cartan 对合；普通中心覆盖不满足同一规格。}
+\end{theorem}
+
+\begin{proofnote}{AT-extended}{complete}
+\uses{AT-hermitian}
+按 ALTV 12.6 的指标二 Clifford 分类，考察扩张商的生成元 $t$ 作用于原群不可约类的轨道。在稳定情形，取实现共轭的交织同构 $T$。$T^2$ 与所需的 $t^2$ 作用只差 Schur 标量，重标定使群乘法成立。平方根的两种选择互差商群的符号字符；任一与原群交换的同构是标量，故两延拓不同构。若轨道有两个元素，诱导后限制到原群为两个不同简单模的直和；任何扩张群子模限制后必须由其中若干项组成，而 $t$ 互换两项，故诱导不可约。由 Frobenius 互反及 12.6 的穷尽性，这给出全部情形；再由 13.15 的扩张 Langlands 分类将它们写回参数。
+\end{proofnote}
+
+\section{滤过与递推}\label{sec:AT-jantzen}
+\begin{definition}[穿过可约点的滤过]\label{AT-jantzen}
+\uses{AT-standard,L-intertwine}
+固定 $\Lambda$ 及族的同一紧图像，正规化交织算子给随实参数解析的型。点 $t_0$ 处第 $j$ 层由所有可延拓的向量芽构成，它们与所有测试向量配对至少消失 $j$ 阶；首非零阶给商层的非退化型。
+\record{AT-jantzen}{ALTV section 14}{atlas.jantzen}
+\evidence{source}
+\audit{先清除极点并定整体符号；穿墙时奇层变号，偶层保号。}
+\end{definition}
+
+\begin{theorem}[Jantzen 层的有限维计算]\label{AT-elementaryDivisors}
+\uses{AT-jantzen}
+令 $E,F$ 为域 $k$ 上同维有限维空间，$L(t):E\to F$ 为在 $k(t)$ 上可逆的有理矩阵族。以 $u=t-t_0$ 为局部参数，$E^r$ 由能提升为正则芽 $e(u)$ 且 $L e(u)\in u^r F_{(u)}$ 的初值组成，其中 $F_{(u)}$ 表示局部环上的自由模。对 $L^{-1}$ 同样定义 $F^s$。取 $u^{-r}Le(u)$ 的初值在相应商中的类，得到 $\mathrm{gr}^r E\simeq\mathrm{gr}^{-r}F$。行列式在 $t_0$ 的阶数为 $\sum_r r\dim\mathrm{gr}^rE$。
+\record{AT-elementaryDivisors}{ALTV 1212.2192v5, Lem. 14.4}{atlas.residueOnGraded}
+\evidence{source}
+\audit{在 $k[t]_{(u)}$ 上先整体移去分母，再作 Smith 标准形。对角初等因子的指数分别给层次；移回极点时允许负指数。}
+\end{theorem}
+
+\begin{proofnote}{AT-elementaryDivisors}{complete}
+\uses{AT-jantzen}
+取离散赋值环 $R=k[t]_{(u)}$。乘 $u^b$ 清除 $L$ 的极点。由 Smith 标准形，在源、靶的 $R$ 基 $e_i,f_i$ 中原矩阵满足 $Le_i=u^{a_i}f_i$，其中 $a_i$ 允许为负。若 $a_i<r$，要使像落入 $u^r F_R$，第 $i$ 个系数必被 $u^{r-a_i}$ 整除，所以其初值为零。反之由 $a_i\ge r$ 的基向量张成的任意初值可取常系数提升。因此 $E^r$ 由这些 $\bar e_i$ 张成，$\mathrm{gr}^r E$ 的基恰对应 $a_i=r$。在靶端对 $L^{-1}$ 同算，得到 $\mathrm{gr}^{-r}F$ 的基为同一组指标的 $\bar f_i$。归一化像 $u^{-r}Le(u)$ 的初值若含 $a_i<r$ 的项，该项在靶端下一层中消失，$a_i>r$ 的项初值为零。故剩下的映射只依赖商类，逐基向量互换。取行列式，两个正则换基的行列式均为单位，留下 $\sum_i a_i=\sum_r r\dim\mathrm{gr}^rE$。这一有限维论证在每个紧型上通用。
+\end{proofnote}
+
+\begin{theorem}[由紧型给出统一截断]\label{AT-filtrationBound}
+\uses{AT-elementaryDivisors,AT-standard}
+对 ALTV 的有限长度标准模 $I_{\mathrm{quo}}(\Gamma)$，在 $\Gamma_t=(\Lambda,t\nu)$ 的紧图像上取正规化交织族 $L_t$，以 $t=1$ 定滤过。有 $R$ 使 $I_{\mathrm{quo}}^R=0$；零层商为 $J(\Gamma)$。每个 $r$ 的残余算子把第 $r$ 商层同构到 $I_{\mathrm{sub}}$ 的第 $-r$ 商层。若 Langlands 商有非零 $h$ 型或 $c$ 型，则各层继承相应非退化型。
+\record{AT-filtrationBound}{ALTV 1212.2192v5, Prop. 14.2, Prop. 14.5(1)--(4)}{atlas.uniformJantzenBound}
+\evidence{source}
+\audit{每种简单组成因子选一个出现的紧型，它们的等型空间之和有限维且检出每个非零子模；故局部的初等因子界给全模统一界。}
+\end{theorem}
+
+\begin{proofnote}{AT-filtrationBound}{complete}
+\uses{AT-elementaryDivisors,AT-standard}
+取标准模的有限组成列，对每一不可约组成因子选取一个出现的紧型；记这些紧型的集合为 $D$。任何非零子模都含一个简单子模，后者属于这张组成列；故每个非零子模都含 $D$ 中的某型。对每个 $\tau\in D$，容许性给出有限维重数空间，上一条给交织算子的所有初等因子之有限最大阶。取 $R$ 严格大于这些最大阶，$I^R$ 就没有 $D$ 中任何型，故必为零。对每个紧型作残余同构，再对紧有限直和取和，得各层同构；映射的群代数相容性由原交织恒等式取首项得到。对零层，正规化使 $L(1)$ 有定义，$\ker L(1)=I^1$。按 ALTV 14.2 的正规化，$L(1)$ 的像就是简单 Langlands 商。若起始交织选自不变型，滤过配对取首非零系数得到不变型；逐型的残余同构表明其根空间在商层为零。此处唯一商的识别沿用 14.2，不靠维数算式推出。
+\end{proofnote}
+
+\begin{theorem}[穿过孤立可约点的惯性]\label{AT-crossSignature}
+\uses{AT-filtrationBound,AT-signature}
+设 $\Gamma_t$ 如上，$J(\Gamma)$ 及所选有理延拓有 ALTV 14.8 要求的不变型。在 $1$ 两侧充分小的去心区间内标准模均不可约。固定紧型 $\tau$，记 $S_r(\tau)=p_r(\tau)+\zeta q_r(\tau)$ 为 $t=1$ 第 $r$ 层的惯性。取原文参数递增的方向，则 $t=1+\epsilon$ 的惯性为 $\sum_r S_r(\tau)$，$t=1-\epsilon$ 的惯性为 $\sum_r\zeta^r S_r(\tau)$。在相邻候选可约点之间各紧型的惯性恒定。
+\record{AT-crossSignature}{ALTV 1212.2192v5, Cor. 14.8(1)--(2)}{atlas.jantzenWallSign}
+\evidence{source}
+\audit{实根的整性和奇偶条件、复根的整性和不等式限定候选点；在紧参数区间只需处理有限点。越墙符号来自首项 $(t-1)^r$。}
+\end{theorem}
+
+\begin{proofnote}{AT-crossSignature}{complete}
+\uses{AT-filtrationBound,AT-elementaryDivisors}
+固定紧型，在其有限维重数空间写出正规化的 Hermitian 矩阵芽 $H(u)$，$u=t-1$。取各矩阵元的最小阶数 $r$，除以 $u^r$ 后的常数矩阵为非零 Hermitian 矩阵，由极化恒等式可选常向量使其自配对非零。换基使该向量为首项，则其自配对为 $u^r a(u)$，$a(0)$ 是非零实数。它整除该行的所有矩阵元，故作正则的合同消元可将该向量与余下空间正交分开。按维数归纳，得到对角项 $u^{r_i}a_i(u)$，$a_i(0)\ne0$。在极点情形先同乘足够大的偶次幂再移回阶数。$r_i=r$ 的项恰给第 $r$ 层；残余型符号为 $a_i(0)$ 的符号。$u>0$ 一侧该符号保持，$u<0$ 一侧只在 $r_i$ 奇时交换正负。求和即两侧惯性公式。ALTV 6.6 限定相邻候选点的无壁区间，14.2 的型在其上非退化；逐紧型的特征值连续且不经零，故结论由小邻域延至整个无壁分支。
+\end{proofnote}
+
+\begin{theorem}[扩张群上的平移]\label{AT-translation}
+\uses{AT-extended,V-translate}
+对与扩张作用相容的有限维平移权，张量再投到广义中心特征给扩张模的平移。忘却扩张后与普通平移相容，交换两种延拓的符号要在扩张端保留。
+\record{AT-translation}{ALTV sections 16--17, Prop. 17.2}{atlas.translation}
+\evidence{source}
+\audit{奇异参数从正则平移，先判定被杀的简单类。}
+\end{theorem}
+
+\begin{proofnote}{AT-translation}{complete}
+\uses{V-translate,AT-extended}
+取已给扩张群作用的有限维表示 $F$，对扩张模 $V$ 在 $F\otimes V$ 上施对角作用。其广义中心特征直和分解在 $t$ 的作用下按对合置换；目标特征固定时，投影到该分量与 $t$ 交换，因此分量本身有扩张作用。遗忘 $t$ 后的向量、投影和 Lie 代数作用完全相同，故得到普通平移。若把 $V$ 改为其符号扭转，则张量时 $t$ 改变一次符号，投影不改这个符号。这样解释了 ALTV 17.2 所需的相容性，也说明为何不能丢弃延拓标签。
+\end{proofnote}
+
+\begin{theorem}[正则块的两种多项式]\label{AT-klRegular}
+\uses{AT-filtrationBound,V-ic}
+在 ALTV 的正则无穷小特征块，记 $I(\Gamma)$ 为标准类。以上同调定义的特征标多项式 $P_{\Gamma,\Psi}$ 与几何 KLV 的 $P$ 相等。Jantzen 重数多项式 $Q_{\Xi,\Gamma}$ 由逆矩阵带长度符号的正规化给出。于是
+\[
+ [J(\Psi)]=\sum_\Gamma(-1)^{\ell(\Psi)-\ell(\Gamma)}P_{\Gamma,\Psi}(1)[I(\Gamma)],\qquad
+ [I(\Gamma)]=\sum_\Xi Q_{\Xi,\Gamma}(1)[J(\Xi)] .
+\]
+若 $J(\Xi)$ 出现在 $I(\Gamma)$ 的第 $r$ 层，则 $\Xi\leq\Gamma$ 且 $r\equiv\ell(\Gamma)-\ell(\Xi)\pmod 2$；对 $\Xi<\Gamma$ 有 $2\deg Q_{\Xi,\Gamma}\leq\ell(\Gamma)-\ell(\Xi)-1$。
+\record{AT-klRegular}{ALTV 1212.2192v5, Defs. 18.8--9, Thms. 18.10--11}{atlas.ordinaryGradedMultiplicity}
+\evidence{source}
+\audit{行标是展开的目标，列标是被展开的类。Bruhat 三角支撑与长度界为有限消元提供顺序；分次重数解释另依赖几何定理。}
+\end{theorem}
+
+\begin{proofnote}{AT-klRegular}{reference}
+\uses{V-ic,AT-jantzen}
+ALTV 18.10--11 先把上同调多项式与几何 IC 限制比较；这是从表示进入多项式算法的深层输入。正则块的长度与 Bruhat 次序给单位三角矩阵，记录表示的标准展开时须在第 $(\Gamma,\Psi)$ 项乘长度差符号。取 $q=1$ 后得到第一个变基。反向坐标必须与该矩阵相乘为单位矩阵；单位三角性使逐行递推的逆唯一。它与 Jantzen 次数的比较以及只在规定长度奇偶发生的结论均用 18.11，不能由整数矩阵在一点的逆推出整条分次多项式。
+\end{proofnote}
+
+\begin{theorem}[奇异点的重数子矩阵]\label{AT-klSingular}
+\uses{AT-klRegular,AT-translation}
+令 $\lambda_0$ 可奇异，按 ALTV (16.8) 选择可积平移权 $\phi$ 使 $\lambda_1=\lambda_0+\phi$ 正则，记 $t$ 为 16.9 的参数嵌入。对奇异块的两个参数，有 $Q_{\Xi_0,\Gamma_0}=Q_{t\Xi_0,t\Gamma_0}$。保留的两个正则指标，其 $\tau$ 不变量均避开在 $\lambda_0$ 上奇异的指定简单整根。
+\record{AT-klSingular}{ALTV 1212.2192v5, Cor. 16.9 and Cor. 18.12}{atlas.singularMultiplicityRestriction}
+\evidence{source}
+\audit{须同时筛选行与列。用平移函子及对简单模的消灭判据识别这两个指标；换权格时须重新证明 $\phi$ 可积分。}
+\end{theorem}
+
+\begin{proofnote}{AT-klSingular}{reference}
+\uses{AT-translation,AT-klRegular}
+先选满足 ALTV 16.8 格条件的有限维权，把特征移到同面邻接的正则情形。在正则块作标准基和简单基的变换，再精确平移回奇异点。16.9 说明被杀简单对象由相应 $\tau$ 不变量检出，保留者恰对应奇异块的简单对象；平移标准对象也有相同的参数筛选。18.12 将这一过程提升到所用多项式。因此在正则表中既须删去消失的简单行，又须选择能下降的标准列。非可积位移下没有该有限维张量输入，不能进行这样的删行删列。
+\end{proofnote}
+
+\begin{theorem}[扭曲系数的界与奇偶]\label{AT-involutionTrace}
+\uses{AT-extended,AT-klRegular}
+设 $\lambda_0$ 为正则且 $\theta$ 稳定的无穷小特征，$\Gamma,\Psi$ 为 ALTV 的 type one 参数，选定其延拓。按 (19.3c) 定义的扭曲特征标多项式等于 Lusztig--Vogan 给出的整系数多项式。令 $p_j$、$d_j$ 为普通和扭曲 $P_{\Gamma,\Psi}$ 的 $q^j$ 系数，则 $|d_j|\leq p_j$ 且 $d_j\equiv p_j\pmod 2$。
+\record{AT-involutionTrace}{ALTV 1212.2192v5, (19.3), Thm. 19.4}{atlas.twistedCharacterTrace}
+\evidence{derived}
+\audit{在重数空间将对合对角化，$\pm1$ 两侧维数为 $(p_j\pm d_j)/2$。迹的几何识别须用等变层；改变单边延拓会翻转迹。19.4 的陈述针对特征标多项式。}
+\end{theorem}
+
+\begin{proofnote}{AT-involutionTrace}{reference}
+\uses{AT-extended,AT-klRegular}
+选定一对 type one 参数的延拓。按 ALTV 19.4 所引用的等变交上同调描述，$q^j$ 的普通系数是第 $j$ 个有限维重数空间的维数，扭曲系数是所选对合在该空间的迹。几何模型与扭曲多项式的识别在此引用该定理。给定此输入，在特征零上对合可对角化；若两特征空间维数为 $n_+,n_-$，则 $p_j=n_++n_-$，$d_j=n_+-n_-$。立得两整数同奇偶及绝对值界。只改一个延拓的符号会交换 $n_+$ 与 $n_-$，故界保持而迹变号。独立求迹是关键：仅有维数不足以判定两个空间各有多大。
+\end{proofnote}
+
+\begin{theorem}[普通与扭曲重数]\label{AT-twisted}
+\uses{AT-klSingular,AT-involutionTrace}
+普通 KL 重数记录标准与不可约基的变换。对稳定参数与选定延拓，扩张端还须计入 involution 在分次重数空间的迹；与普通维数合起来恢复两个特征空间的维数。
+\record{AT-twisted}{ALTV sections 18--19, Cor. 18.12}{atlas.twisted}
+\evidence{source}
+\audit{不同延拓改变迹符号；扭曲矩阵须有独立初值与递推。}
+\end{theorem}
+
+\begin{proofnote}{AT-twisted}{complete}
+\uses{AT-involutionTrace,AT-klSingular}
+固定稳定参数、其延拓及某一分次，重数空间带一个平方为一的线性算子 $T$。在特征零域中，$(1+T)/2$ 与 $(1-T)/2$ 是互补幂等元。其秩之和为普通重数，秩之差为拓展端的迹，故两个延拓的重数分别为普通重数加、减迹后除以二。迹改变符号时两者互换。将这个计算应用到由 AT-involutionTrace 的几何比较确定的每个次数，再合并同种参数，即得稳定部分；对奇异参数仍需先行平移筛选。这个还原没有给出迹的初始值，计算迹须输入独立的扭曲递推。
+\end{proofnote}
+
+\begin{theorem}[签名重数公式]\label{AT-signed}
+\uses{AT-twisted,AT-jantzen}
+对 ALTV 20.6 的实无穷小特征参数，$c$ 型签名多项式由普通重数多项式作 $q\mapsto\zeta q$ 并乘取决于两参数 orientation number 差一半的 $\zeta$ 次幂得到。
+\record{AT-signed}{ALTV section 20, Thm. 20.6}{atlas.signed}
+\evidence{source}
+\audit{以 $\ell_o$ 记取向数，同一块内其奇偶相同，精确式为 $Q^c_{\Xi,\Gamma}(q)=\zeta^{(\ell_o(\Xi)-\ell_o(\Gamma))/2}Q_{\Xi,\Gamma}(\zeta q)$。整体符号用最低紧型固定。}
+\end{theorem}
+
+\begin{proofnote}{AT-signed}{reference}
+\uses{AT-twisted,AT-jantzen}
+ALTV 定理 20.6 对每一对参数比较规范 Jantzen 型的正负重数和普通分次重数。固定离散参数、扩张和一套定向数后，在第 $j$ 次以 $\zeta^j$ 记录交替符号，再乘与 $j$ 无关的两参数定向数差造成的整体校准。对普通多项式逐单项实施此运算，正是代入 $\zeta q$ 并乘陈述中的因子。确定校准指数是该定理的实质，单凭越墙奇层换号无法求出。对于 DV-M 适用的 relevant 参数，还可独立地经 HD-multiplicity 的纯性与最低层正号推得这个校准；此处的 ALTV 路线不以前一结论为假设。
+\end{proofnote}
+
+\begin{theorem}[归约到零连续参数]\label{AT-deform}
+\uses{AT-signed,AT-crossSignature}
+沿 $t\nu$ 由 $1$ 变到 $0$，在可约点加上 Jantzen 层的签名修正。21.2 给每个参数的有限唯一展开：零连续参数主项外，其余离散项的权范数平方严格小于输入界，此为输出项的范围。按 21.2 的证明固定总平方范数界 $M$，递归调用保持总界，且新的离散部分平方范数严格增大。取有理型及公共分母 $D$，将 $M$ 向上圆整，则 $D(M-\|d\Lambda\|^2)$ 为严格递减的非负整数。路径上候选壁有限，每壁只产生有限个 Bruhat 指标，故终止。
+\record{AT-deform}{ALTV section 21, Thm. 21.2}{atlas.deform}
+\evidence{source}
+\audit{固定 $K$ 谱的表示等式与逐紧型可计算性分别核验；处理端点与多墙交点。}
+\end{theorem}
+
+\begin{proofnote}{AT-deform}{reference}
+\uses{AT-crossSignature,AT-signed}
+使用 ALTV 21.5 的变形恒等式作为输入；它包办每个临界点的奇层签名修正及其 Bruhat 指标限制。对实参数路径 $t\nu$，从 $t=1$ 到 $0$ 只有有限个可约候选点。依次使用该恒等式得到 (21.6)：留下一项同离散参数的零连续参数标准模，每个其余签名项的参数 $\Phi$ 都属于某个候选点的有限块。若 $\nu\ne0$，这些点的无穷小特征平方范数至多等于初始总界 $M$；由 21.5(5) 的严格 Bruhat 条件有 $\|d\Lambda(\Phi)\|^2>\|d\Lambda\|^2$。这两个不等式方向不同，单靠总界不会给出归纳。
+按原文选有理 Weyl 不变正定内积。离散权来自固定分母的格，允许 $\rho$ 移位及取紧投影，故所有离散平方范数有共同分母 $D$。向上圆整 $M$，给每个待求签名以非负整数 $D(M-\|d\Lambda\|^2)$。每个递归待求项的整数都严格变小。没有修正项时直接取零参数项；否则对有限个子项用强归纳，再代回 (21.6)，即得有限展开。非 final 的零参数项以 21.2 后说明的 Hecht--Schmid 恒等式改写。以上从 21.5 推得待求项的递归终止。最终系数的唯一性还用零连续参数标准项按最低紧型的独立性；对这些最终项的严格范数界此处引用 21.2 的完整论证，不从递归指标的单调性单独推出。这是对已识别的数学递推的证明；若只给黑盒程序，还需检验它的每个后继键、系数和基底选择确与 21.5 一致。
+\end{proofnote}
+
+\begin{theorem}[由有限展开判定酉性]\label{AT-finiteUnitaryTest}
+\uses{AT-deform,AT-extended,AT-hermitian,AT-signed}
+在 ALTV 的扩张群上固定强对合 $x$、中心元素 $x^2$ 的标量 $\eta$ 及其平方根 $b$。令 $\Psi$ 为具有实无穷小特征和中心值 $\eta$ 的扩张参数。把 $J(\Psi)$ 的规范 $c$ 签名有限展开到 final 离散参数的 $I(\Lambda',0)$ 上，系数为 $B_{\Lambda',\Psi}\in W$。令 $(-1)^{e(\Lambda')}b$ 为 $x$ 在 $I(\Lambda',0)$ 的唯一最低扩张紧型上的标量。实不变型的系数即 $\zeta^{e(\Lambda')} B_{\Lambda',\Psi}$。$J(\Psi)$ 可酉化当且仅当存在一个共同的 $a\in\{0,1\}$，使每个 $B_{\Lambda',\Psi}$ 都属于 $\mathbb Z\,\zeta^{a+e(\Lambda')}$。
+\record{AT-finiteUnitaryTest}{ALTV 1212.2192v5, Thm. 12.9, Cor. 21.3--4}{atlas.finiteUnitaryCriterion}
+\evidence{source}
+\audit{先将非 final 的零连续参数项按最低紧型展开。共同的 $a$ 只允许一次整体换号，不能逐参数选择。此处 $b$ 是中心标量的平方根，$\zeta$ 则是签名环生成元。}
+\end{theorem}
+
+\begin{proofnote}{AT-finiteUnitaryTest}{complete}
+\uses{AT-deform,AT-extended,AT-hermitian}
+在扩张群上，以 ALTV 21.3 的变基公式将简单模的规范 $c$ 型写为零连续参数标准项的有限组合，对非 final 项按最低扩张紧型拆成 final 项。以 $b^2=\eta$ 为一次选定的平方根，在一个变量上施 $b^{-1}x$ 即由 $c$ 型取得实际不变型（ALTV 12.9）。在 final 项的唯一最低扩张紧型上 $b^{-1}x$ 取值 $(-1)^{e(\Lambda')}$，故以该型校准的展开在换型后将系数乘 $\zeta^{e(\Lambda')}$；零参数不可约缓增项采用其正定型。这一步使用 21.4(1)--(4) 的换型识别。将系数写为 $a_{\Lambda'}+\zeta d_{\Lambda'}$。正负指标因而分别是这些正定项的紧型特征标按 $a_{\Lambda'}$、$d_{\Lambda'}$ 的组合。零参数 final 项的紧型特征标线性无关，可依最低扩张紧型及长度分离（21.2 的零参数基）。所有紧型的负指标为零恰在所有 $d_{\Lambda'}=0$ 时，正指标同理。输入不可约，满足其中之一即能以总体符号取得正定型；反向由正定或负定即得。代回 $\zeta^{e(\Lambda')}B_{\Lambda',\Psi}$ 就是陈述的条件。此证明检验一次有限展开，免去寻找覆盖全部紧型的数值截断。
+\end{proofnote}
+
+\begin{theorem}[复秩一球主系列的边界点]\label{AT-complexRankOne}
+\uses{AT-finiteUnitaryTest,AT-crossSignature}
+以 $SL(2,\mathbb C)$ 为实群，使用 ALTV 第 22 节的球参数 $\mathord{}^{s}\gamma_{0,t}^{+}$，$t$ 为非负实数。其不可约 Langlands 商可酉化恰在 $0\le t\le 2$。首个正可约点 $2$ 须取商后再计算签名；这给出闭端点。开区间的变形和端点的 Jantzen 商在 (22.5a--b) 中分别计算。
+\record{AT-complexRankOne}{ALTV 1212.2192v5, section 22, (22.5a--c)}{atlas.complexRankOneSpherical}
+\evidence{source}
+\audit{参数以原文的非零偶整数为可约候选点。此条只检验球主系列的一条实射线；不以紧型截断或数值计算外推其他参数。}
+\end{theorem}
+
+\begin{proofnote}{AT-complexRankOne}{complete}
+\uses{AT-finiteUnitaryTest,AT-crossSignature}
+用 ALTV (22.5a--b) 已算出的秩一签名系数，分别在开区间和端点作共同纯性测试。对 $0<t<2$，(22.5a) 中校正和为空，且 $t=0$ 是正定缓增项。在 $t=2$，由 (22.5b) 的 $p=1$，求和仍空，末项系数 $-\zeta^{2}=-1$；所有系数仍是整数，因此商可酉化。对 $2p<t<2p+2$ 且 $p\ge1$，与第一非零修正参数对应的系数含 $(1-\zeta)\zeta$，不是单一整数或整数乘 $\zeta$。在 $t=2p$ 且 $p\ge2$，同一修正保留在 $j=1$ 的项中，与端点的 $j=p$ 项的键不同，不能消掉。因此这些区间和端点都失败。已知的秩一显式系数使这一证法免于重建任意群的签名递推。
+\end{proofnote}
+
+\begin{theorem}[有限系数列的共同纯性]\label{AT-commonPurity}
+\uses{AT-finiteUnitaryTest}
+取 $W=\mathbb Z[\zeta]/(\zeta^2-1)$。对 AT-finiteUnitaryTest 中 Hermitian 参数的真实形式展开，令 $b_i=\zeta^{e_i}B_i=a_i+\zeta d_i$ 为已经合并相同基向量后的所有有限非零系数。若程序产生的键与数学展开的基通过双射对应，且每键的整数对正是 $(a_i,d_i)$，则其测试「全部 $d_i=0$ 或全部 $a_i=0$」返回真当且仅当此模可酉化。逐键测试 $a_id_i=0$ 不够：不同键的系数 $1,\zeta$ 各自纯，却无共同的符号。将同一键拆成未合并的若干项也会改变测试结果。
+\record{AT-commonPurity}{ALTV 1212.2192v5, Cor. 21.4; atlas 4d3e9449062a, atlas-scripts/basic.at:2105--2113, deform.at:295--310}{atlas.coefficientPurityComparison}
+\evidence{conditional}
+\audit{条件命题。已读该版本的脚本末端，它在 Hermitian 判定后对 KTypePol 的整个系数列表作共同纯性测试。余下接口是 Hermitian 参数识别、键与基的双射、等秩或扭曲变形、从紧型到实型的符号及相同键的系数相加；该检查没有验证这些输入。}
+\end{theorem}
+
+\begin{proofnote}{AT-commonPurity}{complete}
+\uses{AT-finiteUnitaryTest}
+在整数群上 $W$ 以 $1,\zeta$ 为基，每个合并系数有唯一坐标 $(a_i,d_i)$。若所有 $d_i=0$，所有系数均落在 $\mathbb Z$，用全局符号指数 $0$；若所有 $a_i=0$，它们均落在 $\mathbb Z\zeta$，用指数 $1$。反之，数学判据中存在的同一个指数只能取这两个值之一，相应地消去全体系数的同一坐标。在陈述的键及系数一致假设下，程序与数学测试枚举同一有限集，所以真假相同。两键取 $1,\zeta$ 时对应整数对为 $(1,0),(0,1)$，逐键均有一个零，而两个全称量词都不成立。这直接定位了程序测试的逻辑层级；与算子或 Hodge 层的比较须在系数生成步骤承担。
+\end{proofnote}
+
+\begin{remark}[参数键的两种比较]\label{AT-parameterKeys}
+\uses{AT-standard,AT-hermitian}
+在本次核对的 Atlas 版本，脚本对一个给定实形式的参数 $p$ 调用 equivalent 来比较其扭转和自身。解释器先要求两者的实形式相同。底层判断先比较 KGB 元所属的 Cartan 共轭类；不同时立即返回假。若至少一方不 standard，仅比较三项：KGB 元、离散权的扭结位和完整有理无穷小特征。若均 standard，先分别搬到占优位置，比较无穷小特征，再按该特征的奇异简单根取规范代表，最后比较上述三项。在这个 StandardRepr 比较中，高度只供排序，哈希值不是相等判据。零参数紧型另有 KType 键，其底层相等同时比较 KGB 元、高度和 $\lambda-\rho$ 权（K\_repr.h:54--56）；不能把两种比较器视作同一个操作。
+\record{AT-parameterKeys}{atlas 4d3e9449062a, atlas-scripts/hermitian.at:64--65; sources/interpreter/atlas-types.w:6325--6345; sources/gkmod/repr.cpp:38--46,678--699}{atlas.parameterEqualityBoundary}
+\evidence{source}
+\audit{脚本的另一处判断是对标准展开的键直接比较其扭转是否等于自身（hermitian.at:27--39）。要将两处分支解释为同一参数的稳定性，须证明送入后者的键已取相容规范代表。非 standard 参数的严格比较也不能直接用作不可约商的同构判据。}
+\end{remark}
+
+\begin{lemma}[稳定键的半和与半差]\label{AT-fixedHalving}
+\uses{AT-involutionTrace,AT-parameterKeys}
+在 $W=\mathbb Z[\zeta]/(\zeta^2-1)$ 中，固定一个自扭转的参数键。令 $A=a+b\zeta$、$B=c+d\zeta$ 是普通和扭曲 KL 展开在该键上的系数。若 $a+b\equiv c-d\pmod2$，则两个脚本对该键的二倍系数作精确除二，其结果在乘定向因子前为
+\[
+ \frac{(1+\zeta)A+(1-\zeta)B}{2}
+ =\frac{a+b+c-d}{2}+\frac{a+b-c+d}{2}\zeta .
+\]
+在普通重数给维数、扭曲重数给迹的比较前提下，这分别是两种延拓的重数（有变基符号时按虚重数解释）。
+\record{AT-fixedHalving}{atlas 4d3e9449062a, atlas-scripts/hermitian.at:27--52, deform.at:269--292, basic.at:770; ALTV 1212.2192v5, sec. 19}{atlas.fixedExtensionHalfSum}
+\evidence{conditional}
+\audit{只针对固定键的分支。非固定项在脚本中先按双倍贡献保留，在取零连续参数紧型并合并以后才除二；不能对每个非固定的原参数先除二。}
+\end{lemma}
+\begin{proofnote}{AT-fixedHalving}{complete}
+\uses{AT-involutionTrace}
+$(1+\zeta)\zeta=1+\zeta$，$(1-\zeta)\zeta=-(1-\zeta)$。故乘这两个因子分别只读普通侧在 $1$ 的专门化 $a+b$、扭曲侧在 $-1$ 的专门化 $c-d$；相加时常数坐标为两数之和，$\zeta$ 坐标为两数之差。两坐标同为偶数当且仅当两数同奇偶。在比较到一个对合的重数空间后，其恒等和对合的迹分别是维数与带号维数，半和与半差即投影到两个特征空间的迹。这里的除二在整数对上逐坐标进行；没有把 $1+\zeta$ 当作可逆元。
+\end{proofnote}
+
+\begin{lemma}[扭曲墙修正在三角列上的计算]\label{AT-oddColumn}
+\uses{AT-deform,AT-twisted}
+固定一次扭曲变形，令幸存键按实现的处理次序排好，首键为 $y$。令 $U$ 的第 $j$ 列为该分支实际使用的列，即在 $-1$ 取扭曲 KL 多项式的值，计入存储的符号、原块的长度差，并合并奇异平移的贡献。假定 $U$ 在此次序中下单位三角。记 $D$ 为对角投影，仅保留与 $y$ 的原块长度奇偶相反的坐标。则在逐键定向数修正以前，程序积累的整数列等于
+\[
+                 U D U^{-1}e_y .
+\]
+\record{AT-oddColumn}{atlas 4d3e9449062a, sources/gkmod/repr.cpp:2426--2519,2635--2645; ALTV Thm. 21.5, (21.6)}{atlas.oddWallColumn}
+\evidence{conditional}
+\audit{这个计算识别了 21.5 中挑出奇层再换回标准基的环节。尚需几何或表示论输入才能把具体生成的扩张块与正确的多项式、奇异平移以及两个延拓的定向相认。任意可逆矩阵若对角不为一，不能使用该消元程序。}
+\end{lemma}
+\begin{proofnote}{AT-oddColumn}{complete}
+初始化余量为 $r=e_y$、累加列为零。处理第 $j$ 键时，令 $c_j=r_j$；若它为零，跳过这次更新等于减去零列。否则从 $r$ 减去 $c_j U_{\cdot j}$。下单位三角性保证此前已清零的位置保持为零，第 $j$ 个位置也归零。归纳到最后，$Uc=e_y$，所以 $c=U^{-1}e_y$。代码只在处理键 $j$ 的奇偶与 $y$ 相反时把刚减去的同一整列加到累加列，因此结果是 $\sum_jD_{jj}c_jU_{\cdot j}=UDU^{-1}e_y$。定向相位在此之后才乘入各输出坐标。最外层按扩张选择是否翻转，把每个整数 $k$ 变成 $k(1-\zeta)$ 或 $-k(1-\zeta)$，递归乘以相应子问题的零参数签名；这是式 (21.6) 的签名环因子及其相位所处的位置。
+\end{proofnote}
+
+\begin{example}[复秩一首壁的中间系数]\label{AT-firstWallReplay}
+\uses{AT-oddColumn,AT-commonPurity,AT-complexRankOne}
+按 ALTV 第 22 节取 $SL(2,\mathbb C)$ 的球参数 $t=3$。紧群秩为一，复化群秩为二，故 hermitian.at 采用不等秩的扭曲分支。数学路径 $t\to0$ 恰遇一壁 $t'=2$，即缩放因子 $2/3$。用原文的正球延拓作输入，壁上较低的项为基本 Cartan 参数 $n=2,\nu=0$ 的负延拓。若按这两个键填入原文已确定的块数据，则奇壁累加器的唯一非零整数项绝对值为一；在真实型展开中，该零参数项的系数为 $\zeta-1$，纯性检查失败。
+\record{AT-firstWallReplay}{ALTV 1212.2192v5, (22.4a--f), pp. 149--151, (22.5a); atlas 4d3e9449062a, hermitian.at:27--62,74--82; convert_c_form.at:86--104; repr.cpp:2431--2515,2597--2645}{atlas.firstWallIntermediate}
+\evidence{derived}
+\audit{这是把原文块数据代入已读源码分支的手算。没有从 KGB 编号运行程序反求数据。两键在默认延拓与原文延拓之间的命名、实际计算的定向相位及最低紧型指数的同态比较仍是端到端验证的一部分。}
+\end{example}
+\begin{proofnote}{AT-firstWallReplay}{complete}
+\uses{AT-oddColumn,AT-finiteUnitaryTest}
+第 22 节给壁参数的两长度为 $1,0$，相匹配的非对角 $Q$ 项为常数 $1$。在秩一二键表中逆变换也只有这一个非对角项，绝对值为一。按先长后短的次序，带长度与延拓符号的列组成 $U=\left(\begin{smallmatrix}1&0\\-b&1\end{smallmatrix}\right)$，其中 $b=\pm1$ 允许改变默认延拓。余量 $(1,0)$ 减去第一列后为 $(0,b)$；第一键同奇偶不累加。再减去 $b$ 倍第二列得零，只把 $(0,b)$ 加入累加器。这解释了何处产生次项以及为何没有第三项。后继本身连续参数为零，不再有穿墙修正。
+在原文确定的延拓记号下，紧实形式型中的两个零参数系数分别为 $1,1-\zeta$（ALTV p.150）。取 $x^2=1$ 的平方根 $1$，最低紧型上的 $x$ 标量分别为 $+1,-1$，故换实型后为 $1,\zeta(1-\zeta)=\zeta-1$。按整数对表示，后一项是 $(-1,1)$，无论选哪一个共同符号总有非零的另一坐标。源码在非空多项式上选择一个最低高度键作基准，对每键乘 $\zeta^{\mu(p)-\mu(p_0)}$ 并合并；基本脚本第 774 行取此整数的奇偶，第 2105--2113 行检查全部系数。即使先交换某个键的延拓而翻转差项符号，也无法使非零的 $1-\zeta$ 倍数变成纯项。本算例所用的真实符号由 (22.4)--(22.5) 独立给出；判断 $t=2$ 端点须改取简单商，不能把开区间的整数对带回。
+\end{proofnote}
+
+\begin{proposition}[径向缩放所枚举的全部根分数]\label{AT-rayFractions}
+\uses{AT-standard}
+固定 Atlas 的根数据和 final 参数 $z$，令 $\gamma=N/d$，$d>0$，$\ell=\lambda-\rho$ 为程序取回的权，$\theta$ 来自该 KGB 元。对每个正实根 $\alpha$ 及正复根 $\beta$，按下式取 $M,L,b$，其中 $b\in\{0,1\}$，$M=0$ 的根略去。
+\[
+\begin{aligned}
+ M_\alpha&=|\langle N,\alpha^\vee\rangle|,\quad L_\alpha=0,\\
+ b_\alpha&=1\quad\Longleftrightarrow\quad
+ \langle\ell+\rho+\rho_{\mathrm{real}},\alpha^\vee\rangle\in 2\mathbb Z,\\
+ u&=\langle N,\beta^\vee\rangle,\quad v=\langle N,(\theta\beta)^\vee\rangle,\\
+ M_\beta&=|u-v|,\quad L_\beta=|u+v|/d,\quad b_\beta=L_\beta\bmod 2 .
+\end{aligned}
+\]
+此处 $2\rho_{\mathrm{real}}$ 是正实根之和。对复根用程序所需的整性 $d\mid(u+v)$。函数 \texttt{reducibility\_points} 返回下列有理集合的严格递增排列：
+\[
+ \bigcup_{(M,L,b)}\{d k/M: k\in\mathbb Z,\ k>L,\ k\equiv b\pmod2,\ dk\le M\}.
+\]
+端点 $1$ 可以出现，$0$ 排除。
+\record{AT-rayFractions}{Atlas 4d3e9449062a, sources/gkmod/repr.cpp:825--888; sources/structure/rootdata.h:225; sources/interpreter/atlas-types.w:6556--6573,7500--7501}{atlas.reducibilityPointEnumeration}
+\evidence{derived}
+\audit{这里逐项识别程序的算术候选壁，假定中间整数可表示。将候选列表解释成给定群及参数的实际表示论壁，仍须可约性定理及局部变形公式。同一缩放因子可由多根给出，局部块仍需同时处理这些根。}
+\end{proposition}
+
+\begin{proofnote}{AT-rayFractions}{complete}
+解释器将参数交给根数据例程，按返回次序构造有理数列。实根循环的 \texttt{colevel} 是 $\langle\rho,\alpha^\vee\rangle$，正实根半和与实余根配对为整数。复根循环分别使用 $u-v$ 与 $u+v$ 的绝对值，前者给 $M$，后者除以 $d$ 给严格下界。两张表按奇偶分开，均以 $M$ 为键。对固定 $(M,b)$，放宽下界只会扩大候选集合，所以同键的并等于保留最小下界。程序先插入实根零下界，再以更小的复根下界更新该键。偶数表从 $L+2$ 开始。奇数表的正下界为奇数，亦从 $L+2$ 开始；若下界是来自实根的零，则从一开始。每次加二，直到 $dk>M$，恰遍历所述整数。有理数的有序集合消去跨根、跨键的重复分数。例如单个分裂实简单根满足 $\langle\gamma,\alpha^\vee\rangle=5$ 时，$\langle\ell,\alpha^\vee\rangle$ 偶给 $1/5,3/5,1$，奇给 $2/5,4/5$。它们是相对于原参数的缩放因子，壁处连续坐标为这些分数的五倍。
+\end{proofnote}
+
+\begin{proposition}[变形递归的两个整数专门化]\label{AT-deformSpecialisations}
+\uses{AT-deform,AT-oddColumn}
+取 Atlas 普通或扭曲的完整变形例程。设输入是 final，扭曲时还要求在指定对合下不变。考虑一次未命中缓存并正常返回的调用，以实际选定的代表为准，包含程序已作的 alcove 代表更换或扭曲伸缩。令 $B$ 为该调用在遍历各壁之前构造的零连续参数紧型和，$F$ 为存入表的紧型和，系数均在 $W=\mathbb Z[\zeta]/(\zeta^2-1)$。把实际经过的子调用列为 $i$，$F_i$ 为子调用返回的表项，$c_i$ 为局部变形例程产生的带定向数整数。普通分支置 $e_i=0$；扭曲分支令 $e_i$ 等于本步延拓翻转位与子调用返回翻转位的异或。对每一个输出紧型键都有
+\[
+ F(1)=B(1),\qquad F(-1)=B(-1)+2\sum_i(-1)^{e_i}c_i F_i(-1).
+\]
+第一次等式对任意数目的壁同时成立；第二次保留每一条非零修正的符号。
+\record{AT-deformSpecialisations}{Atlas 4d3e9449062a, sources/gkmod/repr.cpp:2251--2300,2552--2653; sources/utilities/arithmetic.h:152--204; ALTV sec. 21}{atlas.deformationEvaluations}
+\evidence{derived}
+\audit{整数运算限于实现可表示的范围。这里比较一次实际调用的输出与递归数据。跨不同缓存键或不同代表复用同一数学变形公式仍需 alcove 比较。$F(1)$ 是忘却正负的紧型数据；仅用这一半无法判酉。}
+\end{proposition}
+
+\begin{proofnote}{AT-deformSpecialisations}{complete}
+普通分支逐项把零缩放后 final 化的整数系数加入 $B$；扭曲分支以扩张参数对紧群的限制初始化。两分支随后都只作有限和。实际的 \texttt{Split\_integer} 将 $a+b\zeta$ 存为 $(a+b,a-b)$，加法与乘法均逐坐标进行。在普通调用，累加项乘 $c_i(1-\zeta)$。扭曲调用的两个翻转位相同时乘同一系数，不同时乘其负。因此每项在 $+1$ 的坐标为零，在 $-1$ 的坐标为 $2(-1)^{e_i}c_i$ 倍的子项。按紧型键合并是有限次加法，故两个坐标都保留此恒等式。以扩张参数调用解释器时，外层还可能为一个 final 项整体乘 $\zeta$，这保留该项的第一坐标而反转第二坐标，见 \texttt{atlas-types.w} 第 8229--8250 行。这一步与表项内部更新发生在不同层。
+\end{proofnote}
+
+\begin{example}[零参数多项式重载的系数反例]\label{AT-zeroOverload}
+\uses{AT-deformSpecialisations}
+设底群为紧环面，以平凡参数 $z$ 作输入，$t$ 记它的平凡紧型键。在实际 C++ 的多项式重载 \texttt{Rep\_context::scale\_0(const poly\&)} 中，输入 $[z]$ 和 $2[z]$ 均给出 $[t]$。因此此重载不能当成 $W$ 线性零参数限制映射。普通完整变形的解释器入口在输入单个 $z$ 时给 $[t]$。
+\record{AT-zeroOverload}{Atlas 4d3e9449062a, sources/gkmod/repr.h:365--382; repr.cpp:825--888,1162--1185,2251--2280; K_repr.cpp:290--391; sources/interpreter/atlas-types.w:8213--8227}{atlas.zeroScaleOverloadCounterexample}
+\evidence{derived}
+\audit{这是固定源码版本的纸面执行。多项式重载、单参数重载、解释器入口用了三种不同的调用约定；该反例只否定第一种重载的线性。}
+\end{example}
+
+\begin{proofnote}{AT-zeroOverload}{complete}
+环面的半单秩为零，正根集为空，参数与紧型的两个 final 化循环均无根可处理，只将原键及系数一输出。可约点扫描也没有可添加的分数。多项式类型为以参数为键、以签名环为系数的自由模；$2[z]$ 存成一个键及系数二。\texttt{repr.cpp} 第 1174--1185 行的外层循环只取键，内层用同名迭代器遍历该键的紧型项，累加的系数是内层项的整数一，外层的二没有进入乘法。对 $[z]$ 路径相同，得所述非线性。反观普通变形的解释器入口，它先对单一参数 final 化，再调用变形并乘回该次 final 化系数；实际变形基步调单参数重载，直接取 $t$。在此空根例中壁循环也为空，所以真实入口给平凡紧表示的正型。
+\end{proofnote}
+
+\begin{lemma}[扭曲 KLV 列的带号原始化]\label{AT-twistedPrimitive}
+\uses{AT-twisted}
+取有限扩张块及目标键 $y$，令 $D$ 是 $y$ 的下降生成元集。对输入 $x$，按程序次序选 $D$ 中首个在当前键为单值或无像上升的生成元。若它有上邻 $x'$, 记录边号 $\epsilon(s,x,x')\in\{1,-1\}$ 后移至 $x'$；若无相应生成元，称此键对 $D$ 原始。若到达 $y$，则返回多项式 $P(x,y)$ 恒等于所经各边号的乘积。若选中的上升属于 \texttt{is\_like\_nonparity}，或本应有的上邻落在局部块之外，则程序返回零。前者含折叠长度一、二、三的实非奇偶型，还含 \texttt{one\_imaginary\_pair\_switched} 和 \texttt{two\_imaginary\_single\_double\_switched}，后二型的像被对合交换，扩张块内无上邻。在别的原始键终止时，返回其已算多项式乘同一符号积。
+\record{AT-twistedPrimitive}{Atlas 4d3e9449062a, sources/gkmod/ext_kl.cpp:20--104,121--154; ext_kl.h:61--80; ext_block.cpp:65--85; ext_block.h:38--74}{atlas.twistedPrimitiveSign}
+\evidence{derived}
+\audit{缺失上邻在局部表中按零处理。要把这种零解释为完整块中的零，须另给该区间已完整的证明。此处采用代码实际选择的首个生成元。}
+\end{lemma}
+
+\begin{proofnote}{AT-twistedPrimitive}{complete}
+对 $D$ 固定一行，索引表按键的降序填入。一次有像上升给更大的序号，其表项已经存在；程序复制它的原始索引，并将翻转位与边号是否为负作异或。程序先用上述五种无邻类型的掩码判死端，直接写入哨兵索引。其余选中的单值上升若在局部块查不到上邻，也写入同一哨兵。若一开始没有任何可选上升，则给原始键独立编号。归纳得到目标及符号积，严格上升和有限性给终止。最后的重排只反转活索引的相对次序。读取列时，原始对角索引译为常数一，其余可取索引直接读多项式池，越界译为零。应用翻转位正好乘上累积边号。
+\end{proofnote}
+
+\begin{proposition}[奇异扭曲列的两种程序给出同一幸存行]\label{AT-twistedCondense}
+\uses{AT-twistedPrimitive,AT-twisted}
+固定两入口共用的扩张块、已对齐的参数编号与边号、简单整根上的奇异轨道集以及一列幸存目标 $y$。设有像的完整下降链留在块内，每条下降边的长度差 $h$ 为 $1,2,3$ 之一，双像的两个子键在同一长度。两入口均以 \texttt{is\_like\_compact} 标记没有下降邻居的行：折叠长度一、二、三的虚紧型，以及 \texttt{one\_real\_pair\_switched} 和 \texttt{two\_real\_single\_double\_switched}。后二型的底块逆 Cayley 像被对合交换。矩阵入口把正则扭曲 KLV 表的各行凝聚到幸存行，再乘幸存行与 $y$ 的长度差符号。列入口先取 $P(z,y)(\zeta)$，乘 $(-1)^{\ell(y)-\ell(z)}$，再以带号奇异下降累加到幸存行。将矩阵入口的多项式池索引解码后取 $q=\zeta$，所得第 $y$ 列与列入口逐幸存键相等。
+\record{AT-twistedCondense}{Atlas 4d3e9449062a, sources/gkmod/ext_kl.cpp:938--1019; ext_block.cpp:87--95,2019--2048; ext_block.h:38--74; repr.cpp:1898--1929,2304--2366; sources/interpreter/atlas-types.w:7435--7468,8418--8431}{atlas.twistedSingularCondense}
+\evidence{derived}
+\audit{须比较同一块及相同的延拓方向；同一形式行编号不足以对齐由两套 block modifier 表示的参数。代码的长度是底块真长度，不能换成折叠生成元的步数。}
+\end{proposition}
+
+\begin{proofnote}{AT-twistedCondense}{complete}
+在第一个奇异下降处连边到每个下降子键。若选中上述五种无邻下降之一，矩阵端跳过该行且不列为幸存行，列端将该行的贡献列表保留为空。因此虚紧型与两种像被交换的实下降均贡献零。若无奇异下降则到达幸存行。矩阵端的倒序行操作对每条边使用 $-\epsilon$，故一项对终点 $v$ 的贡献是其初始行多项式乘所有路径权的和。各子键均在母键之前，处理完母键后不再需要原行。列端正序构造 $z$ 到各幸存行的贡献，每条边用 $\epsilon(-1)^{[h=2]}$。对 $h=1,2,3$ 都有 $(-1)^h(-1)^{[h=2]}=-1$。沿 $z$ 至 $v$ 的路径相乘即把矩阵端的边号积变为列端边号积乘 $(-1)^{\ell(z)-\ell(v)}$。于是矩阵端最后乘 $(-1)^{\ell(y)-\ell(v)}$，等于列端起初乘 $(-1)^{\ell(y)-\ell(z)}$ 的效果。该恒等式逐路径成立，双像的两支相加亦成立。矩阵只留下幸存行列，且其对角由单位矩阵初始化。取 $q=\zeta$ 与上述有限线性组合交换，证明完成。
+\end{proofnote}
+
+\begin{example}[两个复秩一因子交换的扭曲列]\label{AT-swappedRankOne}
+\uses{AT-twistedPrimitive,AT-twistedCondense,AT-flagFiber}
+取实群 $SL(2,\mathbb C)\times SL(2,\mathbb C)$，每因子用平凡表示的正则整无穷小特征及平凡局部系统所在的块。外对合交换两个实群因子。在扩张块的两个固定键中，记 $x$ 为两个闭轨道的乘积，$y$ 为两个开轨道的乘积。以实际扩张块在原始化所走边上的符号 $e$ 为准，解码并按 $x,y$ 排列的扭曲矩阵为
+\[
+ \begin{pmatrix}1&e\\0&1\end{pmatrix},\qquad e\in\{1,-1\}.
+\]
+两端延拓相容地取使该边为正的基，此时 $e=1$；在标准乘积根数据和完整外对合块的默认入口，此边号为 $+1$（见 \ref{AT-defaultSwapEdge}）。若将长度差误用为折叠后的一步，就会把上三角项的符号算反。
+\record{AT-swappedRankOne}{Direct product of the diagonal SL2 action on pairs of flags; Atlas 4d3e9449062a, ext_block.cpp:371--394, ext_kl.cpp:20--104,138--154,938--1019}{atlas.twistedSwappedRankOne}
+\evidence{derived}
+\audit{这是外部交换对合的入口。换基公式允许反转指定延拓的符号；默认基的数值可由构造边号的整数运算独立检验。}
+\end{example}
+
+\begin{proofnote}{AT-swappedRankOne}{complete}
+单因子的复旗簇是 $\mathbb P^1\times\mathbb P^1$，复化紧群 $SL_2$ 对角作用，两点相等与相异恰为两个轨道；稳定子分别为 Borel 与对角环面，均连通，未扭曲系数只有平凡系统。从闭轨道改变一面旗得单个复上升。双因子乘积中有四个键，交换对合只固定闭闭与开开。成对的两个复上升先到不同中间键且相互可交换，同作两步即由 $x$ 到 $y$。这给扩张块的双复上升，其反向是 $y$ 的下降；任一这样的首选折叠生成元将 $x$ 原始化到 $y$，故上三角系数为该边号。正则性使两行均幸存。两个轨道在单因子维数相差一，乘积相差二，长度差符号为正。翻转一个端点的延拓改变该非对角系数的符号，对角系数仍是常数一。
+\end{proofnote}
+
+\begin{proposition}[交换两复因子的默认延拓边号]\label{AT-defaultSwapEdge}
+\uses{AT-swappedRankOne}
+在前例取每个 $SL(2,\mathbb C)$ 的单连通乘积权格、标准正系、$\gamma=\rho$，外对合单纯交换两个实群因子。在完整块的 \texttt{ext\_KL\_matrix} 入口，使用该入口从块本身构造的恒等 block modifier，程序的默认边号为 $+1$。按闭闭、开开排列，输出多项式表解码后是 $\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$。
+\record{AT-defaultSwapEdge}{Atlas 4d3e9449062a, ext_kl.cpp:938--965; repr.cpp:52--68,2694--2708; structure/involutions.cpp:191--218,334--345; ext_block.cpp:525--551,858--915,936--950,1444--1448,1697--1703,1741--1755,2254--2262,2298--2326; utilities/matreduc.cpp:403--425}{atlas.defaultComplexSwapEdge}
+\evidence{derived}
+\audit{使用两个同构复群的直积和纯交换对合。其他内扭曲、中心商、非默认延拓或一般 block modifier 仍需重算边号。此值来自源码纸面执行。}
+\end{proposition}
+
+\begin{proofnote}{AT-defaultSwapEdge}{complete}
+在一个复因子上，绝对根系是 $A_1\times A_1$，以两基本权作格基。闭轨道和开轨道处的 $\theta$ 都交换两个绝对根系，至多同乘负号，因为其平方是恒等。若 $\theta(u,v)=(v,u)$，反不变整向量为 $(a,-a)=(1-\theta)(a,0)$；若 $\theta(u,v)=(-v,-u)$，则为 $(a,a)=(1-\theta)(a,0)$。此结论对直积仍成立。$a=\gamma-\lambda$ 在 $\gamma=\rho$ 时为整权，由参数相容式 $(1+\theta)a=0$ 得 $a\in(1-\theta)X^*$。构造模参数的 \texttt{real\_unique} 将 $(1-\theta)a=2a$ 在像格的基上模二约化，各坐标均为偶数，故代表 $g=0$。在构造块的复根 cross 中没有实根半和修正，反射仍将零送到零，因此闭、开两端送入默认延拓的 $g$ 都是零。默认延拓以 $g-\delta g$ 为右端求 $(1-\theta)\tau=g-\delta g$ 的特解；源码对齐次右端补零并回代，实际选 $\tau=0$，初始翻转位亦为零。
+
+现在走两个交换的复简单根所给的二步边。\texttt{complex\_cross} 对 $g$ 和 $\tau$ 施反射，根在新旧 Cartan 下都没有实根修正，所以这两量继续为零。该根已经简单，共轭至简单根的字为空，\texttt{shift\_flip} 的计数也为空。在 \texttt{complex\_cross} 结尾长度二翻转一次；在 \texttt{star} 结尾同一无缺陷的二步复边又翻转一次，抵消前者。令 $Q$ 为这样得到的邻居，$F$ 为邻居的默认延拓。\texttt{same\_sign} 中 $\ell_Q(1-\delta)\tau_Q-\ell_F(1-\delta)\tau_F=0$，余下整数 $(\ell_F-\ell_Q)\tau_Q+(g_Q-g_F)t_F$ 也为零，且两翻转位相同。因此 \texttt{tune\_signs} 保持这条边的初始翻转位零，\texttt{epsilon} 返回 $+1$。由前例可得全列。
+\end{proofnote}
+
+\begin{example}[分裂秩一的变形缓存为何允许合并参数]\label{AT-rankOneAlcoveKey}
+\uses{AT-parameterKeys,AT-rayFractions,AT-deformSpecialisations}
+取 $SL(2,\mathbb R)$ 分裂 Cartan 的 KGB 键 $x$，用同一输入 $\ell=\lambda-\rho$ 和 $\gamma=t\omega$ 构造两个普通 final 参数 $z(t)$，$\omega$ 为基本权，$t>0$。限制到无需 \texttt{alcove\_center} 重新选样的有理输入（例如约分分母至多二）。设 $j=\langle\ell,\alpha^\vee\rangle$。在这些参数间，普通变形缓存的键相等恰当且仅当以下整数相等：
+\[
+ a_j(t)=
+ \begin{cases}
+ \lfloor (t+1)/2\rfloor,&j\text{ 偶},\\
+ \lfloor t/2\rfloor,&j\text{ 奇}.
+ \end{cases}
+\]
+在同一键内，即使要求绕过顶层命中而重新展开，普通变形的基项与每个壁的实际输入也完全相同。特别地，$j=0$、$t=3/2$ 与 $t=2$ 的两个参数无穷小特征不同，然而这个缓存复用正确。
+\record{AT-rankOneAlcoveKey}{Atlas 4d3e9449062a, sources/gkmod/repr.cpp:38--46,160--203,678--709,756--784,825--888,1309--1397,2251--2300; repr.h:232--234,365--366; K_repr.cpp:27--36}{atlas.splitRankOneDeformationKey}
+\evidence{derived}
+\audit{只对普通变形、给定 $x,\ell$ 和正参数比较。此缓存存的是返回的紧型展开；其相等不表示参数等价。扭曲分支另有代表变化时的延拓翻转。}
+\end{example}
+
+\begin{proofnote}{AT-rankOneAlcoveKey}{complete}
+分裂时 $\theta=-1$，故高度由 $(1+\theta)\gamma=0$ 决定，固定的 $x$ 及 $\ell$ 的离散位也不随 $t$ 变。恢复的 $\lambda-\rho$ 来自相同离散位和为零的正投影；其简单余根配对与 $j$ 同奇偶。唯一正根是实根，变形键的实根判据中两倍权为 $2(\lambda-\rho)$，因为没有非实正根。所用除法是向下取整，$2j$ 模四非零时比较 $\lfloor t/2\rfloor$，否则比较 $\lfloor(t+1)/2\rfloor$，其余输入均相同。零点紧型以恢复的同一权和 $x$ 构造，所以 final 化后的列表相同。由 \ref{AT-rayFractions}，各缩放因子为 $k/t$；$j$ 偶时 $k$ 遍历不超过 $t$ 的正奇数，$j$ 奇时遍历不超过 $t$ 的正偶数。两种情况下数目正是 $a_j(t)$，故同一键所遇的正整数序列相同。该处缩放只改 $\gamma$，变成 $k\omega$ 并保留离散位，随后重新调整、查块与求局部修正都收到同一标准参数。因而在相同下游块及递归值下，整个有限和逐项相等。例中的缩放列表分别只有 $2/3$ 或 $1/2$，两者给出同一壁 $k=1$。两起点 $3/2$ 与 $2$ 不在同一 Weyl 轨道，严格参数及标准参数等价比较仍将它们区分。
+\end{proofnote}
+
+\begin{problem}[算法输出的正确性]\label{AT-correct}
+\uses{AT-commonPurity,AT-firstWallReplay,AT-parameterKeys,AT-fixedHalving,AT-imaginaryLevi,AT-hermitianFacets,AT-rayFractions,AT-deformSpecialisations,AT-zeroOverload,AT-twistedCondense,AT-swappedRankOne,AT-defaultSwapEdge,AT-rankOneAlcoveKey}
+将具体 Atlas 实现的输出与上述数学判据逐步比较：参数等价与枚举、延拓标签、普通及扭曲多项式、正规化型与平方根的选取均须相符。给定实无穷小特征参数时，最终有限列表应与 AT-finiteUnitaryTest 的系数和最低扩张紧型奇偶一致。每个访问参数可记录 final 键、AT-deform 的整数高度、所遇壁、每个后继的键及签名环系数，并记录无壁时的零参数展开。若逐键验证壁列表穷尽、每步合并后的系数等于 21.5 的局部公式、后继高度严格下降且终点符合零参数基，则对高度作强归纳，任一缓存或处理顺序都得到同一个数学展开。要把这个条件结论用于现存程序，还须从程序状态提取这些数据并证明键相等恰对应参数等价。球主系列的首个壁及其两侧可由 AT-complexRankOne 检验。
+\record{AT-correct}{ALTV sections 1,21--22}{atlas.correct}
+\evidence{gap}
+\audit{ALTV 的数学算法有正确性定理；实现的输入、整数运算和去重与该定理的比较仍待完成。一般参数已有 AT-imaginaryLevi 的数学归约；程序须核 Levi 计算和中心酉扭转的选择。}
+\end{problem}
+
+ALTV 的指标二扩张是为记录外 Cartan 对合。非连通实点已在其群类内，任意有限中心 Lie 覆盖仍须重建 KGB 参数、twisted 迹与谱的符号。

@@ -10,6 +10,23 @@
 <p><strong>适用边界与待核项：</strong>改变交织算子的相位使重数算子带相反相位。单独的扭曲字符需要规范化。</p>
 </div><aside class="proof" id="proof:C-fixedSummandTrace"><h3>完整证明 · <a href="C-fixedSummandTrace.html">C-fixedSummandTrace</a></h3>
 <p>有限指标限制定理给有限直和。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\pi(x)</annotation></semantics></math> 将 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math> 块送入被扭转后的块，卷积 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><msub><mo stretchy="false" form="prefix">|</mo><msub><mi>G</mi><mn>1</mn></msub></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\pi|_{G_1}(f)</annotation></semantics></math> 保持各块，故未固定者没有对角贡献。在固定块先乘 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>A</mi><mrow><mi>σ</mi><mo>,</mo><mi>x</mi></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><mo>⊗</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">A_{\sigma,x}^{-1}\otimes1</annotation></semantics></math>，结果与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mn>1</mn></msub><annotation encoding="application/x-tex">G_1</annotation></semantics></math> 交换，按 Schur 引理只能作用在重数空间。有限维张量积的迹因式分解给公式。</p>
-</aside><footer><p>来源 <a href="../book.html#source-9d52485c1f80bd8efc5d">Finite-index restriction, Schur commutant and the diagonal blocks of a trace-class operator</a> · 拟用名 <code>characters.fixedSummandTrace</code></p><p class="prerequisites"><b>直接前项</b> <a href="C-twistedComponent.html">C-twistedComponent</a>、<a href="U-finiteOrbitCommutant.html">U-finiteOrbitCommutant</a>、<a href="U-schur.html">U-schur</a></p><nav aria-label="条目导航"><a href="C-twistedComponent.html" rel="prev">上一项 C-twistedComponent</a> · <a href="C-componentSeparation.html" rel="next">下一项 C-componentSeparation</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-9d52485c1f80bd8efc5d">Finite-index restriction, Schur commutant and the diagonal blocks of a trace-class operator</a> · 拟用名 <code>characters.fixedSummandTrace</code></p><p class="prerequisites"><b>直接前项</b> <a href="C-twistedComponent.html">C-twistedComponent</a>、<a href="U-finiteOrbitCommutant.html">U-finiteOrbitCommutant</a>、<a href="U-schur.html">U-schur</a></p><nav aria-label="条目导航"><a href="C-twistedComponent.html" rel="prev">上一项 C-twistedComponent</a> · <a href="C-componentSeparation.html" rel="next">下一项 C-componentSeparation</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{corollary}[只有被固定的同型块贡献扭曲迹]\label{C-fixedSummandTrace}
+\uses{C-twistedComponent,U-finiteOrbitCommutant,U-schur}
+在上述条件下设 $\pi$ 不可约酉，将 $\pi|_{G_1}$ 写成互异的 $\sigma$ 与有限维重数空间 $M_\sigma$ 的直和。若 $\sigma\circ\alpha_x^{-1}\simeq\sigma$，选酉算子 $A_{\sigma,x}$ 实现
+$A_{\sigma,x}\sigma(h)A_{\sigma,x}^{-1}=\sigma(\alpha_x h)$。
+则这一块上 $\pi(x)=A_{\sigma,x}\otimes B_{\sigma,x}$，并且
+\[
+ T_x(f)=\sum_{\sigma\circ\alpha_x^{-1}\simeq\sigma}
+   \operatorname{Tr}(\sigma(f)A_{\sigma,x})\operatorname{tr}(B_{\sigma,x}).
+\]
+若没有被固定的块，整分支上的迹为零。
+\record{C-fixedSummandTrace}{Finite-index restriction, Schur commutant and the diagonal blocks of a trace-class operator}{characters.fixedSummandTrace}
+\evidence{derived}
+\audit{改变交织算子的相位使重数算子带相反相位。单独的扭曲字符需要规范化。}
+\end{corollary}
+
+\begin{proofnote}{C-fixedSummandTrace}{complete}
+有限指标限制定理给有限直和。$\pi(x)$ 将 $\sigma$ 块送入被扭转后的块，卷积 $\pi|_{G_1}(f)$ 保持各块，故未固定者没有对角贡献。在固定块先乘 $A_{\sigma,x}^{-1}\otimes1$，结果与 $G_1$ 交换，按 Schur 引理只能作用在重数空间。有限维张量积的迹因式分解给公式。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

@@ -1,0 +1,507 @@
+\chapter{连续表示与酉对偶}
+本章的群可取一般局部紧 Hausdorff 群，包括无限中心的 Lie 覆盖。
+
+\section{表示与算子代数}\label{sec:U-action}
+\begin{definition}[连续表示与等价]\label{U-action}
+拓扑复向量空间上给群同态 $\pi$ 到线性自同构，要求 $(g,v)\mapsto\pi(g)v$ 联合连续。同构是连续且逆连续的交织算子。Hilbert 空间再要求保内积；不可约指无非平凡闭不变子空间，酉对偶按酉等价取类。
+\record{U-action}{Fell--Doran I; Wallach I}{unitary.action}
+\evidence{derived}
+\audit{Banach、Fréchet 与 Hilbert 范畴分别使用。}
+\end{definition}
+
+\begin{theorem}[酉作用的连续性]\label{U-strong}
+\uses{U-action}
+酉同态每条轨道连续当且仅当作用联合连续。由等距性将两变量误差界为向量误差和一个固定向量的轨道误差。
+\record{U-strong}{Fell--Doran I, unitary representations}{unitary.strong}
+\evidence{derived}
+\audit{逐个算子连续并不蕴含轨道连续。}
+\end{theorem}
+
+\begin{proofnote}{U-strong}{complete}
+对 $(g,v)\to(g_0,v_0)$，三角不等式与酉性给
+$\|\pi(g)v-\pi(g_0)v_0\|\le\|v-v_0\|+\|(\pi(g)-\pi(g_0))v_0\|$。
+两项分别由范数收敛和轨道连续性趋零；反向只需固定第二个变量。
+\end{proofnote}
+
+\begin{theorem}[闭不变子空间与交换子]\label{U-schur}
+\uses{U-strong}
+酉作用的闭不变子空间和交换子中的正交投影一一对应。因此非零复 Hilbert 空间上的酉表示不可约当且仅当其有界交换子只含标量。对自伴交换子取谱投影，再分解任意算子的实部和虚部即得。
+\record{U-schur}{Wallach I, section 1.2; spectral projections}{unitary.commutant}
+\evidence{derived}
+\audit{此结论无需群线性或第二可数，使用有界算子的谱定理。}
+\end{theorem}
+
+\begin{proofnote}{U-schur}{complete}
+若 $W$ 闭且不变，则因所有逆元也作用在 $W$ 上，酉性给 $W^\perp$ 不变，故投影 $P_W$ 与群交换。反过来，交换投影的像闭且不变。不可约时任一自伴交换算子 $T$ 的谱投影都与群交换，只能是零或恒等。若谱含两个不同点，在它们之间截断谱即得非平凡投影，所以 $T$ 为实标量。把有界交换子分解为两个自伴部分可得复标量结论。反向用第一句。
+\end{proofnote}
+
+\begin{theorem}[群的循环 GNS]\label{U-gns}
+\uses{U-action}
+每个连续正定函数 $f$（任意有限 Gram 矩阵 $(f(g_i^{-1}g_j))$ 半正定）唯一给出循环酉三元组至保循环向量的酉等价。用有限支撑函数上线性延拓的 Gram 型，商零空间再完备化；群左移给出作用。
+\record{U-gns}{Wallach II, 14.5.6 and 14.7}{unitary.gns}
+\evidence{source}
+\audit{零函数允许零空间；C 星代数版本需先桥接积分表示。}
+\end{theorem}
+
+\begin{proofnote}{U-gns}{complete}
+\uses{U-strong}
+在形式向量 $e_x$ 的有限复线性组合上取第一变量线性的型
+$\langle e_x,e_y\rangle=f(y^{-1}x)$。正定性保证此型半正定；Cauchy--Schwarz 不等式说明零范数向量与全空间正交。商去零空间再完备化得 $H$。左移 $e_x\mapsto e_{gx}$ 保型并有逆，故延为酉算子 $\pi(g)$。对 $\xi=[e_1]$ 有 $\langle\pi(g)\xi,\xi\rangle=f(g)$，其轨道张成稠密。由 $\|(\pi(g)-1)\xi\|^2=2f(1)-2\operatorname{Re}f(g)$ 得在单位处连续；对 $\pi(x)\xi$ 改用 $x^{-1}gx$，再以等距性从有限线性组合推广至 $H$。另一个循环三元组有完全相同的轨道 Gram 型，按 $[e_x]\mapsto\pi'(x)\xi'$ 得唯一保持循环向量的酉交织。
+\end{proofnote}
+
+\begin{definition}[两个群代数]\label{U-groupAlgebra}
+\uses{U-strong}
+固定左 Haar 测度，令 $\pi(f)v=\int f(g)\pi(g)v\,dg$。全群代数 $C^*(G)$ 是卷积星代数 $L^1(G)$ 对所有强连续酉表示之 $\sup_\pi\|\pi(f)\|$ 的完备化；约化群代数 $C_r^*(G)$ 取 $L^2(G)$ 上的左正则表示 $\lambda_G$ 所给范数。
+\record{U-groupAlgebra}{Wallach II, 14.2.3--14.2.4 and section 14.7}{unitary.groupAlgebra}
+\evidence{derived}
+\audit{群无需幺模；卷积星运算在非幺模时带模函数。}
+\end{definition}
+
+\begin{theorem}[积分表示及恢复群作用]\label{U-integrated}
+\uses{U-groupAlgebra}
+积分给出强连续酉表示与 $C^*(G)$ 非退化星表示的一一对应，保持有界交织算子。反向给定 $\rho$，在稠密张成空间上令 $\pi(g)\rho(f)v=\rho(L_g f)v$，其中 $(L_g f)(x)=f(g^{-1}x)$。平移保持这些向量线性组合的内积；$L^1$ 平移的范数连续性给强连续性。
+\record{U-integrated}{Wallach II, sections 14.2, 14.7; integrated form}{unitary.integratedForm}
+\evidence{source}
+\audit{非退化意为 $\rho(C^*(G))H$ 的线性张成稠密。}
+\end{theorem}
+
+\begin{proofnote}{U-integrated}{complete}
+对强连续酉表示，卷积和反演换元分别给 $\pi(f*h)=\pi(f)\pi(h)$ 和 $\pi(f^*)=\pi(f)^*$。$L^1(G)$ 在单位邻域的范数一近似恒等在每条轨道强收敛到恒等，故积分表示非退化。反向取非退化 $\rho$，在所有 $\sum_i\rho(f_i)v_i$ 上同时平移 $f_i$。恒等式 $(L_g f_i)^**(L_g f_j)=f_i^**f_j$ 保持任意两个此类和的内积，给出良定义等距算子；逆为 $g^{-1}$ 的平移。稠密性给酉延拓，群律由平移群律得到，$L^1$ 中平移的连续性给强连续性。所得作用对 $h$ 积分在 $\rho(f)v$ 上为 $\rho(h*f)v$，故恢复 $\rho$。同理从原 $\pi$ 出发，在稠密空间 $\pi(L^1(G))H$ 上恢复原群作用。群交织算子与积分交换；积分交织算子在上述稠密空间与平移交换，故与全群交换。
+\end{proofnote}
+
+\begin{definition}[弱包含与 Fell 拓扑]\label{U-fell}
+\uses{U-action}
+$\pi\prec S$ 指 $\pi$ 的每个对角系数在每个紧集上一致可由 $S$ 的对角系数有限和逼近。酉对偶中 $S$ 的闭包由弱包含于 $S$ 的不可约类组成。
+\record{U-fell}{Wallach II, sections 14.6--14.7}{unitary.fell}
+\evidence{source}
+\audit{以连续正定系数实现拓扑，覆盖核字符形成分层。}
+\end{definition}
+
+\begin{theorem}[弱包含的理想判据]\label{U-kernel}
+\uses{U-fell,U-integrated,U-gns}
+对非空酉表示族 $S$，$\pi\prec S$ 等价于 $\bigcap_{\sigma\in S}\ker\sigma\subseteq\ker\pi$，亦等价于每个 $f\in C_c(G)$ 满足 $\|\pi(f)\|\leq\sup_{\sigma\in S}\|\sigma(f)\|$。商范数给后两条件等价，正泛函分离与循环系数给逼近判据。
+\record{U-kernel}{Wallach II, sections 14.6--14.7, pp. 301, 306--311}{unitary.weakContainmentKernel}
+\evidence{derived}
+\audit{核取在全群代数中，紧集上的逼近允许对角系数的有限和。}
+\end{theorem}
+
+\begin{proofnote}{U-kernel}{complete}
+令 $A=C^*(G)$，$\rho=\bigoplus_{\sigma\in S}\sigma$；其核是族中所有核的交。商 $A/\ker\rho$ 忠实地作用于该直和，所以从它分解的每个表示都满足范数不等式。反向的范数不等式从稠密的 $C_c(G)$ 延至 $A$，立刻给出核包含。
+
+先设系数逼近成立。对 $f\in C_c(G)$ 与单位向量 $u$，在 $\operatorname{supp}(f^**f)\cup\{1\}$ 上逼近 $u$ 的对角系数。每个逼近和对应一列向量 $v_j$；由单位元处的值，$\sum_j\|v_j\|^2$ 趋于一。把逼近和对 $f^**f$ 积分，每次所得值至多为 $\sup_\sigma\|\sigma(f)\|^2\sum_j\|v_j\|^2$，极限为 $\|\pi(f)u\|^2$。取 $u$ 的上确界得所需范数不等式。
+
+反设核包含。$\pi$ 中单位向量 $u$ 的态 $\phi$ 降至 $B=A/\ker\rho$。来自各 $\sigma$ 的单位向量态的凸包在弱星闭包中包含 $\phi$：否则实 Hahn--Banach 分离给一个自伴 $b$，使 $\phi(b)$ 严格超过所有这些态在 $b$ 的上确界。将表示延至单位化代数，此上确界正是忠实直和算子 $\rho(b)$ 的谱上端，任何态均不能超过它。于是有范数为一的有限凸和弱星趋于 $\phi$。给定紧集 $C$，取 $h\in C_c(G)$ 使 $\pi(h)u$ 逼近 $u$。映射 $g\mapsto h^**L_g h$ 从 $C$ 到 $A$ 范数连续，像为紧集；由范数有限网，上述态的收敛在此像上一致。它们的取值正是各 $\sigma(h)v_j$ 的对角系数的有限加权和，权重可吸收进向量。极限是 $\pi(h)u$ 的系数，与 $u$ 的系数在全群上一致相差至多 $(\|u\|+\|\pi(h)u\|)\|u-\pi(h)u\|$。先选 $h$ 再选有限和即得紧集逼近。
+\end{proofnote}
+
+\begin{theorem}[约化酉对偶]\label{U-reduced}
+\uses{U-kernel}
+$\pi$ 的积分表示通过 $C^*(G)\twoheadrightarrow C_r^*(G)$ 分解，当且仅当 $\pi\prec\lambda_G$。被左正则表示弱包含的不可约类构成酉对偶的闭子集，其理想是 $\ker\lambda_G$。
+\record{U-reduced}{Wallach II, sections 14.6--14.7; quotient norm criterion}{unitary.reducedDual}
+\evidence{derived}
+\audit{实约化群的解析比较另见 \ref{P-temperedSupport}。任意局部紧群的本条只涉及商范数。}
+\end{theorem}
+
+\begin{proofnote}{U-reduced}{complete}
+以左正则范数完备化等同于将 $A=C^*(G)$ 除以 $\ker\lambda_G$。星表示通过该商当且仅当其核包含 $\ker\lambda_G$。应用 U-kernel 即得弱包含；相应不可约类是该理想的 hull，按 Fell 闭包判据为闭集。
+\end{proofnote}
+
+\begin{theorem}[有限中心核的谱投影]\label{U-centralSectors}
+\uses{U-schur,G-cover}
+设 $p:E\to G$ 是中心 Lie 覆盖，核 $D$。每个非零不可约酉表示在 $D$ 上按一个酉字符作用。若 $D$ 有限，任意酉表示分解为 $\bigoplus_{\chi\in\widehat D}P_\chi H$，其中 $P_\chi=|D|^{-1}\sum_{d\in D}\overline{\chi(d)}\pi(d)$ 与 $E$ 交换。字符正交性给正交投影和恒等；第 $\chi$ 项上 $\pi(d)=\chi(d)I$。对任意离散中心核，核平凡作用的表示由 $p$ 是开商映射唯一下降至 $G$。
+\record{U-centralSectors}{Wallach I, section 1.2; character orthogonality and descent}{unitary.centralSectors}
+\evidence{derived}
+\audit{二重覆盖的 genuine 部分取非平凡字符。无限核可能有连续谱。}
+\end{theorem}
+
+\begin{proofnote}{U-centralSectors}{complete}
+中心元作用的酉算子属于交换子，不可约性与 U-schur 给酉标量；群律使这些标量组成 $D$ 的字符。有限 $D$ 为阿贝尔群，卷积正交关系分别给 $P_\chi^*=P_\chi$、$P_\chi P_\eta=\delta_{\chi\eta}P_\chi$ 和 $\sum_\chi P_\chi=1$。换指标得 $\pi(d)P_\chi=\chi(d)P_\chi$；中心性保证每个像在全群下不变。若核平凡作用，在 $G$ 每个点任选一个提升定义商作用，两个提升相差核元故值相同。每个向量的商轨道函数连续，因为与开商映射 $p$ 的复合连续；酉强连续性即给联合连续性。
+\end{proofnote}
+
+\begin{theorem}[中心字符扇区的拓扑]\label{U-sectorTopology}
+\uses{U-centralSectors,U-fell,G-finite}
+对有限中心核 $D$，每个 $\chi$ 扇区在 $\widehat E$ 中既闭又开。若 $\pi$ 弱包含于该扇区，在紧集 $D$ 上逼近一个单位向量的对角系数。各逼近函数在 $D$ 上是非负常数乘 $\chi$（内积约定在第一项线性，系数取 $\langle\pi(g)v,v\rangle$），在 $1$ 处常数趋于 $1$。不可约 $\pi$ 的核字符遂为 $\chi$。余下有限多个扇区亦闭。平凡扇区与 $\widehat G$ 由拉回给出同胚：有限覆盖为 proper，两侧紧集可借像与全逆像检验同一组系数逼近。
+\record{U-sectorTopology}{Wallach II, section 14.7; finite-cover corollary of the coefficient criterion}{unitary.fellCentralSector}
+\evidence{derived}
+\audit{无限离散核下，逐元取二点集仍给固定字符扇区闭性，开性会失效，例如 $\mathbb R\to S^1$。}
+\end{theorem}
+
+\begin{proofnote}{U-sectorTopology}{complete}
+若不可约 $\tau$ 在固定扇区的闭包内，则其任一单位向量系数在有限集 $D$ 上由该扇区系数和一致逼近。逼近和在 $d$ 上等于 $b\chi(d)$，$b$ 是在单位处的值，趋于一；极限也必为 $\chi(d)$。故扇区闭，其余有限多个扇区之并为闭补集。对于平凡扇区，由 U-centralSectors 拉回给集合双射。基群系数在 $p(C)$ 上的逼近给拉回系数在紧集 $C$ 上的逼近；基群紧集 $C'$ 的全逆像在有限覆盖下紧，故反向的系数逼近也成立。于是双射双向保持闭包。无限核时只对每个 $d$ 使用紧集 $\{1,d\}$ 仍得闭性。对 $\mathbb R\to\mathbb R/\mathbb Z$，限制字符 $x\mapsto e^{itx}$ 到 $\mathbb Z$ 给 $e^{it}$，其每根纤维在实参数直线上闭而不开。
+\end{proofnote}
+
+\section{直积分与酉对偶}\label{sec:U-field}
+\begin{definition}[可测表示场与重数]\label{U-field}
+\uses{U-strong}
+在标准 Borel 空间 $X$ 和 $\sigma$ 有限测度 $\mu$ 上，给可分 Hilbert 空间场 $H_x$，以一列逐纤维张成稠密子空间的基本截面及其可测内积确定可测结构。给强连续酉表示 $\pi_x$，要求固定群元作用后基本截面的矩阵系数可测。平方范数可积的可测截面模几乎处处相等构成 $\int_X^\oplus H_x\,d\mu(x)$。群在截面上逐点作用；重数函数 $m(x)$ 对应把 $H_x$ 换为 $H_x\otimes\mathbb C^{m(x)}$，$m=\infty$ 时取 $\ell^2$。
+\record{U-field}{Wallach II, sections 14.8--14.9}{unitary.measurableField}
+\evidence{derived}
+\audit{第二可数群时可用序列的支配收敛验证积分作用的强连续性。相同不可约类可能出现在不同纤维。}
+\end{definition}
+
+\begin{theorem}[不可约分解的存在]\label{U-disintegrate}
+\uses{U-field,U-integrated}
+每个第二可数局部紧群在可分 Hilbert 空间上的强连续酉表示，可实现为某标准测度空间上的可测不可约表示场的直积分。对可分群代数的表示，从交换子选极大交换 von Neumann 子代数作对角化，纤维上交换子几乎处处只剩标量。
+\record{U-disintegrate}{Wallach II, Thm. 14.9.4 and Cor. 14.9.5, pp. 327--329}{unitary.irreducibleDisintegration}
+\evidence{source}
+\audit{该结论只给某个标准空间和分解。按不可约等价类统一测度类及重数另须 type I 条件。}
+\end{theorem}
+
+\begin{proofnote}{U-disintegrate}{reference}
+\uses{U-schur}
+把表示先按 U-integrated 看作可分群 $C^*$ 代数的非退化表示。Wallach II 14.9.4 在交换子中选极大交换 von Neumann 代数，沿其可测谱表示作直积分；证明的实质是从极大性推出纤维交换子几乎处处为标量，需要可分性和可测选择。14.9.5 将结果送回群表示。所选极大交换代数不唯一，这一步尚未在对偶上建立唯一分解。
+\end{proofnote}
+
+\begin{theorem}[直积分算子的本质上确界]\label{U-essentialNorm}
+\uses{U-field,U-integrated}
+设 $A$ 为可分 $C^*$ 代数，$\Pi=\int_X^\oplus\pi_x\,d\mu(x)$ 为可测表示场在标准 $\sigma$ 有限测度空间上的直积分，各纤维可分。对每个 $a\in A$ 有
+\[
+ \|\Pi(a)\|=\operatorname*{ess\,sup}_x\|\pi_x(a)\|.
+\]
+特别地，$\ker\Pi$ 是使 $\pi_x(a)=0$ 几乎处处成立的 $a$ 所成的理想。存在一个共同零测集 $N$，使 $x\notin N$ 时 $\ker\Pi\subseteq\ker\pi_x$。
+\record{U-essentialNorm}{Wallach II, 14.8.6--7, pp.316--318; consequence for operator fields}{unitary.essentialFiberNorm}
+\evidence{derived}
+\audit{直积分范数公式用可测基本截面；共同例外集用核理想可分。末句只给包含关系，每个纤维的核可以更大。}
+\end{theorem}
+
+\begin{proofnote}{U-essentialNorm}{complete}
+记 $T_x=\pi_x(a)$，$M=\operatorname*{ess\,sup}\|T_x\|$。逐纤维不等式平方后积分给 $\|\Pi(a)\|\le M$。若 $0<t<M$，由可分可测场的基本截面取归一化的可数有理复线性组合，在每个非零纤维的单位球面稠密；在零值处令截面为零。集合 $\{x:\|T_x\|>t\}$ 有正测度，是可数个某一上述截面 $u_n$ 满足 $\|T_xu_n(x)\|>t$ 的集合的并。其中至少一个含正有限测度可测子集 $E$。以 $\mu(E)^{-1/2}1_Eu_n$ 作单位测试向量，得 $\|\Pi(a)\|\ge t$。令 $t$ 趋于 $M$ 得范数等式，$M=0$ 时上界即足够。对核理想中可数稠密子集的各元素去掉例外集，取这些零测集的并；余下每个纤维由星表示的压缩性消掉整个理想。
+\end{proofnote}
+
+\begin{theorem}[闭理想的开集与分解测度]\label{U-openIdeal}
+\uses{U-essentialNorm,U-kernel}
+对第二可数的局部紧 CCR 群，令 $A=C^*(G)$。设 $\Pi$ 已按不可约类 $\omega\in\widehat G$ 分解，删去零重数，记其测度为 $\mu$。对每个闭双边理想 $I\subset A$，
+\[
+ O_I=\{\omega:I\not\subseteq\ker\omega\},
+ \qquad \mu(O_I)=0\quad\Longleftrightarrow\quad I\subseteq\ker\Pi .
+\]
+这些 $O_I$ 是理想核拓扑的开集，故 $\mu$ 的闭支撑恰是弱含于 $\Pi$ 的不可约类。此结论只涉及测度类。
+\record{U-openIdeal}{Wallach II, 14.6, 14.10.6--7, pp.336--338; open-ideal criterion}{unitary.openIdealSupport}
+\evidence{derived}
+\audit{Wallach 14.10.7 证明弱包含支撑的补集为零测；反向由 $I$ 的可数稠密子集与本质范数判据得出。多重纤维的非零性不可省。}
+\end{theorem}
+
+\begin{proofnote}{U-openIdeal}{complete}
+写 $I$ 的可数稠密子集为 $a_j$。则 $O_I$ 是 $\{\omega:\|\omega(a_j)\|>0\}$ 的可数并。若 $I$ 被 $\Pi$ 杀掉，U-essentialNorm 使每个这样的集合为零测；反之若该并为零测，则每个 $a\in I$ 的算子场几乎处处为零，故 $I\subseteq\ker\Pi$。这里 $\omega(a)$ 非零时，张量非零重数空间上的恒等仍非零。所有 $O_I$ 构成理想核拓扑的开集。它们中最大的零测开集为 $O_{\ker\Pi}$；其补集由 U-kernel 恰为弱包含于 $\Pi$ 的不可约类。
+\end{proofnote}
+
+\begin{definition}[因子表示与 type I]\label{U-factor}
+\uses{U-integrated,U-schur}
+令 $M_\pi=\pi(G)''$。称 $\pi$ 为因子表示若 $Z(M_\pi)=\mathbb C I$。称第二可数局部紧群为 type I 若每个非零因子表示生成的因子是 I 型，即抽象同构于某个 $B(H_0)$。type I 因子的表示形式由下一条刻画。
+\record{U-factor}{Wallach II, sections 14.4, 14.10; type I factor structure}{unitary.typeI}
+\evidence{source}
+\audit{因子性只检查代数的中心。CCR 的条件更强，要求每个不可约积分表示的像等于紧算子。}
+\end{definition}
+
+\begin{proposition}[单个 I 型因子表示的放大]\label{U-primaryAmplification}
+\uses{U-factor,U-schur}
+令 $T$ 为星代数 $A$ 在非零 Hilbert 空间 $H$ 上的非退化有界星表示。$T(A)''$ 为 I 型因子当且仅当存在不可约星表示 $S$ 和非零 Hilbert 空间 $V$，使 $T$ 酉等价于 $a\mapsto S(a)\otimes I_V$。可分性与 CCR 性在此单纤维结论中均可省。
+\record{U-primaryAmplification}{Fell--Doran I, VI.24.10--11, pp.511--512}{unitary.primaryAmplification}
+\evidence{source}
+\audit{原文以交换子或其交换子为 I 型因子表述；VI.24.11 给这两种约定的等价。VI.24.13 后的 remark（p.513）谈及可分 I 型代数不可约类的光滑性，未在此构造跨纤维的可测选择。}
+\end{proposition}
+
+\begin{proofnote}{U-primaryAmplification}{complete}
+取星同构 $B(H_0)\to T(A)''$ 和 $H_0$ 的一组正交基 $(u_j)_{j\in J}$。记标准矩阵单位的像为 $E_{ij}$。该同构保持投影的序及上确界，故各 $E_{jj}$ 正交而上确界为恒等。固定 $j_0$，令 $V=E_{j_0j_0}H$。由矩阵单位关系，$u_j\otimes v\mapsto E_{j j_0}v$ 在代数张量积上给等距映射，像包含所有 $E_{jj}H$，延拓后为酉同构。在这些坐标中 $E_{ij}$ 是标准矩阵单位张量 $I_V$。任意 $b\in T(A)''$ 的角 $E_{ii}bE_{jj}$ 是 $E_{ij}$ 的标量倍，由全部角确定 $b$；于是整个代数恰为 $B(H_0)\otimes I_V$。因此 $T(a)=S(a)\otimes I_V$，且 $S(A)''=B(H_0)$，故 $S$ 不可约。反过来，若 $S$ 不可约，由 Schur 引理与双交换子定理，所得放大表示的双交换子是 $B(H_0)\otimes I_V$，为 I 型因子。此矩阵单位论证给出一个纤维的重数空间；其基向量随谱点是否可测还需另证。
+\end{proofnote}
+
+\begin{theorem}[中心分解与因子纤维]\label{U-centerDecomp}
+\uses{U-field,U-primaryAmplification}
+在可分 Hilbert 空间上，第二可数局部紧群的每个非零酉表示可沿 $Z(M_\pi)$ 对角化；所得标准测度空间的乘法算子恰实现此中心，纤维表示几乎处处为因子。若群是 type I，纤维遂可写成一个不可约表示带重数。选中心的优点是基底对应全表示的中心谱，可以随整个表示的酉等价搬运。
+\record{U-centerDecomp}{Wallach II, Thm. 14.10.2 and section 14.10, pp. 330--337}{unitary.factorDisintegration}
+\evidence{source}
+\audit{中心分解与从极大交换子代数得到的不可约分解是两种对角化。Wallach 此节随后对 CCR 证明重数模型。}
+\end{theorem}
+
+\begin{proofnote}{U-centerDecomp}{reference}
+\uses{U-integrated}
+Wallach II 14.10.2 将表示生成的 von Neumann 代数按自身的中心写成可测因子场，使中心在基空间上成为乘法算子。把可分群代数随同沿该场分解并用 U-integrated 恢复群作用，即得因子纤维。在 type I 条件下，各因子表示可写为单个不可约表示的放大；若还要以可测方式选取这些不可约等价类及重数，需要进一步的分解定理。
+\end{proofnote}
+
+\begin{theorem}[I 型群在拓扑对偶上的测度类与重数]\label{U-kirillovMeasure}
+\uses{U-disintegrate,U-factor,U-fell}
+设 $G$ 是第二可数的 I 型局部紧群，$\Pi$ 是可分 Hilbert 空间上的非零强连续酉表示。给不可约酉等价类集合 $\widehat G$ 赋对偶拓扑的 Borel 结构。存在这个对偶上的 Borel 测度 $\mu$ 和 Borel 可测函数 $m:\widehat G\to\{1,2,\ldots,\infty\}$，使 $\Pi$ 酉等价于按 $\mu$ 对重数为 $m(\omega)$ 的不可约类 $\omega$ 作直积分。此即在该积分的表示场中，$\omega$ 处的纤维为某一 $\sigma_\omega\in\omega$ 的 $m(\omega)$ 重放大。$\Pi$ 确定 $\mu$ 的测度类，亦确定 $m$ 的几乎处处等价类。
+\record{U-kirillovMeasure}{A. A. Kirillov, Lectures on the Orbit Method, GSM 64, Appendix IV, pp. 354--355, Thm. 5 and Prop. 7; Ch. 3, 4.5, Def. 3, p. 106}{unitary.typeIDualMultiplicity}
+\evidence{source}
+\audit{此处仅对给定表示及其分解测度断言直积分公式。要识别具体不可约表示空间的 Mackey 商，或另取独立于测度的全局 Borel 代表选择，须增加可测结构的比较。}
+\end{theorem}
+
+\begin{proofnote}{U-kirillovMeasure}{reference}
+Kirillov 附录 IV 印刷 p.354 定理 5 给可分酉表示分解成不可约纤维的存在性，并在该页约定 tame 指 I 型。p.355 命题 7 将这一情形的积分写在酉对偶上，纤维写作所属不可约类的重数倍，断言 Borel 测度的等价类唯一及 Borel 重数几乎处处唯一。该页将对偶上的邻域指回第三章第 4.5 节印刷 p.106 的定义 3。这里直接采用该命题。在公式中选用 $\sigma_\omega$ 来表达积分，不给出从整个商空间到一套固定 Hilbert 模型的全局 Borel 截面构造。
+\end{proofnote}
+
+\begin{theorem}[直积分与唯一性]\label{U-integral}
+\uses{U-kirillovMeasure,U-fell,U-centerDecomp,U-schur}
+设 $G$ 为第二可数、type I 局部紧群，$\Pi$ 为非零可分酉表示。不可约对偶 $\widehat G$ 赋 Mackey Borel 结构，即由可分标准 Hilbert 空间上的不可约表示到酉等价类的商可测结构。在上述群类它是标准 Borel 空间。存在其上的 $\sigma$ 有限测度 $\mu$、几乎处处的可测不可约代表 $\sigma_\omega\in\omega$ 和可测函数 $m:\widehat G\to\{1,2,\ldots,\infty\}$，使
+\[
+ \Pi\simeq\int_{\widehat G}^{\oplus}
+        (\sigma_\omega\otimes 1_{\mathbb C^{m(\omega)}})\,d\mu(\omega).
+\]
+取 $\mathbb C^\infty=\ell^2$。两种这样的分解给等价表示，当且仅当两测度互相绝对连续、重数几乎处处相等。若以含零值的重数函数起步，须先删去其零集。
+\record{U-integral}{Kirillov, Lectures on the Orbit Method, App. IV, Prop. 7, p.355; Mackey, Induced representations II, 1.4, 2.1, 2.5--6; Wallach II, 14.10.2--6, 14.13.8 for CCR}{unitary.integral}
+\evidence{unverified}
+\audit{一般 I 型对偶上的分解测度与重数唯一性见 \ref{U-kirillovMeasure}。\ref{U-postliminalBorel} 在每个不可约像含紧算子的假设下证明两种 Borel 结构相等，并选出全局 Borel 代表。一般 I 型尚待核的环节缩为：从因子定义推出上述紧算子包含关系。}
+\end{theorem}
+
+\begin{proofnote}{U-integral}{reference}
+\uses{U-postliminalBorel}
+若可由因子 I 型推出 $\mathcal K(H_\sigma)\subset\sigma(C^*(G))$ 对每个不可约 $\sigma$ 成立，则 \ref{U-postliminalBorel} 使 \ref{U-kirillovMeasure} 的拓扑对偶可直接作为 Mackey 商的标准 Borel 模型。用所选代表及该命题的重数场即可写出积分；以下列明分解各步可独立调用的输入。
+先分清基底。U-centerDecomp 给中心的标准测度模型 $Y$ 与几乎处处的因子场；Mackey II 定理 2.5(a)、2.6（印刷 p.201）分别给中心分解的因子性及 type I 性的传递。在一个这样的纤维内取不可约 $\sigma$，因子表示是 $\sigma$ 的重数倍；1.4（p.198）把 type I 表示按均匀重数的中心投影唯一分开。直接用 $\dim H_y$ 读不出重数，例如不可约空间无限维时，一重与二重的总 Hilbert 空间同维。
+
+接下去需要一个额外识别：几乎处处 $y\mapsto [\sigma_y]$ 应给中心基底到对偶的可测标记，以便将 Borel 集的示性函数乘子识别为表示所决定的中心投影。对可分 CCR 群代数 $A=C^*(G)$，Wallach II 14.10.3--4（pp.331--336）通过 $y\mapsto\ker\Pi_y\in\operatorname{Prim}(A)$ 做这一步。对原始理想闭集，利用可数稠密族的矩阵系数检验原像可测；14.6.9 的核映射在此范围可逆，14.10.4 在删去零测集后构造单射标记并得到可测重数。14.10.5 将构造用于群。一般 type I 的对偶标准 Borel 性和相应的可测实现是独立的结构定理，不能通过把这里的 CCR 换成 type I 而得到。
+
+已有这样的标记后，Mackey II 定理 2.1（p.200）给出所需的唯一性接口：同一基底上，若酉交织同构还交织每个可测集对应的谱投影，则两测度有同样的零测集，两边的纤维表示几乎处处等价。在不可约代表相同的纤维上，比较 $\sigma_\omega$ 到放大表示的有界交织算子，其空间按 Schur 引理识别为重数 Hilbert 空间，故重数相等。反向重建时需先用 Radon--Nikodym 平方根换至共同测度，再在共同的可测不可约模型上作相同重数的直积分。CCR 情形的唯一性由 Wallach 14.13.8 明示并转引其 Dixmier [1]。
+
+已逐页 OCR 核读 Fell--Doran I VI.24（印刷 pp.508--514）。VI.24.10 的精确因子命题见 \ref{U-primaryAmplification}。VII.9.12（p.598）构造非退化星表示的投影值谱测度；VII.9.22（p.602）明说完整的重数与表示直积分理论超出该书处理范围。故它补上了因子一层，Kirillov 的命题另给拓扑对偶上的唯一分解，尚须对照本条采用的商可测结构。Duflo 的《Théorie de Mackey pour les groupes de Lie algébriques》限于代数 Lie 群。Wallach 所列 Dixmier [1] 指向 \emph{Les C*-algèbres et leurs représentations}（1969）。本机书目未定位该书、Mackey 的 \emph{Borel Structure in Groups and Their Duals} 或 Glimm 的 \emph{Type I C*-Algebras} 的独立文本。最后三者是追查商可测结构比较和可测标记的文献入口；这里不为未核原页指定定理号。
+\end{proofnote}
+
+\begin{theorem}[不可约酉表示的紧型有限性]\label{U-admissible}
+\uses{U-schur,G-lie}
+依 Wallach I 2.1.1，取由实方程定义、对共轭转置封闭的仿射代数子群 $\mathbf G\subseteq GL_n(\mathbb C)$。设 $G$ 是 $\mathbf G(\mathbb R)$ 的某个开子群 $G_0$ 的有限 Lie 覆盖，$K$ 为 $G_0\cap O(n)$ 的全逆像。每个不可约强连续酉表示 $(\pi,H)$ 都是 $K$ 容许的，即对每个 $\tau\in\widehat K$ 有 $\dim\operatorname{Hom}_K(\tau,H)<\infty$。
+\record{U-admissible}{Wallach I, 2.1.1 and Thm. 3.4.10; basic theorem of Harish-Chandra}{unitary.admissible}
+\evidence{source}
+\audit{量词包括该模型的非连通群和非线性有限覆盖；对无限覆盖，指定紧子群的全逆像可能非紧。此处的容许性是实质性的分析输入。}
+\end{theorem}
+
+\begin{proofnote}{U-admissible}{reference}
+使用 Wallach I 3.4.10 的 Harish-Chandra 容许性定理，群类按同卷 2.1.1。取不可约酉表示的紧有限向量，把定理中逐紧型的有限重数转成 $\operatorname{Hom}_K(\tau,H)$ 的有限维性：$K$ 的任一不可约型有限维，其任一交织映射的像已经是紧有限向量。反向，从紧有限向量得到的交织映射写入 Hilbert 空间仍是原交织映射。由此两种重数一致。单靠不可约酉表示的 Schur 引理只知道全群交换子，不控制 $K$ 的各重数空间。
+\end{proofnote}
+
+\begin{theorem}[容许性推出群代数的 CCR 性]\label{U-ccr}
+\uses{U-admissible,U-integrated,U-factor}
+对上述 Wallach 群类，每个不可约酉表示均满足 $\pi(C^*(G))=\mathcal K(H_\pi)$，故群是 CCR 并且是 type I。在更一般的局部紧群上，只要某紧子群使给定不可约 $\pi$ 容许，同样能得到该表示的紧算子像：左 $K$ 有限函数 $f$ 的平移只张成有限维 $K$ 模，故 $\pi(f)$ 的像位于有限多个紧型的等型分量中；容许性使这些空间有限维。Peter--Weyl 逼近给这类函数在 $L^1(G)$ 中稠密。像是不可约作用的紧算子闭星子代数，因而为全部紧算子。
+\record{U-ccr}{Wallach II, Thm. 14.6.10 and 14.12.1; Wallach I, Thm. 3.4.10}{unitary.ccr}
+\evidence{source}
+\audit{证明只对给定表示使用紧型有限性。要断言全群 CCR，必须对每个不可约酉表示检验。该条件把本章抽象分解接到了有限覆盖上的谱论。}
+\end{theorem}
+
+\begin{proofnote}{U-ccr}{complete}
+先固定一个对紧 $K$ 容许的不可约酉表示 $\pi$。由 $K$ 上 Peter--Weyl 逼近，存在左 $K$ 有限的卷积近似核，使左 $K$ 有限函数稠密于 $L^1(G)$（先用 $K$ 上单位邻域近似恒等，再在 $L^1(K)$ 中以有限矩阵系数和逼近）。若 $f$ 左 $K$ 有限，则 $k\mapsto L_k f$ 的张成只含有限种紧型。对任意 $v$，映射 $L_k f\mapsto\pi(L_k f)v$ 与 $K$ 作用相容，故 $\pi(f)v$ 位于这几种固定等型分量之和。容许性使该和有限维，故 $\pi(f)$ 有限秩；闭包给 $B=\pi(C^*(G))\subseteq\mathcal K(H)$。
+
+$B$ 非零且不可约作用。取其非零正紧算子的一个非零孤立本征值，连续泛函演算给非零有限秩投影 $p\in B$。有限维 $pBp$ 中取极小投影 $q$，则 $qBq=\mathbb C q$。若 $u\in qH$ 是单位向量，$Bu$ 稠密于 $H$；故 $qBq u$ 在 $qH$ 稠密，从而 $qH=\mathbb C u$。现在 $bqc^*$ 是由 $bu,cu$ 给出的秩一算子；以 $Bu$ 的稠密性取极限，$B$ 包含全部秩一算子及其闭线性张成 $\mathcal K(H)$。U-admissible 保证对当前群类的每个不可约表示均能这样做，得到 CCR。最后用 CCR 蕴含 type I 的标准 $C^*$ 代数结构定理（Wallach II §14.10）。
+\end{proofnote}
+
+\begin{theorem}[CCR 群的分解及测度类唯一性]\label{U-ccrDecomposition}
+\uses{U-integrated,U-field,U-centerDecomp,U-primaryAmplification}
+设 $G$ 为第二可数局部紧群，$C^*(G)$ 为 CCR，即每个不可约表示的像是全体紧算子。任一非零可分酉表示可在 $\widehat G$ 上写成可测表示场的直积分。除零测集外，指标 $\omega$ 处的表示是 $\omega$ 类中的不可约表示按 $m(\omega)$ 重放大；重数为可测的正整数或无穷。只保留非零重数后，所得测度类及几乎处处重数唯一。
+\record{U-ccrDecomposition}{Wallach II, 14.6.9, 14.10.3--4 (pp. 333--334 for 14.10.4), 14.13.8}{unitary.ccrDecomposition}
+\evidence{source}
+\audit{这里可由原始理想标记谱点。一般 type I 情形的可测标记与查证情况见 \ref{U-integral}。}
+\end{theorem}
+
+\begin{proofnote}{U-ccrDecomposition}{reference}
+把酉表示积分成可分群代数的非退化表示。Wallach 14.10.2 先作中心分解，14.10.3 说明 CCR 因子纤维是单个不可约类的放大。14.10.4 的证明取纤维表示的核，用 14.6.9 将原始理想识别为不可约类，再将测度推到对偶；定理的 (ii)、(iii) 分别给出按类放大及其维数可测。14.13.8 在同样的 (ii)、(iii) 下给出第二个测度的绝对连续及重数比较。互换两个分解得到互相绝对连续，零重数部分先删除。由积分表示恢复群作用，所得结论沿酉等价回到群。
+\end{proofnote}
+
+\begin{proposition}[给定覆盖与中心型的射影乘子]\label{U-coverMultiplier}
+\uses{G-cover,U-action,U-centralSectors}
+设 $q:E\to G$ 为离散中心核 $D$ 的 Lie 覆盖，$\chi:D\to U(1)$。取集合截面 $s(1)=1$，在单位邻域连续，令 $d(x,y)=s(x)s(y)s(xy)^{-1}$。连续酉表示 $\Pi$ 在 $D$ 上按 $\chi$ 作用，等价于同一 Hilbert 空间上的酉算子族 $U(x)$，满足 $U(1)=I$、单位处强连续及 $U(x)U(y)=\chi(d(x,y))U(xy)$；有界等变映射亦对应。截面在其他点可以不连续。
+\record{U-coverMultiplier}{Direct factor-set calculation for a locally split central Lie cover}{unitary.coverMultiplier}
+\evidence{derived}
+\audit{覆盖和中心型固定。一个任意射影表示所属的上层不能凭底群决定。这里允许无限离散核。}
+\end{proposition}
+
+\begin{proofnote}{U-coverMultiplier}{complete}
+比较 $s(x)s(y)s(z)$ 的两种结合顺序，中心性给 $d(x,y)d(xy,z)=d(y,z)d(x,yz)$。对真实 $\Pi$ 取 $U(x)=\Pi(s(x))$。反向将唯一表达为 $a s(x)$ 的元素送到 $\chi(a)U(x)$，用乘子等式验乘法。在单位点取 $s$ 连续且 $s(1)=1$ 的覆盖小片，像包含上层的单位邻域；同态在单位处强连续，平移使之处处连续。两构造互逆，交织一个算子族等价于交织另一个。若 $s_1(x)=b(x)s(x)$，则 $U_1(x)=\chi(b(x))U(x)$，新乘子为旧乘子乘以 $\chi(b(x)b(y)b(xy)^{-1})$。
+\end{proofnote}
+
+\section{Dirac 算子与酉性的必要条件}\label{sec:U-diracPair}
+
+\begin{definition}[对称对的代数 Dirac 算子]\label{U-diracPair}
+\uses{S-theta,H-pair}
+取 $\mathfrak g_0=\mathfrak k_0\oplus\mathfrak p_0$ 及相容的紧群 $K$，取不变对称型 $B$，使两空间正交，$B$ 分别在 $\mathfrak k_0,\mathfrak p_0$ 上负定和正定。取 $K$ 连通。若这个 $K$ 的 spin 拉回不连通，则其单位分支满射到 $K$（有限覆盖的像开且闭），其余分支由中心核生成。中心核在不可约紧型上以标量作用，故限制到单位分支仍不可约，下面使用的微分最高权唯一。在 $\mathfrak p=\mathfrak p_0\otimes\mathbb C$ 的 Clifford 代数中约定 $c(v)c(w)+c(w)c(v)=-2B(v,w)$。令 $S$ 为复 spin 模，取正定内积使实 $c(v)$ 斜 Hermitian。对 $(\mathfrak g,K)$ 模 $X$，在 $X\otimes S$ 上定义
+\[
+ D=\sum_i Z_i\otimes c(Z_i),\qquad
+ K^{\mathrm{spin}}=K\times_{SO(\mathfrak p_0)}\operatorname{Spin}(\mathfrak p_0),
+\]
+其中 $Z_i$ 是 $\mathfrak p_0$ 的正交单位基。$K^{\mathrm{spin}}$ 逐因子作用于张量积，$D$ 是此群的不变量，因为其定义收缩了 $B$ 所给的恒等张量。
+\record{U-diracPair}{Barbasch--Dong--Wong, Adv. Math. 403 (2022), 108370, sect. 1, pp. 2--3}{unitary.symmetricPairDirac}
+\evidence{source}
+\audit{这里取有限维正交空间的 spin 覆盖。若原紧群已来自另一中央覆盖，仍沿实际正交作用取纤维积。非连通且反转取向的分支不在上述 $SO$ 构造中。}
+\end{definition}
+
+\begin{proposition}[对称对的 Dirac 平方恒等式]\label{U-diracSquare}
+\uses{U-diracPair}
+复线性延拓 $B$。取基本 Cartan $\mathfrak h=\mathfrak t\oplus\mathfrak a$，其中 $\mathfrak t$ 为 $\mathfrak k$ 的 Cartan。分别在 $(\mathfrak g,\mathfrak h)$ 和 $(\mathfrak k,\mathfrak t)$ 选正根，半和记为 $\rho_g,\rho_c$。记 $Q(\lambda)=B^*(\lambda,\lambda)$，在 $\mathfrak t^*$ 上使用限制的对偶型。令 $\Omega_g,\Omega_k$ 为按 $B$ 的对偶基定义的 Casimir，$\Omega_{k,\Delta}$ 是 $\Omega_k$ 在对角微分作用下的像。则
+\[
+ D^2=-\Omega_g\otimes1+\Omega_{k,\Delta}
+       +\bigl(Q(\rho_c)-Q(\rho_g)\bigr)1 .
+\]
+\record{U-diracSquare}{Parthasarathy formula in Barbasch--Dong--Wong, sect. 1, p. 2, (1)}{unitary.diracSquare}
+\evidence{source}
+\audit{常数和 Casimir 必须用同一个 $B$ 计算。$Q$ 是复双线性型所给的二次式，不对参数取复共轭。}
+\end{proposition}
+\begin{proofnote}{U-diracSquare}{reference}
+以 $Y_r$ 为 $-B$ 在 $\mathfrak k_0$ 上的正交单位基，记 $\alpha(Y)=\tfrac14\sum_i c(Z_i)c([Y,Z_i])$，它与 $c(v)$ 的交换子为 $c([Y,v])$。展开 $D^2$ 得 $-\sum_i Z_i^2\otimes1+\sum_{i<j}[Z_i,Z_j]\otimes c(Z_i)c(Z_j)$。由 $[\mathfrak p,\mathfrak p]\subset\mathfrak k$ 和 $B$ 不变，后一项为 $-2\sum_rY_r\otimes\alpha(Y_r)$。展开对角 Casimir 后，余下的正是 spin 因子上的 $\sum_r\alpha(Y_r)^2$；所引原文 (1) 的标量计算给 $Q(\rho_c)-Q(\rho_g)$。该恒等式在代数层成立，与参数是否酉无关。
+\end{proofnote}
+
+\begin{theorem}[Parthasarathy 不等式]\label{U-diracBound}
+\uses{U-diracSquare,H-hciso}
+令非零 $X$ 有正定不变 Hermitian 型和精确无穷小特征 $\Lambda/W(\mathfrak g,\mathfrak h)$。对于 $X\otimes S$ 的对角紧群型，以其单位分支的最高权记作 $\tau\in\mathfrak t^*$。则 $Q(\Lambda)$ 为实数，并有
+\[
+ Q(\Lambda)\le Q(\tau+\rho_c).
+\]
+在该紧型上等号成立恰当且仅当 $D$ 消灭整个等型分量。
+\record{U-diracBound}{Barbasch--Dong--Wong, sect. 1.1, p. 3, (3)--(4); algebraic positivity argument}{unitary.diracNecessaryBound}
+\evidence{derived}
+\audit{检验对象是 $X\otimes S$ 的实际紧型。非平凡核型留在 $X$ 的作用中。这个必要条件本身不构造正定不变型。}
+\end{theorem}
+\begin{proofnote}{U-diracBound}{complete}
+对 $Z_i\in\mathfrak g_0$，不变性给出其在 $X$ 上斜对称；$c(Z_i)$ 在 $S$ 上也斜对称。两斜对称算子的张量积在代数张量积上对称，故 $\langle D^2v,v\rangle=\|Dv\|^2\ge0$。Harish--Chandra 参数规范给出 $\Omega_g$ 的标量 $Q(\Lambda)-Q(\rho_g)$；紧型最高权给出 $\Omega_{k,\Delta}$ 的标量 $Q(\tau+\rho_c)-Q(\rho_c)$。代回平方公式即得 $Q(\tau+\rho_c)-Q(\Lambda)$ 是非负实数。紧权在 $i\mathfrak t_0$ 上取实值，故 $Q(\tau+\rho_c)$ 实，从而 $Q(\Lambda)$ 实。对此等型分量中的任意非零 $v$，等号等价于 $\|Dv\|^2=0$。这一步只涉及代数向量的范数。
+\end{proofnote}
+
+\begin{example}[旋转覆盖上的 Dirac 第一壁]\label{U-diracRankOne}
+\uses{U-diracBound,R-principalLadder,R-complementaryInterval,R-signatureRatio}
+取前述任一有限覆盖上的 $SL_2(\mathbb R)$ 归一化主系列 $I(\eta,s)$，$s$ 为实数。整个主系列若容许正定不变型，则
+\[
+ |s|\le \min_{j\in b+2\mathbb Z}|j+1|=1-|b|,\qquad -1<b\le1,\quad e^{i\pi b}=\eta .
+\]
+在 $b=0$ 与真正二重覆盖的 $b=\pm\tfrac12$ 下，第一壁分别为 $1$ 和 $\tfrac12$。当 $1-|b|>0$，不等式允许的端点恰给出此检验对于整个标准模非充分的例子。
+\record{U-diracRankOne}{Direct Casimir and spin weight calculation with the compact principal-series ladder}{unitary.rankOneDiracBound}
+\evidence{derived}
+\audit{在 $b=1,s=0$，奇主系列能正交分裂；不能把它算作非充分的端点例。}
+\end{example}
+\begin{proofnote}{U-diracRankOne}{complete}
+沿用升降算子条目的矩阵 $D_0=\mathrm{diag}(1,-1),S_0,J$ 及 $X_\pm=D_0\mp iS_0$，用下标区别于 Dirac 算子和 spin 空间。取 $B(A,A')=\tfrac12\operatorname{tr}(AA')$，使 $D_0,S_0$ 正正交，$B(J,J)=-1$。故 $\Omega_g=(X_+X_-+X_-X_+)/2-J^2$。相邻权的系数给前一项在 $e_j$ 上为 $s^2-1-j^2$，$-J^2$ 给 $j^2$。正根在 $-iJ$ 上权为 $2$，故 $Q(\rho_g)=1$，$Q(\Lambda)=s^2$。紧根集为空。旋转角 $u$ 的伴随作用在 $\mathfrak p_0$ 上转动 $2u$，spin 微分 $\alpha(J)=c(D_0)c(S_0)$ 有本征值 $\pm i$；两权 $+1,-1$ 在二维 spin 模中各一次。因此对角紧权为 $j\pm1$。两组权集相同，取绝对值的最小者即得所述界。在 $s=\pm(1-|b|)$ 且 $1-|b|>0$ 时，相邻权递推有一侧系数为零、另一侧非零，正定型不可能使两侧的正范数满足该等式。此时平方检验仍对每个权成立。
+\end{proofnote}
+
+\section{由核的范数坐标选择不可约模型}\label{sec:U-idealCode}
+
+\begin{lemma}[可分群代数的可测理想坐标]\label{U-idealCode}
+\uses{U-integrated,U-kernel}
+取可分 $C^*$ 代数 $A$，在其中选可数稠密的 $\mathbb Q(i)$ 星子代数 $A_0$。每个闭双边理想 $I$ 用 $(\|a+I\|)_{a\in A_0}$ 唯一标记；全体这样的码是可数个紧实区间之积的 Borel 子集。任给 $a\in A$，其商范数关于此码可测。对 $A=C^*(G)$，这些坐标在不可约表示空间按 $I=\ker\pi$ 拉回后仍可测。
+\record{U-idealCode}{Direct coding by quotient norms and the isometry of injective C*-homomorphisms}{unitary.idealNormCode}
+\evidence{derived}
+\audit{这里只为理想编码，同核不可约表示的等价性要另外检验。}
+\end{lemma}
+\begin{proofnote}{U-idealCode}{complete}
+令 $a$ 的坐标属于 $[0,\|a\|]$，要求各坐标满足半范数的三角不等式、绝对齐次性、次乘性、星等距和 $p(a^*a)=p(a)^2$。在 $A_0$ 上这些都是可数个闭条件。由 $|p(a)-p(b)|\le\|a-b\|$ 唯一延拓至 $A$，以零核 $I$ 除之并按 $p$ 完备化，得一个 $C^*$ 代数。从通常 Banach 商 $A/I$ 到此完备化是单射星同态，故等距，从而 $p$ 就是所求商范数。对任意 $a$ 用 $A_0$ 逼近并取极限得到其可测性。在具体可分 Hilbert 模型中 $\|a+\ker\pi\|=\|\pi(a)\|$ 可由可数稠密单位向量取上确界读出；对群表示，用 $L^1$ 测试函数先积分矩阵系数，再按 $C^*$ 范数逼近 $a$。
+\end{proofnote}
+
+\begin{proposition}[用最小角投影选取不可约代表]\label{U-minimalCornerSelector}
+\uses{U-idealCode,U-gns,U-field}
+在上述理想码中，考虑所有这样的 $I$：$A/I$ 有一个忠实不可约表示，其像包含该表示空间上的全体紧算子。该理想集是 Borel 集。其每个 $I$ 只有一个同核不可约类，并能在 $\mathbb C^n$ 或 $\ell^2$ 的标准模型上，关于 $I$ 作全局 Borel 的代表选取，包括空间维数的选择。
+\record{U-minimalCornerSelector}{Direct countable spectral-cut and GNS construction from quotient norm coordinates}{unitary.minimalCornerSelector}
+\evidence{derived}
+\audit{最小投影的存在通过从可数列选第一项处理，无须对任意 Borel 关系作截面选择。}
+\end{proposition}
+\begin{proofnote}{U-minimalCornerSelector}{complete}
+取 $A$ 的自伴部分的稠密列 $h_j$，取实连续函数 $f$，在 $(-\infty,1/4]$ 上为零、在 $[3/4,\infty)$ 上为一，在中间线性。令 $b_j=f(h_j)$；因 $f(0)=0$，非幺代数中也属 $A$。对理想 $I$ 记 $B=A/I$，以横线记商像。在第 $j$ 项先测试 $p=\bar b_j$ 为非零投影：检验 $\|b_j^2-b_j+I\|=0$ 及 $\|b_j+I\|=1$。再对所有 $a\in A_0$ 检验
+\[
+ \inf_{z\in\mathbb Q(i)}\|b_j a b_j-z b_j+I\|=0 .
+\]
+前引理说明这些是 Borel 条件。它们等价于 $pBp=\mathbb C p$。此时 $p\bar a p=\varphi(a)p$ 定义范数一正泛函；其数值可测，因为对每个精度依次选第一个使该商范数小于此精度的有理复数，再取极限。对 $a\in A$ 用稠密逼近。
+取 $B p$ 完备化，内积以 $p y^*x p$ 的标量定义。左乘给表示 $T$，即上述泛函的 GNS 表示。左乘 $xpy^*$ 实现由 $xp,yp$ 构成的秩一算子，故表示不可约且像含紧算子。要使它忠实，再对每个 $a\in A_0$ 检验
+\[
+ \|a+I\|^2=\sup_{u\in A_0,\ \varphi(u^*u)>0}
+       \frac{\varphi(u^*a^*au)}{\varphi(u^*u)} .
+\]
+右边是 $T(\bar a)$ 的范数平方，因为 $\bar u p$ 稠密。这是可数的 Borel 测试，其成立等价于 $T$ 等距。
+若 $B$ 已有题设的忠实不可约表示，取像中的一个秩一正交投影，沿商映射选自伴提升，再由 $h_j$ 逼近。商中的近似元的谱最终落在 $0,1$ 的两个分开的邻域中；泛函演算使对应 $\bar b_j$ 成为趋近所给投影的投影。距离小于一的两个正交投影具有相同的秩，故这是秩一角。其单位像向量在给定表示中循环，产生的向量态正是 $\varphi$，故 $T$ 等价于忠实的原表示。反向已由测试构造出所需的忠实表示。因此欲取的理想集是各项通过测试的可数并，取首个通过的 $j$ 即是 Borel 选择。对任一同核不可约表示，$p$ 的像非零，取其像中的单位向量，仍得到相同的向量态 $\varphi$，由循环性和 GNS 唯一性得酉等价。
+最后逐个对稠密列 $\bar u p$ 作 Gram--Schmidt，删除剩余范数为零的项。所有 Gram 矩阵元素由 $\varphi(v^*u)$ 读出，每次选下一个非零剩余向量只作可数检验。能选出至少 $n$ 项是 Borel 条件，由此得到有限维数或无穷维的 Borel 分层。按顺序将所得正交基送至标准基，$T(\bar a)$ 的矩阵元由 $\varphi(v^*au)$ 作可测运算得到，给出所称的代表族。
+\end{proofnote}
+
+\begin{corollary}[含紧算子的不可约层之 Mackey 商]\label{U-postliminalBorel}
+\uses{U-minimalCornerSelector,U-fell,U-integrated}
+对第二可数局部紧群 $G$，在 $\widehat G$ 中取所有满足 $\mathcal K(H_\pi)\subset\pi(C^*(G))$ 的类。该层的 Mackey 商可测结构是标准 Borel，等于 Fell 拓扑在该层的 Borel 结构。若所有不可约类均满足此包含关系（postliminal 条件），结论作用于全对偶。
+\record{U-postliminalBorel}{Kernel coding and minimal-corner selection; hull-kernel topology}{unitary.postliminalBorel}
+\evidence{derived}
+\audit{从本书的因子定义 \ref{U-factor} 到所有不可约像包含紧算子的定理须有独立依据。仅有原始理想的可数分离尚不提供 Borel 代表。}
+\end{corollary}
+\begin{proofnote}{U-postliminalBorel}{complete}
+前命题给理想码与本层不可约类的双射。由群的积分表示取核是 Borel 映射；从所选的非退化代数表示取回群算子也是可测的：对每个 $g$，将可数近似单位 $e_n$ 左移至 $g e_n$（群代数乘子作用），选定的算子 $T(g e_n)$ 强趋于对应的群算子。对可数稠密群元的系数即能检验标准模型的群表示场可测性。故具体表示到理想码有 Borel 的右逆，理想码的 Borel 集拉回正好给商结构。此层在具体不可约模型中的原像是好理想码的 Borel 原像；同核唯一性使它饱和，故在层上取商与限制全商的可测结构一致。另一方面 Fell 的闭包由核包含关系给出。任一 hull-kernel 开集由某理想 $J$ 给定，形如 $J\not\subset I$，它可用 $J$ 中可数稠密列的商范数是否非零检验。反向对 $r\ge0$，条件 $\|a+I\|>r$ 等价于 $(a^*a-r^2)_+\notin I$，给出 hull-kernel 开集（在幺化中作正部运算，结果仍属 $A$）。故两种 Borel 结构相等。
+\end{proofnote}
+
+\section{连通约化群及其连通覆盖的因子与对偶}\label{sec:U-hcSemisimpleFactor}
+\begin{theorem}[连通半单 Lie 群的酉因子表示]\label{U-hcSemisimpleFactor}
+\uses{U-factor,U-primaryAmplification}
+设 $S$ 为连通实半单 Lie 群，$\Pi$ 为其非零因子酉表示。则 $\Pi(S)''$ 为 I 型因子，$\Pi$ 等价于单个不可约酉表示的放大。这里不要求中心有限。
+\record{U-hcSemisimpleFactor}{Harish-Chandra, Representations of a Semisimple Lie Group on a Banach Space I, pp. 185--186, sec. 9 pp. 222--223, sec. 11 p. 230 after Thm. 7}{unitary.semisimpleFactors}
+\evidence{source}
+\audit{原文从连通半单群拉回其通用覆盖，并处理提升后的非紧旋转方向。Duflo 的 Mackey 论文印刷 p.174 第14段则用幺幂子群 $U$ 已是 I 型来做稳定子的诱导，不是这里的全半单群因子定理。}
+\end{theorem}
+
+\begin{proofnote}{U-hcSemisimpleFactor}{reference}
+群的满覆盖不改变拉回表示的算子像。Harish-Chandra 在印刷 pp.222--223 作这一归约，在 p.225 用中心在 Gårding 空间上按一个无穷小特征作用及 permissible 条件定义 quasi-simple。p.230 定理 7 断言非零 quasi-simple 酉表示含极小非零闭不变子空间。紧接定理，原文以因子表示的 quasi-simplicity 应用此结论，并据 Murray--von Neumann 的因子判据得到 I 型。等价地，极小不变子空间的正交投影在交换子因子中是极小投影；含有极小投影的因子为 I 型，其交换子亦为 I 型。最后用 \ref{U-primaryAmplification}。因子表示的 quasi-simplicity 仍由原文的解析输入承担。
+\end{proofnote}
+
+\begin{theorem}[连通约化 Lie 代数的实际群为 I 型且为 CCR]\label{U-connectedReductiveCCR}
+\uses{G-class,U-hcSemisimpleFactor,U-ccr}
+设 $G$ 为连通实 Lie 群，实 Lie 代数是中心与半单理想的直和。则每个非零酉因子表示生成 I 型因子；对每个不可约酉表示 $\pi$，有 $\pi(C^*(G))=\mathcal K(H_\pi)$。任意连通 Lie 群覆盖仍满足这两个结论，包括离散无限核情形。
+\record{U-connectedReductiveCCR}{Harish-Chandra, Banach Space I, sec. 9 pp. 222--224 and sec. 11 p. 230 Thms. 6--7; central-factor and norm-continuity arguments here}{unitary.connectedReductiveCCR}
+\evidence{derived}
+\audit{此处约化性是 Lie 代数条件，并使用群连通性。非连通总群的分支作用须另行处理。紧型有限性施用于扭转后的紧商，不把提升旋转群当作紧群。}
+\end{theorem}
+
+\begin{proofnote}{U-connectedReductiveCCR}{complete}
+由 Lie 代数直和及单连通积分的唯一性，$G$ 的通用覆盖是 $\mathbb R^r\times S$，其中 $S$ 单连通半单。记满覆盖为 $q$。若 $\Pi$ 是因子表示，$\Pi\circ q$ 的中心向量因子位于所生成代数的中心，按标量作用，故限制到 $S$ 得到同一个因子。上条遂给 I 型。若 $\pi$ 不可约，同样由 Schur 引理知限制到 $S$ 不可约，因为 $S$ 的闭不变子空间也对其余标量算子不变。
+
+在 $S$ 中取 Cartan 对合的紧子代数所生成的解析子群 $K_s$，按 Harish-Chandra §9 它可写为其导出紧群与中心向量群 $D$ 的直积，且 $K^*=K_s/(D\cap Z(S))$ 紧。$D\cap Z(S)$ 在此不可约表示上按一个酉字符作用。它是 $D$ 中的离散格子群，选格子的基并为各字符值选一个实相位，在 $D$ 的实张成上线性延拓，故该字符延拓为 $D$ 上的酉字符 $\chi$；使其在导出紧群上为一，便得 $K_s$ 的字符。将原作用除以 $\chi$ 得 $K^*$ 的酉作用 $\pi^*$。每个 $\pi^*$ 等型分量在乘回 $\chi$ 后是原 $K_s$ 的有限维型的等型分量。原文 §11 定理 6 说明每个这样的等型分量维数有限。
+
+令 $B=\pi(C^*(G))$。对 $T\in B$，$k\mapsto\pi(q(k))T$ 在 $K_s$ 上范数连续：先在 $T=\pi(f)$、$f\in L^1(G)$ 时用 $L^1$ 左移的范数连续性，再按算子范数取极限。除以连续标量 $\chi(k)$ 后，所得连续映射通过紧商 $K^*$，成为 $u\mapsto\pi^*(u)T$。以支撑趋近单位且积分为一的非负紧群测试函数平滑此映射，在范数下逼近 $T$。由 Peter--Weyl 可在 $L^1(K^*)$ 中把每个测试函数逼近为有限矩阵系数和，算子积分的误差至多为该 $L^1$ 误差乘 $\|T\|$。积分每个有限和所得到的算子像只在有限多个 $\pi^*$ 等型分量内，因而有限秩。于是 $B\subseteq\mathcal K(H_\pi)$；由 \ref{U-ccr} 证明中不可约紧算子代数的秩一角论证，取等号。连通覆盖的 Lie 代数相同，可对覆盖群本身重作以上证明。
+\end{proofnote}
+
+\begin{corollary}[连通约化群的 Mackey 商上重数]\label{U-connectedDualMultiplicity}
+\uses{U-connectedReductiveCCR,U-postliminalBorel,U-minimalCornerSelector,U-kirillovMeasure}
+对上一条的 $G$，全体不可约酉类的 Mackey 商是标准 Borel 空间，取对偶拓扑的 Borel 结构相同。每个非零可分酉表示的分解可在该商上写成可测不可约代表的重数直积分，测度类与几乎处处的重数唯一。
+\record{U-connectedDualMultiplicity}{Harish-Chandra's connected group theorem, kernel coding and Kirillov, App. IV Prop. 7}{unitary.connectedDualMultiplicity}
+\evidence{derived}
+\audit{此推论直接验出目标群 CCR，并独立验出 I 型。本书未由此证明任意 I 型局部紧群皆 postliminal。}
+\end{corollary}
+
+\begin{proofnote}{U-connectedDualMultiplicity}{complete}
+对于 $G$ 的每个不可约类，紧算子包含关系已由前定理证明，所以 \ref{U-postliminalBorel} 的层是整个对偶，其最小角构造给出标准 Hilbert 模型中的 Borel 代表。$G$ 的每个因子是 I 型，故可应用 \ref{U-kirillovMeasure}。在两种结构相同的 Borel 基底上，测度与重数无需变换。为把命题中的放大表示场 $T_\omega$ 写到选定代表上，取 \ref{U-minimalCornerSelector} 中随核可测的首个成功测试元 $b_j$。投影 $T_\omega(b_j)$ 在给定放大场中可测，秩为该处的重数。在它的像中投影可数基本截面并作 Gram--Schmidt，得可测正交基 $(v_l)$。设 $p$ 为 $b_j$ 的商像；选定的 GNS 空间是 $(A/I)p$ 的完备化。规定 $\bar a p\otimes e_l\mapsto T_\omega(a)v_l$，最小角等式使此映射保持内积，像稠密，因为这些角向量在不可约表示的所有重数份中循环张成。对稠密可数列 $a$，右侧是可测截面，故此逐纤维酉同构可测，恢复所述直积分。
+\end{proofnote}
+
+\section{有限分支与任意离散中心核的 CCR 性}\label{sec:U-finiteOrbitCommutant}
+
+\begin{lemma}[限制到有限指标正规子群的不可约分量]\label{U-finiteOrbitCommutant}
+\uses{U-schur,U-factor}
+设 $L$ 为第二可数局部紧群，$N$ 为开正规子群，$d=[L:N]<\infty$。若 $\pi$ 是 $L$ 的不可约酉表示，则 $\pi|_N$ 为有限个不可约酉表示之有限直和。在合并相同分量以后，各重数的和至多为 $d$。
+\record{U-finiteOrbitCommutant}{Finite averaging on the commutant; direct argument}{unitary.finiteIndexRestriction}
+\evidence{derived}
+\audit{不预设 $N$ 是 type I。}
+\end{lemma}
+
+\begin{proofnote}{U-finiteOrbitCommutant}{complete}
+记 $A=\pi(N)'$。由共轭得到 $L/N$ 在 $A$ 上的作用，固定点为 $\pi(L)'=\mathbb CI$。对非零正交投影 $e\in A$，按有限群平均得标量 $\lambda_e I$；由恒等元一项知 $\lambda_e I\ge e/d$，故 $\lambda_e\ge1/d$。互相正交的非零投影至多 $d$ 个。将恒等投影逐次分成极小投影：每分裂一次总数增一，至多分成 $d$ 份。极小投影 $p$ 的角 $pAp$ 只有标量，因为自伴元素的谱投影仍在该角。于是 $pH$ 上的 $N$ 作用不可约；这些子空间给所求分解和重数界。
+\end{proofnote}
+
+
+\begin{proposition}[开正规有限扩张保 CCR]\label{U-finiteIndexCCR}
+\uses{U-finiteOrbitCommutant,U-integrated,U-ccr,U-connectedReductiveCCR}
+在前项设置中，若 $N$ 是 CCR，则 $L$ 也是 CCR。特别是 Lie 代数约化且只有有限分支的实 Lie 群，全部不可约酉表示的积分像为紧算子。
+\record{U-finiteIndexCCR}{Finite-coset integration and connected reductive CCR}{unitary.finiteIndexCCR}
+\evidence{derived}
+\audit{允许分支对单位分支有外作用。}
+\end{proposition}
+
+\begin{proofnote}{U-finiteIndexCCR}{complete}
+对不可约 $\pi$，限制到 $N$ 的有限直和分解使每个 $h\in C_c(N)$ 的积分算子紧。把 $f\in C_c(L)$ 按 $N$ 的左陪集分开，左 Haar 换元得 $\pi(f)$ 是有限个 $\pi(g_j)\pi(h_j)$ 之和，每项都紧。稠密性给 $\pi(C^*(L))\subset\mathcal K(H_\pi)$；不可约的紧算子闭星代数是全体紧算子。取 $N=L^0$ 时单位分支的前提见 \ref{U-connectedReductiveCCR}。
+\end{proofnote}
+
+
+\begin{corollary}[有限分支基群的全部离散中心覆盖]\label{U-centralCoverCCR}
+\uses{U-finiteIndexCCR,U-connectedReductiveCCR,G-components,U-ccrDecomposition,U-postliminalBorel}
+令 $p:E\to G$ 为第二可数实 Lie 群的覆盖同态，离散核 $D$ 在 $E$ 中居中。若 $G$ 的 Lie 代数约化、$\pi_0(G)$ 有限，则 $E$ 为 CCR，因而其非零可分酉表示有按标准 Borel 对偶、可测重数及测度类唯一的直积分分解。允许 $D$ 及 $\pi_0(E)$ 同时无限。
+\record{U-centralCoverCCR}{Reduction to the identity component with scalar deck action; finite index and CCR decomposition}{unitary.allDiscreteCentralCoversCCR}
+\evidence{derived}
+\audit{紧型有限性只在单位分支上使用。对偶分解容许不同中心字符；单个不可约上才固定一个核字符。}
+\end{corollary}
+
+\begin{proofnote}{U-centralCoverCCR}{complete}
+置 $N=p^{-1}(G^0)=E^0D$，由路径提升得等号，并有 $[E:N]=|\pi_0(G)|$。在 $N$ 的不可约酉表示 $\sigma$ 中，$D$ 按标量作用。故 $\sigma(E^0)'=\sigma(N)'=\mathbb C$，单位分支的限制不可约，由连通结果其积分像为紧算子。每个 $N$ 上紧支撑函数仅遇有限个开闭的 $E^0$ 陪集，因为其支撑到离散群 $N/E^0$ 的像紧。逐陪集积分，得到 $\sigma$ 的像由紧算子组成，闭包如前为全体紧算子。有限指标引理给 $E$ 的 CCR 性。最后按 \ref{U-ccrDecomposition} 的分解和 \ref{U-postliminalBorel} 的标准可测代表，即得结论。
+\end{proofnote}
+
+
+\begin{example}[无限分支时约化 Lie 代数不足以给 I 型]\label{U-infiniteComponentFactor}
+\uses{U-factor,U-centralCoverCCR}
+取可数离散群 $\Gamma=F(a,b)$ 的离散 Lie 群结构。其 Lie 代数为零，左正则表示却生成一个无限维有限因子，故 $\Gamma$ 不为 I 型。
+\record{U-infiniteComponentFactor}{Direct regular representation and conjugacy calculation}{unitary.discreteComponentCounterexample}
+\evidence{derived}
+\audit{这里无限的是基群分支群。前条允许有限分支基群的中心覆盖总群有无限分支；其中额外离散方向来自中心核。}
+\end{example}
+
+\begin{proofnote}{U-infiniteComponentFactor}{complete}
+每个非平凡约化字有无限个共轭元：单个生成元 $a$ 的非零幂在自由群中的中心化子是 $\langle a\rangle$（直接约化字的首尾），$b$ 也同样。给定非平凡字，选一个生成元使该字不在其循环子群中，则被此生成元的各正整数次幂共轭互不相同。设 $M=\lambda(\Gamma)''$。中心算子 $T$ 与左、右平移均交换，所以 $T\delta_e$ 的系数在共轭类上恒定。平方可和性迫使非单位共轭类上的系数全为零。右平移生成所有基向量，故 $T$ 为标量。向量态 $\tau(T)=\langle T\delta_e,\delta_e\rangle$ 为忠实正规迹：在群代数中乘积的单位系数不随两因子交换而变，用有界强星逼近推广；若 $\tau(T^*T)=0$，则 $T$ 杀掉被右平移的全部基向量。算子 $\lambda(g)$ 线性无关，故 $M$ 无限维。若 $M=B(H_0)$，有限维 $H_0$ 与无限维矛盾；无限维 $H_0$ 中可取任意多个等价正交的秩一投影，忠实有限迹在这些投影上应有同一个正值，亦矛盾。故此因子非 I 型。
+\end{proofnote}
+

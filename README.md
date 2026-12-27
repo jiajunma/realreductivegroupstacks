@@ -1,35 +1,30 @@
 # 实约化群知识库
 
-[按章浏览](docs/index.html) · [完整书稿](docs/book.html) · [条目与依赖数据](docs/tags.json) · [导出规约](AGETNGS.md)
+[在线阅读](https://jiajunma.github.io/realreductivegroupstacks/) · [完整书稿](https://jiajunma.github.io/realreductivegroupstacks/book.html) · [TeX 目录](src/content.tex) · [章节源码](src/chapters) · [导出规约](AGETNGS.md)
 
-下载仓库后用支持 MathML 的浏览器打开 `docs/index.html`。GitHub 文件浏览器只显示 HTML 源码。也可将整个 `docs/` 放在静态服务器上。每个条目使用源书永久编号，例如 `tag/G-lie.html`。检索支持编号、题名、正文、作者、拟用名和论证，多个词用空格隔开。点击章或节标题可连读上下文。
+知识库用 LaTeX 编写。[印刷入口](src/print.tex)和网页生成器共用 `src/common.tex`、`src/content.tex` 和各章的 TeX 原稿。每条定义、定理或问题沿用原书永久编号。在[条目页](https://jiajunma.github.io/realreductivegroupstacks/tag/G-diff.html)展开“查看 TeX 源码”可读陈述和对应的论证。首页支持编号、作者、题名和证明全文检索。
 
-## 复现当前版本
+## 从 TeX 构建
 
-使用 Python 3.9 和 lxml 4.8.0。在本仓库根目录运行以下命令。
-
-```sh
-python3 export.py
-python3 verify.py
-git diff --exit-code -- docs
-```
-
-输入为 [实约化群 Blueprint](https://github.com/jiajunma/realreductivegroups/tree/main/blueprint) 经 Pandoc 生成的完整阅读页 `docs/book.html`。首次导出采用 HPC 工作树快照，含当时未提交的书稿改动。精确的 TeX 源文件摘要与阅读页摘要见 `docs/tags.json`。复现静态站点不需要上游仓库或网络。
-
-## 从上游更新
-
-在相邻目录准备好源库，确保书稿处于一致状态。指定装有 Pandoc 的可执行文件路径。
+使用 Python 3.9、lxml 4.8.0、Pandoc 2.19.2。在仓库根目录执行以下命令。Pandoc 在 PATH 中时可省略第一行。
 
 ```sh
-python3 -B ../realreductivegroups/blueprint/preview.py --pandoc "$HOME/.conda/envs/lcells/bin/pandoc" --output docs/book.html
-python3 export.py
-python3 verify.py
+export PANDOC="$HOME/.conda/envs/lcells/bin/pandoc"
+python3 -B check.py
+python3 -B export.py
+python3 -B verify.py
 node --check docs/search.js
 node --check docs/index-data.js
-git add docs
-python3 export.py
-git diff --exit-code -- docs
-git diff --cached --stat
 ```
 
-检查改动后提交。若源库删除旧编号，导出程序会停止，需先核实永久链接的迁移方案。站点使用相对路径，无需服务器端程序。验证范围见 [验收记录](STATUS.md)。
+导出程序先从 TeX 生成带 MathML 的全书阅读页，再生成条目、目录与检索索引。核对结果后暂存改动，再次运行导出并用 `git diff --exit-code -- docs` 检验可复现性。离线阅读可直接打开 `docs/index.html`。
+
+## 更新书稿
+
+本版原稿取自 [Blueprint](https://github.com/jiajunma/realreductivegroups/tree/main/blueprint) 的 HPC 工作树快照。后续更新从相邻源库同步 TeX，再执行上述构建，审阅版本差异后提交。程序会拒绝删除已有永久编号。
+
+```sh
+cp -R ../realreductivegroups/blueprint/src/. src/
+```
+
+发布目录为 main 分支的 docs/，由仓库所有者配置 GitHub Pages。仓库没有 Actions 工作流，内容生成和校验都在 HPC 完成。详见[验收记录](STATUS.md)。

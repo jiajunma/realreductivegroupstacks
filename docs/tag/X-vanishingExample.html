@@ -9,6 +9,16 @@
 <p><strong>适用边界与待核项：</strong>在局部平凡化中，线丛的子微分模对应导数稳定的理想；曲线局部环中取最低消失阶即知简单性。此例即使群连通且线性也会发生。</p>
 </div><aside class="proof" id="proof:X-vanishingExample"><h3>完整证明 · <a href="X-vanishingExample.html">X-vanishingExample</a></h3>
 <p>在仿射坐标图上用线丛的局部生成元作平凡化，子微分模成为函数环中对坐标导数稳定的理想。非零相干理想在曲线上至多在有限点有正的消失阶；若在某点取阶 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d&gt;0</annotation></semantics></math> 的生成元，导数的消失阶为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">d-1</annotation></semantics></math>，矛盾。故非零子模是全模。全局截面可在两个标准图上表示为多项式；负一次转移函数使其只能为零，等价地，全局齐次一次负次数部分为零。该线丛与微分算子层均带 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><msub><mi>L</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">SL_2</annotation></semantics></math> 的自然等变结构，故反例也在等变范畴内成立。</p>
-</aside><footer><p>来源 <a href="../book.html#source-36815ea36948ebbb2dfe">Direct flag-line calculation; compare HMSW II, section 9</a> · 拟用名 <code>geometry.vanishingExample</code></p><p class="prerequisites"><b>直接前项</b> <a href="X-adjunction.html">X-adjunction</a></p><p class="dependents"><b>用作前项的条目</b> <a href="X-wallSections.html">X-wallSections</a></p><nav aria-label="条目导航"><a href="X-temperedStandard.html" rel="prev">上一项 X-temperedStandard</a> · <a href="X-signOrbit.html" rel="next">下一项 X-signOrbit</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-36815ea36948ebbb2dfe">Direct flag-line calculation; compare HMSW II, section 9</a> · 拟用名 <code>geometry.vanishingExample</code></p><p class="prerequisites"><b>直接前项</b> <a href="X-adjunction.html">X-adjunction</a></p><p class="dependents"><b>用作前项的条目</b> <a href="X-wallSections.html">X-wallSections</a></p><nav aria-label="条目导航"><a href="X-temperedStandard.html" rel="prev">上一项 X-temperedStandard</a> · <a href="X-signOrbit.html" rel="next">下一项 X-signOrbit</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{theorem}[奇异扭曲的零截面实例]\label{X-vanishingExample}
+\uses{X-adjunction}
+在 $SL_2(\mathbb C)$ 旗簇 $\mathbb P^1$ 取作用于线丛 $\mathcal O(-1)$ 的微分算子层。该线丛是其非零简单左模，并带紧实形式 $SU(2)$ 所需的代数等变结构。整体截面为零：其截面将是负一次齐次多项式。按本书的 $\lambda-\rho$ 规范，$\mathcal O(-1)$ 的一次负基本权给 $\lambda=0$。故此奇异参数的截面函子不忠实。
+\record{X-vanishingExample}{Direct flag-line calculation; compare HMSW II, section 9}{geometry.vanishingExample}
+\audit{在局部平凡化中，线丛的子微分模对应导数稳定的理想；曲线局部环中取最低消失阶即知简单性。此例即使群连通且线性也会发生。}
+\evidence{derived}
+\end{theorem}
+
+\begin{proofnote}{X-vanishingExample}{complete}
+在仿射坐标图上用线丛的局部生成元作平凡化，子微分模成为函数环中对坐标导数稳定的理想。非零相干理想在曲线上至多在有限点有正的消失阶；若在某点取阶 $d&gt;0$ 的生成元，导数的消失阶为 $d-1$，矛盾。故非零子模是全模。全局截面可在两个标准图上表示为多项式；负一次转移函数使其只能为零，等价地，全局齐次一次负次数部分为零。该线丛与微分算子层均带 $SL_2$ 的自然等变结构，故反例也在等变范畴内成立。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

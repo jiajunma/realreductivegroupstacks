@@ -9,6 +9,18 @@
 <p><strong>适用边界与待核项：</strong>逐个算子连续并不蕴含轨道连续。</p>
 </div><aside class="proof" id="proof:U-strong"><h3>完整证明 · <a href="U-strong.html">U-strong</a></h3>
 <p>对 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mo>,</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>→</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>g</mi><mn>0</mn></msub><mo>,</mo><msub><mi>v</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(g,v)\to(g_0,v_0)</annotation></semantics></math>，三角不等式与酉性给 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>π</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>v</mi><mo>−</mo><mi>π</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>g</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>v</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">∥</mo><mo>≤</mo><mo stretchy="false" form="postfix">∥</mo><mi>v</mi><mo>−</mo><msub><mi>v</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">∥</mo><mo>+</mo><mo stretchy="false" form="postfix">∥</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>π</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>π</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>g</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>v</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">∥</mo></mrow><annotation encoding="application/x-tex">\|\pi(g)v-\pi(g_0)v_0\|\le\|v-v_0\|+\|(\pi(g)-\pi(g_0))v_0\|</annotation></semantics></math>。 两项分别由范数收敛和轨道连续性趋零；反向只需固定第二个变量。</p>
-</aside><footer><p>来源 <a href="../book.html#source-c9e5d3282fc1eabb47a7">Fell--Doran I, unitary representations</a> · 拟用名 <code>unitary.strong</code></p><p class="prerequisites"><b>直接前项</b> <a href="U-action.html">U-action</a></p><p class="dependents"><b>用作前项的条目</b> <a href="U-schur.html">U-schur</a>、<a href="U-gns.html">U-gns</a>、<a href="U-groupAlgebra.html">U-groupAlgebra</a>、<a href="U-field.html">U-field</a></p><nav aria-label="条目导航"><a href="U-action.html" rel="prev">上一项 U-action</a> · <a href="U-schur.html" rel="next">下一项 U-schur</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-c9e5d3282fc1eabb47a7">Fell--Doran I, unitary representations</a> · 拟用名 <code>unitary.strong</code></p><p class="prerequisites"><b>直接前项</b> <a href="U-action.html">U-action</a></p><p class="dependents"><b>用作前项的条目</b> <a href="U-schur.html">U-schur</a>、<a href="U-gns.html">U-gns</a>、<a href="U-groupAlgebra.html">U-groupAlgebra</a>、<a href="U-field.html">U-field</a></p><nav aria-label="条目导航"><a href="U-action.html" rel="prev">上一项 U-action</a> · <a href="U-schur.html" rel="next">下一项 U-schur</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{theorem}[酉作用的连续性]\label{U-strong}
+\uses{U-action}
+酉同态每条轨道连续当且仅当作用联合连续。由等距性将两变量误差界为向量误差和一个固定向量的轨道误差。
+\record{U-strong}{Fell--Doran I, unitary representations}{unitary.strong}
+\evidence{derived}
+\audit{逐个算子连续并不蕴含轨道连续。}
+\end{theorem}
+
+\begin{proofnote}{U-strong}{complete}
+对 $(g,v)\to(g_0,v_0)$，三角不等式与酉性给
+$\|\pi(g)v-\pi(g_0)v_0\|\le\|v-v_0\|+\|(\pi(g)-\pi(g_0))v_0\|$。
+两项分别由范数收敛和轨道连续性趋零；反向只需固定第二个变量。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

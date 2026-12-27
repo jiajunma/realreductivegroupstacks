@@ -9,6 +9,17 @@
 <p><strong>适用边界与待核项：</strong>待与本书采用的左 D 模 twist 比较。</p>
 </div><aside class="proof" id="proof:HD-generate"><h3>文献证明 · <a href="HD-generate.html">HD-generate</a></h3>
 <p>采取 DV-L 第七节的滤过伴随途径。对占优参数，以局部化伴随态射 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>Γ</mi><mstyle mathvariant="script"><mi>ℳ</mi></mstyle><mo>→</mo><mstyle mathvariant="script"><mi>ℳ</mi></mstyle></mrow><annotation encoding="application/x-tex">\Delta\Gamma\mathcal M\to\mathcal M</annotation></semantics></math> 表示底层的整体生成；5.6 给它相容的混合 Hodge 模态射，因此一旦底层满射，就是严格的滤过满射。将 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Δ</mi><annotation encoding="application/x-tex">\Delta</annotation></semantics></math> 的诱导滤过写开，即获 5.3 的滤过生成。正则时底层局部化与截面互逆；5.10 用 Hodge 整体化记录的额外结构刻画哪些态射可提升，从而有全忠实。这里只有逐层正合部分可直接由 HD-vanish 获得；缺少伴随态射的严格性会使生成论证失效。</p>
-</aside><footer><p>来源 <a href="../book.html#source-b91a0194f93bb4c42e26">DV-L 1.6--1.7</a> · 拟用名 <code>hodge.generate</code></p><p class="prerequisites"><b>直接前项</b> <a href="HD-vanish.html">HD-vanish</a></p><p class="dependents"><b>用作前项的条目</b> <a href="HD-temperedGeneration.html">HD-temperedGeneration</a>、<a href="HD-splitFiber.html">HD-splitFiber</a>、<a href="HD-unitary.html">HD-unitary</a>、<a href="HD-obstruct.html">HD-obstruct</a>、<a href="HD-fixedOutside.html">HD-fixedOutside</a></p><nav aria-label="条目导航"><a href="HD-goodCounterexample.html" rel="prev">上一项 HD-goodCounterexample</a> · <a href="HD-polar.html" rel="next">下一项 HD-polar</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-b91a0194f93bb4c42e26">DV-L 1.6--1.7</a> · 拟用名 <code>hodge.generate</code></p><p class="prerequisites"><b>直接前项</b> <a href="HD-vanish.html">HD-vanish</a></p><p class="dependents"><b>用作前项的条目</b> <a href="HD-temperedGeneration.html">HD-temperedGeneration</a>、<a href="HD-splitFiber.html">HD-splitFiber</a>、<a href="HD-unitary.html">HD-unitary</a>、<a href="HD-obstruct.html">HD-obstruct</a>、<a href="HD-fixedOutside.html">HD-fixedOutside</a></p><nav aria-label="条目导航"><a href="HD-goodCounterexample.html" rel="prev">上一项 HD-goodCounterexample</a> · <a href="HD-polar.html" rel="next">下一项 HD-polar</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{theorem}[滤过生成与局部化]\label{HD-generate}
+\uses{HD-vanish}
+同一范围，若底层扭曲 D 模整体生成，则 Hodge 滤过整体生成；若 $\lambda$ 又正则，则 Hodge 整体化全忠实并保滤过正合。
+\record{HD-generate}{DV-L 1.6--1.7}{hodge.generate}
+\evidence{source}
+\audit{待与本书采用的左 D 模 twist 比较。}
+\end{theorem}
+
+\begin{proofnote}{HD-generate}{reference}
+\uses{HD-vanish}
+采取 DV-L 第七节的滤过伴随途径。对占优参数，以局部化伴随态射 $\Delta\Gamma\mathcal M\to\mathcal M$ 表示底层的整体生成；5.6 给它相容的混合 Hodge 模态射，因此一旦底层满射，就是严格的滤过满射。将 $\Delta$ 的诱导滤过写开，即获 5.3 的滤过生成。正则时底层局部化与截面互逆；5.10 用 Hodge 整体化记录的额外结构刻画哪些态射可提升，从而有全忠实。这里只有逐层正合部分可直接由 HD-vanish 获得；缺少伴随态射的严格性会使生成论证失效。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

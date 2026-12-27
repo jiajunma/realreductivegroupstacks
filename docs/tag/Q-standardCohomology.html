@@ -11,6 +11,30 @@
 </div><aside class="proof" id="proof:Q-standardCohomology"><h3>完整证明 · <a href="Q-standardCohomology.html">Q-standardCohomology</a></h3>
 <p>由引理 5.2，点直像的截面为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>ω</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">M_x(\omega)</annotation></semantics></math>，高次截面消失。点的法方向贡献顶外幂 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>det</mo><msub><mi>T</mi><mi>x</mi></msub><mi>X</mi></mrow><annotation encoding="application/x-tex">\det T_xX</annotation></semantics></math>。把上条的移位移到右边，得到 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><msub><mi>Γ</mi><mi>X</mi></msub><mi>ι</mi><mi>I</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>O</mi><mo>,</mo><mi>τ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≃</mo><msubsup><mstyle mathvariant="sans-serif"><mi>𝖹</mi></mstyle><mrow><mi>K</mi><mo>,</mo><msub><mi>S</mi><mi>x</mi></msub></mrow><mstyle mathvariant="normal"><mi>e</mi><mi>q</mi></mstyle></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>ι</mi><msub><mi>M</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>ω</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">[</mo><mi>d</mi><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">R\Gamma_X\iota I(O,\tau)
  \simeq \mathsf Z^{\mathrm{eq}}_{K,S_x}(\iota M_x(\omega))[d].</annotation></semantics></math> 用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>H</mi><mi>p</mi></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>C</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>d</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>H</mi><mrow><mi>p</mi><mo>+</mo><mi>d</mi></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>C</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">H^p(C[d])=H^{p+d}(C)</annotation></semantics></math> 并用原文 2.10 与 2.13 对零次对象的经典导函子比较，即得公式。点的高次消失已经足够，不需把整个旗簇假设为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle mathvariant="script"><mi>𝒟</mi></mstyle><annotation encoding="application/x-tex">\mathcal D</annotation></semantics></math> 仿射。</p>
-</aside><footer><p>来源 <a href="../book.html#source-6f5376e988b7830f22dc">Milicic--Pandzic, Lemmas 2.10, 5.2, section 2.13 and Theorem 5.3, pp.240--241</a> · 拟用名 <code>cohomology.standardCohomology</code></p><p class="prerequisites"><b>直接前项</b> <a href="Q-pointAveraging.html">Q-pointAveraging</a>、<a href="Q-geoToClassical.html">Q-geoToClassical</a></p><p class="dependents"><b>用作前项的条目</b> <a href="Q-hmswDegrees.html">Q-hmswDegrees</a></p><nav aria-label="条目导航"><a href="Q-pointAveraging.html" rel="prev">上一项 Q-pointAveraging</a> · <a href="Q-hmswDegrees.html" rel="next">下一项 Q-hmswDegrees</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-6f5376e988b7830f22dc">Milicic--Pandzic, Lemmas 2.10, 5.2, section 2.13 and Theorem 5.3, pp.240--241</a> · 拟用名 <code>cohomology.standardCohomology</code></p><p class="prerequisites"><b>直接前项</b> <a href="Q-pointAveraging.html">Q-pointAveraging</a>、<a href="Q-geoToClassical.html">Q-geoToClassical</a></p><p class="dependents"><b>用作前项的条目</b> <a href="Q-hmswDegrees.html">Q-hmswDegrees</a></p><nav aria-label="条目导航"><a href="Q-pointAveraging.html" rel="prev">上一项 Q-pointAveraging</a> · <a href="Q-hmswDegrees.html" rel="next">下一项 Q-hmswDegrees</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{theorem}[标准层的截面是第几次 Zuckerman 模]\label{Q-standardCohomology}
+\uses{Q-pointAveraging,Q-geoToClassical}
+沿上条记号，令 $\mathfrak b_x$ 为点 $x$ 的 Borel，$\Omega_X$ 为典范线丛，置
+\[
+ M_x(\omega)=U(\mathfrak g)\otimes_{U(\mathfrak b_x)}
+       (\omega\otimes(\Omega_X^{-1})_x).
+\]
+按原文的根方向，纤维参数 $\xi+\rho$ 经反典范线改为 $\xi-\rho$。则对每个整数 $p$，
+\[
+ H^p(X,I(O,\tau))\simeq R^{p+d}\Gamma_{K,S_x}(M_x(\omega)).
+\]
+右侧为经典右导函子。此式不要求 $W\xi$ 正则。
+\record{Q-standardCohomology}{Milicic--Pandzic, Lemmas 2.10, 5.2, section 2.13 and Theorem 5.3, pp.240--241}{cohomology.standardCohomology}
+\evidence{source}
+\audit{反典范线是在点模上，幂次是 $p+d$。先取逆否时典范线和次数同时改变。}
+\end{theorem}
+
+\begin{proofnote}{Q-standardCohomology}{complete}
+由引理 5.2，点直像的截面为 $M_x(\omega)$，高次截面消失。点的法方向贡献顶外幂 $\det T_xX$。把上条的移位移到右边，得到
+\[
+ R\Gamma_X\iota I(O,\tau)
+ \simeq \mathsf Z^{\mathrm{eq}}_{K,S_x}(\iota M_x(\omega))[d].
+\]
+用 $H^p(C[d])=H^{p+d}(C)$ 并用原文 2.10 与 2.13 对零次对象的经典导函子比较，即得公式。点的高次消失已经足够，不需把整个旗簇假设为 $\mathcal D$ 仿射。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

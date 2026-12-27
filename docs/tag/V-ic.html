@@ -9,6 +9,17 @@
 <p><strong>适用边界与待核项：</strong>长度按轨道复维计算。若要使用本书正向抛物的标准商，须先转换相反诱导、逆否和两个坐标矩阵。未嵌入代数实点的覆盖不由此条纳入。</p>
 </div><aside class="proof" id="proof:V-ic"><h3>文献证明 · <a href="V-ic.html">V-ic</a></h3>
 <p>在 III 的参数约定中，先用 1.13（推论 4.8）识别几何轨道标准对象和诱导标准模，保留简单子模方向。以 1.6 将简单类的标准展开系数读为带符号几何重数；1.12 把以开轨道为零次归一化的 IC 限制分解为偶次项，按原文分次变量得到多项式。把变量代入一，以长度差给符号即得标准展开。这里引用原文的几何与表示范畴比较；仅引用 LV 关于有限特征旗簇的层计算尚不足以识别 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math> 的标准模。</p>
-</aside><footer><p>来源 <a href="../book.html#source-6607334aad44eac74a3a">Vogan III, (1.3), (1.5), Thms. 1.6, 1.12--1.13, pp. 383--384, Cor. 4.8; Lusztig--Vogan Thm. 1.12</a> · 拟用名 <code>vogan.ic</code></p><p class="prerequisites"><b>直接前项</b> <a href="V-translate.html">V-translate</a>、<a href="X-simple.html">X-simple</a>、<a href="V-stalkEven.html">V-stalkEven</a></p><p class="dependents"><b>用作前项的条目</b> <a href="V-borelMultiplicity.html">V-borelMultiplicity</a>、<a href="V-rationalSpan.html">V-rationalSpan</a>、<a href="V-wallSemisimplicity.html">V-wallSemisimplicity</a>、<a href="AT-klRegular.html">AT-klRegular</a></p><nav aria-label="条目导航"><a href="V-parity.html" rel="prev">上一项 V-parity</a> · <a href="V-borelMultiplicity.html" rel="next">下一项 V-borelMultiplicity</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-6607334aad44eac74a3a">Vogan III, (1.3), (1.5), Thms. 1.6, 1.12--1.13, pp. 383--384, Cor. 4.8; Lusztig--Vogan Thm. 1.12</a> · 拟用名 <code>vogan.ic</code></p><p class="prerequisites"><b>直接前项</b> <a href="V-translate.html">V-translate</a>、<a href="X-simple.html">X-simple</a>、<a href="V-stalkEven.html">V-stalkEven</a></p><p class="dependents"><b>用作前项的条目</b> <a href="V-borelMultiplicity.html">V-borelMultiplicity</a>、<a href="V-rationalSpan.html">V-rationalSpan</a>、<a href="V-wallSemisimplicity.html">V-wallSemisimplicity</a>、<a href="AT-klRegular.html">AT-klRegular</a></p><nav aria-label="条目导航"><a href="V-parity.html" rel="prev">上一项 V-parity</a> · <a href="V-borelMultiplicity.html" rel="next">下一项 V-borelMultiplicity</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{theorem}[整情形的 KLV 解释]\label{V-ic}
+\uses{V-translate,X-simple,V-stalkEven}
+在 III §2 取实定义约化代数群 $G_{\mathbb C}$ 及其实点群的有限指标子群 $G$。对其正则整块及 (1.1) 的 $K_{\mathbb C}$ 齐性平坦线丛，几何 IC 的分次限制给 KLV 多项式；其在一处的值经长度符号给不可约类在标准基中的系数。III 定理 1.6 将 (1.5) 的几何重数接到 (1.3) 的标准展开；定理 1.12 给出奇次消失与偶次重数。标准对象与 Langlands 模的识别见 1.13、推论 4.8。
+\record{V-ic}{Vogan III, (1.3), (1.5), Thms. 1.6, 1.12--1.13, pp. 383--384, Cor. 4.8; Lusztig--Vogan Thm. 1.12}{vogan.ic}
+\evidence{source}
+\audit{长度按轨道复维计算。若要使用本书正向抛物的标准商，须先转换相反诱导、逆否和两个坐标矩阵。未嵌入代数实点的覆盖不由此条纳入。}
+\end{theorem}
+
+\begin{proofnote}{V-ic}{reference}
+\uses{V-stalkEven,X-simple}
+在 III 的参数约定中，先用 1.13（推论 4.8）识别几何轨道标准对象和诱导标准模，保留简单子模方向。以 1.6 将简单类的标准展开系数读为带符号几何重数；1.12 把以开轨道为零次归一化的 IC 限制分解为偶次项，按原文分次变量得到多项式。把变量代入一，以长度差给符号即得标准展开。这里引用原文的几何与表示范畴比较；仅引用 LV 关于有限特征旗簇的层计算尚不足以识别 $G$ 的标准模。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

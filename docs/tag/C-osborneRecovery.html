@@ -11,6 +11,24 @@
 </div><aside class="proof" id="proof:C-osborneRecovery"><h3>完整证明 · <a href="C-osborneRecovery.html">C-osborneRecovery</a></h3>
 <p>极小 Levi 的同调模有限维。事实上有限生成元只涉及有限个 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math> 型，而包络代数中 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle mathvariant="fraktur"><mi>𝔞</mi></mstyle><annotation encoding="application/x-tex">\mathfrak a</annotation></semantics></math> 与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math> 交换，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle mathvariant="fraktur"><mi>𝔪</mi></mstyle><annotation encoding="application/x-tex">\mathfrak m</annotation></semantics></math> 保持各型，容许性使每型有限维。每个广义权上的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> 为指数乘幺幂矩阵，幺幂部分保持每个 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math> 等型分量且作用在重数空间，故取迹只见该空间的维数。代入 Osborne 公式即得等式。</p>
 <p>对固定严格负室 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>，非 Levi 根方向无特征值一，故在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math> 的正则元先得到右侧函数，按右侧有限和连续延至全 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>。按紧群字符正交对每个 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math> 型取系数，再选一条分离所有不同指数的负室射线。不同复指数的一元指数函数线性无关，由在同一点逐次微分所得 Vandermonde 行列式可知。对两种可能的有限展开用它们并集选择射线，故系数唯一。最后任一正次同调权下方均有严格更小的零次权。所有零次极小权遂无抵消，其余权下方至少有一个这样的幸存者。</p>
-</aside><footer><p>来源 <a href="../book.html#source-7594b3e29899b775d6f2">Hecht--Schmid (1983), Prop. 2.32 p.60, Thm. 3.6 and Lem. 3.11 pp.64--66; extraction by compact orthogonality</a> · 拟用名 <code>characters.osborneRecovery</code></p><p class="prerequisites"><b>直接前项</b> <a href="C-osborne.html">C-osborne</a>、<a href="C-osborneDomain.html">C-osborneDomain</a>、<a href="C-leading.html">C-leading</a>、<a href="C-homology.html">C-homology</a>、<a href="C-exponents.html">C-exponents</a></p><nav aria-label="条目导航"><a href="C-slTwoCharacterBasis.html" rel="prev">上一项 C-slTwoCharacterBasis</a> · <a href="C-A2WallOperators.html" rel="next">下一项 C-A2WallOperators</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-7594b3e29899b775d6f2">Hecht--Schmid (1983), Prop. 2.32 p.60, Thm. 3.6 and Lem. 3.11 pp.64--66; extraction by compact orthogonality</a> · 拟用名 <code>characters.osborneRecovery</code></p><p class="prerequisites"><b>直接前项</b> <a href="C-osborne.html">C-osborne</a>、<a href="C-osborneDomain.html">C-osborneDomain</a>、<a href="C-leading.html">C-leading</a>、<a href="C-homology.html">C-homology</a>、<a href="C-exponents.html">C-exponents</a></p><nav aria-label="条目导航"><a href="C-slTwoCharacterBasis.html" rel="prev">上一项 C-slTwoCharacterBasis</a> · <a href="C-A2WallOperators.html" rel="next">下一项 C-A2WallOperators</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{theorem}[由负室特征标恢复最低同调指数]\label{C-osborneRecovery}
+\uses{C-osborne,C-osborneDomain,C-leading,C-homology,C-exponents}
+在连通线性实半单群取极小抛物 $P=MAN$，$M=Z_K(A)$ 紧。写 $H_j(\mathfrak n,V)_\nu$ 为微分广义权 $\nu+\rho_P$ 的部分，记
+$E_\nu=\sum_j(-1)^j[H_j(\mathfrak n,V)_\nu]$ 为虚 $M$ 模。对 $a=\exp H\in A^-$，有
+\[
+ e^{-\rho_P(H)}d_P(ma)\theta_V(ma)
+   =\sum_{\nu}e^{\nu(H)}\operatorname{tr}_{E_\nu}(m)
+\]
+（先在 $G$ 正则处取值）。左侧决定所有 $E_\nu$。以 \ref{C-leading} 的偏序取非零 $E_\nu$ 中极小的下标，恰为 $H_0$ 的极小下标，且此时 $E_\nu=[H_0(\mathfrak n,V)_\nu]$。
+\record{C-osborneRecovery}{Hecht--Schmid (1983), Prop. 2.32 p.60, Thm. 3.6 and Lem. 3.11 pp.64--66; extraction by compact orthogonality}{characters.osborneRecovery}
+\evidence{derived}
+\audit{恢复的是广义权空间作为 $M$ 模的重数。$A$ 的幂零块、各次高同调和单个矩阵系数的对数幂不可从交错迹读出。}
+\end{theorem}
+
+\begin{proofnote}{C-osborneRecovery}{complete}
+极小 Levi 的同调模有限维。事实上有限生成元只涉及有限个 $M$ 型，而包络代数中 $\mathfrak a$ 与 $M$ 交换，$\mathfrak m$ 保持各型，容许性使每型有限维。每个广义权上的 $a$ 为指数乘幺幂矩阵，幺幂部分保持每个 $M$ 等型分量且作用在重数空间，故取迹只见该空间的维数。代入 Osborne 公式即得等式。
+
+对固定严格负室 $H$，非 Levi 根方向无特征值一，故在 $M$ 的正则元先得到右侧函数，按右侧有限和连续延至全 $M$。按紧群字符正交对每个 $M$ 型取系数，再选一条分离所有不同指数的负室射线。不同复指数的一元指数函数线性无关，由在同一点逐次微分所得 Vandermonde 行列式可知。对两种可能的有限展开用它们并集选择射线，故系数唯一。最后任一正次同调权下方均有严格更小的零次权。所有零次极小权遂无抵消，其余权下方至少有一个这样的幸存者。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

@@ -9,6 +9,16 @@
 <p><strong>适用边界与待核项：</strong>缺失上邻在局部表中按零处理。要把这种零解释为完整块中的零，须另给该区间已完整的证明。此处采用代码实际选择的首个生成元。</p>
 </div><aside class="proof" id="proof:AT-twistedPrimitive"><h3>完整证明 · <a href="AT-twistedPrimitive.html">AT-twistedPrimitive</a></h3>
 <p>对 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math> 固定一行，索引表按键的降序填入。一次有像上升给更大的序号，其表项已经存在；程序复制它的原始索引，并将翻转位与边号是否为负作异或。程序先用上述五种无邻类型的掩码判死端，直接写入哨兵索引。其余选中的单值上升若在局部块查不到上邻，也写入同一哨兵。若一开始没有任何可选上升，则给原始键独立编号。归纳得到目标及符号积，严格上升和有限性给终止。最后的重排只反转活索引的相对次序。读取列时，原始对角索引译为常数一，其余可取索引直接读多项式池，越界译为零。应用翻转位正好乘上累积边号。</p>
-</aside><footer><p>来源 <a href="../book.html#source-eba5768f588227142701">Atlas 4d3e9449062a, sources/gkmod/ext_kl.cpp:20--104,121--154; ext_kl.h:61--80; ext_block.cpp:65--85; ext_block.h:38--74</a> · 拟用名 <code>atlas.twistedPrimitiveSign</code></p><p class="prerequisites"><b>直接前项</b> <a href="AT-twisted.html">AT-twisted</a></p><p class="dependents"><b>用作前项的条目</b> <a href="AT-twistedCondense.html">AT-twistedCondense</a>、<a href="AT-swappedRankOne.html">AT-swappedRankOne</a></p><nav aria-label="条目导航"><a href="AT-zeroOverload.html" rel="prev">上一项 AT-zeroOverload</a> · <a href="AT-twistedCondense.html" rel="next">下一项 AT-twistedCondense</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-eba5768f588227142701">Atlas 4d3e9449062a, sources/gkmod/ext_kl.cpp:20--104,121--154; ext_kl.h:61--80; ext_block.cpp:65--85; ext_block.h:38--74</a> · 拟用名 <code>atlas.twistedPrimitiveSign</code></p><p class="prerequisites"><b>直接前项</b> <a href="AT-twisted.html">AT-twisted</a></p><p class="dependents"><b>用作前项的条目</b> <a href="AT-twistedCondense.html">AT-twistedCondense</a>、<a href="AT-swappedRankOne.html">AT-swappedRankOne</a></p><nav aria-label="条目导航"><a href="AT-zeroOverload.html" rel="prev">上一项 AT-zeroOverload</a> · <a href="AT-twistedCondense.html" rel="next">下一项 AT-twistedCondense</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{lemma}[扭曲 KLV 列的带号原始化]\label{AT-twistedPrimitive}
+\uses{AT-twisted}
+取有限扩张块及目标键 $y$，令 $D$ 是 $y$ 的下降生成元集。对输入 $x$，按程序次序选 $D$ 中首个在当前键为单值或无像上升的生成元。若它有上邻 $x&#x27;$, 记录边号 $\epsilon(s,x,x&#x27;)\in\{1,-1\}$ 后移至 $x&#x27;$；若无相应生成元，称此键对 $D$ 原始。若到达 $y$，则返回多项式 $P(x,y)$ 恒等于所经各边号的乘积。若选中的上升属于 \texttt{is\_like\_nonparity}，或本应有的上邻落在局部块之外，则程序返回零。前者含折叠长度一、二、三的实非奇偶型，还含 \texttt{one\_imaginary\_pair\_switched} 和 \texttt{two\_imaginary\_single\_double\_switched}，后二型的像被对合交换，扩张块内无上邻。在别的原始键终止时，返回其已算多项式乘同一符号积。
+\record{AT-twistedPrimitive}{Atlas 4d3e9449062a, sources/gkmod/ext_kl.cpp:20--104,121--154; ext_kl.h:61--80; ext_block.cpp:65--85; ext_block.h:38--74}{atlas.twistedPrimitiveSign}
+\evidence{derived}
+\audit{缺失上邻在局部表中按零处理。要把这种零解释为完整块中的零，须另给该区间已完整的证明。此处采用代码实际选择的首个生成元。}
+\end{lemma}
+
+\begin{proofnote}{AT-twistedPrimitive}{complete}
+对 $D$ 固定一行，索引表按键的降序填入。一次有像上升给更大的序号，其表项已经存在；程序复制它的原始索引，并将翻转位与边号是否为负作异或。程序先用上述五种无邻类型的掩码判死端，直接写入哨兵索引。其余选中的单值上升若在局部块查不到上邻，也写入同一哨兵。若一开始没有任何可选上升，则给原始键独立编号。归纳得到目标及符号积，严格上升和有限性给终止。最后的重排只反转活索引的相对次序。读取列时，原始对角索引译为常数一，其余可取索引直接读多项式池，越界译为零。应用翻转位正好乘上累积边号。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

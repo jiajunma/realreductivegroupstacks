@@ -9,6 +9,17 @@
 <p><strong>适用边界与待核项：</strong>此处包含实现卷积分解的分析输入。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle mathvariant="script"><mi>𝒮</mi></mstyle><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathcal S(G)</annotation></semantics></math> 是该文相对尺度的 Schwartz 代数；采用 Harish–Chandra 球函数衰减定义的其他代数须先证比较。</p>
 </div><aside class="proof" id="proof:H-schwartzAction"><h3>文献证明 · <a href="H-schwartzAction.html">H-schwartzAction</a></h3>
 <p>在正向，以缓增半范数估计积分，并用 H-factorization 得代数非退化。反向在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle mathvariant="script"><mi>𝒮</mi></mstyle><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow><mover><mo>⊗</mo><mo accent="true">̂</mo></mover><mi>E</mi></mrow><annotation encoding="application/x-tex">\mathcal S(G)\widehat\otimes E</annotation></semantics></math> 上取左平移，连续乘法的核为闭子空间。BK 命题 2.20 证明此核对左平移稳定，商出的 Fréchet 空间经满乘法映射和开映射定理与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math> 相认，并给出相同的积分代数作用。此构造说明逆方向需要非退化条件及原文的 Schwartz 代数拓扑。</p>
-</aside><footer><p>来源 <a href="../book.html#source-8fa52c5bd581ff66682f">Bernstein--Krotz 0812.1684v3, Prop. 2.20 and proof, pp. 12--13</a> · 拟用名 <code>modules.schwartzEquivalence</code></p><p class="prerequisites"><b>直接前项</b> <a href="H-scale.html">H-scale</a>、<a href="H-factorization.html">H-factorization</a></p><p class="dependents"><b>用作前项的条目</b> <a href="H-minimal.html">H-minimal</a></p><nav aria-label="条目导航"><a href="H-factorization.html" rel="prev">上一项 H-factorization</a> · <a href="H-minimal.html" rel="next">下一项 H-minimal</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-8fa52c5bd581ff66682f">Bernstein--Krotz 0812.1684v3, Prop. 2.20 and proof, pp. 12--13</a> · 拟用名 <code>modules.schwartzEquivalence</code></p><p class="prerequisites"><b>直接前项</b> <a href="H-scale.html">H-scale</a>、<a href="H-factorization.html">H-factorization</a></p><p class="dependents"><b>用作前项的条目</b> <a href="H-minimal.html">H-minimal</a></p><nav aria-label="条目导航"><a href="H-factorization.html" rel="prev">上一项 H-factorization</a> · <a href="H-minimal.html" rel="next">下一项 H-minimal</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{theorem}[Schwartz 作用重建光滑表示]\label{H-schwartzAction}
+\uses{H-scale,H-factorization}
+在 BK §2.5 的群、尺度及其 Schwartz 测度代数 $\mathcal S(G)$ 设置下，积分作用把 $SF$ 表示范畴等价到 Fréchet 空间上的连续、非退化 $\mathcal S(G)$ 代数表示范畴。非退化在此要求 $\mathcal S(G)E$ 的代数张成为 $E$。反向由 Schwartz 测度因子上的左平移在完成投射张量积上作群作用，再经给定乘法映射下降至 $E$。
+\record{H-schwartzAction}{Bernstein--Krotz 0812.1684v3, Prop. 2.20 and proof, pp. 12--13}{modules.schwartzEquivalence}
+\evidence{source}
+\audit{此处包含实现卷积分解的分析输入。$\mathcal S(G)$ 是该文相对尺度的 Schwartz 代数；采用 Harish--Chandra 球函数衰减定义的其他代数须先证比较。}
+\end{theorem}
+
+\begin{proofnote}{H-schwartzAction}{reference}
+\uses{H-factorization,H-scale}
+在正向，以缓增半范数估计积分，并用 H-factorization 得代数非退化。反向在 $\mathcal S(G)\widehat\otimes E$ 上取左平移，连续乘法的核为闭子空间。BK 命题 2.20 证明此核对左平移稳定，商出的 Fréchet 空间经满乘法映射和开映射定理与 $E$ 相认，并给出相同的积分代数作用。此构造说明逆方向需要非退化条件及原文的 Schwartz 代数拓扑。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

@@ -1,0 +1,417 @@
+\chapter{秩一的全局坐标与覆盖 Cartan}
+这一章把结构链走到可以求逆的乘法映射。覆盖 Cartan 则检验从李代数返回群时丢失的信息。
+
+\section{秩一坐标}\label{sec:R-section}
+\begin{definition}[上半平面截面]\label{R-section}
+\uses{G-lie}
+对 $G=SL(2,\mathbb R)$，令 $K=G_i$ 为分式线性作用在 $i$ 的稳定子。对 $z=x+iy$，取 $s(z)=\left(\begin{smallmatrix}\sqrt y&x/\sqrt y\\0&1/\sqrt y\end{smallmatrix}\right)$，则 $s(z)i=z$。
+\record{R-section}{mathlib UpperHalfPlane.toSL2R}{rankone.section}
+\evidence{derived}
+\audit{此处 $A$ 取正对角分支。}
+\end{definition}
+
+\begin{theorem}[唯一的光滑分解]\label{R-product}
+\uses{R-section}
+$g\mapsto(gi,s(gi)^{-1}g)$ 与 $(z,k)\mapsto s(z)k$ 互逆，$K=SO(2)$ 由求解 $gi=i$ 得到。两式光滑；写 $s(z)=n(x)a(\frac12\log y)$（$a(t)=\mathrm{diag}(e^t,e^{-t})$） 得 $N\times A\times K\simeq G$。取逆得 KAN。
+\record{R-product}{mathlib toSL2R_smul_I; explicit inverse}{rankone.product}
+\evidence{derived}
+\audit{上游连续性与本章显式光滑性分别登记。}
+\end{theorem}
+\begin{proofnote}{R-product}{complete}
+写 $g=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$。解 $(ai+b)/(ci+d)=i$ 得 $a=d,b=-c$，行列式一给 $a^2+c^2=1$，稳定子为 $SO(2)$。截面的定义给 $s(z)i=z$，故 $s(gi)^{-1}g$ 固定 $i$。将其代回乘法映射恢复 $g$；反向在 $s(z)k$ 上作用于 $i$ 恢复 $z$，再左除截面恢复 $k$。分式作用无实上半平面内的极点，平方根在正半轴上光滑。写正对角因子 $a(\log y/2)$ 即得全局坐标；对全式取逆转换次序。
+\end{proofnote}
+
+
+\begin{theorem}[秩一覆盖的紧方向]\label{R-cover}
+\uses{R-product,G-diff}
+对 $G$ 的每个连通覆盖，截面从单连通上半平面唯一提升（在 $i$ 取单位），同一逆公式给 $E\simeq\mathbb H\times p^{-1}K$。对 $m$ 重连通覆盖，角坐标模 $2\pi m$；通用覆盖角坐标取实数。
+\record{R-cover}{elementary lifting; Adams04}{rankone.cover}
+\evidence{derived}
+\audit{这是流形乘积，群律仍含因子。}
+\end{theorem}
+\begin{proofnote}{R-cover}{complete}
+上半平面可缩，$s(i)=1$，从而 $s$ 有唯一保持基点的光滑提升 $\tilde s$。令 $z=p(e)i$，则 $e\mapsto(z,\tilde s(z)^{-1}e)$ 与 $(z,u)\mapsto\tilde s(z)u$ 互逆；第二坐标正落在 $p^{-1}K$。乘积第一因子连通，连通 $E$ 的第二因子也连通。由此 $p^{-1}K$ 是 $SO(2)$ 的连通覆盖；实线向圆群的通用覆盖有核 $2\pi\mathbb Z$，指数 $m$ 的唯一子群是 $2\pi m\mathbb Z$。无限指数时子群为零。这个方法同时给坐标和覆盖周期。
+\end{proofnote}
+
+
+\begin{theorem}[两种 Cartan 与实 Weyl 群]\label{R-cartans}
+\uses{R-product}
+令 $a(t)=\mathrm{diag}(e^t,e^{-t})$，$r(u)$ 为正向旋转角 $u$ 的矩阵。$SL(2,\mathbb R)$ 的 Cartan 子群有两个共轭类，代表为 $H_s=\{\pm a(t)\}$ 和 $H_c=\{r(u)\}$。$N_G(H_s)/H_s$ 有二元，由 $r(\pi/2)$ 作用 $a(t)\mapsto a(-t)$；$N_G(H_c)/H_c$ 平凡。
+对正则半单 $X\in\mathfrak{sl}_2(\mathbb R)$，$X^2=-\det(X)I$。行列式为负时取实特征基；为正时 $X/\sqrt{\det X}$ 给复结构。对后者可换 $X$ 的符号以选正定向基，再归一化行列式。两类实线的中心化子即上式。交换实特征线可保定向；反转复结构的实反线性同构总反转定向。
+\record{R-cartans}{SL(2,R) matrix computation from Cayley--Hamilton}{rankone.realCartans}
+\evidence{derived}
+\audit{共轭的是 Cartan 子代数及其中心化子；椭圆生成元与其负元虽张成同一条线，却未必共轭。}
+\end{theorem}
+\begin{proofnote}{R-cartans}{complete}
+实 Cartan 子代数复化为 $\mathfrak{sl}_2(\mathbb C)$ 中的一维 Cartan，故可取非零半单生成元 $X$，其行列式非零。若特征值实且异号，选两个实特征向量，调符号和长度使基的行列式为一。若特征值为非实共轭对，则 $J=X/\sqrt{\det X}$ 满足 $J^2=-I$。以 $v,Jv$ 为基，必要时用 $-X$ 使定向为正，再同时缩放归一化。两种标准线的中心化子分别是行列式一的对角群与复标量单位圆。在分裂端，保持特征线集合的正规化子只多出交换两线的陪集，$r(\pi/2)$ 是代表。椭圆端若反转 $J$，相应映射反复线性，实行列式为负，故该陪集在基群中不存在。
+\end{proofnote}
+
+
+\begin{theorem}[分裂 Cartan 的全逆像与覆盖中心]\label{R-cartansLift}
+\uses{R-cartans,R-cover,G-diff}
+设 $p:E\to SL(2,\mathbb R)$ 为连通覆群。将 $r(u)$ 和 $a(t)$ 各自以单位元为起点提升为一参数子群 $\tilde r(u),\tilde a(t)$，置 $c=\tilde r(\pi)$。则
+\[
+ Z(E)=p^{-1}(\{\pm I\})=\langle c\rangle,\quad
+ \ker p=\langle c^2\rangle,\quad
+ p^{-1}(H_s)=\langle c\rangle\times\tilde a(\mathbb R).
+\]
+在 $m$ 重覆盖中 $c$ 的阶为 $2m$，在通用覆盖中为无限阶。$p^{-1}(H_c)=\tilde r(\mathbb R)$。若 $p(x)$ 在基群中心，$[x,e]$ 对 $e\in E$ 连续取值于离散核，故恒等；中心的反向包含由满射得出。R-cover 给出整个旋转逆像，其中落在 $\pm I$ 上的点正是 $c$ 的幂。两个直积因子仅交于单位元，因为 $a(t)$ 正对角且单射。
+\record{R-cartansLift}{R-cover; lifting over the two Cartans of SL(2,R)}{rankone.cartanPreimages}
+\evidence{derived}
+\audit{两种 Cartan 的全逆像在这个群族中均交换；一般实群的分裂 Cartan 可有多个独立的符号方向。}
+\end{theorem}
+\begin{proofnote}{R-cartansLift}{complete}
+\uses{G-centerPreimage}
+中心的全逆像是中心，可用 G-centerPreimage，或对固定元素用其交换子入离散核及 $E$ 连通。旋转逆像的角参数由 R-cover 决定；其中落在 $I$ 及 $\{\pm I\}$ 上的参数分别为 $2\pi j$ 与 $\pi j$。因而两种全逆像分别由 $c^2$ 和 $c$ 生成。分裂端 $A$ 为实线，其单位提升唯一；任取分裂 Cartan 上方一点，除去与其正对角坐标相同的提升，余下即在 $p^{-1}\{\pm I\}$。中心与该提升相交平凡，因为投影后 $a(t)=\pm I$ 迫使 $t=0$。乘法给直积及所列周期。
+\end{proofnote}
+
+
+\begin{theorem}[两种 Cartan 的酉参数与四阶元素]\label{R-weights}
+\uses{R-cartansLift}
+在上述 $m$ 重连通覆盖，紧 Cartan 的酉特征为 $\tilde r(u)\mapsto e^{i\lambda u}$，$m\lambda\in\mathbb Z$。分裂 Cartan 的酉特征为 $c^j\tilde a(t)\mapsto\eta^j e^{i\nu t}$，$\eta^{2m}=1$ 且 $\nu\in\mathbb R$。这是圆群及向量群的连续酉特征分类与直积公式。在通用覆盖中 $\lambda\in\mathbb R$ 任取，$\eta\in U(1)$ 任取。两处指定相同核作用时须 $e^{2\pi i\lambda}=\eta^2$。
+二重覆盖中 genuine 要求 $c^2$ 作用为 $-1$，故 $\lambda\in\mathbb Z+\tfrac12$ 且 $\eta=\pm i$。投影到 $-I$ 的两个提升 $c,c^{-1}$ 均有四阶。
+\record{R-weights}{R-cartansLift; Adams--Trapa, proof of Prop. 6.2 for the order-four root element}{rankone.cartanWeights}
+\evidence{derived}
+\audit{只参数化 Cartan 上的酉特征。对一般离散核应指明具体核字符。}
+\end{theorem}
+\begin{proofnote}{R-weights}{complete}
+实线的连续酉特征为 $u\mapsto e^{i\lambda u}$，下降到角周期 $2\pi m$ 当且仅当 $\lambda m$ 为整数。对通用覆盖无需施加周期。分裂 Cartan 的两个直积因子可分别给特征；中心生成元值 $\eta$ 的唯一个周期约束是 $c$ 的阶数。核生成元在紧坐标对应 $2\pi$，在分裂坐标为 $c^2$，故相同核型要求 $e^{2\pi i\lambda}=\eta^2$。取 $m=2$ 并令此值为 $-1$ 即得半整数条件；$c$ 与 $c^{-1}$ 是 $-I$ 上的全部提升，平方皆为非平凡核元。
+\end{proofnote}
+
+
+\begin{theorem}[长根秩一子群检测连通覆盖]\label{R-longTest}
+\uses{G-cover,R-cover}
+设 $G$ 是定义在实数上的半单单连通代数群的实点，且 $\mathfrak g_0$ 实单；在 $\theta$ 稳定 Cartan 上取一条长实根或长非紧虚根 $\alpha$。其相应实根群 $M_\alpha\simeq SL(2,\mathbb R)$ 的包含诱导满射 $\pi_1(M_\alpha)\to\pi_1(G)$。因此每个连通覆盖在 $M_\alpha$ 上的拉回仍连通并保留原来的覆盖度，包括无限度：提升根群环路所得的核元素遍历全部核，纤维的每个点都能沿根群内的路连到单位元。
+\record{R-longTest}{Adams04, IMRN pp. 4032--4033, Thm. 1.5}{rankone.longRootDetectsCover}
+\evidence{source}
+\audit{单连通指代数群。结论使用 Adams 的基本群满射；短根或复根须另算基本群映射。}
+\end{theorem}
+\begin{proofnote}{R-longTest}{reference}
+\uses{G-monodromy,G-components}
+Adams 2004 印刷 p.4045 把实根先经 Cayley 变换送为长非紧虚根，再将所得紧环面放入基本 Cartan 的极大紧环面 $T_K$。由命题 2.4、(2.11)，目标基本群写成 $R^\vee(G,T_K)/R^\vee(K,T_K)$，这里两个格按该文对紧环面限制根系的规范。由 (5.16)，根群紧方向生成环路在此商中取相应长余根之类。非零性的输入是该文 (3.6)；定理 1.4 给非平凡目标仅能为二阶循环群或无限循环群。前者由非零性即得满射；后者须用文中证明的长非紧余根类为原始生成元，仅有非零性不足。因而 $\pi_1(M_\alpha)\to\pi_1(G)$ 满。现在任取连通覆盖的核元 $d$；它为某个基点环路提升的终点。由满射，可把此环路类选在 $M_\alpha$ 内；同伦提升保证其终点仍为 $d$。根群全逆像中每点先用 $M_\alpha$ 的连通性提升一段路，再乘这样一个核元，故全逆像连通且纤维保留。余根格及原始性两步依赖 Adams 的结构定理；覆盖传递由本书的路径引理给出。
+\end{proofnote}
+
+
+\section{覆盖Cartan的纤维表示}\label{sec:R-pairing}
+\begin{definition}[覆盖环面的交换配对]\label{R-pairing}
+\uses{G-cover}
+若 $H$ 交换、核 $D$ 离散且中心，定义 $b(h,h')=[\tilde h,\tilde h']$。中心性保证与提升无关且双乘法；$Z(\tilde H)=p^{-1}(\mathrm{rad}\,b)$。当核为二阶时，genuine 指核生成元作用为负恒等。
+\record{R-pairing}{ABPTV section 2}{rankone.pairing}
+\evidence{derived}
+\audit{只在基 Cartan 交换时使用此配对。}
+\end{definition}
+
+\begin{theorem}[交换配对经分支群分解]\label{R-components}
+\uses{R-pairing}
+固定一个变量时 $b$ 为到离散核的连续同态，所以 $H^0\subset\mathrm{rad}\,b$。若 $\pi_0(H)$ 有限则 $\tilde H/Z(\tilde H)$ 有限。若核为二阶，则 $b(h^2,h')=1$，商 $V=H/\mathrm{rad}\,b$ 为初等二群。识别核与 $\mathbb F_2$ 后该配对在 $V$ 上非退化；有限时由辛基分解，$|V|=2^{2d}$。
+\record{R-components}{ABPTV Prop. 2.2; alternating forms over F2}{rankone.componentPairing}
+\evidence{derived}
+\audit{分支有限是充分条件。$H$ 连通时交换子恒平凡，即使覆盖不劈裂。}
+\end{theorem}
+\begin{proofnote}{R-components}{complete}
+在覆盖片中局部选两变量的提升可见 $b$ 连续；换片只改中心元素，不改交换子。固定 $h'$ 后 $b(-,h')$ 在 $H^0$ 上的连通像含单位且在离散核内，故恒为单位。双乘法又给 $b(h^2,h')=b(h,h')^2$，二阶核时每个平方属于根基。取根基之商后得到每个元素的平方均为单位的交换群，视为 $\mathbb F_2$ 向量空间。若商有限且非零，取非零向量并由非退化性找配对为一的伙伴；二者张成辛平面，其正交补仍非退化。归纳得维数 $2d$。当分支有限，商为 $H/H^0$ 的商，自动有限。
+\end{proofnote}
+
+
+\begin{theorem}[中心外的迹消失]\label{R-trace}
+\uses{R-pairing}
+设核二阶，非平凡元为 $\epsilon$，$\pi$ 是有限维复 genuine 表示。若 $x\notin Z(\tilde H)$，存在 $y$ 使 $yxy^{-1}=\epsilon x$；取迹得 $\operatorname{tr}\pi(x)=0$。若中心在 $\pi$ 上按 $\chi$ 作用，则中心值为 $\dim(\pi)\chi(x)$。
+\record{R-trace}{ABPTV Prop. 2.2, commutator argument}{rankone.traceOffCenter}
+\evidence{derived}
+\audit{这里只用矩阵迹的共轭不变性。无限维表示的分布特征标须另作定义。}
+\end{theorem}
+\begin{proofnote}{R-trace}{complete}
+非中心的定义给一个不与 $x$ 交换的 $y$。基群交换保证 $[y,x]\in D$，非平凡性及 $|D|=2$ 唯一确定 $[y,x]=\epsilon$。两矩阵 $\pi(yxy^{-1})$ 和 $\pi(x)$ 相似，迹相等，但前者也等于 $-\pi(x)$。在复数域这迫使迹为零。标量中心矩阵的迹为标量乘维数。
+\end{proofnote}
+
+
+\begin{theorem}[由真正中心特征重建]\label{R-central}
+\uses{R-components,R-trace}
+设核二阶，$Z=Z(\tilde H)$，$q=[\tilde H:Z]$ 有限。每个连续 genuine 中心特征 $\chi:Z\to\mathbb C^\times$ 对应唯一同构类的不可约有限维连续复表示 $\pi_\chi$，且
+\[
+ (\dim\pi_\chi)^2=q,\qquad
+ \operatorname{Ind}_{Z}^{\tilde H}\chi\simeq (\pi_\chi)^{\oplus\sqrt q}.
+\]
+连续 Lie 群特征自动光滑；有限指标使诱导在开陪集上光滑。将到任一不变子空间的投影按 $\tilde H/Z$ 共轭平均，中心标量相消，故该诱导完全可约。对中心特征相同的不可约 $U,W$，在 $\operatorname{Hom}(U,W)$ 上平均得到交织子空间的投影。R-trace 消去除单位陪集外的各项，故交织维数为 $\dim U\dim W/q$；Schur 引理给唯一性及维数。诱导的总维数给出重数。
+\record{R-central}{ABPTV Prop. 2.2; Adams--Trapa Lem. 5.1, p. 937}{rankone.central}
+\evidence{derived}
+\audit{对光滑局部有限表示，不可约性保证任一非零向量生成有限维全空间；任意其他拓扑表示范畴须先证相应中心特征存在。}
+\end{theorem}
+\begin{proofnote}{R-central}{complete}
+记 $I=\operatorname{Ind}_Z^{\tilde H}\chi$，取有限陪集模型。它维数 $q$，中心以 $\chi$ 作用。对其中任一不变子空间 $W$ 选线性投影到 $W$，将投影按共轭在 $q$ 个中心陪集上平均；中心标量保证选择无关。平均投影仍限制为 $W$ 上恒等且像在 $W$ 中，并与群作用交换，故 $I$ 是简单表示的直和，至少有一个简单表示 $U$。若 $V$ 为任一同中心型简单表示，对 $\operatorname{Hom}(U,V)$ 上的 $T\mapsto\pi_V(h)T\pi_U(h)^{-1}$ 也按陪集平均。其平均值是到交织空间的投影，迹即交织空间维数。单个变换的迹等于 $\operatorname{tr}\pi_V(h)\operatorname{tr}\pi_U(h^{-1})$，由 R-trace 只余单位陪集，所以维数是 $\dim U\dim V/q>0$。Schur 引理给 $U\simeq V$；取 $V=U$ 得 $\dim U=\sqrt q$。因此 $I$ 分析出的每个简单项都为 $U$，按总维数得其重数。此路线直接平均投影，也适用非酉的连续中心特征，无须先选择极化或延拓特征。
+\end{proofnote}
+
+
+\begin{theorem}[两条符号方向的非交换例]\label{R-quaternionCartan}
+\uses{S-global,R-components,R-central}
+取 $SL(3,\mathbb R)$ 的连通双覆盖与分裂对角 Cartan $H$。写 $H=A\times M$，其中 $A$ 为正对角行列式一群，$M$ 为对角符号矩阵组成的四元 Klein 群。由极分解，覆盖限制到 $SO(3)$ 给其连通双覆盖 $SU(2)$。在单位四元数模型中，$M$ 的三个非平凡元是绕三坐标轴的半周旋转，$M$ 的全逆像为 $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$。$A$ 单连通且其提升与 $Q_8$ 交换，故 $\tilde H=A\times Q_8$，$Z(\tilde H)=A\times\{\pm1\}$。特别地 $[i,j]=-1$，每个 genuine 中心特征给一个二维不可约表示。
+\record{R-quaternionCartan}{explicit Spin(3) computation; ABPTV Prop. 2.2 applied with q=4}{rankone.nonabelianCartanTest}
+\evidence{derived}
+\audit{该例实秩二；单个秩一子群的 Cartan 会漏掉不同符号方向之间的交换子。}
+\end{theorem}
+\begin{proofnote}{R-quaternionCartan}{complete}
+极分解将 $SL(3,\mathbb R)$ 形变收缩到 $SO(3)$，包含诱导基本群同构；故连通双覆盖在 $SO(3)$ 上的逆像仍连通，具体模型为单位四元数在纯虚四元数空间上以共轭旋转，核 $\{\pm1\}$。坐标轴半周旋转的提升分别为 $\pm i,\pm j,\pm k$，这八个元素给出完整符号群逆像。正对角群 $A$ 单连通，有规范提升。两因子投影交换；对固定符号提升，和 $A$ 中元素的交换子连续取离散值且起点为单位，故恒等。提升的 $A$ 与 $Q_8$ 交平凡，乘积覆盖整个 Cartan 原像。四元数关系给中心指数四，R-central 得 genuine 简单模维数二。
+\end{proofnote}
+
+
+\begin{theorem}[群内 Weyl 代表的平方]\label{R-weylLift}
+\uses{R-cartans,R-cartansLift}
+设 $E$ 为 $SL(2,\mathbb R)$ 的连通覆盖，记 $w=\tilde r(\pi/2)$。分裂 Cartan 全逆像的正规化子中，非平凡 Weyl 陪集正是 $\{c^j\tilde a(t)w\}$。$w$ 将 $\tilde a(t)$ 共轭成 $\tilde a(-t)$ 且 $w^2=c$，故每个此类代表的平方是 $c^{2j+1}$。因此分裂 Cartan 的正规化子扩张在这些群中均没有群截面。
+\record{R-weylLift}{Explicit normalizer computation from the two SL(2,R) Cartans}{rankone.normalizerSquare}
+\evidence{derived}
+\audit{可靠陈述。正规化子等于基群正规化子的全逆像；$c$ 为中心元，阶为偶数或无限，奇次幂不为单位。根反射在 Weyl 商中有阶二。对 $PSL(2,\mathbb R)$ 基群须重算中心商。}
+\end{theorem}
+\begin{proofnote}{R-weylLift}{complete}
+满射下 $x$ 正规化全逆像当且仅当 $p(x)$ 正规化基群 Cartan。两个正规化子分别按 Cartan 取商，因此有相同的 Weyl 商。由 R-cartans 的矩阵代表知非单位陪集为 $\langle c\rangle\,\tilde a(\mathbb R)w$。共轭 $w\tilde a(t)w^{-1}$ 和 $\tilde a(-t)$ 都是同一基群路径的单位起点提升，故相等。$w^2=c$ 来自一参数群律。将代表自乘，裂向量与其逆相消，中心幂保留为 $c^{2j+1}$；在偶数阶或无限循环群里均非单位。因此阶二商群的生成元不能按同态截面提升。
+\end{proofnote}
+
+
+\begin{theorem}[秩一覆盖的最大有限维可见商]\label{R-linearResidual}
+\uses{R-cartansLift,G-periodDescent}
+对上述任一连通 $p:E\to SL(2,\mathbb R)$，所有有限维连续复表示的核之交恰为 $\langle c^2\rangle=\ker p$。因此 $SL(2,\mathbb R)$ 是由 $p$ 给出的线性商，所有有限维表示均唯一经其分解。任意非平凡连通覆盖均非线性；这包括有限核和无限核。
+\record{R-linearResidual}{Integration of finite-dimensional sl(2,C)-modules to SL(2,C); Knapp I.10--11}{rankone.finiteDimensionalResidual}
+\evidence{derived}
+\audit{可靠陈述。微分并复化后积分到单连通 $SL(2,\mathbb C)$，与原表示在连通 $E$ 上微分相同；拉回标准二维表示则恰有核 $\ker p$。实表示复化给相同判据。无穷维酉表示不受此限制。}
+\end{theorem}
+\begin{proofnote}{R-linearResidual}{complete}
+设 $\rho:E\to GL(V)$ 是有限维连续复表示。Lie 群之间连续同态自动光滑。微分复线性延拓为 $\mathfrak{sl}_2(\mathbb C)$ 表示，按单连通积分定理得 $SL(2,\mathbb C)$ 的表示；该复群由极分解形变收缩到 $SU(2)\simeq S^3$，确实单连通。经标准实嵌入及 $p$ 拉回，所得表示与 $\rho$ 在指数元处相同，因为二者微分相同；连通群由指数邻域生成，故处处相同。于是 $\ker p$ 包含于每个表示的核。反向取标准二维表示的拉回，其核就是 $\ker p$。此法避免逐一列出所有最高权。
+\end{proofnote}
+
+
+\begin{theorem}[非紧中心对群上平方可积性的障碍]\label{R-centralIntegrability}
+\uses{R-cartansLift,U-action}
+设局部紧第二可数群 $G$ 的闭中心子群 $Z$ 非紧，强连续酉表示 $\pi$ 中 $Z$ 以一个酉特征作用。则 $\pi$ 的任一非零矩阵系数 $f$ 都不在 $L^2(G,dg)$。特别地，$SL(2,\mathbb R)$ 的通用覆盖上不可约酉表示满足这一障碍。
+\record{R-centralIntegrability}{Haar invariance and the unitary Schur lemma; comparison with discrete series modulo center}{rankone.centralIntegrabilityObstruction}
+\evidence{derived}
+\audit{可靠陈述。$|f|$ 在 $Z$ 平移下不变。取紧的正测度邻域使其上 $|f|$ 有正下界，非紧 $Z$ 给该邻域无穷多互不相交的平移。通用覆盖的中心无限离散。模中心平方可积性则考察 $G/Z$ 上 $|f|^2$ 的积分。}
+\end{theorem}
+\begin{proofnote}{R-centralIntegrability}{complete}
+\uses{U-schur}
+矩阵系数连续；在一处不为零则存在紧的正 Haar 测度邻域 $C$ 和 $\epsilon>0$，使 $|f|\ge\epsilon$ 于 $C$。已选 $z_1,\ldots,z_n\in Z$ 后，$\bigcup_i z_i CC^{-1}$ 是紧集；$Z$ 闭且非紧，故可取 $z_{n+1}$ 于其外。于是各 $z_i C$ 两两不交。中心酉特征保证这些平移上仍有同一下界，Haar 不变性遂使平方积分发散。不可约酉表示的中心酉算子由 Schur 引理为标量；R-cartansLift 给通用覆盖的非紧闭中心。
+\end{proofnote}
+
+
+\section{有限覆盖主系列的逐紧型酉性检验}\label{sec:R-principalLattice}
+\begin{definition}[实秩一归一化诱导与紧型格]\label{R-principalLattice}
+\uses{R-cartansLift,R-weights,L-induce,L-compactTypes}
+在连通 $m$ 重覆盖 $E\to SL(2,\mathbb R)$，取上三角抛物的全逆像。写 $c=\tilde r(\pi)$；对 $\eta^{2m}=1$、$s\in\mathbb C$，令 $I(\eta,s)$ 为右平移的归一化诱导。具体取满足
+\[
+ f(c^\ell\tilde a(t)\tilde n(x)g)=\eta^\ell e^{(1+s)t}f(g)
+\]
+的光滑函数。$s$ 对应 C-rankPrincipal 的 $\nu$；实数 $1$ 来自 $\delta^{1/2}(a(t))=e^t$。令 $b\in(-1,1]$ 由 $e^{i\pi b}=\eta$ 确定。紧图像的有限向量以 $e_j(\tilde r(u))=e^{iju}$ 为基，$j\in b+2\mathbb Z$。每个权出现一次，$mb\in\mathbb Z$；核元 $c^2$ 作用为 $\eta^2$。
+\record{R-principalLattice}{This compact picture from L-induce and R-weights; linear parity comparison in Tan--Yao--Yu, sec. 3.2}{rankone.finiteCoverPrincipalSeries}
+\evidence{derived}
+\audit{覆盖次数固定为有限，故紧方向是周期 $2\pi m$ 的圆。在双覆盖上 genuine 当且仅当 $\eta=\pm i$；$\eta=-1$ 的奇整权主系列仍下降到线性底群。}
+\end{definition}
+
+\begin{lemma}[主系列的升降系数]\label{R-principalLadder}
+\uses{R-principalLattice}
+记 $D=\mathrm{diag}(1,-1)$，$S=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$，$J=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$。取 $X_+=D-iS$ 和 $X_-=D+iS$，则
+\[
+ dI(J)e_j=ij e_j,\qquad dI(X_+)e_j=(1+s+j)e_{j+2},\qquad
+ dI(X_-)e_j=(1+s-j)e_{j-2}.
+\]
+\record{R-principalLadder}{Direct differentiation of normalized right translation; compare the linear model in Tan--Yao--Yu, sec. 3.2}{rankone.principalLadder}
+\evidence{derived}
+\audit{逆时针旋转固定 $J$ 的符号。把 $a(t)$ 的对数参数换成根值 $2t$ 时必须同步换算 $s$。}
+\end{lemma}
+\begin{proofnote}{R-principalLadder}{complete}
+由 $[J,D]=2S$ 与 $[J,S]=-2D$，算子 $X_\pm$ 将权移至 $j\pm2$，每个新权空间一维。求常数只须在单位元求值，各 $e_j(1)=1$。沿 $D$ 求导给 $s+1$。记 $N$ 为右上角等于一的标准幂零矩阵；因 $S=2N+J$，且诱导函数在单位处沿 $N$ 的导数为零，沿 $S$ 的导数是 $ij$。分别取 $D-iS$ 与 $D+iS$ 即得两式。这里在秩一模型中微分，省去高秩正规化交织算子的标量选择。
+\end{proofnote}
+
+\begin{lemma}[Hermitian 型的相邻权比]\label{R-signatureRatio}
+\uses{R-principalLadder,AT-signature}
+设 $s\in\mathbb R$。取第一变量线性的 Hermitian 型，令 $h_j=(e_j,e_j)\in\mathbb R$。在代数紧有限部分，不变型逐一对应于满足下式的实序列，非等权向量相互正交：
+\[
+ (j+1+s)h_{j+2}=(j+1-s)h_j\qquad (j\in b+2\mathbb Z).
+\]
+当分母不为零且 $h_j\ne0$，相邻系数之比为 $(j+1-s)/(j+1+s)$。在可约壁上保留未除的等式。
+\record{R-signatureRatio}{Invariant form criterion from AT-signature; direct computation with R-principalLadder}{rankone.adjacentHermitianRatio}
+\evidence{derived}
+\audit{每个权的相对符号决定其惯性；整体正负须统一选择。实参数保证共轭标量等于原标量。}
+\end{lemma}
+\begin{proofnote}{R-signatureRatio}{complete}
+紧圆的不同酉特征由某个旋转区分，其上不变性迫使相应矩阵元为零。实 Lie 代数不变性推广到复化后是 $(Xv,w)+(v,\overline X w)=0$。在 $X=X_+$、$v=e_j$、$w=e_{j+2}$ 上代入升降系数就得等式。反向对角型满足这一等式及其共轭，所有非相邻的交叉项自动为零；$J$ 以纯虚系数作用。$J,X_+,X_-$ 张成复化 Lie 代数，故已验证全部不变条件。
+\end{proofnote}
+
+\begin{theorem}[实参数开区间与酉完备化]\label{R-complementaryInterval}
+\uses{R-signatureRatio}
+令 $\delta=\min_{j\in b+2\mathbb Z}|j+1|=1-|b|$。对 $\delta>0$，实参数下整个 $I(\eta,s)$ 的紧有限模具有正定不变型，当且仅当 $|s|<\delta$。在此区间该模不可约，其不变型唯一至实标量；正定型给连通覆盖 $E$ 的强连续酉完备化。对 $\delta=0$（奇整权格），正定型存在当且仅当 $s=0$。
+\record{R-complementaryInterval}{Derived from R-signatureRatio with the smooth compact model; AT-signature in multiplicity one}{rankone.complementaryInterval}
+\evidence{derived}
+\audit{参数域是实轴。纯虚轴另由归一化酉诱导处理。断言针对整个标准模，第一可约点处的不可约子商须分别检验。}
+\end{theorem}
+\begin{proofnote}{R-complementaryInterval}{complete}
+若 $|s|<\delta$，相邻权比处处为正且双向可逆。置 $h_b=1$，向两端递推给唯一正定型。所有升降系数均非零，作用从任一权线生成全模；任一非零代数子模内可用 $J$ 的多项式从有限权和取出其中一条权线，遂得不可约。若 $|s|>\delta$，在达到最小值的边，两系数异号，不能同时取两个正数；若 $|s|=\delta>0$，该边一系数为零另一非零，也无法正定。$\delta=s=0$ 时取全体 $h_j=1$。
+对上述正定型，当 $|j|$ 充分大时，相邻比值及其倒数的对数绝对值均至多为 $C/(1+|j|)$。求和可得 $h_j$ 至多多项式增长。因此对光滑紧图像上的 Fourier 级数，型由快速衰减系数绝对收敛地给出且连续。光滑函数的 Fourier 截断在光滑拓扑稠密；实 Lie 代数沿右平移的微分为连续微分算子，故其斜对称性延及全部光滑函数。沿每个一参数群对两个光滑向量的型求导得零。连通 $E$ 由指数元生成，所以群作用保型并按等距延拓到完备化。光滑向量轨道映射连续，等距性和稠密性给全空间强连续。此论证可用于有限覆盖而无须先证明其酉对偶分类。
+\end{proofnote}
+
+\begin{proposition}[第一个壁上的子模、商与半正定型]\label{R-complementaryWall}
+\uses{R-principalLadder,R-signatureRatio,R-complementaryInterval}
+设 $0<b<1$，$\delta=1-b$。在 $s=\delta$，权 $j\le b-2$ 的负端为不可约最高权子模，商为从 $b$ 起的不可约最低权模；在 $s=-\delta$，权 $j\ge b$ 的正端为最低权子模，商为以 $b-2$ 为最高权的模。两端情形的短正合列都不分裂，两个简单因子各自可酉化。$-1<b<0$ 时以 $-b$ 的结论反转全部紧权得到相应陈述。
+若 $b=0$，则 $s=1$ 时权 $j\le-2$ 与 $j\ge2$ 的两端直和为子模，商是平凡模；$s=-1$ 时平凡线是子模，商为两个端模的直和。若 $b=1$，则 $s=0$ 时奇权模自身是权 $j\le-1$、$j\ge1$ 两个不可约酉端模的直和。
+\record{R-complementaryWall}{Direct endpoint calculation; Tan--Yao--Yu, secs. 3.2--3.3 for the odd linear zero-parameter example}{rankone.complementaryEndpoints}
+\evidence{derived}
+\audit{壁上的可酉简单商与整个标准模的酉性分开。负 $b$ 的反射由矩阵外自同构实现，改变实际中心型。}
+\end{proposition}
+\begin{proofnote}{R-complementaryWall}{complete}
+当 $0<b<1$ 时唯一达到 $\delta$ 的边是 $(b-2,b)$。$s=\delta$ 时其向上系数为零，向下系数为 $2\delta$；$s=-\delta$ 时正好反向。其余边的两个系数均非零。由一维紧型和升降算子可得所列子模与商，且每条端链内由任一权生成全链。若有不变补空间，它必须含商所对应的各条原权线，但非零的横壁箭头会将其中一条送入子模，矛盾。用 $\mathrm{diag}(1,-1)$ 的共轭保上三角抛物和裂坐标，反转紧圆与其中心生成元；该自同构提升到通用覆盖并保存角周期子群，所以 $b$ 与 $-b$ 互换。
+对 $b=0$，两条特殊边是 $(-2,0),(0,2)$。逐一代入可见 $s=1$ 时从 $0$ 到两端的箭头非零，返回的箭头为零；$s=-1$ 时恰相反。$b=1,s=0$ 时 $(-1,1)$ 的两个箭头都为零，得到直和。
+为验证端模的酉性，先对其中每个简单商令被除去的权系数 $h_j=0$，在保留的连通权链内由一条正系数递推。内部比值均为正，壁上未除的等式恰允许上述零值，故在整个光滑紧图像上得到连续半正定不变型；多项式增长与群不变性沿用 R-complementaryInterval。除去根基并完备化就得到该商的酉表示。壁上的简单子模也可在相反参数作为简单商实现：每条链的相邻往返系数的乘积为 $s^2-(j+1)^2$，在 $s$ 与 $-s$ 相同。固定端点的一条权线并逐权缩放基，使沿链向外的一个系数匹配；乘积相等保证反向的系数也匹配。边界上多余的箭头在子模及商中均为零，故这给紧有限模同构。奇权零参数的两端可直接分别取相应投影的半正定型。
+\end{proofnote}
+
+\begin{corollary}[球面、奇权及 genuine 双覆盖的区别]\label{R-metaplecticComplement}
+\uses{R-complementaryInterval,R-complementaryWall,R-weights}
+基群的球面主系列取 $b=0$，其实参数互补系列在 $0<|s|<1$；零参数亦酉。第一正端点 $s=1$ 的球面商是平凡表示。基群的奇权主系列 $b=1$ 没有非零实参数的互补区间。对 metaplectic 双覆盖，$\eta=\pm i$ 分别取 $b=\pm\tfrac12$；两种真正中心型的互补系列均在 $0<|s|<\tfrac12$，零参数也正定。在 $s=\tfrac12$，$b=\tfrac12$ 的简单商最低权为 $\tfrac12$，子模最高权为 $-\tfrac32$；$b=-\tfrac12$ 的简单商最高权为 $-\tfrac12$，子模最低权为 $\tfrac32$。这些子商的覆盖核仍作用为 $-1$。
+\record{R-metaplecticComplement}{Specialization of the real finite-cover calculation; compare AT12, sec. 6 for order-four root elements}{rankone.metaplecticComplementaryTest}
+\evidence{derived}
+\audit{这是实群及其指定双覆盖的归一化实参数。AT-complexRankOne 讨论另一实 Lie 群 $SL(2,\mathbb C)$。此处一维紧型的递推只检查一个根方向，不能据此推出高秩标准模酉性或 FPP 内部分类。}
+\end{corollary}
+\begin{proofnote}{R-metaplecticComplement}{complete}
+有限核酉字符确定紧型格。把 $b=0,1,\tfrac12,-\tfrac12$ 代入 $\delta=1-|b|$ 得四种范围。双覆盖的正端点 $b=\tfrac12$ 只有 $(-\tfrac32,\tfrac12)$ 这一条壁边；反转紧权即得另一个中心型。子模和商的中心作用继承自母模，$\eta^2=-1$ 保证二者均 genuine。整个端点诱导的正定性则由 R-signatureRatio 的未除等式排除。
+\end{proofnote}
+
+\begin{theorem}[双覆盖第一壁的签名分次]\label{R-genuineSignatureWall}
+\uses{R-signatureRatio,R-complementaryWall}
+取 $\eta=i$，令 $s$ 在 $\tfrac12$ 附近实解析变化，令 $h_{1/2}(s)=1$。以 $u=s-\tfrac12$ 为有向局部参数，对归一化型按 $u$ 的消失阶取 Jantzen 滤过。第零分次恰含权 $j=\tfrac12+2n$、$n\ge0$，其首项型正定。第一次分次恰含 $j\le-\tfrac32$ 的全部允许权，其首项型负定；以后各层为零。因而 $0<s<\tfrac12$ 时所有权的签名系数为 $1$，在 $\tfrac12<s<\tfrac32$ 时上端为 $1$，下端为 $\zeta$，其中 $\zeta$ 表示单个负方向。$\eta=-i$ 时反转紧权得到结果。
+\record{R-genuineSignatureWall}{Rank-one evaluation of vanishing orders; comparison with ALTV 14.8 and Davis--Vilonen DV-M 1.2}{rankone.genuineJantzenTest}
+\evidence{derived}
+\audit{用 AT-crossSignature 的递增参数首项约定。此覆盖的代数递推给出消失阶和惯性；要把分次识别为 HD-jantzen 的纯 Hodge 模，还须构造相应 genuine 等变局部系统、正变形和极化比较。}
+\end{theorem}
+\begin{proofnote}{R-genuineSignatureWall}{complete}
+将 R-signatureRatio 用于 $j=-\tfrac32$ 可得
+\[
+ h_{-3/2}(s)=\frac{1/2-s}{1/2+s}.
+\]
+其关于 $u$ 的一次系数为 $-1$。向正端递推及沿负端从 $-\tfrac32$ 向外递推时不再遇到零分母或零分子；在第一壁这些因子的值均为正。因此对每条上端权线，其型为正的解析单位；对每条下端权线，其型为 $u$ 乘以负的解析单位。每个紧型一维且彼此正交，故按整除 $u^k$ 定义的特殊纤维滤过逐权计算即可；允许变形向量时也不能提高非零权分量首项的消失阶。上端无零点，下端仅一阶零点，遂得上述两层和各层首项符号。到下一个可约候选值 $\tfrac32$ 之前全体递推因子未再变号，故惯性在该开区间恒定。此计算直接检验一次消失跨墙交换正负；高秩的多维重数空间仍须比较各阶初始型。
+\end{proofnote}
+
+\section{实秩一离散系列的紧谱}\label{sec:R-su21BlattnerFan}
+\begin{example}[两个离散参数的全部紧型]\label{R-su21BlattnerFan}
+\uses{Q-su21BottomWeights,Q-blattnerPartitions,Q-borelDiscreteSeries}
+在 $SU(2,1)$ 固定紧正根 $e_1-e_2$。对正序 $1>2>3$ 与 $1>3>2$ 各取 $\lambda=\rho$ 的离散系列，用 Blattner 公式。第一支紧最高权为 $B+a(e_1-e_3)$，$B=e_1+e_2-2e_3$，$a$ 非负整数。第二支为 $B+a(e_1-e_3)+b(e_3-e_2)$，$B=e_1-e_2$，$a,b$ 非负整数。两支非零重数均为一。
+\record{R-su21BlattnerFan}{KV 5.106--108, 11.178; evaluation for SU(2,1)}{rankOne.su21BlattnerSpectrum}
+\evidence{derived}
+\audit{中心参数同全 Weyl 轨道。}
+\end{example}
+
+\begin{proofnote}{R-su21BlattnerFan}{complete}
+记紧反射为 $s=(12)$，$\rho_c=(e_1-e_2)/2$。每室的两个非紧正根 $\alpha,\beta$ 线性独立，分拆数是其非负整锥的示性函数。置 $\mu=B+a\alpha+b\beta$，两组非紧根各构成 $A_2$ 根格整基。恒等项取 $(a,b)$；对紧整权 $\mu$，反射使 $\mu+\rho_c$ 改变紧根的整数倍，故两项在同一根格陪集。若 $a,b$ 不是一对整数，两项均无贡献。第一室 $\alpha=e_1-e_3,\beta=e_2-e_3$，$s$ 交换两根且 $s(B+\rho_c)-(B+\rho_c)=-\alpha+\beta$，故反射项取 $(b-1,a+1)$。紧占优即 $a\ge b$。整点处若 $b\ge1$ 两项相消，若 $b<0$ 两项皆零，只剩 $b=0,a\ge0$。第二室 $\alpha=e_1-e_3,\beta=e_3-e_2$，反射送两根到对方的负根，$s(B+\rho_c)-(B+\rho_c)=-3(\alpha+\beta)$。反射项取 $(-3-b,-3-a)$，紧占优要求 $a+b+2\ge0$，不可能两坐标均非负。因此只剩恒等项。
+\end{proofnote}
+
+
+\begin{corollary}[紧最高权的渐近方向]\label{R-su21AsymptoticK}
+\uses{R-su21BlattnerFan}
+取实际紧最高权 $\mu_i$ 和 $t_i\to0^+$，则 $t_i\mu_i$ 的所有收敛极限，对两支分别组成 $\mathbb R_{\ge0}(e_1-e_3)$ 与 $\mathbb R_{\ge0}(e_1-e_3)+\mathbb R_{\ge0}(e_3-e_2)$。
+\record{R-su21AsymptoticK}{Scaling limits of the computed K-types}{rankOne.su21AsymptoticK}
+\evidence{derived}
+\audit{这两个集合位于紧环面的实权空间，与轨道循环及稳定子纤维的比较需额外定理。}
+\end{corollary}
+
+\begin{proofnote}{R-su21AsymptoticK}{complete}
+固定平移 $B$ 经缩放趋于零。根独立，故其张成空间上的坐标连续，非负系数的极限仍非负。反之把非负系数乘整数 $N$ 后分别取整，取前条相应紧型再除以 $N$，即逼近给定组合。
+\end{proofnote}
+
+
+\section{球主系列的反向积分与首项系数}\label{sec:R-sphericalC}
+
+\begin{lemma}[反幂零积分的球标量]\label{R-sphericalC}
+\uses{R-product,R-principalLattice}
+对 $SL_2(\mathbb R)$ 取 $a(t)=\operatorname{diag}(e^t,e^{-t})$，$\rho(\log a(t))=t$。球向量 $f_s$ 属 $I(1,s)$，在 $K$ 上恒为一，左乘 $a(t)$ 时乘 $e^{(1+s)t}$。反幂零群取 $\bar n(x)=\left(\begin{smallmatrix}1&0\\x&1\end{smallmatrix}\right)$，取 Lebesgue 测度 $dx$。反向积分的球标量为
+\[
+ c_{dx}(s)=\int_{\mathbb R} f_s(\bar n(x))\,dx
+ =\sqrt\pi\,\frac{\Gamma(s/2)}{\Gamma((1+s)/2)} .
+\]
+左边绝对收敛恰当且仅当 $\operatorname{Re}s>0$。右边给出亚纯延拓，在非正偶数处有一阶极点，在负奇数处有一阶零点。
+\record{R-sphericalC}{Direct opposite-unipotent integral in the compact picture; Euler beta integral}{rankone.sphericalCIntegral}
+\evidence{derived}
+\audit{测度取 $dx$ 时 $c_{dx}(1)=\pi$。若约定 $c(\rho)=1$，应将此积分的测度取为 $dx/\pi$。}
+\end{lemma}
+\begin{proofnote}{R-sphericalC}{complete}
+设 $g$ 的下行为 $(c,d)$，则 $\operatorname{Im}(gi)=(c^2+d^2)^{-1}$，故 $f_s(g)=(c^2+d^2)^{-(1+s)/2}$。代 $\bar n(x)$ 得 $(1+x^2)^{-(1+s)/2}$。其绝对值在无穷远与 $|x|^{-1-\operatorname{Re}s}$ 同阶。取对称两半并代 $u=x^2$，积分化为 $\int_0^\infty u^{-1/2}(1+u)^{-(1+s)/2}\,du=B(1/2,s/2)$，得所列 Gamma 商。Gamma 函数在非正整数处有一阶极点且无零点，分子与分母的极点不重合。
+\end{proofnote}
+
+\begin{proposition}[球函数的 Harish--Chandra 首项]\label{R-sphericalAsymptotic}
+\uses{R-sphericalC}
+取 $dk=du/(2\pi)$ 为紧圆概率测度，以 $\phi_s(g)=\int_K f_s(kg)\,dk$ 定义双紧不变球函数，$\phi_s(1)=1$。当 $\operatorname{Re}s>0$ 时，
+\[
+ \lim_{t\to+\infty}e^{(1-s)t}\phi_s(a(t))=c_{dx}(s)/\pi .
+\]
+故此处首项规范的 $c$ 函数为 $c_{dx}/\pi$。
+\record{R-sphericalAsymptotic}{Direct asymptotic of the rank-one compact integral}{rankone.sphericalLeadingC}
+\evidence{derived}
+\audit{在虚轴上不能直接用这一个极限识别首项；两个 Weyl 指数可能有相同实部。}
+\end{proposition}
+\begin{proofnote}{R-sphericalAsymptotic}{complete}
+$r(u)a(t)$ 下行为 $(e^t\sin u,e^{-t}\cos u)$。被积函数有周期 $\pi$，在 $(-\pi/2,\pi/2)$ 内依次代 $x=\tan u$ 和 $y=e^{2t}x$，得到
+\[
+ e^{(1-s)t}\phi_s(a(t))=\frac1\pi\int_{\mathbb R}
+ (1+y^2)^{-(1+s)/2}(1+e^{-4t}y^2)^{(s-1)/2}\,dy .
+\]
+复幂均取正数的实对数。对 $t\ge0$、$\operatorname{Re}s\ge1$，绝对值以 $(1+y^2)^{-1}$ 为界；对 $0<\operatorname{Re}s<1$ 以 $(1+y^2)^{-(1+\operatorname{Re}s)/2}$ 为界。支配收敛将极限还原为前引理的积分。
+\end{proofnote}
+
+\begin{proposition}[紧有限球族上的归一化 Weyl 交织]\label{R-sphericalNormalizedIntertwiner}
+\uses{R-sphericalC,R-principalLadder}
+令 $w=r(\pi/2)$，在 $\operatorname{Re}s>0$ 定义 $A_s f(g)=\int_{\mathbb R}f(\bar n(x) w g)\,dx$。该算子从 $I(1,s)$ 交织到 $I(1,-s)$，在球向量上 $A_s f_s=c_{dx}(s)f_{-s}$。置 $M_s=c_{dx}(s)^{-1}A_s$，则紧权 $j=\pm2n$（$n\ge0$）的标量为
+\[
+ m_{\pm2n}(s)=\prod_{k=0}^{n-1}\frac{2k+1-s}{2k+1+s}.
+\]
+这些有限乘积给紧有限族的逐权亚纯延拓，$M_{-s}M_s=1$ 为亚纯恒等式。未归一化的复合标量则为 $c_{dx}(-s)c_{dx}(s)$。
+\record{R-sphericalNormalizedIntertwiner}{Rank-one integral and compact-type ladder; compare the odd family in L-wallInvolution}{rankone.sphericalNormalizedIntertwiner}
+\evidence{derived}
+\audit{对固定有限覆盖 $E$，全提升紧群的平凡型要求诱导端 $\eta=1$。此时整族通过底群，反幂零群按单连通提升、$dx$ 不变。非平凡核字符的真正表示没有这个平凡紧型。这些标量尚未固定整个群的 Haar 或 Plancherel 反演常数。}
+\end{proposition}
+\begin{proofnote}{R-sphericalNormalizedIntertwiner}{complete}
+对固定 $g$ 右平移后的光滑诱导函数，其在紧群上的绝对值有界，故前引理的可积函数乘上常数控制反幂零积分。在紧集内变动 $g$ 及作有限次右微分时，也由相应紧图像半范数给出统一界，因此可逐次微分。先记 $J_s f(g)=\int f(\bar n(x)g)\,dx$。左乘 $\bar n(y)$ 只平移 $x$；因 $\bar n(x)a(t)=a(t)\bar n(e^{2t}x)$，$J_s f(a(t)g)=e^{(s-1)t}J_s f(g)$。改在 $w g$ 求值后左协变指数为 $1-s$，且左侧幂零群回到 $N$，有限 Levi 作用仍平凡。积分与右平移交换。球向量在右乘 $w$ 时不变，故在单位处得到 $c_{dx}(s)$。归一化后权零标量为一。交织升降算子给 $(1+j+s)m_{j+2}=(1+j-s)m_j$；从权零分别向正负偶权递推得公式，参数取一般值后按亚纯函数延拓。每一有限权和只需有限多个标量，交换 $s$ 与 $-s$ 两乘积互逆。此证明没有把紧有限向量的逐项延拓提升成所有光滑向量的算子拓扑结论。
+\end{proofnote}
+
+\section{对称空间的径向 Laplace 算子与零参数球函数}\label{sec:R-radialMetric}
+
+\begin{proposition}[正 Weyl 室中的不变 Laplace 算子]\label{R-radialMetric}
+\uses{S-kakHaar,S-weight,S-cartanProjection}
+设 $G/K$ 为连通非紧型 Riemann 对称空间；取各不可约因子标准度量的正倍数及其正交直和。平坦 $\mathfrak a$ 带相应 Euclidean 度量。对 $K$ 不变光滑函数 $f$ 置 $u(H)=f(\exp(H)K)$，$\partial_{\alpha^\sharp}$ 为度量对偶向量的方向导数。取 $\Delta=\operatorname{div}\nabla$，在开正室中
+\[
+ (\Delta f)(\exp H K)=\Delta_{\mathfrak a}u(H)+
+ \sum_{\alpha\in\Sigma^+}m_\alpha\coth\alpha(H)\,\partial_{\alpha^\sharp}u(H).
+\]
+每个限制正根分别计其重数，可倍根也在和中。
+\record{R-radialMetric}{Direct divergence calculation from the root-block Jacobian in Wallach I, Lem. 2.4.2}{rankone.symmetricRadialLaplacian}
+\evidence{derived}
+\audit{此处作用于 $G/K$ 上的 $K$ 不变函数。群共轭特征标的 Cartan 径向部分使用另一轨道与分母，见 \ref{C-radial}。}
+\end{proposition}
+
+\begin{proofnote}{R-radialMetric}{complete}
+在平坦上，$H$ 方向的切向量按左平移回原点正是 $\mathfrak a$ 的向量。角方向来自 $\mathfrak k$ 的作用，左移后在 $\mathfrak p$ 中属于各非零限制根对应的方向，与 $\mathfrak a$ 正交。因而两个径向函数的梯度内积就是平坦上梯度的内积。取支撑于正则室内部的径向测试函数 $v$。按前项的 $KAK$ 公式，Green 公式两侧约去同一测度常数，右边成为 $-\int\langle\nabla u,\nabla v\rangle J\,dH$，其中 $J(H)=\prod_{\alpha>0}\sinh(\alpha(H))^{m_\alpha}$。在室内分部积分得到 $J^{-1}\operatorname{div}(J\nabla u)$；逐根求 $\log J$ 的导数即得公式。任一室内紧支撑测试函数可沿极坐标延为正则集上的径向测试函数，故此等式逐点成立。
+\end{proofnote}
+
+
+\begin{corollary}[秩一光滑球解在原点的归一化]\label{R-radialOrigin}
+\uses{R-radialMetric}
+实秩一时选正向单位向量 $H_0\in\mathfrak a$，置 $n=1+\sum_{\alpha>0}m_\alpha=\dim(G/K)$。若 $\Delta f=\lambda f$，$f$ 为光滑径向函数且 $f(eK)=1$，则其偶函数 $u(t)=f(\exp(tH_0)K)$ 满足 $u'(0)=0$ 及 $u''(0)=\lambda/n$。该初值在光滑径向类中至多给一个解。
+\record{R-radialOrigin}{Radial divergence and regularity at the origin; direct argument}{rankone.regularRadialOrigin}
+\evidence{derived}
+\audit{使用弧长参数；改用非单位 $H$ 时沿 $tH$ 的二阶导数多出 $\|H\|^2$。这里只断言归一解的唯一性。}
+\end{corollary}
+
+\begin{proofnote}{R-radialOrigin}{complete}
+Weyl 反射给偶性。置 $J(t)=\prod_{\alpha>0}\sinh(t\alpha(H_0))^{m_\alpha}$，则 $J(t)=c t^{n-1}(1+O(t^2))$，$c>0$。正半轴上方程为 $(Ju')'=\lambda Ju$。光滑性及 $u'(0)=0$ 使原点边界项为零，故 $u'(t)=\lambda J(t)^{-1}\int_0^t J(r)u(r)\,dr$。将上式除以 $t$ 并取极限给出断言。两个解之差 $w$ 在零点为零。在充分小的区间，$J(r)/J(t)\le C(r/t)^{n-1}$ 对 $0<r<t$ 一致，故 $\sup_{[0,t]}|w|\le C|\lambda|t^2\sup_{[0,t]}|w|/(2n)$；缩小 $t$ 迫使差为零。离开原点以常微分方程唯一性延拓。
+\end{proofnote}
+
+
+\begin{theorem}[零参数球函数的临界衰减与可积指数]\label{R-xiCritical}
+\uses{R-sphericalAsymptotic,S-kakHaar}
+取 $G=SL_2(\mathbb R)$、$a(t)=\operatorname{diag}(e^t,e^{-t})$，$\Xi=\phi_0$ 用紧圆概率测度定义。则当 $t\to+\infty$，
+\[
+ \Xi(a(t))=e^{-t}\left(\frac4\pi\,t+O(1)\right).
+\]
+因此对有限 $p>0$，$\Xi\in L^p(G)$ 当且仅当 $p>2$。
+\record{R-xiCritical}{Critical rank-one compact integral and Cartan integration; direct estimate}{rankone.sphericalCriticalDecay}
+\evidence{derived}
+\audit{对有限中央覆盖，拉回改变 Haar 的常数而保留此临界指数。无限离散核的全群 Haar 在同一底部开集上有无穷多个等测度的提升；所拉回的非零连续函数在全群不属于任何有限 $L^p$，模核积分才恢复原式。}
+\end{theorem}
+
+\begin{proofnote}{R-xiCritical}{complete}
+前项证明中两次实变量代换在 $s=0$ 及每个有限 $t$ 仍成立。记 $R=e^{2t}$，则 $e^t\Xi(a(t))$ 是 $2/\pi$ 乘以 $\int_0^\infty[(1+y^2)(1+y^2/R^2)]^{-1/2}\,dy$。区间 $[0,1]$ 的积分至多为一，$[R,\infty)$ 上用 $R/y^2$ 控制亦至多为一。在 $[1,R]$，被积函数比 $1/y$ 小，两者之差至多为 $(y^{-2}+(y/R)^2)/(2y)$，因为 $0\le1-(1+x)^{-1/2}\le x/2$ 且两个因子均在 $[0,1]$。这一误差的积分一致有界，主项为 $\log R=2t$。唯一限制正根在 $tH$ 的值是 $2t$，重数一，故 Haar 径向密度为常数乘 $\sinh(2t)dt$。原点附近光滑；无穷端的积分与 $\int_1^\infty t^p e^{(2-p)t}dt$ 同敛散。这也排除了端点 $p=2$。
+\end{proofnote}
+

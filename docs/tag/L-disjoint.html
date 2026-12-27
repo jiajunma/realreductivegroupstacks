@@ -9,6 +9,17 @@
 <p><strong>适用边界与待核项：</strong>改用未标准化抛物时取紧共轭。仅比较实部无法分辨不同的酉字符。</p>
 </div><aside class="proof" id="proof:L-disjoint"><h3>文献证明 · <a href="L-disjoint.html">L-disjoint</a></h3>
 <p>采用 Wallach I 5.4.3 的系数比较。在两个同构的不可约商中识别同一向量，分别取到两标准模的提升。利用 5.3.4 对严格室方向的非零首项以及闭室增长界，先恢复指数实部和使其严格为正的标准裂分量。对射线参数变化比较复指数；即使实部已相同，非平凡的虚频率在连续射线上也不会给同一非零常数极限。最后对变化的 Levi 微分算子和紧变量比较首项矩阵系数，恢复 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math> 的同构类。选择这种系数法可将参数分离用于分类的最后一步，而无需假定分类双射。提取非消失首项、选择能同时比较的提升均使用原文 5.4.3，故仅列作该证明的文献路线。</p>
-</aside><footer><p>来源 <a href="../book.html#source-cd3267476c7df1e59720">Wallach I, 5.4.1(3) and proof 5.4.3; Langlands-lib, langlandsDisjointnessFromInputs</a> · 拟用名 <code>induction.disjoint</code></p><p class="prerequisites"><b>直接前项</b> <a href="L-cyclicImage.html">L-cyclicImage</a>、<a href="L-growth.html">L-growth</a></p><p class="dependents"><b>用作前项的条目</b> <a href="L-planeLineDual.html">L-planeLineDual</a>、<a href="L-classify.html">L-classify</a></p><p class="mentions"><b>文中引用者</b> <a href="L-planeLineDual.html">L-planeLineDual</a></p><nav aria-label="条目导航"><a href="L-extremal.html" rel="prev">上一项 L-extremal</a> · <a href="L-planeLineDual.html" rel="next">下一项 L-planeLineDual</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-cd3267476c7df1e59720">Wallach I, 5.4.1(3) and proof 5.4.3; Langlands-lib, langlandsDisjointnessFromInputs</a> · 拟用名 <code>induction.disjoint</code></p><p class="prerequisites"><b>直接前项</b> <a href="L-cyclicImage.html">L-cyclicImage</a>、<a href="L-growth.html">L-growth</a></p><p class="dependents"><b>用作前项的条目</b> <a href="L-planeLineDual.html">L-planeLineDual</a>、<a href="L-classify.html">L-classify</a></p><p class="mentions"><b>文中引用者</b> <a href="L-planeLineDual.html">L-planeLineDual</a></p><nav aria-label="条目导航"><a href="L-extremal.html" rel="prev">上一项 L-extremal</a> · <a href="L-planeLineDual.html" rel="next">下一项 L-planeLineDual</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{theorem}[由首项分离标准数据]\label{L-disjoint}
+\uses{L-cyclicImage,L-growth}
+固定同一正室与标准裂环面。若两组标准数据的反向交织像同构，则两抛物相同，复指数相等，且 $M$ 表示等价。沿闭室比较增长上界与非零首项以恢复实指数及其所在面，再比较该面上的系数以识别 Levi 表示与虚部。
+\record{L-disjoint}{Wallach I, 5.4.1(3) and proof 5.4.3; Langlands-lib, langlandsDisjointnessFromInputs}{induction.disjoint}
+\evidence{source}
+\audit{改用未标准化抛物时取紧共轭。仅比较实部无法分辨不同的酉字符。}
+\end{theorem}
+
+\begin{proofnote}{L-disjoint}{reference}
+\uses{L-growth,L-cyclicImage}
+采用 Wallach I 5.4.3 的系数比较。在两个同构的不可约商中识别同一向量，分别取到两标准模的提升。利用 5.3.4 对严格室方向的非零首项以及闭室增长界，先恢复指数实部和使其严格为正的标准裂分量。对射线参数变化比较复指数；即使实部已相同，非平凡的虚频率在连续射线上也不会给同一非零常数极限。最后对变化的 Levi 微分算子和紧变量比较首项矩阵系数，恢复 $\sigma$ 的同构类。选择这种系数法可将参数分离用于分类的最后一步，而无需假定分类双射。提取非消失首项、选择能同时比较的提升均使用原文 5.4.3，故仅列作该证明的文献路线。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

@@ -9,6 +9,17 @@
 <p><strong>适用边界与待核项：</strong>BK 原文核到的是有限张成。这里不要求乘法单射，不取消有限空间 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>，也不使用群上 Osborne 特征标恒等式。</p>
 </div><aside class="proof" id="proof:H-osborneFactor"><h3>文献证明 · <a href="H-osborneFactor.html">H-osborneFactor</a></h3>
 <p>采用 BK 定理 4.3 证明中引用的 Osborne 包络代数分解。它控制的是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle mathvariant="fraktur"><mi>𝔫</mi></mstyle><annotation encoding="application/x-tex">\mathfrak n</annotation></semantics></math> 与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle mathvariant="fraktur"><mi>𝔨</mi></mstyle><annotation encoding="application/x-tex">\mathfrak k</annotation></semantics></math> 之间尚需的有限多个方向。单靠 PBW 把 Iwasawa 基排序，中间会留下任意次数的裂方向单项式；将它们模中心约减到有限空间是此文献输入的内容。</p>
-</aside><footer><p>来源 <a href="../book.html#source-6fa6c1c158b398c490c7">Bernstein--Krotz 0812.1684v3, proof of Thm. 4.3, p. 22; cites Wallach I, Prop. 3.7</a> · 拟用名 <code>modules.osborneFiniteSpan</code></p><p class="prerequisites"><b>直接前项</b> <a href="S-kan.html">S-kan</a>、<a href="H-pair.html">H-pair</a></p><p class="dependents"><b>用作前项的条目</b> <a href="H-finiteness.html">H-finiteness</a></p><nav aria-label="条目导航"><a href="H-centralFiber.html" rel="prev">上一项 H-centralFiber</a> · <a href="H-finiteness.html" rel="next">下一项 H-finiteness</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-6fa6c1c158b398c490c7">Bernstein--Krotz 0812.1684v3, proof of Thm. 4.3, p. 22; cites Wallach I, Prop. 3.7</a> · 拟用名 <code>modules.osborneFiniteSpan</code></p><p class="prerequisites"><b>直接前项</b> <a href="S-kan.html">S-kan</a>、<a href="H-pair.html">H-pair</a></p><p class="dependents"><b>用作前项的条目</b> <a href="H-finiteness.html">H-finiteness</a></p><nav aria-label="条目导航"><a href="H-centralFiber.html" rel="prev">上一项 H-centralFiber</a> · <a href="H-finiteness.html" rel="next">下一项 H-finiteness</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{lemma}[包络代数的 Osborne 有限分解]\label{H-osborneFactor}
+\uses{S-kan,H-pair}
+在 BK 定理 4.3 的实约化线性群范围，取与 Iwasawa 分解相容的极小幂零代数 $\mathfrak n$，令 $Z=Z(U(\mathfrak g))$。存在有限维线性子空间 $D\subset U(\mathfrak g)$，使 $U(\mathfrak n)\otimes D\otimes Z\otimes U(\mathfrak k)\to U(\mathfrak g)$ 的有序乘法满射。
+\record{H-osborneFactor}{Bernstein--Krotz 0812.1684v3, proof of Thm. 4.3, p. 22; cites Wallach I, Prop. 3.7}{modules.osborneFiniteSpan}
+\evidence{source}
+\audit{BK 原文核到的是有限张成。这里不要求乘法单射，不取消有限空间 $D$，也不使用群上 Osborne 特征标恒等式。}
+\end{lemma}
+
+\begin{proofnote}{H-osborneFactor}{reference}
+\uses{S-kan}
+采用 BK 定理 4.3 证明中引用的 Osborne 包络代数分解。它控制的是 $\mathfrak n$ 与 $\mathfrak k$ 之间尚需的有限多个方向。单靠 PBW 把 Iwasawa 基排序，中间会留下任意次数的裂方向单项式；将它们模中心约减到有限空间是此文献输入的内容。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

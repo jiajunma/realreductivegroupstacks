@@ -1,4 +1,7 @@
 """Split a Blueprint reader into static tag pages without reserializing MathML."""
+import os
+from preview import render
+from tex_source import snippets
 import hashlib
 import json
 import re
@@ -10,6 +13,8 @@ from lxml import html
 
 root = Path(__file__).resolve().parent
 out = root / 'docs'
+tex = snippets()
+render(os.environ.get('PANDOC', 'pandoc'), out / 'book.html')
 reader = (out / 'book.html').read_text(encoding='utf8')
 doc = html.fromstring(reader)
 digest = doc.xpath('//meta[@name="blueprint-source"]/@content')[0]
@@ -50,6 +55,8 @@ def extract(kind, prefix):
 
 articles = extract('article', '')
 proofs = extract('aside', 'proof:')
+if articles.keys() != tex.keys():
+    raise ValueError('TeX and rendered tag sets differ')
 if not proofs.keys() <= articles.keys() or len(set(k.lower() for k in articles)) != len(articles):
     raise ValueError('orphan proof or tag collision')
 
@@ -105,6 +112,7 @@ for node in doc.xpath('//span[@class="reader-scope"] | //article'):
     statement, footer = articles[tag].split('<footer>')
     block = statement + proofs.get(tag, '') + '<footer>' + footer
     block = re.sub(r'href="#([^"]+)"', route, block)
+    block += '<details><summary>查看 TeX 源码</summary><pre><code>'+escape(tex[tag])+'</code></pre></details>'
     files['tag/'+tag+'.html'] = page('tag/'+tag+'.html', tag+' '+title, '<nav>'+trail+'</nav>'+block)
     search.append([tag, title, caption, ' '.join([node.get('data-name'),node.get('data-source'),
                     chapter,section,plain(node.find('div')),plain(html.fromstring(proofs[tag])) if tag in proofs else ''])])

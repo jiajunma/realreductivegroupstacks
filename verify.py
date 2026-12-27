@@ -3,9 +3,15 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 import json
 from lxml import html
+from preview import source_digest, SRC
+from tex_source import snippets
 
 root = Path(__file__).resolve().parent/'docs'
-tags = json.loads((root/'tags.json').read_text(encoding='utf8'))['tags']
+manifest = json.loads((root/'tags.json').read_text(encoding='utf8'))
+assert source_digest(SRC) == manifest['tex_sha256']
+tags = manifest['tags']
+tex = snippets()
+assert tags.keys() == tex.keys()
 anchors = {}
 links = []
 content = {}
@@ -24,6 +30,7 @@ for path in sorted(root.rglob('*.html')):
         assert listed == [f'tag/{tag}.html' for tag in tags]
         continue
     if path.name != 'book.html':
+        assert doc.xpath('string(//details/pre/code)') == tex[path.stem], path
         assert doc.xpath('//article/@id') == [path.stem]
         assert doc.xpath('//aside/@id') == (['proof:'+path.stem] if tags[path.stem]['proof'] else [])
     for node in doc.xpath('//article | //aside'):

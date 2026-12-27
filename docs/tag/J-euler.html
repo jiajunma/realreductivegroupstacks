@@ -9,6 +9,16 @@
 <p><strong>适用边界与待核项：</strong>Q-euler 计算上同调诱导的逐紧型交错和。</p>
 </div><aside class="proof" id="proof:J-euler"><h3>完整证明 · <a href="J-euler.html">J-euler</a></h3>
 <p>紧群的有限维外幂是有限个简单类型之和。Schur 引理给出每个 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mo>Hom</mo><mi>K</mi></msub><annotation encoding="application/x-tex">\operatorname{Hom}_K</annotation></semantics></math> 空间的维数为两侧重数乘积之和，容许性使它有限。复形的长度至多为切商维数。若 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>B</mi><mi>j</mi></msup><annotation encoding="application/x-tex">B^j</annotation></semantics></math> 是上边缘空间，取核及像的两个短正合列给 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>dim</mo><msup><mi>C</mi><mi>j</mi></msup><mo>=</mo><mo>dim</mo><msup><mi>B</mi><mi>j</mi></msup><mo>+</mo><mo>dim</mo><msup><mi>H</mi><mi>j</mi></msup><mo>+</mo><mo>dim</mo><msup><mi>B</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\dim C^j=\dim B^j+\dim H^j+\dim B^{j+1}</annotation></semantics></math>。逐次乘以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>j</mi></msup><annotation encoding="application/x-tex">(-1)^j</annotation></semantics></math> 求和，边缘项两两抵消，即得公式。这只用紧型数据，避开了先求不可约模分类再计算上同调。</p>
-</aside><footer><p>来源 <a href="../book.html#source-4ea37889027f3b5b0025">Wallach I, 6.1; Euler characteristic of the complex</a> · 拟用名 <code>relative.euler</code></p><p class="prerequisites"><b>直接前项</b> <a href="J-basic.html">J-basic</a></p><p class="dependents"><b>用作前项的条目</b> <a href="J-poincare.html">J-poincare</a></p><nav aria-label="条目导航"><a href="J-basic.html" rel="prev">上一项 J-basic</a> · <a href="J-componentInvariants.html" rel="next">下一项 J-componentInvariants</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-4ea37889027f3b5b0025">Wallach I, 6.1; Euler characteristic of the complex</a> · 拟用名 <code>relative.euler</code></p><p class="prerequisites"><b>直接前项</b> <a href="J-basic.html">J-basic</a></p><p class="dependents"><b>用作前项的条目</b> <a href="J-poincare.html">J-poincare</a></p><nav aria-label="条目导航"><a href="J-basic.html" rel="prev">上一项 J-basic</a> · <a href="J-componentInvariants.html" rel="next">下一项 J-componentInvariants</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{proposition}[Euler 数只需有限个紧型]\label{J-euler}
+\uses{J-basic}
+设 $\mathfrak g/\mathfrak k$ 有限维且 $V$ 容许。所有上同调有限维，其 Euler 数等于 $\sum_j(-1)^j\sum_\tau[\bigwedge^j(\mathfrak g/\mathfrak k):\tau][V:\tau]$。内和只需外幂实际出现的紧型。
+\record{J-euler}{Wallach I, 6.1; Euler characteristic of the complex}{relative.euler}
+\evidence{derived}
+\audit{Q-euler 计算上同调诱导的逐紧型交错和。}
+\end{proposition}
+
+\begin{proofnote}{J-euler}{complete}
+紧群的有限维外幂是有限个简单类型之和。Schur 引理给出每个 $\operatorname{Hom}_K$ 空间的维数为两侧重数乘积之和，容许性使它有限。复形的长度至多为切商维数。若 $B^j$ 是上边缘空间，取核及像的两个短正合列给 $\dim C^j=\dim B^j+\dim H^j+\dim B^{j+1}$。逐次乘以 $(-1)^j$ 求和，边缘项两两抵消，即得公式。这只用紧型数据，避开了先求不可约模分类再计算上同调。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

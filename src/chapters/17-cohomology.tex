@@ -1,0 +1,794 @@
+\chapter{上同调诱导的次数、紧型与酉性}
+本章先在连通线性实约化群上做构造。给定 Levi 模，\ref{Q-directions} 固定左右导函子，\ref{Q-rangeParameters}、\ref{Q-weakGood} 和 \ref{Q-fair} 判断能否只取中度数。取特征标先用 \ref{Q-eulerDistribution} 形成交错和。取一维酉字符时，\ref{Q-AqDefinition}、\ref{Q-AqSpectrum} 和 \ref{Q-reductiveCharacter} 把输入转为实际模、底层紧型和基本 Cartan 上的特征标。\ref{Q-AqCohomology} 解释它们为何出现在有非零相对上同调的酉表示分类中。
+
+也可从几何进入。先由 \ref{Q-geoAdjoint} 定义右伴随，\ref{Q-geometricAveraging} 解释几何积分和移位，以 \ref{Q-geoToClassical} 比较经典右导函子，再读 \ref{Q-standardCohomology} 的全旗标准直像和 \ref{Q-partialFlagComparison} 的部分旗纤维公式。前者计算给定轨道的层上同调，后者将给定 Levi 输入诱导到全群。二者的紧群变化、扭转和移位在 \ref{Q-AqRankOneComparison} 交汇。非 Borel 的完整算例见 \ref{Q-su21PartialCharacter}。
+
+本章中 $\mathfrak q=\mathfrak l+\mathfrak u$ 是复 Lie 代数的 $\theta$ 稳定抛物，$L$ 取其实际 Levi 群，$J=L\cap K$。取 KV 第五章的约化对，记 $S=\dim_{\mathbb C}(\mathfrak u\cap\mathfrak k)$。根与半和均相对于 $\mathfrak l$ 中的 Cartan 子代数。使用引言中的连通半单有限中心定理时保留该群类；逐型公式采用第五章注明的更一般前提。
+
+\section{左右函子与中心参数}\label{sec:Q-directions}
+\begin{definition}[两种方向与共同的顶次扭转]\label{Q-directions}
+\uses{L-cohomological,H-pair}
+置 $Z^\#=Z\otimes\bigwedge^{\mathrm{top}}\mathfrak u$。令 $\mathfrak u$ 在 $Z^\#$ 上作用为零，取从 $\mathfrak q$ 的余诱导，再取 $J$ 有限向量及 Zuckerman 右导函子 $\Gamma^j$，记结果 $\mathcal R^j(Z)$。另令相反抛物 $\overline{\mathfrak q}$ 的幂零根在同一 $Z^\#$ 上作用为零，取 $U(\mathfrak g)\otimes_{U(\overline{\mathfrak q})} Z^\#$，再施 Bernstein 左导函子 $\Pi_j$，记 $\mathcal L_j(Z)$。$\Gamma,\Pi$ 分别为按紧群从 $K$ 限到 $J$ 的右、左伴随。
+\record{Q-directions}{Knapp--Vogan (1995), V.1, pp.327--329, (5.2)--(5.5)}{cohomology.pairedFunctors}
+\evidence{source}
+\audit{既选定两侧的幂零根又保留 $J$ 的分支作用。对有限中心覆盖，须以实际紧群及其 Levi 逆像组成约化对；无限核时逆像的紧性另需证明。}
+\end{definition}
+
+\begin{theorem}[中心参数的半和移位]\label{Q-shift}
+\uses{Q-directions,H-hciso}
+若 $Z$ 有精确的 $\mathfrak l$ 无穷小特征 $\lambda$，以 $\rho_{\mathfrak u}$ 记 $\mathfrak u$ 中诸根之半和，则 $Z^\#$ 的 Levi 参数是 $\lambda+2\rho_{\mathfrak u}$。两种诱导得到的每个非零 $\mathcal L_j(Z)$、$\mathcal R^j(Z)$ 的 $\mathfrak g$ 参数都是 $\lambda+\rho_{\mathfrak u}$，参数取相应 Weyl 群的轨道。
+\record{Q-shift}{Knapp--Vogan (1995), Prop. 0.48, p.33 and V.2}{cohomology.infinitesimalShift}
+\evidence{source}
+\audit{顶外幂的权是 $2\rho_{\mathfrak u}$；比较两次 Harish--Chandra 投影引入另一个半和移位。$\lambda$ 为输入模的中心参数，一维输入的微分还要加 $\rho_{\mathfrak l}$。}
+\end{theorem}
+
+\begin{proofnote}{Q-shift}{reference}
+\uses{H-hciso}
+在 Levi Cartan 上取与 $\mathfrak u$ 相容的正根系。李代数作用于一维顶次外幂的权是所有 $\mathfrak u$ 根之和，故张量该线使 Levi 中心参数平移 $2\rho_{\mathfrak u}$。传到 $U(\mathfrak g)$ 中心时还要经过相反抛物的 Harish--Chandra 投影：相容的两个半和满足 $\rho_{\mathfrak g}=\rho_{\mathfrak l}+\rho_{\mathfrak u}$。KV 0.48、V.2 对诱导与余诱导的中心投影和取导相容性做出计算，得到 $\lambda+\rho_{\mathfrak u}$。只计算行列式线给的是 Levi 模 $Z^\#$ 的参数而非最终的参数，故保留这一中心比较作为文献输入。
+\end{proofnote}
+
+\begin{theorem}[中度数的形式由对偶传递]\label{Q-duality}
+\uses{Q-directions}
+在 KV 引言第五节的连通半单有限中心群范围，对 $(\mathfrak g,J)$ 模 $W$ 及 $0\le j\le2S$，有自然同构 $\Pi_j(W)\simeq\Gamma^{2S-j}(W)$，且 $(\Pi_j W)^h\simeq\Gamma^j(W^h)$，其中 $h$ 为相应紧群有限的 Hermitian 对偶。于 $j=S$ 两式的次数相遇。因此对有限长度 Levi 模 $Z$，其不变 Hermitian 型自然诱导 $\mathcal L_S(Z)$ 上的不变 Hermitian 型。
+\record{Q-duality}{Knapp--Vogan (1995), Prop. 0.43, Thm. 0.44 and Cor. 0.45, pp.27--28; ch.III}{cohomology.middleDuality}
+\evidence{source}
+\audit{从 $Z$ 的型先得代数诱导空间上的型，然后才换紧群。关于退化核、整体符号和正定性的结论另有前提。更一般的紧群对须保留相对顶外幂的定向字符。}
+\end{theorem}
+
+\begin{proofnote}{Q-duality}{reference}
+\uses{Q-directions}
+紧方向的互补度数对偶用相对切空间的顶次配对，其复维数为 $2S$。KV 引言 0.43--0.45 在所述群类中分别建立同一模上的 $j$ 对 $2S-j$ 比较，以及 Hermitian 对偶前后相同度数的比较。将第一种比较取 $j=S$，度数保持不变；再把原 Levi 型看成到 Hermitian 对偶的交织映射，沿第二种比较与诱导函子复合，就得到诱导模到自己 Hermitian 对偶的映射。对极性作相应共轭得到的即是不变 Hermitian 型。这里不推断型仍然非退化；非退化或正定的传递分别用 Q-weakGood 的附加假设。
+\end{proofnote}
+
+\section{紧型公式与范围}\label{sec:Q-euler}
+\begin{theorem}[逐紧型的 Euler 重数]\label{Q-euler}
+\uses{Q-directions}
+在 KV 第五章的约化对设置，令 $Z$ 容许，并假设 $\rho_{\mathfrak u}$ 经不变型对偶的 Levi 中心元素在 $Z$ 上按标量作用。对任意有限维不可约 $K$ 型 $V$，各 $\mathcal R^j(Z)$ 容许，且
+\[
+\sum_{j=0}^{S}(-1)^j\dim\operatorname{Hom}_K(V,\mathcal R^j(Z))
+=\sum_{j=0}^{S}\sum_{n\ge0}(-1)^j
+\dim\operatorname{Hom}_{J}\bigl(H_j(\mathfrak u\cap\mathfrak k,V),
+\operatorname{Sym}^n(\mathfrak u\cap\mathfrak p)\otimes Z^\#\bigr).
+\]
+固定 $V$ 时右侧仅有限个 $n$ 有贡献。在只剩中度数时，右边乘 $(-1)^S$ 即为实际的紧型重数。
+\record{Q-euler}{Knapp--Vogan (1995), V.4--5, Thms. 5.35, 5.64, pp.359--362}{cohomology.compactEuler}
+\evidence{source}
+\audit{此为右导版本。PBW 滤过把非紧方向分级成对称幂；紧侧同调来自 Shapiro 比较。Euler 交错和成立不要求谱序列逐项退化，也不决定每个度数的重数。}
+\end{theorem}
+
+\begin{proofnote}{Q-euler}{reference}
+\uses{Q-directions}
+固定一个不可约紧型，用 KV 5.64 中的有限截断比较将其重数化为 Ext 的维数，截断所需的度数可依赖紧型。证明使用 5.35 的估计和输入中 Levi 中心元素的标量作用来保证截断有效。随后在截断的 PBW 滤过中对各短正合列的长正合列取 Euler 和，交错维数在滤过中可加。商的非紧变量给对称幂，紧方向由 Shapiro 比较转为题中 $H_j$ 的重数，得到逐型的有限和。取 Euler 和消去了扩张对各次具体重数的影响；只有已知集中于 $S$ 时才能把所得数乘 $(-1)^S$ 当作实际重数。截断及 Ext 比较的完整依据为 KV 5.64 的证明。
+\end{proofnote}
+
+\begin{theorem}[最低层紧型的全等型分量]\label{Q-bottom}
+\uses{Q-directions}
+仍令上述 Levi 中心元素按标量作用，并假设 $L$ 遇到 $G$ 的每个分支。用紧 Lie 代数替换 $\mathfrak g$，保持相同的 $Z^\#$ 和紧群变换，得 KV 的紧侧最低层模 $\mathcal L_S^K(Z)$。自然映射 $\mathcal L_S^K(Z)\to\mathcal L_S(Z)$ 对每个在源端出现的紧型 $\tau$ 都将整个 $\tau$ 等型分量同构地送至目标的整个 $\tau$ 等型分量。
+\record{Q-bottom}{Knapp--Vogan (1995), V.6, (5.74), Thm. 5.80, pp.363--367}{cohomology.bottomIsotype}
+\evidence{source}
+\audit{证明细化 5.35 的紧型估计，在 PBW 零次子模的长正合列上取指定等型分量，使两侧余项消失。此处只断言模及重数的同构；型的惯性还需 KV 第 VI 章的 Signature Theorem。}
+\end{theorem}
+
+\begin{proofnote}{Q-bottom}{reference}
+\uses{Q-directions}
+在 KV 5.74 的构造里，紧侧模由诱导模滤过的第零层 $M_0$ 给出。取 $0\to M_0\to M\to M/M_0\to0$ 的导函子长正合列，再取固定紧型 $\tau$ 的等型分量。只要商项在中间映射两旁的该型都消失，第零层到全模的映射即在此型上单射且满射。KV 5.80(a) 的证明利用 5.35 的精细估计，在 $L$ 遇到每个分支及中心标量的条件下，为源端出现的紧型建立这两个消失。仅由 Q-euler 的交错维数相等不能推出自然映射可逆。
+\end{proofnote}
+
+\begin{definition}[好范围与公平范围的两个实部检验]\label{Q-rangeParameters}
+\uses{Q-shift}
+在 KV 的绝对根系上固定不变内积及 Levi 的 Cartan。对 Levi 无穷小特征 $\lambda_L$ 选择代表，置 $\eta=\lambda_L+\rho_{\mathfrak u}$。好范围逐个检验 $\operatorname{Re}(\eta,\alpha)>0$，$\alpha\in\Delta(\mathfrak u)$。公平范围检验 $\operatorname{Re}(\eta,\operatorname{pr}_{\mathfrak z(\mathfrak l)^*}\alpha)>0$；这里的投影沿 Levi 的半单根方向，等于 Levi Weyl 群在该根上取平均。弱版本均将严格不等式换为非负。
+\record{Q-rangeParameters}{Knapp--Vogan (1995), Defs. 0.49 and 0.52, pp.33--35}{cohomology.rangeParameters}
+\evidence{source}
+\audit{配对良定要求沿用 KV 在实根张成空间上的内积。弱好保留每一条绝对根，弱公平只测中心方向。}
+\end{definition}
+
+\begin{theorem}[公平而不弱好的秩二实例]\label{Q-rangeBoundary}
+\uses{Q-rangeParameters}
+好范围蕴涵公平范围，弱好蕴涵弱公平，因为 $W_L$ 置换 $\Delta(\mathfrak u)$ 而中心投影是其平均。逆向在紧群 $SU(3)$ 已失败。取绝对简单根 $\alpha_1,\alpha_2$，Levi 对应 $\alpha_1$，输入为最高权 $m\alpha_1$ 的不可约 Levi 模，$m\ge2$ 为整数。$\eta=(m+1)\alpha_1+\alpha_2$；对 $\alpha_2^\vee$ 及 $(\alpha_1+\alpha_2)^\vee$ 的配对分别为 $1-m$、$m+2$。投影后的两项都为 $3/2$。故此输入公平，而不是弱好。
+\record{Q-rangeBoundary}{Knapp--Vogan, Def. 0.52, p.35; direct computation for the A2 Levi}{cohomology.fairNotGood}
+\evidence{derived}
+\audit{紧群的复抛物均为 Cartan 对合稳定，根长平方规范为二。该反例使用实际可积的非一维 Levi 输入，不能套用专为一维模的 0.53。}
+\end{theorem}
+
+\begin{proofnote}{Q-rangeBoundary}{complete}
+\uses{Q-rangeParameters}
+将 Cartan 实权空间正交分成 Levi 根张成空间和中心方向。Levi Weyl 群的平均 $|W_L|^{-1}\sum_{w\in W_L}w$ 是到固定子空间的正交投影：像不动且在不动空间上恒等，平均又自伴。固定子空间是 Levi 简单余根的公共核，故正是中心方向。简单 Levi 反射作用于 $\mathfrak u$ 的根只改变 Levi 方向的系数；其余正简单根系数不变，故 $W_L$ 保持该根集。对 $\eta$ 满足的每个严格或弱不等式取平均即得相应公平条件。检验逆向时，在 $A_2$ 的 Levi 取正根 $\alpha_1$，有 $\rho_{\mathfrak l}=\alpha_1/2$、$\rho_{\mathfrak u}=(\alpha_1+2\alpha_2)/2$。$m\alpha_1$ 是 $SU(3)$ 极大环面上的实际整权，对 Levi 占优，故是紧 Levi 不可约表示的最高权。由此 $\eta=m\alpha_1+\rho_{\mathfrak l}+\rho_{\mathfrak u}$。用 Cartan 矩阵的对角元二及非对角元负一，逐根得到 $1-m$、$m+2$。非平凡 Levi 反射交换这两条根，平均配对两次均为 $3/2$。当 $m\ge2$ 第一项为负。
+\end{proofnote}
+
+\begin{theorem}[弱好范围的消失、不可约性与型]\label{Q-weakGood}
+\uses{Q-rangeParameters,Q-directions}
+在 KV 定理 0.50--51 的连通半单有限中心设置，若有限长度 Levi 模 $Z$ 有无穷小特征，且在上述弱好范围内，则非中度数的 $\mathcal L_j(Z),\mathcal R^j(Z)$ 全消失，并有 $\mathcal L_S(Z)\simeq\mathcal R^S(Z)$。若 $Z$ 不可约，中度数结果不可约或零；严格好时不可约且非零。非退化不变 Hermitian 型导出非退化型，正定型导出正定型。
+\record{Q-weakGood}{Knapp--Vogan (1995), Thms. 0.50--51, pp.33--34; V.7, VIII.2, IX.1}{cohomology.weakGood}
+\evidence{source}
+\audit{弱好范围的零模可能性必须保留。好范围用输入的完整无穷小特征；公平范围若用一般高维输入不能由 0.53 推出本条。}
+\end{theorem}
+
+\begin{proofnote}{Q-weakGood}{reference}
+\uses{Q-rangeParameters}
+KV 0.50 的集中与左右中度数相等来自 V.7；其简单性结论调用 VIII 的不可约性定理，严格好时增添非消失。二者与正型的命题逻辑上分开：对给定 Levi 型，用 0.51 所指的 VI、IX 的型构造及酉化定理控制整个中度数的型。这条依赖路线适用于完整无穷小特征满足弱好不等式的有限长度输入。单由 Euler 和看不出各非中度数消失，也无法判定中度数上不变型的符号。
+\end{proofnote}
+
+\begin{theorem}[一维 Levi 输入的弱公平范围]\label{Q-fair}
+\uses{Q-rangeParameters,Q-duality}
+在 KV 引言的连通半单有限中心群设置取一维 $(\mathfrak l,J)$ 模，设其权为 $\mu$。若对每个 $\alpha\in\Delta(\mathfrak u)$ 都有 $\operatorname{Re}(\mu+\rho_{\mathfrak u},\alpha)\ge0$，则 $\mathcal L_j$、$\mathcal R^j$ 在 $j\ne S$ 消失且 $\mathcal L_S\simeq\mathcal R^S$。若该线无穷小酉，所诱导的正型在结果上仍正定。KV 0.53(c) 还将包络代数作用延拓到 $G_{\mathbb C}/Q$ 上原文指定参数的扭曲微分算子代数；相对这个较大代数中度数为简单或零。限回 $(\mathfrak g,K)$ 后，即使不等式均严格，仍须允许结果为零或可约。
+\record{Q-fair}{Knapp--Vogan (1995), Def. 0.52 and Thms. 0.53--54, pp.35--36}{cohomology.lineWeaklyFair}
+\evidence{source}
+\audit{这里检验一维线的微分 $\mu$。弱好范围检验的是无穷小特征 $\mu+\rho_{\mathfrak l}$ 再加 $\rho_{\mathfrak u}$。扩大到更一般 Levi 输入须用第十二章另加的条件。}
+\end{theorem}
+
+\begin{proofnote}{Q-fair}{reference}
+\uses{Q-rangeParameters}
+对一维模，Levi 无穷小参数为微分 $\mu$ 加 $\rho_{\mathfrak l}$；后者在 Levi 中心投影为零，故 KV 0.52 的公平检验恰为题中对 $\mu+\rho_{\mathfrak u}$ 的检验。此时可以使用专为一维输入的 0.53 取得中度数集中与左右构造相等，再用 0.54 的正型结论。此处未将弱公平换成弱好；一般高维输入甚至在严格公平时也可以不弱好，见 Q-rangeBoundary。弱公平一维定理自身没有不可约或非零的结论。
+\end{proofnote}
+
+\begin{proposition}[上同调诱导的虚特征标与实际特征标]\label{Q-eulerDistribution}
+\uses{Q-directions,Q-weakGood,Q-fair,C-linearTrace,C-linearDictionary,Q-euler}
+在连通线性群上固定 $\mathfrak q$。考虑使全部 $\mathcal R^j(Z)$ 为有限长度且仅有限多个非零的 Levi 输入，短正合列的三项均取此类。定义
+\[
+ \mathcal E_{\mathfrak q}(Z)=\sum_j(-1)^{j-S}\Theta_{\mathcal R^j(Z)}.
+\]
+此分布对输入正合列可加。若非中度数消失，则它是中度数模的实际特征标。在 \ref{Q-euler} 的条件下，其虚模逐紧型重数为该条右端乘 $(-1)^S$。在严格好范围的不可约输入情形，若适用 \ref{Q-weakGood}，则它是单个非零简单模的特征标。
+\record{Q-eulerDistribution}{Long exact sequence of right derived functors, KV 5.64 and the character map of chapter 8}{cohomology.eulerDistribution}
+\evidence{derived}
+\audit{不能把紧型的形式和直接当作 $G$ 上的分布，也不能沿 $K\hookrightarrow G$ 无条件拉回分布。判断实际字符仍要核非中度数消失和非零性。}
+\end{proposition}
+\begin{proofnote}{Q-eulerDistribution}{complete}
+顶外幂张量正合。由 PBW，包络代数在抛物包络代数上自由，余诱导的相应 Hom 正合。取 $J$ 有限部分时可在 PBW 的 $J$ 稳定齐次分量上用紧群分裂提升。故右导函子给长正合列。将长列按像拆为短列，每个中间像在交错和里出现两次，符号相反。对每项应用第八章的迹可加性即得首断言。若仅留 $j=S$，该项系数恰为一。逐紧型取重数使用 \ref{Q-euler}，不涉及限制群分布。最后由严格好定理排除零及可约输出。
+\end{proofnote}
+
+\section{紧 Cartan 参数与最低层的实际权}\label{sec:Q-compactCartanWeight}
+\begin{proposition}[紧 Cartan 的参数换算]\label{Q-compactCartanWeight}
+\uses{Q-directions,Q-shift,Q-bottom}
+设 $G,K$ 连通，$T\subset K$ 为紧连通 Cartan，选择 $\theta$ 稳定 Borel。正根的紧、非紧部分的半和为 $\rho_c,\rho_n$。以微分为 $\xi$ 的实际环面字符作左导诱导。若 $\lambda=\xi+\rho_c+\rho_n$ 对全正系严格占优，则 $\mathcal L_S$ 有无穷小特征 $W\lambda$，最高权 $\beta=\xi+2\rho_n=\lambda+\rho_n-\rho_c$ 的紧型出现恰一次。
+\record{Q-compactCartanWeight}{KV, Prop. 0.48; Cor. 5.85 and (5.86a--b), p.368}{cohomology.compactCartanBottomWeight}
+\evidence{derived}
+\audit{此处比较最低层映射的像。若要由此识别最低范数，还需适用的最低紧型定理。}
+\end{proposition}
+\begin{proofnote}{Q-compactCartanWeight}{complete}
+环面 Levi 无根，由 \ref{Q-shift} 得中心参数。$2\rho_n$ 来自 $\bigwedge^{\mathrm{top}}(\mathfrak u\cap\mathfrak p)$ 的实际字符，故 $\beta$ 整。对紧简单根 $\alpha$，$\langle\rho_c,\alpha^\vee\rangle=1$，全半和与 $\alpha^\vee$ 配对为该正余根的高度，至少为一。因此 $\langle\rho_n,\alpha^\vee\rangle\ge0$，$\langle\beta,\alpha^\vee\rangle>-1$；整性给紧占优。紧侧诱导仍保留完整顶外幂，从中分出紧根顶外幂后余下非紧根行列式，即以 $\beta$ 输入通常的紧诱导。具体地，KV 推论 5.85 后的 (5.86a--b) 将最低层紧型对应到其平移权为紧占优的输入型，重数相等。本例 $T$ 输入只有一权且重数一，以上已验平移权占优，故其紧侧 $S=\dim(\mathfrak u\cap\mathfrak k)$ 次给出最高权 $\beta$ 的紧型一份。\ref{Q-bottom} 将整个等型分量同构送入目标，因而也给出目标非零性。在有相同紧侧定理的有限中心覆盖中，行列式在覆盖核上平凡，此紧型保留输入的核字符。
+\end{proofnote}
+
+\begin{example}[同一中心特征的两个正室]\label{Q-su21BottomWeights}
+\uses{Q-compactCartanWeight}
+取 $SU(2,1)$ 的对角环面，固定紧正根 $e_1-e_2$ 并取平凡字符输入。正序 $1>2>3$ 与 $1>3>2$ 给同一全 Weyl 轨道中的中心参数，底层紧权分别为 $e_1+e_2-2e_3$、$e_1-e_2$。
+\record{Q-su21BottomWeights}{Direct A2 compact Cartan calculation}{cohomology.su21BottomWeights}
+\evidence{derived}
+\audit{比较几何实现还须确定线丛权及上同调次数。}
+\end{example}
+\begin{proofnote}{Q-su21BottomWeights}{complete}
+$e_i$ 是坐标权且 $e_1+e_2+e_3=0$。两正系都有 $S=1$。非紧正根第一组为 $e_1-e_3,e_2-e_3$，第二组为 $e_1-e_3,e_3-e_2$。全半和依次为 $e_1-e_3,e_1-e_2$，各自严格占优且由二、三坐标置换互换。非紧正根相加得所列底层权，与紧简单余根的配对分别为零和二。
+\end{proofnote}
+
+
+\begin{proposition}[最低层由分级元的取值检测]\label{Q-bottomHeight}
+\uses{Q-bottom}
+在 KV 5.80 的群、抛物和分支条件下，取其与所选正系相容的分级元 $h=h_{\delta(\mathfrak u)}$，在 $\mathfrak u$ 上的根值严格正。设 $h$ 在 $Z$ 上作用为标量 $c$，并记 $\sigma$ 为 $\bigwedge^{\mathrm{top}}(\mathfrak u\cap\mathfrak p)$ 的权。对 $\mathcal L_S(Z)$ 中出现的紧型，选相容的紧最高权 $\gamma$，则 $\gamma(h)\ge c+\sigma(h)$，等号当且仅当该型出现在最低层。
+\record{Q-bottomHeight}{KV, (5.83)--(5.86) and the paragraph after Cor. 5.85, pp.367--369}{cohomology.bottomHeightTest}
+\evidence{source}
+\audit{此判据取一个分级元的线性高度；它不直接识别所有紧型中范数最小者。}
+\end{proposition}
+\begin{proofnote}{Q-bottomHeight}{complete}
+KV (5.86) 将最低层权写成某输入最高权加 $\sigma$，故都取等号。反之，在紧侧的 PBW 零次子模与原诱导模的商中，紧型重数估计 (5.83) 仅含正次 $S^n(\mathfrak u\cap\mathfrak p)$。若目标紧型不在最低层，从零次子模的长正合列知其必出现在该商的中度数项。由 (5.84)，$\gamma$ 此时等于某输入权加 $\sigma$ 再加一个正次对称幂权。每个输入权在 $h$ 的取值均为 $c$，而后一个对称幂权是非空的严格正根值之和，所以不等式严格。
+\end{proofnote}
+
+\begin{example}[Levi 未遇每个分支时的重数跳跃]\label{Q-bottomComponentFailure}
+\uses{Q-directions,Q-bottom}
+取 $G=\{g\in GL_2(\mathbb R):|\det g|=1\}$，$K=O(2)$，紧 Cartan 的 Levi $L=SO(2)$。取紧 Cartan Borel 的根 $\alpha$ 及微分为 $-2\alpha$ 的 $L$ 字符输入。$S=0$。令 $V$ 是在 $SO(2)$ 上具有两权 $\alpha,-\alpha$ 的二维不可约 $O(2)$ 型。紧侧最低层中 $V$ 重数为一，$\mathcal L_0$ 中却为二。
+\record{Q-bottomComponentFailure}{KV, Example and (5.87), p.369, specialized to t=-2}{cohomology.bottomComponentFailure}
+\evidence{derived}
+\audit{分支反射交换这两个权，$L$ 完全位于单位分支。因此该例不满足 \ref{Q-bottom} 的分支假设。}
+\end{example}
+\begin{proofnote}{Q-bottomComponentFailure}{complete}
+$\mathfrak u\cap\mathfrak k=0$，故紧侧的底层输入只含扭转后的权 $-\alpha$。$V$ 限制到 $SO(2)$ 时各权一次，由紧诱导的伴随性此底层重数为一。在全诱导模上沿相反 Borel 诱导并使用 PBW，限制到 $SO(2)$ 的权依次为 $-\alpha,0,\alpha,2\alpha,\ldots$，各一次。KV (5.87) 也可直接由零次 Bernstein 函子的左伴随性得出：到 $V$ 的紧群 Hom 等于从此权串到 $V|_{SO(2)}$ 的环面 Hom。可独立匹配权 $-\alpha$ 与 $\alpha$，因而维数为二。
+\end{proofnote}
+
+\section{从一维 Levi 字符构造并识别诱导模}\label{sec:Q-AqLine}
+
+\begin{definition}[导出次数、相对上同调次数和字符参数]\label{Q-AqDefinition}
+\uses{Q-directions,Q-shift,Q-rangeParameters}
+在连通线性实约化群取 $x\in i\mathfrak t_0$，其中 $\mathfrak t_0$ 为 $\mathfrak k_0$ 的极大环面代数。取 $\operatorname{ad}x$ 非负、零和正特征空间的和分别作 $\mathfrak q,\mathfrak l,\mathfrak u$，令 $L=Z_G(x)$、$J=K\cap L$。写
+\[
+ S=\dim_{\mathbb C}(\mathfrak u\cap\mathfrak k),\qquad
+ R=\dim_{\mathbb C}(\mathfrak u\cap\mathfrak p).
+\]
+取 $L$ 的实际一维字符，记其微分为 $\lambda$，并保留全群字符以确定 $\mathbb C_\lambda$。本章以
+\[
+ A_{\mathfrak q}(\lambda)=\mathcal R^S(\mathbb C_\lambda),\qquad
+ A_{\mathfrak q}=A_{\mathfrak q}(0)
+\]
+为记号，右式的零参数指平凡字符。沿用 \ref{Q-directions} 的顶外幂。取 $\mathfrak h=\mathfrak t\oplus\mathfrak a$ 为基本 Cartan 代数，选含 $\mathfrak u$ 各根的正系。则
+$\lambda_L=\lambda+\rho_{\mathfrak l}$，输出中心参数为
+$\lambda_L+\rho_{\mathfrak u}=\lambda+\rho$。
+\record{Q-AqDefinition}{Vogan--Zuckerman (1984), (2.2), (2.4), (5.1)--(5.2); Knapp--Vogan V.1--2}{cohomology.AqLine}
+\evidence{derived}
+\audit{$\lambda$ 是字符微分，$\lambda_L$ 才是 \ref{Q-rangeParameters} 所用 Levi 无穷小特征。$S$ 选诱导次数，$R$ 控制相对上同调的首次数。定义不预设输出非零、酉或不可约。}
+\end{definition}
+
+\begin{proposition}[Vogan--Zuckerman 容许线进入严格好范围]\label{Q-AqGood}
+\uses{Q-AqDefinition,Q-weakGood}
+取连通线性实半单群。设 $\lambda$ 来自 $L$ 的酉字符，且每个 $\mathfrak t$ 在 $\mathfrak u$ 上的权 $\beta$ 满足 $(\lambda|_{\mathfrak t},\beta)\ge0$。则 $\mathbb C_\lambda$ 严格好。除 $S$ 外两种导函子为零，在 $S$ 同构，$A_{\mathfrak q}(\lambda)$ 非零、不可约、无穷小酉，中心特征为 $W(\lambda+\rho)$。
+\record{Q-AqGood}{Vogan--Zuckerman (1984), p.73 (5.1); KV Definitions 0.49, 0.52 and Theorems 0.50--51, pp.33--35}{cohomology.AqGood}
+\evidence{derived}
+\audit{Vogan--Zuckerman 的容许条件比单纯弱公平强。酉性采用后来 KV 的定理，不能从 1984 年论文第 6.5 命题的特殊情形推出一般结论。}
+\end{proposition}
+\begin{proofnote}{Q-AqGood}{complete}
+在 $i\mathfrak t_0\oplus\mathfrak a_0$ 上根取实值。酉微分在第二项纯虚，两项正交。于是 $(\lambda,\alpha)$ 的实部为紧限制上的配对。对任一 $\mathfrak u$ 根 $\alpha$，$\operatorname{Re}(\lambda,\alpha)\ge0$，而 $(\rho,\alpha)>0$。所以检验 $\lambda_L+\rho_{\mathfrak u}$ 时为严格正。对一维输入使用弱好消失、严格好不可约非零和正型传递三步即得。
+\end{proofnote}
+
+\begin{theorem}[底层重数一和全部紧型的必要条件]\label{Q-AqSpectrum}
+\uses{Q-AqGood,Q-bottom,Q-bottomHeight}
+在上条范围取与 $x$ 相容的紧正系。置
+$\mu=\lambda|_{\mathfrak t}+2\rho(\mathfrak u\cap\mathfrak p)$，
+其中第二项按 $\mathfrak t$ 权计重数求和。最高权 $\mu$ 的 $K$ 型恰出现一次。其余紧型的最高权必为
+\[
+ \mu+\sum_{\beta\in\Delta(\mathfrak u\cap\mathfrak p,\mathfrak t)}
+ n_\beta\beta,\qquad n_\beta\in\mathbb Z_{\ge0},\quad\sum n_\beta>0 .
+\]
+\record{Q-AqSpectrum}{KV V.6, (5.73), (5.83)--(5.86), pp.364--369; compare Vogan--Zuckerman Thm. 5.3}{cohomology.AqSpectrum}
+\evidence{derived}
+\audit{条件只限制可能出现的权，不给其余权的实际重数。逐型计算用 \ref{Q-euler} 并验证非中度数消失。}
+\end{theorem}
+\begin{proofnote}{Q-AqSpectrum}{complete}
+$\lambda$ 在 Levi 紧根上配对为零，在其余紧正根上由假设非负。$\bigwedge^R(\mathfrak u\cap\mathfrak p)$ 嵌入 $\bigwedge^R\mathfrak p$，其生成元被紧正根向量杀掉，因为这些向量保持 $\mathfrak u\cap\mathfrak p$ 且迹为零。故其权紧占优，$\mu$ 也紧占优。$\lambda$ 来自实际字符，顶次外幂是实际表示，故这个权可积。KV 5.72 与 5.85 把底层重数认作一维 $J$ 型自身的重数。若某型不在底层，PBW 零次到全模的长正合列及 KV (5.83)--(5.84) 要求它的最高权等于底层权加上正次 $\operatorname{Sym}^n(\mathfrak u\cap\mathfrak p)$ 的某个权。该权在 $x$ 上严格为正，不能贡献回 $\mu$。
+\end{proofnote}
+
+\begin{corollary}[与原文刻画的识别]\label{Q-AqRecognition}
+\uses{Q-AqGood,Q-AqSpectrum}
+上两条给出的右导模正是 Vogan--Zuckerman 定理 5.3 以三条性质刻画的不可约模。若另有 $\lambda|_{\mathfrak a}=0$，对不可约酉表示的紧有限模 $X$，只要它含 $\mu$ 且 Casimir 标量为
+$(\lambda+\rho,\lambda+\rho)-(\rho,\rho)$，就有 $X\simeq A_{\mathfrak q}(\lambda)$。
+\record{Q-AqRecognition}{Vogan--Zuckerman, Compositio Math. 53 (1984), Thm. 5.3 p.74, Prop. 6.1 p.78}{cohomology.AqRecognition}
+\evidence{source}
+\audit{第二个识别法要给酉性和裂方向消失。一般模仅凭一个紧型与一个中心算子不能判定同构。}
+\end{corollary}
+\begin{proofnote}{Q-AqRecognition}{reference}
+首断言逐项代入 5.3 的底层、中心及权锥条件，再用其唯一性。紧群连通，微分交织即给紧群交织。第二断言采用 6.1，它利用酉表示的 Dirac 不等式。这里未独立重证该不等式的取等分类。
+\end{proofnote}
+
+\begin{theorem}[基本 Cartan 上的实际群特征标]\label{Q-AqFundamental}
+\uses{Q-AqRecognition,C-traceConventions,C-regularity}
+在 \ref{Q-AqGood} 的范围，令 $H$ 为上述基本 Cartan 子群，$W=W(\mathfrak g,\mathfrak h)$，$W_L=W(\mathfrak l,\mathfrak h)$，把实 Weyl 群 $W_K$ 嵌入 $W$。在 $H$ 的正则集上
+\[
+ \theta_{A_{\mathfrak q}(\lambda)}
+ =(-1)^R
+ \frac{\displaystyle\sum_{w\in W_K W_L}\det(w)e^{w(\lambda+\rho)-\rho}}
+      {\displaystyle\sum_{w\in W}\det(w)e^{w\rho-\rho}}.
+\]
+分子索引是乘积集合，每个元素只计一次。
+\record{Q-AqFundamental}{Vogan--Zuckerman, Prop. 6.4, Compositio Math. 53 (1984), p.80}{cohomology.AqFundamental}
+\evidence{source}
+\audit{这给基本 Cartan 上的值。一般仍需其他 Cartan。符号用 $R$，与 Euler 交错和选出中度数时的 $(-1)^S$ 有不同来源。}
+\end{theorem}
+\begin{proofnote}{Q-AqFundamental}{reference}
+由识别定理可直接应用原文命题 6.4。$W_L$ 固定 $\lambda$，写 $w=kv$，则 $w\lambda=k\lambda$ 由实正规化子运输实际字符，$w\rho-\rho$ 由根字符相乘得到。故无需单独选择全局 $e^\rho$。若 $\mathfrak q=\mathfrak g$ 且 $\lambda=0$，两组交错和相消给一。若为紧 Cartan 的 Borel，$W_L=1$、$R=\dim(G/K)/2$，与 \ref{C-compactFormula} 的可积版本逐项相符。一般分子取该乘积集合的论证依赖原命题。
+\end{proofnote}
+
+\begin{theorem}[有限维系数的非零上同调与反向分类]\label{Q-AqCohomology}
+\uses{Q-AqRecognition,J-cochains,J-wigner}
+沿用上述群和容许线，取实际有限维不可约 $G$ 模 $F$，相容正系下最低权为 $-\gamma$。当 $\gamma=\lambda|_{\mathfrak h}$ 时，
+\[
+ H^i(\mathfrak g,K; A_{\mathfrak q}(\lambda)\otimes F)
+ \simeq\operatorname{Hom}_{\mathfrak l\cap\mathfrak k}
+ (\bigwedge^{i-R}(\mathfrak l\cap\mathfrak p),\mathbb C).
+\]
+负次数或超过维数的外幂作零。若不匹配，各次均零。反之，对不可约酉 $\pi$，若 $H^*_{\mathrm{ct}}(G,\pi\otimes F)\ne0$，则存在上述 $\mathfrak q$，使 $F/\mathfrak u F$ 是微分为 $-\lambda$ 的一维酉 $L$ 模且 $\pi_K\simeq A_{\mathfrak q}(\lambda)$。
+\record{Q-AqCohomology}{Vogan--Zuckerman Thms. 3.3, 4.1, 5.5--5.6, Prop. 5.4, pp.64,68,74--75; proof discussion pp.75--78}{cohomology.AqCohomology}
+\evidence{source}
+\audit{系数在张量积中为 $F$。改用 $F^\vee$ 时须重取最低权。原文第 5 节只给推广论证的要点，反向存在不包括抛物唯一性。}
+\end{theorem}
+\begin{proofnote}{Q-AqCohomology}{reference}
+不匹配时比较 $F^\vee$ 和输出的中心特征，Wigner 引理给消失。匹配时第 5.5 定理把次数减去 $R$ 转到 Levi 的平凡系数复形。对称对满足 $[\mathfrak l\cap\mathfrak p,\mathfrak l\cap\mathfrak p]\subset\mathfrak l\cap\mathfrak k$，故其相对微分为零。逆向用原文 5.4 比较连续和相对上同调，再由 5.6 取回抛物和字符。Dirac 不等式取等、Kumaresan 引理的带系数版本及 5.16 至 5.6 的最后一步是尚待展开的输入。
+\end{proofnote}
+
+\section{连通约化群的中心因子及分支限制}\label{sec:Q-centerReduction}
+
+\begin{proposition}[取出中心字符后只在导群上诱导]\label{Q-centerReduction}
+\uses{C-linearProduct,Q-AqDefinition,Q-directions,H-exactTypes}
+沿用第八章的连通线性群 $m:Z\times G_s\to G$。令 $K_Z=Z\cap K$、$K_s=G_s\cap K$，$\mathfrak q_s=\mathfrak q\cap\mathfrak g_s$，$L_s=G_s\cap L$。把实际 Levi 字符拉回写成 $\zeta\boxtimes\lambda_s$。每个次数均有
+\[
+ m^*\mathcal R^j_{\mathfrak q}(\mathbb C_\lambda)
+   \simeq \zeta\boxtimes\mathcal R^j_{\mathfrak q_s}(\mathbb C_{\lambda_s}).
+\]
+这里在相容模上 $\zeta$ 记录紧中心作用和全中心微分。$S,R$ 与非中心根的不等式不变。
+\record{Q-centerReduction}{KV V.1 coinduction and the relative compact-pair cochain model for derived Zuckerman functors; central product reduction}{cohomology.centerReduction}
+\evidence{derived}
+\audit{这给一维输入的约化。裂中心上非酉指数仍能张量，但不保持酉性。需先核 $\zeta(d)=\lambda_s(d)$，$d\in Z\cap G_s$。}
+\end{proposition}
+\begin{proofnote}{Q-centerReduction}{complete}
+极分解与中心乘法相容。具体地，将 $z$ 和 $s$ 分别极分解，二者的非紧对数部分在中心和导代数中，互相交换。若乘积在 $K$，极分解唯一性及两代数交零使两部分都为零。因此 $K$ 和 $J$ 分别为 $K_Z\times K_s$ 与 $K_Z\times(J\cap K_s)$ 的同一有限中心商。幂零根基全在导代数内。由 PBW，余诱导中的中心变量已在 $\mathfrak q$ 内，故在取紧有限部分之前就可以提取 $\zeta$，顶外幂也只有导群因子。
+
+对余诱导后的模 $M$ 用右导 Zuckerman 函子的紧型模型。给紧型 $V$，其重数复形是
+$\operatorname{Hom}_J(\bigwedge^\bullet(\mathfrak k/\mathfrak j)\otimes V,M)$。
+取型与右伴随复合后是从 $\mathfrak k$ 模 $V$ 取交织。遗忘 $\mathfrak g$ 到 $\mathfrak k$ 的左伴随是包络代数诱导，按 PBW 正合，所以遗忘保持单射对象。这就能用相对标准解消计算 $\operatorname{Ext}_{(\mathfrak k,J)}^\bullet(V,M)$，其中取 $K$ 型正合。中心在商切空间上平凡，故中心型不等于 $\zeta|_{K_Z}$ 时整个复形为零。相等时去掉两侧同一中心线，复形及微分即为导群的复形。这个比较来自对整个紧对的张量分解，中心作用为标量，导代数作用在第二因子，因而与导出模的作用相容。有限核在输入和顶外幂上作用平凡，在各复形上亦然，给出下降。
+\end{proofnote}
+
+\begin{corollary}[连通线性群上的一维酉输入与基本 Cartan 公式]\label{Q-reductiveCharacter}
+\uses{Q-centerReduction,Q-AqGood,Q-AqFundamental,C-linearTrace,C-linearRegularity}
+若实际 $\lambda$ 为酉字符且 $\lambda_s$ 满足 \ref{Q-AqGood} 的容许条件，则 $A_{\mathfrak q}(\lambda)$ 非零、不可约且无穷小酉，非中度数右导模消失。令 $H_s$ 为导群的基本 Cartan。在 $H=ZH_s$ 的正则集上，
+\[
+ \theta_{A_{\mathfrak q}(\lambda)}(zh)=
+ \zeta(z)\,\theta_{A_{\mathfrak q_s}(\lambda_s)}(h).
+\]
+右侧由 \ref{Q-AqFundamental} 计算。
+\record{Q-reductiveCharacter}{Central product descent of the semisimple Aq character formula and KV good-range theorem}{cohomology.reductiveCharacter}
+\evidence{derived}
+\audit{中心带来的相对上同调需另计 $\mathfrak z\cap\mathfrak p$ 的外幂。非连通群上的其他分支还需要 \ref{C-twistedComponent} 的交织算子。}
+\end{corollary}
+\begin{proofnote}{Q-reductiveCharacter}{complete}
+取出中心因子后应用半单群定理。一维酉张量保持不可约性和正定不变型。对 $Z\times G_s$ 上的张量测试密度，卷积迹分解为中心指数积分乘导群的分布迹。由线性组合的稠密性延及任意测试密度。中心交上的字符相等使函数与 $zh$ 的写法无关。在乘法的局部逆图推送测试密度，得商群上的迹，最后由正则集的解析性逐点成立。
+\end{proofnote}
+
+\section{Blattner 紧型重数与奇异壁}\label{sec:Q-blattnerPartitions}
+
+\begin{definition}[非紧正根的权分拆函数]\label{Q-partitionFunction}
+\uses{Q-directions}
+在紧 Cartan $T$ 与固定的正根系中，记 $\Delta_n^+$ 为非紧正根。对实权空间中的 $\nu$，令 $P_n(\nu)$ 为所有整数族 $(m_\alpha)_{\alpha\in\Delta_n^+}$ 的个数，其中 $m_\alpha\ge0$ 且 $\sum_\alpha m_\alpha\alpha=\nu$。空分拆贡献 $P_n(0)=1$，正根半群以外取零。由各正根在同一正室内点严格正，固定 $\nu$ 时所有 $m_\alpha$ 有上界。各根空间一维，故 $P_n(\nu)$ 是整个对称代数 $S(\mathfrak u\cap\mathfrak p)$ 的 $\nu$ 权重数。
+\record{Q-partitionFunction}{KV, XI.8, after (11.181), p.733}{cohomology.noncompactRootPartitions}
+\evidence{source}
+\audit{这里使用紧 Cartan 的复绝对根，并固定 Borel；限制根及其实重数是另一种数据。}
+\end{definition}
+
+\begin{theorem}[由紧 Weyl 公式计算 Blattner 重数]\label{Q-blattnerPartitions}
+\uses{Q-euler,Q-partitionFunction,Q-weakGood}
+取 KV 的连通半单有限中心群、紧连通 Cartan $T$、$\theta$ 稳定 Borel 及实际环面字符输入 $\xi$。记 $\rho=\rho_c+\rho_n$、$\lambda=\xi+\rho$，$S=|\Delta_c^+|$，$W_K$ 为紧根 Weyl 群。对紧占优整权 $\mu$ 的简单紧型 $V_\mu$，有
+\[
+ \sum_{j=0}^{S}(-1)^{S-j}[\,\mathcal R^j(\mathbb C_\xi):V_\mu\,]
+ =
+ \sum_{w\in W_K}\det(w)\,
+ P_n\bigl(w(\mu+\rho_c)-(\lambda+\rho_n)\bigr).
+\]
+若 $\lambda$ 对所选全正系弱占优，由非中度数消失与左右比较，这也是 $\mathcal R^S$ 和 $\mathcal L_S$ 的实际重数。没有集中定理时仅得左端的带号 Euler 重数。
+\record{Q-blattnerPartitions}{KV, Thm. 5.64 pp.360--362, (5.106)--(5.108) pp.376--377, (11.181) p.733; Weyl character computation here}{cohomology.blattnerWeights}
+\evidence{derived}
+\audit{此处把一般 Euler 公式限到环面 Levi 的一维输入，因而标量与容许性假设自动成立。分拆函数的移位是 $\lambda+\rho_n=\xi+2\rho_n+\rho_c$。半和可在形式权群中换算，不要求每个半和都在实际 $T$ 上可积。}
+\end{theorem}
+\begin{proofnote}{Q-blattnerPartitions}{complete}
+在 \ref{Q-euler} 中令 $J=T$。环面的等变化 Hom 对有限维输入正合，故 $\mathfrak u_c=\mathfrak u\cap\mathfrak k$ 同调的交错特征标等于链空间 $\bigwedge^j\mathfrak u_c\otimes V_\mu$ 的交错特征标。后者为 $\operatorname{ch}V_\mu\prod_{\alpha\in\Delta_c^+}(1-e^\alpha)$。由紧 Weyl 特征标公式，改成 $1-e^{-\alpha}$ 的分母后等于
+\[
+ (-1)^S\sum_{w\in W_K}\det(w)\,e^{\,\rho_c+w(\mu+\rho_c)} .
+\]
+右边 Hom 的目标遍历 $S(\mathfrak u\cap\mathfrak p)\otimes\mathbb C_{\xi+2\rho}$。把上一式中的每一权和此目标同权部分配对，正得到分拆权 $w(\mu+\rho_c)+\rho_c-\xi-2\rho=w(\mu+\rho_c)-(\lambda+\rho_n)$。固定权只读有限个分拆，故可逐权求和。乘 $(-1)^S$ 即得结论。最后应用 \ref{Q-weakGood} 消去其余次数，允许中度数仍为零。这条路线只需 Euler 特征与 Weyl 公式，无须先分解每个次数的 Kostant 同调。
+\end{proofnote}
+
+\begin{theorem}[Borel 诱导实际实现的离散系列]\label{Q-borelDiscreteSeries}
+\uses{Q-compactCartanWeight,Q-weakGood,Q-blattnerPartitions}
+对上述连通半单有限中心群，令 $\lambda-\rho$ 是实际 $T$ 字符的微分，$\lambda$ 严格占优。则 $A_{\mathfrak b}(\lambda-\rho)$ 是一个不可约酉离散系列的 HC 模，唯一最低紧型的权为 $\lambda+\rho_n-\rho_c$。逐紧型的实际重数由 \ref{Q-blattnerPartitions} 给出。让正系及参数变动，得到全部离散系列；两个参数给等价表示恰当且仅当由 $W_K$ 共轭，从而同时运输相应的严格正室。
+\record{Q-borelDiscreteSeries}{KV, XI.8, (11.174)--(11.177), Thm. 11.178, pp.730--733; Notes, p.913}{cohomology.borelDiscreteSeries}
+\evidence{source}
+\audit{此处平方可积指在实际群的 Haar 测度下。群类、紧 Cartan 与可积格皆已指定；无须把所有上同调诱导模都归为离散系列。}
+\end{theorem}
+\begin{proofnote}{Q-borelDiscreteSeries}{reference}
+KV (11.175)--(11.177) 给严格范围中的不可约性、无穷小酉性、唯一最低紧型和中心参数。对后者的最低性，原文将 $\beta+2\rho_c=\lambda+\rho$ 的严格占优代入 10.24。酉整体化取其定理 0.6。11.178(a)、(b) 承担平方可积性与离散谱的穷尽，印刷页 913 的第 XI 章注记区分两步：Wallach (1988) 的构造路线在不可约性和酉性后证明平方可积性，穷尽性仍使用 Harish--Chandra 全局特征标的解析论证。此处沿用这两项外部输入。其 (c) 比较紧 Weyl 共轭：将最低紧型置于同一紧正室，等价使两权相同，加上 $2\rho_c$ 即得同一个 $\lambda+\rho$，此严格占优量恢复整个正室；由此恢复 $\rho$ 与 $\lambda$。反向由紧群代表运输构造。最后按 \ref{Q-blattnerPartitions} 计算已识别的代数模的紧型重数。
+\end{proofnote}
+
+\begin{proposition}[紧简单壁上的抵消与极限的非消失]\label{Q-blattnerSingular}
+\uses{Q-blattnerPartitions,Q-bottom}
+在上述连通群与整格条件下改取 $\lambda$ 弱占优。中度数模为零，当且仅当至少一条既紧、又是全正系中简单根的 $\alpha$ 满足 $\langle\lambda,\alpha^\vee\rangle=0$。
+\record{Q-blattnerSingular}{KV, Prop. 11.180 and (11.181)--(11.184), pp.733--734}{cohomology.blattnerSingularWall}
+\evidence{source}
+\audit{参数位于壁上时仍须记正系。只在紧子根系中简单、在全系中非简单的根不能拿来套此判据。}
+\end{proposition}
+\begin{proofnote}{Q-blattnerSingular}{complete}
+若存在所述 $\alpha$，其反射 $s_\alpha\in W_K$ 保持 $\Delta_n^+$，因为它在全正根中只将 $\alpha$ 变负，而紧 Weyl 元保持根的紧性。因此它固定 $\rho_n$，也固定 $\lambda$，且 $P_n(s_\alpha\nu)=P_n(\nu)$。在公式中将 $w$ 与 $s_\alpha w$ 配对，分拆数相同、符号相反，全部紧型重数为零。反之若无这样的 $\alpha$，取任一紧子系简单根 $\gamma$。权 $\beta=\lambda+\rho-2\rho_c$ 在其余根上的配对为 $\langle\lambda,\gamma^\vee\rangle+\operatorname{ht}(\gamma^\vee)-2$。若 $\gamma$ 在全系中也简单，第一项为严格正整数（$\xi$ 是实际紧权，而 $\rho$ 在正余根上的配对为整高度）；否则正余根的高度至少为二。两种情形都给非负数。因此 $\beta=\xi+2\rho_n$ 是实际紧占优权，KV (5.86) 和 \ref{Q-bottom} 将这个输入权的一维重数送入中度数，得到非零性。这里用的是具体紧型的存在。
+\end{proofnote}
+
+\section{从几何定义 Zuckerman 函子}\label{sec:Q-geometricZuckerman}
+
+这里先用连通线性群的复化数据。记复约化群的全旗簇为 $X$，把复化紧群写作 $K_{\mathbb C}$，以下简写为 $K$。$H\subset K$ 为闭代数子群。使用 Miličić--Pandžić 的等变导出范畴和扭曲算子层 $\mathcal D_\xi$，中心商的参数为 $W\xi$。不要把此处的 $\xi$ 读成 Levi 字符的微分。为免同全局截面混淆，以 $\mathsf Z$ 记 Zuckerman 函子。
+
+\begin{definition}[几何 Zuckerman 函子的泛性质]\label{Q-geoAdjoint}
+\uses{X-flag,Q-directions}
+在 Miličić--Pandžić 的记号中，令 $\mathscr D_H(X,\xi)=D(\mathcal D_\xi,H)$。记 $\mathrm{For}_{K,H}$ 为保留底层复形、把 $K$ 等变结构限制到 $H$ 的函子。几何右 Zuckerman 函子 $\mathsf Z^{\mathrm{geo}}_{K,H}$ 由下式刻画
+\[
+ \operatorname{Hom}_{\mathscr D_K}(A,\mathsf Z^{\mathrm{geo}}_{K,H}B)
+ \simeq \operatorname{Hom}_{\mathscr D_H}(\mathrm{For}_{K,H}A,B)
+\]
+且同构对两变量自然。记 $\iota V$ 为零次放置的对象（原文的 $D(V)$）。
+\record{Q-geoAdjoint}{Milicic--Pandzic, Equivariant derived categories, Zuckerman functors and localization, sections 2 and 4, pp.224,236--237}{cohomology.geometricAdjoint}
+\evidence{source}
+\audit{这里的 $\iota$ 不作对偶。等变复形带有表达无穷小作用相容性的同伦数据。不得未经比较将此范畴换成等变对象阿贝尔范畴的普通导出范畴。}
+\end{definition}
+
+\begin{theorem}[几何右伴随的存在、扭转与取截面]\label{Q-geoSections}
+\uses{Q-geoAdjoint,X-adjunction}
+在上述全旗簇设置，几何右伴随存在，有有限上同调幅度，与根格中的线丛扭转交换。写 $\mathsf Z^{\mathrm{eq}}$ 为中心商模的等变导出范畴中的右伴随，则
+\[
+ R\Gamma_X\mathsf Z^{\mathrm{geo}}_{K,H}
+ \simeq \mathsf Z^{\mathrm{eq}}_{K,H}R\Gamma_X.
+\]
+若 $W\xi$ 正则，$R\Gamma_X$ 给等变导出等价，逆为 $L\Delta_\xi$，从而可用 $L\Delta_\xi\mathsf Z^{\mathrm{eq}}_{K,H}R\Gamma_X$ 构造几何函子。
+\record{Q-geoSections}{Milicic--Pandzic, Thms. 4.5--4.7, pp.236--237; equivariant adjunction in sections 2--3}{cohomology.geometricSections}
+\evidence{source}
+\audit{定理 4.7 的陈述与 4.6 的正则等价分开使用。奇异时不能用逆等价写构造。右伴随也没有被认作无移位的普通轨道积分。}
+\end{theorem}
+\begin{proofnote}{Q-geoSections}{reference}
+正则时把定义中的两对象经等价送到中心商，利用取截面与遗忘交换，再在模侧取右伴随，最后拉回。所得同构自然，Yoneda 引理给函子同构。对扭转，遗忘与两侧的线丛等价交换，取右伴随并使用反向扭转即可。一般参数的存在、有限幅度和取截面比较调用原文定理 4.7。作者在定理后另述轨道积分的解释，该段本身不提供可以任意替换的推拉公式。
+\end{proofnote}
+
+\begin{proposition}[沿齐性空间积分的几何模型]\label{Q-geometricAveraging}
+\uses{Q-geoAdjoint,Q-geoSections}
+在有界等变左微分模的模型中，取 $Y=K\times_H X$，$p([k,x])=kx$，$d=\dim_{\mathbb C} K/H$。在 $Y$ 上用沿 $p$ 拉回的扭曲，记由 $x\mapsto[1,x]$ 的限制为 $\operatorname{res}$。采用下列两项几何输入。
+
+一是等变下降给出等价 $\operatorname{res}:\mathscr D_K(Y)\to\mathscr D_H(X)$，准逆记 $\operatorname{assoc}$。二是对光滑的 $p$，在选定的等变范畴内有未移位逆像与直像的伴随 $p^*\dashv p_+[-d]$。则
+\[
+ \mathsf Z^{\mathrm{geo}}_{K,H}(B)\simeq
+ p_+\bigl(\operatorname{assoc}B\bigr)[-d].
+\]
+\record{Q-geometricAveraging}{Adjunction calculation using homogeneous descent; compare Milicic--Pandzic, proof of 5.1, pp.239--240 for the orbit-to-point calculation}{cohomology.geometricAveraging}
+\evidence{conditional}
+\audit{此式是所列六函子约定下的推论。原文 4.7 给右伴随，第 239 页在轨道到点的情形写出光滑移位。一般扭曲等变下降和光滑伴随在本书尚需独立建立。这里的 $d$ 是 $K/H$ 维数，未必等于中度数 $S$。}
+\end{proposition}
+\begin{proofnote}{Q-geometricAveraging}{complete}
+$[k,x]\mapsto(kH,kx)$ 给 $Y\simeq K/H\times X$，逆为 $(kH,z)\mapsto[k,k^{-1}z]$。因此 $p$ 光滑且相对维数为 $d$。取任意 $K$ 等变对象 $A$。由于 $p([1,x])=x$，$\operatorname{res} p^*A$ 保持底层对象，却只保留稳定该纤维的 $H$ 作用。因此
+\[
+ \operatorname{Hom}_H(\mathrm{For}_{K,H}A,B)
+ \simeq \operatorname{Hom}_K(p^*A,\operatorname{assoc} B)
+ \simeq \operatorname{Hom}_K(A,p_+\operatorname{assoc}B[-d]).
+\]
+第一步用下降，第二步用光滑伴随。由右伴随唯一性得到所写公式。若 $H=K$，$p$ 为同构且 $d=0$。若 $H$ 是某点的稳定子，点上输入在 $Y$ 中诱导到该点轨道的图，图向 $X$ 的投影即轨道嵌入，这解释 \ref{Q-pointAveraging} 的移位。
+\end{proofnote}
+
+\begin{proposition}[几何右伴随算出经典右导函子的判据]\label{Q-geoToClassical}
+\uses{Q-geoSections,Q-directions}
+设 $B$ 是 $\mathscr D_H(X,\xi)$ 的对象，满足 $R\Gamma_X B\simeq\iota M$，其中 $M$ 是原文 $\mathcal M(U_{W\xi},H)$ 的模。则有自然同构
+\[
+ H^j\!\left(R\Gamma_X\mathsf Z^{\mathrm{geo}}_{K,H} B\right)
+ \simeq R^j\Gamma_{K,H}(M).
+\]
+特别地，中心参数正则时可取 $B=L\Delta_\xi\iota M$。若 $H=J_{\mathbb C}$，$M$ 是 \ref{Q-directions} 中已作顶次扭转的余诱导模，并满足上述中心商条件，则右边就是 $\mathcal R^j(Z)$。
+\record{Q-geoToClassical}{Milicic--Pandzic, Lemma 2.10 p.227, Thm. 2.12 and Remark 2.13 p.228, Thms. 4.6--4.7 pp.236--237}{cohomology.geometricComputation}
+\evidence{derived}
+\audit{所求为先作等变右伴随再取导出全局截面的总上同调。若 $B$ 只有普通截面为 $M$，高次截面未排除，则这一步不能只用 $M$。}
+\end{proposition}
+\begin{proofnote}{Q-geoToClassical}{complete}
+取截面比较将左边换成 $H^j(\mathsf Z^{\mathrm{eq}}_{K,H}\iota M)$。当 $H$ 约化时，原文引理 2.10 识别为经典右导函子。一般 $H$ 由定理 2.12 经过 Levi 因子计算等变函子，再用原文 1.13 识别经典版本，这正是注记 2.13。正则情形取导出局部化时，所需的截面同构由定理 4.6 给出，不要求该局部化复形集中在零次。最后一个断言只是把输入按定义换成余诱导模，不能直接将 Levi 模当成 $(\mathfrak g,H)$ 模。
+\end{proofnote}
+
+\begin{lemma}[从点到轨道的维数平移]\label{Q-pointAveraging}
+\uses{Q-geoSections,X-affineOrbit}
+设 $O=Kx\subset X$，$d=\dim_{\mathbb C}O$，$S_x=K_x$。取与 $\xi+\rho$ 相容的不可约 $K$ 齐次联络 $\tau$，令 $\omega$ 为其在 $x$ 的几何纤维。把点上 $\omega$ 与轨道上 $\tau$ 分别作微分模直像，记为 $I_x(\omega)$、$I(O,\tau)$。则
+\[
+ \mathsf Z^{\mathrm{geo}}_{K,S_x}\iota I_x(\omega)
+ \simeq \iota I(O,\tau)[-d].
+\]
+\record{Q-pointAveraging}{Milicic--Pandzic, Lemma 5.1 and proof sketch, pp.238--240}{cohomology.pointAveraging}
+\evidence{source}
+\audit{$S_x$ 可非约化。此处使用标准直像，开轨道的标准直像一般不同于中间延拓。}
+\end{lemma}
+\begin{proofnote}{Q-pointAveraging}{reference}
+原文先沿 $O\hookrightarrow X$ 交换等变右伴随与直像，在 $O$ 上用 $\tau$ 的张量化归到平凡系数。沿 $K\to O$ 的主丛下降，以群求逆交换左右作用，问题变为把点的直像沿 $O\to\mathrm{pt}$ 再直像。复合映射为恒等，余下的相对维数给 $[-d]$。主丛下降和推拉规范采用引理 5.1 的论证。
+\end{proofnote}
+
+\begin{theorem}[标准层的截面是第几次 Zuckerman 模]\label{Q-standardCohomology}
+\uses{Q-pointAveraging,Q-geoToClassical}
+沿上条记号，令 $\mathfrak b_x$ 为点 $x$ 的 Borel，$\Omega_X$ 为典范线丛，置
+\[
+ M_x(\omega)=U(\mathfrak g)\otimes_{U(\mathfrak b_x)}
+       (\omega\otimes(\Omega_X^{-1})_x).
+\]
+按原文的根方向，纤维参数 $\xi+\rho$ 经反典范线改为 $\xi-\rho$。则对每个整数 $p$，
+\[
+ H^p(X,I(O,\tau))\simeq R^{p+d}\Gamma_{K,S_x}(M_x(\omega)).
+\]
+右侧为经典右导函子。此式不要求 $W\xi$ 正则。
+\record{Q-standardCohomology}{Milicic--Pandzic, Lemmas 2.10, 5.2, section 2.13 and Theorem 5.3, pp.240--241}{cohomology.standardCohomology}
+\evidence{source}
+\audit{反典范线是在点模上，幂次是 $p+d$。先取逆否时典范线和次数同时改变。}
+\end{theorem}
+\begin{proofnote}{Q-standardCohomology}{complete}
+由引理 5.2，点直像的截面为 $M_x(\omega)$，高次截面消失。点的法方向贡献顶外幂 $\det T_xX$。把上条的移位移到右边，得到
+\[
+ R\Gamma_X\iota I(O,\tau)
+ \simeq \mathsf Z^{\mathrm{eq}}_{K,S_x}(\iota M_x(\omega))[d].
+\]
+用 $H^p(C[d])=H^{p+d}(C)$ 并用原文 2.10 与 2.13 对零次对象的经典导函子比较，即得公式。点的高次消失已经足够，不需把整个旗簇假设为 $\mathcal D$ 仿射。
+\end{proofnote}
+
+\begin{corollary}[与 HMSW 的逆否公式核对次数]\label{Q-hmswDegrees}
+\uses{Q-standardCohomology,X-dualityBridge,H-contragredient}
+取 $K$ 约化，写 $S_x=T_x'\ltimes U_x$，其中 $T_x'$ 为 Levi 因子。采用 Miličić--Pandžić 第 241 页的有限向量逆否，则
+\[
+ H^p(X,I(O,\tau))^\vee
+ \simeq R^{\dim U_x-p}\Gamma_{K,T_x'}(M_x(\omega)^\vee).
+\]
+在稳定 Borel 的 HMSW 情形 $\dim U_x=\dim(\mathfrak k\cap\mathfrak n_x)$。
+\record{Q-hmswDegrees}{Milicic--Pandzic 1.13 and p.241 following Thm. 5.3; Hecht--Milicic--Schmid--Wolf I, Thm. 4.3, p.320}{cohomology.hmswDegrees}
+\evidence{derived}
+\audit{从 $p+d$ 到 $s-p$ 经过对偶和去掉稳定子的幺幂根基。没有把 $d$ 与 $s$ 直接等同。}
+\end{corollary}
+\begin{proofnote}{Q-hmswDegrees}{complete}
+按 1.13 改用 Levi 因子，然后用原文第 241 页采用的导出 Zuckerman 模对偶定理，次数成为 $\dim(K/T_x')-d-p$。因 $d=\dim K-\dim S_x$，所余为 $\dim U_x-p$。稳定子在 Borel 中，投到其 Cartan 商的核有 Lie 代数 $\mathfrak k\cap\mathfrak n_x$，给出幺幂根基。点模上行列式的对偶回到 $(\Omega_X)_x$，与 HMSW 的纤维扭转一致。
+\end{proofnote}
+
+\section{部分旗簇上的几何诱导与一维输入}\label{sec:Q-partialGeometry}
+
+\begin{theorem}[FPP 左导函子的相反抛物换算]\label{Q-oppositeDictionary}
+\uses{Q-shift,HD-leviSupport}
+在 DM 的有限覆盖对中，固定 $\theta$ 稳定抛物 $P$ 及相容 Levi $L$。在本书 KV 记号中取 $\overline{\mathfrak q}=\mathfrak p$（此处 $\mathfrak p=\operatorname{Lie}P$），$\mathfrak u$ 为其相反幂零根。取同一复化紧群及 $J=K_L$。投影 $\mathfrak u\to\mathfrak g/\mathfrak p$ 是 $J$ 及 $\mathfrak l$ 等变同构，故 $\det(\mathfrak g/\mathfrak p)=\bigwedge^{\mathrm{top}}\mathfrak u$ 且 $\rho_P=\rho_{\mathfrak u}$。此外 $\mathfrak k/(\mathfrak k\cap\mathfrak p)\simeq\mathfrak k\cap\mathfrak u$，故 $\dim(K/K_P)=S$。在这些共同选择下，DM 的左导 $L_j$ 即 Q-directions 中的 $\mathcal L_j$。有限中心覆盖的核在行列式线上作用平凡；固定核字符的输入仍落在同一核字符分量。
+\record{Q-oppositeDictionary}{Davis--Mason-Brown 2411.01372v1, pp.3--4; Knapp--Vogan V.1; Levi-equivariant projection}{cohomology.oppositeDictionary}
+\evidence{derived}
+\audit{幂零根在行列式线上作用平凡，由其作用的迹为零。比较还需同一实际紧群和有限核的作用；只给 Lie 代数同构时不能认同两个函子。}
+\end{theorem}
+
+\begin{proofnote}{Q-oppositeDictionary}{complete}
+\uses{Q-directions,Q-shift}
+取 $J$ 稳定的 Levi 及相反分解 $\mathfrak g=\mathfrak u\oplus\mathfrak p$。对 $\mathfrak l$ 与 $J$ 该分解等变，故投影把 $\mathfrak u$ 的权（连同重数）与 $\mathfrak g/\mathfrak p$ 的权一一对应，得到半和与行列式线的识别。$\mathfrak p$ 的幂零根基在商上按幂零算子作用，在其行列式上微分为迹零，与两书使用的平凡幂零作用一致。$\theta$ 保持两直和项，取 $+1$ 特征空间得 $\mathfrak k=(\mathfrak k\cap\mathfrak u)\oplus(\mathfrak k\cap\mathfrak p)$，给出相同的中度数。在此识别下，两左导构造先对同一 Levi 输入张量同一行列式线，再沿 $U(\mathfrak p)\to U(\mathfrak g)$ 诱导，最后施同一限制函子的左伴随的左导函子。逐步自然同构给出函子同构。对于在 $J$ 内的有限中心核 $D$，它在 $\mathfrak g$ 和行列式上的伴随作用为恒等；中心元素在 Bernstein 函子前后的作用相容（由限制与左伴随的自然性）。在 $D$ 的字符 $\chi$ 对应的中心投影像中取分解后的分辨率，取导后仍在同一分量。这样仅用两种构造的定义，免去借分类间接比较的步骤。
+\end{proofnote}
+
+\begin{theorem}[从 Levi 旗簇直像计算各次左导模]\label{Q-partialFlagComparison}
+\uses{Q-geoSections,Q-oppositeDictionary,HD-coverpair}
+先取连通线性群，使用 Davis--Vilonen 的复群与左模记号。取 $P$ 满足 $\mathfrak p_P=\operatorname{Lie}P=\overline{\mathfrak q}$，在 $Y=G_{\mathbb C}/P$ 上取对应的 $\theta$ 不动点 $y$。令 $\pi:X\to Y$ 为全旗到部分旗的投影，$K_P=K\cap P$，$K_L=K\cap L_{\mathbb C}$。则 $O=Ky$ 闭，
+\[
+ X_L=\pi^{-1}(y),\qquad
+ i:K\times_{K_P}X_L=\pi^{-1}(O)\hookrightarrow X,\qquad
+ \dim O=S.
+\]
+给定 $X_L$ 上 Levi 参数 $\xi_L$ 的 $K_L$ 等变 Harish--Chandra 层 $\mathcal M$，设 $\xi_L$ 对 Levi 整占优（在整根系上占优）。记 $\mathcal M_K$ 为在上述关联丛上由 $\mathcal M$ 诱导的等变层。令 $Z=\Gamma(X_L,\mathcal M)$。则 $i_*\mathcal M_K$ 的参数为 $\xi_L+\rho_{\mathfrak u}$，且
+\[
+ \mathcal L_j(Z)\simeq H^{S-j}(X,i_*\mathcal M_K).
+\]
+\record{Q-partialFlagComparison}{Davis--Vilonen, arXiv:2309.13215, section 8.2, pp.58--59, Prop. 8.4; compare Milicic--Pandzic 5.3 and HMSW I 4.3}{cohomology.partialFlagComparison}
+\evidence{source}
+\audit{几何直像为左微分模的闭嵌入直像。此处取的是相反抛物。一般 Levi 纤维未由全旗簇上的点直像引理直接处理。若 Levi 高次截面不消失，必须保留导出对象。}
+\end{theorem}
+\begin{proofnote}{Q-partialFlagComparison}{reference}
+$K_P$ 是 $K$ 的抛物，故轨道完备且闭。沿 $K\to K/K_P$ 的下降给关联丛，其中 $K_P$ 的幺幂根基在 Levi 旗上通过平凡商作用。$T_yO=\mathfrak k/(\mathfrak k\cap\overline{\mathfrak q})$ 具有维数 $S$。$\mathfrak g/\mathfrak p_P$ 与 $\mathfrak u$ 作 Levi 模同构，故 DV 的行列式线与 KV 左导定义一致。几何截面同左导函子的交换及 $S-j$ 的次数是 DV 8.4 的文献输入。DV 指向 HMSW I 4.3 等来源，书中尚未从等变伴随逐步推出整个部分旗簇公式。
+\end{proofnote}
+
+\begin{corollary}[几何上何时得到实际的诱导模]\label{Q-AqLocalization}
+\uses{Q-AqDefinition,Q-partialFlagComparison,Q-weakGood,Q-fair}
+在前条几何范围内，若 $\xi_L+\rho_{\mathfrak u}$ 对全群亦整占优，则 $\mathcal L_j(Z)=0$ 对 $j\ne S$，且 $\mathcal L_S(Z)=\Gamma(X,i_*\mathcal M_K)$。若 $Z=\mathbb C_\lambda$，并另有 KV 弱好或一维弱公平定理的假设，则
+\[
+ A_{\mathfrak q}(\lambda)\simeq\Gamma(X,i_*\mathcal M_K),\qquad
+ \xi_L=\lambda+\rho_{\mathfrak l}.
+\]
+尤其对可代数化的 Levi 线，在 DV 左模的占优约定中，可用该字符线张量 Levi 旗簇的平凡联络，扭曲参数同时平移 $\lambda$。
+\record{Q-AqLocalization}{Davis--Vilonen 8.4 and following paragraph; KV 0.50, 0.53; character twist on the Levi flag variety}{cohomology.AqLocalization}
+\evidence{derived}
+\audit{一维线输入先在 Levi 旗上实现。若仅给李代数微分，应先核对积分性与等变结构。奇异占优参数下截面仍可能为零。不可把全旗点的纤维字符直接代入一般 Levi 公式。}
+\end{corollary}
+\begin{proofnote}{Q-AqLocalization}{complete}
+全群整占优给高次截面消失，负次因直像是放在零次的层而消失，因此只留 $S-j=0$。可代数化时，来自整个 Levi 的字符给底层平凡而等变结构扭转的线丛，平凡联络的常数截面变为该一维模，微分作用增加 $\lambda$。由左、右导中度数比较，取回定义中的右导模。严格好时非零性另见 \ref{Q-AqGood}。
+\end{proofnote}
+
+\begin{lemma}[紧 Cartan 诱导的秩一权串]\label{Q-rankOneLadder}
+\uses{Q-directions,Q-shift,C-rankFactors}
+取实际群 $G=SL(2,\mathbb R)$ 与 $K_0=SO(2)$，记 $e^{ij\theta}$ 对应的 $K=SO(2,\mathbb C)$ 代数特征为 $\chi_j$。在对角化的基底中令 $[H,E]=2E$、$[H,F]=-2F$、$[E,F]=H$，权按 $H$ 计。选 $\mathfrak u=\mathbb CE$、$\overline{\mathfrak q}=\mathbb CH+\mathbb CF$。给定整数 $d\ge0$ 和紧 Levi 输入 $Z=\chi_d$，则 $S=0$，$\mathcal L_0(Z)$ 的权为 $d+2+2n$（$n\ge0$），各一次，是本书的 $D^+_{d+2}$。取相反抛物及输入 $\chi_{-d}$ 则得到 $D^-_{d+2}$。两者的无穷小特征在同一 Weyl 轨道，实占优代表与简单余根配对为 $d+1$。
+\record{Q-rankOneLadder}{KV V.1 and Prop. 0.48; direct PBW calculation; Wallach I, section 5.6}{cohomology.rankOneCompactCartan}
+\evidence{derived}
+\audit{离散系列标签为极端紧型权的绝对值；$d+1$ 为 Harish--Chandra 参数的绝对值。$d=0$ 位于 FPP 边界，$d\ge1$ 才在区域外。}
+\end{lemma}
+
+\begin{proofnote}{Q-rankOneLadder}{complete}
+Levi 为紧 Cartan，故 $K_L=K$，Bernstein 函子是恒等，且 $\mathfrak u\cap\mathfrak k=0$。$\det\mathfrak u$ 有权二，$\rho_{\mathfrak u}$ 有权一。因此左导诱导已是普通张量诱导
+\[
+ U(\mathfrak{sl}_2)\otimes_{U(\mathbb CH+\mathbb CF)}\mathbb C_{d+2},
+ \qquad Fv=0,\quad Hv=(d+2)v .
+\]
+PBW 给出基 $E^n v$；括号关系给 $FE^n v=-n(d+n+1)E^{n-1}v$。每个非零子模包含一个权向量，对它反复施 $F$ 可取回 $v$，再用 $E$ 生成全模。故表示非零且简单。在 C-rankFactors 的正尾部，选一个非零最低紧型向量；诱导的泛性质把 $v$ 送到该最低紧型向量，得到非零同态，因两端简单即同构。相反参数同时将 $(H,E,F)$ 换成 $(-H,F,E)$。Levi 无根，按 Q-shift 得到两边参数分别为 $d+1$ 和 $-d-1$。紧型权为整数保证这里用的是给定群 $SO(2)$ 的作用。
+\end{proofnote}
+
+\begin{example}[实特殊线性二阶群的四种读法]\label{Q-AqRankOneComparison}
+\uses{Q-AqLocalization,Q-rankOneLadder,Q-AqFundamental,Q-AqCohomology,C-rankMatching,X-pointSections}
+取 $SL_2(\mathbb R)$，$\mathfrak u$ 为紧权 $2$ 的正根线，$\lambda=d\in\mathbb Z_{\ge0}$。$S=0$、$R=1$。此时 $X_L$ 是点，选对应相反 Borel 的闭旗点。其直像截面是最低紧权 $d+2$ 的 $D^+_{d+2}$。令 $\ell=d+1$。在正则元处有
+\[
+ 2i\sin\theta\,\theta_\pi(k_\theta)=-e^{i\ell\theta},\qquad
+ 2\sinh t\,\theta_\pi(a_t)=\operatorname{sgn}(t)e^{-\ell|t|}.
+\]
+取 $F=\operatorname{Sym}^d\mathbb C^2$，则 $\pi_K\otimes F$ 的相对上同调恰在一次为一维。
+\record{Q-AqRankOneComparison}{Point localization, PBW strings, Vogan--Zuckerman 5.5 and 6.4; character on the split Cartan from the reducible principal series}{cohomology.AqRankOneComparison}
+\evidence{derived}
+\audit{交换两个闭点也要把输入权改为 $-d$。两支的裂端值相同，紧端值不同。几何截面次数零与相对上同调次数一并不矛盾。}
+\end{example}
+\begin{proofnote}{Q-AqRankOneComparison}{complete}
+该点的法线是权 $2$ 的根空间，顶外幂把 $d$ 改为 $d+2$。PBW 给继续增加二的权串。基本 Cartan 公式的两个子群 $W_K,W_L$ 均平凡，分母为 $1-e^{-2i\theta}$，符号为负。化简得第一式。第二式要借主系列及其有限维因子，不能从第一式跨壁随意延拓。最后 $F$ 最低权 $-d$，且 $\mathfrak l\cap\mathfrak p=0$，故相对上同调公式只留次数 $R$。
+\end{proofnote}
+
+\begin{example}[特殊酉群的非 Borel 算例与四种计算]\label{Q-su21PartialCharacter}
+\uses{Q-AqLocalization,Q-AqGood,Q-AqFundamental,Q-AqCohomology,Q-eulerDistribution,Q-euler}
+取 $G=SU(2,1)$，负坐标为第三个，紧正根 $\alpha_1=e_1-e_2$，另一简单根 $\alpha_2=e_2-e_3$。以 $x=\operatorname{diag}(2,-1,-1)$ 定义 $\mathfrak q$，取平凡输入 $\lambda=0$。则 $L=S(U(1)\times U(1,1))$，$S=R=1$。此时有如下四个描述。
+\begin{itemize}
+\item 几何上，在到两维平面簇的投影下，取所有包含第三坐标线的平面的逆像 $Y$，闭嵌入记为 $i:Y\to X$。在 DV 的左模规范下 $A_{\mathfrak q}=\Gamma(X,i_*\mathcal O_Y)$。
+\item 作为 $K$ 模，它的紧型最高权恰为 $m(e_1-e_3)$，$m=1,2,\ldots$，各一次。
+\item 在正则紧 Cartan 上，令 $a=e^{-\alpha_1}$、$b=e^{-\alpha_2}$，则
+\[
+ \theta_{A_{\mathfrak q}}=-\frac{1-b-ab}{(1-b)(1-ab)} .
+\]
+\item 平凡系数的相对上同调在次数一和三各一维，其他次数为零。
+\end{itemize}
+\record{Q-su21PartialCharacter}{Direct A2 calculation from KV 5.64, Vogan--Zuckerman 3.3 and 6.4, and Davis--Vilonen 8.4}{cohomology.su21PartialCharacter}
+\evidence{derived}
+\audit{这里的 $Y$ 是一族 Levi 旗的并，不能以其中一个闭旗点替换。紧型级数在紧环面上通常不作普通函数逐项收敛。}
+\end{example}
+\begin{proofnote}{Q-su21PartialCharacter}{complete}
+$\mathfrak u$ 的根线为 $E_{12},E_{13}$，分别紧、非紧。相反抛物稳定 $\langle e_2,e_3\rangle$ 所在的坐标平面，这里用 $e_i$ 兼指坐标向量。复化紧群保持正坐标平面和第三坐标线，所求轨道是正平面中直线构成的射影直线。每一点之上还有一条 Levi 旗射影直线。Levi 平凡模取平凡联络，参数 $\rho_{\mathfrak l}$，诱导参数为 $\rho$，两者均正则占优。由部分旗公式及严格好范围得到第一项。
+
+此处 $J$ 为对角环面。取紧型最高权 $\delta$，一维紧幂零代数的零次同调是紧最低权 $s_1\delta$，一次同调是 $\delta+\alpha_1$。Euler 公式右侧输入权为 $\alpha_1+(r+1)(e_1-e_3)$，$r\ge0$。与紧简单余根的配对严格为正，故零次不能贡献。一次贡献恰要求 $\delta=(r+1)(e_1-e_3)$，两次负号相消，重数为一。
+
+$W_K=\{1,s_1\}$、$W_L=\{1,s_2\}$。分子在取总符号前为 $1-a-b+a^2b=(1-a)(1-b-ab)$，分母为 $(1-a)(1-b)(1-ab)$。取 $(-1)^R=-1$ 后得第三项。独立地，令 $z=e^{e_1-e_3}$、$w=e^{e_2-e_3}$。已算紧型的形式和为 $\sum_{m\ge1}\sum_{i=0}^m z^iw^{m-i}$。在 $\lvert z\rvert,\lvert w\rvert<1$ 求和得到 $1/((1-z)(1-w))-1$，作为有理函数与第三项一致。最后 $\mathfrak l\cap\mathfrak p$ 的两权为 $\pm\alpha_2$，外幂不变量只有零次与二次，各一维。平移 $R=1$ 得最后一项。
+\end{proofnote}
+
+\section{范围判据不能反解 Levi 数据}\label{sec:Q-fairCompactZero}
+
+\begin{example}[严格公平的一维输入仍可全消失]\label{Q-fairCompactZero}
+\uses{Q-rangeParameters,Q-fair,Q-bottom}
+取紧群 $SU(5)$，标准正根 $e_i-e_j$（$i<j$），抛物的 Levi 为 $S(U(4)\times U(1))$。记 $\omega_4=e_1+e_2+e_3+e_4=-e_5$。取实际一维 Levi 字符的权 $\xi=-2\omega_4$。该线严格公平、在弱好范围以外，所有上同调诱导次数均为零。
+\record{Q-fairCompactZero}{KV, Defs. 0.49, 0.52, Thm. 0.53, pp.33--36; Cor. 5.72 and discussion of (5.73); direct A4 example}{cohomology.strictlyFairVanishing}
+\evidence{derived}
+\audit{这个输入本身是酉的。严格公平只测 Levi 中心的投影；紧群例已经检出由公平性推出非零性的错误。}
+\end{example}
+\begin{proofnote}{Q-fairCompactZero}{complete}
+$\xi$ 是前四阶块行列式的负二次幂。幂零根是 $e_i-e_5$，$1\le i\le4$；它们的半和是 $5\omega_4/2$。一维线的公平性测试 $\xi+\rho_{\mathfrak u}=\omega_4/2$，与每条幂零根的配对严格正。输入中心特征是 $\xi+\rho_{\mathfrak l}$，故好范围的测试权为 $\xi+\rho$，与简单余根 $\alpha_4^\vee$ 配对为 $-1$。由 \ref{Q-fair} 只可能留 $S$ 次，且左右中度数相同。因为 $G=K$，$\mathfrak u\cap\mathfrak p=0$，整个左导模就是紧侧诱导。KV 推论 5.72 后的紧型规则只在 $\xi+2\rho(\mathfrak u\cap\mathfrak p)$ 为紧占优时保留这条 Levi 线。此权就是 $\xi$，其 $\alpha_4^\vee$ 坐标为 $-2$，故中度数也为零。
+\end{proofnote}
+
+\begin{example}[同一弱好奇异特征的零与非零]\label{Q-sameWallDifferentOutput}
+\uses{Q-blattnerSingular,Q-su21BottomWeights}
+在 $SU(2,1)$ 上固定紧 Cartan 及中心参数 $\lambda=0$。分别在正序 $1>2>3$ 和 $1>3>2$ 选实际 $T$ 字符 $\xi=-\rho$，其中全正根半和随正序改变。两者都弱好。第一种中度数为零，第二种中度数非零。
+\record{Q-sameWallDifferentOutput}{KV, Prop. 11.180, pp.733--734; direct test of its simple-root hypothesis}{cohomology.singularParameterTwoBorels}
+\evidence{derived}
+\audit{奇异参数不能恢复正室，即使预先知道群、环面、中心特征及输入属于弱好范围。}
+\end{example}
+\begin{proofnote}{Q-sameWallDifferentOutput}{complete}
+两正系的全半和分别为 $e_1-e_3$ 与 $e_1-e_2$，因此各自的负半和可积，平移后的测试权均为零。第一种的全简单根含紧根 $e_1-e_2$。第二种的两条全简单根 $e_1-e_3,e_3-e_2$ 都非紧；此时紧根 $e_1-e_2$ 在全系中高度二。逐一应用 \ref{Q-blattnerSingular} 即得。
+\end{proofnote}
+
+\begin{proposition}[FPP 外同一中心参数的不同诱导输入]\label{Q-fppCentralAmbiguity}
+\uses{Q-borelDiscreteSeries,Q-su21BottomWeights,HD-fpp}
+取上述 $SU(2,1)$ 两个正系，在各自 Borel 上取 $\xi=m\rho$，其中 $m\ge1$ 为整数。两个紧 Cartan 诱导都是非零不可约酉离散系列，其实无穷小特征在同一全 Weyl 轨道，取全占优代表后在基本平行多面体外。这两个表示不等价，其 Borel 数据及实际环面输入也不同。因此 FPP 外的中心轨道和非零酉性合在一起仍不能恢复实际诱导数据。
+\record{Q-fppCentralAmbiguity}{KV, XI.8, (11.175)--(11.178); direct comparison with the FPP simple-coroot inequalities}{cohomology.fppInfinitesimalAmbiguity}
+\evidence{derived}
+\audit{两例的 Levi 都是同一个紧环面；差别在正室和环面字符。这里没有给一个固定表示断言 FPP 的 Levi 唯一或不唯一。}
+\end{proposition}
+\begin{proofnote}{Q-fppCentralAmbiguity}{complete}
+两半和在全 Weyl 群下共轭，且在各自全简单余根上都取一。因此 $(m+1)\rho$ 的全占优代表相同，其简单余根坐标为 $m+1>1$。输入 $\xi$ 可积，严格好范围和 \ref{Q-borelDiscreteSeries} 给所述离散系列。按固定紧正根 $e_1-e_2$，第一种的唯一最低紧权为 $m(e_1-e_3)+(e_1+e_2-2e_3)$，第二种为 $(m+1)(e_1-e_2)$。它们在紧简单余根上的配对分别为 $m$ 与 $2(m+1)$，故无法由紧 Weyl 共轭，表示不同。仅知中心特征时，两者的支撑轨道与系数尚待辨认。
+\end{proofnote}
+
+\begin{proposition}[给定抛物时可反解弱好 Levi 的实无穷小特征]\label{Q-fixedLeviInfinitesimal}
+\uses{Q-rangeParameters,Q-shift}
+固定 $\theta$ 稳定抛物 $\mathfrak q=\mathfrak l+\mathfrak u$ 和 Levi Cartan，在同一复 Cartan 上选使 $\mathfrak u$ 的根为正的全正系。设输出在固定 Cartan 上的无穷小特征是绝对 Weyl 群在实权空间中的轨道 $W\lambda$。若某弱好诱导非零且有此输出特征，则其输入的 Levi 无穷小特征必为
+\[
+ W_L(\lambda^+-\rho_{\mathfrak u}),
+\]
+其中 $\lambda^+$ 是对所选全正系占优的唯一代表。此轨道不依赖对 Levi 内正根的选择；它给出必要条件，存在性仍须找实际的 Levi 模。
+\record{Q-fixedLeviInfinitesimal}{KV, Prop. 0.48 and Def. 0.49; Weyl chamber argument for real parameters}{cohomology.invertWeakGoodInfinitesimalShift}
+\evidence{derived}
+\audit{结论需要指定实际抛物和 Cartan 的辨认，只恢复包络中心的特征。复参数的弱好条件只控制实部，不能径直将整个复参数调入实闭室。}
+\end{proposition}
+\begin{proofnote}{Q-fixedLeviInfinitesimal}{complete}
+设 Levi 输入参数为 $\gamma$。由 \ref{Q-shift}，$\eta=\gamma+\rho_{\mathfrak u}$ 属于给定全 Weyl 轨道。弱好性对全部幂零根给 $\langle\eta,\alpha^\vee\rangle\ge0$。用 $w\in W_L$ 将 $\eta$ 对 Levi 内的正系调至闭室。$W_L$ 置换 $\Delta(\mathfrak u)$，故原有的全部非负不等式仍成立。这样 $w\eta$ 在所有正根上非负，只能等于 $\lambda^+$，即使 $\lambda$ 奇异亦然。$\rho_{\mathfrak u}$ 为这些幂零根的半和，受 $W_L$ 固定；减去它即得断言。改变 Levi 正系只改变 $W_L$ 代表。
+\end{proofnote}
+
+\begin{example}[同一真抛物与 Levi 特征仍允许两个非零酉输入]\label{Q-fixedLeviDifferentModules}
+\uses{Q-fixedLeviInfinitesimal,Q-rankOneFibre,Q-productLevi,Q-directions}
+取 $G=SL(2,\mathbb R)\times SL(2,\mathbb R)$，在第一因子选取产生正离散系列的紧 Cartan Borel，在第二因子取整个 Lie 代数。这给一个固定的真抛物以及 $T_1\times SL(2,\mathbb R)$ 型 Levi。令第一因子的环面输入为产生 $D^+_3$ 的单位权字符。分别在第二因子取 $D^+_2,D^-_2$，得到两个弱好且非零的酉输入。它们具有同一 Levi 无穷小特征，两个输出具有同一 FPP 外的全群无穷小特征，然而输出不等价。
+\record{Q-fixedLeviDifferentModules}{Rank-one compact Cartan induction and external tensor products}{cohomology.fixedLeviTwoDiscreteInputs}
+\evidence{derived}
+\audit{这里连真抛物也已指定。欲从给定的简单几何模取回实际 Levi 系数，仍需使用轨道上的等变纤维或等价的表示数据。}
+\end{example}
+\begin{proofnote}{Q-fixedLeviDifferentModules}{complete}
+用 \ref{Q-rankOneFibre} 的紧基本权单位，第一因子的输出特征参数绝对值为二，故越过 FPP 的单位壁；严格正的测试只涉及这一因子的幂零根。第二因子两个离散系列同有参数绝对值一，故 Levi 无穷小特征相同。紧型和模均取外张量积。该抛物的第一因子含全部幂零根，第二因子的 Levi 和紧群与原群相同，\ref{Q-directions} 中的诱导及紧群变换在此因子就是恒等。因此两个输出分别为 $D^+_3\boxtimes D^+_2$、$D^+_3\boxtimes D^-_2$。第二旋转圈在前者的权为 $2,4,\ldots$，后者为 $-2,-4,\ldots$，故两模不等价。
+\end{proofnote}
+
+\section{反抛物、线性逆否与 Hermitian 对偶}\label{sec:Q-normalizedDuals}
+
+\begin{theorem}[归一化左导模的两种对偶]\label{Q-normalizedDuals}
+\uses{Q-directions,Q-oppositeDictionary}
+取 KV 的相容约化对、抛物 $\mathfrak q=\mathfrak l+\mathfrak u$、共用 Levi 的相反抛物 $\mathfrak q^-=\mathfrak l+\mathfrak u^-$ 与实际紧组对 $J\subset K$。假定存在 $\mathfrak l$ 及全 $J$ 不变的非退化配对 $\mathfrak u\times\mathfrak u^-\to\mathbb C$。写 $\vee$ 为在相应紧群上取有限向量的复线性逆否。对每个 $j$ 和 Levi 模 $Z$ 有自然同构
+\[
+ (\mathcal L_{\mathfrak q,j}Z)^\vee \simeq \mathcal R_{\mathfrak q^-}^{\,j}(Z^\vee).
+\]
+若给定的实结构使实共轭交换 $\mathfrak q$、$\mathfrak q^-$，保持 Levi 并与紧群作用相容，则对同一度数的紧有限 Hermitian 对偶 $h$ 有
+\[
+ (\mathcal L_{\mathfrak q,j}Z)^h \simeq \mathcal R_{\mathfrak q}^{\,j}(Z^h).
+\]
+\record{Q-normalizedDuals}{KV, Thm. 3.1, pp.181--182; V.1 (5.2)--(5.5); VI.3 (6.18)--(6.28), pp.409--412}{cohomology.normalizedDualParabolics}
+\evidence{derived}
+\audit{这里的 Levi 与分支作用均须实际辨认。两式比较相同度数，不涉及互补度数的定向线。在既有范畴另证同输入左右中度数相等时才可直接换用该比较。}
+\end{theorem}
+
+\begin{proofnote}{Q-normalizedDuals}{complete}
+第一步写 $D_{\mathfrak u}=\bigwedge^{\mathrm{top}}\mathfrak u$。受全 $J$ 保持的配对给 $D_{\mathfrak u}^\vee=D_{\mathfrak u}^{*}\simeq D_{\mathfrak u^-}$。标准诱导沿 $\mathfrak q^-$，其输入是将 $Z\otimes D_{\mathfrak u}$ 以平凡幂零作用延拓到 $\mathfrak q^-$ 所得的模。按 KV 3.1 的零次式，此代数诱导的 $J$ 有限逆否是沿同一 $\mathfrak q^-$ 余诱导上述输入的逆否。后者就是从 $Z^\vee\otimes D_{\mathfrak u^-}$ 平凡延拓的模，已具有相反抛物右导函子所需的顶外幂。对改变紧群的第二步再用 3.1，$(\Pi_j W)^\vee=\Gamma^j(W^\vee)$。零次证明是张量与 Hom 伴随并用转置变换作用，取导利用紧有限逆否正合且送投射到内射。两次同构合成即得第一式。在第一式中再取复共轭，根空间、余诱导及其微分按实结构搬运；共轭是正合等价，保内射，故也与各次导函子相容。它将 $\mathfrak q^-$ 送到 $\mathfrak q$，将有限线性逆否送到有限 Hermitian 对偶，得到第二式。
+\end{proofnote}
+
+\begin{corollary}[给定覆盖核字符的对偶检验]\label{Q-sectorDualTest}
+\uses{Q-normalizedDuals,Q-oppositeDictionary,Q-weakGood}
+设 $D\subset J$ 是有限中心覆盖核，对 Lie 代数作用平凡。若 $Z$ 有指定核字符 $\eta$，则归一化诱导保持 $\eta$。其线性逆否位于 $\eta^{-1}$ 扇区，Hermitian 对偶位于 $\eta$ 扇区。若 $\eta^2\ne1$ 且输出非零，用线性逆否并保持原输入及核字符的识别不可能存在。若有 $Z\simeq Z^h$ 的实际不变非退化 Hermitian 配对诱导的相容同构，则上条第二式的右侧可换作 $\mathcal R_{\mathfrak q}^{\,j}(Z)$。
+\record{Q-sectorDualTest}{KV, VI.2--3; scalar calculation on finite central kernels}{cohomology.coverKernelUnderDuals}
+\evidence{derived}
+\audit{保留核字符是比较输入的必要检验。对阶二核，逆字符相同并不自动给出逆否同构；对一般有限覆盖也不预设弱好范围定理已移植。}
+\end{corollary}
+\begin{proofnote}{Q-sectorDualTest}{complete}
+两边行列式线均由伴随表示取得，$D$ 的作用平凡。归一化和换紧群保持输入标量，见 \ref{Q-oppositeDictionary}。在线性泛函的逆群作用中核元素给 $\eta(d)^{-1}$，共轭泛函则给 $\overline{\eta(d)^{-1}}=\eta(d)$，因 $D$ 有限而字符值为单位数。不同标量之间的相容线性映射只可能为零。最后沿 \ref{Q-normalizedDuals} 施函子于所给的输入同构即可；在弱好比较定理另行适用时，中度数同输入左右比较本身也可由 \ref{Q-weakGood} 获得。
+\end{proofnote}
+
+\begin{example}[四重覆盖上两种对偶的紧权检验]\label{Q-fourfoldDualWeights}
+\uses{Q-sectorDualTest,Q-directions}
+在 $SL(2,\mathbb R)$ 的连通四重覆盖上，用 $s\mapsto s^4$ 描述提升旋转群到原紧环面的映射。取紧 Cartan Borel 使 $\mathfrak u$ 的权为 $8$，以实际字符 $s\mapsto s$ 输入。在归一化左导模中紧权为 $9+8n$（$n\ge0$），线性逆否的权为 $-9-8n$，Hermitian 对偶为 $9+8n$。中心核生成元 $i$ 在两种对偶中分别作用为 $-i$ 与 $i$。
+\record{Q-fourfoldDualWeights}{Direct PBW calculation on the fourth rotation cover}{cohomology.fourfoldDualWeightTest}
+\evidence{derived}
+\audit{该计算直接在实际紧群与复 Lie 代数构成的 HC 对中进行，不假定任意覆盖有旗簇上的解析局部化。}
+\end{example}
+\begin{proofnote}{Q-fourfoldDualWeights}{complete}
+紧群在两侧相同，$S=0$。底群的正根权为 $2$，提升到四重覆盖后变成 $8$。顶外幂把生成向量的输入权 $1$ 移到 $9$。沿相反 Borel 诱导，由 PBW，正根生成元的各个幂作用于该向量给一组基，每次增加 $8$。取旋转圈的有限线性逆否逐个使权变号，再取共轭又使这些权变号；同一基底上不同核标量因而不能由等变同构识别。
+\end{proofnote}
+
+\section{由支撑纤维反求诱导输入}\label{sec:Q-fibreStandard}
+
+\begin{theorem}[从支撑纤维恢复弱好范围的左标准模]\label{Q-fibreStandard}
+\uses{Q-oppositeDictionary,HD-leviSupport,Q-partialFlagComparison}
+在 DM 命题 2.2 的实占优 $\lambda$ 设置，设简单 $K$ 等变扭曲层 $\mathcal M$ 的整体截面 $M\ne0$，其支撑轨道向所选部分旗簇的投影含对应于 $P$ 的 $\theta$ 不动点 $x$。写 $\mathcal M=i_*\mathcal M_1$，其中 $i$ 为闭轨道 $Kx$ 的逆像的嵌入，取 $\mathcal M_L$ 为 $\mathcal M_1$ 到纤维 $B_L$ 的限制，$Z=\Gamma(B_L,\mathcal M_L)$。其 Levi 参数为 $\lambda-\rho_{\mathfrak u}$，归一化后逐根的弱好不等式是 $\langle\lambda,\alpha^\vee\rangle\ge0$（$\alpha\in\Delta(\mathfrak u)$）。按匹配的左导规范有 $\mathcal L_S(Z)\simeq M$，从而此输出非零。
+\record{Q-fibreStandard}{Davis--Mason-Brown 2411.01372v1, Prop. 2.2, p.6, using Davis--Vilonen Prop. 8.4}{cohomology.fibreStandard}
+\evidence{source}
+\audit{几何归纳与截面交换正是 DM 证明引用 DV 8.4 的输入；非零性来自已指定的非零截面。单凭弱好根不等式不能排除一般输入的输出为零。}
+\end{theorem}
+
+\begin{proofnote}{Q-fibreStandard}{reference}
+\uses{HD-leviSupport,Q-oppositeDictionary}
+投影是 $K$ 等变；轨道的像含 $x$ 即等于 $Kx$，在 DM 的不动点条件下它为闭轨道。支撑包含在其逆像上，沿相应闭嵌入可写为 $i_*\mathcal M_1$。转到 $x$ 上的旗纤维时，两种扭曲微分算子参数的半和标签相差 $\rho_P$，故纤维层标为 $\lambda-\rho_P$。将几何直像的截面识别为左导 Bernstein 诱导，是 DM 2.2 在 p.6 使用的 Davis--Vilonen 8.4，不能从轨道闭性推出。使用这一步及 Q-oppositeDictionary 得 $M=\mathcal L_S(Z)$。对每一 $\mathfrak u$ 根，移位后检验的是实占优参数 $\lambda$ 本身，故为弱好；并且已给 $M\ne0$。这个论证需要实际纤维局部系统，知道中心特征不足以重建 $Z$。
+\end{proofnote}
+
+\begin{corollary}[离散系列的 FPP 支撑点与纤维参数]\label{Q-rankOneFibre}
+\uses{Q-rankOneLadder,Q-fibreStandard,Q-weakGood,X-pointSections,X-weightModel}
+沿第七章坐标令 $K$ 在 $\mathbb P^1$ 上按 $z\mapsto t^2z$ 作用，记 $x_+=0,\ x_-=\infty$。对 $D^\pm_{d+2}$，$d\ge0$，扭曲取 $\mathcal O(d)$ 的算子层。对应的简单层是
+$\mathcal H^1_{\{x_\pm\}}(\mathcal O(d))$；支撑决定的抛物是稳定该点的 Borel，Levi 旗纤维是该点。纤维输入在统一的紧 Cartan 上分别为 $\chi_{d}$、$\chi_{-d}$，中度数为零，且 $\mathcal L_0(\chi_{\pm d})\simeq \mathcal R^0(\chi_{\pm d})\simeq D^\pm_{d+2}$，两符号使用相反的 $\mathfrak q$。当 $d\ge1$ 时，这逐个给出 FPP 外两离散系列的真 Levi 数据。
+\record{Q-rankOneFibre}{X-pointSections twisted by the equivariant line O(d); Davis--Mason-Brown Prop. 2.2; KV Thm. 0.50; C-rankFactors}{cohomology.rankOneFppFibre}
+\evidence{derived}
+\audit{这是实际线性群的整参数族。部分旗簇在此即全旗簇，故支撑投影为恒等。两个离散系列虽有相同中心特征，分辨它们仍须给出紧 Cartan 参数的符号或极端紧型。}
+\end{corollary}
+
+\begin{proofnote}{Q-rankOneFibre}{complete}
+将紧环面在定义表示上写为 $\operatorname{diag}(t,t^{-1})$。取 $z=X/Y$；$0$ 上的重言线由第二基向量张成，权为 $-1$，因此其对偶的 $d$ 次幂 $\mathcal O(d)$ 在该点的纤维权为 $d$。$\infty$ 上重言线权为一，纤维权相应为 $-d$。两个稳定 Borel 都是 $\theta$ 稳定的，李代数在 $0$ 是下三角，在 $\infty$ 是上三角。$0$ 的切线权为二，恰是 Q-rankOneLadder 的 $\mathfrak g/\overline{\mathfrak q}$；在 $\infty$ 则为负二。
+
+将 X-pointSections 的点直像张量等变线丛 $\mathcal O(d)$，即把普通微分算子改为这条线上的扭曲算子。直像的局部模型是有极点的线丛截面模去正则截面。在 $0$ 附近用非零正则标架 $s=Y^d$，各阶主部有基 $z^{-j}s$，$j\ge1$，权为 $2j+d$。这些主部各自给全局截面：在不含 $0$ 的补开集上取零，两者在交上作为商层的截面均为零。取 $E,F$ 同时改变符号的允许规范，使 $E$ 在该标架中作用为 $\partial_z$（上幺群保持 $Y$ 坐标），反复微分第一阶极点即生成全部主部；$F$ 降权二，故杀掉第一阶极点。由引理中的张量诱导泛性质、简单性及生成性，此截面模即 $D^+_{d+2}$。在 $\infty$ 用 $w=1/z$ 和 $X^d$ 得权 $-2j-d$，同理得到 $D^-_{d+2}$。系数交换基向量只用于计算第二个点，两个模在给定实群上仍应分别记录。与第七章整参数字典一致，正则参数下局部化与截面的等价把这两个简单模唯一地送回相应闭点层。
+
+去掉直像的法向行列式权后，Levi 纤维正是上述 $\chi_{\pm d}$，而第一阶主部的权是 $\pm(d+2)$。按各自根方向加半和后，弱好检验值是 $d+1>0$；Q-weakGood 遂将左中度数与右中度数识别。由显式权串可见非零。最后 FPP 使用绝对简单余根的界一，因此 $d=0$ 只校验边界，$d\ge1$ 给区域外的实例。以主部实现截面可直接从极端紧型判别支撑点，避开从两个相同的中心特征挑选参数。
+\end{proofnote}
+
+\begin{proposition}[由一个实际支撑旗点枚举全部候选抛物]\label{Q-fixedParabolics}
+\uses{HD-coverpair,HD-leviSupport,X-flag}
+在 DM 命题 2.2 的群类及实占优参数范围，给定简单等变扭曲层 $\mathcal M$，$M=\Gamma(\mathcal M)\ne0$。设其支撑轨道为 $O=Kx$，给定具体旗点 $x$ 所代表的 Borel $B_x$。取 $T\subset B_x$ 极大环面及相应绝对简单根集 $\Delta_x$。对每个 $I\subsetneq\Delta_x$，构造包含 $B_x$ 的标准抛物 $P_I(x)$，只保留 $\theta(P_I(x))=P_I(x)$ 的项。每个保留项给出 $M$ 的一个弱好范围几何诱导表示；反过来，命题 2.2 中所有呈现此 $M$ 的真抛物均与一个保留项 $K$ 共轭。对于一个固定的部分旗种类至多保留一个代表。若 $M$ 酉且在 FPP 外，保留表非空。
+\record{Q-fixedParabolics}{Davis--Mason-Brown 2411.01372v1, Prop. 2.2 and Thm. 1.1; classification of parabolics above a Borel}{cohomology.enumerateFixedParabolics}
+\evidence{derived}
+\audit{这是一项有限判定：需有具体旗点、可构造的根空间和可检验的子空间等式。仅给不含旗点的抽象 Langlands 标号时，这些输入仍须构造。枚举对象是共轭下的抛物选择，不宣称不同选择的 Levi 输入两两不同。}
+\end{proposition}
+
+\begin{proofnote}{Q-fixedParabolics}{complete}
+全部含 $B_x$ 的抛物由 $I\subseteq\Delta_x$ 唯一给出。在根分解中，其李代数为 $\mathfrak b_x$ 加上由 $I$ 张成的根系的负根空间。删去 $I=\Delta_x$ 即得真抛物；共检验至多 $2^{|\Delta_x|}-1$ 个李代数。因复抛物连通，$\theta(P_I)=P_I$ 等价于 $d\theta(\operatorname{Lie}P_I)=\operatorname{Lie}P_I$。后一测试无需 $T$ 对 $\theta$ 稳定；若稳定，也可直接比较两个根集。
+
+对任一类型的投影 $\pi$，点 $\pi(x)$ 是该类型下唯一含 $B_x$ 的抛物。等变性给 $\pi(O)=K\cdot\pi(x)$。$K$ 在旗簇上的作用经 $G^\theta$，故 $\theta(k\cdot y)=k\cdot\theta(y)$。若此像有任一固定点，则 $\pi(x)$ 自己就是固定点；若固定，则它代表的抛物类自动 $\theta$ 稳定，$\pi(O)$ 是 DM 2.2 所述闭轨道。于是该命题的充要条件正是保留测试。在同一轨道中换旗点只将所有结果同时 $K$ 共轭。DM 1.1 的 FPP 外存在性与 2.2 的必要方向合用给非空。此论证以 2.2 为输入；单凭 $\pi(O)$ 是闭轨道而未验 $\theta$ 不动，不作为判据。
+\end{proofnote}
+
+\begin{corollary}[从保留抛物取回轨道与系数]\label{Q-fibreCoefficient}
+\uses{Q-fixedParabolics,Q-fibreStandard,Q-oppositeDictionary}
+给定上条保留的 $y=P$，并取与 DM 实群和 Cartan 对合相容的 Levi $L$，记 $K_P,K_L$ 为 $P,L$ 在 $K$ 的全逆像，$B_L=\pi^{-1}(y)$。Levi 旗簇中的支撑轨道为 $O_y=O\cap B_L=K_L x$。将 $\mathcal M=i_*\mathcal M_1$ 按闭嵌入 $i:\pi^{-1}(K y)\hookrightarrow X$ 的支撑等价还原。从 $\mathcal M_1$ 在 $O$ 的系数取其在 $O_y$ 的纤维限制及 $K_L$ 等变结构，按 $B_L$ 的扭曲标签 $\lambda-\rho_P$ 取简单延拓即得 $\mathcal M_L$。由此 $Z=\Gamma(B_L,\mathcal M_L)$ 给出 $\mathcal L_S(Z)\simeq M$，$S=\dim(K/K_P)$。
+\record{Q-fibreCoefficient}{Davis--Mason-Brown 2411.01372v1, Prop. 2.2 proof, p.6, with Davis--Vilonen Prop. 8.4; orbit stabilizers}{cohomology.restrictFibreCoefficient}
+\evidence{derived}
+\audit{输入可以是可实施中间延拓、闭支撑等价及纤维限制的具体等变几何参数。本条给几何参数与模的构造；对任意编码的局部系统求整体截面或列全部紧型的统一复杂度界仍缺。}
+\end{corollary}
+
+\begin{proofnote}{Q-fibreCoefficient}{complete}
+若还给定相容的紧实形共轭 $\kappa$，可明确取 $L=P\cap\kappa(P)$。为验证它是 Levi，先对紧实形的极大环面复化取正根并取标准 Borel。紧实群在旗簇上传递：在此基点正、负根被 $\kappa$ 互换，故紧实 Lie 代数与 Borel Lie 代数作为实空间之和为全代数；其轨道开，由紧性又闭，旗簇连通即得传递性。这样可将给定 $B_x\subset P$ 同时紧共轭到标准位置。$\kappa$ 对换正负根，$P$ 与 $\kappa(P)$ 是相反抛物，交的根正好是 Levi 子系统。因 $\kappa$ 与 $\theta$ 交换，$\theta$ 保持 $P$，所得 Levi 同时受两者保持，亦受定义实形式的共轭 $\kappa\theta$ 保持。
+
+对 $kx\in O$，有 $\pi(kx)=y$ 当且仅当 $k\in K_P$，故 $O_y=K_Px$。在基群的 $\theta$ 稳定分解 $P=L N_P$ 中，任何 $\theta$ 不动元素的两个因子也不动。$(N_P)^\theta$ 由其不动幂零代数经指数参数化，连通且单连通，因而落在 $K$ 的基群像内并有单位提升。它在 $P$ 的全部 Borel 上作用平凡：每个这样的 Borel 都包含 $N_P$。于是 $K_P$ 在 $B_L$ 上的轨道等于 $K_L$ 的轨道；覆盖核本身属于 $K_L$。在 $x$ 处应把系数的等变作用限制给 $(K_L)_x$，保留分支和核的表示，不能只取系数的维数。
+
+DM 2.2 在闭支撑等价后，将 $\mathcal M_1$ 限到 $B_L$ 得简单层，比较两旗簇的扭曲标签得到 $\lambda-\rho_P$。它在稠密轨道的局部系统恰由同一限制给出，故由中间延拓唯一性恢复整个 $\mathcal M_L$。用闭支撑等价先取回内在系数，避免把左微分模直像的法向行列式再计入 Levi 输入；半和写在扭曲标签上，不假定存在可积的半行列式字符。套用 Q-fibreStandard 与 Q-oppositeDictionary 得最后的诱导等式及非零性。
+\end{proofnote}
+
+\begin{example}[实秩二中筛出唯一的真抛物类型]\label{Q-productLevi}
+\uses{Q-fixedParabolics,Q-fibreCoefficient,Q-rankOneFibre,X-rankOneFibre}
+取 $G_{\mathbb R}=SL(2,\mathbb R)\times SL(2,\mathbb R)$，$M=D^+_{d+2}\boxtimes\mathbf1$，其中 $d\ge1$。在紧环面对角坐标中，支撑轨道是 $\{0\}\times\mathbb C^\times$，选 $x=(0,1)$。在该旗点上含 $B_x$ 的真抛物中，恰有 $P=B_0\times SL(2,\mathbb C)$ 通过不动点检验。其 Levi 输入是 $\chi_d\boxtimes\mathbf1$，$S=0$、$\rho_P=(1,0)$（单位为两因子的紧基本权）；诱导所得的非零模就是 $M$。
+\record{Q-productLevi}{DM 2411.01372v1, Prop. 2.2 applied to a product; X-rankOneFibre and Q-rankOneFibre}{cohomology.rankTwoProductFpp}
+\evidence{derived}
+\audit{这例显示算法必须检查实际抛物。两个因子的抛物类型都可被对合保持，同一个旗点上的代表却未必不动。实秩二群在此为乘积。}
+\end{example}
+
+\begin{proofnote}{Q-productLevi}{complete}
+两因子的旗簇与扭曲均取外积。第一因子用 Q-rankOneFibre 的闭点层；第二因子用 X-rankOneFibre 的未扭曲常系数模 $\mathcal O_{\mathbb P^1}$，其稠密紧群复轨道为 $\mathbb C^\times$，整体截面仅一维且作用平凡。这给所述外积支撑及模。在对角化的紧坐标中 Cartan 对合由 $\operatorname{diag}(i,-i)$ 的共轭实现，在旗簇上送 $z$ 到 $-z$；故 $B_0$ 不动而 $B_1$ 被送至 $B_{-1}$。三种真抛物分别是 $B_0\times B_1$、$SL(2,\mathbb C)\times B_1$、$B_0\times SL(2,\mathbb C)$。前两项含有不动点检验失败的第二因子，最后一项通过。纤维是 $\{0\}\times\mathbb P^1$，内在系数限制为第一因子权 $d$ 的线与第二因子常系数模的外积。$K_L=K$，所以 $S=0$；$U(\mathfrak g)$ 的两因子张量分解使左诱导在第一因子给出引理的最低权串，在第二因子保留平凡模。输出参数的简单余根配对为 $(d+1,1)$，确实在 FPP 外。
+\end{proofnote}
+
+\begin{problem}[从 FPP 的 Levi 归约取回具体模]\label{Q-fppBridge}
+\uses{Q-fibreCoefficient,Q-bottom,HD-fpp,Q-rankOneFibre,Q-productLevi,HD-prescribedLevi,HD-localizedHead,Q-fixedLeviInfinitesimal,Q-fixedLeviDifferentModules,HD-su21LeviLabel,Q-normalizedDuals,Q-sectorDualTest}
+给定 HD-fpp 范围内、参数落在基本平行多面体外的不可约酉模 $X$，为其 Hodge 支撑给出的真抛物选定 $\mathfrak q$ 的方向。若已给实际支撑旗点与等变几何参数，Q-fixedParabolics 的有限测试求出候选，Q-fibreCoefficient 还原弱好诱导的纤维对象。仅给 $X$ 的 Langlands 标号时，尚须构造相应的几何代表、扭曲系数及其稳定子作用，再将所给输入与右导版本相认。在参数层比较时，反抛物上的线性逆否与同一抛物上的 Hermitian 对偶分别遵守 \ref{Q-normalizedDuals}；两种操作对核字符的检验见 \ref{Q-sectorDualTest}。仍须同时核对最低层的紧型、覆盖核字符与 $\rho_{\mathfrak u}$ 移位。
+\record{Q-fppBridge}{Davis--Mason-Brown, 2411.01372v1, Prop. 2.2, Thm. 1.1; Knapp--Vogan V.1--2, V.6}{cohomology.fppParameterBridge}
+\evidence{gap}
+\audit{Davis--Mason-Brown 给出归约。相反抛物、次数和半和换算已有 Q-oppositeDictionary；Q-rankOneFibre 已对全部整数 $d\ge0$ 的两个秩一离散系列求出支撑与纤维。Q-productLevi 在实秩二乘积群演示有限测试。一般高秩尚缺从抽象 Langlands 标号得到实际几何系数、有效实行纤维限制及辨认 Levi 的 Langlands 标号的全程比较。指定一个实际抛物及 Cartan 后，实特征的逆移位由 \ref{Q-fixedLeviInfinitesimal} 唯一确定；同一抛物及同一 Levi 特征的非零酉模仍可能不同，见 \ref{Q-fixedLeviDifferentModules}。严格公平的一维输入也可全消失，见 \ref{Q-fairCompactZero}。FPP 外已有相同中心特征对应不同非零离散系列及其环面输入的实例，见 \ref{Q-fppCentralAmbiguity}；据此仍须恢复指定表示的实际支撑与系数。}
+\end{problem}

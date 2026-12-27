@@ -12,6 +12,24 @@
 <p><strong>适用边界与待核项：</strong>此为右导版本。PBW 滤过把非紧方向分级成对称幂；紧侧同调来自 Shapiro 比较。Euler 交错和成立不要求谱序列逐项退化，也不决定每个度数的重数。</p>
 </div><aside class="proof" id="proof:Q-euler"><h3>文献证明 · <a href="Q-euler.html">Q-euler</a></h3>
 <p>固定一个不可约紧型，用 KV 5.64 中的有限截断比较将其重数化为 Ext 的维数，截断所需的度数可依赖紧型。证明使用 5.35 的估计和输入中 Levi 中心元素的标量作用来保证截断有效。随后在截断的 PBW 滤过中对各短正合列的长正合列取 Euler 和，交错维数在滤过中可加。商的非紧变量给对称幂，紧方向由 Shapiro 比较转为题中 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mi>j</mi></msub><annotation encoding="application/x-tex">H_j</annotation></semantics></math> 的重数，得到逐型的有限和。取 Euler 和消去了扩张对各次具体重数的影响；只有已知集中于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> 时才能把所得数乘 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>S</mi></msup><annotation encoding="application/x-tex">(-1)^S</annotation></semantics></math> 当作实际重数。截断及 Ext 比较的完整依据为 KV 5.64 的证明。</p>
-</aside><footer><p>来源 <a href="../book.html#source-cbfcd51655b0dafab6dd">Knapp--Vogan (1995), V.4--5, Thms. 5.35, 5.64, pp.359--362</a> · 拟用名 <code>cohomology.compactEuler</code></p><p class="prerequisites"><b>直接前项</b> <a href="Q-directions.html">Q-directions</a></p><p class="dependents"><b>用作前项的条目</b> <a href="Q-eulerDistribution.html">Q-eulerDistribution</a>、<a href="Q-blattnerPartitions.html">Q-blattnerPartitions</a>、<a href="Q-su21PartialCharacter.html">Q-su21PartialCharacter</a></p><p class="mentions"><b>文中引用者</b> <a href="Q-eulerDistribution.html">Q-eulerDistribution</a>、<a href="Q-AqSpectrum.html">Q-AqSpectrum</a>、<a href="Q-blattnerPartitions.html">Q-blattnerPartitions</a></p><nav aria-label="条目导航"><a href="Q-duality.html" rel="prev">上一项 Q-duality</a> · <a href="Q-bottom.html" rel="next">下一项 Q-bottom</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-cbfcd51655b0dafab6dd">Knapp--Vogan (1995), V.4--5, Thms. 5.35, 5.64, pp.359--362</a> · 拟用名 <code>cohomology.compactEuler</code></p><p class="prerequisites"><b>直接前项</b> <a href="Q-directions.html">Q-directions</a></p><p class="dependents"><b>用作前项的条目</b> <a href="Q-eulerDistribution.html">Q-eulerDistribution</a>、<a href="Q-blattnerPartitions.html">Q-blattnerPartitions</a>、<a href="Q-su21PartialCharacter.html">Q-su21PartialCharacter</a></p><p class="mentions"><b>文中引用者</b> <a href="Q-eulerDistribution.html">Q-eulerDistribution</a>、<a href="Q-AqSpectrum.html">Q-AqSpectrum</a>、<a href="Q-blattnerPartitions.html">Q-blattnerPartitions</a></p><nav aria-label="条目导航"><a href="Q-duality.html" rel="prev">上一项 Q-duality</a> · <a href="Q-bottom.html" rel="next">下一项 Q-bottom</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{theorem}[逐紧型的 Euler 重数]\label{Q-euler}
+\uses{Q-directions}
+在 KV 第五章的约化对设置，令 $Z$ 容许，并假设 $\rho_{\mathfrak u}$ 经不变型对偶的 Levi 中心元素在 $Z$ 上按标量作用。对任意有限维不可约 $K$ 型 $V$，各 $\mathcal R^j(Z)$ 容许，且
+\[
+\sum_{j=0}^{S}(-1)^j\dim\operatorname{Hom}_K(V,\mathcal R^j(Z))
+=\sum_{j=0}^{S}\sum_{n\ge0}(-1)^j
+\dim\operatorname{Hom}_{J}\bigl(H_j(\mathfrak u\cap\mathfrak k,V),
+\operatorname{Sym}^n(\mathfrak u\cap\mathfrak p)\otimes Z^\#\bigr).
+\]
+固定 $V$ 时右侧仅有限个 $n$ 有贡献。在只剩中度数时，右边乘 $(-1)^S$ 即为实际的紧型重数。
+\record{Q-euler}{Knapp--Vogan (1995), V.4--5, Thms. 5.35, 5.64, pp.359--362}{cohomology.compactEuler}
+\evidence{source}
+\audit{此为右导版本。PBW 滤过把非紧方向分级成对称幂；紧侧同调来自 Shapiro 比较。Euler 交错和成立不要求谱序列逐项退化，也不决定每个度数的重数。}
+\end{theorem}
+
+\begin{proofnote}{Q-euler}{reference}
+\uses{Q-directions}
+固定一个不可约紧型，用 KV 5.64 中的有限截断比较将其重数化为 Ext 的维数，截断所需的度数可依赖紧型。证明使用 5.35 的估计和输入中 Levi 中心元素的标量作用来保证截断有效。随后在截断的 PBW 滤过中对各短正合列的长正合列取 Euler 和，交错维数在滤过中可加。商的非紧变量给对称幂，紧方向由 Shapiro 比较转为题中 $H_j$ 的重数，得到逐型的有限和。取 Euler 和消去了扩张对各次具体重数的影响；只有已知集中于 $S$ 时才能把所得数乘 $(-1)^S$ 当作实际重数。截断及 Ext 比较的完整依据为 KV 5.64 的证明。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

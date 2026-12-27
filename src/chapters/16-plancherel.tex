@@ -1,0 +1,503 @@
+\chapter{正则表示的谱测度与缓增诱导的交织代数}
+固定左右不变 Haar 测度 $dg$。先测量 $L^2(G)$ 中各谱族的权重，再在单个诱导参数上分析重数。
+
+\section{谱测度与Fourier变换}\label{sec:P-transform}
+\begin{definition}[算子值 Fourier 变换]\label{P-transform}
+\uses{U-integrated}
+对 $f\in L^1(G,dg)$ 取 $\widehat f(\pi)=\int_G f(g)\pi(g)\,dg$。设 $(L(x)R(y)f)(g)=f(x^{-1}gy)$。换元给出 $\widehat{L(x)R(y)f}(\pi)=\pi(x)\widehat f(\pi)\pi(y)^{-1}$；卷积变为同序算子乘积，$f^*(g)=\overline{f(g^{-1})}$ 的变换为伴随。
+\record{P-transform}{Wallach II, 14.11.1--2, pp.340--341}{spectral.operatorFourier}
+\evidence{derived}
+\audit{此处 Fourier 号取 $\pi(g)$。一般 $L^1$ 输入仅保证积分算子有界。}
+\end{definition}
+
+\begin{theorem}[双正则表示的 Plancherel 分解]\label{P-plancherel}
+\uses{P-transform,U-ccrDecomposition}
+若 $G$ 为第二可数、局部紧、幺模的 CCR 群，则固定 $dg$ 后有唯一 Plancherel 测度 $\mu_G$。对 $f\in L^1\cap L^2$，$\widehat f(\pi)$ 几乎处处是 Hilbert--Schmidt 算子，$\|f\|_2^2=\int_{\widehat G}\|\widehat f(\pi)\|_{\mathrm{HS}}^2\,d\mu_G(\pi)$。变换延拓为到这些 Hilbert--Schmidt 纤维直积分的酉同构，纤维上的 $G\times G$ 表示为 $\pi\boxtimes\pi^\vee$。
+\record{P-plancherel}{Wallach II, Thm. 14.11.2 and 14.A, pp.340--341}{spectral.biregularPlancherel}
+\evidence{source}
+\audit{测度唯一性用到固定的 Haar 和每个纤维的标准算子迹。实群的 CCR 条件需另验。}
+\end{theorem}
+
+\begin{proofnote}{P-plancherel}{reference}
+本章以 Wallach II 14.11.2 作为谱测度和酉变换的来源。普通的 type I 分解仅确定测度类，无法由此选出与给定 $dg$ 相配的质量。该定理先分解双边作用，再用 $L^1\cap L^2$ 上的 Hilbert--Schmidt 平方范数恒等式固定各纤维的权重，唯一性是其第 (3) 项的结论。下文的支撑、原子和改换 Haar 的公式均从这里正向推出。
+\end{proofnote}
+
+\begin{theorem}[Plancherel 支撑与测度常数]\label{P-spectralSupport}
+\uses{P-plancherel,U-openIdeal,U-reduced}
+在 P-plancherel 的群类中，$\operatorname{supp}(\mu_G)=\{\pi:\pi\prec\lambda_G\}$。一个不可约类属于此支撑当且仅当每个 Fell 开邻域都有正测度。把 Haar 测度换成 $c\,dg$（$c>0$），保留各纤维的标准算子迹，则新的 Plancherel 测度为 $c^{-1}\mu_G$。
+\record{P-spectralSupport}{Wallach II, 14.10.6--7 and 14.11.2(1)--(3), pp.336--341; support and rescaling consequences}{spectral.regularSupportAndScale}
+\evidence{derived}
+\audit{P-plancherel 的左正则分解中每个 Hilbert--Schmidt 纤维是相应不可约表示的非零重数倍。对 $G=\mathbb R$，支撑是整个实对偶而每个单点都零测；测度的浓集集合与闭支撑须分别记录。}
+\end{theorem}
+
+\begin{proofnote}{P-spectralSupport}{complete}
+在 P-plancherel 的直积分模型中忘掉右边群作用，$\mathrm{HS}(H_\pi)$ 上的左作用同构于 $\pi\otimes 1_{H_\pi^*}$，其中重数空间非零。应用 U-openIdeal，测度闭支撑由弱含于左正则表示的不可约类组成；支撑的邻域刻画就是“没有零测开邻域”。取 $dg'=c\,dg$，紧支撑函数的新变换是 $c\widehat f$，新的 $L^2$ 平方范数为原来的 $c$ 倍。把测度换成 $c^{-1}\mu_G$，Plancherel 等式两边即同乘 $c$，而 $L^1\cap L^2$ 的函数集合不变。P-plancherel 的测度唯一性给出所求新测度。
+\end{proofnote}
+
+\begin{theorem}[Plancherel 原子与左正则直和项]\label{P-atom}
+\uses{P-plancherel,U-ccrDecomposition,U-schur}
+在同一群类中，固定 $[\pi]\in\widehat G$。左正则表示含等价于 $\pi$ 的闭不变子空间，当且仅当 $\mu_G(\{[\pi]\})>0$。该点原子的左等型空间为 $H_\pi\otimes H_\pi^*$，左重数为 $\dim H_\pi$。
+\record{P-atom}{Wallach II, 14.10--11; atomic summand of the biregular decomposition}{spectral.plancherelAtom}
+\evidence{derived}
+\audit{原子指测度论的单点正质量，不假设这个点在拓扑上孤立。非紧中心时，模中心平方可积不保证在整个群的 $L^2$ 中出现，见 \ref{P-infiniteFiber}。}
+\end{theorem}
+
+\begin{proofnote}{P-atom}{complete}
+若 $\mu_G(\{[\pi]\})>0$，取支撑在该点的截面；单点质量有限（测度为 $\sigma$ 有限），乘其平方根即把此子空间等距识别为 Hilbert--Schmidt 纤维。按左作用该纤维为 $H_\pi\otimes H_\pi^*$。余下部分的测度在该点为零。反过来，任一等价于 $\pi$ 的闭子空间有不变正交补；先按此正交和分解左正则表示，再对补空间作 U-ccrDecomposition 的不可约分解。给前一项配置单点质量，再与补空间的测度相加、在重合的原子处相加重数，得到对偶上一个去除零重数的分解。由 U-ccrDecomposition 的测度类唯一性，Plancherel 测度也必须给该点正质量。相同论证用于去掉该点后的余下部分，说明全部 $\pi$ 等型分量都在该纤维中。
+\end{proofnote}
+
+\begin{theorem}[缓增对偶的解析与算子定义]\label{P-temperedSupport}
+\uses{L-tempered,U-reduced,P-spectralSupport,U-admissible}
+设 $G$ 为 Wallach 意义的实约化群，$K$ 为选定的极大紧群，$\pi$ 为不可约酉表示。其 $K$ 有限模缓增，当且仅当 $\pi$ 弱含于 $L^2(G)$ 的左正则表示，也当且仅当 $[\pi]\in\operatorname{supp}\mu_G$。这使得室内正则诱导的稠密性可以在酉对偶的 Fell 拓扑中表述；奇异参数的不可约分量仍须逐项分解。
+\record{P-temperedSupport}{Wallach II, 14.12.1--2 and note 14.13.10, pp.349--350, 355; Cowling et al. as cited there}{spectral.temperedEqualsReduced}
+\evidence{source}
+\audit{14.12.2 以各紧型上独立于表示的球函数界处理闭性。14.13.10 明记解析缓增类与正则支撑相等，归于 Cowling 等；这里核到 Wallach 的转引。左右正则通过反演酉等价。全体无限覆盖均满足这些分析假设的断言未建立。}
+\end{theorem}
+
+\begin{proofnote}{P-temperedSupport}{reference}
+这里的解析输入是 Wallach II 14.13.10 归于 Cowling 等人的正则支撑判据。单个缓增估计只涉及当前表示；用 Fell 极限还须有与表示无关、只依赖于所固定紧型的估计，14.12.2 的基本球函数界正用于此处。该卷把缓增对偶与右正则支撑的等同性列作可引用结论。由反演给出的酉变换将右正则表示换为左正则，余下的测度支撑等式遂由 P-spectralSupport 给出。
+\end{proofnote}
+
+\begin{theorem}[正则诱导参数的谱拓扑]\label{P-regular}
+\uses{L-tempered,L-unitary,U-fell}
+取 Wallach 的实约化群，按共轭选 cuspidal 裂分量 $A$ 的代表和相应 $P=MAN$，$M$ 使用去掉裂中心方向的因子。令 $\delta$ 遍历 $M$ 的离散系列，$\nu$ 取正则实谱参数，即对每个 $A$ 在 $\mathfrak n$ 上的限制根 $\alpha$ 有 $(\nu,\alpha)\ne0$（12.2.6）。赋离散系列指标离散拓扑，对 $(\delta,\nu)$ 取 $W(A)$ 的对角作用之商，再对 $A$ 不交并。映到归一化诱导 $I(P,\delta,i\nu)$ 给出至缓增对偶内其像的同胚，像在缓增对偶中稠密。正则处的不可约性是参数映射的输入。
+\record{P-regular}{Wallach II, Cor. 12.5.4, Thm. 14.12.3, pp.350--352}{spectral.regularTemperedParameters}
+\evidence{source}
+\audit{证明稠密性时，在同一紧图像中使正则参数趋近任意纯虚诱导数据，比较紧有限矩阵系数。奇异诱导的多个不可约分量可成为不同的极限点。}
+\end{theorem}
+
+\begin{proofnote}{P-regular}{reference}
+Wallach II 12.5.4 在删去限制根超平面后给诱导不可约性，12.1.3 比较 Weyl 共轭的数据。14.12.3 的证明还需验证谱点相等反推出参数等价、参数收敛给矩阵系数收敛，以及反向的相对闭集判据。取极限到壁后，最后一条只控制正则像中的相对拓扑。在奇异诱导的紧图像中逼近紧有限向量，才得到缓增对偶中的稠密性。这条路线沿诱导族工作，不依赖本章稍后的密度等式。
+\end{proofnote}
+
+\begin{theorem}[实群的谱密度]\label{P-density}
+\uses{P-plancherel,P-regular,U-ccr,P-pointInversion}
+在上述参数商上，先对 $\delta$ 取计数测度、对 $\nu$ 取 13.3.2 的 Lebesgue 测度，再按 14.12.4 的有限 Weyl 商约定取测度 $\lambda$。实群 Plancherel 测度是该测度乘密度后沿诱导映射的推前；每个 $A$ 项上的密度为 $c_A d(\delta)\mu_P(\delta,i\nu)$。其中 $d(\delta)$ 是形式次数，$\mu_P$ 是抛物 Plancherel 函数，$c_A$ 为 13.4.1、14.12.4 随 Weyl 群计数及测度约定固定的正常数。正则像的补集为谱零测集。
+\record{P-density}{Wallach II, Thms. 13.4.1, 14.12.4, pp.239--241 and 353--354}{spectral.realGroupDensity}
+\evidence{source}
+\audit{将解析公式用于卷积 $f^**f$，由测度唯一性辨认密度。$c_A$ 的数值及秩一因子的 Haar 倍数须按 10.1.7、13.3.2 对校。$A$ 维数为零时，其参数测度为点质量。}
+\end{theorem}
+
+\begin{proofnote}{P-density}{reference}
+采用 Wallach II 的两个独立输入：13.4.1 给卷积核在单位元取值的解析展开，14.11.2 给由平方范数确定的测度。对紧支撑光滑、左右 $K$ 有限的 $f$ 将第一式用于 $f^**f$。左边是 $\|f\|_2^2$；右边各正则诱导项取算子积 $\widehat f(\pi)^*\widehat f(\pi)$ 的迹，即 Hilbert--Schmidt 平方范数。按 13.3.2 的参数测度及有限 Weyl 商合并各项，用 14.12.4 的稠密性延拓和测度唯一性得到推前密度。此处的解析展开及其 Haar 常数沿用原定理。
+\end{proofnote}
+
+\section{自交织与重数}\label{sec:P-intertwiners}
+\begin{theorem}[自交织空间的生成]\label{P-intertwiners}
+\uses{L-unitary,L-intertwine}
+取连通线性、紧中心的实约化群、cuspidal $P=MAN$，$\delta$ 是 $M$ 的非零离散系列或非零离散系列极限，$\nu\in\mathfrak a_0^*$。在 $W(A)$ 中取数据 $(\delta,\nu)$ 的稳定子 $W$；以 Knapp--Zuckerman 第十节的修正 Plancherel 因子确定反射子群 $W'$，$R$ 为保持相应正根集的补群，$W=W'R$。$W'$ 的归一化自交织算子为标量，$W$ 的归一化自交织算子张成 $I(P,\delta,i\nu)$ 的交换代数。因此 $R$ 的算子已张成，维数至多为 $|R|$。
+\record{P-intertwiners}{Knapp--Zuckerman II, Cor. 10.11 and Thm. 11.1(a--c), pp.466--468}{spectral.intertwinerSpan}
+\evidence{source}
+\audit{交换代数指与群作用交换的全部有界算子；不预设它可交换。算子乘法的标量因子须另行控制。Luo 的有限中心覆盖维数定理以非阿局部域为假设。}
+\end{theorem}
+
+\begin{proofnote}{P-intertwiners}{reference}
+先用 Knapp--Zuckerman II 10.11 的反射判据挑出 $W'$，再用 11.1 判定哪些归一化算子为标量并取得全部自交织算子的张成。对 $w=w'r$，归一化乘积律连同 $w'$ 的标量性使对应算子落在 $r$ 的算子所张成的直线上。因此算子空间由 $R$ 的标号张成，维数至多为 $|R|$。这一步推不出线性无关，也没有在不同覆盖之间比较任何归一化。
+\end{proofnote}
+
+\begin{theorem}[交织算子独立与重数约束]\label{P-multiplicity}
+\uses{P-intertwiners,U-schur}
+对上一条的基本特征标，固定 $M$ 的紧 Cartan $B$ 及离散参数 $\lambda$，要求每个与 $\lambda$ 正交的 $(\mathfrak m_{\mathbb C},\mathfrak b_{\mathbb C})$ 根 $\beta$ 的反射均不在 $N_M(B)/Z_M(B)$ 中（非退化数据），则 $R$ 给出的自交织算子线性无关，因而为交换代数的一组基。写有限长度酉诱导为 $\bigoplus_j m_j\pi_j$，其中 $\pi_j$ 两两不等价。由 Schur 引理其交换代数同构于 $\bigoplus_j M_{m_j}(\mathbb C)$，从而 $\sum_j m_j^2=|R|$。特别地，此时诱导不可约当且仅当 $R$ 平凡。
+\record{P-multiplicity}{Knapp--Zuckerman II, Prop. 12.4, Thm. 12.6, p.477; Schur's lemma}{spectral.intertwinerMultiplicity}
+\evidence{source}
+\audit{第十二节的非退化条件针对特征标的给定写法，离散系列在 $M$ 内具有正则参数，自动满足；极限数据须检查。若只知算子张成，只得上界。进一步标记各分量需 13.3 的特征标分解。}
+\end{theorem}
+
+\begin{proofnote}{P-multiplicity}{reference}
+非退化性要在基本特征标所选取的数据上检查。Knapp--Zuckerman II 12.6(a) 证明相应的 $R$ 算子线性无关；与 P-intertwiners 配合得到交换子维数 $|R|$。对有限长度酉表示，每个闭不变子空间有不变正交补，故可写为有限个不可约等型直和。由 U-schur，不同等型间无非零交织，而一个 $m$ 重等型的交换子是 $m\times m$ 矩阵代数。按维数相加得到 $\sum_j m_j^2=|R|$。维数为一正好给一个不可约项且重数为一。分析上需要原典的是 12.6 的独立性；线性代数比较适用于其他具有已知交织基的酉表示。
+\end{proofnote}
+
+\begin{theorem}[射影交织基的乘法数据]\label{P-twistedCommutant}
+\uses{P-multiplicity}
+设酉诱导模具有 P-multiplicity 的有限分解。再假定可取一组单位自交织算子 $T_r$ 作交换子代数的基，以有限群 $R$ 标号，$T_1=1$，且 $T_rT_s=\alpha(r,s)T_{rs}$，其中 $\alpha(r,s)\in S^1$。则 $\alpha$ 为正规化二余循环；$e_r\mapsto T_r$ 把扭群代数 $\mathbb C_\alpha[R]$ 同构到交换子代数。各不可约分量的重数构成的多重集合，正是所有不可约 $\alpha$-射影 $R$ 表示的维数多重集合。若 $R$ 交换且余循环为余边界，则各重数为一。
+\record{P-twistedCommutant}{Finite-dimensional commutant calculation; compare Knapp--Zuckerman II, 12.6, 13.3}{spectral.projectiveCommutant}
+\evidence{conditional}
+\audit{条件命题。余循环取上述左乘约定。正交基或线性无关性本身不给乘法关系；更换算子的相位改变余循环的代表。}
+\end{theorem}
+
+\begin{proofnote}{P-twistedCommutant}{complete}
+计算 $(T_rT_s)T_t=T_r(T_sT_t)$，由于 $T_{rst}$ 可逆，消去该算子得
+$\alpha(r,s)\alpha(rs,t)=\alpha(s,t)\alpha(r,st)$；取单位元得 $\alpha(1,s)=\alpha(s,1)=1$。以 $e_re_s=\alpha(r,s)e_{rs}$ 定义乘法，$e_r^*=e_r^{-1}$ 定义星；给定的基保证 $e_r\mapsto T_r$ 是满且单的星代数同态。这个有限维星代数已经由诱导表示的等型分解实现为矩阵块 $\bigoplus_j M_{m_j}(\mathbb C)$。其每个不可约模择一矩阵块并取标准列空间，维数恰为 $m_j$。另一方面该模由 $e_r$ 的作用决定，给出乘子为 $\alpha$ 的射影表示，反向按线性延拓恢复扭群代数的模。若余循环为余边界，可逐个乘相位使新的乘子恒为一；若群又交换，所得代数交换，各矩阵块只能为一维。这一证明不必假定每个线性无关交织基都满足所设乘法律。
+\end{proofnote}
+
+\begin{theorem}[非退化基本特征标的无重分解]\label{P-completeReduction}
+\uses{P-multiplicity}
+在 Knapp--Zuckerman II 13.3 的群类，对由非退化数据给出的基本特征标，按 13.1 选取经 Cayley 变换后的室 $C$。用 (13.5) 的奇偶配对把室指标群对给出同一项的子群取商；该商规范同构于 $\widehat R$。由各陪集的室所得基本特征标都是非零、不可约，由非退化数据给出；原特征标为这 $|R|$ 项各取一次的和。交换子代数维数为 $|R|$ 保证这些项互不等价。
+\record{P-completeReduction}{Knapp--Zuckerman II (1982), Thm. 13.3, (13.5)--(13.6), Lems. 13.4--6, pp.478--482}{spectral.nondegenerateReduction}
+\evidence{source}
+\audit{本条在原文线性群假设下直接由特征标拆分获得。向 genuine 诱导族延伸时须重新核对室作用、极限离散数据和归一化交织。}
+\end{theorem}
+
+\begin{proofnote}{P-completeReduction}{reference}
+Knapp--Zuckerman II 13.1 选室，13.4 的迭代特征标恒等式把归约沿 Cayley 变换传递；13.5--6 计数归约后的项并判定其非零及不可约，13.3 用奇偶配对合并为 $|R|$ 个室陪集上的和。最后一项可由维数独立核对：若有相同不可约类出现，合并后的重数满足 $\sum_j m_j=|R|$ 而 $\sum_j m_j^2>|R|$，与 P-multiplicity 矛盾。该室标记来自特征标分解；未平凡化的射影交织代数公式单独不能提供这一标记。
+\end{proofnote}
+
+\begin{theorem}[用平凡 R 群筛选缓增参数]\label{P-temperedClasses}
+\uses{P-completeReduction,P-multiplicity,L-tempered}
+在 Knapp--Zuckerman 的连通线性紧中心群类，每个不可约缓增特征标可写作非退化数据的基本特征标，其 $R$ 群平凡；反之每个这样的基本特征标均为不可约缓增特征标。两组这样的数据给出同一不可约类当且仅当存在同一个 $k\in K$ 共轭全部数据，包括 Levi、裂分量、紧 Cartan、离散权、室、群字符及连续参数。
+\record{P-temperedClasses}{Knapp--Zuckerman II (1982), Thm. 14.1 and Thm. 14.2, pp.483--484}{spectral.temperedParameterEquivalence}
+\evidence{source}
+\audit{使用非退化的写法。追溯第一篇的平移计算时应采用 1984 年印刷勘误 p.639 替换 1982 年 p.420。14.1 的离散系列诱导不相交性用于判别等价，已有一个平方维数公式还不能给参数穷尽。}
+\end{theorem}
+
+\begin{proofnote}{P-temperedClasses}{reference}
+Knapp--Zuckerman II 14.2 的存在性先用第一篇及 II §12 把不可约缓增特征标写成非退化基本数据；由 P-multiplicity 其 $R$ 群必须平凡。反向，从非退化且 $R$ 平凡得到不可约，缓增性则用其在离散系列诱导中的出现。要比较两组得到同一不可约类的数据，原文把它们嵌入离散系列诱导，并调用 14.1 的不相交定理后逐级恢复 Cartan 与室数据。这里依赖的是这个恢复步骤，不能只从“出现在同一诱导中”推出等价。
+\end{proofnote}
+
+若有限中心覆盖的总群满足 P-plancherel，可对 $L^2$ 按核的酉字符正交投影。在双正则表示的 Fourier 纤维上对左作用投影，恰选出对应的中心特征扇区并继承限制后的谱测度。构造 genuine 扇区的 cuspidal 参数、形式次数和交织因子，还须核对总群满足 P-regular 与 P-density 的版本。无限离散中心上的单个中心特征可能为谱零测集，需先固定中心特征再选商上的测度。
+
+\section{模中心平方可积与形式度数}\label{sec:formal-degree}
+
+\begin{definition}[给定中心型的平方可积系数]\label{P-centralCoefficient}
+\uses{U-action,U-schur}
+设 $G$ 为第二可数局部紧幺模群，$Z$ 为闭中心子群，在 $G/Z$ 上固定 Haar 测度 $d\dot g$。取不可约酉表示 $(\pi,H)$，$\pi(z)=\chi(z)I$。内积对第一变量线性，置 $c_{v,w}(g)=\langle\pi(g)v,w\rangle$。由满足 $f(gz)=\chi(z)f(g)$ 的可测截面按范数平方 $\int_{G/Z}|f(g)|^2\,d\dot g$ 得 Hilbert 空间 $L^2_\chi$。若一个非零系数属于此空间，称 $\pi$ 模 $Z$ 平方可积。
+\record{P-centralCoefficient}{Wallach I, 1.3.1--2, pp. 22--23 (trivial Z); quotient formulation here}{spectral.centralCoefficient}
+\evidence{derived}
+\audit{被积函数在商上有定义，商亦幺模。中心可为无限离散群或非离散群。}
+\end{definition}
+
+
+\begin{lemma}[从一个系数到全部系数]\label{P-coefficientNorm}
+\uses{P-centralCoefficient,U-schur}
+若 $\pi$ 模 $Z$ 平方可积，存在只依赖于 $\pi$ 和 $d\dot g$ 的 $b>0$，对任意 $v,w$ 有 $\|c_{v,w}\|_2^2=b\|v\|^2\|w\|^2$。
+\record{P-coefficientNorm}{Wallach I, Lem. 1.3.2, pp. 22--23; graph proof in a central sector}{spectral.coefficientNorm}
+\evidence{derived}
+\audit{左移和右移的酉性分别用一次。非幺模时不保 Haar 测度的那一侧平移须带模函数，具体是哪一侧取决于使用左还是右 Haar 测度。}
+\end{lemma}
+
+\begin{proofnote}{P-coefficientNorm}{complete}
+固定 $w$，令 $D_w=\{v:c_{v,w}\in L^2_\chi\}$。系数映射闭：若 $v_n\to v$，系数一致趋于 $c_{v,w}$，从而在商的任一紧集上也依平方均值收敛；若有全局 $L^2$ 极限，按紧集穷竭即与它相同。由右移公式 $c_{\pi(x)v,w}(g)=c_{v,w}(gx)$，$D_w$ 对 $\pi$ 不变，故含非零向量时稠密。图内积使嵌入 $i:D_w\to H$ 成为有界交织算子。$ii^*$ 由 Schur 引理是标量，稠密像保证标量严格为正，故 $i$ 满射。闭图定理使系数映射有界，将其后合成伴随得到 $H$ 上的正标量。从一个 $w_0$ 得到对所有 $v$ 的结论后，固定 $v\ne0$，在第二变量的共轭 Hilbert 空间用左移作同一论证，定义域含 $w_0$，故为全空间。将 $w_0$ 代入，第二次所得标量即为 $b\|v\|^2$，其中 $b$ 是原来非零系数的范数比。
+\end{proofnote}
+
+
+\begin{proposition}[模中心 Schur 正交]\label{P-formalDegree}
+\uses{P-coefficientNorm}
+令 $d(\pi)=b^{-1}$。同一表示的系数满足 $\int_{G/Z}c_{v,w}(g)\overline{c_{v',w'}(g)}\,d\dot g=d(\pi)^{-1}\langle v,v'\rangle\langle w',w\rangle$。同一中心型中两个不等价、模 $Z$ 平方可积的不可约表示的任意两系数互相正交。若商的测度乘以 $a>0$，形式度数除以 $a$。
+\record{P-formalDegree}{Wallach I, Prop. 1.3.3 and 1.3.4, pp. 23--24; fixed-sector formulation}{spectral.formalDegree}
+\evidence{derived}
+\audit{中心字符相同才使二系数乘积成为商上的标量函数。固定第二个向量的系数嵌入与右移交织。}
+\end{proposition}
+
+\begin{proofnote}{P-formalDegree}{complete}
+在前引理中先就第一变量极化，再就第二变量极化。第一变量线性，第二变量共轭线性，故两个内积中变量次序相反。对两表示各固定第二个向量，得到到同一截面空间的有界交织算子 $S,T$。由 Schur 引理，$S^*T$ 在不等价不可约表示间为零，得到正交。变更测度将平方范数及 $b$ 乘以 $a$。
+\end{proofnote}
+
+
+\begin{example}[无限核上的形式度数]\label{P-infiniteFiber}
+\uses{P-centralCoefficient,P-formalDegree}
+在 $\mathbb R\to\mathbb R/(2\pi\mathbb Z)$ 取 $Z=2\pi\mathbb Z$。实数 $t$ 给出 $\pi_t(x)=e^{itx}$，其中心型为 $\chi_t(2\pi n)=e^{2\pi int}$。商上取概率 Haar 测度时，各 $\pi_t$ 的相对形式度数为一；它们在 $L^2(\mathbb R,dx)$ 中均无非零系数。
+\record{P-infiniteFiber}{Direct computation for the universal cover of the circle}{spectral.infiniteCentralFiber}
+\evidence{derived}
+\audit{不同整数平移的实参数具有同一中心型，表示仍可区分。}
+\end{example}
+
+\begin{proofnote}{P-infiniteFiber}{complete}
+单位向量的系数为 $\pi_t(x)$，绝对值恒为一，在商上的平方均值是一，在 $\mathbb R$ 上的平方积分发散。$e^{2\pi in(t+k)}=e^{2\pi int}$ 对整数 $k,n$ 成立，而对所有实数 $x$ 有 $e^{i(t+k)x}=e^{itx}$ 才迫使 $k=0$。
+\end{proofnote}
+
+
+\begin{theorem}[离散原子质量等于绝对形式度数]\label{P-atomDegree}
+\uses{P-atom,P-formalDegree,P-coefficientNorm,P-transform,P-plancherel}
+设 $G$ 为第二可数、幺模、CCR 局部紧群，固定 Haar 测度及 \ref{P-transform} 的 Fourier 号。则 $\mu_G(\{[\pi]\})>0$ 当且仅当不可约酉表示 $\pi$ 有非零系数属于 $L^2(G)$。在此情形取 $Z=\{1\}$，以同一 Haar 测度定义的形式度数正好等于 $\mu_G(\{[\pi]\})$。
+\record{P-atomDegree}{Wallach I, 1.3.2--4; II, 14.11.2; coefficient pairing in the stated Fourier convention}{spectral.atomDegree}
+\evidence{derived}
+\audit{共轭矩阵系数与 Fourier 纤维按原表示标签对应。若改在非紧中心商上积分，应使用固定中心型的空间。}
+\end{theorem}
+
+\begin{proofnote}{P-atomDegree}{complete}
+令 $\phi_{v,w}(g)=\overline{\langle\pi(g)v,w\rangle}$。若一非零系数平方可积，\ref{P-coefficientNorm} 使固定 $v\ne0$ 的 $w\mapsto\phi_{v,w}$ 成为等距嵌入的非零标量倍。因 $L(x)\phi_{v,w}=\phi_{v,\pi(x)w}$，左正则表示含 $\pi$，由 \ref{P-atom} 得到单点质量 $a>0$。反过来，若有原子，其质量有限。取秩一算子 $B(x)=\langle x,v\rangle w$；在 Plancherel 直积分中取仅在该原子等于 $a^{-1}B$ 的截面。对 $f\in C_c(G)$，其与 $\widehat f$ 的内积（$\widehat f$ 在第一位）等于 $\operatorname{tr}(\pi(f)B^*)=\langle\pi(f)v,w\rangle=\int f\overline{\phi_{v,w}}$。由 Plancherel 等距及测试函数分离局部可积分布，该截面的逆变换就是 $\phi_{v,w}$。故其范数平方为 $a^{-1}\|B\|_{\mathrm{HS}}^2=a^{-1}\|v\|^2\|w\|^2$，对照 \ref{P-formalDegree} 即得 $a=d(\pi)$。
+\end{proofnote}
+
+\section{沿离散中心核的谱分解}\label{sec:P-deckFourier}
+
+\begin{theorem}[固定核字符的双正则表示]\label{P-deckFourier}
+\uses{G-cover,P-centralCoefficient}
+设 $E$ 为第二可数幺模 Lie 群，$D$ 为离散中心核，$G=E/D$。$D$ 用计数测度，$\widehat D$ 用概率 Haar 测度，$de,d\dot g$ 满足商积分公式。令 $\mathcal H_\chi=L^2_{\chi^{-1}}$ 为按商测度取范数且 $h(ed)=\chi(d)^{-1}h(e)$ 的截面空间。对 $f\in C_c(E)$ 置 $F_\chi(e)=\sum_{d\in D}f(ed)\chi(d)$。此变换延拓为双正则表示的酉分解 $L^2(E)\simeq\int_{\widehat D}^{\oplus}\mathcal H_\chi\,d\chi$。左中心在指标 $\chi$ 处按 $\chi$ 作用。若 $D$ 无限，$L^2(E)$ 中每个指定中心型的等型分量均为零。
+\record{P-deckFourier}{Discrete abelian Fourier series and Weil integration; derivation here}{spectral.deckFourier}
+\evidence{derived}
+\audit{无需 type I 假设。纤维在商上仍可含非零平方可积截面。}
+\end{theorem}
+\begin{proofnote}{P-deckFourier}{complete}
+用可数个覆盖小片依次选择 Borel 截面 $s$。在 $s(x)d$ 坐标中商积分给 $L^2(E)=L^2(G;\ell^2(D))$。对每个 $x$ 作离散群 Fourier 级数。函数 $\chi\mapsto\chi(d)$ 由 Haar 平移正交，由字符分离点及 Stone--Weierstrass 定理完备。Fubini 和逐纤维逆变换给等距满射。换截面为 $s(x)d_0$ 使变换值乘 $\chi(d_0)^{-1}$，正是截面过渡律。中心性保证左右移均与变换相容，$L(a)h(e)=h(a^{-1}e)=\chi(a)h(e)$。指定核型的谱截面只能支撑于对偶中的对应单点，因为可数个 $d$ 的等式可同时在几乎处处成立。无限紧群 $\widehat D$ 的 Haar 概率在单点为零。
+\end{proofnote}
+
+\begin{proposition}[有限核的扇区谱测度]\label{P-finiteSectorMeasure}
+\uses{P-deckFourier,P-plancherel,P-formalDegree}
+设 $D$ 有限且 $E$ 满足本章 CCR Plancherel 定理。给 $D$ Haar 体积 $c>0$，$de,d\dot g$ 满足商积分。令 $\widehat E_\chi$ 为不可约表示中核型 $\chi$ 的扇区。对商上紧支撑的连续截面 $h\in\mathcal H_\chi$ 与 $\pi\in\widehat E_\chi$ 取 $A_h(\pi)=\int_G h(s(x))\pi(s(x))\,d\dot x$。以商测度定义源范数时，谱测度为 $c\,\mu_E|_{\widehat E_\chi}$。平凡型经拉回对应商群的 Plancherel 测度。模核形式度数为群上绝对形式度数的 $c$ 倍。
+\record{P-finiteSectorMeasure}{Wallach II, 14.11.2; quotient integration and finite central projections}{spectral.finiteSectorMeasure}
+\evidence{derived}
+\audit{计数测度给 $c=|D|$，概率测度给 $c=1$。扇区内部仍可有连续谱。}
+\end{proposition}
+\begin{proofnote}{P-finiteSectorMeasure}{complete}
+商积分给 $\|h\|_{L^2(E)}^2=c\|h\|_{\mathcal H_\chi}^2$。核型相同使 $h(e)\pi(e)$ 在纤维恒定，故 $\widehat h(\pi)=cA_h(\pi)$；核型不合时由字符正交性得零。代入 Plancherel 等距并除以 $c$ 得谱测度系数。满射性来自同一酉变换将 $L(d)$ 化为 $\pi(d)$，从而有限中心投影的像恰为整个扇区子积分。平凡型时的变换就是商群 Fourier 变换，谱测度唯一。这里 $C^*(G)$ 是 CCR 代数 $C^*(E)$ 的商。矩阵系数的商上平方范数乘 $c$ 即得群上平方范数，取归一化倒数给形式度数换算。
+\end{proofnote}
+
+\begin{example}[离散频率列积分为连续谱]\label{P-shiftedComb}
+\uses{P-deckFourier,P-infiniteFiber}
+在 $\mathbb R\to\mathbb R/(2\pi\mathbb Z)$ 取 $de=dx$，核取计数测度，商取 $[0,2\pi)$ 上的 $dx$。写 $\chi_t(2\pi n)=e^{2\pi i nt}$，$0\le t<1$。左中心型 $\chi_t$ 的截面空间的频率是 $k+t$（$k\in\mathbb Z$）。以未归一积分为扇区 Fourier 变换时，每个频率质量为 $(2\pi)^{-1}$。对 $t$ 积分得到全实线的谱测度 $d\xi/(2\pi)$。
+\record{P-shiftedComb}{Fourier series on the circle and partial Fourier transform on its covering group}{spectral.shiftedComb}
+\evidence{derived}
+\audit{商测度总体积为 $2\pi$，全空间中的单个核字符无原子。}
+\end{example}
+\begin{proofnote}{P-shiftedComb}{complete}
+$h(x+2\pi)=e^{-2\pi it}h(x)$ 使 $e^{itx}h(x)$ 周期，故 $(2\pi)^{-1/2}e^{-i(k+t)x}$ 是正交归一基，左移 $y$ 按 $e^{i(k+t)y}$ 作用。Parseval 等式给 $\|h\|^2=(2\pi)^{-1}\sum_k|\int_0^{2\pi}h(x)e^{i(k+t)x}\,dx|^2$。取 $h=F_{\chi_t}$，平移各段区间表明该积分对 $f\in C_c(\mathbb R)$ 即为 $\int_{\mathbb R} f(u)e^{i(k+t)u}\,du$。按 $dt$ 积分并拼接各 $[k,k+1)$ 即得全谱公式。
+\end{proofnote}
+
+\section{矩阵球上的离散系列与形式度数}\label{sec:P-ballJacobian}
+
+\begin{lemma}[矩阵球的不变密度]\label{P-ballJacobian}
+\uses{G-lie}
+设 $1\le p\le q$，$G=SU(p,q)$ 保持 $\operatorname{diag}(I_p,-I_q)$，$K=S(U(p)\times U(q))$。在 $p\times q$ 复矩阵球 $\mathcal B=\{Z:I_q-Z^*Z>0\}$ 上置 $N(Z)=\det(I_q-Z^*Z)$。以 $A,B,C,D$ 记群矩阵的四块，则 $gZ=(AZ+B)(CZ+D)^{-1}$，$j(g,Z)=\det(CZ+D)$。映射 $g\mapsto g0$ 将 $G/K$ 与球等同，测度 $N(Z)^{-(p+q)}dZ$ 不变。这里 $dZ$ 是各矩阵元实部和虚部的标准 Lebesgue 测度。
+\record{P-ballJacobian}{Direct matrix calculation in the bounded realization of SU(p,q)}{spectral.ballJacobian}
+\evidence{derived}
+\audit{规定 $K$ 的 Haar 质量为一，并用上述球测度作为商测度，便固定了本节 $G$ 的 Haar 倍数。}
+\end{lemma}
+\begin{proofnote}{P-ballJacobian}{complete}
+负定图子空间由将 $Z,I_q$ 上下堆叠的列矩阵表示。保持负定性给出分式作用及 $CZ+D$ 可逆。图上的型比较给 $I_q-(gZ)^*(gZ)=(CZ+D)^{-*}(I_q-Z^*Z)(CZ+D)^{-1}$，故 $N(gZ)=N(Z)|j(g,Z)|^{-2}$。在负定图取正交基，补以正定正交基，调整补空间一基向量的相位令行列式为一，故作用传递；原点稳定子正是 $K$。作用的复微分为 $V\mapsto(A-(gZ)C)V(CZ+D)^{-1}$。对分块矩阵 $g\left(\begin{smallmatrix}I_p&Z\\0&I_q\end{smallmatrix}\right)$ 取 Schur 补，得 $\det(A-(gZ)C)=j(g,Z)^{-1}$。在 $p\times q$ 个复坐标上的复 Jacobian 为 $j(g,Z)^{-(p+q)}$，实 Jacobian 为其模平方。与 $N$ 的变换相消即得密度不变。分块乘法也给 $j(gh,Z)=j(g,hZ)j(h,Z)$。
+\end{proofnote}
+
+\begin{lemma}[逐行积分矩阵球的行列式幂]\label{P-ballIntegral}
+\uses{P-ballJacobian}
+若实数 $a>-1$，则
+\[
+ I_{p,q}(a)=\int_{\mathcal B}N(Z)^a\,dZ
+ =\pi^{pq}\prod_{i=1}^p\frac{\Gamma(a+i)}{\Gamma(a+q+i)} .
+\]
+对于 $a\le-1$，积分发散。
+\record{P-ballIntegral}{Schur complement and the beta integral in one complex ball}{spectral.ballIntegral}
+\evidence{derived}
+\audit{实坐标 Lebesgue 测度的选择决定 $\pi^{pq}$。}
+\end{lemma}
+\begin{proofnote}{P-ballIntegral}{complete}
+写 $Y$ 为前 $p-1$ 行，$w$ 为末行，$S=I_q-Y^*Y$。投影到 $Y$ 给较小的球。写 $w=u S^{1/2}$ 时条件为 $\|u\|<1$，$N(Z)=\det(S)(1-\|u\|^2)$，实 Jacobian 为 $\det S$。由 Tonelli 得 $I_{p,q}(a)=I_{p-1,q}(a+1)J_q(a)$，单行积分 $J_q(a)$ 以实极坐标及 beta 积分给 $\pi^q\Gamma(a+1)/\Gamma(a+q+1)$。若 $a\le-1$，在每个内部 $Y$ 上末行的径向积分已发散。收敛时由空矩阵积分一开始递推即得乘积。
+\end{proofnote}
+
+\begin{proposition}[标量全纯离散系列的实际系数与度数]\label{P-ballDiscreteDegree}
+\uses{P-ballJacobian,P-ballIntegral,P-formalDegree}
+设整数 $k>p+q-1$。在球上取关于 $N(Z)^{k-p-q}dZ$ 平方可积的全纯函数，内积缩放到 $\|1\|=1$。公式
+\[
+ (\pi_k(g)f)(Z)=j(g^{-1},Z)^{-k} f(g^{-1}Z)
+\]
+给 $SU(p,q)$ 的不可约平方可积酉表示。以本节指定的 $dg$，其绝对形式度数为
+\[
+ d_k=I_{p,q}(k-p-q)^{-1}
+     =\pi^{-pq}\prod_{i=1}^{p}\prod_{j=1}^{q}(k-p+i-j).
+\]
+\record{P-ballDiscreteDegree}{Direct weighted Bergman model and the norm of the constant vector coefficient; Wallach I, 1.3.3--4 for the formal-degree convention}{spectral.ballDiscreteDegree}
+\evidence{derived}
+\audit{条件 $k>p+q-1$ 正好是本步平方可积系数的收敛范围。整数取值使行列式幂给所写线性群的单值作用。端点的解析延拓及其他全纯最低紧型需要另外论证。}
+\end{proposition}
+\begin{proofnote}{P-ballDiscreteDegree}{complete}
+由前两条，常数确在 Hilbert 空间中。$j$ 的乘法律给表示律，$N$ 及实 Jacobian 的变换给加权范数保持。可先在全部加权 $L^2$ 空间上定义作用，在紧支撑连续函数上用换元及紧集上一致连续验证强连续，再用等距性延至全空间。全纯子空间由每个内紧集上的全纯均值估计闭合。由圆作用 $Z\mapsto e^{i\theta}Z$ 的平均，$\langle f,1\rangle=f(0)$（内积第一变量线性）。酉作用及传递性给出 $\langle f,\pi_k(g)1\rangle$ 为 $f(g0)$ 的非零标量倍，所以 $1$ 的群平移张成稠密子空间。$K$ 在 $1$ 上按 $\det(D)^k$ 作用，这个型的等型空间是一维：$K$ 中的分块标量矩阵给球上所有标量旋转，去掉常数的字符后，旋转不变全纯函数只有零次项。因此任何有界交换算子先在 $1$ 上是标量，继而在稠密平移张成上是同一标量，故表示不可约。
+取 $f=\pi_k(g)1$ 于评价等式，得 $|\langle\pi_k(g)1,1\rangle|^2=|j(g^{-1},0)|^{-2k}=N(g^{-1}0)^k$。幺模群的反演保 Haar；按 $K$ 取商后，此系数在群上的平方积分为 $I_{p,q}(k-p-q)$。按 \ref{P-formalDegree} 取倒数，再用 $\Gamma(x+q)/\Gamma(x)=\prod_{l=0}^{q-1}(x+l)$，便得所示乘积。
+\end{proofnote}
+
+\begin{corollary}[同一 Haar 下的全正根比值]\label{P-ballRootRatio}
+\uses{P-ballDiscreteDegree,H-pbwCharacter}
+仍取 $G=SU(p,q)$，对角 Cartan 的复根按上三角次序取正。记 $\rho$ 为这些正根的半和。若 $k,l>p+q-1$ 为整数，记 $\lambda_k=(0,\ldots,0,k,\ldots,k)+\rho$，前块长 $p$、后块长 $q$，坐标对总迹方向取商。在 Harish--Chandra 同构下，它代表 $\pi_k$ 的无穷小特征。对同一任意 Haar 测度，
+\[
+ \frac{d_k}{d_l}
+ =\prod_{\alpha>0}\frac{|\langle\lambda_k,\alpha^\vee\rangle|}{|\langle\lambda_l,\alpha^\vee\rangle|}.
+\]
+\record{P-ballRootRatio}{Highest-weight central character and direct SU(p,q) ball integral in P-ballDiscreteDegree}{spectral.ballRootRatio}
+\evidence{derived}
+\audit{该证明容许任意实秩 $p$，只计标量全纯系列。Wallach II 13.4.1、14.12.4 在谱密度中使用 $d(\delta)$；仅靠密度的这个写法无法定出其他离散系列参数的全根乘积或绝对常数。}
+\end{corollary}
+\begin{proofnote}{P-ballRootRatio}{complete}
+常数向量的紧权由 $\det(D)^k$ 给出。它可在 Hilbert 范数内微分任意次：球有界，群元靠近单位时 $CZ+D$ 一致可逆，作用于常数所得因子及每个固定阶导数一致有界，而权密度可积。复化的上三角正根向量中，两个对角块内的非对角向量杀掉这个向量。右上矩形块在函数上微分为平移导数，也杀掉常数；这可直接对分式作用及其因子微分。因此该向量给上述上三角 Borel 的最高权，在常数向量上中心按最高权加 $\rho$ 的特征 $\chi$ 作用。幺模连通群的中心微分算子 $d\pi(z)$ 与群作用交换，故 $d\pi(z)-\chi(z)$ 杀掉常数的所有群平移。这些平移张成稠密子空间。该算子在光滑向量域可闭，因为其形式伴随在同一稠密域有定义；其闭包的核闭，故上述标量式对每个光滑向量成立。紧根余根的配对只涉及同块坐标之差，独立于 $k$。非紧正根 $\epsilon_i-\epsilon_{p+j}$ 的配对为 $p+j-i-k$，绝对值为 $k-p+i-j>0$。代回前条公式即得等式。统一改变群 Haar 的倍数使所有度数同时除以该倍数，比值保持。 例如 $SU(2,2)$ 的乘积为 $(k-3)(k-2)^2(k-1)$，从 $k=4$ 到 $k=5$，形式度数之比为 $72/12=6$。这个检验仅用全 Weyl 不变的余根绝对值积，无须区分同一无穷小特征上的全部离散系列成员。
+\end{proofnote}
+
+\section{相反抛物的交织复合与谱密度}\label{sec:P-muComposite}
+
+\begin{theorem}[酉 Levi 参数的相反抛物复合]\label{P-muComposite}
+\uses{G-wallach,L-intertwine,P-regular}
+取 Wallach 的实约化群、裂分量 $A$ 及相反抛物 $P=MAN,\bar P=MA\bar N$。给 $M$ 的不可约容许酉表示 $\delta$；特别可取 \ref{P-regular} 的离散系列。记 $I_P(\zeta)=I(P,\delta,\zeta)$，$J_{Q|P}(\zeta):I_P(\zeta)\to I_Q(\zeta)$ 为归一化诱导之间由积分及亚纯延拓给出的标准交织算子，积分算子本身不再除以球面标量。则在紧有限部分上有亚纯算子恒等式
+\[
+ J_{P|\bar P}(\zeta)J_{\bar P|P}(\zeta)
+     =\mu(\delta,\zeta)^{-1}\operatorname{id}_{I_P(\zeta)} .
+\]
+标量 $\mu$ 在固定裂分量时与 $P$ 的选择无关，在 $\zeta=i\nu$ 的整个酉轴局部全纯且取非负实值。可以在两算子均正则且 $\mu\ne0$ 处把此式按通常标量倒数求值。
+\record{P-muComposite}{Wallach II, 10.1.7, pp.8--9; Lemmas 10.5.4--6 and Theorem 10.5.7(i)--(ii), pp.42--46}{spectral.muOppositeComposite}
+\evidence{source}
+\audit{依 10.1.7 固定不变型 $B$ 和 $-B(X,\theta Y)$ 的正交体积，幺幂因子及 $A$ 使用相应左不变测度，$K$ 用概率测度，$dg$ 在极小 $NAK$ 积分中采用 $a^{-2\rho}$ 密度。此处反向箭头也保留参数 $\zeta$；把目标经 Weyl 代表搬回同一抛物时诱导参数才改变。无穷离散中心覆盖上紧方向的逆像可能非紧，须重新给出合适的诱导估计及谱定理。}
+\end{theorem}
+
+\begin{proofnote}{P-muComposite}{reference}
+Wallach 10.5.3 在删去一族多项式零点后给诱导模的不可约性。在无极点的一般参数上复合自交织为标量；10.5.4 在紧型的有限维等型空间取归一化迹得到其亚纯延拓，再由一般点的相等性把各紧型所得标量拼合。10.5.5 对调两端，10.5.6 比较共轭对偶中的伴随；10.5.7(i) 用相邻抛物的因子分解消去 $P$ 的选择并取倒数。对酉 $\delta$ 和纯虚参数，未退化处复合即一个算子与其伴随的乘积。单有这个正性无法排除倒数在酉轴的极点；10.5.7(ii) 的正则性也是所引原定理的实质输入。
+\end{proofnote}
+
+\begin{corollary}[酉轴非零点上的等距交织]\label{P-muIsometry}
+\uses{P-muComposite,L-unitary}
+在上述酉轴上取两向 $J$ 均正则且 $\mu(\delta,i\nu)>0$ 的点。用相应紧图像 Hilbert 范数，$\sqrt{\mu(\delta,i\nu)}J_{\bar P|P}(i\nu)$ 延成满的酉交织算子，其逆为 $\sqrt{\mu(\delta,i\nu)}J_{P|\bar P}(i\nu)$。
+\record{P-muIsometry}{Wallach II, 10.5.5--7; Hilbert completion of the opposite composite}{spectral.muAxisIsometry}
+\evidence{derived}
+\audit{只在这个点取正实平方根。对多个 Weyl 代表选择全纯归一化及证明乘法律，仍须交织算子的相位资料。}
+\end{corollary}
+
+\begin{proofnote}{P-muIsometry}{complete}
+按 10.5.6，紧图像上标准算子的形式伴随取反向算子并将参数变为 $-\overline{\zeta}$；在酉轴上参数不变。对紧有限 $v$ 配上前条给出的复合式，得 $\|J_{\bar P|P}v\|^2=\mu^{-1}\|v\|^2$。交换两抛物给反向同式。两个缩放算子在紧有限稠密子空间上相互为逆且等距，故在 Hilbert 完备化上也相互为逆。标准算子原已在光滑紧图像中交织：任取光滑向量用紧型和在光滑拓扑中逼近，其作用与有界延拓一致，继由光滑向量稠密及群作用连续得到全空间上的交织。
+\end{proofnote}
+
+\begin{corollary}[球面谱密度中的逆模平方]\label{P-sphericalCDensity}
+\uses{P-muComposite,P-density}
+在 \ref{P-density} 中取极小 $P$ 和平凡 Levi 型。以 $K$ 固定单位向量 $\mathbf1$ 及上述标准算子置 $c(\zeta)=\langle J_{\bar P|P}(\zeta)\mathbf1,\mathbf1\rangle$。此标量在 $(\operatorname{Re}\zeta,\alpha)>0$ 对所有 $\alpha\in\Phi(P,A)$ 成立的区域由绝对收敛积分给出，并延拓为亚纯函数。在酉轴的正则且 $c$ 有限非零处，
+\[
+ \mu(\mathbf1,i\nu)
+   =[c(i\nu)c(-i\nu)]^{-1}
+   =|c(i\nu)|^{-2}.
+\]
+相对于 \ref{P-density} 的参数测度，平凡 Levi 型项的密度为 $c_A d(\mathbf1)|c(i\nu)|^{-2}$。
+\record{P-sphericalCDensity}{Wallach II, 13.8.2, p.259; 10.5.7 and 14.12.4, pp.353--354}{spectral.sphericalScalarDensity}
+\evidence{derived}
+\audit{这里 $c$ 是极小平凡型的单个球面系数。带一般 $K$ 型的 Eisenstein 常数项 $C$ 算子见 13.2.6--7，不能用球面标量逐型替代。$c_A$ 与 $d(\mathbf1)$ 沿用本章 Weyl 商、Haar、Lebesgue 和 Levi 测度的约定。}
+\end{corollary}
+
+\begin{proofnote}{P-sphericalCDensity}{complete}
+两边的紧固定空间均由常函数张成。13.8.2 把标准积分在该向量上的值与 $c$ 识别；收敛域来自 Wallach I 5.3.1，延拓来自 II 10.1.6。平凡诱导数据及正 Haar 测度给 $c(\bar\zeta)=\overline{c(\zeta)}$，先在收敛室由积分取共轭，再以亚纯延拓得到。于酉轴上，反向算子等于形式伴随，故在紧固定线上乘 $\overline{c(i\nu)}=c(-i\nu)$。以此计算 \ref{P-muComposite} 的复合并转入 \ref{P-density} 即得所述密度；这一步保留了所有独立于 $\nu$ 的测度因子。
+\end{proofnote}
+
+\begin{corollary}[实秩一球面谱密度中的双曲正切]\label{P-aOneSpectralShape}
+\uses{R-sphericalC,R-sphericalNormalizedIntertwiner,P-sphericalCDensity}
+在 $SL_2(\mathbb R)$ 的平凡 Levi 型中，按 \ref{R-sphericalC} 以 $dx$ 和 Weyl 搬运的相同测度取两个未归一化交织。在 $s=i\tau$，$\tau\in\mathbb R\setminus\{0\}$，该对交织的复合标量之倒数为
+\[
+ |c_{dx}(i\tau)|^{-2}=\frac{\tau}{2\pi}\tanh\!\left(\frac{\pi\tau}{2}\right).
+\]
+若两个交织都改用使 $c(\rho)=1$ 的尺度，则新复合标量的倒数是上式的 $\pi^2$ 倍。与全群 Haar、参数 Lebesgue、Weyl 除数和 Levi 形式度数相配后，球面 Plancherel 密度在该轴上正比于 $\tau\tanh(\pi\tau/2)$。
+\record{P-aOneSpectralShape}{Euler reflection and shift formulas applied to the explicitly normalized SL2 integral; Wallach II 13.8.2 for the density comparison}{spectral.realRankOneSphericalShape}
+\evidence{derived}
+\audit{仅读出所定交织的复合标量及谱测度形状。两套 $c$ 依赖相差常数的幂零 Haar 测度，并未确定任意预选 $dg$ 的绝对谱测度。}
+\end{corollary}
+
+\begin{proofnote}{P-aOneSpectralShape}{complete}
+置 $y=\tau/2$。Gamma 函数的反射公式及递推给 $|\Gamma(iy)|^2=\pi/(y\sinh(\pi y))$，并给 $|\Gamma(1/2+iy)|^2=\pi/\cosh(\pi y)$；两式对 $y$ 的两种符号均成立。代入 $c_{dx}(s)=\sqrt\pi\,\Gamma(s/2)/\Gamma((1+s)/2)$ 即得倒数。首项系数规范将每个 $c_{dx}$ 除以 $\pi$，故倒数的平方模乘 $\pi^2$。所得偶函数可连续延至零，近零为 $\tau^2/4+O(\tau^4)$；这是密度代表的极限，毋须在亚纯交织的极点逐个代值。
+\end{proofnote}
+
+
+\section{紧 Cartan 上的全根微分与离散形式度数}\label{sec:P-ellipticDegrees}
+
+\begin{theorem}[尖点轨道积分的紧 Cartan 展开和单位元极限]\label{P-ellipticCuspLimit}
+\uses{C-discrete,C-compactFormula}
+设 $G$ 是连通有限中心实半单群，且为单连通复半单群 $G_{\mathbb C}$ 中李代数为 $\mathfrak g$ 的解析子群。有紧 Cartan $T\subset K$。固定 $\Phi^+$ 为 $(\mathfrak g_{\mathbb C},\mathfrak t_{\mathbb C})$ 的正根，令 $H_\alpha$ 为 Killing 型下与 $\alpha$ 对偶的向量，
+$D=\prod_{\alpha\in\Phi^+}H_\alpha$ 为 $T$ 上的常系数微分算子，
+$D(\gamma)=\prod_{\alpha\in\Phi^+}\gamma(H_\alpha)$ 为其在字符 $e^\gamma$ 上的乘子。
+取同一 Haar 测度 $dg$，令 $q=\dim(G/K)/2$。若 $f$ 是 Harish--Chandra 尖点 Schwartz 函数（沿每个真抛物的幂零根基的常数项为零），
+\[
+ F_f(t)=\Delta(t)\int_G f(xtx^{-1})\,dx,\qquad t\in T_{\mathrm{reg}},
+\]
+则 $F_f$ 光滑延拓至 $T$，有 $(D F_f)(1)=(-1)^q c_G f(1)$，其中 $c_G>0$ 与 $f$ 无关。以 $T$ 上概率测度取 Fourier 系数。在正则整权 $\gamma$ 处，该系数为
+$(-1)^q\operatorname{sgn}D(\gamma)\,(\Theta_{\pi_\gamma},f)$，
+其中 $(\Theta,f)=\int_G\overline{\Theta(g)}f(g)\,dg$，$\pi_\gamma$ 是按 Harish--Chandra 参数 $\gamma$ 标记的离散系列。
+\record{P-ellipticCuspLimit}{Harish-Chandra, Harmonic analysis on semisimple Lie groups (1970), Sec. 4, Thms. 7--8, pp. 533--535; Sec. 8, Thm. 13 and Lem. 5, pp. 539--540}{spectral.ellipticCuspLimit}
+\evidence{source}
+\audit{紧 Cartan 记号由原文 $B$ 改为 $T$。原文 p.540 定理 13 对尖函数只求和正则角色（$B^{*\prime}$）；即便单看微分作用，奇异权也被 $D$ 消去。无需为奇异参数选实际离散表示。}
+\end{theorem}
+\begin{proofnote}{P-ellipticCuspLimit}{reference}
+取原文固定正系的 Weyl 分母。§8 定理 13 以 §4 的归一化本征分布给出普通环面 Fourier 系数。定理 8 把正则参数的本征分布乘以上述符号即得实际不可约特征标。单位元公式单独取自 §8 引理 5。引理 6 按 §6 的 Haar 归一化进一步计算常数。下述比值只调用其正性及与参数无关。
+\end{proofnote}
+
+\begin{lemma}[一个紧型的系数选出一个离散特征标]\label{P-discreteTraceTest}
+\uses{C-trace,P-formalDegree,C-discrete}
+设 $G$ 连通、实半单且中心有限，$K$ 是极大紧子群。令 $\pi$ 为离散系列，取一个不可约 $K$ 型内的单位向量 $v$，写 $f(g)=\langle\pi(g)v,v\rangle$（第一变量线性）。则 $f$ 是尖点 Schwartz 函数。对任一离散系列 $\sigma$，有
+\[
+ (\Theta_\sigma,f)=
+ \begin{cases}d_{dg}(\pi)^{-1},&\sigma\simeq\pi,\\0,&\sigma\not\simeq\pi.\end{cases}
+\]
+\record{P-discreteTraceTest}{Harish-Chandra (1970), Sec. 2, Thms. 1--2, p. 531; Sec. 7, Thm. 9, p. 538 and Lem. 3, Cor., p. 539; Schur orthogonality}{spectral.discreteTraceTest}
+\evidence{derived}
+\audit{用共轭特征标与未共轭的系数配对。紧型投影保证取迹时求和有限。}
+\end{lemma}
+\begin{proofnote}{P-discreteTraceTest}{complete}
+系数平方可积，左右 $K$ 有限；中心按 $\pi$ 的无穷小特征作用。Harish--Chandra 定理 9 使此函数属于尖点 Schwartz 空间。取 $K$ 的中央卷积投影 $p$ 到 $v$ 的紧型及其对偶型之并（若相同只取一次）。投影在反演下不变，且 $p*f*p=f$。用紧支光滑函数在 Schwartz 空间逼近 $f$，左右再卷 $p$；所得 $f_j$ 仍收敛到 $f$，也在 $L^2$ 中收敛。对 $f_j$，共轭特征标的配对是 $\int f_j(g)\sigma(g)^*\,dg$ 的迹。该算子左右都经过 $\sigma(p)$；由可容许性其像空间有限维。取该等型空间的正交基 $e_i$，迹等于有限和 $\sum_i\int f_j(g)\overline{\langle\sigma(g)e_i,e_i\rangle}\,dg$。左侧以 tempered 连续性取极限，右侧用各系数平方可积取极限。\ref{P-formalDegree} 使不等价表示的各项为零；若将 $\sigma$ 与 $\pi$ 酉等同，和为 $d_{dg}(\pi)^{-1}\sum_i|\langle v,e_i\rangle|^2$，而 $\sigma(p)v=v$。
+\end{proofnote}
+
+\begin{theorem}[同一 Haar 下任意两个离散系列的全根度数比]\label{P-ellipticDegreeRatio}
+\uses{P-ellipticCuspLimit,P-discreteTraceTest}
+在 \ref{P-ellipticCuspLimit} 的假设下，设 $\lambda,\mu$ 是紧 Cartan 的任意正则整 Harish--Chandra 参数。两者可在不同 Weyl 室。固定同一 $dg$，则
+\[
+ \frac{d_{dg}(\pi_\lambda)}{d_{dg}(\pi_\mu)}
+   =\frac{|D(\lambda)|}{|D(\mu)|}
+   =\prod_{\alpha\in\Phi^+}
+      \frac{|\lambda(\alpha^\vee)|}{|\mu(\alpha^\vee)|}.
+\]
+特别地，全复 Weyl 群同轨的参数给相同的形式度数，即使它们对应不同的实际离散系列。
+\record{P-ellipticDegreeRatio}{Deduction from Harish-Chandra (1970), Secs. 3, 4, 7, 8, particularly Thm. 13 and Lem. 5 on p. 540}{spectral.ellipticDegreeRatio}
+\evidence{derived}
+\audit{分母用正则参数，取遍绝对根系的正根。非线性有限覆盖需要其自己的参数格、轨道积分及极限公式；无限中心上还须先固定中心型和商测度。}
+\end{theorem}
+\begin{proofnote}{P-ellipticDegreeRatio}{complete}
+令 $f$ 为 \ref{P-discreteTraceTest} 中对应 $\pi_\lambda$ 的单位系数，故 $f(1)=1$。紧环面上光滑函数的 Fourier 系数快速下降，可以逐项施以 $D$ 并在 $1$ 求值。奇异权被乘子 $D(\gamma)=0$ 消去。在正则权中，测试引理及实 Weyl 群 $W_{\mathbb R}=N_G(T)/T$ 的参数分类说明仅 $\gamma\in W_{\mathbb R}\lambda$ 有贡献。每项等于 $(-1)^q |D(\gamma)|/d_{dg}(\pi_\lambda)$。全 Weyl 群在正则实权上自由作用，因为各开室被它单传递地置换，故此实 Weyl 轨道有 $|W_{\mathbb R}|$ 项；$D$ 的交错性使 $|D(\gamma)|$ 在全 Weyl 轨道恒定。与单位元极限比较得到
+$c_G d_{dg}(\pi_\lambda)=|W_{\mathbb R}|\,|D(\lambda)|$。对 $\mu$ 重算并相除。$H_\alpha$ 与 $\alpha^\vee$ 相差仅依赖根的非零因子，逐项相除即得最后等式。更换 $dg$ 成比例地改变所有系数范数，故同一归一化下的比值保持。
+\end{proofnote}
+
+\begin{corollary}[有限中心商的离散参数与全根度数比]\label{P-ellipticCentralQuotient}
+\uses{P-ellipticDegreeRatio,C-compactFormula,P-formalDegree}
+令 $E$ 为 \ref{P-ellipticCuspLimit} 所述的线性群，$T\subset E$ 为其紧 Cartan。取有限群 $D_0\subset Z(E)\cap T$，记 $p:E\to Q=E/D_0$。固定同一绝对正系 $\Phi^+$，$\rho=\frac12\sum_{\alpha\in\Phi^+}\alpha$。原文的嵌入假设使 $\rho$ 在 $T$ 上可积。对任一正则整参数 $\lambda$，$\pi_\lambda$ 的核型恰为
+\[
+ \left.e^{\lambda-\rho}\right|_{D_0}.
+\]
+商群的全部离散系列由这个字符平凡的参数按 $W_{\mathbb R}$ 取轨道给出。用 $D_0$ 上计数测度及相容的 $de,d\dot g$，若 $\pi_\lambda=\bar\pi_\lambda\circ p$，则
+$d_{d\dot g}(\bar\pi_\lambda)=|D_0|\,d_{de}(\pi_\lambda)$。因此任意两个下降参数的商群度数比仍是 \ref{P-ellipticDegreeRatio} 的全根比。若固定非平凡核型，则同样的根比计算总群 $E$ 内该扇区的度数比。
+\record{P-ellipticCentralQuotient}{Central translation of Harish-Chandra (1970), Sec. 4, Thms. 7--8; finite fibre integration and Schur orthogonality}{spectral.ellipticCentralQuotient}
+\evidence{derived}
+\audit{商群的参数从 $E$ 下降，即使 $e^\lambda$ 与 $e^\rho$ 分别未在商环面上定义，其比仍可下降。结论涉及已核线性总群及它的商，不推出任意非线性总群的 genuine 形式度数公式。}
+\end{corollary}
+\begin{proofnote}{P-ellipticCentralQuotient}{complete}
+取 $z\in D_0$。在紧正则 $t$ 的交错分子中，每项 $e^{w\lambda}(zt)$ 都取得相同因子 $e^\lambda(z)$，因为 $w\in N_E(T)/T$ 的代表固定中心元 $z$。又因 $\operatorname{Ad}(z)=1$，各根字符满足 $e^\alpha(z)=1$；故 Weyl 分母 $e^\rho(t)\prod_{\alpha>0}(1-e^{-\alpha}(t))$ 在 $zt$ 取得因子 $e^\rho(z)$。参数变室的整体符号在取商时抵消。正则参数的交错分子是互异环面字符的非零线性组合，可选 $t$ 使实际特征标非零。Schur 引理使 $\pi_\lambda(z)$ 为标量，将迹特征标平移到 $zt$ 即乘此标量，所以它正是两相位之比。对有限中心群取商时，商群不可约酉表示与核型平凡的总群不可约酉表示一一对应。对一个下降的单位向量系数 $h$，商积分给 $\int_E |h\circ p|^2\,de=|D_0|\int_Q |h|^2\,d\dot g$。故两边的平方可积性等价，取范数平方的倒数即得度数换算。最后在商上相除，或直接在 $E$ 的给定核型内应用全根比定理。
+\end{proofnote}
+
+\section{波包、尖常数项与点值反演}\label{sec:P-pointInversion}
+
+\begin{theorem}[Eisenstein 波包的常数项变换]\label{P-wavePacketConstant}
+\uses{G-wallach,P-muComposite,L-unitary}
+取 Wallach 群、共同裂分量 $A$ 的抛物 $P,Q$ 及 $K$ 的有限维酉双表示 $\tau$。在 Levi 除去中心裂分量所得的因子 $M^1={}^\circ M_P$ 上取原书尖数据空间 $\mathcal A(\tau)$：其 $\omega$ 分量来自离散系列 $\omega$ 的、与双紧型相容的矩阵系数。给 Schwartz 系数 $\alpha:\mathfrak a^*\to\mathcal A(\tau)$，记分量为 $\alpha_\omega$，以 $E(P,\psi,i\nu)$ 表示从 $\psi$ 作归一化抛物诱导的 Eisenstein 积分。波包
+\[
+ F(g)=\sum_\omega\int_{\mathfrak a^*}
+ E(P,\alpha_\omega(\nu),i\nu)(g)\,\mu(\omega,i\nu)\,d\nu
+\]
+连续依赖于 $\alpha$，取值于 Harish--Chandra Schwartz 空间 $\mathcal C(G,\tau)$。以 $F^Q$ 记归一化常数项，$(F^Q)_{i\nu}(m)=\int_A F^Q(ma)a^{-i\nu}\,da$。用 13.2.9 的归一化散射算子（输入参数 $\zeta$，输出参数 $s\zeta$），有
+\[
+ (F^Q)_{i\nu}
+ = c_A^{\mathrm F}\gamma_A\sum_{s\in W(A)}
+ {}^0C_{Q|P}(s,i s^{-1}\nu)\,\alpha(s^{-1}\nu).
+\]
+这里 $c_A^{\mathrm F}$ 是与 $da,d\nu$ 配套的 Fourier 常数，使 $\int_{\mathfrak a^*}\widehat u(\nu)d\nu=c_A^{\mathrm F}u(1)$；$\gamma_A$ 沿用书中不变测度下的常数项归一。
+\record{P-wavePacketConstant}{Wallach II, 13.2.9 and 13.3.1--2, pp.232--239, especially the change of variable and concluding display on p.239}{spectral.packetConstantFourier}
+\evidence{source}
+\audit{印刷 p.236 定理处散射算子第二参数写成 $si\nu$，同书 p.239 换元及最后等式均为 $is^{-1}\nu$。此处采用证明中的方向。两种写法在秩一相同。}
+\end{theorem}
+
+\begin{proofnote}{P-wavePacketConstant}{reference}
+13.3.1 的 Eisenstein 积分估计同时控制群上左右微分与 Schwartz 半范数。13.3.2 先在避开反射超平面的紧支撑谱系数上算常数项，平面波按 $a^{is\eta}$ 出现，相应算子作用于输入 $\alpha(\eta)$。换元 $\nu=s\eta$，Weyl 不变的 Lebesgue 测度保持，故算子和系数均在 $s^{-1}\nu$ 取值。沿 $A$ 作 Fourier 变换贡献 $c_A^{\mathrm F}$。原书用中心微分算子的特征方程把给定正则频率处的分布支撑限于其 Weyl 轨道，可在该轨道附近截断而不改值；继由连续性延拓到奇异频率。
+\end{proofnote}
+
+\begin{theorem}[所有 Levi 上的尖投影分离 Schwartz 函数]\label{P-cuspSeparation}
+\uses{G-wallach}
+在 Wallach II 13.4.2 的 $G={}^\circ G$ 上固定有限维酉双紧型 $\tau$。设 $f\in\mathcal C(G,\tau)$，对包含固定极小标准对的每个标准对 $(P,A)$（含群自身）及每个 $a\in A$，令 $h_{P,a}(m)=f^P(ma)$，$m\in{}^\circ M_P$。若 $h_{P,a}$ 与相容双紧型的每个尖函数的 $L^2({}^\circ M_P)$ 配对均为零，则 $f=0$。
+\record{P-cuspSeparation}{Wallach II, Theorem 13.4.2, pp.240--241, using I, 7.2.1--2 and 7.7.6 as cited there}{spectral.cuspConstantSeparation}
+\evidence{source}
+\audit{对所有 $a$ 的限制即原文 $R(a)f^P|_{{}^\circ M_P}$。群自身这一项检验尖余量。}
+\end{theorem}
+
+\begin{proofnote}{P-cuspSeparation}{reference}
+对群维数归纳。若 $P$ 真，Levi 中标准抛物 $Q$ 的常数项满足传递律 $(f^P)^Q=f^{QN_P}$，故 $h_{P,a}$ 满足较低维的全部正交条件，由归纳它为零。所有真抛物的常数项因此为零，原书用 $K$ 共轭与双紧型的平移公式得到 $f$ 是尖函数。群自身一项允许用 $f$ 配对自身，从而 $\|f\|_2=0$；光滑性给处处为零。
+\end{proofnote}
+
+\begin{theorem}[Harish--Chandra Schwartz 函数逐点反演]\label{P-pointInversion}
+\uses{P-wavePacketConstant,P-cuspSeparation,C-trace}
+取 \ref{G-wallach} 的实约化群及其极小标准对 $(P_0,A_0)$。各抛物与 Levi 的 Haar 测度依 Wallach II 10.1.7，$d\nu$ 与 $da$ 依 13.3.2 配套。设 $f\in\mathcal C(G)$ 左、右均 $K$ 有限。对任意 $g\in G$，写 $R(g)f(x)=f(xg)$，有
+\[
+ f(g)=\sum_{(P,A)\succeq(P_0,A_0)} C_A
+ \sum_{\omega\in\mathcal E_2({}^\circ M_P)}
+ d(\omega)\int_{\mathfrak a^*}
+ \Theta_{P,\omega,i\nu}(R(g)f)\,\mu(\omega,i\nu)\,d\nu,
+ \qquad C_A=(|W(A)|\,\gamma_A c_A^{\mathrm F})^{-1}.
+\]
+第一和沿原书标准对，即 $P\supseteq P_0$、$A\subseteq A_0$，含端点；积分在取有限 Weyl 商之前。$\mathcal E_2$ 为平方可积不可约酉类，$d(\omega)$ 为上述 Levi 测度所定的形式度数，$\Theta$ 为归一化诱导表示在 Schwartz 测试上的缓增特征标。令 $g=1$ 得单位元点值式。
+\record{P-pointInversion}{Wallach II, Theorem 13.4.1, pp.239--240; 13.4.3--6, pp.241--246, especially the reconstruction on p.246}{spectral.schwartzPointInversion}
+\evidence{source}
+\audit{本章在谱密度一节将整个族常数简记为 $c_A$，此式用原书的大写 $C_A$ 并把普通 Fourier 常数写成 $c_A^{\mathrm F}$。Schwartz 特征标延拓用于紧支撑以外的测试。一切测度和尖数据均取本群；沿非紧离散中心取商时须另立中心字符分解。}
+\end{theorem}
+
+\begin{proofnote}{P-pointInversion}{reference}
+13.4.4--5 把 $f$ 的有限双紧型放入有限维双表示，由诱导变换的矩阵系数分别形成 Levi 离散系列波包。对它们的和取常数项，\ref{P-wavePacketConstant} 的 Weyl 和与测度因子给 $|W(A)|\gamma_A c_A^{\mathrm F}$；尖矩阵系数的 Schur 正交给 $d(\omega)$。13.4.5 将得到的各尖投影与 $f$ 的尖投影逐一比对。由 \ref{P-cuspSeparation} 并沿裂中心用普通 Fourier 变换重建 $f$，13.4.6 在双紧型函数的 $(1,1)$ 分量求值得上述点值式。本文 Fourier 号为 $\pi(x)$，故在紧支撑测试上 $\pi(R(g)f)=\pi(f)\pi(g^{-1})$，这也校验右平移的方向。抽象 $L^2$ 谱测度的识别以该展开为后续输入。
+\end{proofnote}

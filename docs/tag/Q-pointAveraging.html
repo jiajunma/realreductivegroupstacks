@@ -10,6 +10,20 @@
 <p><strong>适用边界与待核项：</strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>x</mi></msub><annotation encoding="application/x-tex">S_x</annotation></semantics></math> 可非约化。此处使用标准直像，开轨道的标准直像一般不同于中间延拓。</p>
 </div><aside class="proof" id="proof:Q-pointAveraging"><h3>文献证明 · <a href="Q-pointAveraging.html">Q-pointAveraging</a></h3>
 <p>原文先沿 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo>↪</mo><mi>X</mi></mrow><annotation encoding="application/x-tex">O\hookrightarrow X</annotation></semantics></math> 交换等变右伴随与直像，在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>O</mi><annotation encoding="application/x-tex">O</annotation></semantics></math> 上用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math> 的张量化归到平凡系数。沿 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>→</mo><mi>O</mi></mrow><annotation encoding="application/x-tex">K\to O</annotation></semantics></math> 的主丛下降，以群求逆交换左右作用，问题变为把点的直像沿 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo>→</mo><mstyle mathvariant="normal"><mi>p</mi><mi>t</mi></mstyle></mrow><annotation encoding="application/x-tex">O\to\mathrm{pt}</annotation></semantics></math> 再直像。复合映射为恒等，余下的相对维数给 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mo>−</mo><mi>d</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-d]</annotation></semantics></math>。主丛下降和推拉规范采用引理 5.1 的论证。</p>
-</aside><footer><p>来源 <a href="../book.html#source-9c12cca81620ad6b2848">Milicic--Pandzic, Lemma 5.1 and proof sketch, pp.238--240</a> · 拟用名 <code>cohomology.pointAveraging</code></p><p class="prerequisites"><b>直接前项</b> <a href="Q-geoSections.html">Q-geoSections</a>、<a href="X-affineOrbit.html">X-affineOrbit</a></p><p class="dependents"><b>用作前项的条目</b> <a href="Q-standardCohomology.html">Q-standardCohomology</a></p><p class="mentions"><b>文中引用者</b> <a href="Q-geometricAveraging.html">Q-geometricAveraging</a></p><nav aria-label="条目导航"><a href="Q-geoToClassical.html" rel="prev">上一项 Q-geoToClassical</a> · <a href="Q-standardCohomology.html" rel="next">下一项 Q-standardCohomology</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-9c12cca81620ad6b2848">Milicic--Pandzic, Lemma 5.1 and proof sketch, pp.238--240</a> · 拟用名 <code>cohomology.pointAveraging</code></p><p class="prerequisites"><b>直接前项</b> <a href="Q-geoSections.html">Q-geoSections</a>、<a href="X-affineOrbit.html">X-affineOrbit</a></p><p class="dependents"><b>用作前项的条目</b> <a href="Q-standardCohomology.html">Q-standardCohomology</a></p><p class="mentions"><b>文中引用者</b> <a href="Q-geometricAveraging.html">Q-geometricAveraging</a></p><nav aria-label="条目导航"><a href="Q-geoToClassical.html" rel="prev">上一项 Q-geoToClassical</a> · <a href="Q-standardCohomology.html" rel="next">下一项 Q-standardCohomology</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{lemma}[从点到轨道的维数平移]\label{Q-pointAveraging}
+\uses{Q-geoSections,X-affineOrbit}
+设 $O=Kx\subset X$，$d=\dim_{\mathbb C}O$，$S_x=K_x$。取与 $\xi+\rho$ 相容的不可约 $K$ 齐次联络 $\tau$，令 $\omega$ 为其在 $x$ 的几何纤维。把点上 $\omega$ 与轨道上 $\tau$ 分别作微分模直像，记为 $I_x(\omega)$、$I(O,\tau)$。则
+\[
+ \mathsf Z^{\mathrm{geo}}_{K,S_x}\iota I_x(\omega)
+ \simeq \iota I(O,\tau)[-d].
+\]
+\record{Q-pointAveraging}{Milicic--Pandzic, Lemma 5.1 and proof sketch, pp.238--240}{cohomology.pointAveraging}
+\evidence{source}
+\audit{$S_x$ 可非约化。此处使用标准直像，开轨道的标准直像一般不同于中间延拓。}
+\end{lemma}
+
+\begin{proofnote}{Q-pointAveraging}{reference}
+原文先沿 $O\hookrightarrow X$ 交换等变右伴随与直像，在 $O$ 上用 $\tau$ 的张量化归到平凡系数。沿 $K\to O$ 的主丛下降，以群求逆交换左右作用，问题变为把点的直像沿 $O\to\mathrm{pt}$ 再直像。复合映射为恒等，余下的相对维数给 $[-d]$。主丛下降和推拉规范采用引理 5.1 的论证。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

@@ -9,6 +9,17 @@
 <p><strong>适用边界与待核项：</strong>唯一性来自正则集稠密。实根墙上的不连续可见 C-rankPrincipal；把分母改为绝对值会改变此命题。</p>
 </div><aside class="proof" id="proof:C-wallAnalytic"><h3>文献证明 · <a href="C-wallAnalytic.html">C-wallAnalytic</a></h3>
 <p>采用 HC 引理 31。在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>∈</mo><msub><mi>H</mi><mstyle mathvariant="normal"><mi>r</mi><mi>w</mi></mstyle></msub><mo>∩</mo><mi>Ω</mi></mrow><annotation encoding="application/x-tex">h\in H_{\mathrm{rw}}\cap\Omega</annotation></semantics></math> 处先下降到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mi>G</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Z_G(h)</annotation></semantics></math>。原文引理 32 在指数图中给出下降函数与 Jacobian，33 说明由群变到 Lie 代数时两种 Cartan 分子只差非零常数。Lie 代数上的解析延拓结论在无实根墙处可用；延拓从稠密正则集粘合且唯一。这条路线覆盖任意中心有限不变分布，含有实际表示分解无法处理的输入。</p>
-</aside><footer><p>来源 <a href="../book.html#source-9bc1d2dd0741b1c28d6d">HC (1965), sec. 19 Lem. 31 p.484, proof pp.485--487</a> · 拟用名 <code>characters.numeratorAnalyticExtension</code></p><p class="prerequisites"><b>直接前项</b> <a href="C-rootWalls.html">C-rootWalls</a>、<a href="C-regularity.html">C-regularity</a>、<a href="C-sliceTests.html">C-sliceTests</a></p><p class="dependents"><b>用作前项的条目</b> <a href="C-wallDerivative.html">C-wallDerivative</a></p><nav aria-label="条目导航"><a href="C-rootWalls.html" rel="prev">上一项 C-rootWalls</a> · <a href="C-wallDerivative.html" rel="next">下一项 C-wallDerivative</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-9bc1d2dd0741b1c28d6d">HC (1965), sec. 19 Lem. 31 p.484, proof pp.485--487</a> · 拟用名 <code>characters.numeratorAnalyticExtension</code></p><p class="prerequisites"><b>直接前项</b> <a href="C-rootWalls.html">C-rootWalls</a>、<a href="C-regularity.html">C-regularity</a>、<a href="C-sliceTests.html">C-sliceTests</a></p><p class="dependents"><b>用作前项的条目</b> <a href="C-wallDerivative.html">C-wallDerivative</a></p><nav aria-label="条目导航"><a href="C-rootWalls.html" rel="prev">上一项 C-rootWalls</a> · <a href="C-wallDerivative.html" rel="next">下一项 C-wallDerivative</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{theorem}[除去实根墙后的解析延拓]\label{C-wallAnalytic}
+\uses{C-rootWalls,C-regularity}
+给定上条群类、完全不变开集 $\Omega$ 及中心有限不变分布的正则函数 $F$。其有向分子 $\Phi_H=D_HF$ 在 $H\cap\Omega$ 的正则部分定义，并唯一实解析延拓到 $H_{\mathrm{rw}}\cap\Omega$。因此，非实根造成的分母零点可由分子延拓越过。
+\record{C-wallAnalytic}{HC (1965), sec. 19 Lem. 31 p.484, proof pp.485--487}{characters.numeratorAnalyticExtension}
+\evidence{source}
+\audit{唯一性来自正则集稠密。实根墙上的不连续可见 C-rankPrincipal；把分母改为绝对值会改变此命题。}
+\end{theorem}
+
+\begin{proofnote}{C-wallAnalytic}{reference}
+\uses{C-sliceTests,C-regularity}
+采用 HC 引理 31。在 $h\in H_{\mathrm{rw}}\cap\Omega$ 处先下降到 $Z_G(h)$。原文引理 32 在指数图中给出下降函数与 Jacobian，33 说明由群变到 Lie 代数时两种 Cartan 分子只差非零常数。Lie 代数上的解析延拓结论在无实根墙处可用；延拓从稠密正则集粘合且唯一。这条路线覆盖任意中心有限不变分布，含有实际表示分解无法处理的输入。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

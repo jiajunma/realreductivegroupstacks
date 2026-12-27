@@ -9,6 +9,16 @@
 <p><strong>适用边界与待核项：</strong>已核原文。短整实根仍须读取实际 Cartan 表示；6.11 指出高次覆盖上上述判别失效。</p>
 </div><aside class="proof" id="proof:E-parityTest"><h3>文献证明 · <a href="E-parityTest.html">E-parityTest</a></h3>
 <p>RT05 把实根 parity 化为比较秩一元谱与由 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>α</mi></msub><annotation encoding="application/x-tex">u_\alpha</annotation></semantics></math> 决定的标量。由 6.8 的谱代入 6.9 的比较式，长实根恰在非整的半整数处通过，短实根若通过则须为整；短整时保留紧分支的实际字符。虚根先用 6.10 引用的紧秩一整性及非紧虚根半整性。长非紧虚根若为整，Cayley 变换将给满足 parity 的长整实根，与实根判据矛盾。由此长虚根的整性刻画紧型。总群高次覆盖时须重做第一步的谱计算。</p>
-</aside><footer><p>来源 <a href="../book.html#source-4fb706ba4a528bf87f7a">RT05 Cors. 6.9--10, Rem. 6.11, pp. 928--929</a> · 拟用名 <code>covers.halfIntegralParity</code></p><p class="prerequisites"><b>直接前项</b> <a href="E-realParity.html">E-realParity</a></p><p class="dependents"><b>用作前项的条目</b> <a href="E-simpleObstruction.html">E-simpleObstruction</a>、<a href="E-gspLowestTwo.html">E-gspLowestTwo</a>、<a href="E-cayleyFibres.html">E-cayleyFibres</a>、<a href="E-cTwoMixedOperators.html">E-cTwoMixedOperators</a>、<a href="E-cTwoCayleyTable.html">E-cTwoCayleyTable</a>、<a href="E-mpRankOneSeed.html">E-mpRankOneSeed</a>、<a href="E-cayleySpan.html">E-cayleySpan</a></p><nav aria-label="条目导航"><a href="E-extendedLength.html" rel="prev">上一项 E-extendedLength</a> · <a href="E-lowestCounterexample.html" rel="next">下一项 E-lowestCounterexample</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-4fb706ba4a528bf87f7a">RT05 Cors. 6.9--10, Rem. 6.11, pp. 928--929</a> · 拟用名 <code>covers.halfIntegralParity</code></p><p class="prerequisites"><b>直接前项</b> <a href="E-realParity.html">E-realParity</a></p><p class="dependents"><b>用作前项的条目</b> <a href="E-simpleObstruction.html">E-simpleObstruction</a>、<a href="E-gspLowestTwo.html">E-gspLowestTwo</a>、<a href="E-cayleyFibres.html">E-cayleyFibres</a>、<a href="E-cTwoMixedOperators.html">E-cTwoMixedOperators</a>、<a href="E-cTwoCayleyTable.html">E-cTwoCayleyTable</a>、<a href="E-mpRankOneSeed.html">E-mpRankOneSeed</a>、<a href="E-cayleySpan.html">E-cayleySpan</a></p><nav aria-label="条目导航"><a href="E-extendedLength.html" rel="prev">上一项 E-extendedLength</a> · <a href="E-lowestCounterexample.html" rel="next">下一项 E-lowestCounterexample</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{theorem}[实根与虚根在半整墙上的判别]\label{E-parityTest}
+\uses{E-realParity}
+在 RT05 第 6 节的群类与正则 genuine 参数下，正实根若不在 $\widetilde R(\lambda)$ 则不满足 parity；长实根满足 parity 当且仅当 $u_\alpha\in\frac12+\mathbb Z$。每个正虚根都属于 $\widetilde R(\lambda)$，紧虚根必整，长虚根为紧型当且仅当 $u_\alpha$ 整。
+\record{E-parityTest}{RT05 Cors. 6.9--10, Rem. 6.11, pp. 928--929}{covers.halfIntegralParity}
+\evidence{source}
+\audit{已核原文。短整实根仍须读取实际 Cartan 表示；6.11 指出高次覆盖上上述判别失效。}
+\end{theorem}
+
+\begin{proofnote}{E-parityTest}{reference}
+RT05 把实根 parity 化为比较秩一元谱与由 $u_\alpha$ 决定的标量。由 6.8 的谱代入 6.9 的比较式，长实根恰在非整的半整数处通过，短实根若通过则须为整；短整时保留紧分支的实际字符。虚根先用 6.10 引用的紧秩一整性及非紧虚根半整性。长非紧虚根若为整，Cayley 变换将给满足 parity 的长整实根，与实根判据矛盾。由此长虚根的整性刻画紧型。总群高次覆盖时须重做第一步的谱计算。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

@@ -9,6 +9,17 @@
 <p><strong>适用边界与待核项：</strong>有限性本身不能推出穷尽。12.18–19 与秩一 Cayley、cross 规则把各所需 Cartan 和其纤维接到初始类。以已发现的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math> 和每纤维已存的陪集作去重标记，则队列在有限个纤维后耗尽。指定强实形式的根分级是输入。</p>
 </div><aside class="proof" id="proof:AT-kgbClosure"><h3>文献证明 · <a href="AT-kgbClosure.html">AT-kgbClosure</a></h3>
 <p>固定基本 Cartan 的起始强实形式，把候选分为 Cartan 扭曲对合的纤维。先以 cross 作用及纤维二群商比较同一纤维中的候选，后者使等价检验成为有限群运算。简单非紧虚根的 Cayley 变换才生成改变 Cartan 类的边；仅在 Weyl 群中共轭不会生成它们。AdC 12.18–19、14.11、14.17 保证这些操作保持强实形式且能从基本点到达该形式的每个候选。保存已见键，只将首次出现的键加入队列；固定实际强形式后只有有限个扭曲对合和每个有限纤维，因此队列终止。这个终止论证依赖数学键的相等判据，不能证明任意哈希实现的正确性。</p>
-</aside><footer><p>来源 <a href="../book.html#source-f6f3551832f4bb3ffa24">Adams--du Cloux 0807.3093v1, Props. 12.18--19, Lemmas 14.11, 14.17, pp. 63--64</a> · 拟用名 <code>atlas.kgbOrbitEnumeration</code></p><p class="prerequisites"><b>直接前项</b> <a href="AT-tits.html">AT-tits</a>、<a href="AT-flagFiber.html">AT-flagFiber</a>、<a href="AT-reduced.html">AT-reduced</a>、<a href="AT-squareFiber.html">AT-squareFiber</a></p><p class="dependents"><b>用作前项的条目</b> <a href="AT-enumerate.html">AT-enumerate</a></p><nav aria-label="条目导航"><a href="AT-tits.html" rel="prev">上一项 AT-tits</a> · <a href="AT-enumerate.html" rel="next">下一项 AT-enumerate</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-f6f3551832f4bb3ffa24">Adams--du Cloux 0807.3093v1, Props. 12.18--19, Lemmas 14.11, 14.17, pp. 63--64</a> · 拟用名 <code>atlas.kgbOrbitEnumeration</code></p><p class="prerequisites"><b>直接前项</b> <a href="AT-tits.html">AT-tits</a>、<a href="AT-flagFiber.html">AT-flagFiber</a>、<a href="AT-reduced.html">AT-reduced</a>、<a href="AT-squareFiber.html">AT-squareFiber</a></p><p class="dependents"><b>用作前项的条目</b> <a href="AT-enumerate.html">AT-enumerate</a></p><nav aria-label="条目导航"><a href="AT-tits.html" rel="prev">上一项 AT-tits</a> · <a href="AT-enumerate.html" rel="next">下一项 AT-enumerate</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{theorem}[穷尽指定强实形式的 KGB 图]\label{AT-kgbClosure}
+\uses{AT-tits,AT-flagFiber,AT-reduced}
+取基本 Cartan 上的初始点 $x$ 及上述提升 $\xi$。给定 $\widetilde W$、$\mathrm{Int}(\xi)$ 在其上的作用、初始虚根的紧与非紧分级及 AdC 的初始二群 $M_\delta\cap A_\delta$，其第 15 节队列算法返回与 $x$ 属同一强实形式的全部单边参数。对每个扭曲对合 $\tau$ 先展开虚 Weyl 群的 cross 轨道，用 $M_\tau/(M_\tau\cap A_\tau)$ 的像去重；继而沿简单非紧虚根作 Cayley 变换，并沿简单反射共轭移动扭曲对合。
+\record{AT-kgbClosure}{Adams--du Cloux 0807.3093v1, Props. 12.18--19, Lemmas 14.11, 14.17, pp. 63--64}{atlas.kgbOrbitEnumeration}
+\evidence{source}
+\audit{有限性本身不能推出穷尽。12.18--19 与秩一 Cayley、cross 规则把各所需 Cartan 和其纤维接到初始类。以已发现的 $\tau$ 和每纤维已存的陪集作去重标记，则队列在有限个纤维后耗尽。指定强实形式的根分级是输入。}
+\end{theorem}
+
+\begin{proofnote}{AT-kgbClosure}{reference}
+\uses{AT-tits,AT-squareFiber}
+固定基本 Cartan 的起始强实形式，把候选分为 Cartan 扭曲对合的纤维。先以 cross 作用及纤维二群商比较同一纤维中的候选，后者使等价检验成为有限群运算。简单非紧虚根的 Cayley 变换才生成改变 Cartan 类的边；仅在 Weyl 群中共轭不会生成它们。AdC 12.18--19、14.11、14.17 保证这些操作保持强实形式且能从基本点到达该形式的每个候选。保存已见键，只将首次出现的键加入队列；固定实际强形式后只有有限个扭曲对合和每个有限纤维，因此队列终止。这个终止论证依赖数学键的相等判据，不能证明任意哈希实现的正确性。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

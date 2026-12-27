@@ -12,6 +12,25 @@
 <p><strong>适用边界与待核项：</strong>取 X 的复取向及 SV 的实余切识别；Fourier 指数中不再乘 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>。定理 3.8 允许奇异 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>，正则轨道的改写有额外假设。常数及符号以 1998 版为规范，本轮读 PDF 文本层；与第八章径向规范和定点项的逐式对校仍属 A-geometric。</p>
 </div><aside class="proof" id="proof:A-characterIntegral"><h3>文献证明 · <a href="A-characterIntegral.html">A-characterIntegral</a></h3>
 <p>SV (1998) 先为实群等变的扭曲构造复形取 KS 的虚特征标，再经指数映射及规定的半密度得到 Lie 代数分布。对给定测试函数，命题 3.7 处理右端在余法循环上的绝对收敛及对参数的全纯依赖。分布相等是定理 3.8；§6 利用可加性把验证归约到标准层生成元，在各轨道的验证还需后文的计算。不能由全纯性或绝对收敛本身推出相等。对正则 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>，命题 3.3 将轨道辛形式沿 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>μ</mi><mi>λ</mi></msub><annotation encoding="application/x-tex">\mu_\lambda</annotation></semantics></math> 拉回并识别为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi>σ</mi><mo>+</mo><msup><mi>q</mi><mo>*</mo></msup><msub><mi>τ</mi><mi>λ</mi></msub></mrow><annotation encoding="application/x-tex">-\sigma+q^*\tau_\lambda</annotation></semantics></math>，故可作 (3.9) 的改写。奇异参数保留原余切丛积分。SV §2 讨论了更广群类所需的增强旗丛，具体 genuine 类的系数范畴仍须构造。</p>
-</aside><footer><p>来源 <a href="../book.html#source-9353713c2e66f304e028">Schmid--Vilonen, Two geometric character formulas, JAMS 11 (1998), (1.2--3), Props. 3.3, 3.7, Thm. 3.8 and (3.9)</a> · 拟用名 <code>cycles.integralCharacter</code></p><p class="prerequisites"><b>直接前项</b> <a href="A-sheafMatsuki.html">A-sheafMatsuki</a>、<a href="A-characteristic.html">A-characteristic</a></p><p class="dependents"><b>用作前项的条目</b> <a href="A-geometric.html">A-geometric</a>、<a href="A-analyticPush.html">A-analyticPush</a></p><nav aria-label="条目导航"><a href="A-compactCharacter.html" rel="prev">上一项 A-compactCharacter</a> · <a href="A-weightedPush.html" rel="next">下一项 A-weightedPush</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-9353713c2e66f304e028">Schmid--Vilonen, Two geometric character formulas, JAMS 11 (1998), (1.2--3), Props. 3.3, 3.7, Thm. 3.8 and (3.9)</a> · 拟用名 <code>cycles.integralCharacter</code></p><p class="prerequisites"><b>直接前项</b> <a href="A-sheafMatsuki.html">A-sheafMatsuki</a>、<a href="A-characteristic.html">A-characteristic</a></p><p class="dependents"><b>用作前项的条目</b> <a href="A-geometric.html">A-geometric</a>、<a href="A-analyticPush.html">A-analyticPush</a></p><nav aria-label="条目导航"><a href="A-compactCharacter.html" rel="prev">上一项 A-compactCharacter</a> · <a href="A-weightedPush.html" rel="next">下一项 A-weightedPush</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{theorem}[Lie 代数特征标的循环积分]\label{A-characterIntegral}
+\uses{A-sheafMatsuki,A-characteristic}
+用 SV 的线性实形式、全旗簇 $X$ 和原文的复取向，记 $n=\dim_{\mathbb C}X$。给定 $\mathcal F\in D_G(X)_{-\lambda}$，令 $\theta(\mathcal F)$ 为其虚特征标按指数映射的半密度规范所得的 Lie 代数分布。对测试函数 $f\in C_c^\infty(\mathfrak g_0)$ 取
+$\widehat f(\xi)=\int_{\mathfrak g_0} e^{\langle\xi,Y\rangle} f(Y)\,dY$。
+设 $\mu_\lambda$ 为依赖紧实形式的扭曲矩映射，$\sigma$ 为全纯余切辛形式，$q:T^*X\to X$ 为投影，$\tau_\lambda$ 为 SV 的权二形式。则
+\[
+\langle\theta(\mathcal F),f\rangle
+=\frac{1}{(2\pi i)^n n!}
+ \int_{CC(\mathcal F)}(\widehat f\circ\mu_\lambda)
+                    (-\sigma+q^*\tau_\lambda)^n .
+\]
+该积分绝对收敛。正则 $\lambda$ 时，括号中的形式是正则余轨道辛形式的拉回，故可沿 $\mu_\lambda(CC(\mathcal F))$ 在轨道上积分。
+\record{A-characterIntegral}{Schmid--Vilonen, Two geometric character formulas, JAMS 11 (1998), (1.2--3), Props. 3.3, 3.7, Thm. 3.8 and (3.9)}{cycles.integralCharacter}
+\evidence{source}
+\audit{取 X 的复取向及 SV 的实余切识别；Fourier 指数中不再乘 $i$。定理 3.8 允许奇异 $\lambda$，正则轨道的改写有额外假设。常数及符号以 1998 版为规范，本轮读 PDF 文本层；与第八章径向规范和定点项的逐式对校仍属 A-geometric。}
+\end{theorem}
+
+\begin{proofnote}{A-characterIntegral}{reference}
+SV (1998) 先为实群等变的扭曲构造复形取 KS 的虚特征标，再经指数映射及规定的半密度得到 Lie 代数分布。对给定测试函数，命题 3.7 处理右端在余法循环上的绝对收敛及对参数的全纯依赖。分布相等是定理 3.8；§6 利用可加性把验证归约到标准层生成元，在各轨道的验证还需后文的计算。不能由全纯性或绝对收敛本身推出相等。对正则 $\lambda$，命题 3.3 将轨道辛形式沿 $\mu_\lambda$ 拉回并识别为 $-\sigma+q^*\tau_\lambda$，故可作 (3.9) 的改写。奇异参数保留原余切丛积分。SV §2 讨论了更广群类所需的增强旗丛，具体 genuine 类的系数范畴仍须构造。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

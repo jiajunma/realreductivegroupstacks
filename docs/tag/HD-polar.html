@@ -9,6 +9,17 @@
 <p><strong>适用边界与待核项：</strong>签名等式在完备紧型环内成立。逐个滤过子空间上极化的非退化性仍需另证。从 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math> 型转实形式型须跟踪 Cartan 对合。</p>
 </div><aside class="proof" id="proof:HD-polar"><h3>文献证明 · <a href="HD-polar.html">HD-polar</a></h3>
 <p>DV-L 第十节在表示环中比较两个逐紧型不变量。非 relevant 层先用 5.2 的滤过截面正合性得到分次截面为零。对 relevant 轨道，沿正变形穿过离散壁，在每个壁把两种延拓的差分解为 Jantzen 商层。零层是中间延拓，高层支撑落在轨道边界；由支撑维数归纳可对这些商层使用已知等式。单侧延拓的方向与极化的 Jantzen 符号配合，在签名环中产生次数奇偶因子。第 10.3 节完成普通等变比较，10.4 对扩张紧群逐型再做比较。文献输入是整个分次的签名等式；该归纳不宣称 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mi>p</mi></msub><annotation encoding="application/x-tex">F_p</annotation></semantics></math> 上的限制型本身处处非退化。</p>
-</aside><footer><p>来源 <a href="../book.html#source-4a3689d43d9ab5f5cc92">DV-L 1.9, 10.1--2</a> · 拟用名 <code>hodge.polar</code></p><p class="prerequisites"><b>直接前项</b> <a href="HD-vanish.html">HD-vanish</a>、<a href="AT-signature.html">AT-signature</a>、<a href="HD-oneSidedWall.html">HD-oneSidedWall</a></p><p class="dependents"><b>用作前项的条目</b> <a href="HD-unitary.html">HD-unitary</a></p><nav aria-label="条目导航"><a href="HD-generate.html" rel="prev">上一项 HD-generate</a> · <a href="HD-temperedGeneration.html" rel="next">下一项 HD-temperedGeneration</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-4a3689d43d9ab5f5cc92">DV-L 1.9, 10.1--2</a> · 拟用名 <code>hodge.polar</code></p><p class="prerequisites"><b>直接前项</b> <a href="HD-vanish.html">HD-vanish</a>、<a href="AT-signature.html">AT-signature</a>、<a href="HD-oneSidedWall.html">HD-oneSidedWall</a></p><p class="dependents"><b>用作前项的条目</b> <a href="HD-unitary.html">HD-unitary</a></p><nav aria-label="条目导航"><a href="HD-generate.html" rel="prev">上一项 HD-generate</a> · <a href="HD-temperedGeneration.html" rel="next">下一项 HD-temperedGeneration</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{theorem}[极化的签名]\label{HD-polar}
+\uses{HD-vanish,AT-signature}
+若 $\mathcal M$ 等变且纯权 $w$，$\chi_{\mathrm{sig}}(\mathcal M,\zeta)=\zeta^{\dim X-w}\chi_H(\mathcal M,\zeta)$ 于 $\zeta^2=1$ 下成立。有扩张紧群等变结构时同式记录对合特征。
+\record{HD-polar}{DV-L 1.9, 10.1--2}{hodge.polar}
+\evidence{source}
+\audit{签名等式在完备紧型环内成立。逐个滤过子空间上极化的非退化性仍需另证。从 $c$ 型转实形式型须跟踪 Cartan 对合。}
+\end{theorem}
+
+\begin{proofnote}{HD-polar}{reference}
+\uses{HD-oneSidedWall,HD-vanish}
+DV-L 第十节在表示环中比较两个逐紧型不变量。非 relevant 层先用 5.2 的滤过截面正合性得到分次截面为零。对 relevant 轨道，沿正变形穿过离散壁，在每个壁把两种延拓的差分解为 Jantzen 商层。零层是中间延拓，高层支撑落在轨道边界；由支撑维数归纳可对这些商层使用已知等式。单侧延拓的方向与极化的 Jantzen 符号配合，在签名环中产生次数奇偶因子。第 10.3 节完成普通等变比较，10.4 对扩张紧群逐型再做比较。文献输入是整个分次的签名等式；该归纳不宣称 $F_p$ 上的限制型本身处处非退化。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

@@ -10,6 +10,20 @@
 <p><strong>适用边界与待核项：</strong>这给出全群简单类的轨道及射影表示参数。把它们换算为一套给定的非连通标准诱导数据，还须比较正规化交织算子及其乘子。</p>
 </div><aside class="proof" id="proof:L-componentClassification"><h3>完整证明 · <a href="L-componentClassification.html">L-componentClassification</a></h3>
 <p>代换变量 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>↦</mo><msubsup><mi>k</mi><mi>f</mi><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><mi>n</mi><msub><mi>k</mi><mi>f</mi></msub></mrow><annotation encoding="application/x-tex">n\mapsto k_f^{-1}nk_f</annotation></semantics></math> 将归一化诱导输到共轭抛物的归一化诱导，因为幺幂根基上的绝对行列式在此同构下不变。严格正室和缓增性同步搬运。共轭是正合等价，故将唯一简单商送至新标准对象的唯一简单商。更换代表只带来内共轭。由连通分类的唯一性，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mi>γ</mi></msub><annotation encoding="application/x-tex">F_\gamma</annotation></semantics></math> 恰是这个简单模同构类的稳定子。现在对每一轨道应用有限分支的不可约参数定理。整体化用 <a href="H-componentGlobal.html">H-componentGlobal</a>，闭子对象由限制到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> 后的严格正合性及分支稳定性检测。</p>
-</aside><footer><p>来源 <a href="../book.html#source-b018b2daa1cae32ac5ca">Transport of normalized parabolic induction, connected Langlands uniqueness and component descent</a> · 拟用名 <code>induction.componentClassification</code></p><p class="prerequisites"><b>直接前项</b> <a href="L-classify.html">L-classify</a>、<a href="H-componentClifford.html">H-componentClifford</a>、<a href="H-componentGlobal.html">H-componentGlobal</a>、<a href="H-strictExact.html">H-strictExact</a></p><nav aria-label="条目导航"><a href="L-goodrange.html" rel="prev">上一项 L-goodrange</a> · <a href="X-flag.html" rel="next">下一项 X-flag</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-b018b2daa1cae32ac5ca">Transport of normalized parabolic induction, connected Langlands uniqueness and component descent</a> · 拟用名 <code>induction.componentClassification</code></p><p class="prerequisites"><b>直接前项</b> <a href="L-classify.html">L-classify</a>、<a href="H-componentClifford.html">H-componentClifford</a>、<a href="H-componentGlobal.html">H-componentGlobal</a>、<a href="H-strictExact.html">H-strictExact</a></p><nav aria-label="条目导航"><a href="L-goodrange.html" rel="prev">上一项 L-goodrange</a> · <a href="X-flag.html" rel="next">下一项 X-flag</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{theorem}[由连通 Langlands 参数到全群简单对象]\label{L-componentClassification}
+\uses{L-classify,H-componentClifford,H-componentGlobal,H-strictExact}
+设 $G$ 在 \ref{H-componentGlobal} 的范围内，单位分支 $N$ 满足 \ref{L-classify} 的假设。记 $\mathscr P_N$ 为已取标准代表的连通 Langlands 参数，$J_N(\gamma)$ 为相应简单商。对 $f\in F=G/N$，共轭抛物、Levi 输入和指数，再取回标准代表，得 $f\gamma$。取每个轨道的一名代表 $\gamma$。令 $F_\gamma$ 为参数的稳定子，$\alpha_\gamma$ 为 $J_N(\gamma)$ 上 \ref{H-componentClifford} 的乘子。则全群简单 Harish--Chandra 模及其不可约 Casselman--Wallach 整体化由下列集合分别无重复地参数化
+\[
+ \coprod_{\gamma\in F\backslash\mathscr P_N}
+     \operatorname{Irr}_{\alpha_\gamma^{-1}}(F_\gamma).
+\]
+\record{L-componentClassification}{Transport of normalized parabolic induction, connected Langlands uniqueness and component descent}{induction.componentClassification}
+\evidence{derived}
+\audit{这给出全群简单类的轨道及射影表示参数。把它们换算为一套给定的非连通标准诱导数据，还须比较正规化交织算子及其乘子。}
+\end{theorem}
+
+\begin{proofnote}{L-componentClassification}{complete}
+代换变量 $n\mapsto k_f^{-1}nk_f$ 将归一化诱导输到共轭抛物的归一化诱导，因为幺幂根基上的绝对行列式在此同构下不变。严格正室和缓增性同步搬运。共轭是正合等价，故将唯一简单商送至新标准对象的唯一简单商。更换代表只带来内共轭。由连通分类的唯一性，$F_\gamma$ 恰是这个简单模同构类的稳定子。现在对每一轨道应用有限分支的不可约参数定理。整体化用 \ref{H-componentGlobal}，闭子对象由限制到 $N$ 后的严格正合性及分支稳定性检测。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

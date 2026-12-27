@@ -9,6 +9,25 @@
 <p><strong>适用边界与待核项：</strong>紧 Cartan 记号由原文 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> 改为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>。原文 p.540 定理 13 对尖函数只求和正则角色（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>B</mi><mrow><mo>*</mo><mi>′</mi></mrow></msup><annotation encoding="application/x-tex">B^{*\prime}</annotation></semantics></math>）；即便单看微分作用，奇异权也被 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math> 消去。无需为奇异参数选实际离散表示。</p>
 </div><aside class="proof" id="proof:P-ellipticCuspLimit"><h3>文献证明 · <a href="P-ellipticCuspLimit.html">P-ellipticCuspLimit</a></h3>
 <p>取原文固定正系的 Weyl 分母。§8 定理 13 以 §4 的归一化本征分布给出普通环面 Fourier 系数。定理 8 把正则参数的本征分布乘以上述符号即得实际不可约特征标。单位元公式单独取自 §8 引理 5。引理 6 按 §6 的 Haar 归一化进一步计算常数。下述比值只调用其正性及与参数无关。</p>
-</aside><footer><p>来源 <a href="../book.html#source-a4184c5b671be1909993">Harish-Chandra, Harmonic analysis on semisimple Lie groups (1970), Sec. 4, Thms. 7--8, pp. 533--535; Sec. 8, Thm. 13 and Lem. 5, pp. 539--540</a> · 拟用名 <code>spectral.ellipticCuspLimit</code></p><p class="prerequisites"><b>直接前项</b> <a href="C-discrete.html">C-discrete</a>、<a href="C-compactFormula.html">C-compactFormula</a></p><p class="dependents"><b>用作前项的条目</b> <a href="P-ellipticDegreeRatio.html">P-ellipticDegreeRatio</a></p><p class="mentions"><b>文中引用者</b> <a href="P-ellipticDegreeRatio.html">P-ellipticDegreeRatio</a>、<a href="P-ellipticCentralQuotient.html">P-ellipticCentralQuotient</a></p><nav aria-label="条目导航"><a href="P-aOneSpectralShape.html" rel="prev">上一项 P-aOneSpectralShape</a> · <a href="P-discreteTraceTest.html" rel="next">下一项 P-discreteTraceTest</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-a4184c5b671be1909993">Harish-Chandra, Harmonic analysis on semisimple Lie groups (1970), Sec. 4, Thms. 7--8, pp. 533--535; Sec. 8, Thm. 13 and Lem. 5, pp. 539--540</a> · 拟用名 <code>spectral.ellipticCuspLimit</code></p><p class="prerequisites"><b>直接前项</b> <a href="C-discrete.html">C-discrete</a>、<a href="C-compactFormula.html">C-compactFormula</a></p><p class="dependents"><b>用作前项的条目</b> <a href="P-ellipticDegreeRatio.html">P-ellipticDegreeRatio</a></p><p class="mentions"><b>文中引用者</b> <a href="P-ellipticDegreeRatio.html">P-ellipticDegreeRatio</a>、<a href="P-ellipticCentralQuotient.html">P-ellipticCentralQuotient</a></p><nav aria-label="条目导航"><a href="P-aOneSpectralShape.html" rel="prev">上一项 P-aOneSpectralShape</a> · <a href="P-discreteTraceTest.html" rel="next">下一项 P-discreteTraceTest</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{theorem}[尖点轨道积分的紧 Cartan 展开和单位元极限]\label{P-ellipticCuspLimit}
+\uses{C-discrete,C-compactFormula}
+设 $G$ 是连通有限中心实半单群，且为单连通复半单群 $G_{\mathbb C}$ 中李代数为 $\mathfrak g$ 的解析子群。有紧 Cartan $T\subset K$。固定 $\Phi^+$ 为 $(\mathfrak g_{\mathbb C},\mathfrak t_{\mathbb C})$ 的正根，令 $H_\alpha$ 为 Killing 型下与 $\alpha$ 对偶的向量，
+$D=\prod_{\alpha\in\Phi^+}H_\alpha$ 为 $T$ 上的常系数微分算子，
+$D(\gamma)=\prod_{\alpha\in\Phi^+}\gamma(H_\alpha)$ 为其在字符 $e^\gamma$ 上的乘子。
+取同一 Haar 测度 $dg$，令 $q=\dim(G/K)/2$。若 $f$ 是 Harish--Chandra 尖点 Schwartz 函数（沿每个真抛物的幂零根基的常数项为零），
+\[
+ F_f(t)=\Delta(t)\int_G f(xtx^{-1})\,dx,\qquad t\in T_{\mathrm{reg}},
+\]
+则 $F_f$ 光滑延拓至 $T$，有 $(D F_f)(1)=(-1)^q c_G f(1)$，其中 $c_G&gt;0$ 与 $f$ 无关。以 $T$ 上概率测度取 Fourier 系数。在正则整权 $\gamma$ 处，该系数为
+$(-1)^q\operatorname{sgn}D(\gamma)\,(\Theta_{\pi_\gamma},f)$，
+其中 $(\Theta,f)=\int_G\overline{\Theta(g)}f(g)\,dg$，$\pi_\gamma$ 是按 Harish--Chandra 参数 $\gamma$ 标记的离散系列。
+\record{P-ellipticCuspLimit}{Harish-Chandra, Harmonic analysis on semisimple Lie groups (1970), Sec. 4, Thms. 7--8, pp. 533--535; Sec. 8, Thm. 13 and Lem. 5, pp. 539--540}{spectral.ellipticCuspLimit}
+\evidence{source}
+\audit{紧 Cartan 记号由原文 $B$ 改为 $T$。原文 p.540 定理 13 对尖函数只求和正则角色（$B^{*\prime}$）；即便单看微分作用，奇异权也被 $D$ 消去。无需为奇异参数选实际离散表示。}
+\end{theorem}
+
+\begin{proofnote}{P-ellipticCuspLimit}{reference}
+取原文固定正系的 Weyl 分母。§8 定理 13 以 §4 的归一化本征分布给出普通环面 Fourier 系数。定理 8 把正则参数的本征分布乘以上述符号即得实际不可约特征标。单位元公式单独取自 §8 引理 5。引理 6 按 §6 的 Haar 归一化进一步计算常数。下述比值只调用其正性及与参数无关。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

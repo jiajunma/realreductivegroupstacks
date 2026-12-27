@@ -9,6 +9,17 @@
 <p><strong>适用边界与待核项：</strong>结论逐个固定 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Λ</mi><annotation encoding="application/x-tex">\Lambda</annotation></semantics></math>。面须含低维面，单取开室会漏掉可约端点的商。一般标准族的签名与该点不可约商的签名须分算。</p>
 </div><aside class="proof" id="proof:AT-hermitianFacets"><h3>文献证明 · <a href="AT-hermitianFacets.html">AT-hermitianFacets</a></h3>
 <p>实连续参数使 Hermitian 方程简化为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mi>ν</mi><mo>=</mo><mo>−</mo><mi>ν</mi></mrow><annotation encoding="application/x-tex">w\nu=-\nu</annotation></semantics></math>。由 6.6 的判别式，对于固定离散参数，可能出现新组成因子的条件来自有限个根方向上的算术整超平面；有界集只遇有限个整数，得到局部有限性。仍应去掉非 final 的奇实余根墙。7.2 在每一面上以一致规范选非退化型，给出整个面内 Langlands 商的签名恒定，含处处落在可约墙上的面；单靠穿越单个临界点的惯性局部公式不能推出后者。紧有理多面域的有界性取自 7.2(4)，不能从局部有限直接推出紧性。</p>
-</aside><footer><p>来源 <a href="../book.html#source-5320d9a6c47cfdd438f3">ALTV 1212.2192v5, Prop. 6.6 and Cor. 7.2(1)--(4), pp. 35--36</a> · 拟用名 <code>atlas.unitaryFacets</code></p><p class="prerequisites"><b>直接前项</b> <a href="AT-imaginaryLevi.html">AT-imaginaryLevi</a>、<a href="AT-standard.html">AT-standard</a>、<a href="AT-crossSignature.html">AT-crossSignature</a></p><p class="dependents"><b>用作前项的条目</b> <a href="AT-correct.html">AT-correct</a></p><nav aria-label="条目导航"><a href="AT-imaginaryLevi.html" rel="prev">上一项 AT-imaginaryLevi</a> · <a href="AT-extended.html" rel="next">下一项 AT-extended</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-5320d9a6c47cfdd438f3">ALTV 1212.2192v5, Prop. 6.6 and Cor. 7.2(1)--(4), pp. 35--36</a> · 拟用名 <code>atlas.unitaryFacets</code></p><p class="prerequisites"><b>直接前项</b> <a href="AT-imaginaryLevi.html">AT-imaginaryLevi</a>、<a href="AT-standard.html">AT-standard</a>、<a href="AT-crossSignature.html">AT-crossSignature</a></p><p class="dependents"><b>用作前项的条目</b> <a href="AT-correct.html">AT-correct</a></p><nav aria-label="条目导航"><a href="AT-imaginaryLevi.html" rel="prev">上一项 AT-imaginaryLevi</a> · <a href="AT-extended.html" rel="next">下一项 AT-extended</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{theorem}[固定离散参数的酉区域]\label{AT-hermitianFacets}
+\uses{AT-imaginaryLevi,AT-standard}
+固定 ALTV 的离散参数 $\Lambda$ 及其真实 Weyl 稳定子 $W^\Lambda$。从实连续参数空间删去奇实余根给出的禁超平面并模 $W^\Lambda$。Hermitian 参数恰有代表落在某个 $\ker(w+1)$ 中，$w\in W^\Lambda$。把 6.6 的候选可约超平面限制到这些实子空间得到局部有限分层。在每个相对开面上以一致规范选型，Langlands 商的逐紧型签名恒定。对每个 $w$ 有紧有理多面域 $P_w$，是有限多个这样的面的并；可酉化的参数恰为在某个 $P_w$ 中的有效参数。
+\record{AT-hermitianFacets}{ALTV 1212.2192v5, Prop. 6.6 and Cor. 7.2(1)--(4), pp. 35--36}{atlas.unitaryFacets}
+\evidence{source}
+\audit{结论逐个固定 $\Lambda$。面须含低维面，单取开室会漏掉可约端点的商。一般标准族的签名与该点不可约商的签名须分算。}
+\end{theorem}
+
+\begin{proofnote}{AT-hermitianFacets}{reference}
+\uses{AT-imaginaryLevi,AT-crossSignature}
+实连续参数使 Hermitian 方程简化为 $w\nu=-\nu$。由 6.6 的判别式，对于固定离散参数，可能出现新组成因子的条件来自有限个根方向上的算术整超平面；有界集只遇有限个整数，得到局部有限性。仍应去掉非 final 的奇实余根墙。7.2 在每一面上以一致规范选非退化型，给出整个面内 Langlands 商的签名恒定，含处处落在可约墙上的面；单靠穿越单个临界点的惯性局部公式不能推出后者。紧有理多面域的有界性取自 7.2(4)，不能从局部有限直接推出紧性。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

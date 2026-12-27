@@ -10,6 +10,21 @@
 <p><strong>适用边界与待核项：</strong>本等式逐紧型成立；它涉及整个分次模的紧型谱，把开轨道纤维取维数得到的循环一般没有这些系数。有限覆盖若有相容代数模型，仍须取总群的紧型。</p>
 </div><aside class="proof" id="proof:A-compactCharacter"><h3>完整证明 · <a href="A-compactCharacter.html">A-compactCharacter</a></h3>
 <p>令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><msub><mo>Hom</mo><mi>K</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>τ</mi><mo>,</mo><mi>V</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">W=\operatorname{Hom}_K(\tau,V)</annotation></semantics></math>。有限维 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math> 的基的像同时落入某一 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>j</mi></msub><mi>V</mi></mrow><annotation encoding="application/x-tex">F_jV</annotation></semantics></math>，故 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math> 是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>Hom</mo><mi>K</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>τ</mi><mo>,</mo><msub><mi>F</mi><mi>j</mi></msub><mi>V</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\operatorname{Hom}_K(\tau,F_jV)</annotation></semantics></math> 的递增并。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math> 有限维，递增列最终等于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>。紧型函子在局部有限 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> 模上正合：任一待提升的拷贝可在有限维 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> 子模中选取提升，用紧群平均得到等变分裂。因此各层 Hom 的维数恰为两个相邻子空间的维数差。从滤过下界求和并在稳定处截断，得到公式。此计算对每个紧型分别进行，无需对所有紧型交换无穷求和。</p>
-</aside><footer><p>来源 <a href="../book.html#source-f82f9e534abea35e3c8a">Adams--Vogan, (4.1d), (4.4a--g), pp. 32--34</a> · 拟用名 <code>cycles.compactCharacterOfGraded</code></p><p class="prerequisites"><b>直接前项</b> <a href="A-filtrationClass.html">A-filtrationClass</a>、<a href="H-pair.html">H-pair</a></p><nav aria-label="条目导航"><a href="A-exactCycle.html" rel="prev">上一项 A-exactCycle</a> · <a href="A-characterIntegral.html" rel="next">下一项 A-characterIntegral</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-f82f9e534abea35e3c8a">Adams--Vogan, (4.1d), (4.4a--g), pp. 32--34</a> · 拟用名 <code>cycles.compactCharacterOfGraded</code></p><p class="prerequisites"><b>直接前项</b> <a href="A-filtrationClass.html">A-filtrationClass</a>、<a href="H-pair.html">H-pair</a></p><nav aria-label="条目导航"><a href="A-exactCycle.html" rel="prev">上一项 A-exactCycle</a> · <a href="A-characterIntegral.html" rel="next">下一项 A-characterIntegral</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{theorem}[紧型重数与分次的比较]\label{A-compactCharacter}
+\uses{A-filtrationClass,H-pair}
+设 $V$ 是有限长度容许 HC 模，$F$ 为 $K_{\mathbb C}$ 稳定的有下界、穷尽的好滤过。对任何不可约紧型 $\tau$，分次后有
+\[
+\dim\operatorname{Hom}_{K}(\tau,V)
+   =\sum_j\dim\operatorname{Hom}_{K}(\tau,F_jV/F_{j-1}V).
+\]
+$K$ 紧保证有限维型的等型投影正合，左端有限保证右端仅有有限个非零项。因此遗忘次数后，完整的分次模和原模在紧型重数的直积群中有相同的像。
+\record{A-compactCharacter}{Adams--Vogan, (4.1d), (4.4a--g), pp. 32--34}{cycles.compactCharacterOfGraded}
+\evidence{source}
+\audit{本等式逐紧型成立；它涉及整个分次模的紧型谱，把开轨道纤维取维数得到的循环一般没有这些系数。有限覆盖若有相容代数模型，仍须取总群的紧型。}
+\end{theorem}
+
+\begin{proofnote}{A-compactCharacter}{complete}
+令 $W=\operatorname{Hom}_K(\tau,V)$。有限维 $\tau$ 的基的像同时落入某一 $F_jV$，故 $W$ 是 $\operatorname{Hom}_K(\tau,F_jV)$ 的递增并。$W$ 有限维，递增列最终等于 $W$。紧型函子在局部有限 $K$ 模上正合：任一待提升的拷贝可在有限维 $K$ 子模中选取提升，用紧群平均得到等变分裂。因此各层 Hom 的维数恰为两个相邻子空间的维数差。从滤过下界求和并在稳定处截断，得到公式。此计算对每个紧型分别进行，无需对所有紧型交换无穷求和。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

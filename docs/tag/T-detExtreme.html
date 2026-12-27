@@ -9,6 +9,16 @@
 <p><strong>适用边界与待核项：</strong>在特殊正交群上限制行列式则成为平凡，不能把此首现值保留。</p>
 </div><aside class="proof" id="proof:T-detExtreme"><h3>完整证明 · <a href="T-detExtreme.html">T-detExtreme</a></h3>
 <p>目标零辛空间给出零个 Schrödinger 变量，Schwartz 空间为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle mathvariant="double-struck"><mi>ℂ</mi></mstyle><annotation encoding="application/x-tex">\mathbb C</annotation></semantics></math>；标准的源群分裂作用为恒等。因此 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mrow><mo stretchy="true" form="prefix">(</mo><mstyle mathvariant="bold"><mn>1</mn></mstyle><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">n(\mathbf1)=0</annotation></semantics></math>。将平凡表示代入实全正交的首现守恒式，得到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>+</mo><mi>n</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>det</mo><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mo>dim</mo><mstyle mathvariant="double-struck"><mi>ℝ</mi></mstyle></msub><mi>V</mi></mrow><annotation encoding="application/x-tex">0+n(\det)=\dim_{\mathbb R}V</annotation></semantics></math>。按首现定义，此维数以下各半维数的 Hom 均为零；从首现层开始，每加一个辛平面可用保持性，得到其余各层的非零映射。</p>
-</aside><footer><p>来源 <a href="../book.html#source-26deb5bb962c2b742fc7">Sun--Zhu, 1204.2969v1, (2)--(3) and Thm. A; zero-dimensional oscillator</a> · 拟用名 <code>howe.determinantExtreme</code></p><p class="prerequisites"><b>直接前项</b> <a href="T-orthogonalOccurrence.html">T-orthogonalOccurrence</a>、<a href="T-persistence.html">T-persistence</a></p><nav aria-label="条目导航"><a href="T-orthogonalOccurrence.html" rel="prev">上一项 T-orthogonalOccurrence</a> · <a href="T-typeII.html" rel="next">下一项 T-typeII</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-26deb5bb962c2b742fc7">Sun--Zhu, 1204.2969v1, (2)--(3) and Thm. A; zero-dimensional oscillator</a> · 拟用名 <code>howe.determinantExtreme</code></p><p class="prerequisites"><b>直接前项</b> <a href="T-orthogonalOccurrence.html">T-orthogonalOccurrence</a>、<a href="T-persistence.html">T-persistence</a></p><nav aria-label="条目导航"><a href="T-orthogonalOccurrence.html" rel="prev">上一项 T-orthogonalOccurrence</a> · <a href="T-typeII.html" rel="next">下一项 T-typeII</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{example}[平凡表示与行列式的相反首现]\label{T-detExtreme}
+\uses{T-orthogonalOccurrence,T-persistence}
+对正维非退化实二次空间 $V$ 的全正交群，标准源端分裂下 $W_0=0$ 的振子空间为一维平凡源表示。故 $n(\mathbf 1)=0$，$n(\det)=\dim_{\mathbb R}V$；后者在目标辛空间半维数小于 $\dim_{\mathbb R}V$ 时均不发生，而从该半维数起每一层都发生。
+\record{T-detExtreme}{Sun--Zhu, 1204.2969v1, (2)--(3) and Thm. A; zero-dimensional oscillator}{howe.determinantExtreme}
+\evidence{derived}
+\audit{在特殊正交群上限制行列式则成为平凡，不能把此首现值保留。}
+\end{example}
+
+\begin{proofnote}{T-detExtreme}{complete}
+目标零辛空间给出零个 Schrödinger 变量，Schwartz 空间为 $\mathbb C$；标准的源群分裂作用为恒等。因此 $n(\mathbf1)=0$。将平凡表示代入实全正交的首现守恒式，得到 $0+n(\det)=\dim_{\mathbb R}V$。按首现定义，此维数以下各半维数的 Hom 均为零；从首现层开始，每加一个辛平面可用保持性，得到其余各层的非零映射。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

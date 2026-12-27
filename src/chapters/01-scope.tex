@@ -1,0 +1,275 @@
+\chapter{实群、实形式与覆盖}
+同一 Lie 代数可以有不同的群格、紧子群和可积权。以下每次从局部结论走向整体，都保留群本身。
+
+\section{实群与局部覆盖}\label{sec:G-lie}
+\begin{definition}[群和复化]\label{G-lie}
+令 $G$ 为 Hausdorff、第二可数的有限维实光滑 Lie 群。令 $\mathfrak g_0=T_1G$，括号取左不变场的括号，$\mathfrak g=\mathbb C\otimes_{\mathbb R}\mathfrak g_0$。$\mathrm{Ad}(g)$ 是 $x\mapsto gxg^{-1}$ 在 $1$ 的微分。给定实形式是给定反线性对合，其固定点与 $\mathfrak g_0$ 同构。
+\record{G-lie}{Knapp, Lie Groups, Lie algebra chapters}{Groups.LieAlgebra}
+\evidence{derived}
+\audit{二阶可数与有限维用于本书的 Lie 群范畴；纯代数复化无需拓扑。}
+\end{definition}
+
+\begin{definition}[工作群类]\label{G-class}
+\uses{G-lie}
+称 $\mathfrak g_0$ 约化，若它是中心与半单理想的直和。本书的 HC 类还要求 $G/G^0$ 有限，$\mathrm{Ad}(G)$ 在 $\mathfrak g$ 上为内自同构，$G^0$ 中导代数对应的连通解析子群有有限中心。线性性另指存在忠实有限维连续实表示；复表示实化给出同一判据。$GL(n,\mathbb R)$ 允许非紧中心及两个分支。
+\record{G-class}{Casselman--Milicic, Asymptotic behavior of matrix coefficients, section 1, p.873; Vogan, 0.1 (comparison pending)}{Groups.HarishChandraClass}
+\evidence{source}
+\audit{须逐项比较 Vogan、KV 与 Wallach 所用群类；内性在复化上检验。}
+\end{definition}
+
+\begin{definition}[指定核的 Lie 群覆盖]\label{G-cover}
+\uses{G-lie}
+一条中心扩张由满同态 $p:E\to G$、离散群 $D$ 及 $D\simeq\ker p\subset Z(E)$ 给出。Lie 覆盖另要求 $p$ 光滑、每点有均匀覆盖开邻域且每片投影是微分同胚。二重时选 $z\ne1$ 生成核。光滑劈裂指存在群截面 $s$ 且 $s$ 光滑；非线性指所有有限维连续表示均有非平凡核。
+\record{G-cover}{Adams04, covering groups; project G05--G07}{Groups.CentralLieCover}
+\evidence{derived}
+\audit{定义固定实际群同态及光滑结构；离散核可无限，局部平凡性是额外输入。}
+\end{definition}
+
+\begin{theorem}[局部结构的传递]\label{G-diff}
+\uses{G-cover}
+对任意上述覆盖，$d p_1$ 为实 Lie 代数同构，且把 $\mathrm{Ad}(e)$ 交织到 $\mathrm{Ad}(p(e))$。对每个单连通连通 Lie 子群 $U\subset G$，包含映射有唯一保持单位的提升 $U\to E$，它是群同态。由乘法域 $U\times U$ 上的提升唯一性即得后一句，核无需有限。
+\record{G-diff}{covering space lifting; Lie functor}{Groups.CoverDifferential}
+\evidence{derived}
+\audit{全局提升用连通且单连通的 U；一般非连通子群须另处理分支。}
+\end{theorem}
+\begin{proofnote}{G-diff}{complete}
+在单位元的覆盖片上取光滑局部逆，链式法则给 $dp_1$ 可逆。对左右平移或共轭与 $p$ 的交换关系微分，得到括号与伴随作用的相容性。对单连通 $U$，按有基覆盖的提升定理提升包含映射为 $\sigma$。$(u,v)\mapsto\sigma(uv)$ 与 $(u,v)\mapsto\sigma(u)\sigma(v)$ 有相同投影且在 $(1,1)$ 相等，故在连通 $U\times U$ 上相等。覆盖片的局部逆使 $\sigma$ 光滑。这一证明只用局部逆与路径提升。
+\end{proofnote}
+
+
+\begin{theorem}[有限与无限纤维]\label{G-finite}
+\uses{G-class,G-diff,G-components}
+若 $D$ 有限，则 $p$ proper，紧子群的全逆像紧。若 $G$ 属 HC 类，则 $E$ 也满足上述四条件：分支数至多乘 $|D|$；导解析子群满射至基群的导解析子群且核有限，其中心映入后者中心。内性由微分传递。无限核时紧子群逆像已包含无限闭离散子集。$\widetilde{SL(2,\mathbb R)}$ 中 $SO(2)$ 的逆像为 $\mathbb R$，导群的中心无限。
+\record{G-finite}{Knapp, covering groups; elementary lifting argument}{Groups.FiniteCoverClass}
+\evidence{derived}
+\audit{有限核用于 proper 性及分支数估计。无限核仍可提升单连通因子和全局坐标；其紧性须重新判定。}
+\end{theorem}
+\begin{proofnote}{G-finite}{complete}
+\uses{R-cover,G-centerPreimage}
+有限覆盖的任一紧集可由有限多个紧邻域的内部覆盖，每个邻域取在均匀覆盖开集内；这些紧邻域的所有提升组成有限个紧集，其并含原紧集的闭逆像，故 $p$ proper。G-components 给分支群的界，G-diff 给约化性与复内性。连通导解析子群由导 Lie 代数的指数生成，故在 $p$ 下满射到下面的导解析子群。其中心落入下面的有限中心，且每个纤维有限，得到所需的有限性。若 $D$ 无限，$p^{-1}K$ 内有闭离散子群 $D$，紧性将迫使 $D$ 紧且离散，从而有限。在秩一通用覆盖中，旋转提升为实线，投到基群中心的各离散旋转均中心化全群。
+\end{proofnote}
+
+
+\begin{theorem}[不同定义的边界]\label{G-test}
+\uses{G-class,G-cover}
+$S^1\to S^1,\ u\mapsto u^2$ 没有连续群截面（基本群上乘二），但总群嵌入 $GL(2,\mathbb R)$。$Mp(2,\mathbb R)$ 与 $SL(2,\mathbb R)$ 的复 Lie 代数相同，但前者有限维连续复表示均杀掉覆盖核：微分表示积分到单连通复群 $SL(2,\mathbb C)$，再以连通性比较两个积分。$O(2)$ 的 Lie 代数交换，反射却以负号作用，违反复内性。
+\record{G-test}{Adams04; integration of finite-dimensional Lie modules}{Groups.ScopeExamples}
+\evidence{derived}
+\audit{圆群反例只分离劈裂与线性性；Mp 的论证还用总群连通及复单连通积分。}
+\end{theorem}
+\begin{proofnote}{G-test}{complete}
+\uses{R-linearResidual}
+连续截面将使圆的平方映射在基本群上有右逆；但整数群上乘二不是满射。该圆的旋转矩阵实现给忠实实二维表示。对 $Mp(2,\mathbb R)$，R-linearResidual 取 $m=2$ 给全部有限维表示的公共核为二阶覆盖核。对 $O(2)$，对角反射将所有旋转共轭为其逆，微分在 $\mathfrak{so}_2$ 上为负恒等，而交换 Lie 代数的复内自同构恒等。这三个例子分别检验截面、忠实性与复内性。
+\end{proofnote}
+
+
+\section{约化群类的比较}\label{sec:G-wallach}
+\begin{definition}[Wallach 的矩阵实点与有限覆盖数据]\label{G-wallach}
+\uses{G-lie}
+令 $\mathbf H\subset GL(n,\mathbb C)$ 是定义在 $\mathbb R$ 上的仿射代数群，且 $h\in\mathbf H$ 蕴含 $h^*\in\mathbf H$，其中星表示共轭转置。取 $\mathbf H(\mathbb R)$ 的开子群 $H_0$ 与满的有限覆盖同态 $G\to H_0$。Wallach I 的群数据包括这些选择。其 Lie 代数与 $\operatorname{Lie}(H_0)$ 由微分识别，对合为 $X\mapsto-X^*$。
+\record{G-wallach}{Wallach, Real Reductive Groups I, 2.1.1 and 2.1.4, pp. 42--44}{Groups.WallachDatum}
+\evidence{source}
+\audit{$H_0$ 可以不连通；下标不表示单位分支。上层群未指定忠实矩阵表示。要作为本书的中心覆盖，还须检查所有分支对核的作用。}
+\end{definition}
+
+\begin{definition}[Knapp--Vogan 的四元组]\label{G-kv}
+\uses{G-lie}
+数据为 $(G,K,\theta,B)$。$K$ 是紧子群，$\mathfrak g_0$ 约化，Lie 代数对合 $\theta$ 的两个特征空间为 $\operatorname{Lie}(K)=\mathfrak k_0$ 和 $\mathfrak p_0$。双线性型 $B$ 非退化、在 $\mathrm{Ad}(G)$ 和 $\theta$ 下不变，两空间正交，$B$ 在 $\mathfrak k_0$ 上负定、在 $\mathfrak p_0$ 上正定。再要求乘法 $K\times\exp\mathfrak p_0\to G$ 是微分同胚。KV 称这样的群在 HC 类中，当且仅当还满足每个群元在复化 Lie 代数上的伴随作用为内自同构。
+\record{G-kv}{Knapp--Vogan, Cohomological Induction, IV.3, Def. 4.29, pp. 244--245}{Groups.KnappVoganDatum}
+\evidence{source}
+\audit{KV 的 reductive pair 见紧接的 4.30，含代数和紧群数据。由本书 HC 条件构造四元组须另建整体分解与不变型。}
+\end{definition}
+
+\begin{theorem}[半单有限中心群的矩阵底群]\label{G-adjointModel}
+\uses{G-class,G-wallach}
+设 $G$ 连通、$\mathfrak g_0$ 半单、$Z(G)$ 有限。则 $\mathrm{Ad}:G\to\operatorname{Aut}(\mathfrak g_0)^0$ 给出 Wallach 的有限覆盖模型，其核恰为 $Z(G)$。括号给出自同构群的实代数方程；取 Cartan 对合 $\theta$ 与 $-B_{\mathrm{Kill}}(X,\theta Y)$ 的正交基，即得星稳定的复自同构群。导子皆内使伴随像在单位分支中开，连通性给满性。
+\record{G-adjointModel}{Wallach, Real Reductive Groups I, Lemma 2.1.3, p. 43}{Groups.AdjointWallachModel}
+\evidence{source}
+\audit{Lie 代数的 Cartan 对合存在性是此构造的输入。中心有正维数时伴随映射的核不再离散；非连通分支也可能在伴随像中实现外自同构。}
+\end{theorem}
+\begin{proofnote}{G-adjointModel}{complete}
+\uses{G-coverCriterion}
+在 $\operatorname{GL}(\mathfrak g_0)$ 中保持括号由有限组实系数多项式等式刻画，给实代数群。其 Lie 代数为导子代数，半单性给 $\operatorname{Der}(\mathfrak g_0)=\mathrm{ad}(\mathfrak g_0)$。因此伴随像在自同构群单位分支中是开子群，等于该连通分支。若 $\mathrm{Ad}(g)=1$，则共轭固定所有指数元，连通性给 $g$ 中心。所得满射核有限，G-coverCriterion 给 Lie 覆盖。固定 Lie 代数 Cartan 对合后，括号自同构 $A$ 保持 Killing 型，在相应正定型的正交基下，复共轭转置为 $\theta\overline A^{-1}\theta$，仍为括号自同构。这正给 Wallach 所需星稳定底群。
+\end{proofnote}
+
+
+\begin{theorem}[离散核与共轭的分支作用]\label{G-componentAction}
+\uses{G-lie}
+设 $D$ 为 Lie 群 $E$ 的离散正规子群。每个 $d\in D$ 的共轭轨道映射 $e\mapsto ede^{-1}$ 在 $E^0$ 上恒为 $d$，故 $E$ 的共轭作用经 $\pi_0(E)=E/E^0$ 作用在 $D$ 上。$D\subset Z(E)$ 当且仅当这一作用平凡。特别地，连通覆盖群的离散核自动中心。对 $E=C_3\rtimes C_2$ 取反演作用，投影到 $C_2$ 是离散 Lie 群的有限覆盖，核在非单位分支下被反演。
+\record{G-componentAction}{Knapp, Lie Groups Beyond an Introduction, I.11, Prop. 1.93(d); component argument}{Groups.ComponentActionOnKernel}
+\evidence{derived}
+\audit{只需单位分支连通且核离散；例中底群 Lie 代数为零。对任意不连通有限覆盖，中心性都是可独立检验的条件。}
+\end{theorem}
+\begin{proofnote}{G-componentAction}{complete}
+固定 $d\in D$，从 $E^0$ 到离散 $D$ 的共轭轨道映射之像连通且包含 $d$，因而是单点。于是 $\operatorname{Ad}(e)|_D$ 只依赖 $eE^0$。其在所有陪集上都为恒等，等价于任意 $e,d$ 可交换。在反演半直积中，非单位分支的代表把三阶生成元送到逆元；离散拓扑下商映射的每一单点邻域都是覆盖邻域。
+\end{proofnote}
+
+
+\begin{theorem}[由基本群分类连通覆盖群]\label{G-monodromy}
+\uses{G-cover,G-componentAction}
+对连通 $G$，通用覆盖 $q:\widehat G\to G$ 在单位元上方指定一点后有唯一提升的 Lie 群结构。提起基点环路并取终点给 $\pi_1(G,1)\simeq\ker q\subset Z(\widehat G)$。在保持单位且在 $G$ 上的同构下，连通覆盖群逐一对应于子群 $\Gamma\subset\pi_1(G,1)$，模型为 $\widehat G/\Gamma\to G$，核为 $\pi_1(G,1)/\Gamma$。证明只需先提升乘法与逆元，再用有基覆盖的分类。
+\record{G-monodromy}{Knapp, Lie Groups Beyond an Introduction, I.11, covering properties 3--8, 1.95--1.98}{Groups.ConnectedCoverClassification}
+\evidence{derived}
+\audit{此分类固定底群而未另指定抽象核的标记；若还指定核为 $D$，需给出商到 $D$ 的同构。底群不连通时还须拼接分支。}
+\end{theorem}
+\begin{proofnote}{G-monodromy}{complete}
+以从 $1$ 出发的路的端点固定同伦类构造通用覆盖，端点投影为 $q$。逐点相乘和逐点取逆保持同伦，定义可提升的群运算；覆盖片给光滑结构。单位纤维为环路类；逐点环路乘法与串接同伦，故是通常的 $\pi_1$。其离散性和总空间连通性给中心性。给任一有基连通覆盖 $E$，通用性质给从 $\widehat G$ 到 $E$ 的唯一有基提升，按乘法域的提升唯一性这是群同态。其像包含单位邻域，故为整个连通 $E$。其核 $\Gamma$ 落在 $\ker q$ 中。除以 $\Gamma$ 得到 $E$ 上的单叶局部微分同胚。反之任意这样的子群都是闭离散中心子群，其商给连通覆盖；有基同构固定哪些环路可闭合，因此固定 $\Gamma$。
+\end{proofnote}
+
+
+\begin{theorem}[原像的单位分支与分支正合列]\label{G-components}
+\uses{G-cover}
+对 $p:E\to G$，路径提升给 $p(E^0)=G^0$。置 $D_0=D\cap E^0$，则 $D_0$ 正是从单位元提升 $G^0$ 中的基点环路所能达到的终点。群列
+\[
+ 1\longrightarrow D/D_0\longrightarrow \pi_0(E)
+ \longrightarrow \pi_0(G)\longrightarrow 1
+\]
+正合：$p(e)\in G^0$ 时取同投影的 $e_0\in E^0$，则 $e e_0^{-1}\in D$。同一论证适用于闭 Lie 子群 $H\subset G$ 的覆盖 $p^{-1}H\to H$。
+\record{G-components}{Knapp, Lie Groups Beyond an Introduction, I.11, path lifting; kernel computation here}{Groups.CoverComponentSequence}
+\evidence{derived}
+\audit{任意离散纤维均可；正合列并未给出分支群的群截面。连通 $H$ 的全逆像连通等价于所有纤维点均可由 $H$ 中环路达到。}
+\end{theorem}
+\begin{proofnote}{G-components}{complete}
+李群连通分支是路径分支。对从 $1$ 出发、终点为 $g\in G^0$ 的路取单位起点提升，得 $e\in E^0$ 投到 $g$。选定 $e\in E^0\cap D$ 时反向操作，取 $E^0$ 中单位到 $e$ 的路并投影，即得到环路及其终点。映射 $D\to E/E^0$ 的核是 $D_0$。若 $p(x)\in G^0$，上述路径法给 $y\in E^0$ 满足 $p(y)=p(x)$，故 $xy^{-1}\in D$，分支映射的核正是 $D$ 的像。满性来自 $p$ 满。对闭 $H$，将覆盖片与 $p^{-1}H$ 相交后仍是覆盖片，同一证明可用。
+\end{proofnote}
+
+
+\begin{theorem}[连通基群中心的全逆像]\label{G-centerPreimage}
+\uses{G-cover,G-components}
+若 $G$ 连通且 $p$ 为中心覆盖，则 $Z(E)=p^{-1}Z(G)$，上层群 $E$ 可以不连通。对 $x\in p^{-1}Z(G)$，映射 $y\mapsto[x,y]$ 在 $E^0$ 上连续且值在离散 $D$ 中，故等于 $1$。因 $E=E^0D$ 且 $D$ 中心，$x$ 与整个 $E$ 对易。另一包含关系来自满性。
+\record{G-centerPreimage}{Knapp, Lie Groups Beyond an Introduction, I.11; discrete commutator argument here}{Groups.ConnectedBaseCenterPreimage}
+\evidence{derived}
+\audit{若仅知 $x$ 下推后中心化某个子群，以上论证先给出它中心化该子群原像的单位分支。非连通 Cartan 的其他分支仍可有非平凡交换子。}
+\end{theorem}
+\begin{proofnote}{G-centerPreimage}{complete}
+对 $p(x)\in Z(G)$，映射 $e\mapsto xex^{-1}e^{-1}$ 连续入 $D$，在 $E^0$ 上取恒值 $1$。给定任意 $y\in E$，由 $p(E^0)=G$ 选 $e\in E^0$ 满足 $p(e)=p(y)$；$y$ 与 $e$ 相差的核元素中心，故 $x$ 也与 $y$ 对易。若 $x\in Z(E)$，取每个 $g\in G$ 的原像即得 $[p(x),g]=1$。证明用到上层所有分支对核的平凡作用。
+\end{proofnote}
+
+
+\begin{theorem}[表示下降与覆盖核的周期检验]\label{G-periodDescent}
+\uses{G-monodromy}
+令 $G$ 连通且 $q:\widehat G\to G$ 为通用覆盖。对有限维实或复向量空间 $V$ 的 Lie 代数表示 $r:\mathfrak g_0\to\mathfrak{gl}(V)$，单连通积分得唯一 $\widehat r:\widehat G\to GL(V)$。对 $\Gamma\subset\ker q$，$r$ 可积分到 $\widehat G/\Gamma$ 当且仅当 $\widehat r(\gamma)=1$ 对一切 $\gamma\in\Gamma$。更一般地，任意连续表示沿满覆盖同态下降，当且仅当其作用在整个核上平凡，连续性由商映射保证，光滑性可用光滑局部截面检验。
+\record{G-periodDescent}{Knapp, Lie Groups Beyond an Introduction, I.10--11; integration and quotient universal property}{Groups.PeriodDescent}
+\evidence{derived}
+\audit{周期检验的微分起点须有单连通积分定理。最后的商判据不限维数或连通性。genuine 二重覆盖表示在指定核生成元处为负恒等，故非零时无法下降到底群。}
+\end{theorem}
+\begin{proofnote}{G-periodDescent}{complete}
+单连通积分定理给唯一同态 $\widehat r$。任何 $G=\widehat G/\Gamma$ 上的积分拉回后与 $\widehat r$ 微分相同，由连通性在全群相等，因此 $\Gamma$ 在核中。反向定义 $r(g)=\widehat r(u)$，其中 $u$ 为 $g$ 的任一原像；另一选择仅差 $\Gamma$ 中元素。乘积可按原像计算，因此得到唯一同态。局部截面把它写成光滑映射之复合。对一般满覆盖与连续表示，同一陪集计算及商拓扑即可，无须由微分积分。
+\end{proofnote}
+
+
+\begin{theorem}[用光滑满同态识别覆盖]\label{G-coverCriterion}
+\uses{G-lie,G-componentAction}
+设 $p:E\to G$ 为本书 Lie 群间的光滑满同态。下列条件等价：$\ker p$ 离散；$dp_1$ 为线性同构；$p$ 是局部为微分同胚的覆盖。离散核与中心性同时成立时遂给出 G-cover 的数据。
+\record{G-coverCriterion}{Lie homomorphism constant rank; Sard theorem; Knapp I.11 for covering homomorphisms}{Groups.DiscreteKernelCoverCriterion}
+\evidence{derived}
+\audit{可靠陈述。导数秩处处相同，满性与 Sard 定理保证满秩；$dp_1$ 的核为闭核群的 Lie 代数。局部逆的单位邻域按核平移给全部覆盖片。仅有抽象中心扩张时，光滑群结构与光滑满性尚须建立。}
+\end{theorem}
+\begin{proofnote}{G-coverCriterion}{complete}
+同态的导数经平移彼此共轭，故秩恒定。若秩小于目标维数，由 Sard 定理所有像点构成零测集，与满性矛盾。$\ker(dp_1)$ 中的向量 $v$ 满足 $p(\exp(tv))=1$，核离散时这条路径恒为单位元，微分给 $v=0$。因而 $dp_1$ 同时满射和单射。反之，逆函数定理给 $p$ 在单位邻域 $U$ 上微分同胚到开集 $V$。每个投到 $V$ 的 $e$ 唯一写成 $ud$，其中 $u=(p|_U)^{-1}p(e)$，$d\in\ker p$。开片 $Ud$ 两两不交；平移这些片即覆盖其他点。覆盖的单位纤维离散，闭合等价链。
+\end{proofnote}
+
+
+\begin{theorem}[有限指数下的线性性判据]\label{G-finiteIndexLinear}
+\uses{G-lie}
+令 $H\subset G$ 为有限指数开子群。$G$ 存在忠实有限维连续实表示当且仅当 $H$ 存在这样的表示。特别地，$\pi_0(G)$ 有限时，只需检验 $G^0$。这里线性性按 G-class 的忠实性规范理解。
+\record{G-finiteIndexLinear}{Finite-index induction on cosets; elementary consequence for Lie groups}{Groups.FiniteIndexLinearity}
+\evidence{derived}
+\audit{可靠陈述。必要性由限制得到。充分性取非零的忠实 $H$ 模，有限陪集诱导在每个开陪集上连续；恒等算子必须固定单位陪集对应的直和项，故其原像在 $H$ 内，再在该项上检验忠实性。群的闭矩阵像需要额外论证。}
+\end{theorem}
+\begin{proofnote}{G-finiteIndexLinear}{complete}
+给定非零忠实 $H$ 模 $V$。在每个左陪集 $xH$ 选代表 $s(xH)$，并置一份 $V$。令 $g$ 把 $xH$ 那一份送至 $gxH$ 那一份，系数取 $\rho(s(gxH)^{-1}gs(xH))$。相邻两步的代表及其逆抵消，故这是表示。陪集离散，系数只在各自的开块上变动，故作用连续；陪集有限，空间有限维。若 $g$ 在直和上为恒等，则它固定单位陪集，故属于 $H$。取 $s(H)=1$，其在该项的作用就是 $\rho(g)$，忠实性给 $g=1$。逆向限制任一忠实 $G$ 表示即可。
+\end{proofnote}
+
+
+\begin{theorem}[有限覆盖下拉回极分解]\label{G-polarPullback}
+\uses{G-kv,G-coverCriterion}
+设基群已有 KV 意义的四元组 $(G,K,\theta,B)$，其极坐标 $(k,X)\mapsto k\exp X$ 为 $K\times\mathfrak p_0\simeq G$，$p:E\to G$ 为有限 Lie 群覆盖同态。记 $K_E=p^{-1}K$。则经 $dp_1$ 搬运的 $\theta,B$ 与 $K_E$ 使 $E$ 成为 KV 意义的群；其 Cartan 乘法也给微分同胚。逆坐标由 $p(e)=k\exp X$ 给出，即 $(e\exp_E(-(dp_1)^{-1}X),(dp_1)^{-1}X)$。
+\record{G-polarPullback}{Knapp--Vogan, IV.3, Def. 4.29; lifting the polar coordinates}{Groups.FiniteCoverPolarData}
+\evidence{derived}
+\audit{可靠陈述。有限核保证 $K_E$ 紧，$B$ 的群不变性由微分交织。此结论本身不需核中心；若另要求 HC 内性，则由基群的相同条件传递。无限核时同一逆坐标仍存在，但 $K_E$ 不紧。}
+\end{theorem}
+\begin{proofnote}{G-polarPullback}{complete}
+有限覆盖为 proper，故 $K_E$ 紧。将 $\mathfrak g_0$、$\theta$ 与 $B$ 用 $dp_1$ 同构拉回，$K_E$ 的 Lie 代数是正空间，群不变性由共轭的微分传递。给定 $e$，以基群分解唯一求得 $k,X$。令 $Y=(dp_1)^{-1}X$，则 $p(e\exp_E(-Y))=k$，给出所需紧因子。反向把 $k_E\exp_E(Y)$ 投下去，基群坐标立即恢复 $Y$，并由右乘 $\exp_E(-Y)$ 恢复 $k_E$。两向公式均光滑，且没有选择 $k$ 的提升。
+\end{proofnote}
+
+
+\begin{definition}[带实结构的约化对]\label{G-kvPair}
+\uses{G-kv}
+KV 的约化对包含紧 Lie 群 $K$、复 Lie 代数 $\mathfrak g$ 及其中的 $\mathfrak k=\operatorname{Lie}(K)_{\mathbb C}$。$K$ 在 $\mathfrak g$ 上的自同构作用限制在 $\mathfrak k$ 上为伴随作用，微分为括号。再给 $K$ 稳定的实形式 $\mathfrak g_0$、对合 $\theta$、非退化的双线性型 $B$。$\mathfrak g_0$ 约化，$\theta$ 的正空间为实际 $\operatorname{Lie}(K)$；记负空间为 $\mathfrak p_0$。两空间正交，$B$ 在正空间上负定，在负空间上正定。$K$ 保持 $B$，而 $\mathrm{ad}(X)$ 对 $B$ 斜对称，$X\in\mathfrak g_0$。
+\record{G-kvPair}{Knapp--Vogan, IV.3, Def. 4.30, p. 246}{Groups.RealReductivePairKV}
+\evidence{source}
+\audit{已核定义。必须给紧群本身和其所有分支的作用；同一复代数以及同一个微分不足以决定此约化对。}
+\end{definition}
+
+\begin{theorem}[从约化对恢复实际群]\label{G-kvReconstruct}
+\uses{G-kvPair,G-monodromy}
+每个 KV 约化对来自一个 KV 约化群，该群在与给定约化对相容的同构意义下唯一。取 $\mathfrak g_0$ 的单连通群，令 $\widehat K_0$ 为对应于 $\mathfrak k_0$ 的解析子群。构造先取 $\widehat K_0\to K^0$ 的周期核并对整个单连通群除去此核，再利用给定的 $K$ 作用拼入其余分支。
+\record{G-kvReconstruct}{Knapp--Vogan, IV.3, Prop. 4.31, pp. 247--248}{Groups.ReductiveGroupFromPair}
+\evidence{source}
+\audit{已核原命题。周期核在整个单连通群中中心是实质一步，依赖 $K^0$ 在 $\mathfrak g$ 上已有作用。一般仅给 HC 模的代数作用时没有这项输入；同一 Lie 代数的不同覆盖也会给不同紧群数据。}
+\end{theorem}
+\begin{proofnote}{G-kvReconstruct}{reference}
+依 KV 命题 4.31 的存在性构造，令 $\widehat G$ 为单连通积分群，$\widehat K_0$ 为紧代数的连通解析子群。此处使用连通约化群整体结构得到 $\widehat K_0$ 单连通及极坐标。于是 $\widehat K_0$ 满射到给定的 $K^0$，记核为 $\Gamma$。在 $\mathfrak g$ 上由 $\widehat G$ 的伴随作用和由 $K^0$ 的给定作用拉回所得的两个 $\widehat K_0$ 作用微分相同，故相等。于是 $\Gamma$ 中元素的伴随作用恒等，由 $\widehat G$ 连通可知 $\Gamma$ 中心。令 $G_0=\widehat G/\Gamma$。由 $K$ 在 Lie 代数上给定的作用积分到 $\widehat G$ 的自同构；限制到 $\widehat K_0$ 后与 $K$ 在 $K^0$ 上的共轭相容，故保存 $\Gamma$ 并下降到 $G_0$。在 $G_0\rtimes K$ 中把这两份 $K^0$ 识别，即对所有 $(t^{-1},t)$ 所成闭正规子群取商。所得 $G$ 满足 $G=KG_0$，并继承 $K\times\mathfrak p_0$ 的极坐标。唯一性由反向构造给出：任何实现群的单位分支由同一 $\Gamma$ 决定，各紧分支的共轭由实际给定的 $K$ 作用决定。该路线保留紧群周期，单独积分复 Lie 代数会遗漏它。
+\end{proofnote}
+
+
+\begin{theorem}[将 Cartan 对合延拓到所有分支]\label{G-kvInvolution}
+\uses{G-kv}
+在 KV 四元组中，Lie 代数对合积分为保持 $K$ 中每点的群对合 $\Theta$。其极坐标为 $\Theta(k\exp X)=k\exp(-X)$。这个公式同时确定单位分支外的值，故满足上述要求的光滑群同态唯一。
+\record{G-kvInvolution}{Knapp--Vogan, IV.3, text preceding Def. 4.30, p. 246}{Groups.GlobalCartanInvolutionKV}
+\evidence{source}
+\audit{已核原文。由不变型得 $\mathrm{Ad}(K)$ 保持 $\mathfrak p_0$；在单位分支上积分后与 $K$ 的共轭相容，才可用 $G=K G^0$ 扩至全群。}
+\end{theorem}
+\begin{proofnote}{G-kvInvolution}{complete}
+\uses{G-kvReconstruct}
+使用 G-kvReconstruct 中的商模型。$\theta$ 积分为单连通群 $\widehat G$ 的自同构；其平方的微分为恒等，故平方恒等。$\theta$ 在 $\mathfrak k_0$ 上恒等，因而固定整个 $\widehat K_0$，特别固定周期核 $\Gamma$，遂下降为 $G_0$ 的对合。每个 $k\in K$ 保持 $\mathfrak k_0$ 及其关于 $B$ 的正交补 $\mathfrak p_0$，所以 $\mathrm{Ad}(k)$ 与 $\theta$ 对易；积分到连通群的两个映射相同。由此在半直积 $G_0\rtimes K$ 上用此对合作第一因子、恒等作第二因子，得到群对合。它固定用来识别两份 $K^0$ 的正规子群，因此下降到 $G$。所得群对合在 $k\exp X$ 上的值由 $K$ 上的恒等与微分唯一确定。此路线复用群重建的周期核，免去再次验证分支贴合。
+\end{proofnote}
+
+
+\section{紧群提升后的紧方向}\label{sec:G-centralPeriodMap}
+
+\begin{lemma}[紧底群上核周期的实延拓]\label{G-centralPeriodMap}
+\uses{G-cover}
+设 $q:H\to K$ 为紧实 Lie 群的中央 Lie 覆盖，离散核 $D$ 有限生成。置 $V=D\otimes_{\mathbb Z}\mathbb R$，$j(d)=d\otimes1$。存在唯一连续同态 $p:H\to(V,+)$ 限于 $D$ 为 $j$。紧集在 $p$ 下的逆像紧。
+\record{G-centralPeriodMap}{Direct Haar averaging of the factor set of a cover of a compact group}{Groups.CentralPeriodMap}
+\evidence{derived}
+\audit{底群可非连通。实周期空间由核本身确定。}
+\end{lemma}
+\begin{proofnote}{G-centralPeriodMap}{complete}
+以有限个开集覆盖 $K$，每个开集的闭包包含于一个允许连续截面的平凡化邻域。逐个去掉前面的开集，利用剩余的 Borel 片拼出截面 $s$。可令 $s(1)=1$，且 $s(K)$ 有紧闭包 $B$。置 $c(x,y)=j(s(x)s(y)s(xy)^{-1})$。核闭且离散，故与紧集 $BBB^{-1}$ 的交有限，$c$ 只取有限个值。结合律和中心性给 $c(x,y)+c(xy,z)=c(y,z)+c(x,yz)$。设 $b(x)=\int_K c(x,z)\,dz$，Haar 测度取概率归一化。由左不变性，对 $z$ 积分得 $c(x,y)=b(x)+b(y)-b(xy)$。每个 $h$ 唯一表示为 $d s(x)$。定义 $p(d s(x))=j(d)+b(x)$，上式给出同态性，且 $b(1)=0$。
+在任意紧邻域 $U$ 上，上式出现的 $d$ 属有限集 $D\cap UB^{-1}$。又 $b$ 有界，故有 $M$ 使 $\|p(h)\|\le M$ 对 $h\in U$ 成立。任给正整数 $n$，在单位元的某邻域中 $h^n\in U$，故 $\|p(h)\|\le M/n$。这证明连续性。若 $p(h)$ 属给定紧集，则 $j(d)$ 有界。$j(D)$ 是格，$\ker j$ 有限，故只出现有限多个 $d$。该紧集的逆像为有限个 $dB$ 的并中的闭集，因此紧。两个延拓的差经紧群 $K$ 因子化，其像是实向量群的紧子群，只能为零。
+\end{proofnote}
+
+\begin{corollary}[最大紧子群和环面商]\label{G-compactDefect}
+\uses{G-centralPeriodMap}
+上述 $C=\ker p$ 是包含 $H$ 的所有紧子群的紧正规子群，且 $C\cap D=D_{\mathrm{tors}}$。若 $H$ 只有有限个连通分支，则核自动有限生成，且 $H/C\simeq V$、$K/q(C)\simeq V/j(D)$。
+\record{G-compactDefect}{Central period map and the covering homotopy sequence}{Groups.CompactDefect}
+\evidence{derived}
+\audit{圆的通用覆盖给出 $C$ 投影到 $K$ 不满的例子。若 $H$ 分支无限，周期同态仍可有紧核，但其像未必是全实空间。}
+\end{corollary}
+\begin{proofnote}{G-compactDefect}{complete}
+先看有限分支能保证核有限生成的理由。$H^\circ\to K^\circ$ 是满覆盖，环路提升的端点将 $\pi_1(K^\circ)$ 映满 $D\cap H^\circ$。紧 Lie 群 $K^\circ$ 有有限 CW 型，其基本群有限生成，而 $D/(D\cap H^\circ)$ 嵌入有限分支群。现在调用前引理。$p^{-1}(0)$ 紧，每个紧子群在 $V$ 中的像为零，且 $p|_D=j$。若 $H$ 分支有限，$p(H^\circ)$ 为线性子空间，因为连通 Lie 群由一参数群的像生成，实向量群中的一参数群有线性像。$p(H)/p(H^\circ)$ 是 $V/p(H^\circ)$ 的有限子群，故为零。$p(H)$ 又包含张成 $V$ 的格，故 $p$ 满射。满射 Lie 群同态开，先除以核，再除以 $D$ 的像，得到两个商同构。
+\end{proofnote}
+
+\begin{example}[反演分支破坏最大紧子群]\label{G-invertingDeck}
+\uses{G-cover,G-compactDefect}
+令二阶群以反演作用于 $\mathbb R$ 与 $S^1$。指数映射给出非中央覆盖 $\mathbb R\rtimes\{\pm1\}\to O(2)=S^1\rtimes\{\pm1\}$。其总群没有包含所有紧子群的紧子群。
+\record{G-invertingDeck}{Direct calculation with the inversion action on the circle cover}{Groups.InvertingDeckExample}
+\evidence{derived}
+\audit{核为 $2\pi\mathbb Z$，指数、分支数和底群紧性均未改变其反演作用。}
+\end{example}
+\begin{proofnote}{G-invertingDeck}{complete}
+$(0,-1)$ 和 $(1,-1)$ 各生成一个二阶群，但其乘积为非零平移 $(-1,1)$，整数次幂无界。故没有紧子群同时包含这两个二阶群。反射共轭把每个核元素送到其负，说明前一推论需要检验中心性。
+\end{proofnote}
+
+\begin{proposition}[固定核型后的紧型分解]\label{G-periodTwist}
+\uses{G-centralPeriodMap}
+仍设 $D$ 有限生成。每个酉字符 $\eta:D\to U(1)$ 都可写为 $\eta=(\xi|_D)\eta_0$，其中 $\xi:H\to U(1)$ 为连续字符，$\eta_0$ 在 $D$ 上有有限像。因而 $D$ 按 $\eta$ 作用的任意连续酉表示，都分解为有限维不可约 $H$ 型的 Hilbert 直和，$H$-有限向量稠密。
+\record{G-periodTwist}{Central period map and Peter--Weyl on a finite cover of the compact base}{Groups.FixedKernelCompactTypes}
+\evidence{derived}
+\audit{这个结论允许无限重数。若 $H$ 是某个实群覆盖中紧方向的全逆像，则所得 $\xi$ 只在 $H$ 上构造。}
+\end{proposition}
+\begin{proofnote}{G-periodTwist}{complete}
+取 $D$ 的挠群的一个自由直和补。令 $\eta_0$ 在挠部等于 $\eta$ 而在自由部平凡。$\eta/\eta_0$ 经格 $j(D)$，逐基取辐角并实线性延拓得 $L:V\to\mathbb R$。取 $\xi(h)=\exp(iL(p(h)))$。将表示扭以 $\xi^{-1}$ 后可经 $H/\ker\eta_0$ 因子化，其到 $K$ 是有限覆盖，故该商紧。Peter--Weyl 给出有限维不可约型的 Hilbert 直和与有限型向量的稠密性。再扭回标量字符不改变轨道的线性张成。只对最大紧子群 $C$ 取有限向量可能给出更大的空间。例如 $\mathbb R$ 覆盖圆，$C$ 平凡，将圆的正则表示拉回后，任何具有无限 Fourier 支撑的向量都对 $C$ 有限而对 $\mathbb R$ 不有限。
+\end{proofnote}

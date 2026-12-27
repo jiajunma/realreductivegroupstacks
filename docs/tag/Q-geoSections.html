@@ -10,6 +10,21 @@
 <p><strong>适用边界与待核项：</strong>定理 4.7 的陈述与 4.6 的正则等价分开使用。奇异时不能用逆等价写构造。右伴随也没有被认作无移位的普通轨道积分。</p>
 </div><aside class="proof" id="proof:Q-geoSections"><h3>文献证明 · <a href="Q-geoSections.html">Q-geoSections</a></h3>
 <p>正则时把定义中的两对象经等价送到中心商，利用取截面与遗忘交换，再在模侧取右伴随，最后拉回。所得同构自然，Yoneda 引理给函子同构。对扭转，遗忘与两侧的线丛等价交换，取右伴随并使用反向扭转即可。一般参数的存在、有限幅度和取截面比较调用原文定理 4.7。作者在定理后另述轨道积分的解释，该段本身不提供可以任意替换的推拉公式。</p>
-</aside><footer><p>来源 <a href="../book.html#source-654084b479d3cdd27cc4">Milicic--Pandzic, Thms. 4.5--4.7, pp.236--237; equivariant adjunction in sections 2--3</a> · 拟用名 <code>cohomology.geometricSections</code></p><p class="prerequisites"><b>直接前项</b> <a href="Q-geoAdjoint.html">Q-geoAdjoint</a>、<a href="X-adjunction.html">X-adjunction</a></p><p class="dependents"><b>用作前项的条目</b> <a href="Q-geometricAveraging.html">Q-geometricAveraging</a>、<a href="Q-geoToClassical.html">Q-geoToClassical</a>、<a href="Q-pointAveraging.html">Q-pointAveraging</a>、<a href="Q-partialFlagComparison.html">Q-partialFlagComparison</a></p><nav aria-label="条目导航"><a href="Q-geoAdjoint.html" rel="prev">上一项 Q-geoAdjoint</a> · <a href="Q-geometricAveraging.html" rel="next">下一项 Q-geometricAveraging</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-654084b479d3cdd27cc4">Milicic--Pandzic, Thms. 4.5--4.7, pp.236--237; equivariant adjunction in sections 2--3</a> · 拟用名 <code>cohomology.geometricSections</code></p><p class="prerequisites"><b>直接前项</b> <a href="Q-geoAdjoint.html">Q-geoAdjoint</a>、<a href="X-adjunction.html">X-adjunction</a></p><p class="dependents"><b>用作前项的条目</b> <a href="Q-geometricAveraging.html">Q-geometricAveraging</a>、<a href="Q-geoToClassical.html">Q-geoToClassical</a>、<a href="Q-pointAveraging.html">Q-pointAveraging</a>、<a href="Q-partialFlagComparison.html">Q-partialFlagComparison</a></p><nav aria-label="条目导航"><a href="Q-geoAdjoint.html" rel="prev">上一项 Q-geoAdjoint</a> · <a href="Q-geometricAveraging.html" rel="next">下一项 Q-geometricAveraging</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{theorem}[几何右伴随的存在、扭转与取截面]\label{Q-geoSections}
+\uses{Q-geoAdjoint,X-adjunction}
+在上述全旗簇设置，几何右伴随存在，有有限上同调幅度，与根格中的线丛扭转交换。写 $\mathsf Z^{\mathrm{eq}}$ 为中心商模的等变导出范畴中的右伴随，则
+\[
+ R\Gamma_X\mathsf Z^{\mathrm{geo}}_{K,H}
+ \simeq \mathsf Z^{\mathrm{eq}}_{K,H}R\Gamma_X.
+\]
+若 $W\xi$ 正则，$R\Gamma_X$ 给等变导出等价，逆为 $L\Delta_\xi$，从而可用 $L\Delta_\xi\mathsf Z^{\mathrm{eq}}_{K,H}R\Gamma_X$ 构造几何函子。
+\record{Q-geoSections}{Milicic--Pandzic, Thms. 4.5--4.7, pp.236--237; equivariant adjunction in sections 2--3}{cohomology.geometricSections}
+\evidence{source}
+\audit{定理 4.7 的陈述与 4.6 的正则等价分开使用。奇异时不能用逆等价写构造。右伴随也没有被认作无移位的普通轨道积分。}
+\end{theorem}
+
+\begin{proofnote}{Q-geoSections}{reference}
+正则时把定义中的两对象经等价送到中心商，利用取截面与遗忘交换，再在模侧取右伴随，最后拉回。所得同构自然，Yoneda 引理给函子同构。对扭转，遗忘与两侧的线丛等价交换，取右伴随并使用反向扭转即可。一般参数的存在、有限幅度和取截面比较调用原文定理 4.7。作者在定理后另述轨道积分的解释，该段本身不提供可以任意替换的推拉公式。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

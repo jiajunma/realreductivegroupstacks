@@ -9,6 +9,17 @@
 <p><strong>适用边界与待核项：</strong>使用裂中心在 Levi 代数中心内的作用。真 Levi 的一个广义权空间即可为无限维。</p>
 </div><aside class="proof" id="proof:L-exponentSpectrum"><h3>文献证明 · <a href="L-exponentSpectrum.html">L-exponentSpectrum</a></h3>
 <p>Wallach I 4.3.4 对极小幂零代数及包含它的标准抛物给出 Levi 余不变量的有限生成与容许性。使用 Levi 的有限长度定理。裂代数在 Levi 代数中心中，其作用在每个简单因子上为一个标量权 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>。取有限组成列，对应极大理想的积杀掉整个模；按同一权合并因子，对不同极大理想的幂用中国剩余定理得到有限直和。每个 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math> 部分都被该权极大理想的某次幂杀掉，从而任意 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>−</mo><mi>μ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>H</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">H-\mu(H)</annotation></semantics></math> 的同次幂均为零；取这些幂的最大值即有统一界。前两条有限性是对整个 Levi 余不变量模的断言；在单个紧型上有限维不足以替代。</p>
-</aside><footer><p>来源 <a href="../book.html#source-55e4b4a48de1684323c9">Wallach I, 4.3.4</a> · 拟用名 <code>induction.exponentSpectrum</code></p><p class="prerequisites"><b>直接前项</b> <a href="L-coinvariants.html">L-coinvariants</a>、<a href="H-length.html">H-length</a></p><p class="dependents"><b>用作前项的条目</b> <a href="L-subrepresentation.html">L-subrepresentation</a>、<a href="L-growth.html">L-growth</a>、<a href="L-extremal.html">L-extremal</a></p><nav aria-label="条目导航"><a href="L-coinvariants.html" rel="prev">上一项 L-coinvariants</a> · <a href="L-stageCoinvariants.html" rel="next">下一项 L-stageCoinvariants</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-55e4b4a48de1684323c9">Wallach I, 4.3.4</a> · 拟用名 <code>induction.exponentSpectrum</code></p><p class="prerequisites"><b>直接前项</b> <a href="L-coinvariants.html">L-coinvariants</a>、<a href="H-length.html">H-length</a></p><p class="dependents"><b>用作前项的条目</b> <a href="L-subrepresentation.html">L-subrepresentation</a>、<a href="L-growth.html">L-growth</a>、<a href="L-extremal.html">L-extremal</a></p><nav aria-label="条目导航"><a href="L-coinvariants.html" rel="prev">上一项 L-coinvariants</a> · <a href="L-stageCoinvariants.html" rel="next">下一项 L-stageCoinvariants</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{theorem}[余不变量的有限指数谱]\label{L-exponentSpectrum}
+\uses{L-coinvariants}
+若 $V$ 有限生成且容许，则对任一标准 $P$，$Q_P(V)$ 为有限生成容许的 Levi 模，分解成有限个 $\mathfrak a$ 广义权空间。存在统一的 $d$ 使 $(H-\mu(H))^d$ 杀掉每个 $\mu$ 空间，对所有 $H\in\mathfrak a$ 成立。
+\record{L-exponentSpectrum}{Wallach I, 4.3.4}{induction.exponentSpectrum}
+\evidence{source}
+\audit{使用裂中心在 Levi 代数中心内的作用。真 Levi 的一个广义权空间即可为无限维。}
+\end{theorem}
+
+\begin{proofnote}{L-exponentSpectrum}{reference}
+\uses{H-length}
+Wallach I 4.3.4 对极小幂零代数及包含它的标准抛物给出 Levi 余不变量的有限生成与容许性。使用 Levi 的有限长度定理。裂代数在 Levi 代数中心中，其作用在每个简单因子上为一个标量权 $\mu$。取有限组成列，对应极大理想的积杀掉整个模；按同一权合并因子，对不同极大理想的幂用中国剩余定理得到有限直和。每个 $\mu$ 部分都被该权极大理想的某次幂杀掉，从而任意 $H-\mu(H)$ 的同次幂均为零；取这些幂的最大值即有统一界。前两条有限性是对整个 Levi 余不变量模的断言；在单个紧型上有限维不足以替代。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

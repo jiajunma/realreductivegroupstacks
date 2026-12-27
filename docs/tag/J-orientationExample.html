@@ -9,6 +9,16 @@
 <p><strong>适用边界与待核项：</strong>去掉取向扭曲会改变顶次维数。</p>
 </div><aside class="proof" id="proof:J-orientationExample"><h3>完整证明 · <a href="J-orientationExample.html">J-orientationExample</a></h3>
 <p>切商由非对角元为一、对角元为零的对称矩阵生成。用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>diag</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>ϵ</mi><mo>,</mo><mi>δ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\operatorname{diag}(\epsilon,\delta)</annotation></semantics></math> 共轭给字符 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi><mi>δ</mi></mrow><annotation encoding="application/x-tex">\epsilon\delta</annotation></semantics></math>。零次取不变量，一次取自该字符的等变 Hom。两系数的代数作用均为零，微分为零。</p>
-</aside><footer><p>来源 <a href="../book.html#source-0eae9dc5bceddbbcd964">Direct relative complex for O(1,1)</a> · 拟用名 <code>relative.orientationExample</code></p><p class="prerequisites"><b>直接前项</b> <a href="J-poincare.html">J-poincare</a></p><nav aria-label="条目导航"><a href="J-poincare.html" rel="prev">上一项 J-poincare</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-0eae9dc5bceddbbcd964">Direct relative complex for O(1,1)</a> · 拟用名 <code>relative.orientationExample</code></p><p class="prerequisites"><b>直接前项</b> <a href="J-poincare.html">J-poincare</a></p><nav aria-label="条目导航"><a href="J-poincare.html" rel="prev">上一项 J-poincare</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{example}[分支反转取向的正交群]\label{J-orientationExample}
+\uses{J-poincare}
+取 $G=O(1,1)$、$K=O(1)^2$，则 $H^0(\mathbb C)=\mathbb C$、$H^1(\mathbb C)=0$、$H^1(O)=\mathbb C$。
+\record{J-orientationExample}{Direct relative complex for O(1,1)}{relative.orientationExample}
+\evidence{derived}
+\audit{去掉取向扭曲会改变顶次维数。}
+\end{example}
+
+\begin{proofnote}{J-orientationExample}{complete}
+切商由非对角元为一、对角元为零的对称矩阵生成。用 $\operatorname{diag}(\epsilon,\delta)$ 共轭给字符 $\epsilon\delta$。零次取不变量，一次取自该字符的等变 Hom。两系数的代数作用均为零，微分为零。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>

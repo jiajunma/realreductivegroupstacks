@@ -1,0 +1,10 @@
+\documentclass[UTF8,fontset=fandol]{ctexrep}
+\input{common}
+\usepackage{etoolbox}
+\newcommand{\priorentry}[1]{\ \hyperref[#1]{\texttt{#1}}}
+\newcommand{\uses}[1]{\par\noindent{\small 直接前项：\forcsvlist{\priorentry}{#1}}\par}
+\begin{document}
+\maketitle
+\tableofcontents
+\input{content}
+\end{document}

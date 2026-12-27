@@ -9,6 +9,16 @@
 <p><strong>适用边界与待核项：</strong>平方微分给因子二；还须核实各 Cartan 的边界值。14.32 将稳定性的实际使用定位到 14.24。对 tempered 的保留，14.33 要求 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math> 为纯虚中心泛函。</p>
 </div><aside class="proof" id="proof:E-transferEigen"><h3>文献证明 · <a href="E-transferEigen.html">E-transferEigen</a></h3>
 <p>AH 14.1 的困难在于沿半正则墙下降后仍能跨 Cartan 拼起不变本征分布。按 (9.11) 在固定 Cartan 的强正则室内先对有限和应用径向中心算子，平方映射在 Cartan 上的微分为二倍，lifting data 的微分贡献 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>；中心参数因此为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>ν</mi><mo>−</mo><mi>μ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(\nu-\mu)/2</annotation></semantics></math>。这一步室内计算不能排除墙上支撑的项。须再调用 AH 14.24 的稳定性比较，如其注 14.32 所解释，才能取得全群延拓。E-kernelSign 检查正则部分的真正符号，无须另选平方根分支。</p>
-</aside><footer><p>来源 <a href="../book.html#source-39ef4a2d378317f9a7bb">Adams--Herb 0809.1075v1, Thm. 14.1, Rem. 14.32, Prop. 14.33</a> · 拟用名 <code>covers.transferInfinitesimalCharacter</code></p><p class="prerequisites"><b>直接前项</b> <a href="E-transferSum.html">E-transferSum</a>、<a href="C-eigen.html">C-eigen</a></p><p class="dependents"><b>用作前项的条目</b> <a href="E-transferTwist.html">E-transferTwist</a>、<a href="E-transfer.html">E-transfer</a></p><nav aria-label="条目导航"><a href="E-transferTwist.html" rel="prev">上一项 E-transferTwist</a> · <a href="E-transfer.html" rel="next">下一项 E-transfer</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article></main>
+</aside><footer><p>来源 <a href="../book.html#source-39ef4a2d378317f9a7bb">Adams--Herb 0809.1075v1, Thm. 14.1, Rem. 14.32, Prop. 14.33</a> · 拟用名 <code>covers.transferInfinitesimalCharacter</code></p><p class="prerequisites"><b>直接前项</b> <a href="E-transferSum.html">E-transferSum</a>、<a href="C-eigen.html">C-eigen</a></p><p class="dependents"><b>用作前项的条目</b> <a href="E-transferTwist.html">E-transferTwist</a>、<a href="E-transfer.html">E-transfer</a></p><nav aria-label="条目导航"><a href="E-transferTwist.html" rel="prev">上一项 E-transferTwist</a> · <a href="E-transfer.html" rel="next">下一项 E-transfer</a> · <a href="../index.html">条目目录</a> · <a href="../book.html#reader-sources">来源索引</a></nav></footer></article><details><summary>查看 TeX 源码</summary><pre><code>\begin{theorem}[本征参数随提升的变化]\label{E-transferEigen}
+\uses{E-transferSum,C-eigen}
+在上述三元组与 lifting data 下，设 $\Theta$ 为 $\overline G$ 的稳定不变本征分布，无穷小特征由 $\nu$ 给出。其提升延拓为 $\widetilde G$ 的不变本征分布，中心参数为 $(\nu-\mu)/2$，其中 $\mu$ 是该 lifting data 决定的中心微分移位。
+\record{E-transferEigen}{Adams--Herb 0809.1075v1, Thm. 14.1, Rem. 14.32, Prop. 14.33}{covers.transferInfinitesimalCharacter}
+\evidence{source}
+\audit{平方微分给因子二；还须核实各 Cartan 的边界值。14.32 将稳定性的实际使用定位到 14.24。对 tempered 的保留，14.33 要求 $\mu$ 为纯虚中心泛函。}
+\end{theorem}
+
+\begin{proofnote}{E-transferEigen}{reference}
+AH 14.1 的困难在于沿半正则墙下降后仍能跨 Cartan 拼起不变本征分布。按 (9.11) 在固定 Cartan 的强正则室内先对有限和应用径向中心算子，平方映射在 Cartan 上的微分为二倍，lifting data 的微分贡献 $\mu$；中心参数因此为 $(\nu-\mu)/2$。这一步室内计算不能排除墙上支撑的项。须再调用 AH 14.24 的稳定性比较，如其注 14.32 所解释，才能取得全群延拓。E-kernelSign 检查正则部分的真正符号，无须另选平方根分支。
+\end{proofnote}</code></pre></details></main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 <a href="../book.html">全书连读</a></footer>
 </body></html>
