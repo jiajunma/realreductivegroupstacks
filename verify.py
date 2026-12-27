@@ -1,0 +1,42 @@
+"""Check generated links and compare tag pages with the full reader."""
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+import json
+from lxml import html
+
+root = Path(__file__).resolve().parent/'docs'
+tags = json.loads((root/'tags.json').read_text(encoding='utf8'))['tags']
+anchors = {}
+links = []
+content = {}
+for path in sorted(root.rglob('*.html')):
+    raw = path.read_text(encoding='utf8')
+    doc = html.fromstring(raw)
+    anchors[path] = set(doc.xpath('//@id'))
+    for url in doc.xpath('//@href | //@src'):
+        target = urlsplit(url)
+        if target.scheme or target.netloc:
+            raise ValueError(url)
+        dest = (path.parent/unquote(target.path)).resolve() if target.path else path
+        links.append((path,dest,unquote(target.fragment)))
+    if path.name == 'index.html':
+        listed = doc.xpath('//div[@class="row"]/a/@href')
+        assert listed == [f'tag/{tag}.html' for tag in tags]
+        continue
+    if path.name != 'book.html':
+        assert doc.xpath('//article/@id') == [path.stem]
+        assert doc.xpath('//aside/@id') == (['proof:'+path.stem] if tags[path.stem]['proof'] else [])
+    for node in doc.xpath('//article | //aside'):
+        key = node.get('id')
+        if node.tag == "article":
+            for proof in node.xpath("./aside"):
+                node.remove(proof)
+        text = node.text_content()
+        math = node.xpath('.//math//annotation/text()')
+        content.setdefault(key,[]).append((text,math))
+for path,dest,fragment in links:
+    if not dest.is_file() or (fragment and fragment not in anchors.get(dest,set())):
+        raise ValueError((path,dest,fragment))
+for key, copies in content.items():
+    assert len(copies)==2 and copies[0]==copies[1], key
+print(len(anchors),'pages,',len(links),'links,',len(content),'matched statements and proofs')
