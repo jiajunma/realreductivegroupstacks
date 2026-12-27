@@ -1,0 +1,11 @@
+html[lang=en] [data-version=zh],html[lang=zh] [data-version=en]{display:none!important}
+.language{display:inline-flex;align-items:center;border:1px solid #799894;border-radius:.32rem;overflow:hidden;flex-shrink:0}
+.language button{background:#fffefb;color:#175550;border:0;font:500 .81rem/1.5 system-ui,sans-serif;padding:.27rem .56rem;cursor:pointer}
+.language button[aria-pressed=true]{background:#165b56;color:white}
+.language button:focus-visible{outline:2px solid #c38040;outline-offset:-3px}
+.notice{font:normal .86rem/1.5 system-ui,sans-serif;color:#69543a;border-left:3px solid #bd965d;padding-left:.72rem}
+.lean{font:normal .88rem/1.8 system-ui,sans-serif;border-left:3px solid #397695;padding:.45rem .95rem;background:#edf4fa;color:#244461}
+#bookbar{overflow-x:auto;white-space:nowrap}
+#bookbar .wordmark{letter-spacing:0}
+@media(max-width:46rem){#bookbar .wordmark{display:none}#bookbar{gap:.65rem}.language button{padding:.2rem .36rem}}
+@media print{.language{display:none}}

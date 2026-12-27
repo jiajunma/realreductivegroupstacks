@@ -24,3 +24,19 @@ math[display=block],pre,table{max-width:100%;overflow-x:auto}
 details{margin:1.5rem 0;background:#edf4f1;padding:.7rem 1rem}
 summary{color:#146260;cursor:pointer}
 details pre{white-space:pre-wrap;font-size:.9rem;line-height:1.65}
+.tools{display:flex;gap:.55rem 1.3rem;flex-wrap:wrap;padding:.6rem 0;border-block:1px solid #c8d5d2;font-size:.9rem;margin:1rem 0}
+.trail{font-size:.96rem}
+.entry-title{margin-top:.6em}
+.row a code{color:#215267;font:normal .89rem ui-monospace,monospace}
+.row a{text-decoration:none}
+.row a:hover{text-decoration:underline}
+.top{margin-bottom:1.5rem}
+.top .language{align-self:center}
+h2{border-bottom:2px solid #37726a;padding-bottom:.2rem}
+h2 a{text-decoration:none}
+details:target{border:1px solid #397695}
+.top form{margin-left:auto;flex:1 0 12rem}
+.top input{margin:0;padding:.35rem .55rem;font-size:.85rem}
+.top{gap:.65rem 1rem}
+.tools a:nth-last-child(2){margin-left:auto}
+@media(max-width:44rem){.top form{flex-basis:100%}.tools a:nth-last-child(2){margin-left:0}}

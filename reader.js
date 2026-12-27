@@ -8,7 +8,8 @@
   const setStatements = on => {
     document.body.classList.toggle("statements-only", on);
     toggle.setAttribute("aria-pressed", String(on));
-    toggle.textContent = on ? "显示证明" : "只看陈述";
+    toggle.textContent = document.documentElement.lang === 'en'
+      ? (on ? 'Show proofs' : 'Hide proofs') : (on ? '显示证明' : '只看陈述');
   };
   toggle.hidden = false;
   toggle.addEventListener("click", () => setStatements(!document.body.classList.contains("statements-only")));
@@ -78,7 +79,7 @@
     const terms = query.split(/\s+/);
     const hits = entries.filter(e => terms.every(term => e.text.includes(term)));
     hits.sort((a, b) => Number(normalize(b.id) === query) - Number(normalize(a.id) === query));
-    count.textContent = hits.length + " 个匹配条目";
+    count.textContent = hits.length + (document.documentElement.lang === 'en' ? ' matches' : ' 个匹配条目');
     const fragment = document.createDocumentFragment();
     for (const hit of hits) {
       const li = document.createElement("li");
@@ -91,6 +92,10 @@
     list.append(fragment);
   }
   document.getElementById("entry-search").hidden = false;
+  document.addEventListener('rrg-language', () => {
+    setStatements(document.body.classList.contains('statements-only'));
+    search();
+  });
   input.addEventListener("input", search);
   search();
   updateTarget();

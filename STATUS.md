@@ -14,3 +14,11 @@
 已纳入同一版 TeX 原稿。Pandoc 2.19.2 从 TeX 重建后，原全书阅读页、目录、索引和 tags.json 与首次导出逐字节相同。796 个条目页新增可展开的 TeX 原文。check.py 检查依赖无环，verify.py 核对源码摘要、条目和论证原文、公式及站内链接，重复导出无差异。未编译印刷版 PDF。
 
 用户配置 Pages 后，正式域名的首页、G-lie 和检索数据返回 HTTP 200。
+
+## English interface, bilingual TeX and Lean links
+
+The English interface includes a Chinese switch. Original Chinese prose remains visible where there is no English text. No mathematical entries were translated. The full book, index and tag pages share the language preference.
+
+All 798 pages passed link and source consistency checks. The 796 entries and 698 proofs retain the original manuscript content. A second export was identical. Node and jsdom tests passed for the language preference, tag lookup, BibTeX citation and source links. No browser automation was used.
+
+Seven tags link to specific algebraic declarations in three Lean files at upstream revision 521dca8f2abcc330804eecb1af55ca7d2de1375b. Source lines were checked against that Git revision and all three remote files matched. No Lean compilation or additional theorem verification is claimed.

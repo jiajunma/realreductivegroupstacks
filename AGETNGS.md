@@ -7,3 +7,10 @@
 - 不把自然语言证明标成 Lean 已验证。不可将未提交的源库快照标为某个已提交版本。不得发布凭据、本机路径或文献原件。
 - 知识库必须用 TeX 编写。以 src/content.tex、src/common.tex 和 src/chapters/*.tex 为正文来源。程序从 TeX 全量构建 docs/，每个条目页应可查看对应陈述及论证的 TeX 原文。
 - 保留用户设置的 main 分支 docs/ 目录发布方式。不得添加 GitHub Actions 工作流。
+
+## Knowledge base language
+
+- Write all new knowledge base content in English. English is the default for the TeX manuscript, Blueprint, book, statements, proofs, examples, notes, references, roadmap, indexes, search, navigation, and published pages.
+- Existing Chinese content may be kept alongside its English counterpart. Both languages must share the same stable tags, hypotheses, proof status, sources, and dependencies. Do not discard the Chinese originals. Clearly mark any remaining Chinese-only material as a fallback until its English version is available.
+- Write the mathematical content in TeX. Build the static site programmatically. Do not use an LLM to generate, rewrite, or translate knowledge entries during export. Do not add GitHub Actions workflows.
+- The site defaults to English and lets readers switch to Chinese. Keep discussion with the user in Chinese.

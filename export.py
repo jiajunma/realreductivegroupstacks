@@ -2,6 +2,8 @@
 import os
 from preview import render
 from tex_source import snippets
+from check import read_book, SRC
+from site_ui import CONTROL, NOTICE, LEAN_MAP, REPO, TOPICS, LEAN, pair, tools
 import hashlib
 import json
 import re
@@ -13,7 +15,10 @@ from lxml import html
 
 root = Path(__file__).resolve().parent
 out = root / 'docs'
+book = read_book(SRC)
 tex = snippets()
+if not LEAN_MAP.keys() <= tex.keys():
+    raise ValueError("unknown tag in Lean map")
 render(os.environ.get('PANDOC', 'pandoc'), out / 'book.html')
 reader = (out / 'book.html').read_text(encoding='utf8')
 doc = html.fromstring(reader)
@@ -35,13 +40,17 @@ def page(path, title, body, scripts=''):
     prefix = '../' if '/' in path else ''
     menu = link(prefix+'index.html', '实约化群') + link(prefix+'index.html#search', '检索')
     menu += link(prefix+'book.html#study-guide', '专题') + link(prefix+'book.html#reader-sources', '来源索引')
+    menu += f'<a href="{REPO}">GitHub</a>'+CONTROL
+    if prefix:
+        menu += ('<form action="../index.html#search" role="search"><input type="search" '
+                 'name="q" aria-label="Search / 检索" placeholder="编号、关键词或作者"></form>')
     return f'''<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{escape(title)} · 实约化群</title><link rel="stylesheet" href="{prefix}style.css"></head>
+<title>{escape(title)} · 实约化群</title><link rel="stylesheet" href="{prefix}style.css"><link rel="stylesheet" href="{prefix}language.css"></head>
 <body><nav class="top">{menu}</nav><main>{body}</main>
 <footer>研究书稿 · 证明状态沿用 Blueprint，未表示 Lean 验证。 {link(prefix+'book.html','全书连读')}</footer>
-{scripts}</body></html>
+<script src="{prefix}language.js"></script>{scripts}</body></html>
 '''
 
 
@@ -87,13 +96,18 @@ for node in doc.xpath('//span[@class="reader-scope"] | //article'):
         if node.get('data-kind') == '章':
             chapter = f'{len(chapters)+1:02}　{label}'
             chapter_id = anchor
-            chapters.append(link('#'+anchor, chapter))
-            catalog.append(f'<h2 id="{anchor}">{link("book.html#"+anchor, chapter)}</h2>')
+            topic = TOPICS.get(anchor.removeprefix('reader-chapter-'), label)
+            chapter_ui = pair(f'{len(chapters)+1:02}　{escape(topic)}', escape(chapter))
+            chapters.append(f'<a href="#{anchor}">{chapter_ui}</a>')
+            catalog.append(f'<h2 id="{anchor}"><a href="book.html#{anchor}">{chapter_ui}</a></h2>')
+            local_section = 0
             section = ''
         else:
             sections += 1
+            local_section += 1
             section = label
-            catalog.append(f'<h3 id="{anchor}">{link("book.html#"+anchor, section)}</h3>')
+            number = f'{len(chapters)}.{local_section}'
+            catalog.append(f'<h3 id="{anchor}">{number}　{link("book.html#"+anchor, section)}</h3>')
         continue
     tag = node.get('id')
     if not re.fullmatch(r'[A-Za-z0-9_-]+', tag):
@@ -101,22 +115,36 @@ for node in doc.xpath('//span[@class="reader-scope"] | //article'):
     heading = node.find('header/div')
     title = ' '.join(''.join(heading.xpath('.//text()[not(ancestor::annotation)]')).split())
     rendered = escape(title)
-    if heading.xpath('.//math'):
+    if heading.xpath('.//math | .//*[@data-version]'):
         rendered = re.search(r'class="entry-title"[^>]*>\s*<p>(.*?)</p>', articles[tag], re.S)[1]
+    fallback = re.search(r'[一-鿿]', title) and 'data-version' not in rendered
+    if fallback:
+        name = node.get('data-name')
+        rendered = pair('<code>'+escape(name)+'</code> · '+rendered,rendered)
     caption = plain(node.find('header/p'))
     catalog.append(f'<div class="row"><code>{tag}</code><a href="tag/{tag}.html">{rendered}</a></div>')
-    trail = link('../index.html#'+chapter_id, chapter)
+    trail = link('../index.html', '条目目录')+' / '+f'<a href="../index.html#{chapter_id}">{chapter_ui}</a>'
     if section:
-        trail += ' / ' + link('../book.html#'+anchor, section)
+        trail += ' / ' + link('../book.html#'+anchor, number+' '+section)
     trail += ' / ' + link('../book.html#'+tag,'在原文中阅读')
     statement, footer = articles[tag].split('<footer>')
-    block = statement + proofs.get(tag, '') + '<footer>' + footer
+    refs = set(node.xpath('footer/p[@class="dependents" or @class="mentions"]/a/@href'))
+    actions, citation = tools(tag, book.entries[tag], len(refs))
+    neighbors = []
+    for a in node.xpath('footer/nav/a[@rel]'):
+        other = a.get('href')[1:]
+        label = pair('← Previous','← 上一项') if a.get('rel') == 'prev' else pair('Next →','下一项 →')
+        neighbors.append(f'<a href="{other}.html">{label}</a>')
+    actions = actions[:-6] + ''.join(neighbors) + '</div>'
+    block = statement + proofs.get(tag, '') + '<footer id="references">' + footer
+    block = block.replace('<div class="lean">','<div class="lean" id="lean">')
     block = re.sub(r'href="#([^"]+)"', route, block)
-    block += '<details><summary>查看 TeX 源码</summary><pre><code>'+escape(tex[tag])+'</code></pre></details>'
-    files['tag/'+tag+'.html'] = page('tag/'+tag+'.html', tag+' '+title, '<nav>'+trail+'</nav>'+block)
+    block += citation + '<details><summary>查看 TeX 源码</summary><pre><code>'+escape(tex[tag])+'</code></pre></details>'
+    files['tag/'+tag+'.html'] = page('tag/'+tag+'.html', tag+' '+title, '<nav class="trail">'+trail+'</nav>'+actions+(NOTICE if fallback else '')+block)
     search.append([tag, title, caption, ' '.join([node.get('data-name'),node.get('data-source'),
                     chapter,section,plain(node.find('div')),plain(html.fromstring(proofs[tag])) if tag in proofs else ''])])
-    graph[tag] = dict(title=title, chapter=chapter, section=section, source=node.get('data-source'),
+    graph[tag] = dict(lean=[{'name':name, 'url':f'{LEAN}{file}#L{line}'}
+                            for file,line,name in LEAN_MAP.get(tag,[])], title=title, chapter=chapter, section=section, source=node.get('data-source'),
                       status=caption, proof=tag in proofs)
     for field in ['prerequisites','dependents','mentions']:
         graph[tag][field] = [a[1:] for a in node.xpath(f'footer/p[@class="{field}"]/a/@href')]
@@ -125,10 +153,12 @@ edges = {(d,t) for t,g in graph.items() for d in g['prerequisites']}
 if edges != {(t,d) for t,g in graph.items() for d in g['dependents']}:
     raise ValueError('inconsistent dependency links')
 stats = f'{len(chapters)} 章　{sections} 节　{len(graph)} 条目　{len(proofs)} 份论证　{len(edges)} 条直接依赖'
-intro = f'''<h1>实约化群的结构、特征标与表示</h1><p>{stats}</p>
+lean_index = ' · '.join(link('tag/'+tag+'.html#lean', tag) for tag in LEAN_MAP)
+intro = f'''<h1>实约化群的结构、特征标与表示</h1><p>{stats}</p>{NOTICE}
 <div id="search"><label for="query">按永久编号、题名、作者或证明文字检索</label>
 <input type="search" id="query" placeholder="G-lie　或　Cartan" autocomplete="off">
 <p id="count" role="status"></p><ol id="hits"></ol></div>
+<p class="lean"><b>{pair('Related Lean code','相关 Lean 代码')}</b>　{lean_index}</p>
 <nav class="chapters">{''.join(chapters)}</nav>'''
 files['index.html'] = page('index.html','条目目录',intro+'\n'.join(catalog),
                            '<script src="index-data.js"></script><script src="search.js"></script>')

@@ -1,30 +1,33 @@
-# 实约化群知识库
+# Real Reductive Groups
 
-[在线阅读](https://jiajunma.github.io/realreductivegroupstacks/) · [完整书稿](https://jiajunma.github.io/realreductivegroupstacks/book.html) · [TeX 目录](src/content.tex) · [章节源码](src/chapters) · [导出规约](AGETNGS.md)
+[Read online](https://jiajunma.github.io/realreductivegroupstacks/) · [Full book](https://jiajunma.github.io/realreductivegroupstacks/book.html) · [TeX chapters](src/chapters) · [Export rules](AGETNGS.md)
 
-知识库用 LaTeX 编写。[印刷入口](src/print.tex)和网页生成器共用 `src/common.tex`、`src/content.tex` 和各章的 TeX 原稿。每条定义、定理或问题沿用原书永久编号。在[条目页](https://jiajunma.github.io/realreductivegroupstacks/tag/G-diff.html)展开“查看 TeX 源码”可读陈述和对应的论证。首页支持编号、作者、题名和证明全文检索。
+Use the search box to find a tag, author, proposed Lean identifier, or phrase in a proof. Each entry provides its permanent tag, prerequisites, reverse references, source, chapter history and BibTeX citation. For example, [G-cover](https://jiajunma.github.io/realreductivegroupstacks/tag/G-cover.html) links to the algebraic double cover declarations in Lean. The links cover only the named declarations.
 
-## 从 TeX 构建
+## Languages
 
-使用 Python 3.9、lxml 4.8.0、Pandoc 2.19.2。在仓库根目录执行以下命令。Pandoc 在 PATH 中时可省略第一行。
+The interface opens in English and remembers a reader's choice of English or Chinese in local storage when available. The legacy manuscript is in Chinese. The site preserves source text where English prose is unavailable. Proposed identifiers aid lookup and do not certify formalization.
+
+Write new material in English. In a paragraph with parallel versions use `\bilingual{English text}{Chinese text}` for inline prose, including inline mathematics. Keep labels, proof environments, source metadata and dependencies outside the macro. Use separate pairs for separate paragraphs. The print edition selects English unless `\ChineseEdition` is defined before loading [print.tex](src/print.tex). The site never auto-translates entries.
+
+## Rebuild from TeX
+
+The [upstream Blueprint](https://github.com/jiajunma/realreductivegroups/tree/main/blueprint) supplied the original TeX snapshot. Synchronize the chapter files and content.tex when updating the manuscript. Preserve the bilingual macro in src/common.tex. Review changes to notation and shared macros before rebuilding.
+
+The tested environment uses Python 3.9, lxml 4.8.0, and Pandoc 2.19.2. Set PANDOC to the executable path if needed.
 
 ```sh
-export PANDOC="$HOME/.conda/envs/lcells/bin/pandoc"
 python3 -B check.py
 python3 -B export.py
 python3 -B verify.py
 node --check docs/search.js
 node --check docs/index-data.js
+node --check docs/language.js
+node --check reader.js
 ```
 
-导出程序先从 TeX 生成带 MathML 的全书阅读页，再生成条目、目录与检索索引。核对结果后暂存改动，再次运行导出并用 `git diff --exit-code -- docs` 检验可复现性。离线阅读可直接打开 `docs/index.html`。
+With jsdom 26 installed, run `node test_ui.cjs` to check the language switch, search, citation, and source links. After staging generated files, run the export again and check `git diff --exit-code -- docs`. Open docs/index.html locally or use the GitHub Pages site configured by the repository owner from main and docs/. The repository contains no Actions workflow.
 
-## 更新书稿
+## Lean links
 
-本版原稿取自 [Blueprint](https://github.com/jiajunma/realreductivegroups/tree/main/blueprint) 的 HPC 工作树快照。后续更新从相邻源库同步 TeX，再执行上述构建，审阅版本差异后提交。程序会拒绝删除已有永久编号。
-
-```sh
-cp -R ../realreductivegroups/blueprint/src/. src/
-```
-
-发布目录为 main 分支的 docs/，由仓库所有者配置 GitHub Pages。仓库没有 Actions 工作流，内容生成和校验都在 HPC 完成。详见[验收记录](STATUS.md)。
+Maintain the explicit tag-to-declaration map and pinned upstream revision in [site_ui.py](site_ui.py). Check each declaration against its file and line in the pinned commit. Do not infer links from proposed names. The [manifest](docs/tags.json) includes these links and both the TeX and reader digests.

@@ -5,6 +5,7 @@ import json
 from lxml import html
 from preview import source_digest, SRC
 from tex_source import snippets
+from site_ui import LEAN, LEAN_MAP, REPO
 
 root = Path(__file__).resolve().parent/'docs'
 manifest = json.loads((root/'tags.json').read_text(encoding='utf8'))
@@ -18,9 +19,13 @@ content = {}
 for path in sorted(root.rglob('*.html')):
     raw = path.read_text(encoding='utf8')
     doc = html.fromstring(raw)
+    assert doc.get('lang') == 'en'
+    assert doc.xpath('//*[@data-set]/@data-set') == ['en','zh']
     anchors[path] = set(doc.xpath('//@id'))
     for url in doc.xpath('//@href | //@src'):
         target = urlsplit(url)
+        if url.startswith((LEAN,REPO+"/")) or url == REPO:
+            continue
         if target.scheme or target.netloc:
             raise ValueError(url)
         dest = (path.parent/unquote(target.path)).resolve() if target.path else path
@@ -30,7 +35,9 @@ for path in sorted(root.rglob('*.html')):
         assert listed == [f'tag/{tag}.html' for tag in tags]
         continue
     if path.name != 'book.html':
-        assert doc.xpath('string(//details/pre/code)') == tex[path.stem], path
+        assert doc.xpath('//div[@class="lean"]/a/@href') == [
+            f'{LEAN}{file}#L{line}' for file,line,_ in LEAN_MAP.get(path.stem,[])]
+        assert doc.xpath('string(//details[not(@id)]/pre/code)') == tex[path.stem], path
         assert doc.xpath('//article/@id') == [path.stem]
         assert doc.xpath('//aside/@id') == (['proof:'+path.stem] if tags[path.stem]['proof'] else [])
     for node in doc.xpath('//article | //aside'):

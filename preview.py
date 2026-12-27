@@ -1,5 +1,6 @@
 """Render the checked TeX manuscript as an offline HTML/MathML reader."""
 import argparse
+from site_ui import CONTROL, NOTICE, bilingual_html, lean_links
 from collections import defaultdict
 from hashlib import sha256
 from html import escape
@@ -138,7 +139,7 @@ def render(pandoc, output):
             labels.append("仅有陈述")
         header = '<article class="entry" id="' + tag + '" ' + attrs + '><header><p>' + " · ".join(labels)
         header += '</p><div class="entry-title" role="heading" aria-level="3">'
-        footer = "<footer><p>来源 " + link(citation_id(item.source), item.source)
+        footer = "<footer>" + lean_links(tag) + "<p>来源 " + link(citation_id(item.source), item.source)
         footer += " · 拟用名 <code>" + escape(item.proposed) + "</code></p>"
         footer += link_row("直接前项", item.deps, "prerequisites")
         footer += link_row("用作前项的条目", children[tag], "dependents")
@@ -162,7 +163,10 @@ def render(pandoc, output):
         return fragments.add(header) + body + fragments.add("</aside>")
 
     catalog = []
-    tex = [r"\documentclass{report}", (SRC / "common.tex").read_text(), r"\begin{document}", r"\maketitle"]
+    macros = (SRC / "common.tex").read_text()
+    macros = '\n'.join(line for line in macros.splitlines() if not line.startswith(r"\newcommand{\bilingual}"))
+    macros += r"\newcommand{\bilingual}[2]{RRGSTARTEN#1RRGSWITCHZH#2RRGENDPAIR}"
+    tex = [r"\documentclass{report}", macros, r"\begin{document}", r"\maketitle"]
     search = ('<section id="entry-search" hidden><label for="entry-query">检索全书或稳定编号</label> '
               '<input type="search" id="entry-query" placeholder="编号、关键词或作者" autocomplete="off"><p aria-live="polite" id="entry-count"></p>'
               '<ol id="entry-matches"></ol></section>')
@@ -222,10 +226,10 @@ def render(pandoc, output):
         raise ValueError("Pandoc diagnostics: " + result.stderr.strip())
     if source_digest(SRC) != version:
         raise ValueError("manuscript changed during rendering; regenerate from the settled sources")
-    html = fragments.replace(result.stdout)
+    html = bilingual_html(fragments.replace(result.stdout))
     # Use the typeset title in the contents too, without duplicating anchors.
     for tag, item in entries.items():
-        if "$" not in item.title:
+        if "$" not in item.title and r"\bilingual" not in item.title:
             continue
         start = html.index('<article class="entry" id="' + tag + '"')
         heading = html.index('class="entry-title"', start)
@@ -245,7 +249,11 @@ def render(pandoc, output):
                '<a href="#shelf">目录与检索</a><a href="#study-guide">专题</a>'
                '<a href="#reader-sources">来源</a>'
                '<button hidden type="button" id="proof-switch" aria-pressed="false">只看陈述</button></nav>')
-    html = html.replace("<body>", "<body>" + toolbar)
+    toolbar = toolbar.replace('</nav>',CONTROL+'</nav>')
+    html = html.replace('<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN" xml:lang="zh-CN">','<html lang="en">')
+    html = html.replace('<body>', '<body>'+toolbar+NOTICE)
+    html = html.replace('</head>', '<style>'+(ASSETS/'docs/language.css').read_text()+'</style></head>')
+    html = html.replace('</body>', '<script>'+(ASSETS/'docs/language.js').read_text()+'</script></body>')
     html = html.replace("</body>", "<script>" + (ASSETS / "reader.js").read_text() + "</script></body>")
     output.parent.mkdir(parents=True, exist_ok=True)
     with NamedTemporaryFile("w", dir=output.parent, delete=False, encoding="utf-8") as f:
